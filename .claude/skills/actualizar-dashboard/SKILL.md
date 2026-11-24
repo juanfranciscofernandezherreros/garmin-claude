@@ -47,6 +47,6 @@ No pegues datos de salud ni de peso en el mensaje; basta con los números de act
 
 ## No hacer
 
-- No ejecutes `create_*.py` ni `assign_novablast.py` como parte de esta tarea. Escriben en Garmin.
+- No ejecutes los scripts de `scripts/entrenamientos/` ni `assign_novablast.py` como parte de esta tarea. Escriben en Garmin.
 - No borres `data/` ni `.garmin_tokens`.
 - No hagas commit ni push: el usuario debe pedirlo.

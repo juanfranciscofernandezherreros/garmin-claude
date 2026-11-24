@@ -66,6 +66,7 @@ Reglas de la rutina:
 - `ui/mobile.js` y `ui/mobile.css`: se incrustan en el HTML en cada generación.
 - `run_sync.bat`: ya no está programado. Se conserva sin ventana ni pausas.
 - `Actualizar dashboard.bat`: el que usa el usuario con doble clic.
+- `scripts/entrenamientos/`: scripts de referencia para crear entrenamientos en Garmin. Úsalos como plantilla; no los ejecutes con `--ejecutar` sin confirmación.
 
 ## Lo que no hay que tocar sin preguntar
 

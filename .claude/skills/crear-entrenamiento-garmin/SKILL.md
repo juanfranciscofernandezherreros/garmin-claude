@@ -11,16 +11,17 @@ Esta tarea **escribe en la cuenta de Garmin del usuario**. Nunca ejecutes el scr
 
 ## Plantillas que ya existen
 
-Usa como base uno de estos scripts, que ya funcionan con la biblioteca `garminconnect`:
+Las plantillas están en `scripts/entrenamientos/`, versionadas en git. Lee primero su [README](../../../scripts/entrenamientos/README.md): explica qué patrón enseña cada una y las piezas comunes (ritmo objetivo, pasos, subir, programar y enviar).
 
 | Script | Sirve para |
 |---|---|
-| `create_workout_300_800.py` | Series por distancia con ritmo objetivo y recuperación trotando. |
-| `create_workout_10x400.py` | Series cortas repetidas, con grupo de repetición. |
-| `create_club_5x1000_progresivo.py` | Series con ritmo que baja serie a serie, cada paso con su rango. |
-| `create_zara_race.py` | Plan de carrera km a km con `ExecutableStep`. |
+| `scripts/entrenamientos/create_workout_10x400.py` | Series cortas repetidas, con grupo de repetición. El más sencillo. |
+| `scripts/entrenamientos/create_workout_300_800.py` | Series combinadas con ritmo objetivo distinto en cada distancia. |
+| `scripts/entrenamientos/create_club_november.py` | Varias sesiones creadas en una sola ejecución. |
+| `scripts/entrenamientos/create_club_5x1000_progresivo.py` | Series con ritmo que baja serie a serie, cada paso con su rango. |
+| `scripts/entrenamientos/create_zara_race.py` | Plan de carrera km a km con `ExecutableStep`. |
 
-No están en git (el `.gitignore` los excluye), así que búscalos en el disco local antes de decir que no existen.
+Todos salen sin tocar Garmin salvo que se ejecuten con `--ejecutar`. Sus fechas son pasadas y los IDs que borran están marcados como `OBSOLETO`: no los reutilices.
 
 ## Pasos
 
@@ -28,7 +29,7 @@ No están en git (el `.gitignore` los excluye), así que búscalos en el disco l
 2. **Comprueba el plan:** mira `dayPlan()` para esa fecha. Si ya hay una sesión planificada, dile al usuario cuál es y pregunta si reemplazarla.
 3. **Muestra el entrenamiento** en una lista con cada paso, su distancia o tiempo y su ritmo. Pregunta: «¿Lo creo y lo envío al reloj?».
 4. **Espera la confirmación.** Un «sí» a la lista exacta vale. Si pide cambios, vuelve al paso 3.
-5. **Crea el entrenamiento** con un script nuevo en la raíz del proyecto, basado en la plantilla. Ejecútalo con `.venv\Scripts\python.exe`.
+5. **Crea el entrenamiento** con un script nuevo en `scripts/entrenamientos/`, copiado de la plantilla más parecida. Mantén la protección `--ejecutar` y la ruta `ROOT`. Quita los IDs `ANTERIOR` salvo que sustituyas un entrenamiento real. Ejecútalo primero sin opciones (debe salir con «no se ha tocado Garmin») y después con `.venv\Scripts\python.exe scripts\entrenamientos\<script>.py --ejecutar`.
 6. **Comprueba el resultado:** el script debe devolver el id del entrenamiento creado. Confirma al usuario el id y el nombre.
 7. **Actualiza el plan** con el skill `cambiar-plan`, para que el dashboard muestre la misma sesión.
 
@@ -41,5 +42,5 @@ No están en git (el `.gitignore` los excluye), así que búscalos en el disco l
 ## No hacer
 
 - No borres entrenamientos de Garmin (`delete_workout`) sin confirmación explícita y el id exacto.
-- No dejes scripts de creación sin revisar en el repositorio: cópialos a `scripts/` solo si el usuario lo pide, y no los subas a git sin preguntar.
-- No guardes el id del entrenamiento en ningún fichero versionado.
+- No ejecutes con `--ejecutar` ninguna de las plantillas existentes: sus fechas y sus IDs son de entrenamientos pasados.
+- No subas a git un script nuevo sin preguntar. Si se sube, queda en `scripts/entrenamientos/` como una referencia más y se añade a su README.

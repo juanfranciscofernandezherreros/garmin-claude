@@ -15,7 +15,7 @@ Documentación completa del proyecto: qué hace cada fichero, de dónde salen lo
                               │
      ┌────────────────────────┼─────────────────────────────┐
      ▼                        ▼                             ▼
- garmin_sync.py        garmin_details.py            create_*.py / assign_novablast.py
+ garmin_sync.py        garmin_details.py            scripts/entrenamientos/ · assign_novablast.py
  (a mano)              (tras el sync)               (manuales: escriben en Garmin)
      │                        │
      ▼                        ▼
@@ -81,18 +81,29 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
   - `weather` → temperatura, humedad y viento
 - Pausa de 0,3 s entre llamadas. Un fallo no interrumpe: queda registrado en el log y el resto de campos se guarda igualmente.
 
-### 2.2 Escritura en Garmin (scripts de un solo uso)
+### 2.2 Escritura en Garmin
 
-Estos scripts **crean o modifican entrenamientos y zapatillas en Garmin Connect**. Tienen fechas y ritmos fijos; no son reutilizables tal cual.
+#### Scripts de entrenamientos (referencia): `scripts/entrenamientos/`
+
+Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y los envían al reloj. Están versionados y se usan como **plantilla** para sesiones nuevas (spec 0002). Su [README](scripts/entrenamientos/README.md) explica el patrón de cada uno.
+
+- **Protección:** ninguno toca Garmin salvo que se ejecute con `--ejecutar`. Sin esa opción, muestra su descripción y sale.
+- **Tokens:** usan `ROOT = Path(__file__).resolve().parents[2]`, la raíz del proyecto.
+- **Fechas e IDs:** son de entrenamientos pasados. Los IDs que borran están marcados como `OBSOLETO`.
+
+| Fichero | Patrón | Ejemplo original |
+|---|---|---|
+| `create_workout_10x400.py` | Grupo de repetición sin ritmo objetivo. | «10x400 m» (30/11). |
+| `create_workout_300_800.py` | Dos distancias con ritmo objetivo por paso; borra una versión anterior. | «4x(300+800) suave» (18/11). |
+| `create_club_november.py` | Varias sesiones en una ejecución con `subir()`. | 5x(300+500) (18/11) y 5x1000 (25/11). |
+| `create_club_5x1000_progresivo.py` | Pasos en bucle con ritmo que baja serie a serie. | 5x1000 de 6:00 a 5:20 /km (25/11). |
+| `create_zara_race.py` | Un paso por km con descripción y final abierto (`lap.button`). | Zara 10K km a km (22/11). |
+
+#### Material (local, fuera de git)
 
 | Fichero | Qué hace |
 |---|---|
-| `create_workout_300_800.py` | Crea «5x(300 m + 800 m)» (18/11), lo programa y lo envía al reloj. |
-| `create_workout_10x400.py` | Crea «10x400 m» (30/11). |
-| `create_club_november.py` | Borra dos entrenamientos antiguos del club y crea 5x(300+500) (18/11) y 5x1000 (25/11). |
-| `create_club_5x1000_progresivo.py` | Sustituye el «Club 5x1000» del 25/11 por la versión progresiva (6:00 → 5:20 /km). |
-| `create_zara_race.py` | Plan de carrera km a km para Zara 10K (22/11), con las cotas oficiales de salida y meta. |
-| `assign_novablast.py` | Crea la zapatilla «ASICS Novablast 4» (límite 800 km) y la asigna a todas las carreras desde el 20/05/2026. |
+| `assign_novablast.py` | Crea la zapatilla «ASICS Novablast 4» (límite 800 km) y la asigna a todas las carreras desde el 20/05/2026. Sigue en la raíz y excluido de git (backlog B1 de la spec 0002). |
 
 ### 2.3 Dashboard
 
@@ -117,7 +128,7 @@ Estos scripts **crean o modifican entrenamientos y zapatillas en Garmin Connect*
 
 | Fichero | Descripción |
 |---|---|
-| `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, logs, `dashboard.html`, `.claude/settings.local.json` y los scripts de escritura en Garmin. |
+| `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, logs, `dashboard.html`, `.claude/settings.local.json` y `assign_novablast.py`. Los scripts de `scripts/entrenamientos/` sí están versionados. |
 | `README.md` | Instalación, uso diario, estructura y advertencias de privacidad, para personas. |
 | `CLAUDE.md` | Reglas del proyecto para Claude: idioma, privacidad, entorno, cómo cambiar el plan, documentación y lo que no tocar sin preguntar. |
 | `.claude/skills/actualizar-dashboard/` | Skill: sincronizar Garmin y regenerar `dashboard.html`. |
@@ -432,7 +443,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y ap
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.
 5. **`fH` declarada dos veces** en el mismo `<script>` (corregido en la Agenda; si se vuelve a añadir, el dashboard deja de funcionar).
 6. **Ruta de la APK:** `.claude/launch.json` apunta a `../garmin-apk/www`, que no existe en este proyecto.
-7. **Scripts de escritura** (`create_*`, `assign_novablast.py`) tienen fechas y ritmos fijos y modifican Garmin. Ejecutarlos de nuevo puede duplicar entrenamientos.
+7. **Scripts de escritura en Garmin.** Los de `scripts/entrenamientos/` tienen fechas y ritmos fijos; la protección `--ejecutar` evita lanzarlos por error, pero ejecutados con esa opción duplicarían entrenamientos o borrarían por ID. `assign_novablast.py` no tiene protección.
 8. **`stats`, `sleep` y `hrv` deben tener las mismas fechas;** si falta un día en una carpeta, ese día se pierde en el índice de recuperación.
 9. **Los logs de `sync.log` y `sync_output.log`** no rotan. Crecen sin límite.
 10. **No hay tests automáticos.** La verificación es manual, en el navegador.
@@ -465,4 +476,5 @@ O, en la práctica, doble clic en **Actualizar dashboard.bat**.
 - Cada cambio de código, plan o regla del entrenador se refleja aquí en la misma sesión.
 - Si se añade una pestaña, un campo a `PL` o una tarea programada, actualizar las secciones 2, 4, 6 o 7 según corresponda.
 - Si se añade un fichero al proyecto, añadirlo al inventario de §2.
-- Revisar las fechas de los scripts de escritura y las excepciones de `dayPlan()` cada semana.
+- Revisar las excepciones de `dayPlan()` cada semana.
+- Si se añade un script a `scripts/entrenamientos/`, añadirlo a su README y a la tabla de §2.2.

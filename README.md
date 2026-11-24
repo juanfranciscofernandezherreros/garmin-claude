@@ -60,6 +60,7 @@ python -m venv .venv
 | `coach.py` | Motor del Resumen. |
 | `ui/mobile.css`, `ui/mobile.js` | Estilos y comportamiento móvil; se incrustan en el HTML. |
 | `serve.py` | Servidor local sin caché. |
+| `scripts/entrenamientos/` | Scripts de referencia para crear entrenamientos en Garmin y enviarlos al reloj. |
 | `run_sync.bat` | Ejecución completa sin interacción ni ventana. No está programado. |
 | `Actualizar dashboard.bat` | Ejecución completa con doble clic. |
 
@@ -79,5 +80,5 @@ Mantén el repositorio privado. Si lo compartes, revisa antes que no se cuele na
 ## Limitaciones
 
 - El plan de entrenamiento está escrito a mano en `build_dashboard.py`. Cámbialo ahí y regenera.
-- Los scripts de escritura en Garmin (`create_*.py`, `assign_novablast.py`) no se incluyen en el repositorio: son de un solo uso y modifican tu cuenta.
+- Los scripts de entrenamientos están en [scripts/entrenamientos/](scripts/entrenamientos/README.md) como referencia para crear sesiones nuevas. No tocan Garmin salvo que se ejecuten con `--ejecutar`.
 - Las rutas y el entorno están pensados para Windows.

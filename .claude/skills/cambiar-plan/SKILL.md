@@ -16,9 +16,9 @@ Todos los datos del plan están en `plan.json` (raíz del proyecto). No hay que 
 | Qué cambia | Sección de `plan.json` | Forma |
 |---|---|---|
 | Un día concreto | `dias` | `"AAAA-MM-DD": {"t": …, "label": …, "km": …, "w": …, "st": [[título, texto], …]}` |
-| Una semana (km, tirada, sesión clave) | `semanas` | `[nº, lunes, fase, km, larga, sesión clave, cuestas, carrera]` |
+| Una semana (km, tirada, sesión clave) | `semanas` | `{"n": 3, "lunes": "AAAA-MM-DD", "fase": …, "km": …, "larga": …, "clave": …, "cuestas": …, "carrera": …}` |
 | Pasos de la sesión de calidad de una semana | `detalle` | `"nº": [[paso, texto], …]` |
-| Carreras | `carreras` | `["AAAA-MM-DD", nombre, distancia, provisional]` |
+| Carreras | `carreras` | `{"fecha": "AAAA-MM-DD", "nombre": …, "distancia": "10K", "provisional": 0}` |
 | Estrategia de una carrera | `textos.carreras` | `"nombre": [[título, texto], …]` (el nombre debe aparecer en el de la carrera) |
 | Ejercicios de gimnasio o de fuerza en casa | `textos.gimnasio` (`A`, `B`, `L`) o `textos.fuerza_casa` | `[[ejercicio, series], …]` |
 | Texto fijo de un tipo de sesión (Pilates, cycling, activación, descanso…) | `textos.sesiones` | `"nombre": [[título, texto], …]`. No cambies los nombres de las claves |

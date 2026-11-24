@@ -173,6 +173,7 @@ def specs(carpeta=None):
 # Variantes de clase funcional (`fv`). Se usan en `dayPlan()` y `steps()` de build_dashboard.py.
 VARIANTES_FV = {"full", "soft", "up", "gap", "strong19"}
 CAMPOS_DIA = {"t", "label", "km", "w", "st", "fv", "nota"}
+CAMPOS_CARRERA = ("fecha", "nombre", "distancia", "provisional")
 
 
 def _tipos_de_dia(codigo):
@@ -260,39 +261,53 @@ def plan(ruta=None, codigo=None):
     if not tipos:
         errores.append(f"no se encuentra el mapa COL en {codigo.name}: no se pueden comprobar los tipos de día")
 
-    # carreras: [fecha, nombre, distancia, provisional]
+    # carreras: {fecha, nombre, distancia, provisional} (objetos desde la spec 0014)
     for i, c in enumerate(p["carreras"]):
         sitio = f"carreras[{i}]"
-        if not isinstance(c, list) or len(c) != 4:
-            errores.append(f"{sitio}: debe tener 4 campos [fecha, nombre, distancia, provisional]"); continue
-        if not _fecha(c[0]): errores.append(f"{sitio}: fecha no válida «{c[0]}»")
-        if not isinstance(c[1], str) or not c[1].strip(): errores.append(f"{sitio}: nombre vacío")
-        if not isinstance(c[2], str): errores.append(f"{sitio}: la distancia debe ser texto (p. ej. \"10K\")")
-        if c[3] not in (0, 1) or isinstance(c[3], bool): errores.append(f"{sitio}: provisional debe ser 0 o 1, no «{c[3]}»")
+        if not isinstance(c, dict):
+            errores.append(f"{sitio}: debe ser un objeto {{{', '.join(CAMPOS_CARRERA)}}}"
+                           + (" (está en el formato antiguo de lista)" if isinstance(c, list) else "")); continue
+        falta = [k for k in CAMPOS_CARRERA if k not in c]
+        if falta: errores.append(f"{sitio}: falta {', '.join(falta)}")
+        if "fecha" in c and not _fecha(c["fecha"]): errores.append(f"{sitio}: «fecha» no válida «{c['fecha']}»")
+        if "nombre" in c and (not isinstance(c["nombre"], str) or not c["nombre"].strip()): errores.append(f"{sitio}: «nombre» vacío")
+        if "distancia" in c and not isinstance(c["distancia"], str): errores.append(f"{sitio}: «distancia» debe ser texto (p. ej. \"10K\")")
+        if "provisional" in c and (c["provisional"] not in (0, 1) or isinstance(c["provisional"], bool)):
+            errores.append(f"{sitio}: «provisional» debe ser 0 o 1, no «{c['provisional']}»")
+        raros = set(c) - set(CAMPOS_CARRERA)
+        if raros: avisos.append(f"{sitio}: campo desconocido {', '.join(sorted(raros))} (¿errata?); se ignora")
 
-    # semanas: [nº, lunes, fase, km, larga, sesión clave, cuestas/fuerza, carrera]
-    tipos_sem = [("nº", lambda v: isinstance(v, int) and not isinstance(v, bool)), ("lunes", lambda v: _fecha(v) is not None),
-                 ("fase", lambda v: isinstance(v, str)), ("km", _num), ("tirada larga", _num),
-                 ("sesión clave", lambda v: isinstance(v, str)), ("cuestas/fuerza", lambda v: isinstance(v, str)),
-                 ("carrera", lambda v: isinstance(v, str))]
+    # semanas: {n, lunes, fase, km, larga, clave, cuestas, carrera} (objetos desde la spec 0014)
+    tipos_sem = {"n": lambda v: isinstance(v, int) and not isinstance(v, bool), "lunes": lambda v: _fecha(v) is not None,
+                 "fase": lambda v: isinstance(v, str), "km": _num, "larga": _num,
+                 "clave": lambda v: isinstance(v, str), "cuestas": lambda v: isinstance(v, str),
+                 "carrera": lambda v: isinstance(v, str)}
     semanas, lunes_previo, num_previo = {}, None, None
     for i, s in enumerate(p["semanas"]):
         sitio = f"semanas[{i}]"
-        if not isinstance(s, list) or len(s) != 8:
-            errores.append(f"{sitio}: debe tener 8 campos [nº, lunes, fase, km, larga, sesión clave, cuestas, carrera]"); lunes_previo = None; continue
-        for (nombre, ok), v in zip(tipos_sem, s):
-            if not ok(v): errores.append(f"{sitio}: «{nombre}» no válido: {json.dumps(v, ensure_ascii=False)}")
-        if isinstance(s[0], int):
+        if not isinstance(s, dict):
+            errores.append(f"{sitio}: debe ser un objeto {{{', '.join(tipos_sem)}}}"
+                           + (" (está en el formato antiguo de lista)" if isinstance(s, list) else ""))
+            # Se da por ocupado su número para no arrastrar el error a las semanas siguientes
+            lunes_previo = None; num_previo = 0 if num_previo is None else num_previo + 1; continue
+        falta = [k for k in tipos_sem if k not in s]
+        if falta: errores.append(f"{sitio}: falta {', '.join(falta)}")
+        for nombre, ok in tipos_sem.items():
+            if nombre in s and not ok(s[nombre]): errores.append(f"{sitio}: «{nombre}» no válido: {json.dumps(s[nombre], ensure_ascii=False)}")
+        raros = set(s) - set(tipos_sem)
+        if raros: avisos.append(f"{sitio}: campo desconocido {', '.join(sorted(raros))} (¿errata?); se ignora")
+        n = s.get("n")
+        if isinstance(n, int) and not isinstance(n, bool):
             # Se compara con la semana anterior (no con la posición), para que un hueco se informe una sola vez
             esperado = 0 if num_previo is None else num_previo + 1
-            if s[0] != esperado:
-                errores.append(f"{sitio}: el número de semana debería ser {esperado} (son consecutivos desde 0), no {s[0]}")
-            semanas[s[0]] = s; num_previo = s[0]
-        f = _fecha(s[1])
+            if n != esperado:
+                errores.append(f"{sitio}: el número de semana «n» debería ser {esperado} (son consecutivos desde 0), no {n}")
+            semanas[n] = s; num_previo = n
+        f = _fecha(s.get("lunes"))
         if f:
-            if f.weekday() != 0: errores.append(f"{sitio}: «{s[1]}» no cae en lunes")
+            if f.weekday() != 0: errores.append(f"{sitio}: «lunes» {s['lunes']} no cae en lunes")
             if lunes_previo and f - lunes_previo != timedelta(days=7):
-                errores.append(f"{sitio}: «{s[1]}» no va 7 días después de la semana anterior")
+                errores.append(f"{sitio}: «lunes» {s['lunes']} no va 7 días después de la semana anterior")
         lunes_previo = f
 
     # detalle: {"nº": [[paso, texto], ...]}
@@ -303,7 +318,7 @@ def plan(ruta=None, codigo=None):
             errores.append(f"detalle.{k}: los pasos deben ser una lista de [texto, texto]")
 
     # dias: {"AAAA-MM-DD": {t, label, km, w, st, fv, nota}}
-    lunes = [_fecha(s[1]) for s in semanas.values() if _fecha(s[1])]
+    lunes = [_fecha(s["lunes"]) for s in semanas.values() if _fecha(s.get("lunes"))]
     desde, hasta = (min(lunes), max(lunes) + timedelta(days=6)) if lunes else (None, None)
     for k, d in p["dias"].items():
         sitio = f"dias.{k}"

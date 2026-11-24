@@ -15,6 +15,14 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Semanas y carreras de `plan.json` como objetos con nombre (spec 0014)
+- **Qué:** en `plan.json`, cada semana pasa de lista a objeto `{n, lunes, fase, km, larga, clave, cuestas, carrera}` y cada carrera a `{fecha, nombre, distancia, provisional}`. El dashboard (`PL.weeks`, `PL.races`) y `coach.py` las leen por nombre. `comprobar.py plan` exige el formato nuevo: rechaza una lista con un mensaje que dice que es el formato antiguo, nombra el campo que falta o está mal, y avisa de un campo desconocido.
+- **Por qué:** resuelve 0007/B1. Había que contar posiciones para saber qué era cada valor, y el código leía `w[3]`, `r[2]`…: un campo movido de sitio lo desplazaba todo sin dar error.
+- **Ficheros:** `plan.json`, `build_dashboard.py`, `coach.py`, `comprobar.py`, regla `plan.md`, skill `cambiar-plan`, `CLAUDE.md`, `ARQUITECTURA.md` (§4.1, §6.1, §10), `specs/0014-semanas-y-carreras-con-nombre/`, backlog de 0007.
+- **Verificación:** convertido con un script; de vuelta a listas, las 22 semanas y las 6 carreras son idénticas al original. Huellas SHA-256 iguales antes y después en 13 puntos: el HTML de las 7 pestañas, `dayPlan()`, `steps()` en los 154 días, las fichas de Zara y Alcobendas y el Resumen. El Resumen se comparó además ejecutando `coach.py` viejo y nuevo con los mismos datos: idéntico. Siete copias rotas de `plan.json` dan su error o aviso. Escritorio y móvil sin errores de consola ni scroll horizontal.
+- **Durante el cambio:** la primera comparación del Resumen salió distinta. `coach.py` tenía dos `n, start, … = cur` que, con un objeto, cogían los nombres de los campos en vez de los valores, sin dar error. La búsqueda de accesos por posición no lo veía; lo detectó la huella. Corregido y anotado en la regla `plan.md`. Además, la huella de la pestaña Nutrición variaba entre pasadas por un envoltorio de tabla que `ui/mobile.js` añade solo a veces; se calcula quitando ese envoltorio.
+- **Backlog:** `0007/B1` → `hecho (spec 0014, T6)`.
+
 ## 2026-11-24 — Textos de las sesiones en `plan.json` (spec 0013)
 - **Qué:** nueva sección `textos` en `plan.json` con las rutinas de fuerza en casa y de gimnasio (antes `STR` y `GYM`), la estrategia de cada carrera (`RACE`), la tabla km a km de Zara (`ZARA`) y 17 bloques fijos de la ficha «Qué hacer» de `steps()`. El código solo decide qué texto toca cada día (`TX`, `TS`). `cargar_plan()` exige la sección y `comprobar.py plan` valida su forma y que existan todas las claves `TS.nombre` que usa el código. Se quita una línea muerta de `steps()` (el caso «Pilates antes de Zara» estaba repetido).
 - **Por qué:** resuelve 0006/B1. Para cambiar una frase de una rutina o de una carrera había que tocar el JavaScript.

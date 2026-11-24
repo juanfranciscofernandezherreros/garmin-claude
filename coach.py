@@ -64,10 +64,10 @@ def coach(rows, det, plan, today=None, lthr=None):
 
     # ---------------- semana del plan ----------------
     weeks = plan.get("weeks", [])
-    cur = next((w for w in weeks if _d(w[1]) <= today < _d(w[1]) + timedelta(days=7)), None)
-    nxt4 = [w for w in weeks if _d(w[1]) >= (_d(cur[1]) if cur else today)][:4]
-    plan4 = _avg([w[3] for w in nxt4]) or 0
-    next_long = next((w for w in weeks if _d(w[1]) + timedelta(days=6) >= today and w[4] > 0), None)
+    cur = next((w for w in weeks if _d(w["lunes"]) <= today < _d(w["lunes"]) + timedelta(days=7)), None)
+    nxt4 = [w for w in weeks if _d(w["lunes"]) >= (_d(cur["lunes"]) if cur else today)][:4]
+    plan4 = _avg([w["km"] for w in nxt4]) or 0
+    next_long = next((w for w in weeks if _d(w["lunes"]) + timedelta(days=6) >= today and w["larga"] > 0), None)
 
     # ---------------- volumen y constancia ----------------
     wk_start = today - timedelta(days=today.weekday())
@@ -110,11 +110,11 @@ def coach(rows, det, plan, today=None, lthr=None):
     # ---------------- tirada larga ----------------
     long21 = max((r["distance"] / 1000 for r in within(runs, 21)), default=0)
     if next_long:
-        L = next_long[4]
+        L = next_long["larga"]
         if long21 < L - 3:
             watch.append(["🛣️", "Tirada larga corta",
                           f"Lo más largo en 3 semanas: {_km(long21)} km. La próxima larga del plan es de {L} km "
-                          f"(semana del {_d(next_long[1]).strftime('%d/%m')}). Haz ese salto a ritmo muy cómodo."])
+                          f"(semana del {_d(next_long["lunes"]).strftime('%d/%m')}). Haz ese salto a ritmo muy cómodo."])
         else:
             good.append(["🛣️", "Tiradas largas", f"Has hecho {_km(long21)} km seguidos; la próxima larga del plan es de {L} km."])
 
@@ -194,7 +194,8 @@ def coach(rows, det, plan, today=None, lthr=None):
 
     # ---------------- última carrera ----------------
     race_note = None
-    for rd, name, dist, _prov in reversed(plan.get("races", [])):
+    for race in reversed(plan.get("races", [])):
+        rd, name, dist = race["fecha"], race["nombre"], race["distancia"]
         rdd = _d(rd)
         if not (today - timedelta(days=10) <= rdd <= today):
             continue
@@ -241,13 +242,13 @@ def coach(rows, det, plan, today=None, lthr=None):
             good.append(["⚖️", "Peso objetivo alcanzado", f"{_n(w)} kg{trend}. Ahora toca mantener."])
 
     # ---------------- próxima carrera ----------------
-    nx = next((r for r in plan.get("races", []) if _d(r[0]) > today), None)
-    nx_days = (_d(nx[0]) - today).days if nx else None
+    nx = next((r for r in plan.get("races", []) if _d(r["fecha"]) > today), None)
+    nx_days = (_d(nx["fecha"]) - today).days if nx else None
 
     # ---------------- prioridades de la semana ----------------
     actions = []
     if cur:
-        n, start, phase, km, larga, key, extra, race = cur
+        n, start, phase, km, larga, key, extra, race = (cur[k] for k in ("n", "lunes", "fase", "km", "larga", "clave", "cuestas", "carrera"))
         dt = plan.get("detail", {}).get(n) or []
         series = next((x[1] for x in dt if x[0] == "Series"), "")
         ritmos = next((x[1] for x in dt if x[0] == "Ritmos"), "")
@@ -277,7 +278,7 @@ def coach(rows, det, plan, today=None, lthr=None):
         cuando = "Hoy" if ago == 0 else "Ayer" if ago == 1 else f"Hace {ago} días"
         msg.append(f"{cuando} corriste {name} en {_fmt_t(act['duration'])} ({_pace(act.get('averageSpeed'))}). Buen trabajo.")
     if cur:
-        n, start, phase, km, larga, key, extra, race = cur
+        n, start, phase, km, larga, key, extra, race = (cur[k] for k in ("n", "lunes", "fase", "km", "larga", "clave", "cuestas", "carrera"))
         msg.append(f"Estás en la semana {n} del plan, fase de {phase.lower()}: {km} km"
                    + (f" con tirada larga de {larga} km" if larga else "") + ".")
         if phase == "Recuperación":
@@ -294,10 +295,10 @@ def coach(rows, det, plan, today=None, lthr=None):
         f = [focus[w[0]] for w in watch[:2] if w[0] in focus]
         msg.append("Lo que más te va a hacer mejorar ahora: " + " y ".join(f) + ".")
     if nx:
-        msg.append(f"Próximo objetivo: {nx[1]} en {nx_days} días.")
+        msg.append(f"Próximo objetivo: {nx['nombre']} en {nx_days} días.")
 
     # Volumen semanal: 8 semanas reales + 4 del plan [lunes, km reales, km plan]
-    pw = {w[1]: w[3] for w in weeks}
+    pw = {w["lunes"]: w["km"] for w in weeks}
     vol = []
     for i in range(-7, 5):
         m = wk_start + timedelta(days=7 * i)
@@ -311,7 +312,7 @@ def coach(rows, det, plan, today=None, lthr=None):
         "msg": " ".join(msg),
         "good": good, "watch": watch, "info": info, "actions": actions,
         "kpi": [
-            [f"{_km(km_week)} km", "Esta semana" + (f" · plan {cur[3]} km" if cur else "")],
+            [f"{_km(km_week)} km", "Esta semana" + (f" · plan {cur['km']} km" if cur else "")],
             [f"{_km(avg4)} km", "Media semanal (4 sem.)"],
             [f"{n14}", "Salidas a correr (14 días)"],
             [f"{_km(long21)} km", "Más larga (21 días)"],

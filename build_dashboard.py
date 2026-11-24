@@ -370,15 +370,15 @@ function line(el,xs,sers,{h=150,xfmt=v=>v,invert=false,W=640,dots=false}={}){
 /* ---------- portada: hoy, próxima carrera, semana ---------- */
 function hero(ver=''){
  const today=iso(new Date()),M=dayPlan(),p=M[today];
- const nx=PL.races.find(r=>r[0]>=today);
+ const nx=PL.races.find(r=>r.fecha>=today);
  const d0=new Date(today+'T00:00');d0.setDate(d0.getDate()-((d0.getDay()+6)%7));
  let pk=0,ak=0;for(let i=0;i<7;i++){const x=new Date(d0);x.setDate(x.getDate()+i);const k=iso(x);pk+=(M[k]&&M[k].km)||0;
   D.forEach(r=>{if(RUN(r.type)&&dayKey(r.startTimeLocal)===k)ak+=r.distance/1000})}
- const days=nx?Math.round((new Date(nx[0]+'T00:00')-new Date(today+'T00:00'))/864e5):0;
+ const days=nx?Math.round((new Date(nx.fecha+'T00:00')-new Date(today+'T00:00'))/864e5):0;
  const last=D[0];
  return `<div class="hero">`+
   `<div class="card h-hoy" style="border-left:4px solid ${p?COL[p.t]:'var(--bd)'}"><h2>Hoy · ${fD(today+' 00:00')}</h2>${p?`<div class="row"><div class="ic" style="background:${COL[p.t]}22">${ICO[p.t]||'😴'}</div><div><div class="big">${p.label}</div><div class="sm">${p.km?p.km+' km · ':''}${(nutDay(today,p)||{}).kcal||''} kcal</div></div></div><button class="btn" onclick="openSession('${today}')">Ver sesión</button>`:'<div class="big">Fuera del plan</div>'}</div>`+ver+
-  `<div class="card h-car"><h2>Próxima carrera</h2>${nx?`<div class="big">${nx[1]}</div><div class="sm">${nx[2]} · ${fD(nx[0]+' 00:00')}${nx[3]?' · fecha provisional':''}</div><div class="dias">${days===0?'¡Hoy!':days+' días'}</div>`:'<div class="sm">Sin carreras próximas</div>'}</div>`+
+  `<div class="card h-car"><h2>Próxima carrera</h2>${nx?`<div class="big">${nx.nombre}</div><div class="sm">${nx.distancia} · ${fD(nx.fecha+' 00:00')}${nx.provisional?' · fecha provisional':''}</div><div class="dias">${days===0?'¡Hoy!':days+' días'}</div>`:'<div class="sm">Sin carreras próximas</div>'}</div>`+
   `<div class="card h-sem"><h2>Esta semana</h2><div class="big">${fN(ak,1)} <span class="sm">de ${Math.round(pk)} km</span></div><div class="bar"><i style="width:${pk?Math.min(100,ak/pk*100):0}%"></i></div><div class="sm" style="margin-top:auto">Última actividad: <a href="#" style="color:var(--ac)" onclick="openAct(${last.activityId});return false">${last.activityName||ti(last.type)[0]}</a> · ${fD(last.startTimeLocal)}</div></div>`+
  `</div>`}
 /* ---------- umbral de lactato ---------- */
@@ -617,15 +617,15 @@ $('#dr').onclick=e=>{if(e.target.id==='dr')closeAct()};addEventListener('keydown
 /* ---------- PLAN ---------- */
 const MACRO=[['2026-11-16','2026-12-13','Carreras de 10K'],['2026-12-14','2027-01-17','Base'],['2027-01-18','2027-03-21','Específica'],['2027-03-22','2027-04-04','Puesta a punto'],['2027-04-05','2027-04-18','Recuperación']];
 const macro=k=>(MACRO.find(m=>k>=m[0]&&k<=m[1])||['','',''])[2];
-const wkTag=w=>['Descarga','Recuperación'].includes(w[2])?' · semana de '+w[2].toLowerCase():w[7]?' · semana de carrera':'';
+const wkTag=w=>['Descarga','Recuperación'].includes(w.fase)?' · semana de '+w.fase.toLowerCase():w.carrera?' · semana de carrera':'';
 const PL=JSON.parse(pj.textContent);
 const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf6','Base':'#22c55e','Descarga':'#94a3b8','Específica':'#f97316','Carrera':'#ef4444'};
 // Cumplimiento semanal: km previstos frente a hechos, sesión clave, larga, carrera y sesiones del plan hechas
 function compliance(today,A){
  const M=dayPlan(),byDay={};D.forEach(r=>{(byDay[dayKey(r.startTimeLocal)]=byDay[dayKey(r.startTimeLocal)]||[]).push(r)});
  const ok='<span style="color:var(--ok);font-weight:600">✓</span>',ko='<span style="color:var(--bad);font-weight:600">✗</span>',na='<span class="sm">–</span>';
- const rows=PL.weeks.filter(w=>w[1]<=today).reverse().map(w=>{
-  const ds=[...Array(7)].map((_,i)=>{const x=new Date(w[1]+'T00:00');x.setDate(x.getDate()+i);return iso(x)});
+ const rows=PL.weeks.filter(w=>w.lunes<=today).reverse().map(w=>{
+  const ds=[...Array(7)].map((_,i)=>{const x=new Date(w.lunes+'T00:00');x.setDate(x.getDate()+i);return iso(x)});
   const live=ds[6]>=today;let pk=0,plan=0,done=0,q=null,l=null,rc=null;
   ds.forEach(k=>{const p=M[k];if(!p)return;pk+=p.km||0;const acts=byDay[k]||[],runs=acts.filter(r=>RUN(r.type));
    const past=k<today||acts.length;
@@ -633,8 +633,8 @@ function compliance(today,A){
    if(p.t==='q'&&past)q=runs.length?ok:ko;
    if(p.t==='l'&&past){const mx=Math.max(0,...runs.map(r=>r.distance/1000));l=mx>=p.km*.85?ok+` <span class="sm">${fN(mx,1)}/${p.km} km</span>`:(mx?`<span style="color:var(--warn)">${fN(mx,1)}/${p.km} km</span>`:ko)}
    if(p.t==='r'&&past){const r=runs.sort((a,b)=>b.distance-a.distance)[0];rc=r?ok+` <span class="sm">${fT(r.duration)}</span>`:ko}});
-  const ak=A[w[1]]||0,pct=pk?Math.round(ak/pk*100):0,col=pct>=90?'var(--ok)':pct>=70?'var(--warn)':'var(--bad)';
-  return `<tr${live?' style="background:var(--bg)"':''}><td><b>${w[0]}</b> <span class="sm">${fdS(w[1])}${live?' · en curso':''}</span></td><td style="text-align:left">${w[2]}</td>`+
+  const ak=A[w.lunes]||0,pct=pk?Math.round(ak/pk*100):0,col=pct>=90?'var(--ok)':pct>=70?'var(--warn)':'var(--bad)';
+  return `<tr${live?' style="background:var(--bg)"':''}><td><b>${w.n}</b> <span class="sm">${fdS(w.lunes)}${live?' · en curso':''}</span></td><td style="text-align:left">${w.fase}</td>`+
    `<td style="text-align:left"><span style="display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--bd);vertical-align:middle;margin-right:6px"><i style="display:block;height:6px;border-radius:3px;width:${Math.min(100,pct)}%;background:${col}"></i></span>${fN(ak,1)} / ${pk} km <span class="sm">(${pct}%)</span></td>`+
    `<td>${q??na}</td><td>${l??na}</td><td>${rc??na}</td><td>${plan?`${done}/${plan}`:'–'}</td></tr>`}).join('');
  return `<div class="card c12"><h2>Cumplimiento del plan</h2>${rows?`<div class="tw" style="max-height:none"><table><thead><tr><th>Semana</th><th style="text-align:left">Fase</th><th style="text-align:left">Km de carrera (hecho / previsto)</th><th>Sesión clave</th><th>Larga</th><th>Carrera</th><th>Días con entreno</th></tr></thead><tbody>${rows}</tbody></table></div><div class="sm" style="margin-top:8px">Sesión clave = el miércoles se corrió. Larga ✓ si llegaste al 85 % de lo previsto. «Días con entreno» cuenta los días del plan (sin descansos ni libres) en los que hubo actividad.</div>`:'<div class="empty">El plan aún no ha empezado</div>'}</div>`}
@@ -644,19 +644,19 @@ function renderPl(){
  D.filter(r=>RUN(r.type)).forEach(r=>{const w=wkOf(r.startTimeLocal);A[w]=(A[w]||0)+(r.distance||0)/1000});
  const dd=s=>Math.ceil((new Date(s+'T00:00')-new Date(today+'T00:00'))/864e5);
  const fdd=s=>new Date(s+'T00:00').toLocaleDateString('es',{day:'numeric',month:'short',year:'2-digit'});
- const half=PL.races.find(r=>r[1].startsWith('Media'));
- const up=PL.races.filter(r=>dd(r[0])>=0);
- const cw=PL.weeks.find(w=>{const e=new Date(w[1]+'T00:00');e.setDate(e.getDate()+7);return today>=w[1]&&today<iso(e)});
+ const half=PL.races.find(r=>r.nombre.startsWith('Media'));
+ const up=PL.races.filter(r=>dd(r.fecha)>=0);
+ const cw=PL.weeks.find(w=>{const e=new Date(w.lunes+'T00:00');e.setDate(e.getDate()+7);return today>=w.lunes&&today<iso(e)});
  const PHASES=[['16 nov–13 dic','Carreras de 10K','Zara y Alcobendas, dos 10K rápidos en bajada'],['14 dic–17 ene','Base','Volumen, fuerza y tiradas de 12–16 km'],['18 ene–21 mar','Específica','Tiradas de 17–20 km con bloques a ritmo de media · 16K y MiniTragamillas como ensayos'],['22 mar–4 abr','Puesta a punto','Menos volumen para llegar fresco a la media'],['5–18 abr','Recuperación','Descanso tras la media y Marcha contra el Cáncer (10K)']];
  let h=`<div class="grid"><div class="card c12" style="border-left:4px solid var(--ac)"><h2>Para qué es este plan</h2>
   <div style="font-size:16px;line-height:1.5;margin-bottom:12px">Preparar la <b>Media Maratón de Madrid del 4 de abril de 2027</b> con un objetivo de <b>2:05–2:10</b>, pasando antes por 4 carreras (Zara, Alcobendas, 16K Primavera y MiniTragamillas), con la Marcha contra el Cáncer después, y bajando a <b>menos de 70 kg</b>, combinando la carrera con entrenamiento funcional y Pilates.</div>
   <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${PHASES.map((p,i)=>`<div style="background:var(--bg);border-radius:10px;padding:10px 12px"><div class="sm">${i+1}. ${p[0]}</div><b>${p[1]}</b><div class="sm" style="margin-top:2px">${p[2]}</div></div>`).join('')}</div>
-  ${(()=>{if(!cw)return '';const M=dayPlan(),d0=new Date(cw[1]+'T00:00'),ds=[];let km=0;
+  ${(()=>{if(!cw)return '';const M=dayPlan(),d0=new Date(cw.lunes+'T00:00'),ds=[];let km=0;
    for(let i=0;i<7;i++){const x=new Date(d0);x.setDate(x.getDate()+i);const p=M[iso(x)];km+=p.km||0;ds.push(`<b>${['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][i]}</b> ${p.label.replace(/ 🔒/,'')}${p.km?' ('+p.km+' km)':''}`)}
-   return `<div class="sm" style="margin-top:12px">Ahora estás en la <b>semana ${cw[0]}</b>, fase <b>${macro(today)}</b>, con <b>${km} km</b> de carrera previstos:<br>${ds.join(' · ')}</div>`})()}
+   return `<div class="sm" style="margin-top:12px">Ahora estás en la <b>semana ${cw.n}</b>, fase <b>${macro(today)}</b>, con <b>${km} km</b> de carrera previstos:<br>${ds.join(' · ')}</div>`})()}
   <div class="sm" style="margin-top:6px">Semana tipo fuera de semanas de carrera: lunes funcional · martes rodaje · miércoles series del club · jueves funcional de fuerza · viernes Pilates · sábado tirada larga · domingo libre. Pulsa cualquier día del calendario para ver qué hacer y qué comer.</div></div>
-  <div class="card kpi c4"><b>${Math.max(0,dd(half[0]))} días</b><span>para la Media Maratón de Madrid</span><br><small>${fdd(half[0])}</small></div>`+
- `<div class="card c8"><h2>Próximas carreras</h2><div class="kp">${up.map(r=>`<div><b>${r[2]}${r[3]?' <small style="font-weight:400">(prov.)</small>':''}</b><span>${r[1]}<br>${fdd(r[0])} · en ${dd(r[0])} días</span></div>`).join('')}</div></div>`+
+  <div class="card kpi c4"><b>${Math.max(0,dd(half.fecha))} días</b><span>para la Media Maratón de Madrid</span><br><small>${fdd(half.fecha)}</small></div>`+
+ `<div class="card c8"><h2>Próximas carreras</h2><div class="kp">${up.map(r=>`<div><b>${r.distancia}${r.provisional?' <small style="font-weight:400">(prov.)</small>':''}</b><span>${r.nombre}<br>${fdd(r.fecha)} · en ${dd(r.fecha)} días</span></div>`).join('')}</div></div>`+
  compliance(today,A)+
  `<div class="card c12" id="cal"></div>`+
  `<div class="card c12"><h2>Ritmos de referencia <small style="text-transform:none;letter-spacing:0">· se ajustan con los resultados de Zara y Alcobendas</small></h2><div class="kp">${[['Rodaje fácil','6:45–7:15 /km'],['Larga suave','6:40–7:10 /km'],['Umbral','5:55–6:05 /km'],['Ritmo de media','6:15 /km (provisional)']].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div></div>`+
@@ -683,7 +683,7 @@ function steps(p,wk){
  if(p.t==='e'&&p.label.startsWith('Rodaje regenerativo'))return [...TS.e_regenerativo,...(p.label.includes('Core')?TS.e_regenerativo_core:[])];
  if(p.t==='e'&&p.label.startsWith('Activación opcional'))return TS.e_activacion_opcional;
  if(p.t==='e'&&p.label.startsWith('Activación'))return TS.e_activacion;
- const [n,,ph,km,lg,key,hill]=wk,light=[1,4,8,13,18].includes(n);
+ const {n,fase:ph,km,larga:lg,clave:key,cuestas:hill}=wk,light=[1,4,8,13,18].includes(n);
  if(p.t==='q'){const d=PL.detail[n]||[];
   if(p.locked)return TS.q_pendiente;
   return d.length?d:[['Sesión',p.label]]}
@@ -704,10 +704,10 @@ function steps(p,wk){
  if(p.t==='r'){const k=Object.keys(TX.carreras).find(k=>p.label.includes(k));return TX.carreras[k]||[['Carrera',p.label]]}
  return TS.descanso}
 function openSession(k){
- const M=dayPlan(),p=M[k];if(!p)return;const wk=PL.weeks.find(x=>x[0]===p.w),S=steps(p,wk);
+ const M=dayPlan(),p=M[k];if(!p)return;const wk=PL.weeks.find(x=>x.n===p.w),S=steps(p,wk);
  const a=D.filter(r=>dayKey(r.startTimeLocal)===k);
  const col=COL[p.t],ic=ICO[p.t]||'😴';
- let h=`<button class="back" onclick="closeAct()">← Volver</button><div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="ic" style="background:${col}22">${ic}</div><div><h1 style="font-size:20px">${p.label}</h1><div style="color:var(--mut)">${fD(k+' 00:00')}${p.km?' · '+p.km+' km':''} · Semana ${wk[0]} · ${macro(k)}${wkTag(wk)}</div></div></div>`;
+ let h=`<button class="back" onclick="closeAct()">← Volver</button><div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="ic" style="background:${col}22">${ic}</div><div><h1 style="font-size:20px">${p.label}</h1><div style="color:var(--mut)">${fD(k+' 00:00')}${p.km?' · '+p.km+' km':''} · Semana ${wk.n} · ${macro(k)}${wkTag(wk)}</div></div></div>`;
  h+=`<div class="card"><h2>Qué hacer</h2>${S.map((s,i)=>`<div style="display:flex;gap:12px;padding:9px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:120px;color:${col}">${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
  if(p.t==='r'&&p.label.includes('Zara'))h+=`<div class="card" style="margin-top:12px"><h2>Km a km (objetivo 55:53 · cotas oficiales: salida 718 m, meta 574 m)</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Km</th><th>Ritmo</th><th>Acumulado</th><th style="text-align:left">Tramo</th></tr></thead><tbody>${TX.zara_km.map((z,i)=>`<tr><td>${i+1}</td><td>${z[0]}</td><td>${z[1]}</td><td style="text-align:left;white-space:normal">${z[2]}</td></tr>`).join('')}</tbody></table></div></div>`;
  const nd=nutDay(k,p);if(nd)h+=`<div class="card" style="margin-top:12px;border-left:4px solid ${nd.col}"><h2>Alimentación</h2>Día <b>${nd.name.toLowerCase()}</b> · ${nd.kcal} kcal · carbohidratos ${nd.hc} · proteína ~140 g${nd.why?` <span class="sm">(sin déficit: ${nd.why})</span>`:''}</div>`;
@@ -716,11 +716,11 @@ function openSession(k){
 
 /* ---------- calendario mensual ---------- */
 function dayPlan(){
- const M={},races={};PL.races.forEach(r=>races[r[0]]=r);
- PL.weeks.forEach(w=>{const [n,s,ph,km,lg,key,hill,race]=w,d0=new Date(s+'T00:00');
+ const M={},races={};PL.races.forEach(r=>races[r.fecha]=r);
+ PL.weeks.forEach(w=>{const {n,lunes:s,fase:ph,km,larga:lg,clave:key,cuestas:hill,carrera:race}=w,d0=new Date(s+'T00:00');
   const day=i=>{const x=new Date(d0);x.setDate(x.getDate()+i);return iso(x)};
   // Semana tipo: Lun funcional · Mar rodaje · Mié calidad · Jue descanso · Vie Pilates · Sáb larga (o cycling) · Dom libre (o carrera)
-  const rc=races[day(6)]||null,rkm=rc?parseFloat(rc[2].replace(',','.'))||0:0,bike=[1,4,8,20].includes(n);
+  const rc=races[day(6)]||null,rkm=rc?parseFloat(rc.distancia.replace(',','.'))||0:0,bike=[1,4,8,20].includes(n);
   const rest=Math.max(0,km-(rc?rkm+3:lg)),a=Math.round(rest*.45),b=Math.round(rest)-a;
   const set=(i,o)=>{M[day(i)]={...o,w:n}};
   // Funcional: 2 clases fuertes por semana (lunes completo, jueves fuerza). Suave en carrera/descarga; nada tras carrera
@@ -733,7 +733,7 @@ function dayPlan(){
   set(4,{t:'px',label:'Pilates',km:0});
   set(5,rc?{t:'e',label:'Activación: rodaje corto + rectas',km:3}:bike?{t:'bk',label:'DIF, Pilates o cycling suave',km:0}:lg?{t:'l',label:'Tirada larga',km:lg}:{t:'rest',label:'Descanso'});
   // Domingo: carrera, descanso total en semanas de más carga, o actividad libre suave
-  set(6,rc?{t:'r',label:rc[1],km:rkm}:[9,10,11,14,16,17].includes(n)?{t:'rest',label:'Descanso total (semana de carga)'}:{t:'x',label:'Libre: senderismo, bici o descanso',km:0});
+  set(6,rc?{t:'r',label:rc.nombre,km:rkm}:[9,10,11,14,16,17].includes(n)?{t:'rest',label:'Descanso total (semana de carga)'}:{t:'x',label:'Libre: senderismo, bici o descanso',km:0});
  });
  // Sesiones concretas por fecha (plan.json → dias). Van después de la semana tipo para sustituirla; «nota» no se muestra
  Object.entries(PL.dias||{}).forEach(([k,v])=>{const {nota,...d}=v;M[k]=d});

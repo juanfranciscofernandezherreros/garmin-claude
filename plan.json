@@ -1,264 +1,264 @@
 {
- "_info": "Plan de entrenamiento (spec 0006). Lo lee build_dashboard.py. semanas: [nº, lunes, fase, km, tirada larga, sesión clave, cuestas/fuerza, carrera]. carreras: [fecha, nombre, distancia, provisional 1/0]. detalle: pasos de la sesión de calidad por nº de semana. dias: sesión concreta de una fecha, que sustituye a la de la semana tipo; «nota» no se muestra. textos: lo que dice cada sesión (spec 0013): fuerza_casa y gimnasio (rutinas A/B/L) como [ejercicio, series], carreras (estrategia por nombre de carrera), zara_km ([ritmo, acumulado, tramo]) y sesiones (bloques fijos por nombre; el código decide cuál toca cada día).",
+ "_info": "Plan de entrenamiento (spec 0006). Lo lee build_dashboard.py. semanas: objetos {n, lunes, fase, km, larga (tirada larga en km), clave (sesión clave), cuestas (cuestas/fuerza), carrera} (spec 0014). carreras: objetos {fecha, nombre, distancia, provisional 1/0}. detalle: pasos de la sesión de calidad por nº de semana. dias: sesión concreta de una fecha, que sustituye a la de la semana tipo; «nota» no se muestra. textos: lo que dice cada sesión (spec 0013): fuerza_casa y gimnasio (rutinas A/B/L) como [ejercicio, series], carreras (estrategia por nombre de carrera), zara_km ([ritmo, acumulado, tramo]) y sesiones (bloques fijos por nombre; el código decide cuál toca cada día).",
  "carreras": [
-  [
-   "2026-11-22",
-   "Zara Athleticz Speed Run",
-   "10K",
-   0
-  ],
-  [
-   "2026-12-13",
-   "10K Alcobendas",
-   "10K",
-   0
-  ],
-  [
-   "2027-02-14",
-   "Carrera de la Primavera",
-   "16K",
-   1
-  ],
-  [
-   "2027-03-07",
-   "MiniTragamillas Collado Villalba",
-   "10,5K",
-   0
-  ],
-  [
-   "2027-04-04",
-   "Media Maratón de Madrid",
-   "21,1K",
-   0
-  ],
-  [
-   "2027-04-18",
-   "Marcha contra el Cáncer",
-   "10K",
-   1
-  ]
+  {
+   "fecha": "2026-11-22",
+   "nombre": "Zara Athleticz Speed Run",
+   "distancia": "10K",
+   "provisional": 0
+  },
+  {
+   "fecha": "2026-12-13",
+   "nombre": "10K Alcobendas",
+   "distancia": "10K",
+   "provisional": 0
+  },
+  {
+   "fecha": "2027-02-14",
+   "nombre": "Carrera de la Primavera",
+   "distancia": "16K",
+   "provisional": 1
+  },
+  {
+   "fecha": "2027-03-07",
+   "nombre": "MiniTragamillas Collado Villalba",
+   "distancia": "10,5K",
+   "provisional": 0
+  },
+  {
+   "fecha": "2027-04-04",
+   "nombre": "Media Maratón de Madrid",
+   "distancia": "21,1K",
+   "provisional": 0
+  },
+  {
+   "fecha": "2027-04-18",
+   "nombre": "Marcha contra el Cáncer",
+   "distancia": "10K",
+   "provisional": 1
+  }
  ],
  "semanas": [
-  [
-   0,
-   "2026-11-16",
-   "Puesta a punto",
-   24,
-   0,
-   "Mié: 5x(300+800)",
-   "Sin cuestas ni bajadas nuevas",
-   "Zara 10K (dom 22)"
-  ],
-  [
-   1,
-   "2026-11-23",
-   "Recuperación",
-   22,
-   8,
-   "Mié: 5x1000 m progresivo",
-   "Piernas cargadas por la bajada: sin fuerza dura",
-   ""
-  ],
-  [
-   2,
-   "2026-11-30",
-   "Afinado",
-   30,
-   12,
-   "Mié: 10x400 m",
-   "Mar: 4x20 s bajada suave (3-4 %). Fuerza excéntrica: step-downs 3x8",
-   ""
-  ],
-  [
-   3,
-   "2026-12-07",
-   "Afinado",
-   22,
-   0,
-   "Mié: 5x300 m",
-   "Sin cuestas (semana de carrera)",
-   "Alcobendas 10K (dom 13)"
-  ],
-  [
-   4,
-   "2026-12-14",
-   "Recuperación",
-   24,
-   12,
-   "Mié: 6x200 m relajados",
-   "Fuerza: vuelta suave",
-   ""
-  ],
-  [
-   5,
-   "2026-12-21",
-   "Base",
-   30,
-   13,
-   "Mié: 8x400 m",
-   "Mar: 6x10 s sprint en cuesta al final del rodaje. Larga rolling (+100 m)",
-   ""
-  ],
-  [
-   6,
-   "2026-12-28",
-   "Base",
-   33,
-   15,
-   "Mié: 6x600 m",
-   "Mar: 8x10 s sprint en cuesta + 4x20 s bajada. Larga rolling (+120 m)",
-   ""
-  ],
-  [
-   7,
-   "2027-01-04",
-   "Base",
-   35,
-   16,
-   "Mié: 5x1000 m",
-   "Mar: 6x30 s bajada. Larga rolling (+130 m)",
-   ""
-  ],
-  [
-   8,
-   "2027-01-11",
-   "Descarga",
-   28,
-   12,
-   "Mié: 6x300 m",
-   "Fuerza: menos carga",
-   ""
-  ],
-  [
-   9,
-   "2027-01-18",
-   "Específica",
-   37,
-   17,
-   "Mié: 4x1200 m",
-   "Mar: 8x10 s sprint en cuesta. Larga con bajada controlada (+140 m)",
-   ""
-  ],
-  [
-   10,
-   "2027-01-25",
-   "Específica",
-   39,
-   18,
-   "Mié: 10x400 m",
-   "Mar: 6x30 s bajada. Larga rolling (+150 m)",
-   ""
-  ],
-  [
-   11,
-   "2027-02-01",
-   "Específica",
-   40,
-   19,
-   "Mié: 6x800 m",
-   "Larga con 6 km a ritmo de media",
-   ""
-  ],
-  [
-   12,
-   "2027-02-08",
-   "Carrera",
-   34,
-   0,
-   "Mié: 5x400 m relajados",
-   "Sin bajadas nuevas hasta la carrera; 16K a ~6:25 /km",
-   "16K Primavera (dom 14, prov.)"
-  ],
-  [
-   13,
-   "2027-02-15",
-   "Recuperación",
-   34,
-   15,
-   "Mié: 8x500 m",
-   "Fuerza excéntrica suave. Larga con 4 km a ritmo de media",
-   ""
-  ],
-  [
-   14,
-   "2027-02-22",
-   "Específica",
-   42,
-   20,
-   "Mié: 3x2000 m",
-   "PICO: larga con 10 km a ritmo de media (+150 m)",
-   ""
-  ],
-  [
-   15,
-   "2027-03-01",
-   "Descarga",
-   32,
-   0,
-   "Mié: 6x300 m",
-   "Sin bajadas fuertes antes de la carrera",
-   "MiniTragamillas 10,5K (dom 7)"
-  ],
-  [
-   16,
-   "2027-03-08",
-   "Específica",
-   40,
-   18,
-   "Mié: 6x1000 m",
-   "Larga con 8 km a ritmo de media",
-   ""
-  ],
-  [
-   17,
-   "2027-03-15",
-   "Específica",
-   36,
-   16,
-   "Mié: 8x600 m",
-   "Última fuerza completa. Larga con 6 km a ritmo de media",
-   ""
-  ],
-  [
-   18,
-   "2027-03-22",
-   "Puesta a punto",
-   28,
-   12,
-   "Mié: 5x400 m",
-   "Sin cuestas. Fuerza ligera",
-   ""
-  ],
-  [
-   19,
-   "2027-03-29",
-   "Carrera",
-   30,
-   0,
-   "Mié: 4x400 m",
-   "Nada nuevo",
-   "MEDIA MARATÓN MADRID (dom 4/4)"
-  ],
-  [
-   20,
-   "2027-04-05",
-   "Recuperación",
-   10,
-   0,
-   "Rodaje suave (sin series)",
-   "Descanso muscular",
-   ""
-  ],
-  [
-   21,
-   "2027-04-12",
-   "Recuperación",
-   20,
-   0,
-   "Mié: 6x200 m relajados",
-   "Sin cuestas",
-   "Marcha contra el Cáncer (18/19, prov.)"
-  ]
+  {
+   "n": 0,
+   "lunes": "2026-11-16",
+   "fase": "Puesta a punto",
+   "km": 24,
+   "larga": 0,
+   "clave": "Mié: 5x(300+800)",
+   "cuestas": "Sin cuestas ni bajadas nuevas",
+   "carrera": "Zara 10K (dom 22)"
+  },
+  {
+   "n": 1,
+   "lunes": "2026-11-23",
+   "fase": "Recuperación",
+   "km": 22,
+   "larga": 8,
+   "clave": "Mié: 5x1000 m progresivo",
+   "cuestas": "Piernas cargadas por la bajada: sin fuerza dura",
+   "carrera": ""
+  },
+  {
+   "n": 2,
+   "lunes": "2026-11-30",
+   "fase": "Afinado",
+   "km": 30,
+   "larga": 12,
+   "clave": "Mié: 10x400 m",
+   "cuestas": "Mar: 4x20 s bajada suave (3-4 %). Fuerza excéntrica: step-downs 3x8",
+   "carrera": ""
+  },
+  {
+   "n": 3,
+   "lunes": "2026-12-07",
+   "fase": "Afinado",
+   "km": 22,
+   "larga": 0,
+   "clave": "Mié: 5x300 m",
+   "cuestas": "Sin cuestas (semana de carrera)",
+   "carrera": "Alcobendas 10K (dom 13)"
+  },
+  {
+   "n": 4,
+   "lunes": "2026-12-14",
+   "fase": "Recuperación",
+   "km": 24,
+   "larga": 12,
+   "clave": "Mié: 6x200 m relajados",
+   "cuestas": "Fuerza: vuelta suave",
+   "carrera": ""
+  },
+  {
+   "n": 5,
+   "lunes": "2026-12-21",
+   "fase": "Base",
+   "km": 30,
+   "larga": 13,
+   "clave": "Mié: 8x400 m",
+   "cuestas": "Mar: 6x10 s sprint en cuesta al final del rodaje. Larga rolling (+100 m)",
+   "carrera": ""
+  },
+  {
+   "n": 6,
+   "lunes": "2026-12-28",
+   "fase": "Base",
+   "km": 33,
+   "larga": 15,
+   "clave": "Mié: 6x600 m",
+   "cuestas": "Mar: 8x10 s sprint en cuesta + 4x20 s bajada. Larga rolling (+120 m)",
+   "carrera": ""
+  },
+  {
+   "n": 7,
+   "lunes": "2027-01-04",
+   "fase": "Base",
+   "km": 35,
+   "larga": 16,
+   "clave": "Mié: 5x1000 m",
+   "cuestas": "Mar: 6x30 s bajada. Larga rolling (+130 m)",
+   "carrera": ""
+  },
+  {
+   "n": 8,
+   "lunes": "2027-01-11",
+   "fase": "Descarga",
+   "km": 28,
+   "larga": 12,
+   "clave": "Mié: 6x300 m",
+   "cuestas": "Fuerza: menos carga",
+   "carrera": ""
+  },
+  {
+   "n": 9,
+   "lunes": "2027-01-18",
+   "fase": "Específica",
+   "km": 37,
+   "larga": 17,
+   "clave": "Mié: 4x1200 m",
+   "cuestas": "Mar: 8x10 s sprint en cuesta. Larga con bajada controlada (+140 m)",
+   "carrera": ""
+  },
+  {
+   "n": 10,
+   "lunes": "2027-01-25",
+   "fase": "Específica",
+   "km": 39,
+   "larga": 18,
+   "clave": "Mié: 10x400 m",
+   "cuestas": "Mar: 6x30 s bajada. Larga rolling (+150 m)",
+   "carrera": ""
+  },
+  {
+   "n": 11,
+   "lunes": "2027-02-01",
+   "fase": "Específica",
+   "km": 40,
+   "larga": 19,
+   "clave": "Mié: 6x800 m",
+   "cuestas": "Larga con 6 km a ritmo de media",
+   "carrera": ""
+  },
+  {
+   "n": 12,
+   "lunes": "2027-02-08",
+   "fase": "Carrera",
+   "km": 34,
+   "larga": 0,
+   "clave": "Mié: 5x400 m relajados",
+   "cuestas": "Sin bajadas nuevas hasta la carrera; 16K a ~6:25 /km",
+   "carrera": "16K Primavera (dom 14, prov.)"
+  },
+  {
+   "n": 13,
+   "lunes": "2027-02-15",
+   "fase": "Recuperación",
+   "km": 34,
+   "larga": 15,
+   "clave": "Mié: 8x500 m",
+   "cuestas": "Fuerza excéntrica suave. Larga con 4 km a ritmo de media",
+   "carrera": ""
+  },
+  {
+   "n": 14,
+   "lunes": "2027-02-22",
+   "fase": "Específica",
+   "km": 42,
+   "larga": 20,
+   "clave": "Mié: 3x2000 m",
+   "cuestas": "PICO: larga con 10 km a ritmo de media (+150 m)",
+   "carrera": ""
+  },
+  {
+   "n": 15,
+   "lunes": "2027-03-01",
+   "fase": "Descarga",
+   "km": 32,
+   "larga": 0,
+   "clave": "Mié: 6x300 m",
+   "cuestas": "Sin bajadas fuertes antes de la carrera",
+   "carrera": "MiniTragamillas 10,5K (dom 7)"
+  },
+  {
+   "n": 16,
+   "lunes": "2027-03-08",
+   "fase": "Específica",
+   "km": 40,
+   "larga": 18,
+   "clave": "Mié: 6x1000 m",
+   "cuestas": "Larga con 8 km a ritmo de media",
+   "carrera": ""
+  },
+  {
+   "n": 17,
+   "lunes": "2027-03-15",
+   "fase": "Específica",
+   "km": 36,
+   "larga": 16,
+   "clave": "Mié: 8x600 m",
+   "cuestas": "Última fuerza completa. Larga con 6 km a ritmo de media",
+   "carrera": ""
+  },
+  {
+   "n": 18,
+   "lunes": "2027-03-22",
+   "fase": "Puesta a punto",
+   "km": 28,
+   "larga": 12,
+   "clave": "Mié: 5x400 m",
+   "cuestas": "Sin cuestas. Fuerza ligera",
+   "carrera": ""
+  },
+  {
+   "n": 19,
+   "lunes": "2027-03-29",
+   "fase": "Carrera",
+   "km": 30,
+   "larga": 0,
+   "clave": "Mié: 4x400 m",
+   "cuestas": "Nada nuevo",
+   "carrera": "MEDIA MARATÓN MADRID (dom 4/4)"
+  },
+  {
+   "n": 20,
+   "lunes": "2027-04-05",
+   "fase": "Recuperación",
+   "km": 10,
+   "larga": 0,
+   "clave": "Rodaje suave (sin series)",
+   "cuestas": "Descanso muscular",
+   "carrera": ""
+  },
+  {
+   "n": 21,
+   "lunes": "2027-04-12",
+   "fase": "Recuperación",
+   "km": 20,
+   "larga": 0,
+   "clave": "Mié: 6x200 m relajados",
+   "cuestas": "Sin cuestas",
+   "carrera": "Marcha contra el Cáncer (18/19, prov.)"
+  }
  ],
  "detalle": {
   "0": [

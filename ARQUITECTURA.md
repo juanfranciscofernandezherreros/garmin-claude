@@ -220,8 +220,8 @@ El script sigue este orden:
 
 | Lista | Posiciones |
 |---|---|
-| `PL.weeks` | 0 nº semana · 1 lunes · 2 fase · 3 km · 4 tirada larga · 5 sesión clave · 6 cuestas/fuerza · 7 carrera |
-| `PL.races` | 0 fecha · 1 nombre · 2 distancia (texto, p. ej. `"10,5K"`) · 3 provisional (1/0) |
+| `PL.weeks` | Objeto (spec 0014): `n` nº de semana · `lunes` · `fase` · `km` · `larga` tirada larga en km · `clave` sesión clave · `cuestas` cuestas/fuerza · `carrera` |
+| `PL.races` | Objeto (spec 0014): `fecha` · `nombre` · `distancia` (texto, p. ej. `"10,5K"`) · `provisional` (1/0) |
 | `PL.pred` | 0 fecha · 1 5K · 2 10K · 3 media · 4 maratón (segundos) |
 | `PL.lt` | 0 fecha · 1 m/s · 2 FC · 3 W |
 | `PL.coach` | `vol`, `date`, `verdict`, `msg`, `good`, `watch`, `info`, `actions`, `kpi`, `days_since_run` |
@@ -283,8 +283,8 @@ Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin t
 
 | Sección | Qué es | Dentro del programa |
 |---|---|---|
-| `carreras` | Carreras. Ej.: `["2027-04-04", "Media Maratón de Madrid", "21,1K", 0]`. | `PLAN["races"]` / `PL.races` |
-| `semanas` | Una fila por semana, desde el lunes 16/11/2026 hasta la semana de la media. Campos en §4.1. | `PLAN["weeks"]` / `PL.weeks` |
+| `carreras` | Carreras, como objetos (spec 0014). Ej.: `{"fecha": "2027-04-04", "nombre": "Media Maratón de Madrid", "distancia": "21,1K", "provisional": 0}`. | `PLAN["races"]` / `PL.races` |
+| `semanas` | Un objeto por semana (spec 0014), desde el lunes 16/11/2026 hasta la semana de la media. Campos en §4.1. | `PLAN["weeks"]` / `PL.weeks` |
 | `detalle` | Por número de semana, pasos `[paso, texto]` de la sesión de calidad (calentamiento, series, ritmos, enfriamiento, «Ojo», «Garmin»). Las claves se guardan como texto y se convierten a número al cargar, porque `coach.py` las busca por número. | `PLAN["detail"]` / `PL.detail` |
 | `dias` | Sesión concreta de una fecha (`t`, `label`, `km`, `w`, `st`, `fv`), que sustituye a la de la semana tipo. `nota` es un comentario interno que no llega al calendario. | `PL.dias` |
 | `textos` | Lo que dice cada sesión (spec 0013): `fuerza_casa` y `gimnasio` (`A`, `B`, `L`) como `[ejercicio, series]`; `carreras` (estrategia por nombre); `zara_km` (`[ritmo, acumulado, tramo]`); `sesiones` (17 bloques fijos de la ficha «Qué hacer», por nombre). | `PL.textos` → en el JS, `TX` y `TS` (= `TX.sesiones`) |
@@ -293,13 +293,13 @@ Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin t
 
 | Sección | Errores (paran la generación) |
 |---|---|
-| `carreras` | 4 campos; fecha válida; nombre no vacío; distancia en texto; provisional 0/1. |
-| `semanas` | 8 campos con su tipo; números consecutivos desde 0 (comparados con la semana anterior, para que un hueco se informe una vez); lunes que cae en lunes y a 7 días del anterior. |
+| `carreras` | Objeto (una lista en el formato antiguo da error); `fecha` válida; `nombre` no vacío; `distancia` en texto; `provisional` 0/1. |
+| `semanas` | Objeto con los 8 campos y su tipo (una lista en el formato antiguo da error, sin arrastrarlo a las semanas siguientes); números consecutivos desde 0 (comparados con la semana anterior, para que un hueco se informe una vez); lunes que cae en lunes y a 7 días del anterior. |
 | `detalle` | Clave de una semana existente; pasos `[texto, texto]`. |
 | `dias` | Fecha válida; `t` en las claves de `COL`; `label` no vacío; `km` número; `w` semana existente; `st` pasos `[texto, texto]`; `fv` en `VARIANTES_FV`; `nota` texto. |
 | `textos` | Las cinco partes presentes; pasos `[texto, texto]`; rutinas `A`, `B` y `L`; `zara_km` de tres textos; **cada `TS.nombre` que usa el código existe en `sesiones`** (se leen de `build_dashboard.py` con una expresión regular, como `COL`). |
 
-**Avisos** (no paran): campo desconocido en `dias` y fecha fuera del rango de las semanas.
+**Avisos** (no paran): campo desconocido en `dias`, `semanas` o `carreras`, y fecha fuera del rango de las semanas.
 
 ### 6.2 Semana tipo (`dayPlan()` en el front)
 
@@ -486,7 +486,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y ap
 
 ## 10. Puntos frágiles y deuda técnica
 
-1. **Índices posicionales** en `PL.weeks`, `PL.races`, `PL.pred`, `PL.lt`, `PL.vo2` y `weight.series`. Ver §4.1. `PL.health` y `PL.stats` ya son objetos con nombre (spec 0007).
+1. **Índices posicionales** en `PL.pred`, `PL.lt`, `PL.vo2` y `weight.series` (backlog 0007/B2). Ver §4.1. `PL.health` y `PL.stats` (spec 0007) y `PL.weeks` y `PL.races` (spec 0014) ya son objetos con nombre.
 2. **Parte del plan sigue en el código.** Los datos están en `plan.json`, pero la semana tipo (`dayPlan()`) y los textos de sesión con datos dentro (rodaje, tirada larga…) siguen en `steps()` de `build_dashboard.py` (backlog 0013/B1). Los fijos ya están en `plan.json → textos` (spec 0013). `plan.json` se valida en formato (spec 0010), pero no en contenido: un ritmo o un nombre de sesión equivocados no se detectan.
 3. **Duplicación:** `plan.json → textos` y `steps()` tienen los textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.

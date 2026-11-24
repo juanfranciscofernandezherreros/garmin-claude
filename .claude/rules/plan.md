@@ -10,8 +10,8 @@ Los **datos** del plan viven en `plan.json` (spec 0006). La **semana tipo** (qu�
 
 | Sección de `plan.json` | Qué es | Formato |
 |---|---|---|
-| `carreras` | Carreras del plan | `["AAAA-MM-DD", nombre, distancia, provisional 1/0]` |
-| `semanas` | Una fila por semana | `[nº, lunes, fase, km, tirada larga, sesión clave, cuestas/fuerza, carrera]` |
+| `carreras` | Carreras del plan | `{"fecha": "AAAA-MM-DD", "nombre", "distancia", "provisional": 1/0}` |
+| `semanas` | Una por semana | `{"n", "lunes", "fase", "km", "larga" (tirada larga, km), "clave" (sesión clave), "cuestas" (cuestas/fuerza), "carrera"}` |
 | `detalle` | Pasos de la sesión de calidad de cada semana | `"nº": [[paso, texto], ...]` |
 | `dias` | Sesión concreta de una fecha; sustituye a la de la semana tipo | `"AAAA-MM-DD": {nota?, t, label, km, w, st?, fv?}` |
 | `textos` | Lo que dice cada sesión (spec 0013): rutinas de fuerza y gimnasio, estrategia de cada carrera, km a km de Zara y bloques fijos de la ficha «Qué hacer» | `fuerza_casa`/`gimnasio.A·B·L`: `[[ejercicio, series], …]` · `carreras`: `{nombre: [[título, texto], …]}` · `zara_km`: `[[ritmo, acumulado, tramo], …]` · `sesiones`: `{nombre: [[título, texto], …]}` |
@@ -39,7 +39,9 @@ Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no 
 ## Índices posicionales
 
 - `PL.health` y `PL.stats` son objetos con nombre (`h.bb_despertar`, `s.kcal`; spec 0007). No vuelvas a leerlos por posición. Los nombres están en `ARQUITECTURA.md` §4.1.
-- `semanas` y `carreras` se leen por posición. Si cambias su forma, actualiza la tabla de `ARQUITECTURA.md` §4.1 **y** todas las lecturas en el código (`build_dashboard.py` y `coach.py`). Búscalas con `Grep`.
+- `semanas` y `carreras` son objetos con nombre (spec 0014): en el JS `w.lunes`, `r.fecha`; en `coach.py` `w["km"]`, `r["nombre"]`. No vuelvas a escribirlas como listas: `comprobar.py plan` lo rechaza. Si añades un campo, añádelo también a `comprobar.py` (si no, da aviso de campo desconocido) y a `ARQUITECTURA.md` §4.1.
+- Ojo con desestructurar un objeto como si fuera una lista: en Python, `a, b = semana` coge los **nombres** de los campos sin dar error. Usa siempre la clave.
+- Siguen por posición `PL.pred`, `PL.lt`, `PL.vo2` y `weight.series` (backlog 0007/B2).
 
 ## Fechas fijas
 

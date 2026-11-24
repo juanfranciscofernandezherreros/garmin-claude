@@ -1,9 +1,11 @@
-# NNNN — Título corto del cambio
+# NNNN — Título corto del cambio (SDD)
 
 - **Estado:** borrador
 - **Fecha:** AAAA-MM-DD
 - **Tipo:** funcionalidad | corrección | refactor | documentación | datos
 - **Afecta a:** ficheros o pantallas concretas
+- **Backlog:** [backlog.md](backlog.md)
+- **Tareas:** [tareas.md](tareas.md)
 
 ## Problema o necesidad
 
@@ -23,7 +25,7 @@ Qué debe ocurrir al terminar, en lenguaje de usuario.
 
 ## Criterios de aceptación
 
-Cada criterio debe poder comprobarse. Marca el resultado al verificar.
+Cada criterio debe poder comprobarse. Se marcan al verificar.
 
 - [ ] CA1 — …
 - [ ] CA2 — …

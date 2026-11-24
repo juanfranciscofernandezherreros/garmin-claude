@@ -1,17 +1,28 @@
 # Especificaciones (SDD)
 
-Cada cambio del proyecto empieza por una especificación. Sin spec aprobada no se escribe código.
+Cada cambio del proyecto es una carpeta en `specs/` con tres ficheros:
+
+```
+specs/NNNN-nombre-corto/
+├── spec.md      SDD: problema, objetivo, alcance, criterios, diseño y verificación
+├── backlog.md   pendientes que surgen fuera del alcance
+└── tareas.md    plan de tareas con su estado
+```
+
+La plantilla está en [_plantilla/](_plantilla/). Sin spec aprobada no se escribe código.
 
 ## Flujo
 
-1. **Spec:** crear `specs/NNNN-nombre-corto.md` a partir de [_plantilla.md](_plantilla.md). `NNNN` es el siguiente número libre (0001, 0002…).
-2. **Aprobación:** el usuario revisa la spec. Solo se implementa cuando dice que sí. Si pide cambios, se actualiza la spec primero.
-3. **Implementación:** se cambia el código siguiendo la spec. Si durante el trabajo aparece algo que la spec no contempla, se para, se actualiza la spec y se vuelve a pedir aprobación.
-4. **Verificación:** se comprueba cada criterio de aceptación de la spec. Los que no se puedan comprobar se dicen explícitamente.
-5. **Registro:** entrada en [CHANGELOG.md](../CHANGELOG.md) y actualización de `ARQUITECTURA.md` y README si aplica.
-6. **Cierre:** la spec cambia su estado a `cerrada` con la fecha.
+1. **Spec:** copiar `_plantilla/` a `specs/NNNN-nombre-corto/` (`NNNN` es el siguiente número libre) y rellenar `spec.md`.
+2. **Aprobación:** el usuario revisa `spec.md`. Solo se implementa cuando dice que sí. Si pide cambios, se actualiza primero.
+3. **Plan de tareas:** desglosar la spec en `tareas.md`, cada tarea ligada a sus criterios. Se revisa junto con la spec.
+4. **Implementación:** tarea a tarea, marcando su estado. Si aparece algo que la spec no contempla, se para, se actualiza `spec.md` y se vuelve a pedir aprobación.
+5. **Backlog:** lo que surge fuera de alcance va a `backlog.md`, no al código.
+6. **Verificación:** se comprueba cada criterio de `spec.md`. Lo que no se pueda comprobar se dice explícitamente.
+7. **Registro:** entrada en [CHANGELOG.md](../CHANGELOG.md), actualización de `ARQUITECTURA.md` y del README si aplica.
+8. **Cierre:** `spec.md` pasa a `cerrada`, las tareas quedan `hecha` o justificadas, y el backlog queda clasificado.
 
-## Estados de una spec
+## Estados de la spec
 
 | Estado | Significado |
 |---|---|
@@ -19,11 +30,12 @@ Cada cambio del proyecto empieza por una especificación. Sin spec aprobada no s
 | `aprobada` | El usuario la ha aceptado. Se puede implementar. |
 | `en curso` | Implementación en marcha. |
 | `cerrada` | Implementada, verificada y registrada. |
-| `descartada` | No se hace. Se deja el fichero con el motivo. |
+| `descartada` | No se hace. Se deja la carpeta con el motivo. |
 
 ## Reglas
 
-- Una spec describe **qué** y **por qué**, con criterios de aceptación comprobables. El «cómo» va en la sección de diseño, en pocas líneas.
-- Los cambios pequeños (una errata, un texto) también llevan spec, pero corta.
-- Las specs no se borran nunca. Si cambian, se marca la nueva como sustituta.
-- No incluir en specs ni en el changelog datos personales concretos (peso, resultados con nombre, datos de salud).
+- `spec.md` describe **qué** y **por qué**, con criterios comprobables. El «cómo» va en su sección de diseño, en pocas líneas.
+- Cada tarea de `tareas.md` cubre al menos un criterio. Ninguna se marca `hecha` sin verificarla.
+- Las specs no se borran nunca. Si quedan obsoletas, se marcan `descartada` o se sustituyen por otra spec que lo indique.
+- Los cambios pequeños también llevan las tres partes, pero cortas.
+- Ni las specs, ni los backlogs, ni el changelog contienen datos personales concretos (peso, resultados con nombre, datos de salud).

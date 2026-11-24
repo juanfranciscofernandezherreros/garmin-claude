@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Cada spec tiene SDD, backlog y plan de tareas (sin spec: cambio del propio proceso)
+- **Qué:** cada spec pasa a ser una carpeta con `spec.md`, `backlog.md` y `tareas.md`. Se sustituye la plantilla suelta por `specs/_plantilla/`.
+- **Por qué:** el usuario quiere que cada cambio tenga su SDD, su backlog y su plan de tareas.
+- **Ficheros:** `specs/README.md`, `specs/_plantilla/` (nuevo), `specs/_plantilla.md` (eliminado), `.claude/skills/cambio-sdd/SKILL.md`, `CLAUDE.md`, `ARQUITECTURA.md`.
+- **Verificación:** revisión de los ficheros y de los enlaces entre ellos.
+- **Commit:** pendiente de subir en el mismo commit que esta entrada.
+
 ## 2026-11-24 — Todo el proceso manual: se elimina la tarea programada (sin spec, anterior al SDD)
 - **Qué:** se elimina la tarea `GarminDailySync` (07:00). Se quitan las referencias en documentación, skills y en un texto del pie del dashboard.
 - **Por qué:** el usuario quiere ejecutar todo a mano.

@@ -49,10 +49,13 @@ Si el usuario dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinnin
 
 Todo cambio del proyecto (código, plan, interfaz, documentación o configuración) sigue el proceso de [specs/README.md](specs/README.md):
 
-1. **Spec primero:** `specs/NNNN-nombre.md` a partir de `specs/_plantilla.md`, con criterios de aceptación comprobables.
-2. **Aprobación del usuario.** Sin su sí, no se implementa. Si durante el trabajo aparece algo nuevo, se vuelve a la spec.
-3. **Implementación y verificación** de cada criterio.
-4. **Registro:** entrada en `CHANGELOG.md` y actualización de `ARQUITECTURA.md` (y del README si cambia el uso).
+1. **Carpeta de spec primero:** `specs/NNNN-nombre/` con tres ficheros, a partir de `specs/_plantilla/`:
+   - `spec.md`: el SDD, con criterios de aceptación comprobables.
+   - `backlog.md`: pendientes que quedan fuera de alcance.
+   - `tareas.md`: plan de tareas, cada una ligada a sus criterios.
+2. **Aprobación del usuario** de `spec.md` y del plan. Sin su sí, no se implementa. Si durante el trabajo aparece algo nuevo, se vuelve a la spec.
+3. **Implementación tarea a tarea y verificación** de cada criterio.
+4. **Registro:** entrada en `CHANGELOG.md`, backlog clasificado, y actualización de `ARQUITECTURA.md` (y del README si cambia el uso).
 
 El skill `cambio-sdd` lleva el proceso paso a paso. Las únicas excepciones son las erratas de una línea y los cambios de plan dictados en el chat (cubiertos por `cambiar-plan`); aun así se registran con «sin spec».
 

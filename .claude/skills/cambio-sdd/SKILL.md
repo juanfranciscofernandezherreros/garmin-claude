@@ -1,21 +1,19 @@
 ---
 name: cambio-sdd
-description: Guía cualquier cambio del proyecto con especificación previa (SDD): escribe la spec, espera la aprobación, implementa, verifica y registra en CHANGELOG.md. Úsalo siempre que el usuario pida añadir, cambiar, arreglar o quitar algo del código, del plan, de la interfaz o de la documentación.
+description: Guía cualquier cambio del proyecto con SDD completo: crea la carpeta de spec (spec.md, backlog.md y tareas.md), espera la aprobación, implementa tarea a tarea, verifica y registra en CHANGELOG.md. Úsalo siempre que el usuario pida añadir, cambiar, arreglar o quitar algo del código, del plan, de la interfaz o de la documentación.
 ---
 
 # Cambio con SDD
 
 ## Regla
 
-Ningún cambio se implementa sin spec aprobada. Y ningún cambio queda sin registro. La referencia del proceso está en [specs/README.md](../../../specs/README.md).
+Ningún cambio se implementa sin spec aprobada. Cada spec es una carpeta con `spec.md`, `backlog.md` y `tareas.md`. Y ningún cambio queda sin registro. El proceso completo está en [specs/README.md](../../../specs/README.md).
 
 ## Excepciones
 
-Solo se salta la spec en dos casos, y se dice explícitamente en el registro:
-- El usuario pide algo puntual que ya sabe que quiere, por ejemplo cambiar una sesión del plan que dictó en el chat (eso lo cubre `cambiar-plan`, que sí registra).
-- Una corrección de una errata de una sola línea.
-
-Aun así, se registra en `CHANGELOG.md` con «sin spec» y el motivo.
+Solo se salta la spec en dos casos, y se registra como «sin spec» con el motivo:
+- Una errata de una sola línea.
+- Un cambio de plan dictado en el chat, que lo cubre `cambiar-plan`.
 
 ## Pasos
 
@@ -23,45 +21,44 @@ Aun así, se registra en `CHANGELOG.md` con «sin spec» y el motivo.
 
 Lee lo que pide el usuario y, si hace falta, mira el código afectado. Si no está claro qué quiere, pregunta antes de escribir la spec.
 
-### 2. Escribir la spec
+### 2. Crear la carpeta de la spec
 
 1. Busca el siguiente número libre en `specs/` (`0001`, `0002`…).
-2. Copia [specs/_plantilla.md](../../../specs/_plantilla.md) a `specs/NNNN-nombre-corto.md`.
-3. Rellena problema, objetivo, alcance, criterios de aceptación (comprobables), diseño, riesgos y verificación.
-4. Deja el estado en `borrador`.
+2. Copia `specs/_plantilla/` a `specs/NNNN-nombre-corto/`.
+3. Rellena `spec.md`: problema, objetivo, alcance, criterios de aceptación comprobables, diseño, riesgos y verificación. Estado `borrador`.
+4. Deja `backlog.md` con lo que ya sepas que queda fuera de alcance (puede estar vacío).
+5. Desglosa `tareas.md`: cada tarea ligada a sus criterios.
 
 ### 3. Pedir aprobación
 
-Enseña al usuario un resumen corto de la spec: objetivo, qué incluye y qué no, y los criterios de aceptación. Pregunta si la aprueba.
+Enseña al usuario un resumen corto: objetivo, qué incluye y qué no, criterios y número de tareas. Pregunta si aprueba `spec.md` y el plan de tareas.
 
-**No implementes hasta que diga que sí.** Si pide cambios, actualiza la spec y vuelve a preguntar.
+**No implementes hasta que diga que sí.** Si pide cambios, actualiza los ficheros y vuelve a preguntar. Al aprobar, `spec.md` pasa a `aprobada`.
 
-Cuando apruebe, cambia el estado a `aprobada`.
+### 4. Implementar tarea a tarea
 
-### 4. Implementar
-
-- Cambia el estado a `en curso`.
-- Sigue la spec. Si aparece algo que no estaba contemplado, **para**, actualiza la spec y vuelve al paso 3.
+- `spec.md` pasa a `en curso`. En `tareas.md`, la tarea activa pasa a `en curso`.
+- Al terminar una tarea, márcala `hecha` solo si la has comprobado.
+- Si una tarea no se puede hacer como está escrita, márcala `bloqueada` con el motivo y vuelve a la spec.
+- Si aparece algo que no estaba contemplado: si es necesario para el objetivo, para, actualiza la spec y pide aprobación. Si no lo es, va a `backlog.md`.
 - Usa los skills de apoyo cuando encajen: `cambiar-plan` para sesiones, `ajustar-resumen` para reglas del Resumen, `actualizar-dashboard` para regenerar.
 
 ### 5. Verificar
 
-- Comprueba cada criterio de aceptación con el método que indica la spec. Marca `[x]` solo los que hayas comprobado.
+- Comprueba cada criterio de aceptación con el método de la spec. Marca `[x]` solo los comprobados.
 - Para cambios de interfaz, usa `verificar-dashboard`.
 - Si algún criterio no se puede comprobar, déjalo sin marcar y dilo.
 
-### 6. Registrar
+### 6. Registrar y cerrar
 
-1. **Changelog:** añade una entrada al principio de `CHANGELOG.md` con fecha, título, spec, qué, por qué, ficheros, verificación y commit (si lo hay).
-2. **Documentación:** actualiza `ARQUITECTURA.md` (con el skill `documentar-cambios`) y el README si cambia el uso.
-3. **Spec:** cambia el estado a `cerrada` y añade una línea en su registro de cambios con la fecha.
-
-### 7. Cerrar
-
-Resume al usuario en pocas líneas: qué se cambió, qué criterios se verificaron y cuáles no, y dónde está el registro. Pregunta si quiere subir el cambio a GitHub; no hagas commit ni push sin su permiso.
+1. **Changelog:** entrada al principio de `CHANGELOG.md` con fecha, título, spec, qué, por qué, ficheros, verificación y commit.
+2. **Documentación:** `ARQUITECTURA.md` con el skill `documentar-cambios`, y el README si cambia el uso.
+3. **Backlog:** cada ítem queda como `pendiente`, `pasa a spec NNNN` o `descartado` con motivo.
+4. **Spec:** `spec.md` pasa a `cerrada` con su línea en el registro de cambios.
+5. Resume al usuario: qué cambió, qué criterios se verificaron, cuáles no, y dónde está el registro. Pregunta si quiere subir a GitHub; no hagas commit ni push sin su permiso.
 
 ## Reglas
 
-- La spec y el changelog no contienen datos personales concretos: ni peso, ni resultados con nombre, ni datos de salud.
-- Una spec no se borra. Si queda obsoleta, se marca como `descartada` con el motivo, o se crea otra que la sustituya.
-- Nombres de ficheros de spec en minúsculas y con guiones: `0007-agenda-filtro-tipo.md`.
+- Ni la spec, ni el backlog, ni el changelog contienen datos personales concretos.
+- Nunca borres una spec. Si queda obsoleta, márcala `descartada` con el motivo.
+- Nombres de carpeta en minúsculas y con guiones: `0007-agenda-filtro-tipo`.

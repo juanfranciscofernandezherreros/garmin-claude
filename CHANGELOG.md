@@ -15,6 +15,15 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Comprobación automática en un navegador sin ventana (spec 0016)
+- **Qué:** nuevo modo `comprobar.py navegador` y script `comprobar_navegador.js`. Abre `dashboard.html` en Edge o Chrome sin ventana, en escritorio y en móvil, pulsa cada pestaña y abre la ficha de hoy. Da error con excepciones o `console.error`, pestañas vacías, `undefined`/`NaN`/`[object Object]` en pantalla, scroll horizontal en móvil o una ficha sin «Qué hacer». `build_dashboard.py` lo ejecuta al terminar, después de `comprobar.py dashboard`. Sin Edge/Chrome o sin Node, avisa y sigue.
+- **Por qué:** resuelve 0005/B1. Los fallos que solo aparecen al ejecutar la página se comprobaban a mano.
+- **Cómo:** sin dependencias nuevas. Node 26 trae `fetch` y `WebSocket`, con los que se maneja el navegador por su protocolo de depuración. El navegador arranca con un puerto libre y un perfil temporal; al terminar se cierra con todos sus procesos y el perfil se borra, también si falla.
+- **Ficheros:** `comprobar.py`, `comprobar_navegador.js` (nuevo), `build_dashboard.py`, skill `verificar-dashboard`, `ARQUITECTURA.md` (inventario, §4, §10), `README.md`, `specs/0016-comprobacion-en-navegador/`, backlog de 0005.
+- **Verificación:** el dashboard real pasa (7 pestañas en escritorio y móvil, y la ficha de un día). Seis copias rotas fuera del repositorio dan su error: excepción al pintar, pestaña vacía, `undefined`, `NaN`, scroll horizontal en móvil y página colgada (tiempo agotado a los 30 s). Sin navegador y sin Node: aviso y código 0. Durante una comprobación hay 14 procesos de Edge con el perfil temporal; al terminar, 0, y ningún perfil en la carpeta temporal, también tras la página colgada. La generación pasa de unos 1,4 s a unos 6 s.
+- **Durante el cambio:** las primeras pruebas no detectaban `undefined` ni `NaN` en los títulos, porque el CSS los pone en mayúsculas y el texto visible llega como «UNDEFINED»; ahora la búsqueda no distingue mayúsculas. Tampoco detectaban el scroll en móvil, porque la emulación móvil amplía `innerWidth` cuando algo desborda; ahora se compara con el ancho fijo de 375 px. Las esperas entre pestañas se acortaron de 250 a 120 ms (de 7,7 a 5 s).
+- **Backlog:** `0005/B1` → `hecho (spec 0016, T5)`.
+
 ## 2026-11-24 — Umbral, VO2 máx, predicciones y peso como objetos con nombre (spec 0015)
 - **Qué:** `PL.lt` pasa a `{fecha, velocidad, fc, potencia}`, `PL.vo2` a `{fecha, valor}`, `PL.pred` a `{fecha, t5k, t10k, media, maraton}` y `PL.weight.series` a `{fecha, kg}`. Se construyen así en `build_dashboard.py` y el JS (`ltCard`, `ltCharts`, `vo2Card`, `predCard`, `ago()`, gráficas de Forma, `renderNu`) y `coach.py` los leen por nombre. Las tablas `LTS` y `DS` guardan la clave en vez del índice; `LTS` conserva el número de cada gráfica para no cambiar el HTML. `data/weight/manual.json` no cambia.
 - **Por qué:** resuelve 0007/B2. Eran los últimos datos de `PL` leídos por posición.

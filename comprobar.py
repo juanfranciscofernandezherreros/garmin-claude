@@ -1,9 +1,10 @@
-"""Comprobaciones automáticas del proyecto (specs 0005 y 0010).
+"""Comprobaciones automáticas del proyecto (specs 0005, 0010 y 0016).
 
 Uso:
   python comprobar.py dashboard [ruta_html]    comprueba dashboard.html (o la ruta dada)
   python comprobar.py specs [carpeta_specs]    comprueba las specs cerradas de specs/ (o la carpeta dada)
   python comprobar.py plan [ruta_plan]         comprueba el formato de plan.json (o la ruta dada)
+  python comprobar.py navegador [ruta_html]    abre dashboard.html en Edge o Chrome sin ventana y pulsa cada pestaña
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -352,12 +353,108 @@ def plan(ruta=None, codigo=None):
     return _informe("plan", errores, avisos)
 
 
+# ----------------------------------------------------------------------------- navegador (spec 0016)
+
+NAVEGADORES = [
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+]
+
+
+def _buscar_navegador():
+    """Edge o Chrome. COMPROBAR_NAVEGADOR permite fijar la ruta (o «ninguno» para probar el caso sin navegador)."""
+    import os
+    fijado = os.environ.get("COMPROBAR_NAVEGADOR")
+    if fijado:
+        return None if fijado == "ninguno" else (fijado if Path(fijado).exists() else None)
+    for c in NAVEGADORES:
+        if Path(c).exists():
+            return c
+    for n in ("msedge", "chrome", "google-chrome", "chromium"):
+        if shutil.which(n):
+            return shutil.which(n)
+    return None
+
+
+def _cerrar(proc):
+    """Cierra el navegador y todos sus procesos hijos, haya ido bien o mal."""
+    if proc.poll() is None:
+        try:
+            proc.wait(timeout=5)  # el script ya pide Browser.close: normalmente sale solo
+        except subprocess.TimeoutExpired:
+            pass
+    if proc.poll() is None:
+        if sys.platform == "win32":
+            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+        else:
+            proc.kill()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            pass
+
+
+def navegador(ruta=None):
+    import os, socket, time, urllib.request
+    ruta = Path(ruta).resolve() if ruta else ROOT / "dashboard.html"
+    print(f"Comprobando {ruta.name} en un navegador sin ventana")
+    if not ruta.exists():
+        return _informe("navegador", [f"no existe {ruta}"])
+    nav, node = _buscar_navegador(), shutil.which("node")
+    if not nav or not node:
+        falta = "Edge ni Chrome" if not nav else "node"
+        return _informe("navegador", [], [f"no se encuentra {falta}: se omite la comprobación en el navegador"])
+    with socket.socket() as s:  # puerto libre
+        s.bind(("127.0.0.1", 0)); puerto = s.getsockname()[1]
+    perfil = tempfile.mkdtemp(prefix="garmin-claude-nav-")
+    args = [nav, "--headless=new", f"--remote-debugging-port={puerto}", f"--user-data-dir={perfil}",
+            "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync",
+            "--disable-background-networking", "--disable-component-update", "--disable-default-apps",
+            "--remote-allow-origins=*", "about:blank"]
+    proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    errores, avisos = [], []
+    try:
+        listo = False
+        for _ in range(100):  # hasta 10 s para que abra el puerto de depuración
+            try:
+                urllib.request.urlopen(f"http://127.0.0.1:{puerto}/json/version", timeout=1).read()
+                listo = True; break
+            except Exception:
+                if proc.poll() is not None:
+                    break
+                time.sleep(0.1)
+        if not listo:
+            return _informe("navegador", ["el navegador no ha arrancado en modo sin ventana"])
+        try:
+            r = subprocess.run([node, str(ROOT / "comprobar_navegador.js"), str(puerto), ruta.as_uri()],
+                               capture_output=True, text=True, encoding="utf-8", timeout=45)
+        except subprocess.TimeoutExpired:
+            return _informe("navegador", ["la comprobación no terminó en 45 s"])
+        try:
+            res = json.loads(r.stdout)
+        except json.JSONDecodeError:
+            return _informe("navegador", [f"respuesta no válida del script: {(r.stderr or r.stdout).strip()[:200]}"])
+        errores, avisos = res["errores"], res["avisos"]
+        if res["resumen"]["vistas"]:
+            print(f"  {res['resumen']['pestanas']} pestañas en {' y '.join(res['resumen']['vistas'])}, y la ficha de un día")
+        return _informe("navegador", errores, avisos)
+    finally:
+        _cerrar(proc)
+        for _ in range(20):  # Windows tarda un poco en soltar los ficheros del perfil
+            shutil.rmtree(perfil, ignore_errors=True)
+            if not Path(perfil).exists():
+                break
+            time.sleep(0.25)
+
+
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

@@ -17,9 +17,13 @@ description: Comprueba en el navegador que dashboard.html carga sin errores, que
 
    ```powershell
    .\.venv\Scripts\python.exe comprobar.py dashboard
+   .\.venv\Scripts\python.exe comprobar.py navegador
    ```
 
-   Comprueba la sintaxis del JavaScript con Node (incluidas declaraciones duplicadas, también entre bloques), que los datos incrustados son JSON válido y que cada pestaña tiene contenedor y función de pintado. Si da `ERROR`, corrígelo antes de abrir el navegador. Lo que **no** comprueba es que las pestañas muestren contenido al ejecutarse: eso es lo que hacen los pasos siguientes.
+   - `dashboard` comprueba sin ejecutar la página: sintaxis del JavaScript con Node (incluidas declaraciones duplicadas, también entre bloques), JSON incrustado y que cada pestaña tiene contenedor y función de pintado.
+   - `navegador` (spec 0016) abre la página en Edge o Chrome sin ventana, en escritorio y en móvil, pulsa cada pestaña y abre la ficha de hoy. Da error con excepciones o `console.error`, pestañas vacías, `undefined`/`NaN`/`[object Object]` en pantalla o scroll horizontal en móvil.
+
+   Si alguna da `ERROR`, corrígelo antes de seguir. Con las dos en `OK`, los pasos 1–4 son una **segunda comprobación**: hazlos cuando cambies el diseño, el tema o una gráfica, o si `navegador` dio un aviso (sin Edge/Chrome o sin Node). El paso 5 (captura) sigue siendo necesario para enseñar un cambio visual.
 
 1. Arranca el servidor local si no está:
 

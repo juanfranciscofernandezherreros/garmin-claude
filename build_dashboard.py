@@ -939,7 +939,8 @@ html = html[: -len("</body></html>")] + "<script>" + _js + "</script></body></ht
 (ROOT / "dashboard.html").write_text(html, encoding="utf-8")
 print("dashboard.html generado:", len(rows), "actividades,", round(len(html) / 1024), "KB")
 
-# Comprobación automática del HTML generado (spec 0005): si falla, sale con error para que
-# «Actualizar dashboard.bat» se pare y lo enseñe.
-from comprobar import dashboard as _comprobar
-sys.exit(_comprobar(ROOT / "dashboard.html"))
+# Comprobación automática del HTML generado (spec 0005) y, si pasa, en un navegador sin ventana (spec 0016):
+# si algo falla, sale con error para que «Actualizar dashboard.bat» se pare y lo enseñe.
+from comprobar import dashboard as _comprobar, navegador as _comprobar_navegador
+_codigo = _comprobar(ROOT / "dashboard.html")
+sys.exit(_codigo or _comprobar_navegador(ROOT / "dashboard.html"))

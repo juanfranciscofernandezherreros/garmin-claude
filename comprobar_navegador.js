@@ -1,0 +1,117 @@
+// Comprobación del dashboard en un navegador sin ventana (spec 0016).
+// Lo lanza `comprobar.py navegador`, que arranca Edge o Chrome con --remote-debugging-port y lo cierra al terminar.
+// Uso: node comprobar_navegador.js <puerto> <url file:///…/dashboard.html>
+// Sin dependencias: usa fetch y WebSocket de Node (v22 o superior). Imprime un JSON {errores, avisos, resumen}.
+
+const [puerto, url] = process.argv.slice(2);
+const errores = [], avisos = [], resumen = {pestanas: 0, vistas: []};
+const LIMITE_MS = 30000, MIN_TEXTO = 100;
+let paso = 'conectando con el navegador';
+
+const fin = (codigo) => { process.stdout.write(JSON.stringify({errores, avisos, resumen})); process.exit(codigo); };
+setTimeout(() => { errores.push(`tiempo agotado (${LIMITE_MS / 1000} s) mientras: ${paso}`); fin(1); }, LIMITE_MS).unref();
+
+// Lo que se ejecuta dentro de la página: pulsa cada pestaña y mide lo que se ve. Devuelve datos, no texto de la página
+// salvo unas pocas palabras alrededor de un valor raro.
+const EN_PAGINA = async (ancho) => {
+  const espera = (ms) => new Promise(r => setTimeout(r, ms));
+  const MALO = /\b(undefined|NaN)\b|\[object Object\]/i;  // i: los títulos van en mayúsculas por CSS
+  const contexto = (t, m) => t.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).replace(/\s+/g, ' ').trim();
+  const out = {pestanas: [], ficha: null};
+  const botones = [...document.querySelectorAll('#tabs > button[data-t]')];
+  for (const b of botones) {
+    const id = b.dataset.t; b.click(); await espera(120);
+    const el = document.getElementById(id);
+    const visible = !!el && el.offsetParent !== null;
+    const texto = visible ? el.innerText : '';
+    const m = texto.match(MALO);
+    out.pestanas.push({id, nombre: b.textContent.trim(), visible, largo: texto.trim().length,
+      raro: m ? contexto(texto, m) : null,
+      // Se compara con el ancho fijo de la vista: en móvil, si algo desborda, el navegador amplía innerWidth
+      scrollX: document.documentElement.scrollWidth > ancho + 1});
+  }
+  // Ficha del día: desde el calendario de la pestaña Plan, hoy o el primer día con plan del mes
+  const plan = botones.find(b => b.dataset.t === 'pl');
+  if (plan) {
+    plan.click(); await espera(120);
+    const hoy = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    const celda = document.querySelector(`#cal .cc[data-k="${hoy}"]`) || document.querySelector('#cal .cc[data-k] .chip2')?.closest('.cc');
+    if (celda) {
+      celda.click(); await espera(120);
+      const dr = document.getElementById('dr'), drc = document.getElementById('drc');
+      const texto = drc ? drc.innerText : '';
+      const m = texto.match(MALO);
+      out.ficha = {dia: celda.dataset.k, abierta: !!dr && getComputedStyle(dr).display !== 'none',
+        queHacer: /qu[eé] hacer/i.test(texto), raro: m ? contexto(texto, m) : null};
+      if (typeof closeAct === 'function') closeAct();
+    }
+  }
+  botones[0]?.click();
+  return out;
+};
+
+async function principal() {
+  const lista = await (await fetch(`http://127.0.0.1:${puerto}/json/list`)).json();
+  const pagina = lista.find(t => t.type === 'page');
+  if (!pagina) { errores.push('el navegador no tiene ninguna página abierta'); return fin(1); }
+  const ws = new WebSocket(pagina.webSocketDebuggerUrl);
+  await new Promise((ok, mal) => { ws.onopen = ok; ws.onerror = () => mal(new Error('no se pudo abrir el WebSocket')); });
+
+  let n = 0; const pendientes = new Map(), oyentes = [];
+  ws.onmessage = (ev) => {
+    const msg = JSON.parse(ev.data);
+    if (msg.id && pendientes.has(msg.id)) {
+      const {ok, mal} = pendientes.get(msg.id); pendientes.delete(msg.id);
+      msg.error ? mal(new Error(msg.error.message)) : ok(msg.result);
+    } else if (msg.method) oyentes.forEach(f => f(msg));
+  };
+  const cdp = (method, params = {}) => new Promise((ok, mal) => { const id = ++n; pendientes.set(id, {ok, mal}); ws.send(JSON.stringify({id, method, params})); });
+
+  let vista = '';
+  oyentes.push((m) => {
+    if (m.method === 'Runtime.exceptionThrown') {
+      const d = m.params.exceptionDetails;
+      errores.push(`[${vista}] excepción de JavaScript: ${(d.exception && d.exception.description || d.text || '').split('\n')[0]} (línea ${d.lineNumber + 1})`);
+    } else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') {
+      errores.push(`[${vista}] console.error: ${m.params.args.map(a => a.value ?? a.description ?? '').join(' ').slice(0, 160)}`);
+    } else if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') {
+      errores.push(`[${vista}] error del navegador: ${m.params.entry.text.slice(0, 160)}`);
+    }
+  });
+  await cdp('Runtime.enable'); await cdp('Page.enable'); await cdp('Log.enable');
+
+  const VISTAS = [['escritorio', {width: 1280, height: 900, deviceScaleFactor: 1, mobile: false}],
+                  ['móvil', {width: 375, height: 812, deviceScaleFactor: 2, mobile: true}]];
+  for (const [nombre, medidas] of VISTAS) {
+    vista = nombre; paso = `cargando la página (${nombre})`;
+    await cdp('Emulation.setDeviceMetricsOverride', medidas);
+    const cargada = new Promise(ok => oyentes.push(m => { if (m.method === 'Page.loadEventFired') ok(); }));
+    await cdp('Page.navigate', {url});
+    await cargada; await new Promise(r => setTimeout(r, 200));
+    paso = `pulsando las pestañas (${nombre})`;
+    const r = await cdp('Runtime.evaluate', {expression: `(${EN_PAGINA.toString()})(${medidas.width})`, awaitPromise: true, returnByValue: true});
+    if (r.exceptionDetails) { errores.push(`[${nombre}] la comprobación falló dentro de la página: ${r.exceptionDetails.exception?.description?.split('\n')[0] || r.exceptionDetails.text}`); continue; }
+    const res = r.result.value;
+    if (!res.pestanas.length) errores.push(`[${nombre}] no se encuentran las pestañas (#tabs)`);
+    for (const p of res.pestanas) {
+      const q = `[${nombre}] pestaña «${p.nombre}»`;
+      if (!p.visible) errores.push(`${q}: no se ve al pulsarla`);
+      else if (p.largo < MIN_TEXTO) errores.push(`${q}: casi vacía (${p.largo} caracteres)`);
+      if (p.raro) errores.push(`${q}: texto con un valor sin definir: «…${p.raro}…»`);
+      if (p.scrollX && medidas.mobile) errores.push(`${q}: tiene scroll horizontal en móvil`);
+    }
+    if (!res.ficha) avisos.push(`[${nombre}] no se ha podido abrir ninguna ficha del calendario`);
+    else {
+      if (!res.ficha.abierta) errores.push(`[${nombre}] la ficha del ${res.ficha.dia} no se abre`);
+      else if (!res.ficha.queHacer) errores.push(`[${nombre}] la ficha del ${res.ficha.dia} no tiene «Qué hacer»`);
+      if (res.ficha.raro) errores.push(`[${nombre}] la ficha del ${res.ficha.dia} tiene un valor sin definir: «…${res.ficha.raro}…»`);
+    }
+    resumen.pestanas = res.pestanas.length;
+    resumen.vistas.push(nombre);
+  }
+  paso = 'cerrando el navegador';
+  try { await cdp('Browser.close'); } catch (e) { /* el proceso lo cierra comprobar.py */ }
+  fin(errores.length ? 1 : 0);
+}
+
+principal().catch(e => { errores.push(`${paso}: ${e.message}`); fin(1); });

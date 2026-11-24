@@ -136,7 +136,10 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 |---|---|
 | `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, logs, `dashboard.html`, `.claude/settings.local.json`. Los scripts de `scripts/entrenamientos/` y `scripts/material/` sí están versionados. |
 | `README.md` | Instalación, uso diario, estructura y advertencias de privacidad, para personas. |
-| `docs/ingenieria-inversa.html` | Este documento en versión visual (spec 0022): un único HTML sin recursos externos, con tema claro/oscuro, índice, cinco diagramas (ciclo diario, flujo de datos, plan, comprobaciones y SDD), mapa de todos los ficheros de git y la **auditoría del SDD** (cada spec cruzada con su changelog, commit, documentación y una prueba en el código). Escrito a mano: se actualiza junto con este documento, y `comprobar.py docs` avisa de lo que le falte (spec 0023). |
+| `docs/generar.py` | Genera `docs/ingenieria-inversa.html` desde el repositorio (spec 0024): mapa de ficheros de git, historial, criterios con su veredicto y auditoría del SDD. Determinista: con el mismo repositorio da el mismo fichero. `comprobar.py docs` lo regenera y lo compara. |
+| `docs/fuente/` | Lo que escribe a mano el documento: `cuerpo.html` (texto), `diagramas.svg` (diagramas), `ficheros.json` (descripción de cada fichero), `historial.json` (resumen de cada spec), `reglas.json` y `pestanas.json`. |
+| `docs/criterios.md` | Registro vivo: el veredicto y la prueba de cada criterio de cada spec cerrada (spec 0024). Cada spec nueva añade los suyos al cerrar. |
+| `docs/ingenieria-inversa.html` | Este documento en versión visual (spec 0022): un único HTML sin recursos externos, con tema claro/oscuro, índice, cinco diagramas (ciclo diario, flujo de datos, plan, comprobaciones y SDD), mapa de todos los ficheros de git y la **auditoría del SDD** (cada spec cruzada con su changelog, commit, documentación y una prueba en el código). Se genera con `python docs/generar.py` (spec 0024): no se edita a mano. Al cerrar cada spec se regenera, y `comprobar.py specs` falla si no coincide con el código. |
 | `CLAUDE.md` | Reglas del proyecto para Claude: idioma, privacidad, entorno, cómo cambiar el plan, documentación y lo que no tocar sin preguntar. |
 | `.claude/skills/actualizar-dashboard/` | Skill: sincronizar Garmin y regenerar `dashboard.html`. |
 | `.claude/skills/cambiar-plan/` | Skill: reflejar en el plan una sesión, semana o carrera. |
@@ -497,7 +500,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y ap
 3. **Duplicación:** `plan.json → textos` y `steps()` tienen los textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.
 5. **`fH` declarada dos veces** en el mismo `<script>` (corregido en la Agenda; si se vuelve a añadir, el dashboard deja de funcionar).
-6. **Ruta de la APK:** `.claude/launch.json` apunta a `../garmin-apk/www`, que no existe en este proyecto.
+6. **Ruta de la APK:** `.claude/launch.json` apunta a `../garmin-apk/www`. La carpeta existe, pero está fuera de este repositorio (es el proyecto de la APK, con su propio `www/index.html`). Este proyecto no la toca salvo que el usuario la nombre (CLAUDE.md). Si se deja de usar, quitar la configuración `apk-www` de `launch.json`.
 7. **Scripts de escritura en Garmin.** Los de `scripts/entrenamientos/` tienen fechas y ritmos fijos; la protección `--ejecutar` evita lanzarlos por error, pero ejecutados con esa opción duplicarían entrenamientos o borrarían por ID. `scripts/material/assign_novablast.py` tiene la misma protección (spec 0021); ejecutado no duplica la zapatilla ni las asignaciones.
 8. **`stats`, `sleep` y `hrv` deben tener las mismas fechas;** si falta un día en una carpeta, ese día se pierde en el índice de recuperación.
 9. **Los logs de `sync.log` y `sync_output.log`** no rotan. Crecen sin límite.
@@ -531,7 +534,7 @@ O, en la práctica, doble clic en **Actualizar dashboard.bat**.
 - Cada cambio de código, plan o regla del entrenador se refleja aquí en la misma sesión.
 - Si se añade una pestaña, un campo a `PL` o una tarea programada, actualizar las secciones 2, 4, 6 o 7 según corresponda.
 - Si se añade un fichero al proyecto, añadirlo al inventario de §2.
-- Si el cambio afecta a la arquitectura, actualizar también `docs/ingenieria-inversa.html` (spec 0022): su mapa de ficheros, la sección afectada y, al cerrar una spec, su fila en la auditoría del SDD y el historial.
+- Si el cambio afecta a la arquitectura, cambiar sus fuentes en `docs/fuente/` y ejecutar `python docs/generar.py` (spec 0024). Al cerrar una spec: sus criterios con veredicto en `docs/criterios.md`, su resumen en `docs/fuente/historial.json` y regenerar.
 - Si es un `.py` o un `.bat` en la raíz, añadirlo también a `paths:` de su regla (`python.md` o `lanzadores.md`). Las reglas listan los ficheros por nombre para no aplicarse a `.venv` (spec 0011); un fichero nuevo sin añadir se quedaría sin su regla.
 - Revisar las fechas de `plan.json → dias` cada semana.
 - Si se añade un script a `scripts/entrenamientos/`, añadirlo a su README y a la tabla de §2.2. Debe usar `garmin_comun.py`; si cambia una pieza común (ruta de los tokens, formato del ritmo), se cambia solo en ese módulo.

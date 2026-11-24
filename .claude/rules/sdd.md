@@ -7,6 +7,7 @@ Todo cambio del proyecto (código, plan, interfaz, documentación o configuraci�
 3. **Implementación tarea a tarea** y verificación de cada criterio.
 4. **Backlog al día:** si una tarea resuelve un ítem de backlog (columna «Backlog» de `tareas.md`), ese ítem pasa a `en curso (spec NNNN, Tn)` cuando la tarea empieza y a `hecho (spec NNNN, Tn)` cuando la tarea queda `hecha`. Se cambia **en el backlog de la spec de origen y en ese momento**, no al final.
 5. **Registro:** entrada en `CHANGELOG.md` y actualización de `ARQUITECTURA.md` (y del README si cambia el uso).
+5b. **Ingeniería inversa alineada (spec 0024):** los criterios de la spec, con su veredicto y prueba, en `docs/criterios.md`; su resumen en `docs/fuente/historial.json`; y `python docs/generar.py`. `comprobar.py specs` falla si `docs/ingenieria-inversa.html` no coincide con lo generado, así que specs e ingeniería inversa quedan alineadas en cada cambio.
 6. **Revisión al cierre:** comprobar el estado de cada ítem del backlog y rellenar la sección con la fecha. Sin esto, la spec no se cierra.
 
 No hay backlog global: cada spec tiene el suyo.

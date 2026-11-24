@@ -1,0 +1,191 @@
+# Criterios de aceptación: veredicto de cada uno (spec 0024)
+
+Registro vivo. Una fila por criterio de cada spec cerrada. `docs/generar.py` lo lleva al HTML y `comprobar.py docs` exige que esté completo.
+
+Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumple → corregido` · `No cumple → backlog`.
+
+| Spec | CA | Criterio | Veredicto | Prueba |
+|---|---|---|---|---|
+| 0001 | CA1 | Existe .claude/rules/ con las siete reglas. | Cumple | 7 ficheros en .claude/rules (comprobado con ls) |
+| 0001 | CA2 | Las reglas con paths: tienen un patrón válido que coincide con sus ficheros. | Cumple, ampliado por 0011 | Los patrones de python.md y lanzadores.md son nombres explícitos y no **/*.py ni *.bat; comprobar.py reglas en OK |
+| 0001 | CA3 | CLAUDE.md queda con reglas generales y un índice que enlaza a .claude/rules/. | Cumple | CLAUDE.md enlaza las reglas en su tabla (7 enlaces a .claude/rules/) |
+| 0001 | CA4 | Cada regla de la CLAUDE.md anterior tiene su sitio en una regla temática. | Cumple | Cada tema tiene su regla: privacidad, sdd, plan, python, interfaz, resumen y lanzadores |
+| 0001 | CA5 | ARQUITECTURA.md lista la carpeta y cada fichero en el inventario. | Cumple | ARQUITECTURA.md §2.5 menciona .claude/rules/ y sus reglas |
+| 0002 | CA1 | Los cinco scripts están en scripts/entrenamientos/ y ya no en la raíz. | Cumple | Los cinco create_*.py están en scripts/entrenamientos/; la raíz no tiene ninguno |
+| 0002 | CA2 | Cada script localiza .garmin_tokens en la raíz del proyecto. | Cumple, ampliado por 0012 | La ruta ROOT / .garmin_tokens está en garmin_comun.conectar(), que usan los scripts |
+| 0002 | CA3 | Sin --ejecutar, ningún script inicia sesión ni llama a Garmin. | Cumple | comprobar.py entrenamientos ejecuta los cinco con un Garmin falso y sin tocar Garmin |
+| 0002 | CA4 | scripts/entrenamientos/README.md describe cada script y cómo usarlo como plantilla. | Cumple | El README tiene la tabla de patrones y los pasos para crear un entrenamiento |
+| 0002 | CA5 | Los scripts están en git; .gitignore sigue excluyendo assign_novablast.py. | Cumple, ampliado por 0021 | Los scripts están en git; assign_novablast.py se versiona desde la 0021 y ya no está en .gitignore |
+| 0002 | CA6 | Ninguna referencia de la documentación apunta a la ruta antigua en la raíz. | Cumple | Las menciones de create_*.py de ARQUITECTURA.md y los skills van con la ruta scripts/entrenamientos/ |
+| 0002 | CA7 | ARQUITECTURA.md y CHANGELOG.md recogen el cambio. | Cumple | ARQUITECTURA.md §2.2 y la entrada de la spec 0002 en CHANGELOG.md |
+| 0003 | CA1 | Existe BACKLOG.md global con los ítems abiertos de 0001 y 0002 y las cuatro propuestas. | Histórico | Diseño sustituido por la 0004; BACKLOG.md no existe hoy (comprobado) |
+| 0003 | CA2 | Los backlogs de 0001 y 0002 tienen su Revisión al cierre con fecha y la decisión de cada ítem. | Histórico | Diseño sustituido por la 0004; las revisiones de cada spec se conservan en sus backlogs |
+| 0003 | CA3 | La plantilla de backlog.md incluye la sección Revisión al cierre. | Cumple | specs/_plantilla/backlog.md tiene la sección Revisión al cierre |
+| 0003 | CA4 | La plantilla de spec.md incluye el criterio fijo de backlog sincronizado con BACKLOG.md. | Histórico | Criterio del diseño global, sustituido por la 0004; el criterio fijo actual es CA-cierre |
+| 0003 | CA5 | specs/README.md, sdd.md y cambio-sdd dicen que no se cierra una spec sin revisar su backlog. | Cumple, ampliado por 0004 | Las tres lo dicen; la mención a un BACKLOG.md global se cambió por backlog por spec |
+| 0003 | CA6 | Al cerrar la 0003, su backlog se revisa con el proceso nuevo. | Histórico | Se cumplió al cerrarla; queda registrado en su spec y en el CHANGELOG.md |
+| 0004 | CA1 | BACKLOG.md no existe y nada lo referencia. | Cumple | BACKLOG.md no existe; grep no encuentra referencias en specs/README.md, sdd.md ni cambio-sdd |
+| 0004 | CA2 | Los backlogs de 0001, 0002 y 0003 muestran el estado real de cada ítem y no mencionan un backlog global. | Cumple, ampliado por 0021 | Muestran el estado real; los ítems de 0001 y 0002 los cerraron las specs 0011 y 0021 |
+| 0004 | CA3 | La plantilla de tareas.md tiene la columna Backlog. | Cumple | specs/_plantilla/tareas.md tiene la columna Backlog |
+| 0004 | CA4 | La plantilla de backlog.md lista los estados nuevos y la regla de actualizarlos. | Cumple | specs/_plantilla/backlog.md tiene la tabla de estados y la regla |
+| 0004 | CA5 | specs/README.md, sdd.md y cambio-sdd dicen que el estado se actualiza cuando su tarea pasa a hecha. | Cumple | Las tres lo dicen (sdd.md punto 4, specs/README.md y cambio-sdd) |
+| 0004 | CA6 | La spec 0003 está marcada como sustituida por 0004. | Cumple | specs/0003 tiene Estado: sustituida por 0004 |
+| 0004 | CA-cierre | Backlog de la 0004 revisado con el proceso nuevo. | Cumple | specs/0004 tiene su Revisión al cierre |
+| 0005 | CA1 | comprobar.py dashboard pasa sin errores con el dashboard.html actual. | Cumple | comprobar.py dashboard: OK |
+| 0005 | CA2 | Una const duplicada en una copia del HTML la detecta comprobar.py dashboard. | Cumple | Copia con dos const ZZDUP: sale con código 1 y el error de identificador ya declarado |
+| 0005 | CA3 | Un contenedor de pestaña que falta se detecta. | Cumple | Copia sin el div de la pestaña nu: ERROR de pestaña sin contenedor y código 1 |
+| 0005 | CA4 | build_dashboard.py ejecuta la comprobación al final y muestra su resultado. | Cumple | build_dashboard.py llama a comprobar.dashboard y comprobar.navegador al terminar |
+| 0005 | CA5 | comprobar.py specs pasa y detecta una Revisión al cierre eliminada. | Cumple | specs real: OK; copia sin la revisión de la 0022: ERROR de cerrada sin Revisión al cierre |
+| 0005 | CA6 | Los skills cambio-sdd y verificar-dashboard, ARQUITECTURA.md y README.md explican la comprobación. | Cumple | cambio-sdd, verificar-dashboard, ARQUITECTURA.md y README.md mencionan comprobar |
+| 0005 | CA7 | 0003/B1 y 0003/B3 quedan hecho (spec 0005) en el backlog de 0003. | Cumple | specs/0003 backlog: B1 hecho (spec 0005, T5) y B3 hecho (spec 0005, T3) |
+| 0005 | CA-cierre | Backlog de la 0005 revisado con el proceso nuevo. | Cumple | specs/0005 tiene su Revisión al cierre |
+| 0006 | CA1 | Existe plan.json con carreras, semanas, detalle y dias, y build_dashboard.py no contiene esos datos. | Cumple | plan.json tiene las cuatro secciones; build_dashboard.py no contiene las fechas del plan (0 coincidencias) |
+| 0006 | CA2 | El calendario que calcula dayPlan() es idéntico antes y después. | Histórico | Verificado al cerrar la 0006 con huellas en el navegador; consta en CHANGELOG.md |
+| 0006 | CA3 | El Resumen de coach.py es idéntico antes y después. | Histórico | Verificado al cerrar la 0006; consta en CHANGELOG.md |
+| 0006 | CA4 | Un plan.json roto hace que build_dashboard.py se pare con un mensaje. | Cumple | Copia con semanas[2] roto: comprobar.py plan sale con código 1 y nombra la entrada; build_dashboard.py para si hay errores |
+| 0006 | CA5 | comprobar.py dashboard pasa y el navegador no muestra errores. | Cumple | comprobar.py dashboard: OK; comprobar.py navegador: OK |
+| 0006 | CA6 | El skill cambiar-plan, la regla plan.md, CLAUDE.md, ARQUITECTURA.md y README explican que el plan se cambia en plan.json. | Cumple | plan.json aparece en cambiar-plan, plan.md, CLAUDE.md, ARQUITECTURA.md y README.md |
+| 0006 | CA7 | 0003/B2 queda hecho (spec 0006) en el backlog de 0003. | Cumple | specs/0003 backlog: B2 hecho (spec 0006, T6) |
+| 0006 | CA-cierre | Backlog de la 0006 revisado con el proceso nuevo. | Cumple | specs/0006 tiene su Revisión al cierre |
+| 0007 | CA1 | En el HTML, cada fila de PL.health y PL.stats es un objeto con sus nombres. | Cumple | El bloque PL del dashboard trae bb_despertar y kcal_activas como claves de objeto |
+| 0007 | CA2 | No queda lectura por posición de health ni stats en build_dashboard.py ni coach.py. | Cumple | grep: las únicas lecturas por índice son las de las tarjetas de actividad (r.distance), que no son health ni stats |
+| 0007 | CA3 | El texto visible de cada pestaña es idéntico antes y después de la 0007. | Histórico | Huellas tomadas al cerrar la 0007; consta en CHANGELOG.md. Hoy no se puede repetir: la 0008 cambió las pestañas |
+| 0007 | CA4 | La salida de coach() es idéntica antes y después. | Histórico | Verificado al cerrar la 0007; consta en CHANGELOG.md |
+| 0007 | CA5 | comprobar.py dashboard pasa y no hay errores de consola con las gráficas y la Agenda. | Cumple | comprobar.py dashboard: OK; comprobar.py navegador: OK con las siete pestañas |
+| 0007 | CA6 | ARQUITECTURA.md §4.1, plan.md y revision-semanal describen los nombres nuevos. | Cumple | ARQUITECTURA.md menciona bb_despertar; plan.md lo cita; revision-semanal usa kcal_activas y bb_despertar |
+| 0007 | CA7 | 0003/B5 queda con su estado correcto en el backlog de 0003. | Cumple | specs/0003 backlog: B5 hecho (spec 0007, T5) para PL.health y PL.stats, y el resto pasa a 0007/B1 y 0007/B2 |
+| 0007 | CA-cierre | Backlog de la 0007 revisado con el proceso nuevo. | Cumple | specs/0007 tiene su Revisión al cierre |
+| 0008 | CA1 | En móvil (375 x 812), la valoración de recuperación de Hoy se ve entera sin desplazar la página. | Histórico | Medido en la 0008 con capturas a 375 x 812; el diseño de Hoy no ha vuelto a cambiar la portada |
+| 0008 | CA2 | En móvil, Próxima carrera y Esta semana están en la misma fila. | Cumple | En móvil, la rejilla de Hoy usa "hoy hoy / rec rec / car sem" (CSS de build_dashboard.py) |
+| 0008 | CA3 | La tarjeta de la Agenda en móvil mide al menos un 25 % menos (422 px a 316 px o menos). | Histórico | Medido en la 0008 (422 a 316 px con la densidad de mobile.css); no se ha vuelto a medir |
+| 0008 | CA4 | En la Agenda, la tarjeta de hoy es la primera y los días futuros van en una franja compacta. | Cumple | renderAg usa la franja .agf de "Próximos días" (4 menciones en build_dashboard.py) |
+| 0008 | CA5 | Los tonos verde, ámbar y rojo solo aparecen en las variables y en los mapas de tipo o de series. | Cumple | Los hex de estado están solo en --ok, --warn y --bad (claro y oscuro), y los demás son mapa de tipos (T) y series (LTS) |
+| 0008 | CA6 | Las variables tienen versión oscura y el dashboard se ve bien en los dos temas. | Cumple | Cada variable tiene versión en los dos bloques oscuros; el navegador en tema oscuro pasa sin errores |
+| 0008 | CA7 | Al cambiar de pestaña en escritorio la página vuelve arriba. | Cumple | setTab() hace scrollTo con behavior instant (1 coincidencia) |
+| 0008 | CA8 | Ningún dato desaparece en las tarjetas de la Agenda. | Histórico | Verificado al cerrar la 0008 comparando el texto de cada tarjeta; consta en CHANGELOG.md |
+| 0008 | CA9 | comprobar.py dashboard pasa, sin errores de consola ni scroll horizontal en móvil. | Cumple | comprobar.py dashboard: OK; comprobar.py navegador: OK en las tres vistas |
+| 0008 | CA10 | 0003/B4 queda hecho (spec 0008) en el backlog de 0003. | Cumple | specs/0003 backlog: B4 hecho (spec 0008, T6) |
+| 0008 | CA-cierre | Backlog de la 0008 revisado con el proceso nuevo. | Cumple | specs/0008 tiene su Revisión al cierre |
+| 0009 | CA1 | El texto visible de las siete pestañas no tiene números con punto decimal. | Cumple | Navegador: 0 números con punto decimal en las siete pestañas |
+| 0009 | CA2 | Cada número conserva sus decimales, ahora con coma. | Histórico | Escaneo antes y después tomado al cerrar la 0009; consta en CHANGELOG.md |
+| 0009 | CA3 | Los tooltips de las gráficas usan coma (sueño, VO2 y peso). | Histórico | Comprobado al cerrar la 0009; consta en CHANGELOG.md |
+| 0009 | CA4 | Las coordenadas SVG no cambian (huella de d, cx y cy). | Histórico | Huella tomada al cerrar la 0009; las coordenadas siguen con toFixed en line() |
+| 0009 | CA5 | El Resumen usa coma en sus textos y los números clave no cambian salvo el separador. | Cumple | En el Resumen visible no aparece ningún decimal con punto |
+| 0009 | CA6 | comprobar.py dashboard pasa y no hay errores de consola. | Cumple | comprobar.py dashboard: OK; navegador sin errores de consola |
+| 0009 | CA7 | ARQUITECTURA.md explica fN, y interfaz.md lo recoge. | Cumple | ARQUITECTURA.md §7.4 y §7.6 explican fN y toFixed; interfaz.md lo recoge |
+| 0009 | CA8 | 0008/B1 queda hecho (spec 0009) en el backlog de 0008. | Cumple | specs/0008 backlog: B1 hecho (spec 0009, T5) |
+| 0009 | CA-cierre | Backlog de la 0009 revisado con el proceso nuevo. | Cumple | specs/0009 tiene su Revisión al cierre |
+| 0010 | CA1 | comprobar.py plan pasa sin errores ni avisos con el plan.json actual. | Cumple | comprobar.py plan: OK |
+| 0010 | CA2 | Los errores de la lista dan su mensaje y código de salida 1 en una copia. | Cumple | Copias probadas: fecha imposible, tipo desconocido, km en texto, semana inexistente y lunes que no cae en lunes; todas con código 1 y su mensaje |
+| 0010 | CA3 | Un campo desconocido en dias y una fecha fuera del rango dan aviso y código 0. | Cumple | Copias probadas: AVISO por el campo kms y por la fecha de 2030, código 0 |
+| 0010 | CA4 | build_dashboard.py se para si plan.json tiene errores y genera igual con el actual. | Cumple | build_dashboard.py llama a _validar_plan y sale con error; con el plan actual genera sin problemas |
+| 0010 | CA5 | Un tipo de día nuevo en COL lo acepta la validación sin tocar comprobar.py. | Cumple | _tipos_de_dia lee las claves de COL del código |
+| 0010 | CA6 | cambiar-plan, plan.md, ARQUITECTURA.md y README explican la validación. | Cumple | Las cuatro lo mencionan (cambiar-plan 1, plan.md 4, ARQUITECTURA.md 11, README.md 4) |
+| 0010 | CA7 | 0006/B2 queda hecho (spec 0010) en el backlog de 0006. | Cumple | specs/0006 backlog: B2 hecho (spec 0010, T4) |
+| 0010 | CA-cierre | Backlog de la 0010 revisado con el proceso nuevo. | Cumple | specs/0010 tiene su Revisión al cierre |
+| 0011 | CA1 | Los patrones de python.md cubren los .py del proyecto y ninguno de .venv. | Cumple, ampliado por 0021 y 0024 | comprobar.py reglas: 19 .py y .bat cubiertos, 0 de .venv (antes eran 14; 0021 añadió assign_novablast y 0024 docs/generar.py) |
+| 0011 | CA2 | Los patrones de lanzadores.md cubren los 2 .bat y ninguno de .venv. | Cumple | comprobar.py reglas: los 2 .bat del proyecto cubiertos, 0 de .venv |
+| 0011 | CA3 | Ningún nombre de fichero listado existe también dentro de .venv. | Cumple | comprobar.py reglas no encuentra ningún patrón que coincida con .venv |
+| 0011 | CA4 | Las reglas y ARQUITECTURA.md §12 dicen que un .py o .bat nuevo se añade a la regla. | Cumple | ARQUITECTURA.md §12 y las dos reglas tienen esa nota |
+| 0011 | CA5 | CLAUDE.md muestra los patrones nuevos en su tabla de reglas. | Cumple | La tabla de CLAUDE.md menciona los .py por nombre y scripts/**/*.py |
+| 0011 | CA6 | 0001/B3 queda hecho (spec 0011) en el backlog de 0001. | Cumple | specs/0001 backlog: B3 hecho (spec 0011, T3) |
+| 0011 | CA-cierre | Backlog de la 0011 revisado con el proceso nuevo. | Cumple | specs/0011 tiene su Revisión al cierre |
+| 0012 | CA1 | garmin_comun.py existe y ningún script repite protección, login, PACE, RUN ni ritmo. | Cumple | garmin_comun.py existe; los create_*.py no tienen garmin_tokens ni PACE = |
+| 0012 | CA2 | Sin --ejecutar, cada script sale con «no se ha tocado Garmin». | Cumple | Los cinco scripts salen con «no se ha tocado Garmin» |
+| 0012 | CA3 | Con un Garmin falso, cada script hace las mismas llamadas antes y después. | Cumple, ampliado por 0020 | comprobar.py entrenamientos compara con huellas.json, que tiene las mismas huellas medidas en la 0012 |
+| 0012 | CA4 | Durante la verificación no sale ninguna conexión de red. | Cumple | arnes.py bloquea los sockets; comprobado en la 0020 (una conexión real queda cortada) |
+| 0012 | CA5 | README, skill crear-entrenamiento-garmin, python.md y ARQUITECTURA.md explican el módulo. | Cumple | garmin_comun aparece en el README de la carpeta (5), el skill (2), python.md (1) y ARQUITECTURA.md (3) |
+| 0012 | CA6 | 0002/B2 queda hecho (spec 0012) en el backlog de 0002. | Cumple | specs/0002 backlog: B2 hecho (spec 0012, T4) |
+| 0012 | CA-cierre | Backlog de la 0012 revisado con el proceso nuevo. | Cumple | specs/0012 tiene su Revisión al cierre |
+| 0013 | CA1 | GYM, STR, RACE y ZARA ya no existen en build_dashboard.py. | Cumple | grep: 0 coincidencias de GYM, STR, RACE o ZARA como identificadores |
+| 0013 | CA2 | steps() devuelve lo mismo para todos los días del plan. | Cumple, ampliado por 0019 | La huella de steps() en los 154 días es la de referencia de la 0013 (b82de89a326f8026) |
+| 0013 | CA3 | steps() devuelve lo mismo para una sesión sintética por rama. | Histórico | Huellas de la 0013 sobre 858 sesiones; la 0019 volvió a comprobar las ramas con un conjunto mayor, pero no se puede repetir el conjunto de 858 exacto |
+| 0013 | CA4 | La ficha de Zara muestra la misma tabla km a km. | Cumple | La huella de la ficha de Zara es la de la referencia de la 0013 (bcca3e2e74617f78) |
+| 0013 | CA5 | comprobar.py plan falla con mensaje si falta una clave, un paso mal formado o una rutina. | Cumple | Copias probadas en la 0013 y en la 0019: falta una clave, un paso de dos elementos y una rutina con error |
+| 0013 | CA6 | El dashboard se genera y carga sin errores en escritorio y en móvil. | Cumple | comprobar.py dashboard y navegador: OK en las tres vistas |
+| 0013 | CA7 | cambiar-plan, plan.md, _info y ARQUITECTURA.md explican la sección textos. | Cumple | textos aparece en cambiar-plan (6), plan.md (2) y ARQUITECTURA.md (11); el _info de plan.json lo describe |
+| 0013 | CA8 | 0006/B1 queda hecho (spec 0013) en el backlog de 0006. | Cumple | specs/0006 backlog: B1 hecho (spec 0013, T5) |
+| 0013 | CA-cierre | Backlog de la 0013 revisado con el proceso nuevo. | Cumple | specs/0013 tiene su Revisión al cierre |
+| 0014 | CA1 | En plan.json, semanas y carreras son objetos y los valores no cambian. | Cumple | plan.json tiene objetos; la conversión de vuelta a listas coincide con el original (verificado al cerrar la 0014) |
+| 0014 | CA2 | No queda ningún acceso por posición a semanas o carreras en build_dashboard.py ni coach.py. | Cumple | Las lecturas por índice que quedan en coach.py son de su lista de alertas watch, no de semanas |
+| 0014 | CA3 | El dashboard muestra exactamente lo mismo que antes (7 pestañas, dayPlan, steps y ficha de Zara). | Histórico | Huellas tomadas al cerrar la 0014; consta en CHANGELOG.md. Cumple hoy en la forma de los datos: la 0015 y la 0019 mantuvieron las mismas huellas |
+| 0014 | CA4 | El Resumen es idéntico antes y después. | Histórico | Verificado al cerrar la 0014 comparando coach.py viejo y nuevo; consta en CHANGELOG.md |
+| 0014 | CA5 | comprobar.py plan falla con mensaje que nombra el campo si falta uno, tiene tipo malo o es una lista. | Cumple | Copias probadas en la 0014: campo que falta, km en texto y semana en formato de lista, con código 1 |
+| 0014 | CA6 | El dashboard carga sin errores de consola en escritorio y en móvil. | Cumple | comprobar.py navegador: OK en las tres vistas |
+| 0014 | CA7 | La regla plan.md, el skill cambiar-plan, _info y ARQUITECTURA.md muestran el formato nuevo. | Cumple | plan.md, cambiar-plan y ARQUITECTURA.md describen semana y carrera como objetos |
+| 0014 | CA8 | 0007/B1 queda hecho (spec 0014) en el backlog de 0007. | Cumple | specs/0007 backlog: B1 hecho (spec 0014, T6) |
+| 0014 | CA-cierre | Backlog de la 0014 revisado con el proceso nuevo. | Cumple | specs/0014 tiene su Revisión al cierre |
+| 0015 | CA1 | Los cuatro bloques llegan al HTML como listas de objetos con sus nombres. | Cumple | El bloque PL del dashboard trae velocidad, valor, t5k y kg como claves |
+| 0015 | CA2 | No queda acceso por posición ni desestructuración como lista de esos bloques. | Cumple | Los accesos que quedan son a arrays de objetos (P[0], at(-1)), no a campos por posición |
+| 0015 | CA3 | Huellas iguales antes y después de las 7 pestañas, dayPlan, steps y las fichas. | Histórico | Huellas tomadas al cerrar la 0015 (12 puntos); consta en CHANGELOG.md |
+| 0015 | CA4 | El Resumen es idéntico con coach.py viejo y nuevo. | Histórico | Comparado al cerrar la 0015 ejecutando los dos coach.py con los mismos datos; consta en CHANGELOG.md |
+| 0015 | CA5 | Cada bloque, convertido de vuelta a listas, es igual al que había antes. | Histórico | Comprobado al cerrar la 0015 (29, 47, 13 y 6 filas); consta en CHANGELOG.md |
+| 0015 | CA6 | El dashboard carga sin errores de consola en escritorio y en móvil. | Cumple | comprobar.py navegador: OK; las gráficas de Forma se redibujan al cambiar el tamaño |
+| 0015 | CA7 | ARQUITECTURA.md y plan.md dicen que ya no quedan datos leídos por posición. | Cumple | ARQUITECTURA.md §10 dice que ya no quedan listas por posición; plan.md lo recoge |
+| 0015 | CA8 | 0007/B2 queda hecho (spec 0015) en el backlog de 0007. | Cumple | specs/0007 backlog: B2 hecho (spec 0015, T5) |
+| 0015 | CA-cierre | Backlog de la 0015 revisado con el proceso nuevo. | Cumple | specs/0015 tiene su Revisión al cierre |
+| 0016 | CA1 | comprobar.py navegador pasa en escritorio y móvil y dice cuántas pestañas ha revisado. | Cumple | Salida actual: 7 pestañas en escritorio, móvil y escritorio oscuro, y la ficha de un día |
+| 0016 | CA2 | Detecta en copias: excepción, pestaña vacía, undefined, NaN, scroll horizontal y página colgada. | Cumple | Copias probadas en la 0016: excepción, pestaña vacía, undefined, NaN, scroll en móvil y cuelgue (tiempo agotado a los 30 s); todas con código 1 |
+| 0016 | CA3 | Sin navegador o sin Node da aviso y código 0. | Cumple | Probado con COMPROBAR_NAVEGADOR=ninguno y sin Node: AVISO y código 0 |
+| 0016 | CA4 | No deja procesos del navegador ni el perfil temporal, ni cuando falla. | Cumple | Durante la comprobación hay 14 procesos; al terminar, 0 y ningún perfil temporal, también tras el cuelgue |
+| 0016 | CA5 | La generación tarda como mucho unos 10 s más que antes. | Cumple | Medido en la 0020: 7,8 s de generación con las tres vistas, frente a 1,4 s antes de la 0016 |
+| 0016 | CA6 | No accede a la red: fichero local, sin extensiones, sin sincronización. | Cumple | comprobar.py arranca el navegador con --disable-extensions, --disable-sync y --disable-background-networking |
+| 0016 | CA7 | Skill verificar-dashboard, ARQUITECTURA.md y README.md lo explican. | Cumple | navegador aparece en verificar-dashboard (4), ARQUITECTURA.md (9) y README.md (4) |
+| 0016 | CA8 | 0005/B1 queda hecho (spec 0016) en el backlog de 0005. | Cumple | specs/0005 backlog: B1 hecho (spec 0016, T5) |
+| 0016 | CA-cierre | Backlog de la 0016 revisado con el proceso nuevo. | Cumple | specs/0016 tiene su Revisión al cierre |
+| 0017 | CA1 | Las marcas del eje de sueño son horas enteras, como mucho 5, y el eje cubre la barra más alta. | Cumple | En el dashboard: 0 h, 2 h, 4 h, 6 h y 8 h; el máximo del eje cubre el mayor dato de sueño |
+| 0017 | CA2 | Las otras pestañas y gráficas no cambian. | Histórico | Huellas tomadas al cerrar la 0017; desde entonces han cambiado otras specs a propósito |
+| 0017 | CA3 | comprobar.py navegador pasa; escritorio y móvil sin errores. | Cumple | comprobar.py navegador: OK |
+| 0017 | CA4 | 0008/B2 queda hecho (spec 0017) en el backlog de 0008. | Cumple | specs/0008 backlog: B2 hecho (spec 0017, T2) |
+| 0017 | CA-cierre | Backlog de la 0017 revisado con el proceso nuevo. | Cumple | specs/0017 tiene su Revisión al cierre |
+| 0018 | CA1 | Los textos de las tarjetas se mueven a plan.json y ya no están en build_dashboard.py. | Cumple | Los textos de ritmos y claves no aparecen literales en build_dashboard.py (0 coincidencias) |
+| 0018 | CA2 | Huellas iguales de las 7 pestañas antes y después. | Histórico | Huellas tomadas al cerrar la 0018; consta en CHANGELOG.md |
+| 0018 | CA3 | comprobar.py plan falla si falta una de las tres claves o tiene mala forma. | Cumple | Copias probadas en la 0018: sin ritmos, sin claves, ritmo mal formado y nota que no es texto; todas con código 1 |
+| 0018 | CA4 | comprobar.py navegador pasa. | Cumple | comprobar.py navegador: OK |
+| 0018 | CA5 | Regla, skill, _info y ARQUITECTURA.md lo explican. | Cumple | ritmos y claves aparecen en plan.md, cambiar-plan y ARQUITECTURA.md; _info de plan.json lo describe |
+| 0018 | CA6 | 0013/B2 queda hecho (spec 0018) en el backlog de 0013. | Cumple | specs/0013 backlog: B2 hecho (spec 0018, T3) |
+| 0018 | CA-cierre | Backlog de la 0018 revisado con el proceso nuevo. | Cumple | specs/0018 tiene su Revisión al cierre |
+| 0019 | CA1 | steps() no contiene textos de sesión, solo condiciones y referencias a plantillas. | Cumple | No hay frases literales en steps(); solo TS, TF, TPL y FR |
+| 0019 | CA2 | Huella igual de steps() en los 154 días y en 1.050 sesiones inventadas. | Cumple | Huella de las 1.050 sesiones medida después de la 0019: 99955f074cff0893, igual que la de referencia de la 0019 |
+| 0019 | CA3 | comprobar.py plan falla si falta una plantilla o frase, o si un hueco no existe. | Cumple | Copias probadas en la 0019: sin plantilla, sin frase, hueco desconocido, sin frases y frase que no es texto |
+| 0019 | CA4 | comprobar.py navegador pasa y las 7 pestañas no cambian. | Cumple | Navegador OK; huellas de las 7 pestañas iguales antes y después de la 0019 |
+| 0019 | CA5 | Regla, skill, _info y ARQUITECTURA.md explican plantillas y huecos. | Cumple | plantillas y huecos aparecen en plan.md, cambiar-plan y ARQUITECTURA.md |
+| 0019 | CA6 | 0013/B1 queda hecho (spec 0019) en el backlog de 0013. | Cumple | specs/0013 backlog: B1 hecho (spec 0019, T4) |
+| 0019 | CA-cierre | Backlog de la 0019 revisado con el proceso nuevo. | Cumple | specs/0019 tiene su Revisión al cierre |
+| 0020 | CA1 | comprobar.py navegador tiene tres pasadas y falla con gráfica sin dibujar o tema oscuro roto. | Cumple | Salida actual: escritorio, móvil y escritorio oscuro; copias con gráfica sin dibujar y tema roto dan error |
+| 0020 | CA2 | comprobar.py reglas falla con un .py sin regla y con un patrón que coge .venv. | Cumple | Proyecto de prueba en el scratchpad: error por nuevo.py sin regla y por el patrón **/*.bat |
+| 0020 | CA3 | comprobar.py entrenamientos da las mismas huellas que la 0012 y falla si un script cambia. | Cumple | huellas.json con las huellas de la 0012; script con fecha cambiada: error; restaurado |
+| 0020 | CA4 | Ningún script se ejecuta contra Garmin: arnés cambia Garmin y bloquea sockets. | Cumple | arnes.py bloquea los sockets y sustituye Garmin antes de ejecutar el script (probado con una conexión real) |
+| 0020 | CA5 | comprobar.py specs incluye reglas; skills, ARQUITECTURA.md y README lo explican. | Cumple | specs ejecuta reglas; cambio-sdd, ARQUITECTURA.md y README lo mencionan |
+| 0020 | CA6 | 0016/B1, 0011/B1 y 0012/B1 quedan hecho (spec 0020). | Cumple | Los tres backlogs tienen su ítem hecho (spec 0020, T1, T2 y T3) |
+| 0020 | CA-cierre | Backlog de la 0020 revisado con el proceso nuevo. | Cumple | specs/0020 tiene su Revisión al cierre |
+| 0021 | CA1 | assign_novablast.py sin --ejecutar sale antes de crear el cliente y el resto del código es el mismo. | Cumple | Sin opciones: «no se ha tocado Garmin» y salida; el cuerpo es idéntico al original |
+| 0021 | CA2 | No queda assign_novablast.py en la raíz; .gitignore no lo excluye; no hay credenciales. | Cumple | No está en la raíz; .gitignore sin la línea; grep de tokens y contraseñas sin resultados |
+| 0021 | CA3 | comprobar.py reglas pasa y python.md ya no lista la ruta antigua. | Cumple | reglas: OK; python.md no menciona assign_novablast |
+| 0021 | CA4 | ARQUITECTURA.md, python.md y actualizar-dashboard usan la ruta nueva. | Cumple | Solo queda una nota histórica en ARQUITECTURA.md §2.2 («antes estaba en la raíz»); no es una ruta de uso |
+| 0021 | CA5 | 0002/B1 hecho (spec 0021); 0001/B1 y 0001/B2 descartado. | Cumple | Backlogs de 0002 y 0001 con esos estados y su motivo |
+| 0021 | CA-cierre | Backlog de la 0021 revisado con el proceso nuevo. | Cumple | specs/0021 tiene su Revisión al cierre |
+| 0022 | CA1 | El HTML abre sin errores de consola en escritorio y móvil, sin scroll horizontal, con tema oscuro. | Cumple | Navegador: sin errores de consola en la última visita (0023); sin scroll horizontal a 375 px; tema oscuro aplicado |
+| 0022 | CA2 | No carga nada de fuera y funciona como fichero. | Cumple | comprobar.py docs: sin recursos externos; el HTML abre como fichero local |
+| 0022 | CA3 | Cada enlace del índice lleva a una sección que existe. | Cumple | Los 14 enlaces del índice tienen su sección (0 rotos, comprobado en la 0022 y la 0023) |
+| 0022 | CA4 | Aparecen todos los ficheros de git. | Cumple | comprobar.py docs: ningún fichero de git sin mencionar |
+| 0022 | CA5 | Lo que dice coincide con el código (modos, pestañas, plan, PL, huecos, skills). | Cumple, ampliado por 0023 | comprobar.py docs comprueba modos, pestañas, secciones, huecos, skills y reglas |
+| 0022 | CA6 | No contiene datos personales concretos. | Cumple | Búsqueda sin pesos, pulsaciones, tiempos ni ritmos reales (0 coincidencias) |
+| 0022 | CA7 | README, CLAUDE.md, ARQUITECTURA.md y documentar-cambios lo mencionan. | Cumple | ingenieria-inversa aparece en las cuatro |
+| 0022 | CA8 | La auditoría del SDD se ejecuta con un script reproducible y su resultado está en el HTML. | Cumple, ampliado por 0024 | La auditoría vive ahora en docs/generar.py y se regenera con el HTML |
+| 0022 | CA-cierre | Backlog de la 0022 revisado con el proceso nuevo. | Cumple | specs/0022 tiene su Revisión al cierre |
+| 0023 | CA1 | comprobar.py docs pasa con el HTML actualizado. | Cumple | Pasó al cerrar la 0023; hoy falla hasta completar los criterios de la 0024, que es lo esperado |
+| 0023 | CA2 | Falla con mensaje que nombra lo que falta en copias de fichero, modo, pestaña, skill, spec y recurso externo. | Cumple | Seis copias probadas en la 0023 con código 1 y el nombre de lo que faltaba |
+| 0023 | CA3 | comprobar.py specs incluye docs, y sin el HTML solo avisa. | Cumple | specs ejecuta docs; sin el HTML da AVISO y código 0 |
+| 0023 | CA4 | El HTML tiene la 0022 en la auditoría y la 0023 en el historial. | Cumple | La auditoría tiene 23 filas y el historial 23 entradas |
+| 0023 | CA5 | 0022/B1 queda hecho (spec 0023) en el backlog de 0022. | Cumple | specs/0022 backlog: B1 hecho (spec 0023, T2) |
+| 0023 | CA-cierre | Backlog de la 0023 revisado con el proceso nuevo. | Cumple | specs/0023 tiene su Revisión al cierre |
+| 0024 | CA1 | criterios.md tiene una fila por criterio de las specs 0001 a 0023 y de la 0024. | Cumple | 183 filas: 174 de las specs 0001 a 0023 y 9 de la 0024; comprobado con generar.registro_criterios() |
+| 0024 | CA2 | Ningún criterio queda No cumple sin corregir o en el backlog con motivo. | Cumple | Ninguna fila tiene veredicto No cumple; en la revisión no hubo fallos que corregir |
+| 0024 | CA3 | Cada corrección tiene su verificación y el dashboard pasa comprobar.py navegador. | Cumple | Correcciones: nota de la APK en ARQUITECTURA §10 (verificada contra la carpeta), y regex de @import en comprobar.py (probado con un @import real y con el texto). comprobar.py navegador: OK |
+| 0024 | CA4 | docs/generar.py regenera el HTML y dos ejecuciones dan el mismo fichero. | Cumple | Dos ejecuciones seguidas: cmp idéntico |
+| 0024 | CA5 | comprobar.py docs falla con mensaje si el HTML no está regenerado o si falta un criterio en criterios.md. | Cumple | Probado: HTML modificado da «no está alineado… ejecuta python docs/generar.py»; criterio 0001/CA1 quitado da «faltan en docs/criterios.md»; ambos restaurados |
+| 0024 | CA6 | cambio-sdd, sdd.md y documentar-cambios incluyen el paso de regenerar el HTML. | Cumple | docs/generar.py aparece en cambio-sdd (1), sdd.md (1) y documentar-cambios (2); python.md cubre docs/*.py |
+| 0024 | CA7 | El HTML muestra veredictos por spec, recuento, sección «Qué sobra» con recomendación y cómo se mantiene alineado. | Cumple | 23 desplegables de criterios, 174 filas con veredicto, recuento por tipo, sección 15 con recomendaciones y el párrafo de la sección 11 |
+| 0024 | CA8 | El HTML abre sin errores de consola en escritorio, móvil y tema oscuro, sin datos personales. | Cumple | Navegador: sin errores; móvil sin desbordamiento; tema oscuro con fondo oscuro; búsqueda de pesos, pulsaciones y tiempos sin resultados |
+| 0024 | CA-cierre | Backlog de la 0024 revisado con el proceso nuevo. | Cumple | specs/0024 tiene su Revisión al cierre; no hay ítems de otras specs que resolver |

@@ -1,0 +1,30 @@
+{
+ "hoy": [
+  "renderHoy",
+  "Sesión de hoy, próxima carrera y semana; valoración de recuperación; sueño, VFC, Body Battery; pasos y calorías."
+ ],
+ "rs": [
+  "renderRs",
+  "El Resumen de `coach.py`: veredicto, KPI, lo que va bien, lo que vigilar y consejos."
+ ],
+ "ag": [
+  "renderAg",
+  "Una tarjeta por día: plan, lo hecho, recuperación, valoración (`agVerdict`) y consejo."
+ ],
+ "rd": [
+  "renderRd",
+  "VO2 máx., predicciones de carrera, umbral de lactato (ritmo, FC, potencia) y mejores marcas."
+ ],
+ "ls": [
+  "renderLs",
+  "Lista filtrable de actividades; cada una abre su ficha (`openAct`)."
+ ],
+ "pl": [
+  "renderPl",
+  "Objetivo y fases, calendario mensual (`renderCal`), próximas carreras, ritmos de referencia y cumplimiento semanal."
+ ],
+ "nu": [
+  "renderNu",
+  "Calorías y carbohidratos por tipo de día (`nutDay`), proyección y menús de ejemplo."
+ ]
+}

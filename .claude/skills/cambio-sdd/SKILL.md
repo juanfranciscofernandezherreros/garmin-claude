@@ -60,7 +60,12 @@ Enseña al usuario un resumen corto: objetivo, qué incluye y qué no, criterios
    - Rellena la sección «Revisión al cierre» con la fecha. Si no hubo ítems, «Sin pendientes».
    - Marca el criterio `CA-cierre` de `spec.md`.
 4. **Spec:** solo después del paso 3, `spec.md` pasa a `cerrada` con su línea en el registro de cambios.
-5. **Comprobación automática:** ejecuta `.\.venv\Scripts\python.exe comprobar.py specs`. Debe dar `specs: OK`. Comprueba en todas las specs cerradas que no quedan criterios sin marcar ni tareas sin hacer, que existe la «Revisión al cierre» y que cada ítem de backlog resuelto por una tarea hecha está en `hecho`. Al final ejecuta también `comprobar.py reglas` (spec 0020): avisa si un `.py` o `.bat` nuevo no está en `paths:` de su regla. Si da `ERROR`, corrígelo antes de dar la spec por cerrada.
+4b. **Ingeniería inversa alineada (spec 0024):**
+   - Añade a `docs/criterios.md` una fila por cada criterio de esta spec, con su veredicto (`Cumple`, `Cumple, ampliado por NNNN`, `Histórico`, `No cumple → corregido` o `No cumple → backlog`) y la prueba concreta.
+   - Añade su resumen de una línea a `docs/fuente/historial.json`.
+   - Si el cambio afecta a la arquitectura, actualiza el texto de `docs/fuente/` (y `docs/fuente/ficheros.json` si hay ficheros nuevos).
+   - Ejecuta `.\.venv\Scripts\python.exe docs\generar.py`. Si dice «No se ha generado», añade lo que pide y repite.
+5. **Comprobación automática:** ejecuta `.\.venv\Scripts\python.exe comprobar.py specs`. Debe dar `specs: OK`. Comprueba en todas las specs cerradas que no quedan criterios sin marcar ni tareas sin hacer, que existe la «Revisión al cierre» y que cada ítem de backlog resuelto por una tarea hecha está en `hecho`. Al final ejecuta también `comprobar.py reglas` (spec 0020), que avisa si un `.py` o `.bat` nuevo no está en `paths:` de su regla, y `comprobar.py docs` (specs 0023 y 0024), que falla si `docs/ingenieria-inversa.html` no es exactamente lo que genera `docs/generar.py`: la spec no se cierra con la ingeniería inversa desalineada. Si da `ERROR`, corrígelo antes de dar la spec por cerrada.
 6. Resume al usuario: qué cambió, qué criterios se verificaron, cuáles no, y dónde está el registro. Pregunta si quiere subir a GitHub; no hagas commit ni push sin su permiso.
 
 ## Reglas

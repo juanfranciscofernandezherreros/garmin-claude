@@ -1,0 +1,9 @@
+{
+ "privacidad": "Datos de salud, credenciales, repositorio privado.",
+ "sdd": "Proceso spec → aprobación → tareas → backlog → registro.",
+ "python": "`.venv`, UTF-8, nada contra Garmin sin confirmación, pausas de la API.",
+ "plan": "Formato de `plan.json`, plantillas, fechas, objetos con nombre.",
+ "interfaz": "Español, sin recursos externos, decimales con coma, colores de estado, tema y móvil.",
+ "resumen": "Textos y umbrales del entrenador.",
+ "lanzadores": "Rutas relativas, sin pausas en `run_sync.bat`, logs separados."
+}

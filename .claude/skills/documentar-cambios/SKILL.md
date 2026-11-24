@@ -24,7 +24,12 @@ Este proyecto se documenta **siempre**. Cada cambio se refleja en `ARQUITECTURA.
 
 Si el cambio afecta a cómo se usa el proyecto (instalación, comandos, pestañas visibles), actualiza también el [README.md](../../../README.md).
 
-Si afecta a la arquitectura (un fichero nuevo, el flujo de datos, un campo de `PL`, una pestaña, una comprobación, un skill o una regla), actualiza también [docs/ingenieria-inversa.html](../../../docs/ingenieria-inversa.html) (spec 0022): es la versión visual de este documento, escrita a mano, y la sección «Auditoría del SDD» resume el estado de cada spec. No pongas en él datos personales; ábrelo después en el navegador y comprueba que no hay errores de consola. `comprobar.py docs` (que también lanza `comprobar.py specs` al cerrar una spec) dice qué le falta: un fichero, un modo, una pestaña, un skill, una regla, una sección del plan, un hueco o una spec cerrada en el historial o la auditoría (spec 0023).
+Si afecta a la arquitectura (un fichero nuevo, el flujo de datos, un campo de `PL`, una pestaña, una comprobación, un skill o una regla), actualiza también la ingeniería inversa (specs 0022–0024). **No edites `docs/ingenieria-inversa.html`**: lo escribe `docs/generar.py`. Cambia sus fuentes:
+- el texto o un diagrama: `docs/fuente/cuerpo.html` y `docs/fuente/diagramas.svg`;
+- un fichero nuevo: `docs/fuente/ficheros.json` (si falta, el generador lo dice);
+- una regla o una pestaña nueva: `docs/fuente/reglas.json` o `docs/fuente/pestanas.json`.
+
+Después ejecuta `python docs/generar.py`. Lo que sale del código (modos, skills, secciones del plan, auditoría) se actualiza solo. `comprobar.py docs` falla si el HTML no está regenerado. No pongas datos personales en las fuentes.
 
 ## Pasos
 

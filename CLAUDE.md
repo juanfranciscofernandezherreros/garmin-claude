@@ -29,7 +29,7 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 ## Cambios
 
 - Verifica en el navegador, en escritorio y en móvil, antes de dar algo por hecho. Usa el skill `verificar-dashboard`.
-- Documenta el cambio en `ARQUITECTURA.md` **en la misma sesión**. Cada fichero, función, pestaña o tarea nueva debe aparecer allí. Si el cambio afecta a la arquitectura (ficheros, flujo de datos, `PL`, pestañas, comprobaciones, skills o reglas), actualiza también `docs/ingenieria-inversa.html`.
+- Documenta el cambio en `ARQUITECTURA.md` **en la misma sesión**. Cada fichero, función, pestaña o tarea nueva debe aparecer allí. Si el cambio afecta a la arquitectura (ficheros, flujo de datos, `PL`, pestañas, comprobaciones, skills o reglas), actualiza también sus fuentes en `docs/fuente/` y regenera con `python docs/generar.py` (nunca edites `docs/ingenieria-inversa.html` a mano).
 - Si cambia el flujo de uso, actualiza también el README.
 - Todo cambio sigue el proceso SDD de la regla `sdd.md`.
 

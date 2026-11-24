@@ -1,0 +1,202 @@
+{
+ ".claude/launch.json": {
+  "grupo": "Claude",
+  "que": "Servidores para el panel de vista previa: `dashboard` (puerto 8765).",
+  "cuando": "Al previsualizar"
+ },
+ ".gitignore": {
+  "grupo": "Configuración",
+  "que": "Deja fuera de git `.venv/`, `.garmin_tokens`, `data/`, los logs, `dashboard.html` y `.claude/settings.local.json`.",
+  "cuando": "—"
+ },
+ "ARQUITECTURA.md": {
+  "grupo": "Documentación",
+  "que": "La referencia técnica que se actualiza en cada cambio. Este HTML la explica de forma visual.",
+  "cuando": "Se edita con cada cambio"
+ },
+ "Actualizar dashboard.bat": {
+  "grupo": "Lanzador",
+  "que": "**El de doble clic.** Los tres pasos con mensajes; abre el dashboard al terminar y se queda abierto si hay error.",
+  "cuando": "Cuando el usuario quiere sus datos"
+ },
+ "CHANGELOG.md": {
+  "grupo": "Documentación",
+  "que": "Registro de cada cambio: qué, por qué, ficheros, verificación y backlog.",
+  "cuando": "Se añade una entrada por cambio"
+ },
+ "CLAUDE.md": {
+  "grupo": "Claude",
+  "que": "Instrucciones para Claude: idioma, tabla de reglas, rutina manual de skills, ficheros clave y lo que no tocar.",
+  "cuando": "Lo lee Claude en cada sesión"
+ },
+ "README.md": {
+  "grupo": "Documentación",
+  "que": "Para personas: instalación, uso diario, estructura y privacidad.",
+  "cuando": "—"
+ },
+ "backfill_stats.py": {
+  "grupo": "Descarga",
+  "que": "Rellena el histórico de `stats`, `sleep` o `hrv` desde una fecha, saltando lo ya descargado.",
+  "cuando": "A mano, para rellenar huecos"
+ },
+ "build_dashboard.py": {
+  "grupo": "Dashboard",
+  "que": "El generador: lee `data/` y `plan.json`, construye `rows`, `DET` y `PL`, llama a `coach.py` y escribe `dashboard.html` con todo el HTML, CSS y JS. Al final ejecuta las comprobaciones.",
+  "cuando": "Cada vez que se actualiza el dashboard"
+ },
+ "coach.py": {
+  "grupo": "Dashboard",
+  "que": "Motor del **Resumen**: veredicto, mensaje, avisos, consejos, KPI y volumen de 12 semanas. Devuelve textos ya redactados; no pinta nada.",
+  "cuando": "Lo llama `build_dashboard.py`"
+ },
+ "comprobar.py": {
+  "grupo": "Comprobación",
+  "que": "Comprobaciones automáticas, con siete modos: `plan`, `dashboard`, `navegador`, `specs`, `reglas`, `entrenamientos` y `docs` (ver la sección 9).",
+  "cuando": "En la generación, al cerrar una spec o a mano"
+ },
+ "comprobar_navegador.js": {
+  "grupo": "Comprobación",
+  "que": "Maneja Edge o Chrome sin ventana por su protocolo de depuración (WebSocket de Node, sin dependencias) y pulsa cada pestaña en tres vistas.",
+  "cuando": "Lo lanza `comprobar.py navegador`"
+ },
+ "docs/criterios.md": {
+  "grupo": "Documentación",
+  "que": "Registro vivo: veredicto y prueba de cada criterio de cada spec cerrada (spec 0024). Cada spec nueva añade los suyos al cerrar.",
+  "cuando": "Al cerrar cada spec"
+ },
+ "docs/fuente/cuerpo.html": {
+  "grupo": "Documentación",
+  "que": "Texto de este documento, escrito a mano, con marcadores que rellena `docs/generar.py`.",
+  "cuando": "Cuando cambia la arquitectura"
+ },
+ "docs/fuente/diagramas.svg": {
+  "grupo": "Documentación",
+  "que": "Los cinco diagramas de este documento.",
+  "cuando": "Cuando cambia la arquitectura"
+ },
+ "docs/fuente/ficheros.json": {
+  "grupo": "Documentación",
+  "que": "Descripción de cada fichero del repositorio para el mapa de la sección 2. Un fichero nuevo sin descripción hace fallar el generador.",
+  "cuando": "Al añadir un fichero"
+ },
+ "docs/fuente/historial.json": {
+  "grupo": "Documentación",
+  "que": "Resumen de una línea de cada spec para el historial.",
+  "cuando": "Al cerrar cada spec"
+ },
+ "docs/fuente/pestanas.json": {
+  "grupo": "Documentación",
+  "que": "Función de pintado y contenido de cada pestaña del dashboard.",
+  "cuando": "Al añadir o cambiar una pestaña"
+ },
+ "docs/fuente/reglas.json": {
+  "grupo": "Documentación",
+  "que": "Qué cubre cada regla de `.claude/rules/`.",
+  "cuando": "Al añadir o cambiar una regla"
+ },
+ "docs/generar.py": {
+  "grupo": "Documentación",
+  "que": "Genera este documento desde el repositorio (spec 0024). Determinista: `comprobar.py docs` lo vuelve a generar y lo compara; si no coincide, la spec no se puede cerrar.",
+  "cuando": "Al cerrar cada spec (lo hace el skill `cambio-sdd`)"
+ },
+ "docs/ingenieria-inversa.html": {
+  "grupo": "Documentación",
+  "que": "Este documento: la ingeniería inversa del proyecto y la auditoría del SDD (specs 0022–0024). Lo escribe `docs/generar.py`; no se edita a mano.",
+  "cuando": "Se actualiza con los cambios de arquitectura"
+ },
+ "garmin_details.py": {
+  "grupo": "Descarga",
+  "que": "Para cada actividad sin detalle: vueltas, zonas de FC, series de gimnasio, gráficas (ritmo, FC, cadencia, potencia, altitud) y clima. Pausa de 0,3 s entre llamadas.",
+  "cuando": "Justo después de `garmin_sync.py`"
+ },
+ "garmin_login.py": {
+  "grupo": "Descarga",
+  "que": "Pide email, contraseña y código MFA en la terminal y guarda **solo los tokens** en `.garmin_tokens`. La contraseña no se guarda.",
+  "cuando": "Una vez, o cuando caducan los tokens"
+ },
+ "garmin_sync.py": {
+  "grupo": "Descarga",
+  "que": "Descarga los datos diarios (por defecto, los últimos 3 días; la primera vez 90), las actividades nuevas, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera.",
+  "cuando": "A mano o desde los `.bat`"
+ },
+ "plan.json": {
+  "grupo": "Plan",
+  "que": "Los **datos** del plan: carreras, semanas, detalle de las series, sesiones por fecha y todos los textos (incluidas las plantillas con huecos).",
+  "cuando": "Se edita a mano o con el skill `cambiar-plan`"
+ },
+ "run_sync.bat": {
+  "grupo": "Lanzador",
+  "que": "Sync, detalles y dashboard sin ventana ni pausas; la salida va a `sync_output.log`. Ya no está programado.",
+  "cuando": "Si algún día se programa"
+ },
+ "scripts/entrenamientos/README.md": {
+  "grupo": "Documentación",
+  "que": "Qué enseña cada plantilla, el módulo común y cómo crear un entrenamiento nuevo.",
+  "cuando": "—"
+ },
+ "scripts/entrenamientos/arnes.py": {
+  "grupo": "Comprobación",
+  "que": "Prueba sin Garmin: bloquea la red, cambia `garminconnect.Garmin` por un falso que anota las llamadas y ejecuta un script con `--ejecutar`. Imprime solo una huella.",
+  "cuando": "Lo lanza `comprobar.py entrenamientos`"
+ },
+ "scripts/entrenamientos/create_club_5x1000_progresivo.py": {
+  "grupo": "Escritura en Garmin",
+  "que": "Plantilla: pasos en bucle con un ritmo que baja serie a serie.",
+  "cuando": "Solo con `--ejecutar` y confirmación"
+ },
+ "scripts/entrenamientos/create_club_november.py": {
+  "grupo": "Escritura en Garmin",
+  "que": "Plantilla: varias sesiones en una ejecución.",
+  "cuando": "Solo con `--ejecutar` y confirmación"
+ },
+ "scripts/entrenamientos/create_workout_10x400.py": {
+  "grupo": "Escritura en Garmin",
+  "que": "Plantilla: grupo de repetición sin ritmo objetivo.",
+  "cuando": "Solo con `--ejecutar` y confirmación"
+ },
+ "scripts/entrenamientos/create_workout_300_800.py": {
+  "grupo": "Escritura en Garmin",
+  "que": "Plantilla: dos distancias con ritmo objetivo por paso; borra antes una versión anterior.",
+  "cuando": "Solo con `--ejecutar` y confirmación"
+ },
+ "scripts/entrenamientos/create_zara_race.py": {
+  "grupo": "Escritura en Garmin",
+  "que": "Plantilla: plan de carrera km a km con descripción por tramo y final abierto (`lap.button`).",
+  "cuando": "Solo con `--ejecutar` y confirmación"
+ },
+ "scripts/entrenamientos/garmin_comun.py": {
+  "grupo": "Escritura en Garmin",
+  "que": "Módulo común: `proteger()`, `conectar()`, `ritmo()`, `rango()`, `borrar()` y `subir()`.",
+  "cuando": "Lo importan los scripts de entrenamientos"
+ },
+ "scripts/entrenamientos/huellas.json": {
+  "grupo": "Comprobación",
+  "que": "Huella SHA-256 de lo que envía cada script de entrenamientos.",
+  "cuando": "Se reescribe con `comprobar.py entrenamientos actualizar`"
+ },
+ "scripts/material/README.md": {
+  "grupo": "Documentación",
+  "que": "Uso del script de material.",
+  "cuando": "—"
+ },
+ "scripts/material/assign_novablast.py": {
+  "grupo": "Escritura en Garmin",
+  "que": "Crea la zapatilla si no existe, la asigna a las carreras desde su estreno y la pone por defecto. No duplica si se repite.",
+  "cuando": "Solo con `--ejecutar` y confirmación"
+ },
+ "serve.py": {
+  "grupo": "Dashboard",
+  "que": "Servidor HTTP local sin caché (`no-store`), por defecto en el puerto 8765.",
+  "cuando": "Opcional, para verlo en el navegador"
+ },
+ "ui/mobile.css": {
+  "grupo": "Dashboard",
+  "que": "Estilos para móvil (≤ 860 px): barra inferior, densidad de tarjetas, tablas desplazables. Se incrusta en el HTML.",
+  "cuando": "En cada generación"
+ },
+ "ui/mobile.js": {
+  "grupo": "Dashboard",
+  "que": "Barra de navegación inferior, tablas desplazables, versiones de `bars()`/`line()` al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML.",
+  "cuando": "En cada generación"
+ }
+}

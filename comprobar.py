@@ -634,9 +634,21 @@ def docs(ruta=None):
         if not aud or f"<b>{n}</b>" not in aud[1]: errores.append(f"la spec {n} no está en la auditoría del SDD")
 
     # Sin recursos externos (las direcciones locales del servidor de serve.py no cuentan)
-    for m in sorted(set(re.findall(r"https?://[^\s\"'<>]+|\bsrc=|@import", h))):
+    # Solo cuenta el uso real (un @import con comillas o url(), o un src= de atributo), no el texto que los nombra
+    for m in sorted(set(re.findall(r"https?://[^\s\"'<>]+|\bsrc=|@import\s*(?:url\(|[\"'])", h))):
         if not re.match(r"https?://(127\.0\.0\.1|localhost)[:/]", m):
             errores.append(f"carga o enlaza algo externo: {m}")
+    # Alineado con el repositorio (spec 0024): el HTML guardado debe ser exactamente el que genera docs/generar.py
+    if ruta.resolve() == (ROOT / "docs" / "ingenieria-inversa.html").resolve() and (ROOT / "docs" / "generar.py").exists():
+        import importlib.util
+        spec_gen = importlib.util.spec_from_file_location("generar_docs", ROOT / "docs" / "generar.py")
+        gen = importlib.util.module_from_spec(spec_gen); spec_gen.loader.exec_module(gen)
+        try:
+            nuevo = gen.construir()
+            if nuevo != h:
+                errores.append("el HTML no está alineado con las specs y el código: ejecuta «python docs/generar.py» y vuelve a comprobar")
+        except gen.FaltaDato as e:
+            errores.append(f"no se puede generar el HTML: {e}")
     print(f"  {len(codigos)} nombres en <code>, {len(cerradas)} specs cerradas")
     return _informe("docs", errores, avisos)
 

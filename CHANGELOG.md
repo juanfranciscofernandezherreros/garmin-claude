@@ -15,6 +15,27 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Auditoría de los criterios y documentación siempre alineada con las specs (spec 0024)
+- **Qué:**
+  - `docs/criterios.md` tiene el veredicto y la prueba de los 183 criterios de las specs 0001 a 0024, y el HTML los muestra con un desplegable por spec.
+  - `docs/generar.py` genera `docs/ingenieria-inversa.html` desde el repositorio y sus fuentes en `docs/fuente/`. El HTML ya no se edita a mano.
+  - `comprobar.py docs` regenera el HTML y lo compara; `comprobar.py specs` lo ejecuta al cerrar cada spec, así que no se puede cerrar una spec con la ingeniería inversa desalineada.
+  - Skills `cambio-sdd` y `documentar-cambios`, reglas `sdd.md` y `python.md` y las notas de ARQUITECTURA, README y CLAUDE.md dicen cómo se mantiene.
+  - El HTML tiene una sección 15, «Qué sobra o no tiene interés», con una recomendación para cada punto. No se ha borrado nada.
+- **Por qué:** pediste que se cumplieran todas las specs y que la ingeniería inversa siempre quede alineada con las specs en cada cambio.
+- **Resultado de la auditoría:**
+  - Todos los criterios tienen veredicto y prueba: 183 en total: 151 «Cumple», 10 «Cumple, ampliado por NNNN» (una spec posterior lo amplió a propósito) y 22 «Histórico». Hay que leer el «Histórico» como una comparación de «antes y después» verificada al cerrar esa spec, consignada en el changelog, que no se puede repetir con el código de hoy sin rehacer versiones antiguas.
+  - No hubo ningún criterio que no cumpliera, así que no hubo nada que corregir ni que llevar al backlog.
+- **Correcciones:**
+  - ARQUITECTURA.md §10 decía que `../garmin-apk/www` no existía. Sí existe, fuera del repositorio. Corregido.
+  - `comprobar.py docs` daba error por la palabra @import dentro de un texto. Ahora solo cuenta el uso real. Probado con un @import de verdad y con el texto.
+- **Verificación:**
+  - El generador es determinista: dos ejecuciones dan el mismo fichero.
+  - El desajuste se detecta con el mensaje que indica qué ejecutar, y un criterio sin registrar también se detecta. Ambas pruebas se hicieron sobre copias y los ficheros se restauraron.
+  - Navegador: sin errores de consola, móvil sin desbordamiento, tema oscuro correcto, 23 desplegables, 174 filas con veredicto y sin datos personales.
+- **Aprobación:** el usuario aprobó la spec y pidió que todo cuadre.
+- **Backlog:** sin ítems que resolver ni pendientes.
+
 ## 2026-11-24 — Comprobación automática de que el HTML de ingeniería inversa está al día (spec 0023)
 - **Qué:**
   - Nuevo `comprobar.py docs`. Da error si `docs/ingenieria-inversa.html` no menciona algo del código, nombrando lo que falta:

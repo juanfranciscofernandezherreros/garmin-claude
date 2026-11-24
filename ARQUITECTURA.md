@@ -124,6 +124,10 @@ Estos scripts **crean o modifican entrenamientos y zapatillas en Garmin Connect*
 | `.claude/skills/cambiar-plan/` | Skill: reflejar en el plan una sesión, semana o carrera. |
 | `.claude/skills/verificar-dashboard/` | Skill: comprobar en el navegador la consola, las pestañas y la vista móvil. |
 | `.claude/skills/documentar-cambios/` | Skill: actualizar `ARQUITECTURA.md` y el README tras un cambio. |
+| `.claude/skills/revision-semanal/` | Skill: informe de la semana (km frente al plan, sueño, recuperación y ajustes). |
+| `.claude/skills/arreglar-sincronizacion/` | Skill: diagnóstico y arreglo de la sincronización y de la tarea programada. |
+| `.claude/skills/crear-entrenamiento-garmin/` | Skill: crear y enviar un entrenamiento al reloj, con confirmación previa. |
+| `.claude/skills/ajustar-resumen/` | Skill: cambiar umbrales y textos de `coach.py` y comprobar su efecto. |
 | `.claude/launch.json` | Configuración de previsualización (ver arriba). |
 | `.venv/` | Entorno virtual de Python. Python 3.14. |
 | `sync.log` | Registro de `garmin_sync.py`, `garmin_details.py` y `build_dashboard.py`. |

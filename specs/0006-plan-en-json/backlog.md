@@ -3,7 +3,7 @@
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
 | B1 | Sacar también a datos los textos de sesión del front (`GYM`, `STR`, `RACE`, `ZARA` y los textos de `steps()`) | Alcance de 0006 | media | pendiente |
-| B2 | Validar el formato de `plan.json` en `comprobar.py` (fechas `AAAA-MM-DD`, tipos de día conocidos, `km` numérico) | Diseño de 0006 | media | pendiente |
+| B2 | Validar el formato de `plan.json` en `comprobar.py` (fechas `AAAA-MM-DD`, tipos de día conocidos, `km` numérico) | Diseño de 0006 | media | hecho (spec 0010, T4) |
 
 ## Estados
 

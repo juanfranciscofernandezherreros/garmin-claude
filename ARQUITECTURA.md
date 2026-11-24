@@ -116,7 +116,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `ui/mobile.css` | Estilos para móvil. Se incrusta en el HTML. |
 | `ui/mobile.js` | Barra de navegación inferior, tablas desplazables, gráficos al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML. |
 | `serve.py` | Servidor HTTP local sin caché (`no-store`). Uso: `python serve.py [puerto] [carpeta]`. |
-| `comprobar.py` | Comprobaciones automáticas (spec 0005). `dashboard`: pasa el JavaScript de `dashboard.html` por `node --check` (cada bloque y todos unidos, para detectar declaraciones duplicadas también entre bloques), valida el JSON incrustado y comprueba que cada pestaña tiene contenedor y función en `setTab()`. `specs`: en cada spec cerrada, criterios marcados, tareas hechas, «Revisión al cierre» y estado `hecho` de los ítems de backlog resueltos. Sale con código 1 si algo falla. No imprime datos. Si `node` no está en el PATH, avisa y omite solo la parte de JavaScript. |
+| `comprobar.py` | Comprobaciones automáticas (specs 0005 y 0010). `plan`: valida el formato de `plan.json` (ver §6.1). `dashboard`: pasa el JavaScript de `dashboard.html` por `node --check` (cada bloque y todos unidos, para detectar declaraciones duplicadas también entre bloques), valida el JSON incrustado y comprueba que cada pestaña tiene contenedor y función en `setTab()`. `specs`: en cada spec cerrada, criterios marcados, tareas hechas, «Revisión al cierre» y estado `hecho` de los ítems de backlog resueltos. Sale con código 1 si algo falla. No imprime datos. Si `node` no está en el PATH, avisa y omite solo la parte de JavaScript. |
 | `.claude/launch.json` | Configuraciones para el panel de previsualización: `dashboard` (puerto 8765) y `apk-www` (puerto 8766, carpeta `../garmin-apk/www`, que no existe en este proyecto). |
 
 ### 2.4 Lanzadores (.bat)
@@ -193,7 +193,7 @@ El script sigue este orden:
 6. **Recuperación → `PL.health`.** Un objeto por día con sueño, VFC, pulso, Body Battery y estrés (ver §4.1).
 7. **Rendimiento.** `PL.vo2` = `[fecha, VO2]`. `PL.pred` = `[fecha, 5K, 10K, media, maratón]` (segundos).
 8. **Resumen.** `PL.coach = coach(rows, DET, PL, lthr=…)`. Si falla, se escribe `None` y el dashboard se genera igualmente con un aviso.
-9. **Plan.** Lo lee de `plan.json` con `cargar_plan()`: `PL.races`, `PL.detail`, `PL.weeks` y `PL.dias` (ver §6).
+9. **Plan.** Lo lee de `plan.json` con `cargar_plan()` y valida su formato con `comprobar.plan()`; si hay errores se para aquí, antes de generar nada: `PL.races`, `PL.detail`, `PL.weeks` y `PL.dias` (ver §6).
 10. **Plantilla.** Reemplaza en `TEMPLATE`:
     - `__BUILT__` → fecha y hora de generación.
     - `__NACT__` → número de actividades.
@@ -287,7 +287,16 @@ Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin t
 | `detalle` | Por número de semana, pasos `[paso, texto]` de la sesión de calidad (calentamiento, series, ritmos, enfriamiento, «Ojo», «Garmin»). Las claves se guardan como texto y se convierten a número al cargar, porque `coach.py` las busca por número. | `PLAN["detail"]` / `PL.detail` |
 | `dias` | Sesión concreta de una fecha (`t`, `label`, `km`, `w`, `st`, `fv`), que sustituye a la de la semana tipo. `nota` es un comentario interno que no llega al calendario. | `PL.dias` |
 
-`cargar_plan()` en `build_dashboard.py` lee el fichero, comprueba que están las cuatro secciones y se para con un mensaje claro (línea y columna) si el JSON no es válido.
+`cargar_plan()` en `build_dashboard.py` lee el fichero, comprueba que están las cuatro secciones y se para con un mensaje claro (línea y columna) si el JSON no es válido. Después, `comprobar.plan()` valida el formato de cada entrada (spec 0010):
+
+| Sección | Errores (paran la generación) |
+|---|---|
+| `carreras` | 4 campos; fecha válida; nombre no vacío; distancia en texto; provisional 0/1. |
+| `semanas` | 8 campos con su tipo; números consecutivos desde 0 (comparados con la semana anterior, para que un hueco se informe una vez); lunes que cae en lunes y a 7 días del anterior. |
+| `detalle` | Clave de una semana existente; pasos `[texto, texto]`. |
+| `dias` | Fecha válida; `t` en las claves de `COL`; `label` no vacío; `km` número; `w` semana existente; `st` pasos `[texto, texto]`; `fv` en `VARIANTES_FV`; `nota` texto. |
+
+**Avisos** (no paran): campo desconocido en `dias` y fecha fuera del rango de las semanas.
 
 ### 6.2 Semana tipo (`dayPlan()` en el front)
 
@@ -477,7 +486,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y ap
 ## 10. Puntos frágiles y deuda técnica
 
 1. **Índices posicionales** en `PL.weeks`, `PL.races`, `PL.pred`, `PL.lt`, `PL.vo2` y `weight.series`. Ver §4.1. `PL.health` y `PL.stats` ya son objetos con nombre (spec 0007).
-2. **Parte del plan sigue en el código.** Los datos están en `plan.json`, pero la semana tipo (`dayPlan()`) y los textos de las sesiones (`GYM`, `STR`, `RACE`, `ZARA`, `steps()`) siguen en `build_dashboard.py` (backlog 0006/B1). `plan.json` no se valida más allá de su estructura (backlog 0006/B2).
+2. **Parte del plan sigue en el código.** Los datos están en `plan.json`, pero la semana tipo (`dayPlan()`) y los textos de las sesiones (`GYM`, `STR`, `RACE`, `ZARA`, `steps()`) siguen en `build_dashboard.py` (backlog 0006/B1). `plan.json` se valida en formato (spec 0010), pero no en contenido: un ritmo o un nombre de sesión equivocados no se detectan.
 3. **Duplicación:** el front tiene `GYM`, `STR`, `RACE`, `ZARA` y textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.
 5. **`fH` declarada dos veces** en el mismo `<script>` (corregido en la Agenda; si se vuelve a añadir, el dashboard deja de funcionar).

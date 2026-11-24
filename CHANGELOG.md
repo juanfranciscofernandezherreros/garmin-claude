@@ -15,6 +15,14 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Validación del formato de `plan.json` (spec 0010)
+- **Qué:** nuevo modo `comprobar.py plan`. Valida carreras, semanas, detalle y días: fechas válidas, lunes que caen en lunes y consecutivos, semanas numeradas sin huecos, tipos de día (leídos del mapa `COL` del código), `km` numérico, `w` de una semana existente, pasos `[texto, texto]` y variantes `fv` conocidas. Un campo desconocido o una fecha fuera del plan dan aviso sin parar. `build_dashboard.py` lo ejecuta justo después de cargar el plan y se para si hay errores.
+- **Por qué:** resuelve 0006/B2. Una errata en `plan.json` hacía desaparecer una sesión del calendario sin ningún aviso.
+- **Ficheros:** `comprobar.py`, `build_dashboard.py`, skill `cambiar-plan`, regla `plan.md`, `ARQUITECTURA.md` (§2.3, §4, §6.1, §10), `README.md`, `specs/0010-validar-plan-json/`, backlog de 0006.
+- **Verificación:** el `plan.json` real pasa sin errores ni avisos. Diez copias con un error distinto cada una fallan con su mensaje y código 1; dos copias con avisos dan código 0. Con un plan roto, `build_dashboard.py` se para con código 1 sin tocar `dashboard.html`. Un tipo de día nuevo añadido a `COL` se acepta sin tocar `comprobar.py`.
+- **Durante el cambio:** la primera versión informaba una semana saltada con 18 errores (uno por cada semana posterior). Se cambió para comparar cada semana con la anterior; ahora da 3 errores claros.
+- **Backlog:** `0006/B2` → `hecho (spec 0010, T4)`.
+
 ## 2026-11-24 — Decimales con coma en todo el dashboard (spec 0009)
 - **Qué:** nuevas funciones `fN(v, d)` (decimales fijos con coma) y `fR(v)` (valor ya redondeado, solo cambia el separador) en el JavaScript, y `_n(x, d)` en `coach.py`. Se sustituyen 31 `toFixed` que se mostraban, los valores sin formatear (VO2 máx, peso, W/kg, diferencias, eje de Entrenamientos) y 9 formatos del texto del Resumen. Las 4 coordenadas SVG siguen con `toFixed`.
 - **Por qué:** resuelve 0008/B1. El dashboard en español mostraba «0.0 de 18 km», «TE 3.7», «51.5».

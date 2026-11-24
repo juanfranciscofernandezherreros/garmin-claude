@@ -22,7 +22,7 @@ Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no 
 1. Cambio puntual: añade o actualiza la fecha en `dias` de `plan.json`. Si ya existe, actualízala; no la dupliques.
 2. Cambio de semana: `semanas` y `detalle`.
 3. Añade en `st` los consejos del entrenador para esa sesión. `nota` es un comentario interno que no se muestra.
-4. Regenera con el skill `actualizar-dashboard` (solo generación). Si `plan.json` tiene un error, la generación se para y dice dónde.
+4. Regenera con el skill `actualizar-dashboard` (solo generación). Antes de generar, `comprobar.py plan` valida el formato (spec 0010); con errores la generación se para y dice sección, entrada y motivo. Los tipos de día válidos son las claves de `COL` en `build_dashboard.py`; las variantes `fv` válidas están en `VARIANTES_FV` de `comprobar.py` (si añades una en el código, añádela también ahí).
 
 ## Formato
 

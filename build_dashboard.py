@@ -92,6 +92,10 @@ def cargar_plan(ruta):
 
 
 PLAN = cargar_plan(ROOT / "plan.json")
+# Formato de plan.json (spec 0010): con errores se para antes de generar nada
+from comprobar import plan as _validar_plan
+if _validar_plan(ROOT / "plan.json"):
+    sys.exit("plan.json tiene errores de formato (detalle arriba). Corrígelos y vuelve a generar.")
 
 # Peso: pesajes de Garmin (si los hay) y peso del perfil como respaldo
 WEIGHT = {"profile": None, "series": []}

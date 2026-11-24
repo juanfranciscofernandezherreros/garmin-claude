@@ -29,7 +29,7 @@ Los tipos de día (`t`) y su significado están en la sección 6.3 de [ARQUITECT
 1. Busca si ya existe esa fecha en `dias`. Si existe, actualízala en lugar de duplicarla.
 2. Escribe la entrada con `t`, `label`, `km` y `w` (número de semana). Si la sesión tiene pasos concretos, añade `st`. Si quieres dejar un comentario interno, usa `nota`: no se muestra.
 3. Si la fecha es hoy o mañana, añade además los consejos del entrenador en `st`: calentamiento, ritmos, FC y una nota de recuperación.
-4. Regenera con el skill `actualizar-dashboard` (solo el paso de generación). Si `plan.json` tiene un error, la generación se para y dice la línea y la columna.
+4. Regenera con el skill `actualizar-dashboard` (solo el paso de generación). Antes de generar se valida el formato de `plan.json` (spec 0010): fechas, tipo de día, `km` numérico, semana existente, pasos `[título, texto]`. Si hay un error, la generación se para y dice la sección, la entrada y el motivo (por ejemplo `dias.2026-11-31: fecha no válida o imposible`). Un campo desconocido solo da aviso. Para comprobarlo sin generar: `.\.venv\Scripts\python.exe comprobar.py plan`.
 5. Comprueba la pestaña **Plan** y la **Agenda** con el skill `verificar-dashboard`.
 6. Registra el cambio en `CHANGELOG.md` como «sin spec» (es un cambio de plan dictado en el chat).
 

@@ -1,0 +1,11 @@
+.venv/
+.garmin_tokens
+.garmin_tokens/
+data/
+sync.log
+sync_output.log
+*.log
+dashboard.html
+.claude/
+create_*.py
+assign_novablast.py

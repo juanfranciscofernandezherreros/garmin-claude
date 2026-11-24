@@ -1,0 +1,455 @@
+# Arquitectura del proyecto garmin-claude
+
+Documentación completa del proyecto: qué hace cada fichero, de dónde salen los datos, cómo se transforman y cómo se pinta el dashboard.
+
+> **Regla del proyecto:** cada cambio en el código (scripts, plan, pestañas, reglas del entrenador) debe reflejarse en este documento en la misma sesión.
+
+---
+
+## 1. Visión general
+
+```
+                 ┌─────────────────────────┐
+ Garmin Connect ─┤ garmin_login.py  (1 vez)│ → .garmin_tokens
+                 └─────────────────────────┘
+                              │
+     ┌────────────────────────┼─────────────────────────────┐
+     ▼                        ▼                             ▼
+ garmin_sync.py        garmin_details.py            create_*.py / assign_novablast.py
+ (diario, 07:00)       (tras el sync)               (manuales: escriben en Garmin)
+     │                        │
+     ▼                        ▼
+ data/*  (JSON)      data/activity_detail/*.json
+     │
+     ▼
+ build_dashboard.py ──importa──► coach.py
+     │  (lee data/, arma rows + DET + PLAN, incrusta todo)
+     ▼
+ dashboard.html  (un solo fichero, sin internet)
+     │
+     ▼
+ serve.py (opcional, http://127.0.0.1:8765)  o doble clic en el .html
+```
+
+El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incrusta en el HTML. El navegador solo pinta y filtra.
+
+---
+
+## 2. Inventario de ficheros
+
+### 2.1 Descarga desde Garmin
+
+| Fichero | Función | Cuándo se ejecuta |
+|---|---|---|
+| `garmin_login.py` | Pide email, contraseña y MFA en la terminal y guarda **solo los tokens** en `.garmin_tokens`. La contraseña no se guarda. | Una vez, o cuando caduquen los tokens. |
+| `garmin_sync.py` | Descarga los datos diarios de los últimos N días, las actividades, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera. | Cada día (tarea programada) y a mano. |
+| `garmin_details.py` | Descarga el detalle de cada actividad nueva (vueltas, zonas de FC, series, gráficas, series de gimnasio, clima). | Justo después de `garmin_sync.py`. |
+| `backfill_stats.py` | Rellena histórico de `stats`, `sleep` o `hrv` desde una fecha. Salta los días ya descargados, salvo los 3 últimos. | Manual, para rellenar huecos. |
+
+#### `garmin_sync.py` en detalle
+
+- **Modo incremental:** baja los últimos **3 días** (por defecto). La primera vez, si no existe `data/activities`, baja **90 días**. `--days N`, `--since FECHA` y `--activities-only` cambian el rango.
+- **Datos diarios** (una carpeta por tipo, un JSON por día):
+
+  | Carpeta | Método de la API |
+  |---|---|
+  | `stats` | `get_stats` |
+  | `sleep` | `get_sleep_data` |
+  | `heart_rate` | `get_heart_rates` |
+  | `stress` | `get_all_day_stress` |
+  | `body_battery` | `get_body_battery` |
+  | `hrv` | `get_hrv_data` |
+  | `spo2` | `get_spo2_data` |
+  | `respiration` | `get_respiration_data` |
+  | `steps` | `get_steps_data` |
+  | `training_readiness` | `get_training_readiness` |
+
+- **Actividades:** guarda `data/activities/_index_latest.json` (el índice de los últimos días, que se reescribe cada vez) y un fichero por actividad `data/activities/<id>.json`. Las actividades ya guardadas **no se vuelven a bajar**. Cada una lleva un campo `_details` con la respuesta de `get_activity`.
+- **Perfil:** `data/profile/user_profile.json` y `devices.json`.
+- **Báscula:** `data/weight/body_composition.json` (último año).
+- **Umbral de lactato:** `data/lactate/lactate_threshold.json`, dos años en tramos de 364 días (la API no admite más de 366).
+- **Rendimiento:** `data/performance/vo2max.json` (semanal, último año) y `race_predictions.json` (mensual + la de hoy).
+- **Registro:** escribe en `sync.log` (`logging`). Cada fallo se registra como `WARNING` y no detiene el proceso.
+
+#### `garmin_details.py` en detalle
+
+- Lee `_index_latest.json` y, para cada actividad sin fichero en `data/activity_detail/`, llama a:
+  - `splits` → vueltas (`lapDTOs`)
+  - `hr_zones` → tiempo por zona de FC
+  - `exercise_sets` → series de gimnasio (solo si el tipo contiene «strength»)
+  - `series` → muestras de ritmo, FC, cadencia, potencia y elevación (`maxchart=300`)
+  - `weather` → temperatura, humedad y viento
+- Pausa de 0,3 s entre llamadas. Un fallo no interrumpe: queda registrado en el log y el resto de campos se guarda igualmente.
+
+### 2.2 Escritura en Garmin (scripts de un solo uso)
+
+Estos scripts **crean o modifican entrenamientos y zapatillas en Garmin Connect**. Tienen fechas y ritmos fijos; no son reutilizables tal cual.
+
+| Fichero | Qué hace |
+|---|---|
+| `create_workout_300_800.py` | Crea «5x(300 m + 800 m)» (18/11), lo programa y lo envía al reloj. |
+| `create_workout_10x400.py` | Crea «10x400 m» (30/11). |
+| `create_club_november.py` | Borra dos entrenamientos antiguos del club y crea 5x(300+500) (18/11) y 5x1000 (25/11). |
+| `create_club_5x1000_progresivo.py` | Sustituye el «Club 5x1000» del 25/11 por la versión progresiva (6:00 → 5:20 /km). |
+| `create_zara_race.py` | Plan de carrera km a km para Zara 10K (22/11), con las cotas oficiales de salida y meta. |
+| `assign_novablast.py` | Crea la zapatilla «ASICS Novablast 4» (límite 800 km) y la asigna a todas las carreras desde el 20/05/2026. |
+
+### 2.3 Dashboard
+
+| Fichero | Función |
+|---|---|
+| `build_dashboard.py` | Generador. Lee `data/`, construye los datos, llama a `coach.py` y escribe `dashboard.html`. Contiene también el **plan de entrenamiento** y todo el HTML/CSS/JS de la página. |
+| `coach.py` | Motor del **Resumen**: calcula veredicto, mensajes, KPI, volumen semanal y acciones. Devuelve solo datos ya redactados. |
+| `dashboard.html` | Resultado. Ignorado por git (`.gitignore`). |
+| `ui/mobile.css` | Estilos para móvil. Se incrusta en el HTML. |
+| `ui/mobile.js` | Barra de navegación inferior, tablas desplazables, gráficos al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML. |
+| `serve.py` | Servidor HTTP local sin caché (`no-store`). Uso: `python serve.py [puerto] [carpeta]`. |
+| `.claude/launch.json` | Configuraciones para el panel de previsualización: `dashboard` (puerto 8765) y `apk-www` (puerto 8766, carpeta `../garmin-apk/www`, que no existe en este proyecto). |
+
+### 2.4 Lanzadores (.bat)
+
+| Fichero | Uso |
+|---|---|
+| `run_sync.bat` | **Tarea programada `GarminDailySync`** (07:00). Ejecuta sync, details y dashboard. La salida va a `sync_output.log`. |
+| `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los tres pasos con mensajes, abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. |
+
+### 2.5 Otros
+
+| Fichero | Descripción |
+|---|---|
+| `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, `sync.log` y `dashboard.html`. |
+| `.venv/` | Entorno virtual de Python. Python 3.14. |
+| `sync.log` | Registro de `garmin_sync.py`, `garmin_details.py` y `build_dashboard.py`. |
+| `sync_output.log` | Salida de consola de `run_sync.bat`. |
+| `data/` | Todos los datos descargados (ver §3). |
+
+---
+
+## 3. Datos (`data/`)
+
+| Carpeta | Ficheros | Contenido |
+|---|---|---|
+| `activities/` | ~149 `<id>.json` + `_index_latest.json` | Resumen de cada actividad. Campo `activityType.typeKey` para el tipo. |
+| `activity_detail/` | ~149 `<id>.json` | `splits`, `hr_zones`, `exercise_sets`, `series`, `weather`. |
+| `stats/` | 177 `<fecha>.json` | Pasos, calorías, objetivo de pasos, estrés medio, Body Battery, FC en reposo. |
+| `sleep/` | 177 `<fecha>.json` | `dailySleepDTO`: duración, fases, puntuación. |
+| `hrv/` | 177 `<fecha>.json` | `hrvSummary`: VFC de la noche, media semanal, estado, línea base. |
+| `body_battery/`, `heart_rate/`, `stress/`, `spo2/`, `respiration/`, `steps/`, `training_readiness/` | 11 cada una | Series diarias. Descargadas solo los últimos días; aún no se usan en el dashboard. |
+| `weight/` | `body_composition.json`, `manual.json` (opcional) | Pesajes de Garmin. `manual.json` tiene **prioridad** sobre Garmin para el mismo día. Formato: `{"series": [["YYYY-MM-DD", peso], ...]}`. |
+| `lactate/` | `lactate_threshold.json` | Historial de umbral: `speed` (décimas de m/s), `heart_rate`, `power`. |
+| `performance/` | `vo2max.json`, `race_predictions.json` | VO2 máx. semanal y predicciones 5K / 10K / media / maratón. |
+| `profile/` | `user_profile.json`, `devices.json` | Perfil (peso en gramos, umbral de FC) y dispositivos. |
+
+> **Nota:** `stats`, `sleep` y `hrv` deben tener las mismas fechas. `build_dashboard.py` usa `data/stats` como índice de días para construir `PL.health`.
+
+---
+
+## 4. Generación del dashboard (`build_dashboard.py`)
+
+El script sigue este orden:
+
+1. **Actividades → `rows`.** Lee `data/activities/*.json` (excepto los que empiezan por `_`). Por cada una guarda:
+   - Campos: `activityId`, `activityName`, `startTimeLocal`, `distance`, `duration`, `calories`, `averageHR`, `maxHR`, `elevationGain`, `averageSpeed`, `aerobicTrainingEffect`, `vO2MaxValue`, `activityTrainingLoad`, `locationName`.
+   - `type` = `activityType.typeKey`.
+   - `fs` = mejores parciales de 1 km, 1 milla y 5 km (segundos).
+   - Ordenadas de la más reciente a la más antigua.
+2. **Detalle → `DET`.** Por cada actividad con detalle:
+   - `laps`: `[distancia, duración, FC media, FC máx, velocidad, desnivel, cadencia, potencia]`.
+   - `zones`: `[zona, segundos, límite inferior]`.
+   - `wx`: `[°C, humedad, viento]` (la temperatura llega en °F y se convierte).
+   - `s`: series reducidas a como máximo 160 puntos (`t`, `hr`, `sp`, `el`, `cad`, `pw`).
+   - `sets`: `[ejercicio, repeticiones, peso, duración]` (solo series activas).
+3. **Peso → `PL.weight`.** `series` de Garmin + `manual.json` (manual gana). `profile` = peso del perfil.
+4. **Umbral de lactato → `PL.lt`.** `[fecha, velocidad m/s, FC, potencia]`.
+5. **Pasos → `PL.stats`.** `[fecha, pasos, objetivo, kcal totales, kcal activas]`.
+6. **Recuperación → `PL.health`.** Una fila por día (ver tabla de §4.1).
+7. **Rendimiento.** `PL.vo2` = `[fecha, VO2]`. `PL.pred` = `[fecha, 5K, 10K, media, maratón]` (segundos).
+8. **Resumen.** `PL.coach = coach(rows, DET, PL, lthr=…)`. Si falla, se escribe `None` y el dashboard se genera igualmente con un aviso.
+9. **Plan.** `PL.races`, `PL.detail`, `PL.weeks` (ver §6).
+10. **Plantilla.** Reemplaza en `TEMPLATE`:
+    - `__BUILT__` → fecha y hora de generación.
+    - `__NACT__` → número de actividades.
+    - `__DATA__` → `rows`.
+    - `__DET__` → `DET`.
+    - `__PLAN__` → `PL`.
+11. **Móvil.** Inserta `ui/mobile.css` antes de `</style></head>` e inserta `ui/mobile.js` al final.
+12. **Escribe** `dashboard.html`.
+
+**Convención de `js()`:** la serialización sustituye `</` por `<\/` para que el JSON no cierre la etiqueta `<script>` antes de tiempo.
+
+### 4.1 Índices posicionales (frágiles)
+
+Muchos arrays se leen por posición. Si cambias el orden, hay que cambiar todas las lecturas.
+
+| Array | Posiciones |
+|---|---|
+| `PL.health` | 0 fecha · 1 sueño (h) · 2 puntuación · 3 profundo (h) · 4 REM (h) · 5 VFC noche · 6 VFC media 7 d · 7 estado VFC · 8 banda baja · 9 banda alta · 10 FC reposo · 11 Body Battery al despertar · 12 BB máx · 13 BB mín · 14 estrés medio |
+| `PL.stats` | 0 fecha · 1 pasos · 2 objetivo · 3 kcal totales · 4 kcal activas |
+| `PL.weeks` | 0 nº semana · 1 lunes · 2 fase · 3 km · 4 tirada larga · 5 sesión clave · 6 cuestas/fuerza · 7 carrera |
+| `PL.races` | 0 fecha · 1 nombre · 2 distancia (texto, p. ej. `"10,5K"`) · 3 provisional (1/0) |
+| `PL.pred` | 0 fecha · 1 5K · 2 10K · 3 media · 4 maratón (segundos) |
+| `PL.lt` | 0 fecha · 1 m/s · 2 FC · 3 W |
+| `PL.coach` | `vol`, `date`, `verdict`, `msg`, `good`, `watch`, `info`, `actions`, `kpi`, `days_since_run` |
+
+---
+
+## 5. Motor del Resumen (`coach.py`)
+
+`coach(rows, det, plan, today, lthr)` devuelve un diccionario. No pinta nada: el HTML lo renderiza `renderRs()`.
+
+### 5.1 Qué calcula
+
+| Bloque | Lógica |
+|---|---|
+| **Semana del plan** | `cur` = semana que contiene hoy; `plan4` = media de km de las próximas 4 semanas del plan; `next_long` = próxima semana con tirada larga. |
+| **Volumen** | `km_week` (desde el lunes), `avg4` (28 días / 4), `km_prev` (media de hace 1–3 meses). Vigila si `avg4 < 70 %` o `< 90 %` del plan. |
+| **Constancia** | Salidas a correr en 14 días: ≥5 bien, ≤3 aviso. |
+| **Fuerza** | Sesiones de fuerza, HIIT, pilates, yoga o indoor cardio en 14 días: ≥2 bien, 0 aviso. |
+| **Tirada larga** | Lo más largo en 21 días frente a la próxima larga del plan (aviso si faltan más de 3 km). |
+| **Intensidad** | Tiempo en Z1–Z2 frente a total en 28 días. Aviso si `< 60 %`. |
+| **Sueño** | Media de 14 días. Aviso si `< 6,5 h`. Info si faltan 3 o más noches de datos. |
+| **VFC** | Estado del último día con dato. `BALANCED` = bien; cualquier otro = aviso. |
+| **FC en reposo** | Media de 7 días frente a la de los 28 anteriores. Aviso si sube 3 ppm o más. |
+| **VO2 máx** | Cambio en 8 semanas. |
+| **Predicción de media** | Última predicción de Garmin. Compara con la de hace 84 días. |
+| **Última carrera** | Busca una carrera del plan en los últimos 10 días. Compara con la predicción de Garmin y comprueba si es el 10K más rápido. Si la FC media está por debajo del 85 % del umbral, avisa de un posible fallo del sensor. |
+| **Peso** | Objetivo < 70 kg. Tendencia de 21 días. |
+| **Prioridades** | Sesión clave, tirada larga, carrera y dos consejos derivados de los avisos de sueño, intensidad o volumen. |
+| **Veredicto** | 0–1 avisos → «En buen camino». 2–3 → «Bien, con cosas que ajustar». 4 o más → «Toca reajustar». |
+
+### 5.2 Salida
+
+| Campo | Contenido |
+|---|---|
+| `verdict` | `[color, texto]` |
+| `msg` | Párrafo de resumen en texto. |
+| `good`, `watch`, `info` | Listas de `[icono, título, texto]`. |
+| `actions` | Lista de `[icono, título, texto]` para la semana. |
+| `kpi` | Seis tarjetas `[valor, etiqueta]`. |
+| `vol` | 12 semanas: 8 reales + 4 del plan, `[lunes, km reales, km plan]`. |
+| `days_since_run` | Días desde la última carrera. |
+
+### 5.3 Umbrales que conviene conocer
+
+- Volumen: `< 70 %` aviso · `< 90 %` info · si no, bien.
+- Sueño: media `< 6,5 h` aviso.
+- Intensidad: Z1–Z2 `< 60 %` aviso.
+- Pulso en reposo: +3 ppm frente a la base aviso.
+- Peso objetivo: `70 kg`.
+- Predicción de media: 2 h (`HALF_GOAL_S`).
+
+---
+
+## 6. Plan de entrenamiento
+
+El plan se escribe a mano en `build_dashboard.py`. No hay fichero externo.
+
+### 6.1 Estructura
+
+- **`PLAN["races"]`**: carreras. Ej.: `["2027-04-04", "Media Maratón de Madrid", "21,1K", 0]`.
+- **`PLAN["weeks"]`**: una fila por semana, desde el lunes 16/11/2026 hasta la semana de la media. Campos en §4.1.
+- **`PLAN["detail"]`**: por número de semana, lista de pasos `[paso, texto]` de la sesión de calidad (calentamiento, series, ritmos, enfriamiento, «Ojo», «Garmin»).
+
+### 6.2 Semana tipo (`dayPlan()` en el front)
+
+| Día | Sesión |
+|---|---|
+| Lunes | Funcional (clase completa, tren superior o descanso según la semana) |
+| Martes | Rodaje fácil + rectas |
+| Miércoles | Sesión de calidad (la de `PLAN.weeks[i][5]`). Desde diciembre, la publica el club. |
+| Jueves | Funcional de fuerza (A/B) o descanso |
+| Viernes | Pilates |
+| Sábado | Tirada larga, o cycling/DIF si no hay larga |
+| Domingo | Carrera si hay una, descanso o libre |
+
+Después de la semana tipo, `dayPlan()` aplica **excepciones por fecha** (`M['2026-11-23'] = {...}` …). Son las que más cambian; hay que revisarlas al cambiar de semana.
+
+### 6.3 Tipos de día (`t`)
+
+| `t` | Significado | Color | Icono |
+|---|---|---|---|
+| `q` | Calidad (series) | naranja | ⚡ |
+| `e` | Rodaje | verde azulado | 🏃 |
+| `l` | Tirada larga | índigo | 🛣️ |
+| `r` | Carrera | rojo | 🏁 |
+| `hx` | Funcional / clase | amarillo | 🔥 |
+| `gym` | Fuerza en casa (A/B/L) | morado | 💪 |
+| `px` | Pilates | rosa | 🧘 |
+| `bk` | Cycling / DIF | verde | 🚴 |
+| `x` | Libre (senderismo, bici, descanso) | azul cielo | 🥾 |
+| `end` | Endurance (DIF) | rosa intenso | 🫀 |
+| `str` | Fuerza | violeta | 🏋️ |
+| `rest` | Descanso | gris | — |
+
+### 6.4 Sesiones con detalle propio
+
+`steps(p, wk)` decide qué «Qué hacer» muestra cada día:
+
+1. Si el día tiene `st` (pasos a mano), usa esos.
+2. Si es gimnasio, usa `GYM[A|B|L]` (con versión «lite» en semanas de carrera).
+3. Si es de calidad, usa `PLAN.detail[n]`. Los días sin detalle muestran la etiqueta.
+4. Si es rodaje, añade ritmo, FC (Z2) y rectas según la semana.
+5. Si es tirada larga, añade bloque final a ritmo de media o terreno, según el texto de `key`.
+6. Si es carrera, usa `RACE[nombre]` o `ZARA` (km a km de la carrera de Zara).
+
+### 6.5 Constantes del front
+
+| Constante | Uso |
+|---|---|
+| `T` | Nombre, icono y color de cada `typeKey` de Garmin. |
+| `COL`, `ICO` | Color e icono de cada `t` del plan. |
+| `GYM` | Ejercicios de los días de gimnasio (A, B, L). |
+| `STR` | Ejercicios de los días de fuerza. |
+| `ZARA` | Plan km a km de la carrera de Zara (ritmo, acumulado, tramo). |
+| `RACE` | Notas de cada carrera (por nombre). |
+| `NUT` | Calorías y carbohidratos por tipo de día (`hard`, `mid`, `easy`). |
+| `RACEWK` | Semanas con carrera (ajustan la nutrición). |
+
+---
+
+## 7. Front-end
+
+### 7.1 Estado y arranque
+
+- Objeto `st`: `range` (30/90/0), `type`, `tab`, `q`, `sort`, `met`, `pm` (mes del calendario), `pd` (día seleccionado), `dm` (modo de gráfica de pasos), `agn` (días mostrados en la Agenda).
+- Datos: `D` (actividades), `X` (detalle), `PL` (plan y métricas). Se leen de `<script type="application/json">`.
+- Al cargar: tema, `renderChips()` y `setTab()`.
+
+### 7.2 Pestañas
+
+| `data-t` | Título | Función de render | Qué muestra |
+|---|---|---|---|
+| `hoy` | Hoy | `renderHoy` | Tarjetas de hoy, próxima carrera, semana; recuperación; pasos y calorías. |
+| `rs` | Resumen | `renderRs` | Veredicto, KPI, avisos y consejos de `coach.py`. |
+| `ag` | Agenda | `renderAg` | Una tarjeta por día: plan, actividades, recuperación, valoración y resumen. |
+| `rd` | Rendimiento | `renderRd` | VO2, predicciones, umbral de lactato, pesos. |
+| `ls` | Entrenamientos | `renderLs` | Lista filtrable por tipo y rango. Abre `openAct`. |
+| `pl` | Plan | `renderPl` | Calendario (`renderCal`), semanas y cumplimiento (`compliance`). |
+| `nu` | Nutrición | `renderNu` | Calorías y carbohidratos por día del plan (`nutDay`). |
+
+`setTab()` oculta las demás, muestra la elegida y llama a su render.
+
+### 7.3 Componentes reutilizables
+
+- **`bars(el, data, opts)`**: gráfico de barras en SVG. Las barras tienen tooltip.
+- **`line(el, xs, series, opts)`**: gráfico de líneas en SVG, con cursor y tooltip. Cada serie tiene su escala.
+- **`openAct(id)`**: cajón lateral con el detalle de una actividad (vueltas, zonas, series, clima).
+- **`openSession(fecha)`**: cajón lateral con el plan del día.
+- **`tipOn(e, html)`**: tooltip flotante.
+
+### 7.4 Funciones de cálculo en el front
+
+| Función | Qué hace |
+|---|---|
+| `dayPlan()` | Calendario completo `{fecha: {t, label, km, w, st…}}`. |
+| `nutDay(k, p)` | Calorías y carbohidratos de un día según tipo y semana. |
+| `agVerdict(k, p, a, h, today, M)` | Etiqueta, color y resumen escrito de un día de la Agenda. |
+| `renderAg()` | Agrupa por semanas, calcula km de la semana y pinta las tarjetas. |
+| `compliance(today, A)` | Cumplimiento semanal del plan (✓ / ✗). |
+| `steps(p, wk)` | Pasos de la sesión de un día. |
+| `hero()`, `recovery()`, `daily()` | Tarjetas de la pestaña Hoy. |
+| `fH`, `fT`, `fP`, `fD` | Formatos: horas, duración, ritmo y fecha. |
+| `wkOf(s)` | Lunes de la semana de una fecha. |
+
+### 7.5 Lógica de la Agenda (`agVerdict`)
+
+**Etiqueta:**
+
+| Caso | Etiqueta |
+|---|---|
+| Fecha futura | Próximo |
+| Hoy sin actividades | Pendiente |
+| Sesión de calidad, rodaje, tirada o carrera hecha, con km dentro del 85–120 % | Cumplido |
+| Más corto / más largo que el plan | Más corto (X de Y km) / Más largo |
+| Sesión de calidad cambiada por otra actividad | Cambiado por … |
+| Sesión no hecha | No hecho |
+| Día de descanso con actividad | Extra en día de descanso |
+| Actividad libre hecha | Actividad libre hecha |
+| Día sin plan con actividad | Hecho |
+| Cumplido pero con intensidad alta | Hecho, más intenso |
+
+**Texto (`txt`):**
+1. Qué se hizo, con distancia, tiempo y FC.
+2. Límites de FC leídos del plan: se buscan textos como «< 130» o «por debajo de ~150» en la etiqueta y en `st`. Si la FC media supera el límite en más de 3 ppm, avisa. En días suaves avisa si el TE ≥ 3,5.
+3. Recuperación: sueño, VFC y Body Battery. «Recuperación justa» o «bien recuperado».
+4. Consejo para el día siguiente (solo ayer y hoy). Según la carga del día, sugiere llegar fresco, mantener la clase moderada o descansar.
+
+Las fechas se calculan con `new Date(...)` en la zona horaria del navegador.
+
+---
+
+## 8. Móvil (`ui/mobile.js` y `ui/mobile.css`)
+
+- **Barra inferior:** se crea a partir de los botones de `#tabs`. Cada botón tiene un icono SVG (`ICONS`) y un texto corto (`SHORT`). Pulsar la pestaña activa sube al principio.
+- **Tablas:** `wrapTables()` las envuelve para que se desplacen en horizontal.
+- **Gráficos:** `chartW()` y `bars`/`line` usan el ancho real del contenedor.
+- **Calendario:** `fixCalendar()`.
+- **Cajón:** `drawerOpen()` y `endTouch()` gestionan el gesto de cerrar.
+- **Tema:** `syncThemeColor()` actualiza el color de la barra del navegador.
+
+---
+
+## 9. Lanzadores y tareas
+
+### 9.1 Tarea programada
+
+- **Nombre:** `GarminDailySync`.
+- **Acción:** `C:\Develop\garmin-claude\run_sync.bat`.
+- **Hora:** 07:00, todos los días (comprobado en la tarea programada).
+
+### 9.2 `run_sync.bat`
+
+1. `garmin_sync.py` → `sync_output.log`.
+2. `garmin_details.py` → `sync_output.log`.
+3. `build_dashboard.py` → `sync_output.log`.
+
+Los scripts escriben su propio registro en `sync.log` con `logging`. La salida de consola va a otro fichero para evitar el `PermissionError` que bloqueaba `sync.log`.
+
+### 9.3 `Actualizar dashboard.bat`
+
+Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y apertura del dashboard al final.
+
+---
+
+## 10. Puntos frágiles y deuda técnica
+
+1. **Índices posicionales** en `PL.health`, `PL.stats`, `PL.weeks` y `PL.pred`. Ver §4.1.
+2. **El plan está en el código.** Cambiarlo exige editar `build_dashboard.py`, con excepciones por fecha en `dayPlan()`.
+3. **Duplicación:** el front tiene `GYM`, `STR`, `RACE`, `ZARA` y textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
+4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.
+5. **`fH` declarada dos veces** en el mismo `<script>` (corregido en la Agenda; si se vuelve a añadir, el dashboard deja de funcionar).
+6. **Ruta de la APK:** `.claude/launch.json` apunta a `../garmin-apk/www`, que no existe en este proyecto.
+7. **Scripts de escritura** (`create_*`, `assign_novablast.py`) tienen fechas y ritmos fijos y modifican Garmin. Ejecutarlos de nuevo puede duplicar entrenamientos.
+8. **`stats`, `sleep` y `hrv` deben tener las mismas fechas;** si falta un día en una carpeta, ese día se pierde en el índice de recuperación.
+9. **Los logs de `sync.log` y `sync_output.log`** no rotan. Crecen sin límite.
+10. **No hay tests automáticos.** La verificación es manual, en el navegador.
+
+---
+
+## 11. Cómo reproducir un ciclo completo
+
+```powershell
+# 1. Primera vez: tokens de Garmin (pide email, contraseña y MFA)
+.\.venv\Scripts\python.exe garmin_login.py
+
+# 2. Descargar datos e información de actividades
+.\.venv\Scripts\python.exe garmin_sync.py
+.\.venv\Scripts\python.exe garmin_details.py
+
+# 3. Generar dashboard
+.\.venv\Scripts\python.exe build_dashboard.py
+
+# 4. Ver en local (sin caché)
+.\.venv\Scripts\python.exe serve.py 8765 .
+```
+
+O, en la práctica, doble clic en **Actualizar dashboard.bat**.
+
+---
+
+## 12. Mantenimiento de este documento
+
+- Cada cambio de código, plan o regla del entrenador se refleja aquí en la misma sesión.
+- Si se añade una pestaña, un campo a `PL` o una tarea programada, actualizar las secciones 2, 4, 6 o 7 según corresponda.
+- Si se añade un fichero al proyecto, añadirlo al inventario de §2.
+- Revisar las fechas de los scripts de escritura y las excepciones de `dayPlan()` cada semana.

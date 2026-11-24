@@ -1,0 +1,807 @@
+{
+ "_info": "Plan de entrenamiento (spec 0006). Lo lee build_dashboard.py. semanas: [nº, lunes, fase, km, tirada larga, sesión clave, cuestas/fuerza, carrera]. carreras: [fecha, nombre, distancia, provisional 1/0]. detalle: pasos de la sesión de calidad por nº de semana. dias: sesión concreta de una fecha, que sustituye a la de la semana tipo; «nota» no se muestra.",
+ "carreras": [
+  [
+   "2026-11-22",
+   "Zara Athleticz Speed Run",
+   "10K",
+   0
+  ],
+  [
+   "2026-12-13",
+   "10K Alcobendas",
+   "10K",
+   0
+  ],
+  [
+   "2027-02-14",
+   "Carrera de la Primavera",
+   "16K",
+   1
+  ],
+  [
+   "2027-03-07",
+   "MiniTragamillas Collado Villalba",
+   "10,5K",
+   0
+  ],
+  [
+   "2027-04-04",
+   "Media Maratón de Madrid",
+   "21,1K",
+   0
+  ],
+  [
+   "2027-04-18",
+   "Marcha contra el Cáncer",
+   "10K",
+   1
+  ]
+ ],
+ "semanas": [
+  [
+   0,
+   "2026-11-16",
+   "Puesta a punto",
+   24,
+   0,
+   "Mié: 5x(300+800)",
+   "Sin cuestas ni bajadas nuevas",
+   "Zara 10K (dom 22)"
+  ],
+  [
+   1,
+   "2026-11-23",
+   "Recuperación",
+   22,
+   8,
+   "Mié: 5x1000 m progresivo",
+   "Piernas cargadas por la bajada: sin fuerza dura",
+   ""
+  ],
+  [
+   2,
+   "2026-11-30",
+   "Afinado",
+   30,
+   12,
+   "Mié: 10x400 m",
+   "Mar: 4x20 s bajada suave (3-4 %). Fuerza excéntrica: step-downs 3x8",
+   ""
+  ],
+  [
+   3,
+   "2026-12-07",
+   "Afinado",
+   22,
+   0,
+   "Mié: 5x300 m",
+   "Sin cuestas (semana de carrera)",
+   "Alcobendas 10K (dom 13)"
+  ],
+  [
+   4,
+   "2026-12-14",
+   "Recuperación",
+   24,
+   12,
+   "Mié: 6x200 m relajados",
+   "Fuerza: vuelta suave",
+   ""
+  ],
+  [
+   5,
+   "2026-12-21",
+   "Base",
+   30,
+   13,
+   "Mié: 8x400 m",
+   "Mar: 6x10 s sprint en cuesta al final del rodaje. Larga rolling (+100 m)",
+   ""
+  ],
+  [
+   6,
+   "2026-12-28",
+   "Base",
+   33,
+   15,
+   "Mié: 6x600 m",
+   "Mar: 8x10 s sprint en cuesta + 4x20 s bajada. Larga rolling (+120 m)",
+   ""
+  ],
+  [
+   7,
+   "2027-01-04",
+   "Base",
+   35,
+   16,
+   "Mié: 5x1000 m",
+   "Mar: 6x30 s bajada. Larga rolling (+130 m)",
+   ""
+  ],
+  [
+   8,
+   "2027-01-11",
+   "Descarga",
+   28,
+   12,
+   "Mié: 6x300 m",
+   "Fuerza: menos carga",
+   ""
+  ],
+  [
+   9,
+   "2027-01-18",
+   "Específica",
+   37,
+   17,
+   "Mié: 4x1200 m",
+   "Mar: 8x10 s sprint en cuesta. Larga con bajada controlada (+140 m)",
+   ""
+  ],
+  [
+   10,
+   "2027-01-25",
+   "Específica",
+   39,
+   18,
+   "Mié: 10x400 m",
+   "Mar: 6x30 s bajada. Larga rolling (+150 m)",
+   ""
+  ],
+  [
+   11,
+   "2027-02-01",
+   "Específica",
+   40,
+   19,
+   "Mié: 6x800 m",
+   "Larga con 6 km a ritmo de media",
+   ""
+  ],
+  [
+   12,
+   "2027-02-08",
+   "Carrera",
+   34,
+   0,
+   "Mié: 5x400 m relajados",
+   "Sin bajadas nuevas hasta la carrera; 16K a ~6:25 /km",
+   "16K Primavera (dom 14, prov.)"
+  ],
+  [
+   13,
+   "2027-02-15",
+   "Recuperación",
+   34,
+   15,
+   "Mié: 8x500 m",
+   "Fuerza excéntrica suave. Larga con 4 km a ritmo de media",
+   ""
+  ],
+  [
+   14,
+   "2027-02-22",
+   "Específica",
+   42,
+   20,
+   "Mié: 3x2000 m",
+   "PICO: larga con 10 km a ritmo de media (+150 m)",
+   ""
+  ],
+  [
+   15,
+   "2027-03-01",
+   "Descarga",
+   32,
+   0,
+   "Mié: 6x300 m",
+   "Sin bajadas fuertes antes de la carrera",
+   "MiniTragamillas 10,5K (dom 7)"
+  ],
+  [
+   16,
+   "2027-03-08",
+   "Específica",
+   40,
+   18,
+   "Mié: 6x1000 m",
+   "Larga con 8 km a ritmo de media",
+   ""
+  ],
+  [
+   17,
+   "2027-03-15",
+   "Específica",
+   36,
+   16,
+   "Mié: 8x600 m",
+   "Última fuerza completa. Larga con 6 km a ritmo de media",
+   ""
+  ],
+  [
+   18,
+   "2027-03-22",
+   "Puesta a punto",
+   28,
+   12,
+   "Mié: 5x400 m",
+   "Sin cuestas. Fuerza ligera",
+   ""
+  ],
+  [
+   19,
+   "2027-03-29",
+   "Carrera",
+   30,
+   0,
+   "Mié: 4x400 m",
+   "Nada nuevo",
+   "MEDIA MARATÓN MADRID (dom 4/4)"
+  ],
+  [
+   20,
+   "2027-04-05",
+   "Recuperación",
+   10,
+   0,
+   "Rodaje suave (sin series)",
+   "Descanso muscular",
+   ""
+  ],
+  [
+   21,
+   "2027-04-12",
+   "Recuperación",
+   20,
+   0,
+   "Mié: 6x200 m relajados",
+   "Sin cuestas",
+   "Marcha contra el Cáncer (18/19, prov.)"
+  ]
+ ],
+ "detalle": {
+  "0": [
+   [
+    "Calentamiento",
+    "15 min suave"
+   ],
+   [
+    "Series",
+    "5 x (300 m a 4:50–5:05 /km · 1:30 recuperación · 800 m a 5:15–5:30 /km · 2:00 descanso)"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ],
+   [
+    "Ojo",
+    "Sesión del club, 4 días antes de Zara: ritmos conservadores, acaba con ganas"
+   ],
+   [
+    "Garmin",
+    "Ya está en tu reloj: «Club 5x(300+800)»"
+   ]
+  ],
+  "1": [
+   [
+    "Calentamiento",
+    "15 min suave"
+   ],
+   [
+    "Series",
+    "5 x 1000 m de menos a más · 1:45 de recuperación trotando"
+   ],
+   [
+    "Ritmos",
+    "1.ª 6:00 · 2.ª 5:50 · 3.ª 5:40 · 4.ª 5:30 · 5.ª 5:20 /km (±5 s)"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ],
+   [
+    "Por qué así",
+    "Las primeras sueltan las piernas después de Zara y solo la última va algo más rápida que tu ritmo de carrera (5:29). Es la única que aprieta de verdad, así que no adelantes ritmos en las primeras"
+   ],
+   [
+    "Ojo",
+    "Si las piernas siguen cargadas, quédate en 5:30 en la última o haz solo 4"
+   ],
+   [
+    "Garmin",
+    "Ya está en tu reloj: «Club 5x1000 progresivo»"
+   ]
+  ],
+  "2": [
+   [
+    "Calentamiento",
+    "15 min suave"
+   ],
+   [
+    "Series",
+    "10 x 400 m a 5:20–5:30 /km · 90 s de recuperación trotando"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ],
+  "3": [
+   [
+    "Calentamiento",
+    "15 min suave"
+   ],
+   [
+    "Series",
+    "5 x 300 m a 4:50–5:00 /km · 1:30 de recuperación"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ],
+   [
+    "Ojo",
+    "Semana de Alcobendas: series cortas para tener chispa, sin cansarte"
+   ]
+  ],
+  "4": [
+   [
+    "Calentamiento",
+    "15 min suave"
+   ],
+   [
+    "Series",
+    "6 x 200 m relajados a 5:00–5:15 /km · 200 m de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ],
+   [
+    "Ojo",
+    "3 días después de Alcobendas: solo soltar piernas"
+   ]
+  ],
+  "5": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "8 x 400 m a 5:15–5:25 /km · 90 s de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ],
+  "6": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "6 x 600 m a 5:20–5:30 /km · 2 min de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ],
+  "7": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "5 x 1000 m en llano a 5:25–5:35 /km · 2 min de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ],
+  "8": [
+   [
+    "Calentamiento",
+    "15 min suave"
+   ],
+   [
+    "Series",
+    "6 x 300 m a 5:00–5:10 /km · 1:30 de recuperación"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ],
+   [
+    "Ojo",
+    "Semana de descarga: que te sobre"
+   ]
+  ],
+  "9": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "4 x 1200 m a 5:30–5:40 /km · 2:30 de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ],
+  "10": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "10 x 400 m a 5:10–5:20 /km · 75 s de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ],
+  "11": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "6 x 800 m en llano a 5:15–5:25 /km · 2 min de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ],
+  "12": [
+   [
+    "Calentamiento",
+    "15 min suave"
+   ],
+   [
+    "Series",
+    "5 x 400 m relajados a 5:20–5:30 /km · 90 s de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ],
+   [
+    "Ojo",
+    "Semana del 16K: no te cargues"
+   ]
+  ],
+  "13": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "8 x 500 m a 5:15–5:25 /km · 90 s de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ],
+  "14": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "3 x 2000 m a 5:40–5:50 /km · 3 min de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ],
+   [
+    "Ojo",
+    "Semana pico: el sábado, la larga más larga"
+   ]
+  ],
+  "15": [
+   [
+    "Calentamiento",
+    "15 min suave"
+   ],
+   [
+    "Series",
+    "6 x 300 m a 5:00 /km · 1:30 de recuperación"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ],
+   [
+    "Ojo",
+    "Semana de la MiniTragamillas: chispa, no cansancio"
+   ]
+  ],
+  "16": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "6 x 1000 m a ritmo de 10K (5:35–5:45 /km) · 2 min de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ],
+  "17": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "8 x 600 m a 5:20–5:30 /km · 90 s de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ],
+  "18": [
+   [
+    "Calentamiento",
+    "15 min suave + 3 rectas"
+   ],
+   [
+    "Series",
+    "5 x 400 m a 5:20–5:30 /km · 90 s de recuperación"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ],
+   [
+    "Ojo",
+    "Empieza la puesta a punto: menos volumen, misma chispa"
+   ]
+  ],
+  "19": [
+   [
+    "Calentamiento",
+    "15 min suave"
+   ],
+   [
+    "Series",
+    "4 x 400 m a 5:30 /km · 2 min de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ],
+   [
+    "Ojo",
+    "Semana de la media: solo afinar, nada nuevo"
+   ]
+  ],
+  "20": [
+   [
+    "Rodaje",
+    "Sin series: 3 días después de la media. Rodaje opcional muy suave"
+   ]
+  ],
+  "21": [
+   [
+    "Calentamiento",
+    "15 min suave"
+   ],
+   [
+    "Series",
+    "6 x 200 m relajados · 200 m de trote"
+   ],
+   [
+    "Enfriamiento",
+    "10 min suave"
+   ]
+  ]
+ },
+ "dias": {
+  "2026-11-16": {
+   "t": "x",
+   "label": "Caminata larga regenerativa (sin rodaje)",
+   "km": 0,
+   "w": 0
+  },
+  "2026-11-17": {
+   "t": "end",
+   "label": "Funcional DIF: Performance (moderado)",
+   "km": 0,
+   "w": 0
+  },
+  "2026-11-30": {
+   "nota": "Clases DIF elegidas para el resto de noviembre",
+   "t": "hx",
+   "label": "Funcional DIF: Fullbody",
+   "km": 0,
+   "fv": "full",
+   "w": 2
+  },
+  "2026-11-19": {
+   "nota": "Semana de Zara: jueves a sábado sin entrenar, como mucho activación muy suave el sábado",
+   "t": "rest",
+   "label": "Descanso hasta Zara",
+   "km": 0,
+   "w": 0
+  },
+  "2026-11-20": {
+   "t": "px",
+   "label": "Pilates (hecho)",
+   "km": 0,
+   "w": 0,
+   "st": [
+    [
+     "Hecho",
+     "Pilates de 48 min, FC media 88: muy suave, perfecto antes de Zara"
+    ]
+   ]
+  },
+  "2026-11-21": {
+   "t": "px",
+   "label": "Yoga (hecho)",
+   "km": 0,
+   "w": 0,
+   "st": [
+    [
+     "Hecho",
+     "Yoga de 24 min, FC media 88–92: suave, perfecto para soltar antes de Zara"
+    ],
+    [
+     "Ahora",
+     "Cena de carbohidratos conocida, deja todo preparado y a dormir"
+    ]
+   ]
+  },
+  "2026-11-23": {
+   "nota": "Semana después de Zara, decidida por el usuario y adaptada el 22/11: el lunes y el martes es cuando más duelen los cuádriceps tras una bajada, y había 5 días seguidos de clase o series. Se quita carga de pierna al principio y el viernes vuelve a ser Pilates. Empieza el déficit (día duro, medio o suave según la sesión).",
+   "t": "hx",
+   "label": "Strong (fuerza) + Spinning suave",
+   "km": 0,
+   "w": 1,
+   "st": [
+    [
+     "Strong",
+     "Clase de fuerza al 70 %: sin saltos y sin pesos máximos. Piernas con poco peso; más core y tren superior"
+    ],
+    [
+     "Después: Spinning",
+     "40–45 min suave, cadencia alta, FC en Z1–Z2 (< 130). Si hay sprints o subidas, hazlos con poca resistencia"
+    ],
+    [
+     "Al final",
+     "10 min de movilidad de cadera, cuádriceps y gemelos"
+    ],
+    [
+     "Por qué",
+     "Día después de Zara: los cuádriceps vienen cargados por los 144 m de bajada. Objetivo: soltar, no sumar carga"
+    ],
+    [
+     "Si las piernas duelen",
+     "Recorta el Strong y quédate con el Spinning y la movilidad"
+    ],
+    [
+     "Ojo",
+     "Mañana hay DIF Fullbody y el miércoles 5x1000: llega con las piernas sueltas"
+    ]
+   ]
+  },
+  "2026-11-24": {
+   "t": "hx",
+   "label": "DIF Fullbody (piernas suaves)",
+   "km": 0,
+   "w": 1,
+   "st": [
+    [
+     "Clase DIF",
+     "Fullbody a intensidad moderada (6 sobre 10)"
+    ],
+    [
+     "Piernas",
+     "Sin saltos ni sentadillas pesadas: cambia los ejercicios de pierna por core o tren superior si aún hay agujetas"
+    ],
+    [
+     "Por qué",
+     "Mañana hay 5x1000 y quieres llegar con las piernas sueltas"
+    ]
+   ]
+  },
+  "2026-11-26": {
+   "t": "hx",
+   "label": "DIF Power Play (moderado)",
+   "km": 0,
+   "w": 1,
+   "st": [
+    [
+     "Clase DIF",
+     "Power Play al 70 %"
+    ],
+    [
+     "Intensidad",
+     "Ayer hiciste el 5x1000: no vayas a tope en los intervalos"
+    ],
+    [
+     "Ojo",
+     "Si las piernas están pesadas, haz los bloques de pierna sin impacto"
+    ]
+   ]
+  },
+  "2026-11-27": {
+   "t": "px",
+   "label": "Pilates",
+   "km": 0,
+   "w": 1,
+   "st": [
+    [
+     "Plan",
+     "Pilates (o Yoga) en lugar de DIF Endurance"
+    ],
+    [
+     "Por qué",
+     "Sería la 5.ª sesión exigente seguida en la semana de recuperación tras Zara. Pilates suelta y mañana hay rodaje"
+    ],
+    [
+     "Si te ves muy fresco",
+     "DIF Endurance suave, nunca a tope"
+    ]
+   ]
+  },
+  "2026-11-28": {
+   "t": "e",
+   "label": "Rodaje 10 km fácil (si llueve: spinning)",
+   "km": 10,
+   "w": 1,
+   "st": [
+    [
+     "Rodaje",
+     "10 km a ritmo fácil, 6:45–7:15 /km, FC en Z2 (por debajo de ~150)"
+    ],
+    [
+     "Si llueve",
+     "Spinning de 45–60 min suave"
+    ],
+    [
+     "Ojo",
+     "Semana de recuperación tras Zara: nada de apretar ni final rápido. Si las piernas van bien en el km 8, puedes acabar en 12 km, pero siempre suave"
+    ]
+   ]
+  },
+  "2026-11-29": {
+   "t": "x",
+   "label": "Libre: caminata o descanso",
+   "km": 0,
+   "w": 1,
+   "st": [
+    [
+     "Plan",
+     "Caminata o senderismo suave, o descanso total"
+    ],
+    [
+     "Por qué",
+     "La semana que viene sube el volumen (30 km y tirada larga de 12 km)"
+    ]
+   ]
+  }
+ }
+}

@@ -15,6 +15,14 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Plan de entrenamiento en `plan.json` (spec 0006)
+- **Qué:** los datos del plan salen del código a `plan.json`: `carreras`, `semanas`, `detalle` y `dias` (las 12 sesiones por fecha que estaban escritas en `dayPlan()`). `build_dashboard.py` lo lee con `cargar_plan()`, que convierte las claves de `detalle` a número y se para con un mensaje claro si el JSON está mal. `dayPlan()` aplica `PL.dias` después de la semana tipo. La semana tipo y los textos de sesión siguen en el código.
+- **Por qué:** resuelve 0003/B2. Cambiar el plan ya no exige tocar código.
+- **Ficheros:** `plan.json` (nuevo), `build_dashboard.py`, `.claude/rules/plan.md`, skills `cambiar-plan` y `revision-semanal`, `CLAUDE.md`, `ARQUITECTURA.md` (§2.3, §4, §6, §10, §12), `README.md`, `specs/0006-plan-en-json/`, `specs/0003-backlog-al-cierre/backlog.md`.
+- **Verificación:** calendario de `dayPlan()` idéntico antes y después en los 154 días (misma huella SHA-256); `coach` y el resto de `PL` idénticos campo a campo; las notas no llegan al calendario. Cuatro casos de error (sintaxis, sección que falta, clave de detalle no numérica, fichero inexistente) paran la carga con su mensaje. `comprobar.py dashboard` OK; las 7 pestañas con contenido y sin errores de consola.
+- **Backlog:** `0003/B2` → `hecho (spec 0006, T6)`. Nuevos: `0006/B1` (textos de sesión del front a datos) y `0006/B2` (validar el formato de `plan.json`).
+- **Nota:** el comentario de la semana posterior a Zara incluía el peso del usuario; al pasarlo a `nota` se quitó ese dato.
+
 ## 2026-11-24 — Comprobación automática del dashboard y de las specs (spec 0005)
 - **Qué:** nuevo `comprobar.py` con dos modos. `dashboard`: JavaScript por `node --check` (cada bloque y todos unidos), JSON incrustado válido y cada pestaña con contenedor y función en `setTab()`. `specs`: en las specs cerradas, criterios marcados, tareas hechas, «Revisión al cierre» y estado `hecho` de los ítems de backlog resueltos. `build_dashboard.py` lo ejecuta al terminar y sale con error si falla. Skills `verificar-dashboard` y `cambio-sdd` lo usan.
 - **Por qué:** resuelve 0003/B3 (un HTML roto, como con `fH`, pasaba desapercibido) y 0003/B1 (specs cerradas sin revisar el backlog).

@@ -11,7 +11,7 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 | [privacidad.md](.claude/rules/privacidad.md) | siempre | Datos de salud, credenciales, repositorio privado. |
 | [sdd.md](.claude/rules/sdd.md) | siempre | Proceso de spec, aprobación, backlog, tareas y registro. |
 | [python.md](.claude/rules/python.md) | `**/*.py` | `.venv`, UTF-8, escrituras en Garmin, pausas de la API. |
-| [plan.md](.claude/rules/plan.md) | `build_dashboard.py` | Cambios del plan, fechas, índices posicionales. |
+| [plan.md](.claude/rules/plan.md) | `plan.json`, `build_dashboard.py` | Formato de `plan.json`, cambios del plan, fechas, índices posicionales. |
 | [interfaz.md](.claude/rules/interfaz.md) | `ui/**`, `build_dashboard.py` | Español, sin recursos externos, móvil y tema. |
 | [resumen.md](.claude/rules/resumen.md) | `coach.py` | Textos del entrenador y umbrales. |
 | [lanzadores.md](.claude/rules/lanzadores.md) | `*.bat` | Rutas, pausas y logs de los lanzadores. |
@@ -61,7 +61,8 @@ Reglas de la rutina:
 
 ## Ficheros clave
 
-- `build_dashboard.py`: genera el HTML. Contiene el plan y toda la interfaz.
+- `plan.json`: datos del plan de entrenamiento (carreras, semanas, detalle y sesiones por fecha). Un cambio de plan se hace aquí, no en el código.
+- `build_dashboard.py`: genera el HTML. Contiene la semana tipo y toda la interfaz.
 - `coach.py`: textos y reglas del Resumen. Cambiar un umbral aquí cambia lo que dice el entrenador.
 - `ui/mobile.js` y `ui/mobile.css`: se incrustan en el HTML en cada generación.
 - `run_sync.bat`: ya no está programado. Se conserva sin ventana ni pausas.

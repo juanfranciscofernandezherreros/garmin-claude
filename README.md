@@ -57,7 +57,8 @@ python -m venv .venv
 | `garmin_sync.py` | Descarga datos diarios, actividades, perfil, báscula, umbral y rendimiento. |
 | `garmin_details.py` | Descarga el detalle de cada actividad nueva. |
 | `backfill_stats.py` | Rellena histórico de estadísticas, sueño o VFC desde una fecha. |
-| `build_dashboard.py` | Genera `dashboard.html` y contiene el plan de entrenamiento. |
+| `plan.json` | El plan de entrenamiento: carreras, semanas, sesiones de calidad y sesiones concretas por fecha. |
+| `build_dashboard.py` | Genera `dashboard.html` a partir de los datos y de `plan.json`. |
 | `coach.py` | Motor del Resumen. |
 | `ui/mobile.css`, `ui/mobile.js` | Estilos y comportamiento móvil; se incrustan en el HTML. |
 | `serve.py` | Servidor local sin caché. |
@@ -81,6 +82,6 @@ Mantén el repositorio privado. Si lo compartes, revisa antes que no se cuele na
 
 ## Limitaciones
 
-- El plan de entrenamiento está escrito a mano en `build_dashboard.py`. Cámbialo ahí y regenera.
+- El plan de entrenamiento está en `plan.json`. Edítalo y regenera; si el fichero tiene un error, la generación se para y dice la línea. La semana tipo (qué toca cada día) sigue en el código.
 - Los scripts de entrenamientos están en [scripts/entrenamientos/](scripts/entrenamientos/README.md) como referencia para crear sesiones nuevas. No tocan Garmin salvo que se ejecuten con `--ejecutar`.
 - Las rutas y el entorno están pensados para Windows.

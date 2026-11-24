@@ -109,7 +109,8 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 
 | Fichero | Función |
 |---|---|
-| `build_dashboard.py` | Generador. Lee `data/`, construye los datos, llama a `coach.py` y escribe `dashboard.html`. Contiene también el **plan de entrenamiento** y todo el HTML/CSS/JS de la página. |
+| `build_dashboard.py` | Generador. Lee `data/` y `plan.json`, construye los datos, llama a `coach.py` y escribe `dashboard.html`. Contiene la semana tipo del plan y todo el HTML/CSS/JS de la página. |
+| `plan.json` | **Datos del plan de entrenamiento**: carreras, semanas, detalle de las sesiones de calidad y sesiones concretas por fecha. Se edita sin tocar código (spec 0006, ver §6). |
 | `coach.py` | Motor del **Resumen**: calcula veredicto, mensajes, KPI, volumen semanal y acciones. Devuelve solo datos ya redactados. |
 | `dashboard.html` | Resultado. Ignorado por git (`.gitignore`). |
 | `ui/mobile.css` | Estilos para móvil. Se incrusta en el HTML. |
@@ -192,7 +193,7 @@ El script sigue este orden:
 6. **Recuperación → `PL.health`.** Una fila por día (ver tabla de §4.1).
 7. **Rendimiento.** `PL.vo2` = `[fecha, VO2]`. `PL.pred` = `[fecha, 5K, 10K, media, maratón]` (segundos).
 8. **Resumen.** `PL.coach = coach(rows, DET, PL, lthr=…)`. Si falla, se escribe `None` y el dashboard se genera igualmente con un aviso.
-9. **Plan.** `PL.races`, `PL.detail`, `PL.weeks` (ver §6).
+9. **Plan.** Lo lee de `plan.json` con `cargar_plan()`: `PL.races`, `PL.detail`, `PL.weeks` y `PL.dias` (ver §6).
 10. **Plantilla.** Reemplaza en `TEMPLATE`:
     - `__BUILT__` → fecha y hora de generación.
     - `__NACT__` → número de actividades.
@@ -270,13 +271,18 @@ Muchos arrays se leen por posición. Si cambias el orden, hay que cambiar todas 
 
 ## 6. Plan de entrenamiento
 
-El plan se escribe a mano en `build_dashboard.py`. No hay fichero externo.
+Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin tocar código. La **semana tipo** es lógica y sigue en `dayPlan()`.
 
-### 6.1 Estructura
+### 6.1 Estructura de `plan.json`
 
-- **`PLAN["races"]`**: carreras. Ej.: `["2027-04-04", "Media Maratón de Madrid", "21,1K", 0]`.
-- **`PLAN["weeks"]`**: una fila por semana, desde el lunes 16/11/2026 hasta la semana de la media. Campos en §4.1.
-- **`PLAN["detail"]`**: por número de semana, lista de pasos `[paso, texto]` de la sesión de calidad (calentamiento, series, ritmos, enfriamiento, «Ojo», «Garmin»).
+| Sección | Qué es | Dentro del programa |
+|---|---|---|
+| `carreras` | Carreras. Ej.: `["2027-04-04", "Media Maratón de Madrid", "21,1K", 0]`. | `PLAN["races"]` / `PL.races` |
+| `semanas` | Una fila por semana, desde el lunes 16/11/2026 hasta la semana de la media. Campos en §4.1. | `PLAN["weeks"]` / `PL.weeks` |
+| `detalle` | Por número de semana, pasos `[paso, texto]` de la sesión de calidad (calentamiento, series, ritmos, enfriamiento, «Ojo», «Garmin»). Las claves se guardan como texto y se convierten a número al cargar, porque `coach.py` las busca por número. | `PLAN["detail"]` / `PL.detail` |
+| `dias` | Sesión concreta de una fecha (`t`, `label`, `km`, `w`, `st`, `fv`), que sustituye a la de la semana tipo. `nota` es un comentario interno que no llega al calendario. | `PL.dias` |
+
+`cargar_plan()` en `build_dashboard.py` lee el fichero, comprueba que están las cuatro secciones y se para con un mensaje claro (línea y columna) si el JSON no es válido.
 
 ### 6.2 Semana tipo (`dayPlan()` en el front)
 
@@ -290,7 +296,7 @@ El plan se escribe a mano en `build_dashboard.py`. No hay fichero externo.
 | Sábado | Tirada larga, o cycling/DIF si no hay larga |
 | Domingo | Carrera si hay una, descanso o libre |
 
-Después de la semana tipo, `dayPlan()` aplica **excepciones por fecha** (`M['2026-11-23'] = {...}` …). Son las que más cambian; hay que revisarlas al cambiar de semana.
+Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `plan.json → dias` (sin su `nota`). Van después para que sustituyan a la semana tipo. Son las que más cambian; hay que revisarlas al cambiar de semana.
 
 ### 6.3 Tipos de día (`t`)
 
@@ -440,7 +446,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y ap
 ## 10. Puntos frágiles y deuda técnica
 
 1. **Índices posicionales** en `PL.health`, `PL.stats`, `PL.weeks` y `PL.pred`. Ver §4.1.
-2. **El plan está en el código.** Cambiarlo exige editar `build_dashboard.py`, con excepciones por fecha en `dayPlan()`.
+2. **Parte del plan sigue en el código.** Los datos están en `plan.json`, pero la semana tipo (`dayPlan()`) y los textos de las sesiones (`GYM`, `STR`, `RACE`, `ZARA`, `steps()`) siguen en `build_dashboard.py` (backlog 0006/B1). `plan.json` no se valida más allá de su estructura (backlog 0006/B2).
 3. **Duplicación:** el front tiene `GYM`, `STR`, `RACE`, `ZARA` y textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.
 5. **`fH` declarada dos veces** en el mismo `<script>` (corregido en la Agenda; si se vuelve a añadir, el dashboard deja de funcionar).
@@ -478,5 +484,5 @@ O, en la práctica, doble clic en **Actualizar dashboard.bat**.
 - Cada cambio de código, plan o regla del entrenador se refleja aquí en la misma sesión.
 - Si se añade una pestaña, un campo a `PL` o una tarea programada, actualizar las secciones 2, 4, 6 o 7 según corresponda.
 - Si se añade un fichero al proyecto, añadirlo al inventario de §2.
-- Revisar las excepciones de `dayPlan()` cada semana.
+- Revisar las fechas de `plan.json → dias` cada semana.
 - Si se añade un script a `scripts/entrenamientos/`, añadirlo a su README y a la tabla de §2.2.

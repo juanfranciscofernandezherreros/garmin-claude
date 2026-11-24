@@ -1,38 +1,47 @@
 ---
 paths:
+  - "plan.json"
   - "build_dashboard.py"
 ---
 
 # Reglas para el plan de entrenamiento
 
-El plan vive en `build_dashboard.py`: `PLAN["races"]`, `PLAN["weeks"]`, `PLAN["detail"]` y la función `dayPlan()`.
+Los **datos** del plan viven en `plan.json` (spec 0006). La **semana tipo** (qué toca cada día según la semana) es lógica y sigue en `dayPlan()` de `build_dashboard.py`.
+
+| Sección de `plan.json` | Qué es | Formato |
+|---|---|---|
+| `carreras` | Carreras del plan | `["AAAA-MM-DD", nombre, distancia, provisional 1/0]` |
+| `semanas` | Una fila por semana | `[nº, lunes, fase, km, tirada larga, sesión clave, cuestas/fuerza, carrera]` |
+| `detalle` | Pasos de la sesión de calidad de cada semana | `"nº": [[paso, texto], ...]` |
+| `dias` | Sesión concreta de una fecha; sustituye a la de la semana tipo | `"AAAA-MM-DD": {nota?, t, label, km, w, st?, fv?}` |
 
 ## Cuando el usuario cuente una sesión
 
 Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no basta con aconsejarle en el chat**: hay que reflejarlo en el dashboard.
 
-1. Cambio puntual: `M['AAAA-MM-DD'] = {t, label, km, w, st: [[título, texto], ...]}` dentro de `dayPlan()`.
-2. Cambio de semana: `PL.weeks` y `PL.detail`, en la misma función o en las constantes de plan.
-3. Regenera con el skill `actualizar-dashboard` (solo generación).
-4. Añade en `st` los consejos del entrenador para esa sesión.
+1. Cambio puntual: añade o actualiza la fecha en `dias` de `plan.json`. Si ya existe, actualízala; no la dupliques.
+2. Cambio de semana: `semanas` y `detalle`.
+3. Añade en `st` los consejos del entrenador para esa sesión. `nota` es un comentario interno que no se muestra.
+4. Regenera con el skill `actualizar-dashboard` (solo generación). Si `plan.json` tiene un error, la generación se para y dice dónde.
 
 ## Formato
 
-- Fechas siempre `YYYY-MM-DD`.
+- `plan.json` es JSON estricto: comillas dobles, sin comas finales, sin comentarios (usa `nota`).
+- Fechas siempre `AAAA-MM-DD`.
 - Ritmos en `min:seg /km`, con el mismo formato que el resto del plan.
-- Si el día tiene carrera, `t:'r'` y la distancia en `km`.
-- El campo `km` solo cuenta para el total semanal si es un número.
+- Si el día tiene carrera, `t:"r"` y la distancia en `km`.
+- `km` debe ser un número para que cuente en el total semanal.
+- Las claves de `detalle` son números de semana escritos como texto (`"3"`).
 
 ## Índices posicionales
 
-- Si cambias la forma de un array de `PL` (por ejemplo `PL.weeks`), actualiza la tabla de índices de `ARQUITECTURA.md` §4.1 **y** todas las lecturas en el código.
-- Busca las lecturas con `Grep` antes de dar el cambio por hecho.
+- `semanas` y `carreras` se leen por posición. Si cambias su forma, actualiza la tabla de `ARQUITECTURA.md` §4.1 **y** todas las lecturas en el código (`build_dashboard.py` y `coach.py`). Búscalas con `Grep`.
 
 ## Fechas fijas
 
-- Las excepciones de `dayPlan()` tienen fechas fijas. Revísalas al cambiar de semana.
+- Las entradas de `dias` tienen fechas fijas. Revísalas al cambiar de semana.
 - No toques sesiones ya completadas. Si el usuario corrigió algo después, eso es un dato de la Agenda, no del plan.
 
 ## Funciones duplicadas
 
-- No declares dos veces la misma función o constante en el `<script>` del HTML. Ya pasó con `fH` y rompió todo el dashboard.
+- No declares dos veces la misma función o constante en el `<script>` del HTML. `comprobar.py dashboard` lo detecta al generar.

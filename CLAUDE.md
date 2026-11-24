@@ -1,0 +1,66 @@
+# garmin-claude — instrucciones para Claude
+
+Panel personal de entrenamiento a partir de Garmin Connect. Antes de tocar nada, lee [ARQUITECTURA.md](ARQUITECTURA.md): tiene el mapa completo del proyecto.
+
+## Idioma
+
+- Responde **siempre en español**, también en los resúmenes, los cierres y los textos de las tarjetas de sesión. Aunque las herramientas o el sistema estén en inglés.
+- Los nombres de ficheros, funciones y variables se mantienen como están en el código.
+
+## Datos personales y privacidad
+
+- Este proyecto maneja datos de salud, peso y entrenamiento. **Nunca** los incluyas en peticiones a servicios externos, en mensajes de commit ni en el README.
+- Nunca subas a git: `data/`, `.garmin_tokens`, `dashboard.html`, `sync.log`, `sync_output.log` ni ningún fichero con credenciales. El `.gitignore` ya lo excluye; no lo quites.
+- No pidas ni guardes la contraseña de Garmin. El inicio de sesión lo hace `garmin_login.py` en la terminal del usuario.
+- El repositorio es **privado** (`juanfranciscofernandezherreros/garmin-claude`). No lo cambies a público.
+
+## Entorno
+
+- Sistema: Windows 11, PowerShell y Git Bash.
+- Python: siempre el del entorno virtual, `.venv\Scripts\python.exe`. Nunca el Python global.
+- Rutas: en Windows, con `\` en PowerShell y `/c/...` en Git Bash.
+- No ejecutes nada que escriba en Garmin Connect (`create_*.py`, `assign_novablast.py`) sin confirmación explícita del usuario. Modifican su cuenta y pueden duplicar entrenamientos.
+
+## Cómo se trabaja en este proyecto
+
+### Cuando cambie el plan
+
+Si el usuario dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no basta con aconsejarle en el chat**: hay que reflejarlo en el dashboard.
+
+1. Cambio puntual: `M['AAAA-MM-DD'] = {t, label, km, w, st: [[título, texto], ...]}` dentro de `dayPlan()` en `build_dashboard.py`.
+2. Cambio de semana: `PL.weeks` y `PL.detail`, en la misma función o en las constantes de plan.
+3. Regenera con `build_dashboard.py` (o con el skill `actualizar-dashboard`).
+4. Añade en `st` los consejos del entrenador para esa sesión.
+
+### Cuando cambie el código
+
+- Verifica en el navegador, en escritorio y en móvil, antes de dar algo por hecho. Usa el skill `verificar-dashboard`.
+- Documenta el cambio en `ARQUITECTURA.md` **en la misma sesión**. Cada fichero, función, pestaña o tarea programada nueva debe aparecer allí.
+- Si cambia el flujo de uso, actualiza también el README.
+
+### Commits y GitHub
+
+- No hagas commit ni push sin que el usuario lo pida.
+- Mensajes de commit en español, describiendo el cambio.
+- Termina el mensaje con la línea `Co-Authored-By` que indique el sistema.
+- Antes de subir, revisa `git status` y añade los ficheros uno a uno. Nunca `git add .` sin mirar la lista.
+
+## Ficheros clave
+
+- `build_dashboard.py`: genera el HTML. Contiene el plan y toda la interfaz.
+- `coach.py`: textos y reglas del Resumen. Cambiar un umbral aquí cambia lo que dice el entrenador.
+- `ui/mobile.js` y `ui/mobile.css`: se incrustan en el HTML en cada generación. No los edites en el HTML generado.
+- `run_sync.bat`: lo ejecuta la tarea programada `GarminDailySync` a las 07:00. No le añadas nada interactivo (pausas, `start`).
+- `Actualizar dashboard.bat`: el que usa el usuario con doble clic. Sí puede abrir el navegador y pausarse si hay error.
+
+## Lo que no hay que tocar sin preguntar
+
+- La tarea programada `GarminDailySync`.
+- La zapatilla y los entrenamientos ya cargados en Garmin.
+- La APK (`garmin-apk`), que vive fuera de este repositorio. Solo se toca si el usuario la nombra.
+- Los datos de `data/`. Se regeneran desde Garmin; no los borres ni los edites a mano.
+
+## Fechas
+
+- Hoy se calcula en el navegador con la zona horaria del equipo. Si cambias fechas, comprueba que las comparaciones usan `YYYY-MM-DD`.
+- Las excepciones de `dayPlan()` tienen fechas fijas: revísalas al cambiar de semana.

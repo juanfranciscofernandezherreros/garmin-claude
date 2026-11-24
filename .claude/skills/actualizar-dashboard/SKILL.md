@@ -1,0 +1,52 @@
+---
+name: actualizar-dashboard
+description: Sincroniza Garmin, descarga los detalles nuevos y regenera dashboard.html. Úsalo cuando el usuario pida actualizar, sincronizar, refrescar o regenerar el dashboard, o tras un cambio en el código que afecte a los datos.
+---
+
+# Actualizar el dashboard
+
+## Cuándo usarlo
+
+- El usuario pide «actualiza», «sincroniza», «regenera» o «refresca» el dashboard.
+- Después de cambiar `build_dashboard.py`, `coach.py`, `ui/mobile.*` o el plan, para ver el resultado.
+
+## Pasos
+
+1. Si el usuario quiere datos nuevos de Garmin, ejecuta la sincronización completa. Si solo quiere regenerar tras un cambio de código, salta al paso 3.
+
+   ```powershell
+   .\.venv\Scripts\python.exe garmin_sync.py
+   .\.venv\Scripts\python.exe garmin_details.py
+   ```
+
+2. Revisa que no haya errores en `sync.log` (los nuevos están al final):
+
+   ```powershell
+   Get-Content sync.log -Tail 20
+   ```
+
+   Un `WARNING` puntual es normal (por ejemplo, un día sin datos de SpO2). Si hay un error en `Sync` o en `activities`, avisa al usuario antes de seguir. Si el token ha caducado, pídele que ejecute `garmin_login.py` él mismo.
+
+3. Genera el dashboard:
+
+   ```powershell
+   .\.venv\Scripts\python.exe build_dashboard.py
+   ```
+
+   La salida debe ser `dashboard.html generado: N actividades, X KB`. Si aparece «Aviso: no se pudo generar el resumen del entrenador», el Resumen ha fallado: lee el mensaje y corrígelo en `coach.py` antes de dar la tarea por terminada.
+
+4. Verifica con el skill `verificar-dashboard`.
+
+## Qué decir al usuario
+
+- Cuántas actividades hay y si había nuevas.
+- Si el dashboard se ha generado sin avisos.
+- Si hubo algún error, cuál es y si está resuelto.
+
+No pegues datos de salud ni de peso en el mensaje; basta con los números de actividades.
+
+## No hacer
+
+- No ejecutes `create_*.py` ni `assign_novablast.py` como parte de esta tarea. Escriben en Garmin.
+- No borres `data/` ni `.garmin_tokens`.
+- No hagas commit ni push: el usuario debe pedirlo.

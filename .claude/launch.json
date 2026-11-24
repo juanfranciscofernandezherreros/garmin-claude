@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "dashboard", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["serve.py", "8765", "."], "port": 8765},
+    {"name": "apk-www", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["serve.py", "8766", "../garmin-apk/www"], "port": 8766}
+  ]
+}

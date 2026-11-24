@@ -117,7 +117,14 @@ Estos scripts **crean o modifican entrenamientos y zapatillas en Garmin Connect*
 
 | Fichero | Descripción |
 |---|---|
-| `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, `sync.log` y `dashboard.html`. |
+| `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, logs, `dashboard.html`, `.claude/settings.local.json` y los scripts de escritura en Garmin. |
+| `README.md` | Instalación, uso diario, estructura y advertencias de privacidad, para personas. |
+| `CLAUDE.md` | Reglas del proyecto para Claude: idioma, privacidad, entorno, cómo cambiar el plan, documentación y lo que no tocar sin preguntar. |
+| `.claude/skills/actualizar-dashboard/` | Skill: sincronizar Garmin y regenerar `dashboard.html`. |
+| `.claude/skills/cambiar-plan/` | Skill: reflejar en el plan una sesión, semana o carrera. |
+| `.claude/skills/verificar-dashboard/` | Skill: comprobar en el navegador la consola, las pestañas y la vista móvil. |
+| `.claude/skills/documentar-cambios/` | Skill: actualizar `ARQUITECTURA.md` y el README tras un cambio. |
+| `.claude/launch.json` | Configuración de previsualización (ver arriba). |
 | `.venv/` | Entorno virtual de Python. Python 3.14. |
 | `sync.log` | Registro de `garmin_sync.py`, `garmin_details.py` y `build_dashboard.py`. |
 | `sync_output.log` | Salida de consola de `run_sync.bat`. |

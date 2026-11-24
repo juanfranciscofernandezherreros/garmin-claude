@@ -15,6 +15,22 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Más comprobaciones automáticas: gráficas y tema oscuro, reglas y scripts de entrenamientos (spec 0020)
+- **Qué:**
+  - `comprobar_navegador.js` hace una tercera pasada en escritorio con tema oscuro (fondo oscuro y texto claro) y da error si un contenedor de gráfica se queda vacío.
+  - Nuevo `comprobar.py reglas`: cada `.py` y `.bat` está en `paths:` de su regla, ningún patrón coge `.venv` y avisa de patrones que no coinciden con nada. `comprobar.py specs` lo ejecuta al final.
+  - Nuevo `comprobar.py entrenamientos [actualizar]` con `scripts/entrenamientos/arnes.py` (red bloqueada, Garmin falso) y `huellas.json`.
+- **Por qué:** resuelve 0016/B1, 0011/B1 y 0012/B1.
+- **Ficheros:** `comprobar_navegador.js`, `comprobar.py`, `scripts/entrenamientos/arnes.py` y `huellas.json` (nuevos), `scripts/entrenamientos/README.md`, skills `cambio-sdd`, `crear-entrenamiento-garmin` y `verificar-dashboard`, `ARQUITECTURA.md`, `README.md`, `specs/0020-mas-comprobaciones/`, backlogs de 0011, 0012 y 0016.
+- **Verificación:**
+  - Navegador: el dashboard real pasa en las tres pasadas; una copia con la gráfica de VFC sin dibujar y otra con el tema oscuro roto dan su error.
+  - Reglas: el proyecto pasa (18 `.py`/`.bat`); en una copia del proyecto en el scratchpad, un `.py` nuevo sin añadir y un patrón `**/*.bat` dan su error.
+  - Entrenamientos: las 5 huellas coinciden con las medidas en la spec 0012; un cambio de fecha en un script da error y se restauró; el arnés corta una conexión real.
+  - La generación completa tarda unos 8 s (antes de la spec 0016, 1,4 s).
+- **Durante el cambio:** la búsqueda de contenedores vacíos marcaba `#cx`, un elemento interno de cada gráfica SVG vacío a propósito; ahora solo se miran `div`.
+- **Aprobación:** el usuario aprobó de antemano todas las specs del backlog pendiente.
+- **Backlog:** `0016/B1` → `hecho (spec 0020, T1)`, `0011/B1` → `hecho (spec 0020, T2)`, `0012/B1` → `hecho (spec 0020, T3)`.
+
 ## 2026-11-24 — Plantillas para los textos de sesión con datos (spec 0019)
 - **Qué:** los textos de `steps()` que llevaban datos pasan a `plan.json → textos` como plantillas con huecos (`{km}`, `{rutina}`, `{lite}`, `{rectas}`, `{m}`, `{porque}`, `{clase}`, `{cuestas}`, `{label}`): 17 plantillas en `sesiones` y 6 frases en `frases`. En el JS, `TPL()` y `FR()` las rellenan; en `steps()` solo quedan las condiciones. `comprobar.py plan` exige `frases`, comprueba cada `TF.nombre` del código y rechaza huecos desconocidos.
 - **Por qué:** resuelve 0013/B1. Todo lo que dice el plan queda en `plan.json`.

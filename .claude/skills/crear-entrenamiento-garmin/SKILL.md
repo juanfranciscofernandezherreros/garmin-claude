@@ -15,6 +15,7 @@ Las plantillas están en `scripts/entrenamientos/`, versionadas en git. Lee prim
 
 | Script | Sirve para |
 |---|---|
+| `scripts/entrenamientos/arnes.py` y `huellas.json` | Prueba sin Garmin: `comprobar.py entrenamientos` ejecuta cada script con un Garmin falso y compara la huella de lo que enviaría. |
 | `scripts/entrenamientos/garmin_comun.py` | Módulo común: protección, login, ritmos y subir/programar/enviar. Todos los scripts lo usan. |
 | `scripts/entrenamientos/create_workout_10x400.py` | Series cortas repetidas, con grupo de repetición. El más sencillo. |
 | `scripts/entrenamientos/create_workout_300_800.py` | Series combinadas con ritmo objetivo distinto en cada distancia. |
@@ -30,7 +31,7 @@ Todos salen sin tocar Garmin salvo que se ejecuten con `--ejecutar`. Sus fechas 
 2. **Comprueba el plan:** mira `dayPlan()` para esa fecha. Si ya hay una sesión planificada, dile al usuario cuál es y pregunta si reemplazarla.
 3. **Muestra el entrenamiento** en una lista con cada paso, su distancia o tiempo y su ritmo. Pregunta: «¿Lo creo y lo envío al reloj?».
 4. **Espera la confirmación.** Un «sí» a la lista exacta vale. Si pide cambios, vuelve al paso 3.
-5. **Crea el entrenamiento** con un script nuevo en `scripts/entrenamientos/`, copiado de la plantilla más parecida. Usa el módulo común `garmin_comun.py` (`proteger`, `conectar`, `ritmo`/`rango`, `subir`) en vez de copiar el login o la protección, y deja `proteger(__doc__, __file__)` antes de `conectar()`. Quita los IDs `ANTERIOR` salvo que sustituyas un entrenamiento real. Ejecútalo primero sin opciones (debe salir con «no se ha tocado Garmin») y después con `.venv\Scripts\python.exe scripts\entrenamientos\<script>.py --ejecutar`.
+5. **Crea el entrenamiento** con un script nuevo en `scripts/entrenamientos/`, copiado de la plantilla más parecida. Usa el módulo común `garmin_comun.py` (`proteger`, `conectar`, `ritmo`/`rango`, `subir`) en vez de copiar el login o la protección, y deja `proteger(__doc__, __file__)` antes de `conectar()`. Quita los IDs `ANTERIOR` salvo que sustituyas un entrenamiento real. Ejecútalo primero sin opciones (debe salir con «no se ha tocado Garmin»). Después, `comprobar.py entrenamientos` lo ejecuta con un Garmin falso y la red bloqueada: si va bien, guarda su huella con `comprobar.py entrenamientos actualizar` (spec 0020). Solo entonces, con la confirmación del usuario, `.venv\Scripts\python.exe scripts\entrenamientos\<script>.py --ejecutar`.
 6. **Comprueba el resultado:** el script debe devolver el id del entrenamiento creado. Confirma al usuario el id y el nombre.
 7. **Actualiza el plan** con el skill `cambiar-plan`, para que el dashboard muestre la misma sesión.
 

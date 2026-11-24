@@ -1,9 +1,11 @@
-"""Comprobaciones automáticas del proyecto (specs 0005, 0010 y 0016).
+"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016 y 0020).
 
 Uso:
   python comprobar.py dashboard [ruta_html]    comprueba dashboard.html (o la ruta dada)
   python comprobar.py specs [carpeta_specs]    comprueba las specs cerradas de specs/ (o la carpeta dada)
   python comprobar.py plan [ruta_plan]         comprueba el formato de plan.json (o la ruta dada)
+  python comprobar.py reglas                    comprueba que cada .py y .bat está en su regla y que ninguna regla coge .venv
+  python comprobar.py entrenamientos [actualizar]  ejecuta los scripts de entrenamientos con un Garmin falso y compara huellas
   python comprobar.py navegador [ruta_html]    abre dashboard.html en Edge o Chrome sin ventana y pulsa cada pestaña
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
@@ -166,7 +168,9 @@ def specs(carpeta=None):
         if "## Revisión al cierre" not in backlog.read_text(encoding="utf-8"):
             errores.append(f"{d.name}: cerrada sin «Revisión al cierre» en backlog.md")
     print(f"  {len(dirs)} specs, {cerradas} cerradas comprobadas")
-    return _informe("specs", errores, avisos)
+    codigo = _informe("specs", errores, avisos)
+    # Al cerrar una spec se revisan también las reglas (spec 0020): un .py o .bat nuevo debe estar en la suya
+    return max(codigo, reglas(carpeta.parent)) if (carpeta.parent / ".claude" / "rules").exists() else codigo
 
 
 # ----------------------------------------------------------------------------- plan.json (spec 0010)
@@ -461,8 +465,10 @@ def navegador(ruta=None):
         except json.JSONDecodeError:
             return _informe("navegador", [f"respuesta no válida del script: {(r.stderr or r.stdout).strip()[:200]}"])
         errores, avisos = res["errores"], res["avisos"]
-        if res["resumen"]["vistas"]:
-            print(f"  {res['resumen']['pestanas']} pestañas en {' y '.join(res['resumen']['vistas'])}, y la ficha de un día")
+        v = res["resumen"]["vistas"]
+        if v:
+            vistas = v[0] if len(v) == 1 else ", ".join(v[:-1]) + " y " + v[-1]
+            print(f"  {res['resumen']['pestanas']} pestañas en {vistas}; en cada vista, también la ficha de un día")
         return _informe("navegador", errores, avisos)
     finally:
         _cerrar(proc)
@@ -473,12 +479,112 @@ def navegador(ruta=None):
             time.sleep(0.25)
 
 
+# ----------------------------------------------------------------------------- reglas (spec 0020)
+
+EXCLUIR = {".venv", ".git", "node_modules", "__pycache__"}
+COBERTURA = {".py": "python.md", ".bat": "lanzadores.md"}  # cada fichero con esta extensión debe estar en esa regla
+
+
+def _patrones(regla):
+    """Lista de `paths:` del frontmatter de una regla (formato sencillo: una línea `- "patrón"` por patrón)."""
+    t = regla.read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---", t, re.S)
+    if not m:
+        return []
+    return re.findall(r"^\s*-\s*[\"']?([^\"'\n]+?)[\"']?\s*$", m.group(1), re.M)
+
+
+def _ficheros(raiz, dentro_de_venv=False):
+    """Ficheros del proyecto como rutas relativas POSIX (o solo los de .venv)."""
+    base = raiz / ".venv" if dentro_de_venv else raiz
+    if not base.exists():
+        return []
+    out = []
+    for p in base.rglob("*"):
+        rel = p.relative_to(raiz)
+        if not dentro_de_venv and rel.parts and rel.parts[0] in EXCLUIR:
+            continue
+        if any(x in ("__pycache__", ".git") for x in rel.parts) or not p.is_file():
+            continue
+        out.append(rel.as_posix())
+    return out
+
+
+def reglas(raiz=None):
+    from pathlib import PurePosixPath
+    raiz = Path(raiz) if raiz else ROOT
+    print("Comprobando las reglas de .claude/rules/")
+    carpeta = raiz / ".claude" / "rules"
+    errores, avisos = [], []
+    if not carpeta.exists():
+        return _informe("reglas", [f"no existe {carpeta}"])
+    pat = {r.name: _patrones(r) for r in sorted(carpeta.glob("*.md"))}
+    proyecto, venv = _ficheros(raiz), _ficheros(raiz, dentro_de_venv=True)
+    casa = lambda f, p: PurePosixPath(f).full_match(p)
+    for regla, ps in pat.items():
+        for p in ps:
+            if not any(casa(f, p) for f in proyecto):
+                avisos.append(f"{regla}: el patrón «{p}» no coincide con ningún fichero del proyecto")
+            dentro = next((f for f in venv if casa(f, p)), None)
+            if dentro:
+                errores.append(f"{regla}: el patrón «{p}» también coincide con ficheros de .venv (p. ej. {dentro})")
+    for ext, regla in COBERTURA.items():
+        if regla not in pat:
+            errores.append(f"falta la regla {regla}"); continue
+        for f in sorted(x for x in proyecto if x.endswith(ext)):
+            if not any(casa(f, p) for p in pat[regla]):
+                errores.append(f"{f} no está en `paths:` de {regla}: añádelo (las reglas listan los ficheros por nombre, spec 0011)")
+    cubiertos = sum(1 for f in proyecto if any(f.endswith(e) for e in COBERTURA))
+    print(f"  {len(pat)} reglas, {cubiertos} ficheros .py/.bat del proyecto, {len(venv)} ficheros en .venv")
+    return _informe("reglas", errores, avisos)
+
+
+# ----------------------------------------------------------------------------- entrenamientos (spec 0020)
+
+def entrenamientos(accion=None):
+    """Ejecuta cada scripts/entrenamientos/create_*.py con un Garmin falso y la red bloqueada (arnes.py)
+    y compara la huella de lo que enviaría con huellas.json. «actualizar» reescribe las huellas."""
+    carpeta = ROOT / "scripts" / "entrenamientos"
+    arnes, fichero = carpeta / "arnes.py", carpeta / "huellas.json"
+    print("Comprobando los scripts de entrenamientos (Garmin falso, red bloqueada)")
+    if accion not in (None, "actualizar"):
+        return _informe("entrenamientos", [f"opción desconocida «{accion}» (solo «actualizar»)"])
+    guardadas = json.loads(fichero.read_text(encoding="utf-8")) if fichero.exists() else {}
+    errores, avisos, nuevas = [], [], {}
+    for s in sorted(carpeta.glob("create_*.py")):
+        try:
+            r = subprocess.run([sys.executable, str(arnes), str(s)], capture_output=True, text=True,
+                               encoding="utf-8", timeout=60, cwd=ROOT)
+            res = json.loads(r.stdout.strip().splitlines()[-1])
+        except Exception as e:  # noqa: BLE001
+            errores.append(f"{s.name}: el arnés no terminó bien ({type(e).__name__})"); continue
+        if res["salida"] != "ok":
+            errores.append(f"{s.name}: {res['salida']}"); continue
+        nuevas[s.name] = res["huella"]
+        if accion == "actualizar":
+            continue
+        if s.name not in guardadas:
+            avisos.append(f"{s.name}: sin huella guardada; si es correcto, ejecuta «comprobar.py entrenamientos actualizar»")
+        elif guardadas[s.name] != res["huella"]:
+            errores.append(f"{s.name}: envía algo distinto a lo guardado ({res['llamadas']} llamadas). Si el cambio es "
+                           "intencionado, «comprobar.py entrenamientos actualizar»")
+    for n in sorted(set(guardadas) - set(nuevas)):
+        if not (carpeta / n).exists():
+            avisos.append(f"huellas.json tiene {n}, que ya no existe")
+    if accion == "actualizar" and not errores:
+        fichero.write_text(json.dumps(nuevas, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"  huellas.json actualizado ({len(nuevas)} scripts)")
+    else:
+        print(f"  {len(nuevas)} scripts ejecutados sin tocar Garmin")
+    return _informe("entrenamientos", errores, avisos)
+
+
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

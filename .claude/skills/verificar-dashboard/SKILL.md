@@ -21,7 +21,7 @@ description: Comprueba en el navegador que dashboard.html carga sin errores, que
    ```
 
    - `dashboard` comprueba sin ejecutar la página: sintaxis del JavaScript con Node (incluidas declaraciones duplicadas, también entre bloques), JSON incrustado y que cada pestaña tiene contenedor y función de pintado.
-   - `navegador` (spec 0016) abre la página en Edge o Chrome sin ventana, en escritorio y en móvil, pulsa cada pestaña y abre la ficha de hoy. Da error con excepciones o `console.error`, pestañas vacías, `undefined`/`NaN`/`[object Object]` en pantalla o scroll horizontal en móvil.
+   - `navegador` (specs 0016 y 0020) abre la página en Edge o Chrome sin ventana, en escritorio, en móvil y en escritorio con tema oscuro, pulsa cada pestaña y abre la ficha de hoy. Da error con excepciones o `console.error`, pestañas vacías, gráficas sin dibujar, `undefined`/`NaN`/`[object Object]` en pantalla, scroll horizontal en móvil o un tema oscuro que no se aplica.
 
    Si alguna da `ERROR`, corrígelo antes de seguir. Con las dos en `OK`, los pasos 1–4 son una **segunda comprobación**: hazlos cuando cambies el diseño, el tema o una gráfica, o si `navegador` dio un aviso (sin Edge/Chrome o sin Node). El paso 5 (captura) sigue siendo necesario para enseñar un cambio visual.
 

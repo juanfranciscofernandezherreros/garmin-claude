@@ -13,11 +13,18 @@ setTimeout(() => { errores.push(`tiempo agotado (${LIMITE_MS / 1000} s) mientras
 
 // Lo que se ejecuta dentro de la página: pulsa cada pestaña y mide lo que se ve. Devuelve datos, no texto de la página
 // salvo unas pocas palabras alrededor de un valor raro.
-const EN_PAGINA = async (ancho) => {
+const EN_PAGINA = async (ancho, oscuro) => {
   const espera = (ms) => new Promise(r => setTimeout(r, ms));
   const MALO = /\b(undefined|NaN)\b|\[object Object\]/i;  // i: los títulos van en mayúsculas por CSS
   const contexto = (t, m) => t.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).replace(/\s+/g, ' ').trim();
-  const out = {pestanas: [], ficha: null};
+  // Luminancia aproximada (0 negro, 1 blanco) de un color rgb()/rgba() calculado
+  const lum = (c) => { const v = (c.match(/[\d.]+/g) || [255, 255, 255]).map(Number); return (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255; };
+  const out = {pestanas: [], ficha: null, tema: null};
+  if (oscuro) {  // spec 0020: tema oscuro
+    document.documentElement.setAttribute('data-theme', 'dark'); await espera(60);
+    const cs = getComputedStyle(document.body);
+    out.tema = {fondo: lum(cs.backgroundColor), texto: lum(cs.color)};
+  }
   const botones = [...document.querySelectorAll('#tabs > button[data-t]')];
   for (const b of botones) {
     const id = b.dataset.t; b.click(); await espera(120);
@@ -25,7 +32,10 @@ const EN_PAGINA = async (ancho) => {
     const visible = !!el && el.offsetParent !== null;
     const texto = visible ? el.innerText : '';
     const m = texto.match(MALO);
-    out.pestanas.push({id, nombre: b.textContent.trim(), visible, largo: texto.trim().length,
+    // Contenedores con id dentro de una tarjeta que se han quedado vacíos: gráficas sin dibujar (spec 0020)
+    // Solo div: dentro de los SVG hay elementos con id vacíos a propósito (p. ej. la línea de la cruz, #cx)
+    const vacios = visible ? [...el.querySelectorAll('.card div[id]')].filter(x => !x.innerHTML.trim()).map(x => x.id) : [];
+    out.pestanas.push({id, nombre: b.textContent.trim(), visible, largo: texto.trim().length, vacios,
       raro: m ? contexto(texto, m) : null,
       // Se compara con el ancho fijo de la vista: en móvil, si algo desborda, el navegador amplía innerWidth
       scrollX: document.documentElement.scrollWidth > ancho + 1});
@@ -80,16 +90,17 @@ async function principal() {
   });
   await cdp('Runtime.enable'); await cdp('Page.enable'); await cdp('Log.enable');
 
-  const VISTAS = [['escritorio', {width: 1280, height: 900, deviceScaleFactor: 1, mobile: false}],
-                  ['móvil', {width: 375, height: 812, deviceScaleFactor: 2, mobile: true}]];
-  for (const [nombre, medidas] of VISTAS) {
+  const VISTAS = [['escritorio', {width: 1280, height: 900, deviceScaleFactor: 1, mobile: false}, false],
+                  ['móvil', {width: 375, height: 812, deviceScaleFactor: 2, mobile: true}, false],
+                  ['escritorio oscuro', {width: 1280, height: 900, deviceScaleFactor: 1, mobile: false}, true]];
+  for (const [nombre, medidas, oscuro] of VISTAS) {
     vista = nombre; paso = `cargando la página (${nombre})`;
     await cdp('Emulation.setDeviceMetricsOverride', medidas);
     const cargada = new Promise(ok => oyentes.push(m => { if (m.method === 'Page.loadEventFired') ok(); }));
     await cdp('Page.navigate', {url});
     await cargada; await new Promise(r => setTimeout(r, 200));
     paso = `pulsando las pestañas (${nombre})`;
-    const r = await cdp('Runtime.evaluate', {expression: `(${EN_PAGINA.toString()})(${medidas.width})`, awaitPromise: true, returnByValue: true});
+    const r = await cdp('Runtime.evaluate', {expression: `(${EN_PAGINA.toString()})(${medidas.width}, ${oscuro})`, awaitPromise: true, returnByValue: true});
     if (r.exceptionDetails) { errores.push(`[${nombre}] la comprobación falló dentro de la página: ${r.exceptionDetails.exception?.description?.split('\n')[0] || r.exceptionDetails.text}`); continue; }
     const res = r.result.value;
     if (!res.pestanas.length) errores.push(`[${nombre}] no se encuentran las pestañas (#tabs)`);
@@ -99,7 +110,10 @@ async function principal() {
       else if (p.largo < MIN_TEXTO) errores.push(`${q}: casi vacía (${p.largo} caracteres)`);
       if (p.raro) errores.push(`${q}: texto con un valor sin definir: «…${p.raro}…»`);
       if (p.scrollX && medidas.mobile) errores.push(`${q}: tiene scroll horizontal en móvil`);
+      if (p.vacios.length) errores.push(`${q}: contenedor vacío (¿gráfica sin dibujar?): ${p.vacios.map(x => '#' + x).join(', ')}`);
     }
+    if (res.tema && !(res.tema.fondo < 0.3 && res.tema.texto > 0.6))
+      errores.push(`[${nombre}] el tema oscuro no se aplica: fondo ${res.tema.fondo.toFixed(2)}, texto ${res.tema.texto.toFixed(2)} (se espera fondo < 0,3 y texto > 0,6)`);
     if (!res.ficha) avisos.push(`[${nombre}] no se ha podido abrir ninguna ficha del calendario`);
     else {
       if (!res.ficha.abierta) errores.push(`[${nombre}] la ficha del ${res.ficha.dia} no se abre`);

@@ -39,13 +39,22 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion_en_segundos)  # sube, program
 
 Los **pasos** se siguen creando con la biblioteca: `create_warmup_step`, `create_distance_interval_step`, `create_recovery_step`, `create_cooldown_step`, `create_repeat_group` (de `garminconnect.workout`), con `**ritmo(...)` o `**rango(...)` para el objetivo.
 
+## Comprobar que los scripts siguen enviando lo mismo
+
+`comprobar.py entrenamientos` ejecuta cada `create_*.py` dentro de [arnes.py](arnes.py) (red bloqueada, Garmin falso) y compara la huella de las llamadas (borrados, entrenamientos, fechas y envíos) con [huellas.json](huellas.json). Úsalo después de cambiar `garmin_comun.py` o un script. Si el cambio es intencionado, `comprobar.py entrenamientos actualizar` guarda las huellas nuevas (spec 0020).
+
 ## Cómo crear un entrenamiento nuevo
 
 1. Copia el script de la tabla que más se parezca a lo que quieres, con un nombre nuevo en esta carpeta.
 2. Cambia el nombre del entrenamiento, la fecha, los pasos y los ritmos. Deja el import de `garmin_comun` y la llamada a `proteger()` antes de `conectar()`.
 3. Borra los IDs `ANTERIOR`/`ANTERIORES` salvo que de verdad quieras sustituir un entrenamiento existente, y en ese caso pon su ID real.
 4. Ejecútalo sin opciones para comprobar que no tiene errores: debe salir con «no se ha tocado Garmin».
-5. Cuando estés seguro, ejecútalo con `--ejecutar`:
+5. Pruébalo sin Garmin con `comprobar.py entrenamientos`: lo ejecuta con `--ejecutar` dentro de [arnes.py](arnes.py), que bloquea la red y sustituye Garmin por uno falso. Si es correcto, guarda su huella:
+
+   ```powershell
+   .\.venv\Scripts\python.exe comprobar.py entrenamientos actualizar
+   ```
+6. Cuando estés seguro, ejecútalo con `--ejecutar`:
 
    ```powershell
    .\.venv\Scripts\python.exe scripts\entrenamientos\create_mi_sesion.py --ejecutar

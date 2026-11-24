@@ -143,6 +143,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `.claude/rules/` | Reglas por tema del proyecto: `privacidad.md` y `sdd.md` (siempre), `python.md` (`*.py`), `plan.md` (`build_dashboard.py`), `interfaz.md` (`ui/**`, `build_dashboard.py`), `resumen.md` (`coach.py`), `lanzadores.md` (`*.bat`). Ver spec 0001. |
 | `specs/` | Una carpeta por cambio (`NNNN-nombre/`) con `spec.md` (SDD), `backlog.md` y `tareas.md`. Plantilla en `specs/_plantilla/` y proceso en `specs/README.md`. |
 | `CHANGELOG.md` | Registro de todos los cambios, con spec, ficheros, verificación y commit. |
+| `BACKLOG.md` | Backlog global: todos los pendientes abiertos del proyecto con ID `BL-NNN`, origen, prioridad y estado. Se sincroniza al cerrar cada spec (spec 0003). |
 | `.claude/launch.json` | Configuración de previsualización (ver arriba). |
 | `.venv/` | Entorno virtual de Python. Python 3.14. |
 | `sync.log` | Registro de `garmin_sync.py`, `garmin_details.py` y `build_dashboard.py`. |

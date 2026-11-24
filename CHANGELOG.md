@@ -15,6 +15,12 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — El backlog se actualiza al cerrar cada spec (spec 0003)
+- **Qué:** nuevo backlog global `BACKLOG.md` con IDs `BL-NNN`. Revisión del backlog obligatoria antes de cerrar una spec (sección «Revisión al cierre» y criterio fijo `CA-cierre` en la plantilla). Proceso actualizado en `specs/README.md`, la regla `sdd.md` y el skill `cambio-sdd`. Revisión a posteriori de los backlogs de 0001 y 0002.
+- **Por qué:** al cerrar 0001 y 0002 su backlog no se revisó y los pendientes de specs cerradas dejaban de verse.
+- **Ficheros:** `BACKLOG.md` (nuevo), `specs/_plantilla/backlog.md`, `specs/_plantilla/spec.md`, `specs/README.md`, `.claude/rules/sdd.md`, `.claude/skills/cambio-sdd/SKILL.md`, backlogs de 0001, 0002 y 0003, `ARQUITECTURA.md`.
+- **Verificación:** CA1–CA6 comprobados. `BACKLOG.md` tiene 10 ítems abiertos: 5 de 0001 y 0002, 4 propuestas de mejora y 1 de la propia 0003. Las tres specs tienen su «Revisión al cierre». Enlaces relativos comprobados.
+
 ## 2026-11-24 — Scripts de entrenamientos como referencia versionada (spec 0002)
 - **Qué:** los cinco `create_*.py` pasan de la raíz a `scripts/entrenamientos/` y se suben a git. Cada uno localiza los tokens en la raíz del proyecto y no toca Garmin salvo que se ejecute con `--ejecutar`. Los IDs de entrenamientos antiguos quedan marcados como `OBSOLETO`. README nuevo en la carpeta con el patrón que enseña cada script. Documentación, skills y reglas apuntan a la nueva carpeta.
 - **Por qué:** el usuario quiere tener los scripts en el repositorio como referencia para crear sesiones nuevas.

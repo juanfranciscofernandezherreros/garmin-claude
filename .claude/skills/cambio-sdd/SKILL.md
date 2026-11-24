@@ -37,6 +37,7 @@ Enseña al usuario un resumen corto: objetivo, qué incluye y qué no, criterios
 
 ### 4. Implementar tarea a tarea
 
+- Si la spec resuelve un ítem de `BACKLOG.md`, márcalo `en spec NNNN`.
 - `spec.md` pasa a `en curso`. En `tareas.md`, la tarea activa pasa a `en curso`.
 - Al terminar una tarea, márcala `hecha` solo si la has comprobado.
 - Si una tarea no se puede hacer como está escrita, márcala `bloqueada` con el motivo y vuelve a la spec.
@@ -53,8 +54,13 @@ Enseña al usuario un resumen corto: objetivo, qué incluye y qué no, criterios
 
 1. **Changelog:** entrada al principio de `CHANGELOG.md` con fecha, título, spec, qué, por qué, ficheros, verificación y commit.
 2. **Documentación:** `ARQUITECTURA.md` con el skill `documentar-cambios`, y el README si cambia el uso.
-3. **Backlog:** cada ítem queda como `pendiente`, `pasa a spec NNNN` o `descartado` con motivo.
-4. **Spec:** `spec.md` pasa a `cerrada` con su línea en el registro de cambios.
+3. **Backlog (obligatorio, antes de cerrar):**
+   - Decide cada ítem de `backlog.md`: `pasa al backlog global (BL-NNN)`, `pasa a spec NNNN`, `hecho` o `descartado` con motivo.
+   - Añade los que siguen abiertos a `BACKLOG.md` con el siguiente ID global libre. Nunca reutilices un ID.
+   - Rellena la sección «Revisión al cierre» con la fecha. Si no hubo ítems, «Sin pendientes».
+   - Si la spec resolvía un ítem de `BACKLOG.md`, muévelo a «Cerrados» como `hecho`.
+   - Marca el criterio `CA-cierre` de `spec.md`.
+4. **Spec:** solo después del paso 3, `spec.md` pasa a `cerrada` con su línea en el registro de cambios.
 5. Resume al usuario: qué cambió, qué criterios se verificaron, cuáles no, y dónde está el registro. Pregunta si quiere subir a GitHub; no hagas commit ni push sin su permiso.
 
 ## Reglas

@@ -1,5 +1,5 @@
 {
- "_info": "Plan de entrenamiento (spec 0006). Lo lee build_dashboard.py. semanas: objetos {n, lunes, fase, km, larga (tirada larga en km), clave (sesión clave), cuestas (cuestas/fuerza), carrera} (spec 0014). carreras: objetos {fecha, nombre, distancia, provisional 1/0}. detalle: pasos de la sesión de calidad por nº de semana. dias: sesión concreta de una fecha, que sustituye a la de la semana tipo; «nota» no se muestra. textos: lo que dice cada sesión (spec 0013): fuerza_casa y gimnasio (rutinas A/B/L) como [ejercicio, series], carreras (estrategia por nombre de carrera), zara_km ([ritmo, acumulado, tramo]) y sesiones (bloques fijos por nombre; el código decide cuál toca cada día).",
+ "_info": "Plan de entrenamiento (spec 0006). Lo lee build_dashboard.py. semanas: objetos {n, lunes, fase, km, larga (tirada larga en km), clave (sesión clave), cuestas (cuestas/fuerza), carrera} (spec 0014). carreras: objetos {fecha, nombre, distancia, provisional 1/0}. detalle: pasos de la sesión de calidad por nº de semana. dias: sesión concreta de una fecha, que sustituye a la de la semana tipo; «nota» no se muestra. textos: lo que dice cada sesión (spec 0013): fuerza_casa y gimnasio (rutinas A/B/L) como [ejercicio, series], carreras (estrategia por nombre de carrera), zara_km ([ritmo, acumulado, tramo]) y sesiones (bloques fijos por nombre; el código decide cuál toca cada día). textos.ritmos ([nombre, ritmo]), textos.ritmos_nota y textos.claves ([título, texto]): tarjetas «Ritmos de referencia» y «Cuestas y bajadas» de la pestaña Plan (spec 0018).",
  "carreras": [
   {
    "fecha": "2026-11-22",
@@ -1292,6 +1292,63 @@
      "Día libre. Puedes caminar o estirar"
     ]
    ]
-  }
+  },
+  "ritmos": [
+   [
+    "Rodaje fácil",
+    "6:45–7:15 /km"
+   ],
+   [
+    "Larga suave",
+    "6:40–7:10 /km"
+   ],
+   [
+    "Umbral",
+    "5:55–6:05 /km"
+   ],
+   [
+    "Ritmo de media",
+    "6:15 /km (provisional)"
+   ]
+  ],
+  "ritmos_nota": "se ajustan con los resultados de Zara y Alcobendas",
+  "claves": [
+   [
+    "⚡ Miércoles: series del club",
+    "Las publica el club cada mes. Desde diciembre están bloqueadas (🔒) hasta que me pases las del mes; entonces las pongo en el calendario y en tu Garmin."
+   ],
+   [
+    "⛰️ Cuestas cortas (martes)",
+    "Al final del rodaje del martes, en algunas semanas: 6–8 sprints de 10 s en cuesta, bajando andando. Fuerza y zancada sin quitar sitio a las series."
+   ],
+   [
+    "⬇️ Bajadas controladas",
+    "Rectas de 20–30 s en 3–4 %, 4–6 veces, al final del rodaje del martes, desde la semana 2. Alcobendas baja 115 m y Zara unos 158 m: el castigo es excéntrico en los cuádriceps. Primera exposición suave y 10 días antes de una carrera como mínimo."
+   ],
+   [
+    "🏋️ Fuerza excéntrica",
+    "2x/sem hasta la semana 17: step-downs, sentadilla búlgara lenta, elevaciones de gemelo excéntricas. Es lo que más protege en circuitos en bajada."
+   ],
+   [
+    "🎯 Objetivos realistas",
+    "Zara 10K: ~56 min saliendo a 6:00 · Alcobendas 10K: se fija tras Zara · 16K Primavera: ensayo a ~6:25 /km · MiniTragamillas: a ritmo de umbral, sin fundirte · Media de Madrid: 2:05–2:10 (se fija en marzo) · Marcha: disfrutar · Peso: <70 kg a finales de enero"
+   ],
+   [
+    "⏱️ Carga realista",
+    "6,5–9 h por semana (ahora haces unas 7). Pico de 42 km en 3 días de carrera. En las semanas de más carga el domingo es descanso total. Si algo se resiente, lo primero que cae es el domingo libre y después el funcional del jueves; las series y la tirada larga se mantienen."
+   ],
+   [
+    "📅 Semana tipo",
+    "Lun funcional · Mar rodaje + rectas · Mié series del club · Jue funcional de fuerza · Vie Pilates · Sáb tirada larga (cycling en semanas de recuperación) · Dom libre: senderismo, bici o descanso total si lo necesitas. En semana de carrera: sábado activación y domingo carrera."
+   ],
+   [
+    "🔥 Funcional: 2 clases por semana",
+    "Prioridad fuera de la carrera: 1) DIF · 2) Pilates · 3) cycling.Lunes clase completa y jueves clase de fuerza (o rutina A/B si no hay). Martes solo si es suave (core o tren superior). Nunca miércoles ni sábado. Semanas de carrera: solo lunes suave. Recuperación: solo lunes. Lunes tras carrera: descanso. Desde el 15/03: solo tren superior y core."
+   ],
+   [
+    "🛣️ Largas ondulantes",
+    "Tiradas con +100–150 m en 14–21 km. La media de Madrid es más bien llana (~100–200 m según la fuente), así que las cuestas son fuerza, no especificidad."
+   ]
+  ]
  }
 }

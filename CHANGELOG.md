@@ -15,6 +15,14 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Tarjetas fijas de la pestaña Plan en `plan.json` (spec 0018)
+- **Qué:** «Ritmos de referencia» (4 ritmos y su nota) y «Cuestas y bajadas» (9 bloques) pasan a `plan.json → textos` como `ritmos`, `ritmos_nota` y `claves`. `renderPl()` los lee de `TX`. `comprobar.py plan` exige las tres claves con su forma.
+- **Por qué:** resuelve 0013/B2. Ajustar un ritmo de referencia obligaba a tocar código.
+- **Ficheros:** `plan.json`, `build_dashboard.py`, `comprobar.py`, regla `plan.md`, skill `cambiar-plan`, `ARQUITECTURA.md` (§6.1), `specs/0018-tarjetas-plan-a-datos/`, backlog de 0013.
+- **Verificación:** textos sacados ejecutando los literales del código con Node; huella de la pestaña Plan (y de las demás) igual que antes; cuatro copias rotas de `plan.json` dan su error; `comprobar.py navegador` en OK.
+- **Aprobación:** el usuario aprobó de antemano todas las specs del backlog pendiente.
+- **Backlog:** `0013/B2` → `hecho (spec 0018, T3)`.
+
 ## 2026-11-24 — Marcas redondas en el eje de la gráfica de sueño (spec 0017)
 - **Qué:** `bars()` admite `paso` y `tfmt`. La gráfica de sueño marca horas enteras (por ejemplo «0 h · 2 h · 4 h · 6 h · 8 h») en vez de «2 h 37 · 5 h 15 · 7 h 52», y las barras se escalan a ese eje.
 - **Por qué:** resuelve 0008/B2.

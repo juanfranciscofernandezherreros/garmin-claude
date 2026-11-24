@@ -210,8 +210,15 @@ def _textos(tx, codigo, errores):
     """Forma de plan.json → textos y claves que necesita el código (spec 0013)."""
     if not isinstance(tx, dict):
         errores.append("textos: debe ser un objeto"); return
-    for k in ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones"):
+    for k in ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones", "ritmos", "ritmos_nota", "claves"):
         if k not in tx: errores.append(f"textos: falta «{k}»")
+    # Tarjetas fijas de la pestaña Plan (spec 0018)
+    if "ritmos" in tx and not _pasos(tx["ritmos"]):
+        errores.append("textos.ritmos: debe ser una lista de [nombre, ritmo]")
+    if "ritmos_nota" in tx and not isinstance(tx["ritmos_nota"], str):
+        errores.append("textos.ritmos_nota: debe ser texto")
+    if "claves" in tx and not _pasos(tx["claves"]):
+        errores.append("textos.claves: debe ser una lista de [título, texto]")
     if "fuerza_casa" in tx and not _pasos(tx["fuerza_casa"]):
         errores.append("textos.fuerza_casa: debe ser una lista de [ejercicio, series]")
     g = tx.get("gimnasio")

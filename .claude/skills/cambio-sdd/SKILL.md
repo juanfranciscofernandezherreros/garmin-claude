@@ -60,7 +60,8 @@ Enseña al usuario un resumen corto: objetivo, qué incluye y qué no, criterios
    - Rellena la sección «Revisión al cierre» con la fecha. Si no hubo ítems, «Sin pendientes».
    - Marca el criterio `CA-cierre` de `spec.md`.
 4. **Spec:** solo después del paso 3, `spec.md` pasa a `cerrada` con su línea en el registro de cambios.
-5. Resume al usuario: qué cambió, qué criterios se verificaron, cuáles no, y dónde está el registro. Pregunta si quiere subir a GitHub; no hagas commit ni push sin su permiso.
+5. **Comprobación automática:** ejecuta `.\.venv\Scripts\python.exe comprobar.py specs`. Debe dar `specs: OK`. Comprueba en todas las specs cerradas que no quedan criterios sin marcar ni tareas sin hacer, que existe la «Revisión al cierre» y que cada ítem de backlog resuelto por una tarea hecha está en `hecho`. Si da `ERROR`, corrígelo antes de dar la spec por cerrada.
+6. Resume al usuario: qué cambió, qué criterios se verificaron, cuáles no, y dónde está el registro. Pregunta si quiere subir a GitHub; no hagas commit ni push sin su permiso.
 
 ## Reglas
 

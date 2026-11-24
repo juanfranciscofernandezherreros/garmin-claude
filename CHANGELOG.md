@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Comprobación automática del dashboard y de las specs (spec 0005)
+- **Qué:** nuevo `comprobar.py` con dos modos. `dashboard`: JavaScript por `node --check` (cada bloque y todos unidos), JSON incrustado válido y cada pestaña con contenedor y función en `setTab()`. `specs`: en las specs cerradas, criterios marcados, tareas hechas, «Revisión al cierre» y estado `hecho` de los ítems de backlog resueltos. `build_dashboard.py` lo ejecuta al terminar y sale con error si falla. Skills `verificar-dashboard` y `cambio-sdd` lo usan.
+- **Por qué:** resuelve 0003/B3 (un HTML roto, como con `fH`, pasaba desapercibido) y 0003/B1 (specs cerradas sin revisar el backlog).
+- **Ficheros:** `comprobar.py` (nuevo), `build_dashboard.py`, `.claude/skills/verificar-dashboard/SKILL.md`, `.claude/skills/cambio-sdd/SKILL.md`, `ARQUITECTURA.md`, `README.md`, `specs/0005-comprobacion-automatica/`, `specs/0003-backlog-al-cierre/backlog.md`.
+- **Verificación:** el dashboard real pasa (código 0). Cuatro copias manipuladas fallan con código 1 y el motivo correcto: `const` duplicada, pestaña sin contenedor, choque entre bloques y JSON roto. Las specs reales pasan; una copia con una spec cerrada sin revisión y otra con un ítem de backlog sin marcar fallan. Todas las pruebas, sobre copias en el scratchpad.
+- **Backlog:** `0003/B3` → `hecho (spec 0005, T3)`; `0003/B1` → `hecho (spec 0005, T5)`. Nuevo `0005/B1`: comprobar el contenido de las pestañas en un navegador sin ventana.
+
 ## 2026-11-24 — Backlog por spec, con estado que sigue a las tareas (spec 0004, sustituye a 0003)
 - **Qué:** se elimina el backlog global (`BACKLOG.md`). Cada spec vuelve a tener solo su backlog. Los ítems tienen estado `pendiente`, `en curso (spec NNNN, Tn)`, `hecho (spec NNNN, Tn)` o `descartado`, y cambian en el momento en que cambia la tarea que los resuelve. `tareas.md` tiene una columna «Backlog» con el ítem que resuelve cada tarea. Las cuatro mejoras propuestas el 24/11 pasan al backlog de 0003 (B2–B5).
 - **Por qué:** el usuario no quiere backlog global y quiere que el estado del backlog se actualice al terminar las tareas.

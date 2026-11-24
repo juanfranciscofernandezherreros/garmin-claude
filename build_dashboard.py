@@ -979,3 +979,9 @@ html = html.replace("</style></head>", _css + "</style></head>", 1)
 html = html[: -len("</body></html>")] + "<script>" + _js + "</script></body></html>"
 (ROOT / "dashboard.html").write_text(html, encoding="utf-8")
 print("dashboard.html generado:", len(rows), "actividades,", round(len(html) / 1024), "KB")
+
+# Comprobación automática del HTML generado (spec 0005): si falla, sale con error para que
+# «Actualizar dashboard.bat» se pare y lo enseñe.
+import sys
+from comprobar import dashboard as _comprobar
+sys.exit(_comprobar(ROOT / "dashboard.html"))

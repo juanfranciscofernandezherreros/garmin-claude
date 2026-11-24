@@ -44,7 +44,8 @@ python -m venv .venv
 ## Uso diario
 
 - **Doble clic en `Actualizar dashboard.bat`:** sincroniza, descarga los detalles nuevos, regenera el dashboard y lo abre.
-- **Solo generar, sin Garmin:** `python build_dashboard.py` regenera el dashboard con los datos que ya tienes.
+- **Solo generar, sin Garmin:** `python build_dashboard.py` regenera el dashboard con los datos que ya tienes. Al terminar lo comprueba solo y avisa si el HTML ha quedado roto.
+- **Comprobar a mano:** `python comprobar.py dashboard` revisa el HTML y `python comprobar.py specs` revisa que las specs cerradas estén completas. Necesita Node instalado para la parte de JavaScript.
 - **`run_sync.bat`:** el mismo proceso, sin ventana ni apertura del navegador. Sirve si algún día quieres programarlo en el Programador de tareas de Windows.
 - **Vista local sin caché:** `python serve.py 8765 .` y abre `http://127.0.0.1:8765/dashboard.html`.
 
@@ -60,6 +61,7 @@ python -m venv .venv
 | `coach.py` | Motor del Resumen. |
 | `ui/mobile.css`, `ui/mobile.js` | Estilos y comportamiento móvil; se incrustan en el HTML. |
 | `serve.py` | Servidor local sin caché. |
+| `comprobar.py` | Comprobación automática del dashboard y de las specs. |
 | `scripts/entrenamientos/` | Scripts de referencia para crear entrenamientos en Garmin y enviarlos al reloj. |
 | `run_sync.bat` | Ejecución completa sin interacción ni ventana. No está programado. |
 | `Actualizar dashboard.bat` | Ejecución completa con doble clic. |

@@ -115,6 +115,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `ui/mobile.css` | Estilos para móvil. Se incrusta en el HTML. |
 | `ui/mobile.js` | Barra de navegación inferior, tablas desplazables, gráficos al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML. |
 | `serve.py` | Servidor HTTP local sin caché (`no-store`). Uso: `python serve.py [puerto] [carpeta]`. |
+| `comprobar.py` | Comprobaciones automáticas (spec 0005). `dashboard`: pasa el JavaScript de `dashboard.html` por `node --check` (cada bloque y todos unidos, para detectar declaraciones duplicadas también entre bloques), valida el JSON incrustado y comprueba que cada pestaña tiene contenedor y función en `setTab()`. `specs`: en cada spec cerrada, criterios marcados, tareas hechas, «Revisión al cierre» y estado `hecho` de los ítems de backlog resueltos. Sale con código 1 si algo falla. No imprime datos. Si `node` no está en el PATH, avisa y omite solo la parte de JavaScript. |
 | `.claude/launch.json` | Configuraciones para el panel de previsualización: `dashboard` (puerto 8765) y `apk-www` (puerto 8766, carpeta `../garmin-apk/www`, que no existe en este proyecto). |
 
 ### 2.4 Lanzadores (.bat)
@@ -200,6 +201,7 @@ El script sigue este orden:
     - `__PLAN__` → `PL`.
 11. **Móvil.** Inserta `ui/mobile.css` antes de `</style></head>` e inserta `ui/mobile.js` al final.
 12. **Escribe** `dashboard.html`.
+13. **Comprueba** el HTML con `comprobar.py dashboard` y sale con su código: 0 si está bien, 1 si hay un error. Así `Actualizar dashboard.bat` se para y lo enseña.
 
 **Convención de `js()`:** la serialización sustituye `</` por `<\/` para que el JSON no cierre la etiqueta `<script>` antes de tiempo.
 
@@ -446,7 +448,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y ap
 7. **Scripts de escritura en Garmin.** Los de `scripts/entrenamientos/` tienen fechas y ritmos fijos; la protección `--ejecutar` evita lanzarlos por error, pero ejecutados con esa opción duplicarían entrenamientos o borrarían por ID. `assign_novablast.py` no tiene protección.
 8. **`stats`, `sleep` y `hrv` deben tener las mismas fechas;** si falta un día en una carpeta, ese día se pierde en el índice de recuperación.
 9. **Los logs de `sync.log` y `sync_output.log`** no rotan. Crecen sin límite.
-10. **No hay tests automáticos.** La verificación es manual, en el navegador.
+10. **Tests limitados.** `comprobar.py` detecta HTML roto (sintaxis, declaraciones duplicadas, JSON, pestañas sin conectar) y specs mal cerradas, pero no ejecuta la página: que cada pestaña muestre contenido se sigue verificando a mano en el navegador (backlog 0005/B1).
 
 ---
 

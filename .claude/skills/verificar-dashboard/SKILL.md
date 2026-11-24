@@ -13,6 +13,14 @@ description: Comprueba en el navegador que dashboard.html carga sin errores, que
 
 ## Pasos
 
+0. **Comprobación automática primero.** `build_dashboard.py` ya la ejecuta al terminar. Si quieres repetirla:
+
+   ```powershell
+   .\.venv\Scripts\python.exe comprobar.py dashboard
+   ```
+
+   Comprueba la sintaxis del JavaScript con Node (incluidas declaraciones duplicadas, también entre bloques), que los datos incrustados son JSON válido y que cada pestaña tiene contenedor y función de pintado. Si da `ERROR`, corrígelo antes de abrir el navegador. Lo que **no** comprueba es que las pestañas muestren contenido al ejecutarse: eso es lo que hacen los pasos siguientes.
+
 1. Arranca el servidor local si no está:
 
    Usa `preview_start` con el nombre `dashboard` (está en `.claude/launch.json`, puerto 8765). No lances el servidor desde Bash.

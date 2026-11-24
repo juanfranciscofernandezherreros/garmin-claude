@@ -35,6 +35,7 @@ Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no 
 
 ## Índices posicionales
 
+- `PL.health` y `PL.stats` son objetos con nombre (`h.bb_despertar`, `s.kcal`; spec 0007). No vuelvas a leerlos por posición. Los nombres están en `ARQUITECTURA.md` §4.1.
 - `semanas` y `carreras` se leen por posición. Si cambias su forma, actualiza la tabla de `ARQUITECTURA.md` §4.1 **y** todas las lecturas en el código (`build_dashboard.py` y `coach.py`). Búscalas con `Grep`.
 
 ## Fechas fijas

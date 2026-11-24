@@ -189,8 +189,8 @@ El script sigue este orden:
    - `sets`: `[ejercicio, repeticiones, peso, duración]` (solo series activas).
 3. **Peso → `PL.weight`.** `series` de Garmin + `manual.json` (manual gana). `profile` = peso del perfil.
 4. **Umbral de lactato → `PL.lt`.** `[fecha, velocidad m/s, FC, potencia]`.
-5. **Pasos → `PL.stats`.** `[fecha, pasos, objetivo, kcal totales, kcal activas]`.
-6. **Recuperación → `PL.health`.** Una fila por día (ver tabla de §4.1).
+5. **Pasos → `PL.stats`.** Un objeto por día: `{fecha, pasos, objetivo, kcal, kcal_activas}` (ver §4.1).
+6. **Recuperación → `PL.health`.** Un objeto por día con sueño, VFC, pulso, Body Battery y estrés (ver §4.1).
 7. **Rendimiento.** `PL.vo2` = `[fecha, VO2]`. `PL.pred` = `[fecha, 5K, 10K, media, maratón]` (segundos).
 8. **Resumen.** `PL.coach = coach(rows, DET, PL, lthr=…)`. Si falla, se escribe `None` y el dashboard se genera igualmente con un aviso.
 9. **Plan.** Lo lee de `plan.json` con `cargar_plan()`: `PL.races`, `PL.detail`, `PL.weeks` y `PL.dias` (ver §6).
@@ -206,14 +206,19 @@ El script sigue este orden:
 
 **Convención de `js()`:** la serialización sustituye `</` por `<\/` para que el JSON no cierre la etiqueta `<script>` antes de tiempo.
 
-### 4.1 Índices posicionales (frágiles)
+### 4.1 Forma de los datos de `PL`
 
-Muchos arrays se leen por posición. Si cambias el orden, hay que cambiar todas las lecturas.
+**Objetos con nombre** (spec 0007). Se leen por nombre: `h.bb_despertar`, `s.kcal`.
 
-| Array | Posiciones |
+| Lista | Campos de cada fila |
 |---|---|
-| `PL.health` | 0 fecha · 1 sueño (h) · 2 puntuación · 3 profundo (h) · 4 REM (h) · 5 VFC noche · 6 VFC media 7 d · 7 estado VFC · 8 banda baja · 9 banda alta · 10 FC reposo · 11 Body Battery al despertar · 12 BB máx · 13 BB mín · 14 estrés medio |
-| `PL.stats` | 0 fecha · 1 pasos · 2 objetivo · 3 kcal totales · 4 kcal activas |
+| `PL.health` | `fecha` · `sueno_h` (horas) · `sueno_pts` (puntuación) · `profundo_h` · `rem_h` · `vfc` (noche, ms) · `vfc_7d` · `vfc_estado` (`BALANCED`, `UNBALANCED`, `LOW`, `POOR`) · `vfc_baja` / `vfc_alta` (tu rango) · `fc_reposo` · `bb_despertar` · `bb_max` · `bb_min` · `estres` (medio) |
+| `PL.stats` | `fecha` · `pasos` · `objetivo` · `kcal` (totales) · `kcal_activas` |
+
+**Listas por posición (frágiles).** Si cambias el orden, hay que cambiar todas las lecturas. Pendiente de pasar a objetos: backlog 0007/B1 (`weeks`, `races`) y 0007/B2 (`pred`, `lt`, `vo2`, `weight.series`).
+
+| Lista | Posiciones |
+|---|---|
 | `PL.weeks` | 0 nº semana · 1 lunes · 2 fase · 3 km · 4 tirada larga · 5 sesión clave · 6 cuestas/fuerza · 7 carrera |
 | `PL.races` | 0 fecha · 1 nombre · 2 distancia (texto, p. ej. `"10,5K"`) · 3 provisional (1/0) |
 | `PL.pred` | 0 fecha · 1 5K · 2 10K · 3 media · 4 maratón (segundos) |
@@ -445,7 +450,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y ap
 
 ## 10. Puntos frágiles y deuda técnica
 
-1. **Índices posicionales** en `PL.health`, `PL.stats`, `PL.weeks` y `PL.pred`. Ver §4.1.
+1. **Índices posicionales** en `PL.weeks`, `PL.races`, `PL.pred`, `PL.lt`, `PL.vo2` y `weight.series`. Ver §4.1. `PL.health` y `PL.stats` ya son objetos con nombre (spec 0007).
 2. **Parte del plan sigue en el código.** Los datos están en `plan.json`, pero la semana tipo (`dayPlan()`) y los textos de las sesiones (`GYM`, `STR`, `RACE`, `ZARA`, `steps()`) siguen en `build_dashboard.py` (backlog 0006/B1). `plan.json` no se valida más allá de su estructura (backlog 0006/B2).
 3. **Duplicación:** el front tiene `GYM`, `STR`, `RACE`, `ZARA` y textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.

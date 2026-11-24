@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Recuperación y pasos como objetos con nombre (spec 0007)
+- **Qué:** las filas de `PL.health` (15 campos) y `PL.stats` (5 campos) pasan de listas a objetos con nombre (`fecha`, `sueno_h`, `bb_despertar`, `kcal`…). Se cambian todas sus lecturas por posición: 123 en el JavaScript (pestañas Hoy, Nutrición y Agenda) y 15 en `coach.py`. Las sustituciones se hicieron función por función para no tocar otras listas con índices (nivel de alerta, pasos de sesión, serie de peso).
+- **Por qué:** resuelve la parte más frágil de 0003/B5. Un cambio de columna ya no rompe lecturas sin aviso.
+- **Ficheros:** `build_dashboard.py`, `coach.py`, `ARQUITECTURA.md` (§4, §4.1, §10), `.claude/rules/plan.md`, skill `revision-semanal`, `specs/0007-objetos-con-nombre/`, backlogs de 0003 y 0007.
+- **Verificación:** HTML de cada pestaña idéntico antes y después (11 huellas: 7 pestañas, 3 vistas de la gráfica de Hoy y la Agenda con 60 días), sin «undefined» ni «NaN» y sin errores de consola. Salida de `coach()` idéntica. Búsqueda sin lecturas por posición restantes. El HTML crece de 1.325 KB a 1.362 KB.
+- **Backlog:** `0003/B5` → hecho para `health` y `stats`; el resto (`semanas`, `carreras`, `pred`, `lt`, `vo2`, peso) pasa a `0007/B1` y `0007/B2`.
+
 ## 2026-11-24 — Plan de entrenamiento en `plan.json` (spec 0006)
 - **Qué:** los datos del plan salen del código a `plan.json`: `carreras`, `semanas`, `detalle` y `dias` (las 12 sesiones por fecha que estaban escritas en `dayPlan()`). `build_dashboard.py` lo lee con `cargar_plan()`, que convierte las claves de `detalle` a número y se para con un mensaje claro si el JSON está mal. `dayPlan()` aplica `PL.dias` después de la semana tipo. La semana tipo y los textos de sesión siguen en el código.
 - **Por qué:** resuelve 0003/B2. Cambiar el plan ya no exige tocar código.

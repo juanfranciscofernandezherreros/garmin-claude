@@ -19,7 +19,7 @@ Todo sale de los ficheros locales. No hace falta llamar a Garmin salvo que los d
 | Semana del plan (km, tirada larga, sesión clave) | `semanas` en `plan.json` |
 | Sesiones planificadas por día | Semana tipo de `dayPlan()` en `build_dashboard.py` más las sesiones por fecha de `plan.json → dias`. Lo más fiable es `dayPlan()` en el navegador, que ya las combina |
 | Actividades reales | `data/activities/*.json` (campos `startTimeLocal`, `distance`, `duration`, `averageHR`, `aerobicTrainingEffect`) |
-| Sueño, VFC, Body Battery, FC en reposo | `data/sleep/`, `data/hrv/`, `data/stats/` |
+| Sueño, VFC, Body Battery, FC en reposo | `data/sleep/`, `data/hrv/`, `data/stats/`. Ya combinados por día en `PL.health` del dashboard (objetos con `sueno_h`, `sueno_pts`, `vfc`, `vfc_estado`, `fc_reposo`, `bb_despertar`…; ver `ARQUITECTURA.md` §4.1) |
 
 El cálculo de la Agenda (`agVerdict`) ya compara plan y realidad día a día: úsalo como referencia para la lógica, pero no lo copies a mano si hay una forma más sencilla de sacar los datos.
 

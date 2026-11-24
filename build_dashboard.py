@@ -123,7 +123,7 @@ if lf.exists():
                 LT.setdefault(x["from"], [x["from"], None, None, None])[i] = f(x["value"])
 PLAN["lt"] = sorted(LT.values())
 
-# Pasos y calorías diarias: [fecha, pasos, objetivo, kcal totales, kcal activas]
+# Pasos y calorías diarias (spec 0007): objetos {fecha, pasos, objetivo, kcal, kcal_activas}
 STATS = []
 for f in sorted((ROOT / "data/stats").glob("*.json")):
     try:
@@ -131,8 +131,8 @@ for f in sorted((ROOT / "data/stats").glob("*.json")):
     except Exception:
         continue
     if s.get("totalSteps") is not None or s.get("totalKilocalories"):
-        STATS.append([f.stem, s.get("totalSteps") or 0, s.get("dailyStepGoal") or 10000,
-                      round(s.get("totalKilocalories") or 0), round(s.get("activeKilocalories") or 0)])
+        STATS.append({"fecha": f.stem, "pasos": s.get("totalSteps") or 0, "objetivo": s.get("dailyStepGoal") or 10000,
+                      "kcal": round(s.get("totalKilocalories") or 0), "kcal_activas": round(s.get("activeKilocalories") or 0)})
 PLAN["stats"] = STATS
 
 
@@ -147,8 +147,8 @@ def hrs(s):
     return None if not s else round(s / 3600, 2)
 
 
-# Recuperación diaria: [fecha, sueño h, puntuación, profundo h, REM h, VFC noche, VFC 7d, estado VFC,
-#  banda baja, banda alta, FC reposo, Body Battery al despertar, BB máx, BB mín, estrés medio]
+# Recuperación diaria (spec 0007): objetos {fecha, sueno_h, sueno_pts, profundo_h, rem_h, vfc, vfc_7d, vfc_estado,
+#  vfc_baja, vfc_alta, fc_reposo, bb_despertar, bb_max, bb_min, estres}
 HEALTH = []
 for f in sorted((ROOT / "data/stats").glob("*.json")):
     s = jload(f) or {}
@@ -156,11 +156,14 @@ for f in sorted((ROOT / "data/stats").glob("*.json")):
     hv = (jload(ROOT / "data/hrv" / f.name) or {}).get("hrvSummary") or {}
     bl = hv.get("baseline") or {}
     stress = s.get("averageStressLevel")
-    HEALTH.append([f.stem, hrs(sl.get("sleepTimeSeconds")), ((sl.get("sleepScores") or {}).get("overall") or {}).get("value"),
-                   hrs(sl.get("deepSleepSeconds")), hrs(sl.get("remSleepSeconds")),
-                   hv.get("lastNightAvg"), hv.get("weeklyAvg"), hv.get("status"), bl.get("balancedLow"), bl.get("balancedUpper"),
-                   s.get("restingHeartRate"), s.get("bodyBatteryAtWakeTime"), s.get("bodyBatteryHighestValue"),
-                   s.get("bodyBatteryLowestValue"), stress if stress is not None and stress >= 0 else None])
+    HEALTH.append({"fecha": f.stem, "sueno_h": hrs(sl.get("sleepTimeSeconds")),
+                   "sueno_pts": ((sl.get("sleepScores") or {}).get("overall") or {}).get("value"),
+                   "profundo_h": hrs(sl.get("deepSleepSeconds")), "rem_h": hrs(sl.get("remSleepSeconds")),
+                   "vfc": hv.get("lastNightAvg"), "vfc_7d": hv.get("weeklyAvg"), "vfc_estado": hv.get("status"),
+                   "vfc_baja": bl.get("balancedLow"), "vfc_alta": bl.get("balancedUpper"),
+                   "fc_reposo": s.get("restingHeartRate"), "bb_despertar": s.get("bodyBatteryAtWakeTime"),
+                   "bb_max": s.get("bodyBatteryHighestValue"), "bb_min": s.get("bodyBatteryLowestValue"),
+                   "estres": stress if stress is not None and stress >= 0 else None})
 PLAN["health"] = HEALTH
 
 # VO2 max semanal [fecha, valor] y predicciones de carrera [fecha, 5K, 10K, media, maratón] en segundos
@@ -397,25 +400,25 @@ function daily(){
  const S=PL.stats||[];if(!S.length)return '';
  const t=S.at(-1),last=S.slice(-30),l7=S.slice(-8,-1);
  const avg=(a,i)=>Math.round(a.reduce((x,r)=>x+r[i],0)/(a.length||1));
- const pct=Math.min(100,t[1]/t[2]*100),ok=last.filter(r=>r[1]>=r[2]).length;
+ const pct=Math.min(100,t.pasos/t.objetivo*100),ok=last.filter(r=>r.pasos>=r.objetivo).length;
  const nf=v=>v.toLocaleString('es-ES');
- return `<div class="grid"><div class="card c4"><h2>Pasos y calorías · ${fD(t[0]+' 00:00')}</h2>
-  <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:28px">${nf(t[1])}</b><span class="sm">pasos de ${nf(t[2])}</span></div>
-  <div class="bar" style="margin:6px 0 14px"><i style="width:${pct}%;background:${t[1]>=t[2]?'#22c55e':'var(--ac)'}"></i></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:28px">${nf(t[3])}</b><span class="sm">kcal quemadas hoy</span></div>
-  <div class="sm">${nf(t[4])} activas + ${nf(t[3]-t[4])} en reposo · el día aún no ha terminado</div>
-  <div class="kp" style="margin-bottom:0"><div><b>${nf(avg(l7,1))}</b><span>pasos/día · 7 días</span></div><div><b>${nf(avg(l7,3))}</b><span>kcal/día · 7 días</span></div><div><b>${ok}/${last.length}</b><span>días con objetivo (30 d)</span></div></div></div>
+ return `<div class="grid"><div class="card c4"><h2>Pasos y calorías · ${fD(t.fecha+' 00:00')}</h2>
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:28px">${nf(t.pasos)}</b><span class="sm">pasos de ${nf(t.objetivo)}</span></div>
+  <div class="bar" style="margin:6px 0 14px"><i style="width:${pct}%;background:${t.pasos>=t.objetivo?'#22c55e':'var(--ac)'}"></i></div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:28px">${nf(t.kcal)}</b><span class="sm">kcal quemadas hoy</span></div>
+  <div class="sm">${nf(t.kcal_activas)} activas + ${nf(t.kcal-t.kcal_activas)} en reposo · el día aún no ha terminado</div>
+  <div class="kp" style="margin-bottom:0"><div><b>${nf(avg(l7,'pasos'))}</b><span>pasos/día · 7 días</span></div><div><b>${nf(avg(l7,'kcal'))}</b><span>kcal/día · 7 días</span></div><div><b>${ok}/${last.length}</b><span>días con objetivo (30 d)</span></div></div></div>
   <div class="card c8"><h2>Últimos 30 días <span class="seg" id="dm"><button data-m="0" class="${!st.dm?'on':''}">tabla</button><button data-m="1" class="${st.dm===1?'on':''}">gráfica pasos</button><button data-m="3" class="${st.dm===3?'on':''}">gráfica calorías</button></span></h2><div id="dg"></div></div></div>`}
 function dailyTable(el){
  const S=(PL.stats||[]).slice(-30).reverse(),nf=v=>v.toLocaleString('es-ES'),A={};
  D.forEach(r=>{const k=dayKey(r.startTimeLocal);(A[k]=A[k]||[]).push(ti(r.type)[1])});
- el.innerHTML=`<div class="tw" style="max-height:420px"><table><thead><tr><th>Fecha</th><th>Pasos</th><th>Objetivo</th><th style="text-align:left;min-width:90px">%</th><th>Kcal totales</th><th>Activas</th><th>Reposo</th><th style="text-align:left">Actividad</th></tr></thead><tbody>${S.map(r=>{const p=Math.round(r[1]/r[2]*100),ok=r[1]>=r[2];
-  return `<tr><td>${new Date(r[0]+'T00:00').toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'})}</td><td><b>${nf(r[1])}</b></td><td>${nf(r[2])}</td><td style="text-align:left"><span style="display:inline-block;width:50px;height:6px;border-radius:3px;background:var(--bd);vertical-align:middle;margin-right:6px"><i style="display:block;height:6px;border-radius:3px;width:${Math.min(100,p)}%;background:${ok?'#22c55e':'#94a3b8'}"></i></span>${p}%</td><td><b>${nf(r[3])}</b></td><td>${nf(r[4])}</td><td>${nf(r[3]-r[4])}</td><td style="text-align:left">${(A[r[0]]||[]).join(' ')}</td></tr>`}).join('')}</tbody></table></div>`}
+ el.innerHTML=`<div class="tw" style="max-height:420px"><table><thead><tr><th>Fecha</th><th>Pasos</th><th>Objetivo</th><th style="text-align:left;min-width:90px">%</th><th>Kcal totales</th><th>Activas</th><th>Reposo</th><th style="text-align:left">Actividad</th></tr></thead><tbody>${S.map(r=>{const p=Math.round(r.pasos/r.objetivo*100),ok=r.pasos>=r.objetivo;
+  return `<tr><td>${new Date(r.fecha+'T00:00').toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'})}</td><td><b>${nf(r.pasos)}</b></td><td>${nf(r.objetivo)}</td><td style="text-align:left"><span style="display:inline-block;width:50px;height:6px;border-radius:3px;background:var(--bd);vertical-align:middle;margin-right:6px"><i style="display:block;height:6px;border-radius:3px;width:${Math.min(100,p)}%;background:${ok?'#22c55e':'#94a3b8'}"></i></span>${p}%</td><td><b>${nf(r.kcal)}</b></td><td>${nf(r.kcal_activas)}</td><td>${nf(r.kcal-r.kcal_activas)}</td><td style="text-align:left">${(A[r.fecha]||[]).join(' ')}</td></tr>`}).join('')}</tbody></table></div>`}
 function dailyChart(){const el=$('#dg');if(!el)return;
  document.querySelectorAll('#dm button').forEach(b=>b.onclick=()=>{st.dm=+b.dataset.m;document.querySelectorAll('#dm button').forEach(x=>x.classList.toggle('on',x===b));dailyChart()});
  if(!st.dm)return dailyTable(el);
- const S=(PL.stats||[]).slice(-30),m=st.dm===3?3:1;
- bars(el,S.map(r=>[r[0],r[m],r[0].slice(8)+'/'+r[0].slice(5,7),fD(r[0]+' 00:00')+(m===1?` · objetivo ${r[2].toLocaleString('es-ES')}`:` · ${r[4]} activas`)]),{fmt:v=>Math.round(v).toLocaleString('es-ES')+(m===1?' pasos':' kcal'),colors:S.map(r=>m===1?(r[1]>=r[2]?'#22c55e':'#94a3b8'):'#f97316')})}
+ const S=(PL.stats||[]).slice(-30),m=st.dm===3?'kcal':'pasos';
+ bars(el,S.map(r=>[r.fecha,r[m],r.fecha.slice(8)+'/'+r.fecha.slice(5,7),fD(r.fecha+' 00:00')+(m==='pasos'?` · objetivo ${r.objetivo.toLocaleString('es-ES')}`:` · ${r.kcal_activas} activas`)]),{fmt:v=>Math.round(v).toLocaleString('es-ES')+(m==='pasos'?' pasos':' kcal'),colors:S.map(r=>m==='pasos'?(r.pasos>=r.objetivo?'#22c55e':'#94a3b8'):'#f97316')})}
 /* ---------- RESUMEN: entrenador personal (datos de coach.py) ---------- */
 function renderRs(){const C=PL.coach;
  if(!C){$('#rs').innerHTML='<div class="card" style="margin-top:16px"><div class="empty">No hay resumen disponible.</div></div>';return}
@@ -434,33 +437,33 @@ function renderRs(){const C=PL.coach;
  bars($('#cvol'),C.vol.map((v,i)=>[v[0],useP(v,i)?(v[2]??0):v[1],v[0].slice(8)+'/'+v[0].slice(5,7),'Semana del '+fD(v[0]+' 00:00')+(v[1]!=null?` · hecho ${v[1]} km`:'')+(v[2]!=null?` · plan ${v[2]} km`:'')]),
   {fmt:v=>Math.round(v)+' km',h:170,colors:C.vol.map((v,i)=>i===ci&&useP(v,i)?'#cbd5e1':v[1]!=null?'var(--ac)':'#94a3b8')})}
 /* ---------- HOY: recuperación ---------- */
-// PL.health: [fecha, sueño h, puntuación, profundo h, REM h, VFC noche, VFC 7d, estado VFC, banda baja, banda alta, FC reposo, BB al despertar, BB máx, BB mín, estrés]
+// PL.health: objetos {fecha, sueno_h, sueno_pts, profundo_h, rem_h, vfc, vfc_7d, vfc_estado, vfc_baja, vfc_alta, fc_reposo, bb_despertar, bb_max, bb_min, estres} (spec 0007)
 const HV={BALANCED:'equilibrada',UNBALANCED:'desequilibrada',LOW:'baja',POOR:'muy baja'};
 const fH=h=>h==null?'–':Math.floor(h)+' h '+pad(Math.round(h%1*60)%60);
-const avgI=(a,i)=>{const v=a.map(r=>r[i]).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
+const avgK=(a,k)=>{const v=a.map(r=>r[k]).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
 const fdS=d=>new Date(d+'T00:00').toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'});
 function recovery(){
  const H=PL.health||[];if(!H.length)return '';
  const today=iso(new Date()),ayer=iso(new Date(Date.now()-864e5));
- const t=H.find(r=>r[0]===today)||H.at(-1),y=H.find(r=>r[0]===ayer);
- const lastS=[...H].reverse().find(r=>r[1]!=null),lastV=[...H].reverse().find(r=>r[5]!=null);
- const fresh=r=>r&&r[0]>=ayer;
- const prev7=H.filter(r=>r[0]<t[0]).slice(-7),rhr7=avgI(prev7,10),sl7=avgI(H.filter(r=>r[1]!=null).slice(-8,-1),1);
+ const t=H.find(r=>r.fecha===today)||H.at(-1),y=H.find(r=>r.fecha===ayer);
+ const lastS=[...H].reverse().find(r=>r.sueno_h!=null),lastV=[...H].reverse().find(r=>r.vfc!=null);
+ const fresh=r=>r&&r.fecha>=ayer;
+ const prev7=H.filter(r=>r.fecha<t.fecha).slice(-7),rhr7=avgK(prev7,'fc_reposo'),sl7=avgK(H.filter(r=>r.sueno_h!=null).slice(-8,-1),'sueno_h');
  // Señales de que conviene rebajar
  const sig=[];
- if(fresh(lastS)){if(lastS[2]!=null&&lastS[2]<60)sig.push(`sueño flojo (${lastS[2]}/100)`);else if(lastS[1]<6)sig.push('menos de 6 h de sueño')}
- if(fresh(lastV)&&lastV[8]&&lastV[5]<lastV[8])sig.push('VFC por debajo de tu rango');
- if(t[10]&&rhr7&&t[10]>=rhr7+4)sig.push(`pulso en reposo alto (+${Math.round(t[10]-rhr7)} ppm)`);
- if(t[11]!=null&&t[11]<50)sig.push(`Body Battery bajo al despertar (${t[11]})`);
+ if(fresh(lastS)){if(lastS.sueno_pts!=null&&lastS.sueno_pts<60)sig.push(`sueño flojo (${lastS.sueno_pts}/100)`);else if(lastS.sueno_h<6)sig.push('menos de 6 h de sueño')}
+ if(fresh(lastV)&&lastV.vfc_baja&&lastV.vfc<lastV.vfc_baja)sig.push('VFC por debajo de tu rango');
+ if(t.fc_reposo&&rhr7&&t.fc_reposo>=rhr7+4)sig.push(`pulso en reposo alto (+${Math.round(t.fc_reposo-rhr7)} ppm)`);
+ if(t.bb_despertar!=null&&t.bb_despertar<50)sig.push(`Body Battery bajo al despertar (${t.bb_despertar})`);
  const noNight=!fresh(lastS)&&!fresh(lastV),lvl=Math.min(2,sig.length);
  const L=[['#16a34a','Adelante con lo previsto','Las señales de recuperación están bien.'],['#d97706','Hazlo, pero sin apretar','Una señal en contra: haz la sesión controlando el esfuerzo.'],['#dc2626','Rebaja: suave o descanso','Varias señales en contra: cambia la sesión por algo suave o descansa.']][lvl];
  const cmp=(v,ref,u,goodUp)=>{if(v==null||ref==null)return '';const d=Math.round((v-ref)*10)/10;if(!d)return `<small>= media 7 días</small>`;
   const g=goodUp?d>0:d<0;return `<small style="color:${g?'#16a34a':'#dc2626'}">${d>0?'+':'−'}${Math.abs(d)}${u} vs media 7 días</small>`};
  const tile=(lab,val,sub,extra='')=>`<div class="card kpi c3"><span>${lab}</span><b style="margin:4px 0 2px">${val}</b><small>${sub}</small>${extra?'<br>'+extra:''}</div>`;
- const sl=lastS?tile('Sueño · '+(fresh(lastS)?'anoche':fdS(lastS[0])),fH(lastS[1]),(lastS[2]!=null?`puntuación ${lastS[2]}/100 · `:'')+`profundo ${fH(lastS[3])} · REM ${fH(lastS[4])}`,fresh(lastS)?cmp(lastS[1],sl7,' h',true):''):'';
- const hv=lastV?tile('VFC nocturna · '+(fresh(lastV)?'anoche':fdS(lastV[0])),lastV[5]+' <small>ms</small>',`${HV[lastV[7]]||'sin estado'}${lastV[8]?` · tu rango ${lastV[8]}–${lastV[9]} ms`:''}`,lastV[6]?`<small>media 7 días: ${lastV[6]} ms</small>`:''):'';
- const rh=t[10]?tile('Pulso en reposo · hoy',t[10]+' <small>ppm</small>',rhr7?`media 7 días: ${Math.round(rhr7)} ppm`:'',cmp(t[10],rhr7,' ppm',false)):'';
- const bb=tile('Body Battery · hoy',(t[11]??t[12]??'–')+'',t[11]!=null?`al despertar · mín. ${t[13]??'–'}`:`máx. de hoy · mín. ${t[13]??'–'}`,y&&y[14]!=null?`<small>estrés medio ayer: ${y[14]}</small>`:'');
+ const sl=lastS?tile('Sueño · '+(fresh(lastS)?'anoche':fdS(lastS.fecha)),fH(lastS.sueno_h),(lastS.sueno_pts!=null?`puntuación ${lastS.sueno_pts}/100 · `:'')+`profundo ${fH(lastS.profundo_h)} · REM ${fH(lastS.rem_h)}`,fresh(lastS)?cmp(lastS.sueno_h,sl7,' h',true):''):'';
+ const hv=lastV?tile('VFC nocturna · '+(fresh(lastV)?'anoche':fdS(lastV.fecha)),lastV.vfc+' <small>ms</small>',`${HV[lastV.vfc_estado]||'sin estado'}${lastV.vfc_baja?` · tu rango ${lastV.vfc_baja}–${lastV.vfc_alta} ms`:''}`,lastV.vfc_7d?`<small>media 7 días: ${lastV.vfc_7d} ms</small>`:''):'';
+ const rh=t.fc_reposo?tile('Pulso en reposo · hoy',t.fc_reposo+' <small>ppm</small>',rhr7?`media 7 días: ${Math.round(rhr7)} ppm`:'',cmp(t.fc_reposo,rhr7,' ppm',false)):'';
+ const bb=tile('Body Battery · hoy',(t.bb_despertar??t.bb_max??'–')+'',t.bb_despertar!=null?`al despertar · mín. ${t.bb_min??'–'}`:`máx. de hoy · mín. ${t.bb_min??'–'}`,y&&y.estres!=null?`<small>estrés medio ayer: ${y.estres}</small>`:'');
  return `<div class="grid"><div class="card c12" style="border-left:4px solid ${L[0]}"><h2>Recuperación · ¿entreno como está previsto?</h2>`+
   `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="width:14px;height:14px;border-radius:50%;background:${L[0]};flex:none"></span><b style="font-size:18px">${L[1]}</b><span class="sm">${sig.length?'Motivo: '+sig.join(' · '):L[2]}</span></div>`+
   (noNight?`<div class="sm" style="margin-top:6px">⚠️ No hay datos de sueño ni VFC de anoche (¿dormiste sin el reloj?). La valoración solo usa el pulso en reposo y el Body Battery.</div>`:'')+
@@ -470,8 +473,8 @@ function recovery(){
 function recCharts(){
  const H=(PL.health||[]).slice(-30);if(!H.length||!$('#h1'))return;
  const sc=s=>s==null?'#94a3b8':s>=80?'#16a34a':s>=60?'#eab308':'#dc2626';
- bars($('#h1'),H.map(r=>[r[0],r[1]||0,r[0].slice(8)+'/'+r[0].slice(5,7),fdS(r[0])+(r[1]==null?' · sin datos':` · puntuación ${r[2]??'–'}`)]),{fmt:v=>fH(v),colors:H.map(r=>sc(r[2])),h:170});
- const el=$('#h2');line(el,H.map(r=>+new Date(r[0]+'T00:00')),[{y:H.map(r=>r[5]),color:'#0ea5e9',fmt:v=>Math.round(v)+' ms',label:'VFC'},{y:H.map(r=>r[10]),color:'#ef4444',fmt:v=>Math.round(v)+' ppm',label:'FC reposo'}],
+ bars($('#h1'),H.map(r=>[r.fecha,r.sueno_h||0,r.fecha.slice(8)+'/'+r.fecha.slice(5,7),fdS(r.fecha)+(r.sueno_h==null?' · sin datos':` · puntuación ${r.sueno_pts??'–'}`)]),{fmt:v=>fH(v),colors:H.map(r=>sc(r.sueno_pts)),h:170});
+ const el=$('#h2');line(el,H.map(r=>+new Date(r.fecha+'T00:00')),[{y:H.map(r=>r.vfc),color:'#0ea5e9',fmt:v=>Math.round(v)+' ms',label:'VFC'},{y:H.map(r=>r.fc_reposo),color:'#ef4444',fmt:v=>Math.round(v)+' ppm',label:'FC reposo'}],
   {W:Math.max(300,el.clientWidth||640),h:170,xfmt:v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'}),dots:true})}
 function renderHoy(){$('#hoy').innerHTML=hero()+recovery()+daily();dailyChart();recCharts()}
 
@@ -794,10 +797,10 @@ function agVerdict(k,p,a,h,today,M){
  }else if(k===today)T.push(p?`Hoy toca ${lc(p.label)}${p.km?' ('+p.km+' km)':''}.`:'Hoy no hay nada planificado.');
  else if(p&&!restPlan)T.push(`No registraste la sesión prevista («${p.label}»). No hace falta recuperarla: sigue el plan.`);
  // Cómo llegaste de recuperación
- const bad=h&&((h[2]!=null&&h[2]<60)||(h[11]!=null&&h[11]<35)||h[7]==='LOW'||h[7]==='POOR');
- if(h&&(h[1]!=null||h[11]!=null)){
-  const parts=[h[1]!=null?`dormiste ${fH(h[1])}${h[2]!=null?' ('+h[2]+' pts)':''}`:'',h[7]?'VFC '+(HRVS[h[7]]||h[7].toLowerCase()):'',h[11]!=null?`Body Battery ${h[11]} al despertar`:''].filter(Boolean).join(', ');
-  const good=h[2]>=75&&h[11]>=70&&!bad;
+ const bad=h&&((h.sueno_pts!=null&&h.sueno_pts<60)||(h.bb_despertar!=null&&h.bb_despertar<35)||h.vfc_estado==='LOW'||h.vfc_estado==='POOR');
+ if(h&&(h.sueno_h!=null||h.bb_despertar!=null)){
+  const parts=[h.sueno_h!=null?`dormiste ${fH(h.sueno_h)}${h.sueno_pts!=null?' ('+h.sueno_pts+' pts)':''}`:'',h.vfc_estado?'VFC '+(HRVS[h.vfc_estado]||h.vfc_estado.toLowerCase()):'',h.bb_despertar!=null?`Body Battery ${h.bb_despertar} al despertar`:''].filter(Boolean).join(', ');
+  const good=h.sueno_pts>=75&&h.bb_despertar>=70&&!bad;
   T.push(parts.charAt(0).toUpperCase()+parts.slice(1)+(bad?': recuperación justa'+(k===today?', baja un punto la intensidad hoy.':'.'):good?': llegaste bien recuperado.':'.'))}
  // Consejo para el día siguiente (solo ayer y hoy)
  const nd=new Date(k+'T00:00');nd.setDate(nd.getDate()+1);const nk=iso(nd),N=M[nk];
@@ -808,7 +811,7 @@ function agVerdict(k,p,a,h,today,M){
  return {v,c,txt:T.join(' ')}}
 function renderAg(){
  const M=dayPlan(),today=iso(new Date()),H={},S={},A={};
- (PL.health||[]).forEach(r=>H[r[0]]=r);(PL.stats||[]).forEach(r=>S[r[0]]=r);
+ (PL.health||[]).forEach(r=>H[r.fecha]=r);(PL.stats||[]).forEach(r=>S[r.fecha]=r);
  D.forEach(r=>{const k=dayKey(r.startTimeLocal);(A[k]=A[k]||[]).push(r)});
  Object.values(A).forEach(a=>a.sort((x,y)=>x.startTimeLocal<y.startTimeLocal?-1:1));
  const first=[...Object.keys(H),...Object.keys(A)].sort()[0]||today,n=st.agn||30,ks=[];
@@ -827,12 +830,12 @@ function renderAg(){
    `<span class="agv" style="color:${R.c};background:${R.c}1f">${R.v}</span></div>`+
    a.map(r=>`<div class="aga" onclick="openAct(${r.activityId})">${ti(r.type)[1]} ${r.activityName||ti(r.type)[0]} · ${r.distance>0?(r.distance/1000).toFixed(2)+' km · ':''}${fT(r.duration)}${RUN(r.type)?' · '+fP(r.averageSpeed)+' /km':''}${r.averageHR?' · FC '+Math.round(r.averageHR):''}${r.aerobicTrainingEffect?' · TE '+r.aerobicTrainingEffect.toFixed(1):''} →</div>`).join('')+
    ((hh||s)&&k<=today?`<div class="agr">`+[
-    hh&&hh[1]!=null?`<span>Sueño <b>${fH(hh[1])}</b>${hh[2]!=null?' · '+hh[2]+' pts':''}</span>`:'',
-    hh&&hh[5]!=null?`<span>VFC <b>${hh[5]} ms</b>${hh[7]?' · '+(HRVS[hh[7]]||hh[7].toLowerCase()):''}</span>`:'',
-    hh&&hh[10]!=null?`<span>FC reposo <b>${hh[10]}</b></span>`:'',
-    hh&&hh[11]!=null?`<span>Body Battery <b>${hh[11]}</b> al despertar</span>`:'',
-    hh&&hh[14]!=null?`<span>Estrés <b>${hh[14]}</b></span>`:'',
-    s?`<span>Pasos <b>${s[1].toLocaleString('es-ES')}</b></span>`:''].join('')+`</div>`:'')+
+    hh&&hh.sueno_h!=null?`<span>Sueño <b>${fH(hh.sueno_h)}</b>${hh.sueno_pts!=null?' · '+hh.sueno_pts+' pts':''}</span>`:'',
+    hh&&hh.vfc!=null?`<span>VFC <b>${hh.vfc} ms</b>${hh.vfc_estado?' · '+(HRVS[hh.vfc_estado]||hh.vfc_estado.toLowerCase()):''}</span>`:'',
+    hh&&hh.fc_reposo!=null?`<span>FC reposo <b>${hh.fc_reposo}</b></span>`:'',
+    hh&&hh.bb_despertar!=null?`<span>Body Battery <b>${hh.bb_despertar}</b> al despertar</span>`:'',
+    hh&&hh.estres!=null?`<span>Estrés <b>${hh.estres}</b></span>`:'',
+    s?`<span>Pasos <b>${s.pasos.toLocaleString('es-ES')}</b></span>`:''].join('')+`</div>`:'')+
    (R.txt?`<p class="agn">${R.txt}</p>`:'')+`</div>`});
  h+=ks.at(-1)>first?`<div style="text-align:center;margin:16px 0"><button class="btn" id="agm">Ver 30 días más</button></div>`:'';
  $('#ag').innerHTML=h;const b=$('#agm');if(b)b.onclick=()=>{st.agn=n+30;renderAg()}}
@@ -849,7 +852,7 @@ function renderNu(){
  const cur=s.length?s.at(-1)[1]:W.profile,src=s.length?'último pesaje · '+fD(s.at(-1)[0]+' 00:00'):'peso del perfil de Garmin';
  const nd=nutDay(today,M[today]);
  // gasto medio (Garmin) y proyección de pérdida de peso
- const SS=(PL.stats||[]).filter(r=>r[0]<today&&r[3]>0),av=a=>a.length?Math.round(a.reduce((x,r)=>x+r[3],0)/a.length):0;
+ const SS=(PL.stats||[]).filter(r=>r.fecha<today&&r.kcal>0),av=a=>a.length?Math.round(a.reduce((x,r)=>x+r.kcal,0)/a.length):0;
  const gAll=av(SS),g30=av(SS.slice(-30)),meta=69.5;
  const proj=(gasto)=>{let kg=0,hit=null,eneKg=null,days=0,sumIn=0;const d=new Date('2026-11-23T00:00'),end=new Date('2027-04-04T00:00');
   while(d<=end){const k=iso(d),n=nutDay(k,M[k]);if(n){if(!n.why){sumIn+=n.kcalN;days++}

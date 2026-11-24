@@ -132,13 +132,13 @@ def coach(rows, det, plan, today=None, lthr=None):
             good.append(["❤️", "Buen reparto de intensidad", f"{easy:.0%} del tiempo en Z1–Z2 en las últimas 4 semanas."])
 
     # ---------------- recuperación ----------------
-    H = [h for h in plan.get("health", []) if _d(h[0]) <= today]
-    H14 = [h for h in H if _d(h[0]) > today - timedelta(days=14)]
-    sl = [h[1] for h in H14 if h[1]]
-    no_watch = len([h for h in H14 if not h[1]])
+    H = [h for h in plan.get("health", []) if _d(h["fecha"]) <= today]
+    H14 = [h for h in H if _d(h["fecha"]) > today - timedelta(days=14)]
+    sl = [h["sueno_h"] for h in H14 if h["sueno_h"]]
+    no_watch = len([h for h in H14 if not h["sueno_h"]])
     if sl:
         s_avg, short = sum(sl) / len(sl), len([x for x in sl if x < 6])
-        sc = _avg([h[2] for h in H14])
+        sc = _avg([h["sueno_pts"] for h in H14])
         txt = (f"{s_avg:.1f} h de media en 2 semanas" + (f" (puntuación {sc:.0f}/100)" if sc else "")
                + (f", {short} noches por debajo de 6 h" if short else ""))
         if s_avg < 6.5:
@@ -151,15 +151,15 @@ def coach(rows, det, plan, today=None, lthr=None):
             info.append(["⌚", "Noches sin datos", f"{no_watch} de las últimas 14 noches sin registro de sueño. "
                                                   "Duerme con el reloj para que la valoración diaria sea fiable."])
 
-    hv = next((h for h in reversed(H) if h[7]), None)
+    hv = next((h for h in reversed(H) if h["vfc_estado"]), None)
     if hv:
-        if hv[7] == "BALANCED":
-            good.append(["💓", "VFC equilibrada", f"Media semanal {hv[6]} ms, dentro de tu rango ({hv[8]}–{hv[9]} ms). Asimilas bien la carga."])
+        if hv["vfc_estado"] == "BALANCED":
+            good.append(["💓", "VFC equilibrada", f"Media semanal {hv["vfc_7d"]} ms, dentro de tu rango ({hv["vfc_baja"]}–{hv["vfc_alta"]} ms). Asimilas bien la carga."])
         else:
-            watch.append(["💓", "VFC fuera de tu rango", f"Estado «{hv[7].lower()}» (media semanal {hv[6]} ms). "
+            watch.append(["💓", "VFC fuera de tu rango", f"Estado «{hv["vfc_estado"].lower()}» (media semanal {hv["vfc_7d"]} ms). "
                                                        "Prioriza sueño y rodajes suaves hasta que vuelva a equilibrada."])
-    rhr7 = _avg([h[10] for h in H[-7:]])
-    rhr28 = _avg([h[10] for h in H[-35:-7]])
+    rhr7 = _avg([h["fc_reposo"] for h in H[-7:]])
+    rhr28 = _avg([h["fc_reposo"] for h in H[-35:-7]])
     if rhr7 and rhr28:
         if rhr7 >= rhr28 + 3:
             watch.append(["🫀", "Pulso en reposo al alza", f"{rhr7:.0f} ppm esta semana vs {rhr28:.0f} antes: posible fatiga, estrés o algo de catarro."])

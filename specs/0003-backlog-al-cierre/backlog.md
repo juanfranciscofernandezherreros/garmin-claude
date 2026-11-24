@@ -6,7 +6,7 @@
 | B2 | Sacar el plan de entrenamiento de `build_dashboard.py` a un fichero de datos (JSON) editable sin tocar código | Propuesta del 2026-11-24 | alta | hecho (spec 0006, T6) |
 | B3 | Comprobación automática tras generar el dashboard: sin declaraciones duplicadas en el `<script>` y todas las pestañas con contenido | Propuesta del 2026-11-24 | alta | hecho (spec 0005, T3) |
 | B4 | Optimizar el diseño: jerarquía de la pestaña Hoy, densidad de la Agenda en móvil y consistencia de colores | Propuesta del 2026-11-24 (usuario) | media | pendiente |
-| B5 | Cambiar las listas leídas por posición (`PL.health`, `PL.stats`, `PL.weeks`…) por objetos con nombre | Propuesta del 2026-11-24 | media | pendiente |
+| B5 | Cambiar las listas leídas por posición (`PL.health`, `PL.stats`, `PL.weeks`…) por objetos con nombre | Propuesta del 2026-11-24 | media | hecho (spec 0007, T5) para `PL.health` y `PL.stats`; el resto pasa a 0007/B1 y 0007/B2 |
 
 ## Revisión al cierre
 

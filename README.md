@@ -1,0 +1,82 @@
+# garmin-claude
+
+Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga tus actividades y tu recuperación, y genera un único `dashboard.html` que funciona sin internet.
+
+## Qué incluye
+
+- **Hoy:** la sesión del día, la próxima carrera, la semana en curso y la recuperación.
+- **Resumen:** un análisis del entrenador (`coach.py`) con veredicto, avisos, consejos y los números clave.
+- **Agenda:** una tarjeta por día con el plan, lo que hiciste, la recuperación y un resumen escrito, con consejo para el día siguiente.
+- **Rendimiento:** VO2 máx., predicciones de carrera, umbral de lactato y peso.
+- **Entrenamientos:** lista filtrable de actividades, con detalle de vueltas, zonas de FC, series y clima.
+- **Plan:** calendario del plan de entrenamiento y cumplimiento semanal.
+- **Nutrición:** calorías y carbohidratos según el tipo de día.
+
+Funciona en escritorio y en móvil, con barra de navegación inferior y tema claro u oscuro.
+
+## Requisitos
+
+- Windows con Python 3.14 (o compatible).
+- Una cuenta de Garmin Connect.
+- Entorno virtual en `.venv` con la biblioteca `garminconnect`.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install garminconnect
+```
+
+## Primer uso
+
+1. Inicia sesión una vez para guardar los tokens de Garmin. La contraseña no se guarda.
+
+   ```powershell
+   .\.venv\Scripts\python.exe garmin_login.py
+   ```
+
+2. Descarga los datos y genera el dashboard.
+
+   ```powershell
+   .\.venv\Scripts\python.exe garmin_sync.py --days 90
+   .\.venv\Scripts\python.exe garmin_details.py
+   .\.venv\Scripts\python.exe build_dashboard.py
+   ```
+
+## Uso diario
+
+- **Doble clic en `Actualizar dashboard.bat`:** sincroniza, descarga los detalles nuevos, regenera el dashboard y lo abre.
+- **Automático:** `run_sync.bat` está pensado para una tarea programada de Windows (por ejemplo, a las 07:00). No abre nada.
+- **Vista local sin caché:** `python serve.py 8765 .` y abre `http://127.0.0.1:8765/dashboard.html`.
+
+## Estructura
+
+| Fichero | Función |
+|---|---|
+| `garmin_login.py` | Inicio de sesión una vez; guarda solo los tokens. |
+| `garmin_sync.py` | Descarga datos diarios, actividades, perfil, báscula, umbral y rendimiento. |
+| `garmin_details.py` | Descarga el detalle de cada actividad nueva. |
+| `backfill_stats.py` | Rellena histórico de estadísticas, sueño o VFC desde una fecha. |
+| `build_dashboard.py` | Genera `dashboard.html` y contiene el plan de entrenamiento. |
+| `coach.py` | Motor del Resumen. |
+| `ui/mobile.css`, `ui/mobile.js` | Estilos y comportamiento móvil; se incrustan en el HTML. |
+| `serve.py` | Servidor local sin caché. |
+| `run_sync.bat` | Ejecución completa sin interacción (tarea programada). |
+| `Actualizar dashboard.bat` | Ejecución completa con doble clic. |
+
+La documentación completa está en [ARQUITECTURA.md](ARQUITECTURA.md).
+
+## Privacidad
+
+Este proyecto maneja datos de salud y entrenamiento. Por eso el repositorio no incluye:
+
+- `data/`: tus actividades y mediciones.
+- `.garmin_tokens`: credenciales de sesión de Garmin.
+- `dashboard.html`: contiene todos tus datos incrustados.
+- Los logs (`sync.log`, `sync_output.log`).
+
+Mantén el repositorio privado. Si lo compartes, revisa antes que no se cuele nada de lo anterior.
+
+## Limitaciones
+
+- El plan de entrenamiento está escrito a mano en `build_dashboard.py`. Cámbialo ahí y regenera.
+- Los scripts de escritura en Garmin (`create_*.py`, `assign_novablast.py`) no se incluyen en el repositorio: son de un solo uso y modifican tu cuenta.
+- Las rutas y el entorno están pensados para Windows.

@@ -1,6 +1,5 @@
 ---
 paths:
-  - "assign_novablast.py"
   - "backfill_stats.py"
   - "build_dashboard.py"
   - "coach.py"
@@ -18,8 +17,8 @@ paths:
 
 - Ejecuta siempre con el Python del entorno virtual: `.venv\Scripts\python.exe`. Nunca el Python global.
 - Lee y escribe JSON con `encoding="utf-8"` y `ensure_ascii=False` (el proyecto guarda texto en español).
-- No ejecutes nada que escriba en Garmin Connect (`scripts/entrenamientos/*.py --ejecutar`, `assign_novablast.py`, cualquier llamada de creación o borrado) sin confirmación explícita del usuario. Modifican su cuenta y pueden duplicar entrenamientos.
-- Un script nuevo que escriba en Garmin va en `scripts/entrenamientos/` y usa su módulo común `garmin_comun.py`: `proteger(__doc__, __file__)` antes de `conectar()`, y `subir()` para crear, programar y enviar (ver su README). No copies el login ni la protección.
+- No ejecutes nada que escriba en Garmin Connect (`scripts/entrenamientos/*.py --ejecutar`, `scripts/material/*.py --ejecutar`, cualquier llamada de creación o borrado) sin confirmación explícita del usuario. Modifican su cuenta y pueden duplicar entrenamientos.
+- Un script nuevo que escriba en Garmin va en `scripts/entrenamientos/` (o en `scripts/material/` si es de zapatillas u otro material, con la misma protección `--ejecutar`) y usa su módulo común `garmin_comun.py`: `proteger(__doc__, __file__)` antes de `conectar()`, y `subir()` para crear, programar y enviar (ver su README). No copies el login ni la protección.
 - Entre llamadas a la API de Garmin en bucle, mantén la pausa existente (`time.sleep`). No la quites para ir más rápido.
 - Los errores de descarga se registran con `logging` y no paran el proceso completo, como hacen hoy `garmin_sync.py` y `garmin_details.py`.
 - No borres ficheros de `data/`. Se regeneran desde Garmin.

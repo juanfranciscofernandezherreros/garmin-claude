@@ -15,7 +15,7 @@ Documentación completa del proyecto: qué hace cada fichero, de dónde salen lo
                               │
      ┌────────────────────────┼─────────────────────────────┐
      ▼                        ▼                             ▼
- garmin_sync.py        garmin_details.py            scripts/entrenamientos/ · assign_novablast.py
+ garmin_sync.py        garmin_details.py            scripts/entrenamientos/ · scripts/material/
  (a mano)              (tras el sync)               (manuales: escriben en Garmin)
      │                        │
      ▼                        ▼
@@ -106,7 +106,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 
 | Fichero | Qué hace |
 |---|---|
-| `assign_novablast.py` | Crea la zapatilla «ASICS Novablast 4» (límite 800 km) y la asigna a todas las carreras desde el 20/05/2026. Sigue en la raíz y excluido de git (backlog B1 de la spec 0002). |
+| `scripts/material/assign_novablast.py` | Crea la zapatilla «ASICS Novablast 4» (límite 800 km) si no existe, la asigna a todas las carreras desde el 20/05/2026 y la pone por defecto. Con protección `--ejecutar` y en git desde la spec 0021 (antes estaba en la raíz y fuera de git). Ver su [README](scripts/material/README.md). |
 
 ### 2.3 Dashboard
 
@@ -134,7 +134,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 
 | Fichero | Descripción |
 |---|---|
-| `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, logs, `dashboard.html`, `.claude/settings.local.json` y `assign_novablast.py`. Los scripts de `scripts/entrenamientos/` sí están versionados. |
+| `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, logs, `dashboard.html`, `.claude/settings.local.json`. Los scripts de `scripts/entrenamientos/` y `scripts/material/` sí están versionados. |
 | `README.md` | Instalación, uso diario, estructura y advertencias de privacidad, para personas. |
 | `CLAUDE.md` | Reglas del proyecto para Claude: idioma, privacidad, entorno, cómo cambiar el plan, documentación y lo que no tocar sin preguntar. |
 | `.claude/skills/actualizar-dashboard/` | Skill: sincronizar Garmin y regenerar `dashboard.html`. |
@@ -497,7 +497,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y ap
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.
 5. **`fH` declarada dos veces** en el mismo `<script>` (corregido en la Agenda; si se vuelve a añadir, el dashboard deja de funcionar).
 6. **Ruta de la APK:** `.claude/launch.json` apunta a `../garmin-apk/www`, que no existe en este proyecto.
-7. **Scripts de escritura en Garmin.** Los de `scripts/entrenamientos/` tienen fechas y ritmos fijos; la protección `--ejecutar` evita lanzarlos por error, pero ejecutados con esa opción duplicarían entrenamientos o borrarían por ID. `assign_novablast.py` no tiene protección.
+7. **Scripts de escritura en Garmin.** Los de `scripts/entrenamientos/` tienen fechas y ritmos fijos; la protección `--ejecutar` evita lanzarlos por error, pero ejecutados con esa opción duplicarían entrenamientos o borrarían por ID. `scripts/material/assign_novablast.py` tiene la misma protección (spec 0021); ejecutado no duplica la zapatilla ni las asignaciones.
 8. **`stats`, `sleep` y `hrv` deben tener las mismas fechas;** si falta un día en una carpeta, ese día se pierde en el índice de recuperación.
 9. **Los logs de `sync.log` y `sync_output.log`** no rotan. Crecen sin límite.
 10. **Tests limitados.** `comprobar.py` detecta HTML roto, specs mal cerradas y, desde la spec 0016, fallos al ejecutar la página (excepciones, pestañas vacías, `undefined`/`NaN`, scroll horizontal en móvil). Desde la spec 0020 revisa también el tema oscuro y que cada gráfica se dibuje, que cada `.py`/`.bat` esté en su regla y que los scripts de entrenamientos envíen lo mismo (con un Garmin falso). No comprueba el aspecto visual ni cada día del calendario: eso sigue siendo a mano en el navegador.

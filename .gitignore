@@ -7,4 +7,3 @@ sync_output.log
 *.log
 dashboard.html
 .claude/settings.local.json
-assign_novablast.py

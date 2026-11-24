@@ -68,6 +68,7 @@ Reglas de la rutina:
 - `run_sync.bat`: ya no está programado. Se conserva sin ventana ni pausas.
 - `Actualizar dashboard.bat`: el que usa el usuario con doble clic.
 - `scripts/entrenamientos/`: scripts de referencia para crear entrenamientos en Garmin. Úsalos como plantilla; no los ejecutes con `--ejecutar` sin confirmación.
+- `scripts/material/`: scripts de zapatillas y material en Garmin (`assign_novablast.py`). Misma protección `--ejecutar` y misma regla.
 
 ## Lo que no hay que tocar sin preguntar
 

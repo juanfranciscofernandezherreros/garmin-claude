@@ -15,6 +15,16 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Script de material a `scripts/material/` y decisión sobre reglas pendientes (spec 0021)
+- **Qué:**
+  - `assign_novablast.py` pasa de la raíz (fuera de git) a `scripts/material/assign_novablast.py`, con la protección `--ejecutar` antes de crear el cliente de Garmin, `ROOT` de la raíz y un `README.md` en la carpeta. Entra en git y sale de `.gitignore`. Su descripción ya no nombra una carrera concreta; el resto del código es idéntico.
+  - `0001/B1` (reglas para `cambio-sdd` y skills de Garmin) y `0001/B2` (regla de formato de `specs/`) se descartan: lo cubren ya `sdd.md`, `python.md`, la plantilla y `comprobar.py specs`.
+- **Por qué:** resuelve 0002/B1 y cierra 0001/B1 y 0001/B2. Era el único script de escritura en Garmin sin protección ni control de versiones.
+- **Ficheros:** `scripts/material/assign_novablast.py` y `README.md` (nuevos en git), `.gitignore`, `.claude/rules/python.md`, skill `actualizar-dashboard`, `CLAUDE.md`, `ARQUITECTURA.md` (§1, §2, §10), `specs/0021-organizacion-material-y-reglas/`, backlogs de 0001 y 0002.
+- **Verificación:** sin opciones sale con «no se ha tocado Garmin» (no se ejecutó con `--ejecutar`); el cuerpo es idéntico al original; sin credenciales; `git check-ignore` ya no lo ignora; `comprobar.py reglas` en OK; ninguna mención a la ruta antigua fuera de specs y changelog.
+- **Aprobación:** el usuario aprobó de antemano todas las specs del backlog pendiente y dejó esta decisión a criterio de Claude.
+- **Backlog:** `0002/B1` → `hecho (spec 0021, T1)`; `0001/B1` y `0001/B2` → `descartado`.
+
 ## 2026-11-24 — Más comprobaciones automáticas: gráficas y tema oscuro, reglas y scripts de entrenamientos (spec 0020)
 - **Qué:**
   - `comprobar_navegador.js` hace una tercera pasada en escritorio con tema oscuro (fondo oscuro y texto claro) y da error si un contenedor de gráfica se queda vacío.

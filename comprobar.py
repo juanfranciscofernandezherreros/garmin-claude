@@ -1,4 +1,4 @@
-"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016 y 0020).
+"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016, 0020 y 0023).
 
 Uso:
   python comprobar.py dashboard [ruta_html]    comprueba dashboard.html (o la ruta dada)
@@ -6,6 +6,7 @@ Uso:
   python comprobar.py plan [ruta_plan]         comprueba el formato de plan.json (o la ruta dada)
   python comprobar.py reglas                    comprueba que cada .py y .bat está en su regla y que ninguna regla coge .venv
   python comprobar.py entrenamientos [actualizar]  ejecuta los scripts de entrenamientos con un Garmin falso y compara huellas
+  python comprobar.py docs [ruta_html]         comprueba que docs/ingenieria-inversa.html está al día con el código
   python comprobar.py navegador [ruta_html]    abre dashboard.html en Edge o Chrome sin ventana y pulsa cada pestaña
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
@@ -170,7 +171,10 @@ def specs(carpeta=None):
     print(f"  {len(dirs)} specs, {cerradas} cerradas comprobadas")
     codigo = _informe("specs", errores, avisos)
     # Al cerrar una spec se revisan también las reglas (spec 0020): un .py o .bat nuevo debe estar en la suya
-    return max(codigo, reglas(carpeta.parent)) if (carpeta.parent / ".claude" / "rules").exists() else codigo
+    if not (carpeta.parent / ".claude" / "rules").exists():
+        return codigo
+    # …y que el HTML de ingeniería inversa siga al día (spec 0023)
+    return max(codigo, reglas(carpeta.parent), docs(carpeta.parent / "docs" / "ingenieria-inversa.html"))
 
 
 # ----------------------------------------------------------------------------- plan.json (spec 0010)
@@ -579,12 +583,70 @@ def entrenamientos(accion=None):
     return _informe("entrenamientos", errores, avisos)
 
 
+# ----------------------------------------------------------------------------- docs (spec 0023)
+
+def docs(ruta=None):
+    """Que docs/ingenieria-inversa.html (escrito a mano) mencione todo lo que hay en el código y las specs cerradas."""
+    ruta = Path(ruta) if ruta else ROOT / "docs" / "ingenieria-inversa.html"
+    print(f"Comprobando {ruta.name} frente al código")
+    if not ruta.exists():
+        return _informe("docs", [], [f"no existe {ruta}: se omite la comprobación de la documentación"])
+    h = ruta.read_text(encoding="utf-8")
+    texto = re.sub(r"<[^>]+>", " ", h)
+    codigos = set(re.findall(r"<code>([^<]+)</code>", h))
+    errores, avisos = [], []
+    faltan = lambda que, lista, dentro: [x for x in lista if x not in dentro]
+
+    # Ficheros de git (salvo specs/), como <code>ruta</code>
+    try:
+        r = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True)
+        ficheros = [f for f in r.stdout.splitlines() if f and not f.startswith("specs/")]
+        for f in faltan("fichero", ficheros, codigos):
+            errores.append(f"falta el fichero {f} en el mapa de ficheros")
+    except Exception:
+        avisos.append("no se puede ejecutar git: se omite la comprobación de ficheros")
+
+    # Modos de comprobar.py, pestañas, skills, reglas
+    cp = (ROOT / "comprobar.py").read_text(encoding="utf-8")
+    modos = re.findall(r'"(\w+)"\s*:', re.search(r"modos = \{([^}]*)\}", cp)[1])
+    for m in faltan("modo", modos, codigos): errores.append(f"falta el modo «{m}» de comprobar.py")
+    tabs = re.findall(r'<button data-t="(\w+)"', (ROOT / "build_dashboard.py").read_text(encoding="utf-8"))
+    for t in faltan("pestaña", tabs, codigos): errores.append(f"falta la pestaña «{t}»")
+    skills = sorted(p.name for p in (ROOT / ".claude" / "skills").iterdir() if p.is_dir())
+    for s in faltan("skill", skills, texto): errores.append(f"falta el skill «{s}»")
+    reglas_md = sorted(p.name for p in (ROOT / ".claude" / "rules").glob("*.md"))
+    for s in faltan("regla", reglas_md, texto): errores.append(f"falta la regla «{s}»")
+
+    # plan.json: secciones y partes de textos; huecos de plantillas
+    p = json.loads((ROOT / "plan.json").read_text(encoding="utf-8"))
+    for s in faltan("sección", [k for k in p if not k.startswith("_")], texto): errores.append(f"falta la sección «{s}» de plan.json")
+    for s in faltan("textos", list(p.get("textos", {})), texto): errores.append(f"falta la parte «{s}» de plan.json → textos")
+    for hc in sorted(HUECOS):
+        if "{" + hc + "}" not in texto: errores.append(f"falta el hueco «{{{hc}}}» de las plantillas")
+
+    # Specs cerradas: en el historial y en la auditoría
+    hist = re.search(r'<ol class="hist">(.*?)</ol>', h, re.S)
+    aud = re.search(r'<table class="aud">(.*?)</table>', h, re.S)
+    cerradas = sorted(d.name[:4] for d in (ROOT / "specs").glob("0*/")
+                      if re.search(r"\*\*Estado:\*\*\s*cerrada", (d / "spec.md").read_text(encoding="utf-8")))
+    for n in cerradas:
+        if not hist or f"<b>{n}</b>" not in hist[1]: errores.append(f"la spec {n} no está en el historial")
+        if not aud or f"<b>{n}</b>" not in aud[1]: errores.append(f"la spec {n} no está en la auditoría del SDD")
+
+    # Sin recursos externos (las direcciones locales del servidor de serve.py no cuentan)
+    for m in sorted(set(re.findall(r"https?://[^\s\"'<>]+|\bsrc=|@import", h))):
+        if not re.match(r"https?://(127\.0\.0\.1|localhost)[:/]", m):
+            errores.append(f"carga o enlaza algo externo: {m}")
+    print(f"  {len(codigos)} nombres en <code>, {len(cerradas)} specs cerradas")
+    return _informe("docs", errores, avisos)
+
+
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

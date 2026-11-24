@@ -24,7 +24,7 @@ Este proyecto se documenta **siempre**. Cada cambio se refleja en `ARQUITECTURA.
 
 Si el cambio afecta a cómo se usa el proyecto (instalación, comandos, pestañas visibles), actualiza también el [README.md](../../../README.md).
 
-Si afecta a la arquitectura (un fichero nuevo, el flujo de datos, un campo de `PL`, una pestaña, una comprobación, un skill o una regla), actualiza también [docs/ingenieria-inversa.html](../../../docs/ingenieria-inversa.html) (spec 0022): es la versión visual de este documento, escrita a mano, y la sección «Auditoría del SDD» resume el estado de cada spec. No pongas en él datos personales; ábrelo después en el navegador y comprueba que no hay errores de consola.
+Si afecta a la arquitectura (un fichero nuevo, el flujo de datos, un campo de `PL`, una pestaña, una comprobación, un skill o una regla), actualiza también [docs/ingenieria-inversa.html](../../../docs/ingenieria-inversa.html) (spec 0022): es la versión visual de este documento, escrita a mano, y la sección «Auditoría del SDD» resume el estado de cada spec. No pongas en él datos personales; ábrelo después en el navegador y comprueba que no hay errores de consola. `comprobar.py docs` (que también lanza `comprobar.py specs` al cerrar una spec) dice qué le falta: un fichero, un modo, una pestaña, un skill, una regla, una sección del plan, un hueco o una spec cerrada en el historial o la auditoría (spec 0023).
 
 ## Pasos
 

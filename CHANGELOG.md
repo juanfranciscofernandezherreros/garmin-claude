@@ -15,6 +15,27 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Comprobación automática de que el HTML de ingeniería inversa está al día (spec 0023)
+- **Qué:**
+  - Nuevo `comprobar.py docs`. Da error si `docs/ingenieria-inversa.html` no menciona algo del código, nombrando lo que falta:
+    - un fichero de git o un modo de `comprobar.py`;
+    - una pestaña, un skill o una regla;
+    - una sección o parte de `plan.json`, o un hueco de las plantillas;
+    - una spec cerrada, en el historial o en la auditoría.
+  - También da error si el HTML carga algo externo.
+  - `comprobar.py specs` lo ejecuta al final; si el HTML no existe, solo avisa.
+  - El HTML se actualiza: el propio `docs/` aparece en el mapa de ficheros, el modo `docs` en las comprobaciones (ya son siete), la 0022 y la 0023 en la auditoría, y la 0023 en el historial.
+- **Por qué:** resuelve 0022/B1. El HTML está escrito a mano y podía quedarse atrás sin aviso.
+- **Ficheros:** `comprobar.py`, `docs/ingenieria-inversa.html`, skill `documentar-cambios`, `ARQUITECTURA.md`, `README.md`, `specs/0023-comprobar-docs/`, backlog de 0022.
+- **Verificación:**
+  - La primera ejecución encontró justo lo que faltaba en el HTML: el propio fichero, el modo nuevo y la 0022 en la auditoría.
+  - También dio un falso positivo con la dirección local de `serve.py`; ahora se excluyen las direcciones locales.
+  - Con el HTML actualizado, en OK. Seis copias rotas (sin un fichero, un modo, una pestaña, un skill o una spec, o con un recurso externo) dan su error.
+  - Sin el HTML, solo avisa.
+  - La auditoría pasa en las 23 specs; la 0023 figura «en este commit».
+- **Aprobación:** el usuario pidió hacer lo pendiente («Primero haz lo que queda»).
+- **Backlog:** `0022/B1` → `hecho (spec 0023, T2)`.
+
 ## 2026-11-24 — Ingeniería inversa del proyecto en un HTML y auditoría del SDD (spec 0022)
 - **Qué:**
   - Nuevo `docs/ingenieria-inversa.html`: un único HTML sin recursos externos, con índice, tema claro/oscuro y cinco diagramas (ciclo diario, flujo de datos, plan, comprobaciones y SDD).

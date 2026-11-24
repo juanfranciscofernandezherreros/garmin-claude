@@ -27,7 +27,7 @@ Lee lo que pide el usuario y, si hace falta, mira el código afectado. Si no est
 2. Copia `specs/_plantilla/` a `specs/NNNN-nombre-corto/`.
 3. Rellena `spec.md`: problema, objetivo, alcance, criterios de aceptación comprobables, diseño, riesgos y verificación. Estado `borrador`.
 4. Deja `backlog.md` con lo que ya sepas que queda fuera de alcance (puede estar vacío).
-5. Desglosa `tareas.md`: cada tarea ligada a sus criterios.
+5. Desglosa `tareas.md`: cada tarea ligada a sus criterios. Si una tarea resuelve un ítem de backlog de cualquier spec, indícalo en la columna «Backlog» (`0002/B2`). Antes de escribir el plan, revisa los backlogs de las specs anteriores por si la petición resuelve alguno.
 
 ### 3. Pedir aprobación
 
@@ -37,9 +37,9 @@ Enseña al usuario un resumen corto: objetivo, qué incluye y qué no, criterios
 
 ### 4. Implementar tarea a tarea
 
-- Si la spec resuelve un ítem de `BACKLOG.md`, márcalo `en spec NNNN`.
 - `spec.md` pasa a `en curso`. En `tareas.md`, la tarea activa pasa a `en curso`.
-- Al terminar una tarea, márcala `hecha` solo si la has comprobado.
+- Si esa tarea resuelve un ítem de backlog, en el **mismo paso** cambia el ítem a `en curso (spec NNNN, Tn)` en el backlog de su spec de origen.
+- Al terminar una tarea, márcala `hecha` solo si la has comprobado. Si resuelve un ítem de backlog, en el **mismo paso** cambia el ítem a `hecho (spec NNNN, Tn)`. No lo dejes para el cierre.
 - Si una tarea no se puede hacer como está escrita, márcala `bloqueada` con el motivo y vuelve a la spec.
 - Si aparece algo que no estaba contemplado: si es necesario para el objetivo, para, actualiza la spec y pide aprobación. Si no lo es, va a `backlog.md`.
 - Usa los skills de apoyo cuando encajen: `cambiar-plan` para sesiones, `ajustar-resumen` para reglas del Resumen, `actualizar-dashboard` para regenerar.
@@ -54,11 +54,10 @@ Enseña al usuario un resumen corto: objetivo, qué incluye y qué no, criterios
 
 1. **Changelog:** entrada al principio de `CHANGELOG.md` con fecha, título, spec, qué, por qué, ficheros, verificación y commit.
 2. **Documentación:** `ARQUITECTURA.md` con el skill `documentar-cambios`, y el README si cambia el uso.
-3. **Backlog (obligatorio, antes de cerrar):**
-   - Decide cada ítem de `backlog.md`: `pasa al backlog global (BL-NNN)`, `pasa a spec NNNN`, `hecho` o `descartado` con motivo.
-   - Añade los que siguen abiertos a `BACKLOG.md` con el siguiente ID global libre. Nunca reutilices un ID.
+3. **Revisión al cierre del backlog (obligatoria):**
+   - Comprueba el estado de cada ítem del `backlog.md` de esta spec: `pendiente`, `en curso (…)`, `hecho (…)` o `descartado` con motivo.
+   - Comprueba que cada tarea `hecha` con un ítem en la columna «Backlog» tiene ese ítem marcado `hecho` en su spec de origen.
    - Rellena la sección «Revisión al cierre» con la fecha. Si no hubo ítems, «Sin pendientes».
-   - Si la spec resolvía un ítem de `BACKLOG.md`, muévelo a «Cerrados» como `hecho`.
    - Marca el criterio `CA-cierre` de `spec.md`.
 4. **Spec:** solo después del paso 3, `spec.md` pasa a `cerrada` con su línea en el registro de cambios.
 5. Resume al usuario: qué cambió, qué criterios se verificaron, cuáles no, y dónde está el registro. Pregunta si quiere subir a GitHub; no hagas commit ni push sin su permiso.
@@ -66,5 +65,6 @@ Enseña al usuario un resumen corto: objetivo, qué incluye y qué no, criterios
 ## Reglas
 
 - Ni la spec, ni el backlog, ni el changelog contienen datos personales concretos.
-- Nunca borres una spec. Si queda obsoleta, márcala `descartada` con el motivo.
+- Nunca borres una spec. Si queda obsoleta, márcala `descartada` con el motivo o `sustituida por NNNN`.
+- No hay backlog global. Cada ítem vive en el backlog de la spec donde surgió.
 - Nombres de carpeta en minúsculas y con guiones: `0007-agenda-filtro-tipo`.

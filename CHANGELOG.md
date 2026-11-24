@@ -15,7 +15,13 @@ Formato de cada entrada:
 
 ---
 
-## 2026-11-24 — El backlog se actualiza al cerrar cada spec (spec 0003)
+## 2026-11-24 — Backlog por spec, con estado que sigue a las tareas (spec 0004, sustituye a 0003)
+- **Qué:** se elimina el backlog global (`BACKLOG.md`). Cada spec vuelve a tener solo su backlog. Los ítems tienen estado `pendiente`, `en curso (spec NNNN, Tn)`, `hecho (spec NNNN, Tn)` o `descartado`, y cambian en el momento en que cambia la tarea que los resuelve. `tareas.md` tiene una columna «Backlog» con el ítem que resuelve cada tarea. Las cuatro mejoras propuestas el 24/11 pasan al backlog de 0003 (B2–B5).
+- **Por qué:** el usuario no quiere backlog global y quiere que el estado del backlog se actualice al terminar las tareas.
+- **Ficheros:** `BACKLOG.md` (eliminado), backlogs de 0001, 0002 y 0003, `specs/_plantilla/` (backlog, tareas y spec), `specs/README.md`, `.claude/rules/sdd.md`, `.claude/skills/cambio-sdd/SKILL.md`, `ARQUITECTURA.md`, `specs/0003-backlog-al-cierre/spec.md` (sustituida).
+- **Verificación:** no queda ninguna referencia a `BACKLOG.md` fuera del histórico. Los 10 ítems de los backlogs están en `pendiente`, que es su estado real: ninguno se ha resuelto todavía.
+
+## 2026-11-24 — El backlog se actualiza al cerrar cada spec (spec 0003, sustituida por 0004)
 - **Qué:** nuevo backlog global `BACKLOG.md` con IDs `BL-NNN`. Revisión del backlog obligatoria antes de cerrar una spec (sección «Revisión al cierre» y criterio fijo `CA-cierre` en la plantilla). Proceso actualizado en `specs/README.md`, la regla `sdd.md` y el skill `cambio-sdd`. Revisión a posteriori de los backlogs de 0001 y 0002.
 - **Por qué:** al cerrar 0001 y 0002 su backlog no se revisó y los pendientes de specs cerradas dejaban de verse.
 - **Ficheros:** `BACKLOG.md` (nuevo), `specs/_plantilla/backlog.md`, `specs/_plantilla/spec.md`, `specs/README.md`, `.claude/rules/sdd.md`, `.claude/skills/cambio-sdd/SKILL.md`, backlogs de 0001, 0002 y 0003, `ARQUITECTURA.md`.

@@ -5,10 +5,12 @@ Todo cambio del proyecto (código, plan, interfaz, documentación o configuraci�
 1. **Carpeta de spec primero:** `specs/NNNN-nombre/` con `spec.md`, `backlog.md` y `tareas.md`, a partir de `specs/_plantilla/`.
 2. **Aprobación del usuario** de `spec.md` y del plan. Sin su sí, no se implementa. Si durante el trabajo aparece algo nuevo, se vuelve a la spec.
 3. **Implementación tarea a tarea** y verificación de cada criterio.
-4. **Registro:** entrada en `CHANGELOG.md` y actualización de `ARQUITECTURA.md` (y del README si cambia el uso).
-5. **Backlog al cierre (obligatorio):** cada ítem del `backlog.md` de la spec recibe su decisión, los abiertos pasan a `BACKLOG.md` (raíz) con un ID `BL-NNN`, y se rellena la «Revisión al cierre» con la fecha. **Sin esto, la spec no se cierra.**
-6. Si la spec resuelve un ítem de `BACKLOG.md`, márcalo `en spec NNNN` al empezar y `hecho` al cerrar.
+4. **Backlog al día:** si una tarea resuelve un ítem de backlog (columna «Backlog» de `tareas.md`), ese ítem pasa a `en curso (spec NNNN, Tn)` cuando la tarea empieza y a `hecho (spec NNNN, Tn)` cuando la tarea queda `hecha`. Se cambia **en el backlog de la spec de origen y en ese momento**, no al final.
+5. **Registro:** entrada en `CHANGELOG.md` y actualización de `ARQUITECTURA.md` (y del README si cambia el uso).
+6. **Revisión al cierre:** comprobar el estado de cada ítem del backlog y rellenar la sección con la fecha. Sin esto, la spec no se cierra.
 
-Las únicas excepciones son las erratas de una línea y los cambios de plan dictados en el chat (cubiertos por `cambiar-plan`). Aun así se registran con «sin spec».
+No hay backlog global: cada spec tiene el suyo.
+
+Las únicas excepciones al proceso son las erratas de una línea y los cambios de plan dictados en el chat (cubiertos por `cambiar-plan`). Aun así se registran con «sin spec».
 
 El skill `cambio-sdd` lleva el proceso paso a paso.

@@ -29,7 +29,7 @@ Cada criterio debe poder comprobarse. Se marcan al verificar.
 
 - [ ] CA1 — …
 - [ ] CA2 — …
-- [ ] CA-cierre — Backlog revisado: `backlog.md` tiene su «Revisión al cierre» y los ítems abiertos están en `BACKLOG.md`. (Fijo en todas las specs.)
+- [ ] CA-cierre — Backlog revisado: el estado de cada ítem de `backlog.md` es correcto y está su «Revisión al cierre». Los ítems de otras specs que resolvió esta spec están marcados `hecho` en su backlog de origen. (Fijo en todas las specs.)
 
 ## Diseño
 

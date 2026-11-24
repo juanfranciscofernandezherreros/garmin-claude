@@ -1,6 +1,6 @@
 # 0003 — El backlog se actualiza al cerrar cada spec (SDD)
 
-- **Estado:** cerrada
+- **Estado:** sustituida por 0004
 - **Fecha:** 2026-11-24
 - **Tipo:** documentación (proceso)
 - **Afecta a:** `specs/README.md`, `specs/_plantilla/backlog.md`, `specs/_plantilla/spec.md`, `.claude/rules/sdd.md`, `.claude/skills/cambio-sdd/SKILL.md`, `BACKLOG.md` (nuevo), backlogs de 0001 y 0002
@@ -66,3 +66,4 @@ Ninguna spec se cierra sin revisar su backlog, y todos los pendientes abiertos d
 - 2026-11-24 — creada (borrador).
 - 2026-11-24 — aprobada por el usuario e implementada.
 - 2026-11-24 — cerrada. CA1–CA6 verificados. Su backlog se revisó con el proceso nuevo (B1 → BL-010).
+- 2026-11-24 — sustituida por la spec 0004: el usuario no quiere backlog global. `BACKLOG.md` eliminado; cada spec mantiene su backlog con estado que sigue a las tareas.

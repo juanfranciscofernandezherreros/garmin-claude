@@ -415,6 +415,27 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `pl
 
 Las fechas se calculan con `new Date(...)` en la zona horaria del navegador.
 
+### 7.6 Diseño (spec 0008)
+
+**Colores de estado.** Cuatro variables CSS con versión clara y oscura, definidas en `:root` y en los dos bloques del tema oscuro (`prefers-color-scheme` y `[data-theme="dark"]`):
+
+| Variable | Claro | Oscuro | Significa |
+|---|---|---|---|
+| `--ok` | `#16a34a` | `#22c55e` | Cumplido, bien recuperado, mejora |
+| `--warn` | `#d97706` | `#eab308` | Más intenso, más corto, atención |
+| `--bad` | `#dc2626` | `#ef4444` | No hecho, rebaja, empeora |
+| `--neutral` | `#94a3b8` | `#94a3b8` | Descanso, próximo, sin datos |
+
+Todo color de **estado** usa estas variables (`var(--ok)`…). Para un fondo suave se usa `color-mix(in srgb, var(--ok) 12%, transparent)`, porque el sufijo de opacidad (`#16a34a1f`) no funciona con variables. Los colores de **tipo** (`T`, `COL`, tipos de día de nutrición, fases) y los de las **series de gráficas** (FC, zonas, peso) son fijos y no cambian con el tema.
+
+**Portada de Hoy.** `hero(ver)` recibe la valoración de recuperación (`recovery()` devuelve `{ver, rest}`) y la coloca con zonas de rejilla:
+- Escritorio: `"hoy car sem" / "rec rec rec"`.
+- Móvil (≤ 860 px): `"hoy hoy" / "rec rec" / "car sem"`. La valoración se ve sin desplazar la página, y carrera y semana van compactas en una fila.
+
+**Agenda.** Hoy es la primera tarjeta. Los dos días siguientes van debajo, en la franja «Próximos días» (`.agf`, una línea por día que abre su sesión). La recuperación de cada día es una sola línea de texto (`.agr`, separada con «·» por CSS). En móvil, `ui/mobile.css` reduce el relleno y la letra de las tarjetas.
+
+**Pestañas.** Al cambiar de pestaña, la página vuelve arriba de golpe (`behavior:'instant'`), porque el desplazamiento suave no siempre termina mientras se repinta la pestaña.
+
 ---
 
 ## 8. Móvil (`ui/mobile.js` y `ui/mobile.css`)
@@ -425,6 +446,7 @@ Las fechas se calculan con `new Date(...)` en la zona horaria del navegador.
 - **Calendario:** `fixCalendar()`.
 - **Cajón:** `drawerOpen()` y `endTouch()` gestionan el gesto de cerrar.
 - **Tema:** `syncThemeColor()` actualiza el color de la barra del navegador.
+- **Densidad (spec 0008):** `mobile.css` compacta las tarjetas de carrera y semana de la portada y las tarjetas de la Agenda. Va después del CSS del dashboard y usa `!important` en el relleno, así que los ajustes de tamaño para móvil se hacen aquí, no en `build_dashboard.py`.
 
 ---
 

@@ -15,6 +15,18 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Diseño: jerarquía de Hoy, Agenda compacta y colores de estado (spec 0008)
+- **Qué:**
+  - **Hoy:** la valoración de recuperación pasa justo bajo la sesión del día; en móvil, carrera y semana van en una fila compacta.
+  - **Agenda:** hoy primero, los dos días siguientes en una franja «Próximos días» y la recuperación de cada día en una sola línea; en móvil, menos relleno y letra más pequeña en líneas secundarias.
+  - **Colores:** cuatro variables de estado (`--ok`, `--warn`, `--bad`, `--neutral`) con versión oscura, que sustituyen 46 colores fijos.
+  - **Pestañas:** al cambiar de pestaña, la página vuelve arriba.
+- **Por qué:** resuelve 0003/B4. Lo importante de cada pantalla no se veía primero y los colores de estado usaban dos tonos distintos sin variante oscura.
+- **Ficheros:** `build_dashboard.py`, `ui/mobile.css`, `ARQUITECTURA.md` (§7.6, §8), `specs/0008-diseno-hoy-agenda-colores/`, backlog de 0003.
+- **Verificación (375 × 812 y escritorio, temas claro y oscuro):** la valoración de recuperación pasa de quedar cortada por la barra inferior (y=615–758, barra en 748) a verse entera (y=276–426). La tarjeta del 23/11 de la Agenda pasa de 422 px a 310 px (−26,5 %). Los 62 días de la Agenda conservan sus valores (60 tarjetas idénticas y 2 días futuros en la franja). Los tonos de estado solo quedan en las variables, los mapas de tipo y las series de gráficas. Volver arriba comprobado en tres cambios de pestaña. Sin desplazamiento horizontal, sin errores de consola y `comprobar.py dashboard` OK.
+- **Durante el cambio:** se aclaró con el usuario que los colores de las series de gráficas se quedan (CA5). El primer intento de volver arriba usaba desplazamiento suave y no terminaba; se cambió a salto instantáneo.
+- **Backlog:** `0003/B4` → `hecho (spec 0008, T6)`. Nuevos: `0008/B1` (decimales con coma) y `0008/B2` (marcas del eje de sueño).
+
 ## 2026-11-24 — Recuperación y pasos como objetos con nombre (spec 0007)
 - **Qué:** las filas de `PL.health` (15 campos) y `PL.stats` (5 campos) pasan de listas a objetos con nombre (`fecha`, `sueno_h`, `bb_despertar`, `kcal`…). Se cambian todas sus lecturas por posición: 123 en el JavaScript (pestañas Hoy, Nutrición y Agenda) y 15 en `coach.py`. Las sustituciones se hicieron función por función para no tocar otras listas con índices (nivel de alerta, pasos de sesión, serie de peso).
 - **Por qué:** resuelve la parte más frágil de 0003/B5. Un cambio de columna ya no rompe lecturas sin aviso.

@@ -61,6 +61,16 @@ svg.chx rect.bx{transition:opacity .12s}
   .grid,.hero{gap:12px!important;margin-top:12px!important}
   .card{border-radius:18px!important;padding:16px!important}
   .hero .big{font-size:21px}
+  /* Portada: carrera y semana compactas, una al lado de la otra (spec 0008) */
+  .h-car,.h-sem{padding:12px!important}
+  .h-car .big,.h-sem .big{font-size:16px}
+  .hero .dias{font-size:22px}
+  /* Agenda más densa en móvil (spec 0008) */
+  .card.ag{padding:12px 14px!important}
+  .ag .sm{font-size:13px}
+  .aga{font-size:13px;padding:2px 0}
+  .agn{font-size:13px;line-height:1.4}
+  .agr{font-size:11.5px}
   .btn{min-height:44px;padding:10px 18px;border-radius:12px;font-size:15px}
   .kpi b{font-size:30px}
   h2{font-size:12px!important}

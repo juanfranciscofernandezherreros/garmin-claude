@@ -672,15 +672,17 @@ function renderPl(){
 
 /* ---------- qué hacer cada día ---------- */
 // Textos de las sesiones: plan.json → textos (spec 0013). Aquí solo se decide cuál toca; comprobar.py valida que existan las claves de TS que se usan
-const TX=PL.textos,TS=TX.sesiones;
+const TX=PL.textos,TS=TX.sesiones,TF=TX.frases;
+// Plantillas (spec 0019): {hueco} se rellena con el valor dado; un hueco sin valor se deja tal cual para que se vea
+const FR=(f,v={})=>f.replace(/\{(\w+)\}/g,(m,k)=>k in v?String(v[k]):m),TPL=(ps,v={})=>ps.map(([a,b])=>[a,FR(b,v)]);
 const COL={end:'#f43f5e',gym:'#a855f7',rest:'#94a3b8',str:'#8b5cf6',hx:'#eab308',q:'#f97316',e:'#14b8a6',l:'#6366f1',r:'#ef4444',px:'#ec4899',bk:'#22c55e',x:'#0ea5e9'};
 const ICO={end:'🫀',gym:'💪',rest:'',str:'🏋️',hx:'🔥',q:'⚡',e:'🏃',l:'🛣️',r:'🏁',px:'🧘',bk:'🚴',x:'🥾'};
 function steps(p,wk){
  if(p.st)return p.st;
  if(p.t==='end')return TS.end;
  if(p.t==='gym'){const ex=TX.gimnasio[p.v].map(x=>p.lite?[x[0],x[1].replace(/^3x/,'2x')]:x);
-  if(p.v==='L')return [['Clase','Funcional, pero solo tren superior y core: nada de pierna ni saltos'],['Por qué','Últimas semanas antes de la media: piernas frescas'],['Si no hay clase así','Haz tú esto:'],...ex];
-  return [['Clase','Elige una clase de funcional de FUERZA (sentadilla, peso muerto, empujes, tirones), no un circuito de cardio'],['Piernas','Moderado: deja 2–3 repeticiones en la recámara y pocos saltos. El sábado hay tirada larga'+(p.lite?'. Esta semana, menos volumen':'')],['Si no hay clase de fuerza','Haz la rutina '+p.v+' por tu cuenta (45–50 min):'],...ex,['Señal de alarma','Si el miércoles o el sábado notas las piernas pesadas, la semana siguiente quita esta clase']]}
+  if(p.v==='L')return [...TS.gym_L,...ex];
+  return [...TPL(TS.gym_intro,{lite:p.lite?TF.gym_lite:'',rutina:p.v}),...ex,...TS.gym_alarma]}
  if(p.t==='px'&&p.label.includes('Zara'))return TS.px_zara;
  if(p.t==='px')return TS.px;
  if(p.t==='bk')return p.label.startsWith('DIF')?TS.bk_dif:TS.bk_cycling;
@@ -693,22 +695,22 @@ function steps(p,wk){
  const {n,fase:ph,km,larga:lg,clave:key,cuestas:hill}=wk,light=[1,4,8,13,18].includes(n);
  if(p.t==='q'){const d=PL.detail[n]||[];
   if(p.locked)return TS.q_pendiente;
-  return d.length?d:[['Sesión',p.label]]}
- if(p.t==='e'){const s=[['Rodaje',`${p.km} km a 6:45–7:15 /km, ritmo conversacional`],['FC','Z2 (117–135). Si sube, ve más lento: manda la FC, no el ritmo']];
-  if(p.label.includes('rectas'))s.push(['Rectas',(hill.match(/Mar: ([^.]+)/)||[])[1]||'4–6 rectas de 20 s en llano, recuperando andando']);
-  if(p.label.includes('fuerza'))s.push(['Fuerza','Tras el rodaje, 15 min: gemelo excéntrico, puente de glúteo y plancha']);
-  if(p.label.startsWith('Rodaje fácil + rectas')&&![0,1,3,4,8,12,13,15,17,18,19,20,21].includes(p.w))s.push(['Funcional (opcional)','Solo si es suave: core, tren superior o movilidad, 30–40 min. Nada de pierna ni saltos: mañana hay series']);return s}
- if(p.t==='l'){const s=[['Tirada larga',`${p.km} km a 6:40–7:10 /km`]],m=hill.match(/(\d+) km a ritmo de media/),e=hill.match(/\+(\d+) m/);
-  if(m)s.push(['Bloque final',`Últimos ${m[1]} km a ritmo de media (~6:15 /km)`]);
-  if(e)s.push(['Terreno',`Recorrido ondulado, unos +${e[1]} m`]);if(/bajada controlada/.test(hill))s.push(['Terreno','Con bajadas: zancada corta y rápida, sin frenar con el talón']);
-  if(p.km>=16)s.push(['Hidratación','Agua y un gel a partir de 1 h 15 min']);return s}
+  return d.length?d:TPL(TS.q_sin_detalle,{label:p.label})}
+ if(p.t==='e'){const s=TPL(TS.e_rodaje,{km:p.km});
+  if(p.label.includes('rectas'))s.push(...TPL(TS.e_rectas,{rectas:(hill.match(/Mar: ([^.]+)/)||[])[1]||TF.rectas_defecto}));
+  if(p.label.includes('fuerza'))s.push(...TS.e_fuerza);
+  if(p.label.startsWith('Rodaje fácil + rectas')&&![0,1,3,4,8,12,13,15,17,18,19,20,21].includes(p.w))s.push(...TS.e_funcional);return s}
+ if(p.t==='l'){const s=TPL(TS.l_tirada,{km:p.km}),m=hill.match(/(\d+) km a ritmo de media/),e=hill.match(/\+(\d+) m/);
+  if(m)s.push(...TPL(TS.l_bloque,{km:m[1]}));
+  if(e)s.push(...TPL(TS.l_ondulado,{m:e[1]}));if(/bajada controlada/.test(hill))s.push(...TS.l_bajadas);
+  if(p.km>=16)s.push(...TS.l_hidratacion);return s}
  if(p.t==='hx'&&p.fv==='strong19')return TS.hx_strong19;
  if(p.t==='hx'){if(p.fv==='gap')return TS.hx_gap;
   if(p.fv==='up')return TS.hx_up;
-  if(p.fv==='soft')return [['Clase','Funcional suave: técnica, movilidad o core, esfuerzo 5–6 sobre 10'],['Por qué',p.w===8?'Semana de descarga: que te sobre':'Semana de carrera: llega fresco al domingo'],['Piernas','Poca pierna y nada de saltos']];
-  return [['Clase',p.label.includes('DIF')?p.label.replace('Funcional DIF: ','Clase DIF: ')+', intensidad moderada (esfuerzo 6–7 sobre 10)':'Funcional completo, intensidad moderada (esfuerzo 6–7 sobre 10)'],['Piernas','Si hay mucha pierna (zancadas, saltos, sentadillas), controla el volumen: el miércoles hay series y el jueves, funcional de fuerza'],['Carrera','Si hay tramos de carrera, a ritmo cómodo'],['Comer','Algo ligero 1–2 h antes; después, proteína y carbohidratos'],['Control','Carga de Garmin por debajo de 100. Si el miércoles tienes las piernas pesadas, pasa las series al jueves']]}
- if(p.t==='str')return [...TX.fuerza_casa.map(x=>light?[x[0],x[1].replace(/^3x/,'2x')]:x),['Esta semana',hill]];
- if(p.t==='r'){const k=Object.keys(TX.carreras).find(k=>p.label.includes(k));return TX.carreras[k]||[['Carrera',p.label]]}
+  if(p.fv==='soft')return TPL(TS.hx_soft,{porque:p.w===8?TF.hx_soft_descarga:TF.hx_soft_carrera});
+  return TPL(TS.hx_full,{clase:p.label.includes('DIF')?FR(TF.hx_full_dif,{clase:p.label.replace('Funcional DIF: ','Clase DIF: ')}):TF.hx_full})}
+ if(p.t==='str')return [...TX.fuerza_casa.map(x=>light?[x[0],x[1].replace(/^3x/,'2x')]:x),...TPL(TS.str_semana,{cuestas:hill})];
+ if(p.t==='r'){const k=Object.keys(TX.carreras).find(k=>p.label.includes(k));return TX.carreras[k]||TPL(TS.r_otra,{label:p.label})}
  return TS.descanso}
 function openSession(k){
  const M=dayPlan(),p=M[k];if(!p)return;const wk=PL.weeks.find(x=>x.n===p.w),S=steps(p,wk);

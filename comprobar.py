@@ -201,16 +201,19 @@ def _pasos(v):
     return isinstance(v, list) and all(isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) for x in p) for p in v)
 
 
-def _claves_de_textos(codigo):
-    """Claves de textos.sesiones que usa el dashboard: cada «TS.nombre» del código (spec 0013)."""
-    return set(re.findall(r"(?<![\w$])TS\.(\w+)", codigo.read_text(encoding="utf-8")))
+def _claves_de_textos(codigo, prefijo="TS"):
+    """Claves de textos que usa el dashboard: cada «TS.nombre» (sesiones, spec 0013) o «TF.nombre» (frases, spec 0019)."""
+    return set(re.findall(r"(?<![\w$])" + prefijo + r"\.(\w+)", codigo.read_text(encoding="utf-8")))
+
+
+HUECOS = {"km", "rutina", "lite", "rectas", "m", "porque", "clase", "cuestas", "label"}  # que rellena steps() (spec 0019)
 
 
 def _textos(tx, codigo, errores):
     """Forma de plan.json → textos y claves que necesita el código (spec 0013)."""
     if not isinstance(tx, dict):
         errores.append("textos: debe ser un objeto"); return
-    for k in ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones", "ritmos", "ritmos_nota", "claves"):
+    for k in ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones", "ritmos", "ritmos_nota", "claves", "frases"):
         if k not in tx: errores.append(f"textos: falta «{k}»")
     # Tarjetas fijas de la pestaña Plan (spec 0018)
     if "ritmos" in tx and not _pasos(tx["ritmos"]):
@@ -248,6 +251,20 @@ def _textos(tx, codigo, errores):
             errores.append(f"textos.sesiones: falta «{k}», que usa el dashboard (la ficha de ese día saldría vacía)")
     elif "sesiones" in tx:
         errores.append("textos.sesiones: debe ser un objeto {nombre: pasos}")
+    # Frases y huecos de las plantillas (spec 0019)
+    fr = tx.get("frases")
+    if isinstance(fr, dict):
+        for k, v in fr.items():
+            if not isinstance(v, str): errores.append(f"textos.frases.{k}: debe ser texto")
+        for k in sorted(_claves_de_textos(codigo, "TF") - set(fr)):
+            errores.append(f"textos.frases: falta «{k}», que usa el dashboard")
+    elif "frases" in tx:
+        errores.append("textos.frases: debe ser un objeto {nombre: texto}")
+    textos_con_huecos = [(f"textos.sesiones.{k}", b) for k, ps in (s.items() if isinstance(s, dict) else []) if _pasos(ps) for _, b in ps]
+    textos_con_huecos += [(f"textos.frases.{k}", v) for k, v in (fr.items() if isinstance(fr, dict) else []) if isinstance(v, str)]
+    for sitio, texto in textos_con_huecos:
+        for h in sorted(set(re.findall(r"\{(\w+)\}", texto)) - HUECOS):
+            errores.append(f"{sitio}: hueco desconocido «{{{h}}}» (válidos: {', '.join(sorted(HUECOS))})")
 
 
 def plan(ruta=None, codigo=None):

@@ -290,7 +290,7 @@ Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin t
 | `semanas` | Un objeto por semana (spec 0014), desde el lunes 16/11/2026 hasta la semana de la media. Campos en §4.1. | `PLAN["weeks"]` / `PL.weeks` |
 | `detalle` | Por número de semana, pasos `[paso, texto]` de la sesión de calidad (calentamiento, series, ritmos, enfriamiento, «Ojo», «Garmin»). Las claves se guardan como texto y se convierten a número al cargar, porque `coach.py` las busca por número. | `PLAN["detail"]` / `PL.detail` |
 | `dias` | Sesión concreta de una fecha (`t`, `label`, `km`, `w`, `st`, `fv`), que sustituye a la de la semana tipo. `nota` es un comentario interno que no llega al calendario. | `PL.dias` |
-| `textos` | Lo que dice cada sesión (spec 0013): `fuerza_casa` y `gimnasio` (`A`, `B`, `L`) como `[ejercicio, series]`; `carreras` (estrategia por nombre); `zara_km` (`[ritmo, acumulado, tramo]`); `sesiones` (17 bloques fijos de la ficha «Qué hacer», por nombre); `ritmos`, `ritmos_nota` y `claves` (tarjetas «Ritmos de referencia» y «Cuestas y bajadas» de la pestaña Plan, spec 0018). | `PL.textos` → en el JS, `TX` y `TS` (= `TX.sesiones`) |
+| `textos` | Lo que dice cada sesión (spec 0013): `fuerza_casa` y `gimnasio` (`A`, `B`, `L`) como `[ejercicio, series]`; `carreras` (estrategia por nombre); `zara_km` (`[ritmo, acumulado, tramo]`); `sesiones` (17 bloques fijos de la ficha «Qué hacer», por nombre); `ritmos`, `ritmos_nota` y `claves` (tarjetas «Ritmos de referencia» y «Cuestas y bajadas» de la pestaña Plan, spec 0018); 17 plantillas más en `sesiones` y 6 `frases` con huecos `{km}`, `{rutina}`… que rellena `steps()` (spec 0019). | `PL.textos` → en el JS, `TX` y `TS` (= `TX.sesiones`) |
 
 `cargar_plan()` en `build_dashboard.py` lee el fichero, comprueba que están las cinco secciones y se para con un mensaje claro (línea y columna) si el JSON no es válido. Después, `comprobar.plan()` valida el formato de cada entrada (spec 0010):
 
@@ -300,7 +300,7 @@ Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin t
 | `semanas` | Objeto con los 8 campos y su tipo (una lista en el formato antiguo da error, sin arrastrarlo a las semanas siguientes); números consecutivos desde 0 (comparados con la semana anterior, para que un hueco se informe una vez); lunes que cae en lunes y a 7 días del anterior. |
 | `detalle` | Clave de una semana existente; pasos `[texto, texto]`. |
 | `dias` | Fecha válida; `t` en las claves de `COL`; `label` no vacío; `km` número; `w` semana existente; `st` pasos `[texto, texto]`; `fv` en `VARIANTES_FV`; `nota` texto. |
-| `textos` | Las ocho partes presentes (también `ritmos`, `ritmos_nota` y `claves`, spec 0018); pasos `[texto, texto]`; rutinas `A`, `B` y `L`; `zara_km` de tres textos; **cada `TS.nombre` que usa el código existe en `sesiones`** (se leen de `build_dashboard.py` con una expresión regular, como `COL`). |
+| `textos` | Las nueve partes presentes (también `ritmos`, `ritmos_nota` y `claves`, spec 0018, y `frases`, spec 0019); cada `TF.nombre` del código existe en `frases`; los huecos `{x}` están en `HUECOS` (spec 0019); pasos `[texto, texto]`; rutinas `A`, `B` y `L`; `zara_km` de tres textos; **cada `TS.nombre` que usa el código existe en `sesiones`** (se leen de `build_dashboard.py` con una expresión regular, como `COL`). |
 
 **Avisos** (no paran): campo desconocido en `dias`, `semanas` o `carreras`, y fecha fuera del rango de las semanas.
 
@@ -345,7 +345,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `pl
 4. Si es rodaje, añade ritmo, FC (Z2) y rectas según la semana.
 5. Si es tirada larga, añade bloque final a ritmo de media o terreno, según el texto de `key`.
 6. Si es carrera, usa `textos.carreras[nombre]`; la ficha de Zara añade la tabla `textos.zara_km`.
-7. Los demás tipos (Pilates, cycling, libre, activación, regenerativo, clases DIF con `fv`, club pendiente, descanso) devuelven un bloque fijo de `textos.sesiones` (`TS.nombre`). Los textos con datos dentro (rodaje, tirada larga, introducción del gimnasio, funcional suave y completo, «Esta semana» de fuerza) se siguen montando en `steps()` (backlog 0013/B1).
+7. Los demás tipos (Pilates, cycling, libre, activación, regenerativo, clases DIF con `fv`, club pendiente, descanso) devuelven un bloque fijo de `textos.sesiones` (`TS.nombre`). Los que llevan datos (rodaje, tirada larga, gimnasio, funcional suave y completo, «Esta semana» de fuerza) usan plantillas: `TPL(TS.nombre, {km: …})` rellena los huecos y `FR(TF.nombre, {…})` las frases cortas (spec 0019). En `steps()` solo quedan las condiciones.
 
 ### 6.5 Constantes del front
 
@@ -490,7 +490,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y ap
 ## 10. Puntos frágiles y deuda técnica
 
 1. **Índices posicionales:** resuelto. Todos los bloques de `PL` son objetos con nombre (specs 0007, 0014 y 0015). El riesgo que queda es desestructurar un objeto como si fuera una lista (en Python, `a, b = fila` coge los nombres sin dar error); ver la regla `plan.md`.
-2. **Parte del plan sigue en el código.** Los datos están en `plan.json`, pero la semana tipo (`dayPlan()`) y los textos de sesión con datos dentro (rodaje, tirada larga…) siguen en `steps()` de `build_dashboard.py` (backlog 0013/B1). Los fijos ya están en `plan.json → textos` (spec 0013). `plan.json` se valida en formato (spec 0010), pero no en contenido: un ritmo o un nombre de sesión equivocados no se detectan.
+2. **Parte del plan sigue en el código.** Los datos están en `plan.json`, pero la semana tipo (`dayPlan()`) y las condiciones de qué texto toca cada día siguen en `steps()`. Todos los textos, también los que llevan datos, están en `plan.json → textos` (specs 0013, 0018 y 0019). `plan.json` se valida en formato (spec 0010), pero no en contenido: un ritmo o un nombre de sesión equivocados no se detectan.
 3. **Duplicación:** `plan.json → textos` y `steps()` tienen los textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.
 5. **`fH` declarada dos veces** en el mismo `<script>` (corregido en la Agenda; si se vuelve a añadir, el dashboard deja de funcionar).

@@ -1,5 +1,5 @@
 {
- "_info": "Plan de entrenamiento (spec 0006). Lo lee build_dashboard.py. semanas: objetos {n, lunes, fase, km, larga (tirada larga en km), clave (sesión clave), cuestas (cuestas/fuerza), carrera} (spec 0014). carreras: objetos {fecha, nombre, distancia, provisional 1/0}. detalle: pasos de la sesión de calidad por nº de semana. dias: sesión concreta de una fecha, que sustituye a la de la semana tipo; «nota» no se muestra. textos: lo que dice cada sesión (spec 0013): fuerza_casa y gimnasio (rutinas A/B/L) como [ejercicio, series], carreras (estrategia por nombre de carrera), zara_km ([ritmo, acumulado, tramo]) y sesiones (bloques fijos por nombre; el código decide cuál toca cada día). textos.ritmos ([nombre, ritmo]), textos.ritmos_nota y textos.claves ([título, texto]): tarjetas «Ritmos de referencia» y «Cuestas y bajadas» de la pestaña Plan (spec 0018).",
+ "_info": "Plan de entrenamiento (spec 0006). Lo lee build_dashboard.py. semanas: objetos {n, lunes, fase, km, larga (tirada larga en km), clave (sesión clave), cuestas (cuestas/fuerza), carrera} (spec 0014). carreras: objetos {fecha, nombre, distancia, provisional 1/0}. detalle: pasos de la sesión de calidad por nº de semana. dias: sesión concreta de una fecha, que sustituye a la de la semana tipo; «nota» no se muestra. textos: lo que dice cada sesión (spec 0013): fuerza_casa y gimnasio (rutinas A/B/L) como [ejercicio, series], carreras (estrategia por nombre de carrera), zara_km ([ritmo, acumulado, tramo]) y sesiones (bloques fijos por nombre; el código decide cuál toca cada día). textos.ritmos ([nombre, ritmo]), textos.ritmos_nota y textos.claves ([título, texto]): tarjetas «Ritmos de referencia» y «Cuestas y bajadas» de la pestaña Plan (spec 0018). Plantillas (spec 0019): en textos.sesiones y textos.frases, {hueco} se rellena desde el código (km, rutina, lite, rectas, m, porque, clase, cuestas, label).",
  "carreras": [
   {
    "fecha": "2026-11-22",
@@ -1291,6 +1291,152 @@
      "Descanso",
      "Día libre. Puedes caminar o estirar"
     ]
+   ],
+   "gym_L": [
+    [
+     "Clase",
+     "Funcional, pero solo tren superior y core: nada de pierna ni saltos"
+    ],
+    [
+     "Por qué",
+     "Últimas semanas antes de la media: piernas frescas"
+    ],
+    [
+     "Si no hay clase así",
+     "Haz tú esto:"
+    ]
+   ],
+   "gym_intro": [
+    [
+     "Clase",
+     "Elige una clase de funcional de FUERZA (sentadilla, peso muerto, empujes, tirones), no un circuito de cardio"
+    ],
+    [
+     "Piernas",
+     "Moderado: deja 2–3 repeticiones en la recámara y pocos saltos. El sábado hay tirada larga{lite}"
+    ],
+    [
+     "Si no hay clase de fuerza",
+     "Haz la rutina {rutina} por tu cuenta (45–50 min):"
+    ]
+   ],
+   "gym_alarma": [
+    [
+     "Señal de alarma",
+     "Si el miércoles o el sábado notas las piernas pesadas, la semana siguiente quita esta clase"
+    ]
+   ],
+   "e_rodaje": [
+    [
+     "Rodaje",
+     "{km} km a 6:45–7:15 /km, ritmo conversacional"
+    ],
+    [
+     "FC",
+     "Z2 (117–135). Si sube, ve más lento: manda la FC, no el ritmo"
+    ]
+   ],
+   "e_rectas": [
+    [
+     "Rectas",
+     "{rectas}"
+    ]
+   ],
+   "e_fuerza": [
+    [
+     "Fuerza",
+     "Tras el rodaje, 15 min: gemelo excéntrico, puente de glúteo y plancha"
+    ]
+   ],
+   "e_funcional": [
+    [
+     "Funcional (opcional)",
+     "Solo si es suave: core, tren superior o movilidad, 30–40 min. Nada de pierna ni saltos: mañana hay series"
+    ]
+   ],
+   "l_tirada": [
+    [
+     "Tirada larga",
+     "{km} km a 6:40–7:10 /km"
+    ]
+   ],
+   "l_bloque": [
+    [
+     "Bloque final",
+     "Últimos {km} km a ritmo de media (~6:15 /km)"
+    ]
+   ],
+   "l_ondulado": [
+    [
+     "Terreno",
+     "Recorrido ondulado, unos +{m} m"
+    ]
+   ],
+   "l_bajadas": [
+    [
+     "Terreno",
+     "Con bajadas: zancada corta y rápida, sin frenar con el talón"
+    ]
+   ],
+   "l_hidratacion": [
+    [
+     "Hidratación",
+     "Agua y un gel a partir de 1 h 15 min"
+    ]
+   ],
+   "hx_soft": [
+    [
+     "Clase",
+     "Funcional suave: técnica, movilidad o core, esfuerzo 5–6 sobre 10"
+    ],
+    [
+     "Por qué",
+     "{porque}"
+    ],
+    [
+     "Piernas",
+     "Poca pierna y nada de saltos"
+    ]
+   ],
+   "hx_full": [
+    [
+     "Clase",
+     "{clase}"
+    ],
+    [
+     "Piernas",
+     "Si hay mucha pierna (zancadas, saltos, sentadillas), controla el volumen: el miércoles hay series y el jueves, funcional de fuerza"
+    ],
+    [
+     "Carrera",
+     "Si hay tramos de carrera, a ritmo cómodo"
+    ],
+    [
+     "Comer",
+     "Algo ligero 1–2 h antes; después, proteína y carbohidratos"
+    ],
+    [
+     "Control",
+     "Carga de Garmin por debajo de 100. Si el miércoles tienes las piernas pesadas, pasa las series al jueves"
+    ]
+   ],
+   "str_semana": [
+    [
+     "Esta semana",
+     "{cuestas}"
+    ]
+   ],
+   "q_sin_detalle": [
+    [
+     "Sesión",
+     "{label}"
+    ]
+   ],
+   "r_otra": [
+    [
+     "Carrera",
+     "{label}"
+    ]
    ]
   },
   "ritmos": [
@@ -1349,6 +1495,14 @@
     "🛣️ Largas ondulantes",
     "Tiradas con +100–150 m en 14–21 km. La media de Madrid es más bien llana (~100–200 m según la fuente), así que las cuestas son fuerza, no especificidad."
    ]
-  ]
+  ],
+  "frases": {
+   "gym_lite": ". Esta semana, menos volumen",
+   "rectas_defecto": "4–6 rectas de 20 s en llano, recuperando andando",
+   "hx_soft_descarga": "Semana de descarga: que te sobre",
+   "hx_soft_carrera": "Semana de carrera: llega fresco al domingo",
+   "hx_full_dif": "{clase}, intensidad moderada (esfuerzo 6–7 sobre 10)",
+   "hx_full": "Funcional completo, intensidad moderada (esfuerzo 6–7 sobre 10)"
+  }
  }
 }

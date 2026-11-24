@@ -23,6 +23,7 @@ Todos los datos del plan están en `plan.json` (raíz del proyecto). No hay que 
 | Ejercicios de gimnasio o de fuerza en casa | `textos.gimnasio` (`A`, `B`, `L`) o `textos.fuerza_casa` | `[[ejercicio, series], …]` |
 | Ritmos de referencia de la pestaña Plan | `textos.ritmos` y `textos.ritmos_nota` | `[["Rodaje fácil", "6:45–7:15 /km"], …]` |
 | Bloques «Cuestas y bajadas» de la pestaña Plan (objetivos, carga, semana tipo…) | `textos.claves` | `[[título, texto], …]` |
+| Texto de rodaje, tirada larga, gimnasio o funcional (con huecos como `{km}` o `{rutina}`) | `textos.sesiones` (`e_rodaje`, `l_tirada`, `gym_intro`, `hx_full`…) y `textos.frases` | Cambia el texto, no el nombre del hueco |
 | Texto fijo de un tipo de sesión (Pilates, cycling, activación, descanso…) | `textos.sesiones` | `"nombre": [[título, texto], …]`. No cambies los nombres de las claves |
 
 La semana tipo (qué toca cada día de la semana según su número) es lógica y está en `dayPlan()` de `build_dashboard.py`. Solo se toca con una spec.

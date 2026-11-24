@@ -15,6 +15,14 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Plantillas para los textos de sesión con datos (spec 0019)
+- **Qué:** los textos de `steps()` que llevaban datos pasan a `plan.json → textos` como plantillas con huecos (`{km}`, `{rutina}`, `{lite}`, `{rectas}`, `{m}`, `{porque}`, `{clase}`, `{cuestas}`, `{label}`): 17 plantillas en `sesiones` y 6 frases en `frases`. En el JS, `TPL()` y `FR()` las rellenan; en `steps()` solo quedan las condiciones. `comprobar.py plan` exige `frases`, comprueba cada `TF.nombre` del código y rechaza huecos desconocidos.
+- **Por qué:** resuelve 0013/B1. Todo lo que dice el plan queda en `plan.json`.
+- **Ficheros:** `plan.json`, `build_dashboard.py`, `comprobar.py`, regla `plan.md`, skill `cambiar-plan`, `ARQUITECTURA.md` (§6.1, §6.4, §10), `specs/0019-plantillas-textos-con-datos/`, backlog de 0013.
+- **Verificación:** cada texto se comprobó literal en el código antes de quitarlo. Huella igual de `steps()` en los 154 días y en 1.050 sesiones inventadas (cada rama en cada semana y en tres semanas extra que activan cuestas, bloque a ritmo de media y bajadas); ningún hueco sin rellenar; 7 pestañas iguales; cinco copias rotas de `plan.json` dan su error; `comprobar.py navegador` en OK.
+- **Aprobación:** el usuario aprobó de antemano todas las specs del backlog pendiente.
+- **Backlog:** `0013/B1` → `hecho (spec 0019, T4)`.
+
 ## 2026-11-24 — Tarjetas fijas de la pestaña Plan en `plan.json` (spec 0018)
 - **Qué:** «Ritmos de referencia» (4 ritmos y su nota) y «Cuestas y bajadas» (9 bloques) pasan a `plan.json → textos` como `ritmos`, `ritmos_nota` y `claves`. `renderPl()` los lee de `TX`. `comprobar.py plan` exige las tres claves con su forma.
 - **Por qué:** resuelve 0013/B2. Ajustar un ritmo de referencia obligaba a tocar código.

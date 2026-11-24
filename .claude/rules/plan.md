@@ -16,7 +16,7 @@ Los **datos** del plan viven en `plan.json` (spec 0006). La **semana tipo** (qu�
 | `dias` | Sesión concreta de una fecha; sustituye a la de la semana tipo | `"AAAA-MM-DD": {nota?, t, label, km, w, st?, fv?}` |
 | `textos` | Lo que dice cada sesión (spec 0013): rutinas de fuerza y gimnasio, estrategia de cada carrera, km a km de Zara y bloques fijos de la ficha «Qué hacer». También las tarjetas fijas de la pestaña Plan (spec 0018): `ritmos`, `ritmos_nota` y `claves` | `fuerza_casa`/`gimnasio.A·B·L`: `[[ejercicio, series], …]` · `carreras`: `{nombre: [[título, texto], …]}` · `zara_km`: `[[ritmo, acumulado, tramo], …]` · `sesiones`: `{nombre: [[título, texto], …]}` |
 
-Las claves de `textos.sesiones` las usa `steps()` como `TS.nombre`; no las renombres sin cambiar el código. `comprobar.py plan` avisa si falta alguna. Los textos con datos dentro (km, semana) siguen en `steps()` (backlog 0013/B1).
+Las claves de `textos.sesiones` las usa `steps()` como `TS.nombre`; no las renombres sin cambiar el código. `comprobar.py plan` avisa si falta alguna. Los textos con datos dentro son **plantillas** (spec 0019): `{km}`, `{rutina}`, `{lite}`, `{rectas}`, `{m}`, `{porque}`, `{clase}`, `{cuestas}` y `{label}` se rellenan desde `steps()`, y las frases cortas que se insertan están en `textos.frases` (`TF.nombre`). Puedes cambiar el texto alrededor de un hueco, pero no el nombre del hueco: `comprobar.py plan` rechaza los desconocidos.
 
 ## Cuando el usuario cuente una sesión
 

@@ -21,6 +21,7 @@ Formato de cada entrada:
 - **Ficheros:** `scripts/entrenamientos/*.py` (movidos y protegidos), `scripts/entrenamientos/README.md` (nuevo), `.gitignore`, `ARQUITECTURA.md` (§2.2, §2.5, §10, §12 y diagrama), `README.md`, `CLAUDE.md`, `.claude/rules/python.md`, skills `crear-entrenamiento-garmin` y `actualizar-dashboard`.
 - **Verificación:** los cinco scripts, ejecutados sin `--ejecutar`, salen con el mensaje y sin iniciar sesión (código 1, sin nuevas líneas en `sync.log`). La ruta calculada apunta a `.garmin_tokens` de la raíz. Ninguna referencia a la ruta antigua. Ningún script se ejecutó contra Garmin.
 - **Fuera de alcance:** `assign_novablast.py` sigue local y fuera de git (backlog B1).
+- **Commit:** `3046c88` (cambio) y el siguiente (cierre de la spec).
 
 ## 2026-11-24 — Reglas del proyecto en `.claude/rules/` (spec 0001)
 - **Qué:** siete ficheros de reglas por tema. Dos se aplican siempre (`privacidad.md`, `sdd.md`) y cinco solo a los ficheros que les corresponden, con `paths:` (`python.md`, `plan.md`, `interfaz.md`, `resumen.md`, `lanzadores.md`). `CLAUDE.md` queda con lo general y un índice.

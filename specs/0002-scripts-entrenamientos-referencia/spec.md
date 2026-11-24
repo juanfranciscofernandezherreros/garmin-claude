@@ -1,6 +1,6 @@
 # 0002 — Scripts de entrenamientos como referencia versionada (SDD)
 
-- **Estado:** en curso
+- **Estado:** cerrada
 - **Fecha:** 2026-11-24
 - **Tipo:** refactor + documentación
 - **Afecta a:** `create_*.py` (5 ficheros), `.gitignore`, `ARQUITECTURA.md`, `README.md`, `CLAUDE.md`, skills `crear-entrenamiento-garmin` y `actualizar-dashboard`, regla `python.md`
@@ -37,13 +37,13 @@ Los scripts de entrenamientos viven en una carpeta propia, están en GitHub y la
 
 ## Criterios de aceptación
 
-- [ ] CA1 — Los cinco scripts están en `scripts/entrenamientos/` y ya no en la raíz.
-- [ ] CA2 — Cada script localiza `.garmin_tokens` en la raíz del proyecto, no en su carpeta.
-- [ ] CA3 — Ejecutado sin `--ejecutar`, ningún script inicia sesión ni llama a Garmin: solo muestra qué haría y sale.
-- [ ] CA4 — `scripts/entrenamientos/README.md` describe cada script y cómo usarlo como plantilla.
-- [ ] CA5 — Los scripts están en git; `.gitignore` ya no los excluye y sigue excluyendo `assign_novablast.py`.
-- [ ] CA6 — Ninguna referencia de la documentación, skills o reglas apunta a la ruta antigua (`create_*.py` en la raíz) ni dice que los scripts no están en git.
-- [ ] CA7 — `ARQUITECTURA.md` y `CHANGELOG.md` recogen el cambio.
+- [x] CA1 — Los cinco scripts están en `scripts/entrenamientos/` y ya no en la raíz.
+- [x] CA2 — Cada script localiza `.garmin_tokens` en la raíz del proyecto, no en su carpeta.
+- [x] CA3 — Ejecutado sin `--ejecutar`, ningún script inicia sesión ni llama a Garmin: solo muestra qué haría y sale.
+- [x] CA4 — `scripts/entrenamientos/README.md` describe cada script y cómo usarlo como plantilla.
+- [x] CA5 — Los scripts están en git; `.gitignore` ya no los excluye y sigue excluyendo `assign_novablast.py`.
+- [x] CA6 — Ninguna referencia de la documentación, skills o reglas apunta a la ruta antigua (`create_*.py` en la raíz) ni dice que los scripts no están en git.
+- [x] CA7 — `ARQUITECTURA.md` y `CHANGELOG.md` recogen el cambio.
 
 ## Diseño
 
@@ -78,3 +78,6 @@ Los scripts de entrenamientos viven en una carpeta propia, están en GitHub y la
 ## Registro de cambios de la spec
 
 - 2026-11-24 — creada (borrador).
+- 2026-11-24 — aprobada por el usuario e implementada.
+- 2026-11-24 — durante T2 la primera versión de la protección tenía un error de sintaxis (saltos de línea mal escapados); se corrigió antes de verificar.
+- 2026-11-24 — cerrada. CA1–CA7 verificados. Ningún script se ejecutó con `--ejecutar`.

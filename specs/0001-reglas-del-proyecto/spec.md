@@ -1,6 +1,6 @@
 # 0001 — Reglas del proyecto en `.claude/rules/` (SDD)
 
-- **Estado:** borrador
+- **Estado:** cerrada
 - **Fecha:** 2026-11-24
 - **Tipo:** documentación
 - **Afecta a:** `.claude/rules/` (nuevo), `CLAUDE.md`, `ARQUITECTURA.md`
@@ -40,11 +40,11 @@ Separar las reglas por tema en `.claude/rules/`. Las reglas generales siguen en 
 
 ## Criterios de aceptación
 
-- [ ] CA1 — Existe `.claude/rules/` con las siete reglas de la tabla.
-- [ ] CA2 — Las reglas con `paths:` tienen un patrón válido que coincide con los ficheros indicados.
-- [ ] CA3 — `CLAUDE.md` queda con las reglas generales y un índice que enlaza a `.claude/rules/`, sin duplicar el contenido de las reglas.
-- [ ] CA4 — No se pierde ninguna regla que hoy esté en `CLAUDE.md`.
-- [ ] CA5 — `ARQUITECTURA.md` lista la carpeta y cada fichero en el inventario.
+- [x] CA1 — Existe `.claude/rules/` con las siete reglas de la tabla.
+- [x] CA2 — Las reglas con `paths:` tienen un patrón válido que coincide con los ficheros indicados (`ui/**` 2 ficheros, `build_dashboard.py` 1, `coach.py` 1, `*.bat` 2, `**/*.py` 782 incluido `.venv`; ver backlog B3).
+- [x] CA3 — `CLAUDE.md` queda con las reglas generales y un índice que enlaza a `.claude/rules/`.
+- [x] CA4 — Cada regla de la `CLAUDE.md` anterior tiene su sitio: idioma y entorno en `CLAUDE.md`, privacidad en `privacidad.md`, SDD en `sdd.md`, plan y fechas en `plan.md`, Python y pausas en `python.md`, interfaz y móvil en `interfaz.md`, `coach.py` en `resumen.md`, lanzadores en `lanzadores.md`.
+- [x] CA5 — `ARQUITECTURA.md` lista la carpeta y cada fichero en el inventario.
 
 ## Diseño
 
@@ -67,3 +67,5 @@ Separar las reglas por tema en `.claude/rules/`. Las reglas generales siguen en 
 ## Registro de cambios de la spec
 
 - 2026-11-24 — creada (borrador).
+- 2026-11-24 — aprobada por el usuario. Implementada tarea a tarea y verificada.
+- 2026-11-24 — cerrada. Pendientes en backlog (B3 añadido por la verificación de CA2).

@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Reglas del proyecto en `.claude/rules/` (spec 0001)
+- **Qué:** siete ficheros de reglas por tema. Dos se aplican siempre (`privacidad.md`, `sdd.md`) y cinco solo a los ficheros que les corresponden, con `paths:` (`python.md`, `plan.md`, `interfaz.md`, `resumen.md`, `lanzadores.md`). `CLAUDE.md` queda con lo general y un índice.
+- **Por qué:** las reglas estaban mezcladas en un único fichero y Claude no distinguía cuándo aplicaban.
+- **Ficheros:** `.claude/rules/*.md` (nuevos), `CLAUDE.md`, `ARQUITECTURA.md`, `specs/0001-reglas-del-proyecto/`.
+- **Verificación:** CA1–CA5 comprobados. Los `paths:` coinciden con ficheros reales. Ninguna regla de la versión anterior de `CLAUDE.md` quedó sin sitio. Pendiente B3: `python.md` también se aplica a `.venv`.
+- **Commit:** pendiente de subir.
+
 ## 2026-11-24 — Cada spec tiene SDD, backlog y plan de tareas (sin spec: cambio del propio proceso)
 - **Qué:** cada spec pasa a ser una carpeta con `spec.md`, `backlog.md` y `tareas.md`. Se sustituye la plantilla suelta por `specs/_plantilla/`.
 - **Por qué:** el usuario quiere que cada cambio tenga su SDD, su backlog y su plan de tareas.

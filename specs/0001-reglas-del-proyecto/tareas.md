@@ -2,11 +2,11 @@
 
 | # | Tarea | Criterios | Estado |
 |---|---|---|---|
-| T1 | Crear `.claude/rules/privacidad.md` y `sdd.md` (reglas generales) | CA1, CA4 | pendiente |
-| T2 | Crear `python.md`, `plan.md`, `interfaz.md`, `resumen.md`, `lanzadores.md` con `paths:` | CA1, CA2 | pendiente |
-| T3 | Verificar que cada `paths:` coincide con ficheros reales | CA2 | pendiente |
-| T4 | Reducir `CLAUDE.md` a lo general y añadir el índice de reglas | CA3, CA4 | pendiente |
-| T5 | Actualizar `ARQUITECTURA.md` (inventario) y añadir la entrada al changelog | CA5 | pendiente |
+| T1 | Crear `.claude/rules/privacidad.md` y `sdd.md` (reglas generales) | CA1, CA4 | hecha |
+| T2 | Crear `python.md`, `plan.md`, `interfaz.md`, `resumen.md`, `lanzadores.md` con `paths:` | CA1, CA2 | hecha |
+| T3 | Verificar que cada `paths:` coincide con ficheros reales | CA2 | hecha |
+| T4 | Reducir `CLAUDE.md` a lo general y añadir el índice de reglas | CA3, CA4 | hecha |
+| T5 | Actualizar `ARQUITECTURA.md` (inventario) y añadir la entrada al changelog | CA5 | hecha |
 
 Estados: `pendiente`, `en curso`, `hecha`, `bloqueada` (con motivo).
 

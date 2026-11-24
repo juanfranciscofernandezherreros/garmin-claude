@@ -1,0 +1,13 @@
+---
+paths:
+  - "*.bat"
+---
+
+# Reglas para los lanzadores (.bat)
+
+- Usa rutas relativas al propio fichero con `cd /d "%~dp0"`. Nunca rutas absolutas del equipo.
+- Usa `.venv\Scripts\python.exe` para ejecutar los scripts.
+- `run_sync.bat` **no tiene pausas, ventanas ni comandos interactivos** (`pause`, `start`, `timeout`). Puede que algún día se programe, y entonces no debe quedarse esperando.
+- La salida de consola de `run_sync.bat` va a `sync_output.log`, no a `sync.log`. `sync.log` lo escriben los scripts con `logging`; si los dos escriben en el mismo fichero se produce un `PermissionError`.
+- `Actualizar dashboard.bat` es el que usa el usuario con doble clic: sí puede mostrar mensajes, abrir el navegador y pausarse si hay error.
+- Si cambias el orden o los pasos de un `.bat`, revisa también el skill `actualizar-dashboard` y la sección 9 de `ARQUITECTURA.md`.

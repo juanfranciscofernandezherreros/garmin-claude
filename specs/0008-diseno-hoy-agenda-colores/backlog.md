@@ -2,7 +2,7 @@
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| B1 | Decimales con coma en todo el dashboard («0,0 de 18 km», «10,11 km»): hay 34 `toFixed` que muestran punto | Revisión de diseño de 0008 | media | pendiente |
+| B1 | Decimales con coma en todo el dashboard («0,0 de 18 km», «10,11 km»): hay 34 `toFixed` que muestran punto | Revisión de diseño de 0008 | media | hecho (spec 0009, T5) |
 | B2 | Marcas redondas en el eje de la gráfica de sueño (hoy salen «7 h 52», «5 h 15») | Revisión de diseño de 0008 | baja | pendiente |
 
 ## Estados

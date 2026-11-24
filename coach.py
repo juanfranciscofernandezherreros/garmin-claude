@@ -36,8 +36,13 @@ def _avg(v):
     return sum(v) / len(v) if v else None
 
 
+def _n(x, d=1):
+    """Número con d decimales y coma, para los textos del Resumen (spec 0009)."""
+    return f"{x:.{d}f}".replace(".", ",")
+
+
 def _km(x):
-    return f"{x:.0f}" if x >= 10 else f"{x:.1f}"
+    return f"{x:.0f}" if x >= 10 else f"{_n(x)}"
 
 
 def _race_km(label):
@@ -139,7 +144,7 @@ def coach(rows, det, plan, today=None, lthr=None):
     if sl:
         s_avg, short = sum(sl) / len(sl), len([x for x in sl if x < 6])
         sc = _avg([h["sueno_pts"] for h in H14])
-        txt = (f"{s_avg:.1f} h de media en 2 semanas" + (f" (puntuación {sc:.0f}/100)" if sc else "")
+        txt = (f"{_n(s_avg)} h de media en 2 semanas" + (f" (puntuación {sc:.0f}/100)" if sc else "")
                + (f", {short} noches por debajo de 6 h" if short else ""))
         if s_avg < 6.5:
             watch.append(["😴", "Duermes poco",
@@ -172,7 +177,7 @@ def coach(rows, det, plan, today=None, lthr=None):
         ref = next((v for v in reversed(vo2) if _d(v[0]) <= today - timedelta(days=56)), vo2[0])
         d = vo2[-1][1] - ref[1]
         (good if d >= -0.5 else watch).append(
-            ["🫁", "VO2 máx", f"{vo2[-1][1]:.1f} ({'+' if d >= 0 else '−'}{abs(d):.1f} en 8 semanas)."
+            ["🫁", "VO2 máx", f"{_n(vo2[-1][1])} ({'+' if d >= 0 else '−'}{_n(abs(d))} en 8 semanas)."
              + ("" if d >= -0.5 else " Normal si has bajado volumen; vuelve a subir con la base.")])
     pred = [p for p in (plan.get("pred") or []) if p[3]]
     half = None
@@ -199,7 +204,7 @@ def coach(rows, det, plan, today=None, lthr=None):
             break
         t = act["duration"]
         before = [p for p in (plan.get("pred") or []) if _d(p[0]) < rdd and p[2]]
-        txt = f"{_fmt_t(t)} en {act['distance'] / 1000:.2f} km ({_pace(act.get('averageSpeed'))})"
+        txt = f"{_fmt_t(t)} en {_n(act['distance'] / 1000, 2)} km ({_pace(act.get('averageSpeed'))})"
         if km and abs(km - 10) < 0.6 and before:
             p10 = before[-1][2] * act["distance"] / 10000
             dd = t - p10
@@ -228,12 +233,12 @@ def coach(rows, det, plan, today=None, lthr=None):
         if old and abs(old[1] - w) >= 0.2:
             gap = (_d(ws[-1][0]) - _d(old[0])).days
             when = f"en {round(gap / 7)} semanas" if gap <= 49 else f"desde el {_d(old[0]).strftime('%d/%m')}"
-            trend = f" ({'−' if old[1] > w else '+'}{abs(w - old[1]):.1f} kg {when})"
+            trend = f" ({'−' if old[1] > w else '+'}{_n(abs(w - old[1]))} kg {when})"
         if w >= 70:
-            info.append(["⚖️", "Peso", f"{w:.1f} kg{trend}. Objetivo < 70 kg: faltan {w - 69.9:.1f} kg. "
+            info.append(["⚖️", "Peso", f"{_n(w)} kg{trend}. Objetivo < 70 kg: faltan {_n(w - 69.9)} kg. "
                                       "Déficit moderado los días suaves y comer bien los días de series y tirada larga."])
         else:
-            good.append(["⚖️", "Peso objetivo alcanzado", f"{w:.1f} kg{trend}. Ahora toca mantener."])
+            good.append(["⚖️", "Peso objetivo alcanzado", f"{_n(w)} kg{trend}. Ahora toca mantener."])
 
     # ---------------- próxima carrera ----------------
     nx = next((r for r in plan.get("races", []) if _d(r[0]) > today), None)

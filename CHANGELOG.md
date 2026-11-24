@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Decimales con coma en todo el dashboard (spec 0009)
+- **Qué:** nuevas funciones `fN(v, d)` (decimales fijos con coma) y `fR(v)` (valor ya redondeado, solo cambia el separador) en el JavaScript, y `_n(x, d)` en `coach.py`. Se sustituyen 31 `toFixed` que se mostraban, los valores sin formatear (VO2 máx, peso, W/kg, diferencias, eje de Entrenamientos) y 9 formatos del texto del Resumen. Las 4 coordenadas SVG siguen con `toFixed`.
+- **Por qué:** resuelve 0008/B1. El dashboard en español mostraba «0.0 de 18 km», «TE 3.7», «51.5».
+- **Ficheros:** `build_dashboard.py`, `coach.py`, `ARQUITECTURA.md` (§7.4, §7.6), `.claude/rules/interfaz.md`, `.claude/rules/resumen.md`, `specs/0009-decimales-con-coma/`, backlog de 0008.
+- **Verificación:** escaneo del texto visible (7 pestañas, vistas de la gráfica de Hoy, Agenda con 60 días, detalle de actividad y sesión del plan): de 258 decimales con punto a 0, con la misma secuencia de números en cada vista. Coordenadas SVG con la misma huella. 38 textos emergentes de 14 gráficas sin punto decimal. Resumen idéntico salvo el separador en 5 textos. `comprobar.py dashboard` OK y sin errores de consola.
+- **Backlog:** `0008/B1` → `hecho (spec 0009, T5)`.
+
 ## 2026-11-24 — Diseño: jerarquía de Hoy, Agenda compacta y colores de estado (spec 0008)
 - **Qué:**
   - **Hoy:** la valoración de recuperación pasa justo bajo la sesión del día; en móvil, carrera y semana van en una fila compacta.

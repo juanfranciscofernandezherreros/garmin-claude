@@ -388,6 +388,8 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `pl
 | `steps(p, wk)` | Pasos de la sesión de un día. |
 | `hero()`, `recovery()`, `daily()` | Tarjetas de la pestaña Hoy. |
 | `fH`, `fT`, `fP`, `fD` | Formatos: horas, duración, ritmo y fecha. |
+| `fN(v, d)` | Número con `d` decimales fijos y **coma** (`3,7`, `10,11`), sin separador de miles. Para todo decimal que se muestre (spec 0009). |
+| `fR(v)` | Valor ya redondeado (VO2, peso, diferencias): solo cambia el punto por coma, sin fijar decimales, para que `4` siga siendo `4` y no `4,0`. |
 | `wkOf(s)` | Lunes de la semana de una fecha. |
 
 ### 7.5 Lógica de la Agenda (`agVerdict`)
@@ -433,6 +435,8 @@ Todo color de **estado** usa estas variables (`var(--ok)`…). Para un fondo sua
 - Móvil (≤ 860 px): `"hoy hoy" / "rec rec" / "car sem"`. La valoración se ve sin desplazar la página, y carrera y semana van compactas en una fila.
 
 **Agenda.** Hoy es la primera tarjeta. Los dos días siguientes van debajo, en la franja «Próximos días» (`.agf`, una línea por día que abre su sesión). La recuperación de cada día es una sola línea de texto (`.agr`, separada con «·» por CSS). En móvil, `ui/mobile.css` reduce el relleno y la letra de las tarjetas.
+
+**Decimales (spec 0009).** Todo decimal que se ve lleva coma: en el JavaScript con `fN`/`fR` (§7.4) y en `coach.py` con `_n(x, d)`. La única excepción son las **coordenadas SVG** de `line()` (atributos `d`, `cx`, `cy`), que siguen con `toFixed` porque con coma el dibujo se rompe. Los datos (`PL`, `plan.json`) siguen con punto.
 
 **Pestañas.** Al cambiar de pestaña, la página vuelve arriba de golpe (`behavior:'instant'`), porque el desplazamiento suave no siempre termina mientras se repinta la pestaña.
 

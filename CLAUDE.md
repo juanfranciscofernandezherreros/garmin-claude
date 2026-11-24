@@ -45,6 +45,25 @@ Si el usuario dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinnin
 - Termina el mensaje con la línea `Co-Authored-By` que indique el sistema.
 - Antes de subir, revisa `git status` y añade los ficheros uno a uno. Nunca `git add .` sin mirar la lista.
 
+## Rutina manual
+
+Todo se ejecuta a mano, cuando el usuario lo pide. No hay nada programado que dependa de Claude. Esta tabla dice qué skill encaja en cada momento y qué va después, para que no haya pasos sueltos:
+
+| Momento | Skill | Después |
+|---|---|---|
+| Quiere ver sus datos de hoy o de ayer | `actualizar-dashboard` | `verificar-dashboard` si hubo cambios de interfaz |
+| Falla la sincronización o hay días sin datos | `arreglar-sincronizacion` | `actualizar-dashboard` (solo generación) |
+| Dice qué sesión hace o va a hacer | `cambiar-plan` | `actualizar-dashboard` (solo generación), `verificar-dashboard` |
+| Quiere balance de la semana (normalmente el lunes) | `revision-semanal` | `cambiar-plan` si decide ajustar la semana |
+| Quiere enviar un entrenamiento al reloj | `crear-entrenamiento-garmin` | `cambiar-plan` para que el dashboard lo muestre |
+| Quiere un Resumen más exigente o más suave | `ajustar-resumen` | `actualizar-dashboard` (solo generación), `verificar-dashboard` |
+| Ha cambiado código, plan o interfaz | `documentar-cambios` | — siempre al final |
+
+Reglas de la rutina:
+- Un skill no empieza otro sin decírselo al usuario. Si el paso siguiente es de otro skill, pregunta antes de seguir.
+- Si el usuario pide solo ver el dashboard, no sincronices con Garmin: usa solo la generación.
+- Cualquier cambio que afecte a la ejecución (script, tarea, `.bat`) termina con `documentar-cambios`.
+
 ## Ficheros clave
 
 - `build_dashboard.py`: genera el HTML. Contiene el plan y toda la interfaz.

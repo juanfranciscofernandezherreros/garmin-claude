@@ -44,7 +44,8 @@ python -m venv .venv
 ## Uso diario
 
 - **Doble clic en `Actualizar dashboard.bat`:** sincroniza, descarga los detalles nuevos, regenera el dashboard y lo abre.
-- **Automático:** `run_sync.bat` está pensado para una tarea programada de Windows (por ejemplo, a las 07:00). No abre nada.
+- **Solo generar, sin Garmin:** `python build_dashboard.py` regenera el dashboard con los datos que ya tienes.
+- **`run_sync.bat`:** el mismo proceso, sin ventana ni apertura del navegador. Sirve si algún día quieres programarlo en el Programador de tareas de Windows.
 - **Vista local sin caché:** `python serve.py 8765 .` y abre `http://127.0.0.1:8765/dashboard.html`.
 
 ## Estructura

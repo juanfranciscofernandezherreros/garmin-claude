@@ -10,21 +10,39 @@ Ejemplos reales de cómo crear un entrenamiento en Garmin Connect con la bibliot
 |---|---|---|
 | [create_workout_10x400.py](create_workout_10x400.py) | Calentamiento + grupo de repetición (`create_repeat_group`) + enfriamiento, sin ritmo objetivo. | Series cortas repetidas (10x400, 8x200…). El más sencillo. |
 | [create_workout_300_800.py](create_workout_300_800.py) | Grupo con dos distancias distintas y ritmo objetivo por paso (`pace.zone`). Borra antes una versión anterior. | Series combinadas con ritmos diferentes (300+800, 400+200…). |
-| [create_club_november.py](create_club_november.py) | Función `subir()` que crea, programa y envía varias sesiones en una sola ejecución. | Cargar varias sesiones de golpe (el mes del club). |
+| [create_club_november.py](create_club_november.py) | Varias llamadas a `subir()` en una sola ejecución, con una función `sesion()` que añade calentamiento y enfriamiento. | Cargar varias sesiones de golpe (el mes del club). |
 | [create_club_5x1000_progresivo.py](create_club_5x1000_progresivo.py) | Pasos generados en bucle, con ritmo que baja en cada serie y descripción por paso. | Series progresivas o con ritmos distintos en cada repetición. |
 | [create_zara_race.py](create_zara_race.py) | Un paso por km con ritmo y descripción del tramo, y un último paso abierto hasta pulsar vuelta (`lap.button`). | Planes de carrera km a km. |
 
-## Piezas comunes
+## Módulo común: `garmin_comun.py`
 
-- **Ritmo objetivo:** `PACE = {"workoutTargetTypeId": 6, "workoutTargetTypeKey": "pace.zone", …}` y `pace_to_mps(min, seg, "km")`. `target_value_one` es el ritmo lento y `target_value_two` el rápido.
-- **Pasos:** `create_warmup_step`, `create_distance_interval_step`, `create_recovery_step`, `create_cooldown_step`, `create_repeat_group`.
-- **Subir, programar y enviar:** `api.upload_running_workout(w)`, `api.schedule_workout(wid, "AAAA-MM-DD")`, `api.push_workout_to_device(wid)`.
-- **Tokens:** `ROOT = Path(__file__).resolve().parents[2]` y `ROOT / ".garmin_tokens"`. Los tokens están en la raíz del proyecto.
+Todo lo que no es el entrenamiento en sí está en [garmin_comun.py](garmin_comun.py) (spec 0012). Los scripts lo importan:
+
+```python
+from garmin_comun import proteger, conectar, ritmo, rango, borrar, subir
+
+proteger(__doc__, __file__)   # sin --ejecutar sale con «no se ha tocado Garmin»
+api = conectar()              # login con los tokens de la raíz (ROOT / ".garmin_tokens")
+borrar(api, [ID])             # opcional: sustituir un entrenamiento existente
+subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion_en_segundos)  # sube, programa y envía al reloj
+```
+
+| Pieza | Qué hace |
+|---|---|
+| `proteger(doc, fichero)` | Sale sin tocar Garmin salvo que se lance con `--ejecutar`. Va siempre antes de `conectar()`. |
+| `conectar()` | Crea el cliente de Garmin con la sesión de `.garmin_tokens` (la crea `garmin_login.py`). |
+| `ritmo((m, s), (m, s))` | Ritmo objetivo entre un ritmo lento y uno rápido, por km. |
+| `rango(m, s, d=5)` | Ritmo objetivo centrado en `m:s` /km, ±`d` segundos. |
+| `borrar(api, ids)` | Borra entrenamientos por id; si uno falla, avisa y sigue. |
+| `subir(api, nombre, fecha, pasos, duracion)` | Crea el entrenamiento de carrera, lo sube, lo programa y lo envía. Devuelve el id. |
+| `PACE`, `RUN`, `ROOT` | Tipo de objetivo «ritmo», deporte «carrera» y raíz del proyecto. |
+
+Los **pasos** se siguen creando con la biblioteca: `create_warmup_step`, `create_distance_interval_step`, `create_recovery_step`, `create_cooldown_step`, `create_repeat_group` (de `garminconnect.workout`), con `**ritmo(...)` o `**rango(...)` para el objetivo.
 
 ## Cómo crear un entrenamiento nuevo
 
 1. Copia el script de la tabla que más se parezca a lo que quieres, con un nombre nuevo en esta carpeta.
-2. Cambia el nombre del entrenamiento, la fecha, los pasos y los ritmos.
+2. Cambia el nombre del entrenamiento, la fecha, los pasos y los ritmos. Deja el import de `garmin_comun` y la llamada a `proteger()` antes de `conectar()`.
 3. Borra los IDs `ANTERIOR`/`ANTERIORES` salvo que de verdad quieras sustituir un entrenamiento existente, y en ese caso pon su ID real.
 4. Ejecútalo sin opciones para comprobar que no tiene errores: debe salir con «no se ha tocado Garmin».
 5. Cuando estés seguro, ejecútalo con `--ejecutar`:

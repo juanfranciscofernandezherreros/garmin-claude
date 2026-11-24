@@ -88,14 +88,15 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
 Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y los envían al reloj. Están versionados y se usan como **plantilla** para sesiones nuevas (spec 0002). Su [README](scripts/entrenamientos/README.md) explica el patrón de cada uno.
 
 - **Protección:** ninguno toca Garmin salvo que se ejecute con `--ejecutar`. Sin esa opción, muestra su descripción y sale.
-- **Tokens:** usan `ROOT = Path(__file__).resolve().parents[2]`, la raíz del proyecto.
+- **Módulo común:** `garmin_comun.py` (spec 0012) tiene lo que todos repetían: `proteger(doc, fichero)` (la protección `--ejecutar`), `conectar()` (login con `ROOT / ".garmin_tokens"`, con `ROOT = Path(__file__).resolve().parents[2]`), `PACE`, `RUN`, `ritmo(lento, rapido)` y `rango(m, s, d=5)` (ritmo objetivo), `borrar(api, ids)` y `subir(api, nombre, fecha, pasos, duracion)` (crea, sube, programa y envía al reloj). Los scripts lo importan con `from garmin_comun import …`; funciona porque Python añade la carpeta del script a la ruta de búsqueda. Un script nuevo solo describe el entrenamiento.
 - **Fechas e IDs:** son de entrenamientos pasados. Los IDs que borran están marcados como `OBSOLETO`.
 
 | Fichero | Patrón | Ejemplo original |
 |---|---|---|
+| `garmin_comun.py` | Módulo común, no es un entrenamiento. | — |
 | `create_workout_10x400.py` | Grupo de repetición sin ritmo objetivo. | «10x400 m» (30/11). |
 | `create_workout_300_800.py` | Dos distancias con ritmo objetivo por paso; borra una versión anterior. | «4x(300+800) suave» (18/11). |
-| `create_club_november.py` | Varias sesiones en una ejecución con `subir()`. | 5x(300+500) (18/11) y 5x1000 (25/11). |
+| `create_club_november.py` | Varias sesiones en una ejecución, con una función `sesion()` que pone calentamiento y enfriamiento. | 5x(300+500) (18/11) y 5x1000 (25/11). |
 | `create_club_5x1000_progresivo.py` | Pasos en bucle con ritmo que baja serie a serie. | 5x1000 de 6:00 a 5:20 /km (25/11). |
 | `create_zara_race.py` | Un paso por km con descripción y final abierto (`lap.button`). | Zara 10K km a km (22/11). |
 
@@ -526,4 +527,4 @@ O, en la práctica, doble clic en **Actualizar dashboard.bat**.
 - Si se añade un fichero al proyecto, añadirlo al inventario de §2.
 - Si es un `.py` o un `.bat` en la raíz, añadirlo también a `paths:` de su regla (`python.md` o `lanzadores.md`). Las reglas listan los ficheros por nombre para no aplicarse a `.venv` (spec 0011); un fichero nuevo sin añadir se quedaría sin su regla.
 - Revisar las fechas de `plan.json → dias` cada semana.
-- Si se añade un script a `scripts/entrenamientos/`, añadirlo a su README y a la tabla de §2.2.
+- Si se añade un script a `scripts/entrenamientos/`, añadirlo a su README y a la tabla de §2.2. Debe usar `garmin_comun.py`; si cambia una pieza común (ruta de los tokens, formato del ritmo), se cambia solo en ese módulo.

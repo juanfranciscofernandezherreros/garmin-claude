@@ -15,6 +15,14 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Módulo común para los scripts de entrenamientos (spec 0012)
+- **Qué:** nuevo `scripts/entrenamientos/garmin_comun.py` con `proteger`, `conectar`, `PACE`, `RUN`, `ritmo`, `rango`, `borrar` y `subir`. Los 5 scripts de entrenamientos lo usan y ya no repiten la protección `--ejecutar`, el login, las constantes ni las funciones de ritmo (antes con tres nombres: `rango`, `t` y `target`). README de la carpeta, skill `crear-entrenamiento-garmin` y regla `python.md`: un script nuevo usa el módulo.
+- **Por qué:** resuelve 0002/B2. Cada script copiaba unas 15 líneas iguales; un cambio en la ruta de los tokens o en el formato del ritmo había que hacerlo en cinco sitios.
+- **Ficheros:** `scripts/entrenamientos/` (módulo nuevo, los 5 scripts y README), `.claude/skills/crear-entrenamiento-garmin/SKILL.md`, `.claude/rules/python.md`, `ARQUITECTURA.md` (§2.2, §12), `specs/0012-modulo-comun-entrenamientos/`, backlog de 0002.
+- **Verificación:** arnés fuera del repositorio que bloquea la red y sustituye `garminconnect.Garmin` por un falso que anota las llamadas. Los 5 scripts, ejecutados con `--ejecutar` dentro del arnés, hacen las mismas llamadas con los mismos datos antes y después (huella SHA-256 del JSON de borrados, entrenamientos subidos, fechas y envíos: 5 de 5 iguales). Comprobado que el arnés bloquea una conexión real. Sin `--ejecutar`, los 5 salen con «no se ha tocado Garmin». Ninguna llamada llegó a Garmin.
+- **Cambio de comportamiento menor:** los borrados de `create_workout_300_800.py` y `create_club_november.py` ahora avisan y siguen si fallan, como ya hacían los otros dos. Algunos mensajes de consola cambian de texto.
+- **Backlog:** `0002/B2` → `hecho (spec 0012, T4)`. Nuevo: `0012/B1` (llevar el arnés al repositorio como comprobación).
+
 ## 2026-11-24 — Reglas de Python y lanzadores sin los ficheros de `.venv` (spec 0011)
 - **Qué:** `python.md` pasa de `**/*.py` a los 9 `.py` de la raíz por nombre más `scripts/**/*.py`. `lanzadores.md` pasa de `*.bat` a los 2 `.bat` por nombre. Nota de mantenimiento en las reglas y en `ARQUITECTURA.md` §12: un `.py` o `.bat` nuevo en la raíz se añade a su regla.
 - **Por qué:** resuelve 0001/B3. `**/*.py` se aplicaba a 769 ficheros de `.venv`, y `*.bat` a `activate.bat` y `deactivate.bat` (esto último descubierto al preparar la spec). Acortar a `*.py` no bastaba, porque la herramienta de búsqueda aplica ese patrón también a subcarpetas.

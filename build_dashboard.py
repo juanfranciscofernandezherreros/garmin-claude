@@ -339,11 +339,14 @@ const cutoff=()=>st.range?iso(new Date(Date.now()-st.range*864e5)):'';
 const filt=()=>D.filter(r=>(st.type==='all'||r.type===st.type)&&r.startTimeLocal.slice(0,10)>=cutoff());
 
 /* ---------- gráficos ---------- */
-function bars(el,data,{fmt=v=>v,color='var(--ac)',h=190,colors}={}){
+// paso: lista de pasos posibles para el eje (p. ej. [1,2,3] horas); el eje sube al múltiplo siguiente con ≤ 4 intervalos (spec 0017)
+function bars(el,data,{fmt=v=>v,color='var(--ac)',h=190,colors,paso,tfmt}={}){
  const W=640,p=30,n=data.length;if(!n){el.innerHTML='<div class="empty">Sin datos</div>';return}
- const mx=Math.max(1e-9,...data.map(d=>d[1])),bw=(W-p)/n,ch=h-p-8;
+ let mx=Math.max(1e-9,...data.map(d=>d[1])),nt=3;
+ if(paso){const s=paso.find(s=>Math.ceil(mx/s)<=4)||paso.at(-1);nt=Math.max(1,Math.ceil(mx/s));mx=nt*s}
+ const bw=(W-p)/n,ch=h-p-8,tf=tfmt||fmt;
  let s=`<svg viewBox="0 0 ${W} ${h}">`;
- for(let i=0;i<=3;i++){const y=8+ch*(1-i/3);s+=`<line x1="${p}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${p-4}" y="${y+3}" text-anchor="end">${fmt(mx*i/3)}</text>`}
+ for(let i=0;i<=nt;i++){const y=8+ch*(1-i/nt);s+=`<line x1="${p}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${p-4}" y="${y+3}" text-anchor="end">${tf(mx*i/nt)}</text>`}
  data.forEach((d,i)=>{const bh=ch*d[1]/mx,x=p+i*bw;
   s+=`<rect data-i="${i}" x="${x+bw*.12}" y="${8+ch-bh}" width="${bw*.76}" height="${Math.max(bh,0)}" rx="${Math.min(3,bw/4)}" fill="${colors?colors[i]:color}"/>`;
   if(n<=14||i%Math.ceil(n/10)==0)s+=`<text x="${x+bw/2}" y="${h-10}" text-anchor="middle">${d[2]||d[0]}</text>`});
@@ -493,7 +496,7 @@ function recovery(){
 function recCharts(){
  const H=(PL.health||[]).slice(-30);if(!H.length||!$('#h1'))return;
  const sc=s=>s==null?'var(--neutral)':s>=80?'var(--ok)':s>=60?'var(--warn)':'var(--bad)';
- bars($('#h1'),H.map(r=>[r.fecha,r.sueno_h||0,r.fecha.slice(8)+'/'+r.fecha.slice(5,7),fdS(r.fecha)+(r.sueno_h==null?' · sin datos':` · puntuación ${r.sueno_pts??'–'}`)]),{fmt:v=>fH(v),colors:H.map(r=>sc(r.sueno_pts)),h:170});
+ bars($('#h1'),H.map(r=>[r.fecha,r.sueno_h||0,r.fecha.slice(8)+'/'+r.fecha.slice(5,7),fdS(r.fecha)+(r.sueno_h==null?' · sin datos':` · puntuación ${r.sueno_pts??'–'}`)]),{fmt:v=>fH(v),colors:H.map(r=>sc(r.sueno_pts)),h:170,paso:[1,2,3],tfmt:v=>Math.round(v)+' h'});
  const el=$('#h2');line(el,H.map(r=>+new Date(r.fecha+'T00:00')),[{y:H.map(r=>r.vfc),color:'#0ea5e9',fmt:v=>Math.round(v)+' ms',label:'VFC'},{y:H.map(r=>r.fc_reposo),color:'#ef4444',fmt:v=>Math.round(v)+' ppm',label:'FC reposo'}],
   {W:Math.max(300,el.clientWidth||640),h:170,xfmt:v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'}),dots:true})}
 function renderHoy(){const R=recovery();$('#hoy').innerHTML=hero(R.ver)+R.rest+daily();dailyChart();recCharts()}

@@ -383,7 +383,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `pl
 
 ### 7.3 Componentes reutilizables
 
-- **`bars(el, data, opts)`**: gráfico de barras en SVG. Las barras tienen tooltip.
+- **`bars(el, data, opts)`**: gráfico de barras en SVG. Las barras tienen tooltip. `ui/mobile.js` la sustituye por su propia versión al ancho real: **un cambio de `bars()` hay que hacerlo en las dos**. Opciones `paso` (lista de pasos posibles del eje, p. ej. `[1,2,3]`: el eje sube al múltiplo siguiente con ≤ 4 intervalos y las marcas quedan redondas) y `tfmt` (texto de las marcas); la gráfica de sueño las usa para marcar horas enteras (spec 0017). Sin `paso`, 4 marcas en 0, ⅓, ⅔ y el máximo.
 - **`line(el, xs, series, opts)`**: gráfico de líneas en SVG, con cursor y tooltip. Cada serie tiene su escala.
 - **`openAct(id)`**: cajón lateral con el detalle de una actividad (vueltas, zonas, series, clima).
 - **`openSession(fecha)`**: cajón lateral con el plan del día.
@@ -459,7 +459,7 @@ Todo color de **estado** usa estas variables (`var(--ok)`…). Para un fondo sua
 
 - **Barra inferior:** se crea a partir de los botones de `#tabs`. Cada botón tiene un icono SVG (`ICONS`) y un texto corto (`SHORT`). Pulsar la pestaña activa sube al principio.
 - **Tablas:** `wrapTables()` las envuelve para que se desplacen en horizontal.
-- **Gráficos:** `chartW()` y `bars`/`line` usan el ancho real del contenedor.
+- **Gráficos:** `chartW()` y `bars`/`line` usan el ancho real del contenedor. Sustituyen a las del dashboard, así que admiten las mismas opciones (`paso` y `tfmt` en `bars`, spec 0017).
 - **Calendario:** `fixCalendar()`.
 - **Cajón:** `drawerOpen()` y `endTouch()` gestionan el gesto de cerrar.
 - **Tema:** `syncThemeColor()` actualiza el color de la barra del navegador.

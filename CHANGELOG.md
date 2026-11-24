@@ -15,6 +15,15 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Marcas redondas en el eje de la gráfica de sueño (spec 0017)
+- **Qué:** `bars()` admite `paso` y `tfmt`. La gráfica de sueño marca horas enteras (por ejemplo «0 h · 2 h · 4 h · 6 h · 8 h») en vez de «2 h 37 · 5 h 15 · 7 h 52», y las barras se escalan a ese eje.
+- **Por qué:** resuelve 0008/B2.
+- **Ficheros:** `build_dashboard.py`, `ui/mobile.js`, `ARQUITECTURA.md` (§7, §8), `specs/0017-eje-grafica-sueno/`, backlog de 0008.
+- **Verificación:** marcas enteras y el eje cubre la barra más alta; huellas iguales en las otras 6 pestañas; `comprobar.py navegador` en OK.
+- **Durante el cambio:** el primer intento no cambiaba nada en pantalla, porque `ui/mobile.js` sustituye `bars()` por su propia versión. Se cambió en las dos y se anotó en `ARQUITECTURA.md`.
+- **Aprobación:** el usuario aprobó de antemano todas las specs del backlog pendiente.
+- **Backlog:** `0008/B2` → `hecho (spec 0017, T2)`.
+
 ## 2026-11-24 — Comprobación automática en un navegador sin ventana (spec 0016)
 - **Qué:** nuevo modo `comprobar.py navegador` y script `comprobar_navegador.js`. Abre `dashboard.html` en Edge o Chrome sin ventana, en escritorio y en móvil, pulsa cada pestaña y abre la ficha de hoy. Da error con excepciones o `console.error`, pestañas vacías, `undefined`/`NaN`/`[object Object]` en pantalla, scroll horizontal en móvil o una ficha sin «Qué hacer». `build_dashboard.py` lo ejecuta al terminar, después de `comprobar.py dashboard`. Sin Edge/Chrome o sin Node, avisa y sigue.
 - **Por qué:** resuelve 0005/B1. Los fallos que solo aparecen al ejecutar la página se comprobaban a mano.

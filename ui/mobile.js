@@ -93,15 +93,20 @@
     var n = data.length;
     if (!n) { el.innerHTML = '<div class="empty">Sin datos</div>'; return; }
     var W = chartW(el), h = Math.max(150, Math.min(o.h || 190, 200));
-    var mx = Math.max.apply(null, [1e-9].concat(data.map(function (d) { return d[1]; })));
-    var ticks = [0, 1, 2, 3].map(function (i) { return fmt(mx * i / 3); });
+    var mx = Math.max.apply(null, [1e-9].concat(data.map(function (d) { return d[1]; }))), nt = 3, tf = o.tfmt || fmt;
+    // o.paso: pasos posibles del eje (p. ej. [1, 2, 3] horas); sube al múltiplo siguiente con ≤ 4 intervalos (spec 0017)
+    if (o.paso) {
+      var st = o.paso.filter(function (s) { return Math.ceil(mx / s) <= 4; })[0] || o.paso[o.paso.length - 1];
+      nt = Math.max(1, Math.ceil(mx / st)); mx = nt * st;
+    }
+    var ticks = []; for (var k = 0; k <= nt; k++) ticks.push(tf(mx * k / nt));
     // Etiquetas del eje Y sin unidades largas para ganar espacio ("16.221 pasos" -> "16.221")
     var yl = ticks.map(function (t) { return String(t).replace(/\s*(pasos|kcal)$/, ""); });
     var p = Math.max(26, Math.max.apply(null, yl.map(function (t) { return t.length; })) * 6.2 + 8);
     var top = 10, bottom = 22, ch = h - top - bottom, bw = (W - p) / n;
     var s = '<svg class="chx" viewBox="0 0 ' + W + " " + h + '" width="' + W + '" height="' + h + '">';
-    for (var i = 0; i <= 3; i++) {
-      var y = top + ch * (1 - i / 3);
+    for (var i = 0; i <= nt; i++) {
+      var y = top + ch * (1 - i / nt);
       s += '<line x1="' + p + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="var(--bd)"' + (i ? ' stroke-dasharray="3 3"' : "") + "/>" +
         '<text x="' + (p - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + esc(yl[i]) + "</text>";
     }

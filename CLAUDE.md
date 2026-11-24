@@ -45,6 +45,17 @@ Si el usuario dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinnin
 - Termina el mensaje con la línea `Co-Authored-By` que indique el sistema.
 - Antes de subir, revisa `git status` y añade los ficheros uno a uno. Nunca `git add .` sin mirar la lista.
 
+## Cambios: SDD y registro obligatorio
+
+Todo cambio del proyecto (código, plan, interfaz, documentación o configuración) sigue el proceso de [specs/README.md](specs/README.md):
+
+1. **Spec primero:** `specs/NNNN-nombre.md` a partir de `specs/_plantilla.md`, con criterios de aceptación comprobables.
+2. **Aprobación del usuario.** Sin su sí, no se implementa. Si durante el trabajo aparece algo nuevo, se vuelve a la spec.
+3. **Implementación y verificación** de cada criterio.
+4. **Registro:** entrada en `CHANGELOG.md` y actualización de `ARQUITECTURA.md` (y del README si cambia el uso).
+
+El skill `cambio-sdd` lleva el proceso paso a paso. Las únicas excepciones son las erratas de una línea y los cambios de plan dictados en el chat (cubiertos por `cambiar-plan`); aun así se registran con «sin spec».
+
 ## Rutina manual
 
 Todo se ejecuta a mano, cuando el usuario lo pide. No hay nada programado que dependa de Claude. Esta tabla dice qué skill encaja en cada momento y qué va después, para que no haya pasos sueltos:

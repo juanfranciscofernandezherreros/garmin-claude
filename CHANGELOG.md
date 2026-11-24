@@ -1,0 +1,75 @@
+# Registro de cambios
+
+Cada cambio se anota aquí con su spec (si la tiene), los ficheros que toca y la verificación hecha. Las entradas más recientes van primero.
+
+Formato de cada entrada:
+
+```
+## AAAA-MM-DD — Título (spec NNNN o «sin spec»)
+- **Qué:** …
+- **Por qué:** …
+- **Ficheros:** …
+- **Verificación:** …
+- **Commit:** …
+```
+
+---
+
+## 2026-11-24 — Todo el proceso manual: se elimina la tarea programada (sin spec, anterior al SDD)
+- **Qué:** se elimina la tarea `GarminDailySync` (07:00). Se quitan las referencias en documentación, skills y en un texto del pie del dashboard.
+- **Por qué:** el usuario quiere ejecutar todo a mano.
+- **Ficheros:** `ARQUITECTURA.md`, `CLAUDE.md`, `README.md`, `run_sync.bat`, `Actualizar dashboard.bat`, `build_dashboard.py`, skills `arreglar-sincronizacion` y `documentar-cambios`.
+- **Verificación:** la tarea ya no aparece en el Programador de tareas; búsqueda de referencias sin resultados.
+- **Commit:** `7df3690`, `1933a93`.
+
+## 2026-11-24 — Rutina manual y orden de los skills (sin spec)
+- **Qué:** tabla de rutina en `CLAUDE.md` (qué skill usar en cada momento y qué va después). README describe el uso manual.
+- **Por qué:** que las skills tengan sentido en un flujo sin automatizar.
+- **Ficheros:** `CLAUDE.md`, `README.md`.
+- **Verificación:** revisión de texto.
+- **Commit:** `6cc429b`.
+
+## 2026-11-24 — Cuatro skills nuevos (sin spec)
+- **Qué:** `revision-semanal`, `arreglar-sincronizacion`, `crear-entrenamiento-garmin` (con confirmación previa) y `ajustar-resumen`.
+- **Por qué:** faltaban procedimientos para las tareas habituales.
+- **Ficheros:** `.claude/skills/*/SKILL.md`, `ARQUITECTURA.md` (inventario).
+- **Verificación:** nombre y enlaces comprobados. Pendiente de probar en una sesión nueva.
+- **Commit:** `f1b8a93`.
+
+## 2026-11-24 — Configuración para Claude (sin spec)
+- **Qué:** `CLAUDE.md` con reglas del proyecto y cuatro skills: `actualizar-dashboard`, `cambiar-plan`, `verificar-dashboard`, `documentar-cambios`. `.gitignore` deja subir `.claude/` salvo la configuración local.
+- **Por qué:** dejar el proyecto listo para trabajar con Claude.
+- **Ficheros:** `CLAUDE.md`, `.claude/skills/`, `.gitignore`, `ARQUITECTURA.md`.
+- **Verificación:** enlaces entre skills comprobados.
+- **Commit:** `4f10f08`.
+
+## 2026-11-24 — README (sin spec)
+- **Qué:** README con instalación, primer uso, uso diario, estructura y privacidad.
+- **Ficheros:** `README.md`.
+- **Commit:** `d9914a0`.
+
+## 2026-11-24 — Repositorio en GitHub (sin spec)
+- **Qué:** repositorio inicial con solo el código. Visibilidad cambiada de pública a privada. Datos, tokens, dashboard generado y logs excluidos.
+- **Ficheros:** `.gitignore` y todo el código fuente.
+- **Commit:** `5359bc2`.
+
+## 2026-11-24 — Documentación completa (sin spec)
+- **Qué:** `ARQUITECTURA.md` con el mapa completo del proyecto: datos, generación, motor del Resumen, plan, front-end, lanzadores y puntos frágiles.
+- **Ficheros:** `ARQUITECTURA.md`.
+
+## 2026-11-24 — Agenda y resumen diario (sin spec)
+- **Qué:** nueva pestaña Agenda con una tarjeta por día: plan, actividades, recuperación, valoración y resumen escrito con consejo para el día siguiente. Entrada en la barra móvil.
+- **Por qué:** el usuario quería ver cada día con su resumen.
+- **Ficheros:** `build_dashboard.py`, `ui/mobile.js`.
+- **Verificación:** navegador en escritorio y móvil, sin errores de consola tras corregir un identificador duplicado.
+
+## 2026-11-24 — Lanzador con doble clic (sin spec)
+- **Qué:** `Actualizar dashboard.bat` ejecuta sincronización, detalles y generación, y abre el dashboard.
+- **Por qué:** actualizar todo con un clic.
+- **Ficheros:** `Actualizar dashboard.bat`, `run_sync.bat`.
+- **Verificación:** ejecutado con éxito.
+
+## 2026-11-24 — Corrección del registro de logs (sin spec)
+- **Qué:** la salida de consola de `run_sync.bat` va a `sync_output.log` en lugar de `sync.log`, para evitar un `PermissionError`.
+- **Ficheros:** `run_sync.bat`.
+- **Verificación:** ejecución de prueba sin error.

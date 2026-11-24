@@ -128,6 +128,9 @@ Estos scripts **crean o modifican entrenamientos y zapatillas en Garmin Connect*
 | `.claude/skills/arreglar-sincronizacion/` | Skill: diagnóstico y arreglo de la sincronización y de los lanzadores. |
 | `.claude/skills/crear-entrenamiento-garmin/` | Skill: crear y enviar un entrenamiento al reloj, con confirmación previa. |
 | `.claude/skills/ajustar-resumen/` | Skill: cambiar umbrales y textos de `coach.py` y comprobar su efecto. |
+| `.claude/skills/cambio-sdd/` | Skill: proceso SDD completo (spec, aprobación, implementación, verificación y registro). |
+| `specs/` | Especificaciones de cada cambio (`NNNN-nombre.md`), plantilla y proceso en `specs/README.md`. |
+| `CHANGELOG.md` | Registro de todos los cambios, con spec, ficheros, verificación y commit. |
 | `.claude/launch.json` | Configuración de previsualización (ver arriba). |
 | `.venv/` | Entorno virtual de Python. Python 3.14. |
 | `sync.log` | Registro de `garmin_sync.py`, `garmin_details.py` y `build_dashboard.py`. |

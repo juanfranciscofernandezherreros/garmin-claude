@@ -1,0 +1,45 @@
+# NNNN — Título corto del cambio
+
+- **Estado:** borrador
+- **Fecha:** AAAA-MM-DD
+- **Tipo:** funcionalidad | corrección | refactor | documentación | datos
+- **Afecta a:** ficheros o pantallas concretas
+
+## Problema o necesidad
+
+Qué no funciona o qué falta, y por qué importa. Una o dos frases.
+
+## Objetivo
+
+Qué debe ocurrir al terminar, en lenguaje de usuario.
+
+## Alcance
+
+**Incluye:**
+- …
+
+**No incluye:**
+- …
+
+## Criterios de aceptación
+
+Cada criterio debe poder comprobarse. Marca el resultado al verificar.
+
+- [ ] CA1 — …
+- [ ] CA2 — …
+
+## Diseño
+
+Cómo se resuelve, en pocas líneas. Ficheros y funciones que cambian. Decisiones y alternativas descartadas.
+
+## Riesgos y datos sensibles
+
+Qué puede romperse (índices posicionales, fechas fijas, datos de salud) y cómo se evita.
+
+## Verificación
+
+Cómo se comprueba cada criterio: comando, pestaña del dashboard, skill a usar.
+
+## Registro de cambios de la spec
+
+- AAAA-MM-DD — creada.

@@ -10,11 +10,11 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 |---|---|---|
 | [privacidad.md](.claude/rules/privacidad.md) | siempre | Datos de salud, credenciales, repositorio privado. |
 | [sdd.md](.claude/rules/sdd.md) | siempre | Proceso de spec, aprobación, backlog, tareas y registro. |
-| [python.md](.claude/rules/python.md) | `**/*.py` | `.venv`, UTF-8, escrituras en Garmin, pausas de la API. |
+| [python.md](.claude/rules/python.md) | los `.py` de la raíz (por nombre) y `scripts/**/*.py` | `.venv`, UTF-8, escrituras en Garmin, pausas de la API. |
 | [plan.md](.claude/rules/plan.md) | `plan.json`, `build_dashboard.py` | Formato de `plan.json`, cambios del plan, fechas, índices posicionales. |
 | [interfaz.md](.claude/rules/interfaz.md) | `ui/**`, `build_dashboard.py` | Español, sin recursos externos, móvil y tema. |
 | [resumen.md](.claude/rules/resumen.md) | `coach.py` | Textos del entrenador y umbrales. |
-| [lanzadores.md](.claude/rules/lanzadores.md) | `*.bat` | Rutas, pausas y logs de los lanzadores. |
+| [lanzadores.md](.claude/rules/lanzadores.md) | `run_sync.bat`, `Actualizar dashboard.bat` | Rutas, pausas y logs de los lanzadores. |
 
 ## Idioma
 

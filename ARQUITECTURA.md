@@ -142,7 +142,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `.claude/skills/crear-entrenamiento-garmin/` | Skill: crear y enviar un entrenamiento al reloj, con confirmación previa. |
 | `.claude/skills/ajustar-resumen/` | Skill: cambiar umbrales y textos de `coach.py` y comprobar su efecto. |
 | `.claude/skills/cambio-sdd/` | Skill: proceso SDD completo (spec, aprobación, implementación, verificación y registro). |
-| `.claude/rules/` | Reglas por tema del proyecto: `privacidad.md` y `sdd.md` (siempre), `python.md` (`*.py`), `plan.md` (`build_dashboard.py`), `interfaz.md` (`ui/**`, `build_dashboard.py`), `resumen.md` (`coach.py`), `lanzadores.md` (`*.bat`). Ver spec 0001. |
+| `.claude/rules/` | Reglas por tema del proyecto: `privacidad.md` y `sdd.md` (siempre), `python.md` (los `.py` de la raíz por nombre y `scripts/**/*.py`), `plan.md` (`build_dashboard.py`), `interfaz.md` (`ui/**`, `build_dashboard.py`), `resumen.md` (`coach.py`), `lanzadores.md` (los dos `.bat` por nombre). Ver spec 0001. |
 | `specs/` | Una carpeta por cambio (`NNNN-nombre/`) con `spec.md` (SDD), `backlog.md` (con el estado de cada ítem) y `tareas.md` (con el ítem de backlog que resuelve cada tarea). No hay backlog global. Plantilla en `specs/_plantilla/` y proceso en `specs/README.md`. |
 | `CHANGELOG.md` | Registro de todos los cambios, con spec, ficheros, verificación y commit. |
 | `.claude/launch.json` | Configuración de previsualización (ver arriba). |
@@ -524,5 +524,6 @@ O, en la práctica, doble clic en **Actualizar dashboard.bat**.
 - Cada cambio de código, plan o regla del entrenador se refleja aquí en la misma sesión.
 - Si se añade una pestaña, un campo a `PL` o una tarea programada, actualizar las secciones 2, 4, 6 o 7 según corresponda.
 - Si se añade un fichero al proyecto, añadirlo al inventario de §2.
+- Si es un `.py` o un `.bat` en la raíz, añadirlo también a `paths:` de su regla (`python.md` o `lanzadores.md`). Las reglas listan los ficheros por nombre para no aplicarse a `.venv` (spec 0011); un fichero nuevo sin añadir se quedaría sin su regla.
 - Revisar las fechas de `plan.json → dias` cada semana.
 - Si se añade un script a `scripts/entrenamientos/`, añadirlo a su README y a la tabla de §2.2.

@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Reglas de Python y lanzadores sin los ficheros de `.venv` (spec 0011)
+- **Qué:** `python.md` pasa de `**/*.py` a los 9 `.py` de la raíz por nombre más `scripts/**/*.py`. `lanzadores.md` pasa de `*.bat` a los 2 `.bat` por nombre. Nota de mantenimiento en las reglas y en `ARQUITECTURA.md` §12: un `.py` o `.bat` nuevo en la raíz se añade a su regla.
+- **Por qué:** resuelve 0001/B3. `**/*.py` se aplicaba a 769 ficheros de `.venv`, y `*.bat` a `activate.bat` y `deactivate.bat` (esto último descubierto al preparar la spec). Acortar a `*.py` no bastaba, porque la herramienta de búsqueda aplica ese patrón también a subcarpetas.
+- **Ficheros:** `.claude/rules/python.md`, `.claude/rules/lanzadores.md`, `CLAUDE.md`, `ARQUITECTURA.md`, `specs/0011-reglas-sin-venv/`, backlog de 0001.
+- **Verificación:** con la herramienta de búsqueda, los patrones nuevos coinciden con los 14 `.py` y los 2 `.bat` del proyecto y con ninguno de `.venv` (antes, 783 y 4). Ningún nombre listado existe dentro de `.venv`. El emparejador interno de Claude Code no se puede probar directamente; los nombres exactos no dependen de él.
+- **Backlog:** `0001/B3` → `hecho (spec 0011, T3)`. Nuevo: `0011/B1` (comprobar automáticamente que cada fichero del proyecto está cubierto por su regla).
+
 ## 2026-11-24 — Validación del formato de `plan.json` (spec 0010)
 - **Qué:** nuevo modo `comprobar.py plan`. Valida carreras, semanas, detalle y días: fechas válidas, lunes que caen en lunes y consecutivos, semanas numeradas sin huecos, tipos de día (leídos del mapa `COL` del código), `km` numérico, `w` de una semana existente, pasos `[texto, texto]` y variantes `fv` conocidas. Un campo desconocido o una fecha fuera del plan dan aviso sin parar. `build_dashboard.py` lo ejecuta justo después de cargar el plan y se para si hay errores.
 - **Por qué:** resuelve 0006/B2. Una errata en `plan.json` hacía desaparecer una sesión del calendario sin ningún aviso.

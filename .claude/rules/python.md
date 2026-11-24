@@ -1,7 +1,18 @@
 ---
 paths:
-  - "**/*.py"
+  - "assign_novablast.py"
+  - "backfill_stats.py"
+  - "build_dashboard.py"
+  - "coach.py"
+  - "comprobar.py"
+  - "garmin_details.py"
+  - "garmin_login.py"
+  - "garmin_sync.py"
+  - "serve.py"
+  - "scripts/**/*.py"
 ---
+
+<!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->
 
 # Reglas para Python
 

@@ -1,7 +1,10 @@
 ---
 paths:
-  - "*.bat"
+  - "run_sync.bat"
+  - "Actualizar dashboard.bat"
 ---
+
+<!-- Ficheros por nombre para no coger activate.bat ni deactivate.bat de .venv (spec 0011). Un .bat nuevo se añade aquí. -->
 
 # Reglas para los lanzadores (.bat)
 

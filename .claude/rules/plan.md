@@ -41,7 +41,7 @@ Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no 
 - `PL.health` y `PL.stats` son objetos con nombre (`h.bb_despertar`, `s.kcal`; spec 0007). No vuelvas a leerlos por posición. Los nombres están en `ARQUITECTURA.md` §4.1.
 - `semanas` y `carreras` son objetos con nombre (spec 0014): en el JS `w.lunes`, `r.fecha`; en `coach.py` `w["km"]`, `r["nombre"]`. No vuelvas a escribirlas como listas: `comprobar.py plan` lo rechaza. Si añades un campo, añádelo también a `comprobar.py` (si no, da aviso de campo desconocido) y a `ARQUITECTURA.md` §4.1.
 - Ojo con desestructurar un objeto como si fuera una lista: en Python, `a, b = semana` coge los **nombres** de los campos sin dar error. Usa siempre la clave.
-- Siguen por posición `PL.pred`, `PL.lt`, `PL.vo2` y `weight.series` (backlog 0007/B2).
+- `PL.lt`, `PL.vo2`, `PL.pred` y `PL.weight.series` también son objetos (spec 0015). Ya no queda ningún dato de `PL` leído por posición: un dato nuevo se añade con nombres.
 
 ## Fechas fijas
 

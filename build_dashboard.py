@@ -114,18 +114,20 @@ mf = ROOT / "data/weight/manual.json"
 if mf.exists():
     man = {d: float(w) for d, w in json.loads(mf.read_text(encoding="utf-8")).get("series", [])}
     WEIGHT["series"] = sorted([[d, w] for d, w in WEIGHT["series"] if d not in man] + [[d, w] for d, w in man.items()])
+# Al dashboard llegan como objetos {fecha, kg} (spec 0015); arriba se ordenan como pares
+WEIGHT["series"] = [{"fecha": d, "kg": w} for d, w in WEIGHT["series"]]
 PLAN["weight"] = WEIGHT
 
-# Umbral de lactato: [fecha, velocidad m/s, FC, potencia W]. Garmin guarda la velocidad en décimas de m/s
+# Umbral de lactato: {fecha, velocidad (m/s), fc, potencia (W)} (spec 0015). Garmin guarda la velocidad en décimas de m/s
 LT = {}
 lf = ROOT / "data/lactate/lactate_threshold.json"
 if lf.exists():
     lt = json.loads(lf.read_text(encoding="utf-8"))
-    for key, i, f in (("speed", 1, lambda v: round(v * 10, 3)), ("heart_rate", 2, round), ("power", 3, round)):
+    for key, campo, f in (("speed", "velocidad", lambda v: round(v * 10, 3)), ("heart_rate", "fc", round), ("power", "potencia", round)):
         for x in lt.get(key) or []:
             if x.get("value") is not None:
-                LT.setdefault(x["from"], [x["from"], None, None, None])[i] = f(x["value"])
-PLAN["lt"] = sorted(LT.values())
+                LT.setdefault(x["from"], {"fecha": x["from"], "velocidad": None, "fc": None, "potencia": None})[campo] = f(x["value"])
+PLAN["lt"] = sorted(LT.values(), key=lambda r: r["fecha"])
 
 # Pasos y calorías diarias (spec 0007): objetos {fecha, pasos, objetivo, kcal, kcal_activas}
 STATS = []
@@ -170,14 +172,16 @@ for f in sorted((ROOT / "data/stats").glob("*.json")):
                    "estres": stress if stress is not None and stress >= 0 else None})
 PLAN["health"] = HEALTH
 
-# VO2 max semanal [fecha, valor] y predicciones de carrera [fecha, 5K, 10K, media, maratón] en segundos
+# VO2 max semanal {fecha, valor} y predicciones de carrera {fecha, t5k, t10k, media, maraton} en segundos (spec 0015)
 perf = ROOT / "data/performance"
-PLAN["vo2"] = sorted([g["calendarDate"], g.get("vo2MaxPreciseValue") or g.get("vo2MaxValue")]
-                     for g in ((x or {}).get("generic") for x in (jload(perf / "vo2max.json") or []))
-                     if g and g.get("calendarDate") and (g.get("vo2MaxPreciseValue") or g.get("vo2MaxValue")))
-PLAN["pred"] = sorted({x["calendarDate"]: [x["calendarDate"], x.get("time5K"), x.get("time10K"), x.get("timeHalfMarathon"),
-                                           x.get("timeMarathon")]
-                       for x in (jload(perf / "race_predictions.json") or []) if x and x.get("calendarDate")}.values())
+PLAN["vo2"] = [{"fecha": d, "valor": v} for d, v in sorted(
+                   [g["calendarDate"], g.get("vo2MaxPreciseValue") or g.get("vo2MaxValue")]
+                   for g in ((x or {}).get("generic") for x in (jload(perf / "vo2max.json") or []))
+                   if g and g.get("calendarDate") and (g.get("vo2MaxPreciseValue") or g.get("vo2MaxValue")))]
+PLAN["pred"] = [{"fecha": d, "t5k": a, "t10k": b, "media": c, "maraton": m} for d, a, b, c, m in sorted(
+                    {x["calendarDate"]: [x["calendarDate"], x.get("time5K"), x.get("time10K"), x.get("timeHalfMarathon"),
+                                         x.get("timeMarathon")]
+                     for x in (jload(perf / "race_predictions.json") or []) if x and x.get("calendarDate")}.values())]
 
 # Resumen del entrenador personal (coach.py): se recalcula en cada generación
 from coach import coach as _coach
@@ -382,31 +386,31 @@ function hero(ver=''){
   `<div class="card h-sem"><h2>Esta semana</h2><div class="big">${fN(ak,1)} <span class="sm">de ${Math.round(pk)} km</span></div><div class="bar"><i style="width:${pk?Math.min(100,ak/pk*100):0}%"></i></div><div class="sm" style="margin-top:auto">Última actividad: <a href="#" style="color:var(--ac)" onclick="openAct(${last.activityId});return false">${last.activityName||ti(last.type)[0]}</a> · ${fD(last.startTimeLocal)}</div></div>`+
  `</div>`}
 /* ---------- umbral de lactato ---------- */
-// PL.lt: [fecha, m/s, FC, W]
-const LTS=[['Ritmo',1,'#f97316'],['FC',2,'#ef4444'],['Potencia',3,'#8b5cf6']];
-function ltPts(i){return (PL.lt||[]).filter(r=>r[i]!=null)}
+// PL.lt: {fecha, velocidad (m/s), fc, potencia (W)} (spec 0015). LTS: [nombre, clave, color, nº del contenedor #ltN]
+const LTS=[['Ritmo','velocidad','#f97316',1],['FC','fc','#ef4444',2],['Potencia','potencia','#8b5cf6',3]];
+function ltPts(k){return (PL.lt||[]).filter(r=>r[k]!=null)}
 function ltCard(){
  const L=PL.lt||[];if(!L.length)return '';
  const fd=d=>new Date(d+'T00:00').toLocaleDateString('es',{day:'numeric',month:'short',year:'2-digit'});
- const wt=(PL.weight.series.at(-1)||[])[1]||PL.weight.profile;
- const kpi=([n,i,c])=>{const P=ltPts(i);if(!P.length)return '';const a=P.at(-1),b=P.at(-2),f=P[0];
-  const val=i===1?fP(a[1])+' <small>/km</small>':i===2?a[2]+' <small>ppm</small>':a[3]+' <small>W</small>';
+ const wt=(PL.weight.series.at(-1)||{}).kg||PL.weight.profile;
+ const kpi=([n,k,c,i])=>{const P=ltPts(k);if(!P.length)return '';const a=P.at(-1),b=P.at(-2),f=P[0];
+  const val=i===1?fP(a.velocidad)+' <small>/km</small>':i===2?a.fc+' <small>ppm</small>':a.potencia+' <small>W</small>';
   // diferencia: en ritmo, segundos por km (negativo = más rápido = mejor)
-  const dif=(x,y)=>i===1?Math.round(1000/x[1]-1000/y[1]):x[i]-y[i];
+  const dif=(x,y)=>i===1?Math.round(1000/x.velocidad-1000/y.velocidad):x[k]-y[k];
   const good=v=>i===1?v<0:i===3?v>0:null;
   const ch=(v,txt)=>{if(!v)return `<span class="sm">= ${txt}</span>`;const g=good(v),u=i===1?' s/km':i===2?' ppm':' W';
    return `<span style="color:${g==null?'var(--mut)':g?'var(--ok)':'var(--bad)'};font-weight:600">${v>0?'+':'−'}${Math.abs(v)}${u}</span> <span class="sm">${txt}</span>`};
   return `<div class="card c4" style="border-top:3px solid ${c}"><h2>${n} en umbral</h2><div style="font-size:30px;font-weight:700;letter-spacing:-.02em">${val}</div>`+
-   (i===3&&wt?`<div class="sm">${fN((a[3]/wt),2)} W/kg con ${fR(wt)} kg</div>`:'')+
-   `<div style="margin-top:6px">${b?ch(dif(a,b),'desde el '+fd(b[0])):''}</div><div>${P.length>1?ch(dif(a,f),'desde el '+fd(f[0])):''}</div>`+
+   (i===3&&wt?`<div class="sm">${fN((a.potencia/wt),2)} W/kg con ${fR(wt)} kg</div>`:'')+
+   `<div style="margin-top:6px">${b?ch(dif(a,b),'desde el '+fd(b.fecha)):''}</div><div>${P.length>1?ch(dif(a,f),'desde el '+fd(f.fecha)):''}</div>`+
    `<div id="lt${i}" style="margin-top:8px"></div></div>`};
- return `<div class="grid"><div class="card c12" style="border-left:4px solid #f97316;padding-bottom:10px"><h2>Umbral de lactato <small style="text-transform:none;letter-spacing:0">· estimación de Garmin · última actualización ${fd(L.at(-1)[0])} · ${L.length} mediciones</small></h2>`+
+ return `<div class="grid"><div class="card c12" style="border-left:4px solid #f97316;padding-bottom:10px"><h2>Umbral de lactato <small style="text-transform:none;letter-spacing:0">· estimación de Garmin · última actualización ${fd(L.at(-1).fecha)} · ${L.length} mediciones</small></h2>`+
   `<div class="sm">Ritmo, pulso y potencia que puedes mantener ~1 h. Garmin lo recalcula tras carreras exigentes; si el ritmo baja con la misma FC, estás mejorando.</div></div>`+
   LTS.map(kpi).join('')+`</div>`}
 function ltCharts(){
  const xf=v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short',year:'2-digit'}),fm=v=>Math.floor(v)+':'+pad(Math.round(v%1*60)%60);
- LTS.forEach(([n,i,c])=>{const el=$('#lt'+i);if(!el)return;const P=ltPts(i);
-  line(el,P.map(r=>+new Date(r[0]+'T00:00')),[{y:P.map(r=>i===1?1000/r[1]/60:r[i]),color:c,label:n,
+ LTS.forEach(([n,k,c,i])=>{const el=$('#lt'+i);if(!el)return;const P=ltPts(k);
+  line(el,P.map(r=>+new Date(r.fecha+'T00:00')),[{y:P.map(r=>i===1?1000/r.velocidad/60:r[k]),color:c,label:n,
    fmt:i===1?v=>fm(v)+' /km':i===2?v=>Math.round(v)+' ppm':v=>Math.round(v)+' W'}],{W:Math.max(260,el.clientWidth||320),h:140,invert:i===1,xfmt:xf,dots:true})})}
 let ltRz;addEventListener('resize',()=>{clearTimeout(ltRz);ltRz=setTimeout(ltCharts,150)});
 /* ---------- pasos y calorías ---------- */
@@ -498,18 +502,18 @@ function renderHoy(){const R=recovery();$('#hoy').innerHTML=hero(R.ver)+R.rest+d
 const xfY=v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short',year:'2-digit'});
 const fmM=v=>Math.floor(v)+':'+pad(Math.round(v%1*60)%60);
 // punto más cercano a hace n días
-const ago=(A,n)=>{const k=iso(new Date(Date.now()-n*864e5));return [...A].reverse().find(r=>r[0]<=k)||A[0]};
+const ago=(A,n)=>{const k=iso(new Date(Date.now()-n*864e5));return [...A].reverse().find(r=>r.fecha<=k)||A[0]};
 function vo2Card(){
  const V=PL.vo2||[];if(!V.length)return '';const a=V.at(-1),b=ago(V,90),f=V[0];
- const ch=(x,txt)=>{const d=Math.round((a[1]-x[1])*10)/10;return `<div><span style="color:${d>0?'var(--ok)':d<0?'var(--bad)':'var(--mut)'};font-weight:600">${d>0?'+':d<0?'−':'='}${d?fR(Math.abs(d)):''}</span> <span class="sm">${txt} (${fD(x[0]+' 00:00')})</span></div>`};
- return `<div class="card c6" style="border-top:3px solid #0ea5e9"><h2>VO2 max · carrera</h2><div style="font-size:30px;font-weight:700">${fR(a[1])}</div>${ch(b,'en 3 meses')}${ch(f,'en un año')}<div id="vo" style="margin-top:8px"></div></div>`}
+ const ch=(x,txt)=>{const d=Math.round((a.valor-x.valor)*10)/10;return `<div><span style="color:${d>0?'var(--ok)':d<0?'var(--bad)':'var(--mut)'};font-weight:600">${d>0?'+':d<0?'−':'='}${d?fR(Math.abs(d)):''}</span> <span class="sm">${txt} (${fD(x.fecha+' 00:00')})</span></div>`};
+ return `<div class="card c6" style="border-top:3px solid #0ea5e9"><h2>VO2 max · carrera</h2><div style="font-size:30px;font-weight:700">${fR(a.valor)}</div>${ch(b,'en 3 meses')}${ch(f,'en un año')}<div id="vo" style="margin-top:8px"></div></div>`}
 function predCard(){
  const P=PL.pred||[];if(!P.length)return '';const a=P.at(-1),b=ago(P,90),f=P[0];
- const DS=[['5K',1,5000],['10K',2,10000],['Media',3,21097.5],['Maratón',4,42195]];
- const ch=(x,i)=>{if(!x||x===a||!x[i])return '–';const d=a[i]-x[i];return `<span style="color:${d<0?'var(--ok)':d>0?'var(--bad)':'var(--mut)'}">${d<0?'−':d>0?'+':''}${fT(Math.abs(d))}</span>`};
+ const DS=[['5K','t5k',5000],['10K','t10k',10000],['Media','media',21097.5],['Maratón','maraton',42195]];
+ const ch=(x,k)=>{if(!x||x===a||!x[k])return '–';const d=a[k]-x[k];return `<span style="color:${d<0?'var(--ok)':d>0?'var(--bad)':'var(--mut)'}">${d<0?'−':d>0?'+':''}${fT(Math.abs(d))}</span>`};
  return `<div class="card c6" style="border-top:3px solid #6366f1"><h2>Predicción de carrera · Garmin</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Distancia</th><th>Tiempo</th><th>Ritmo</th><th>vs 3 meses</th><th>vs 1 año</th></tr></thead><tbody>`+
-  DS.map(([n,i,m])=>`<tr><td><b>${n}</b></td><td><b>${a[i]?fT(a[i]):'–'}</b></td><td>${a[i]?fP(m/a[i])+' /km':'–'}</td><td>${ch(b,i)}</td><td>${ch(f,i)}</td></tr>`).join('')+
-  `</tbody></table></div><div class="sm" style="margin-top:8px">Actualizada el ${fD(a[0]+' 00:00')}. Objetivo del plan para la media: 2:05–2:10. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.</div><div class="sm" style="margin-top:8px">Evolución de la predicción de la media:</div><div id="pr" style="margin-top:8px"></div></div>`}
+  DS.map(([n,k,m])=>`<tr><td><b>${n}</b></td><td><b>${a[k]?fT(a[k]):'–'}</b></td><td>${a[k]?fP(m/a[k])+' /km':'–'}</td><td>${ch(b,k)}</td><td>${ch(f,k)}</td></tr>`).join('')+
+  `</tbody></table></div><div class="sm" style="margin-top:8px">Actualizada el ${fD(a.fecha+' 00:00')}. Objetivo del plan para la media: 2:05–2:10. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.</div><div class="sm" style="margin-top:8px">Evolución de la predicción de la media:</div><div id="pr" style="margin-top:8px"></div></div>`}
 function renderRd(){
  const runs=D.filter(r=>RUN(r.type)&&r.distance>0);
  const longest=runs.reduce((m,r)=>r.distance>(m?.distance||0)?r:m,null);
@@ -526,8 +530,8 @@ function renderRd(){
    .filter(Boolean).map(x=>`<div style="cursor:pointer" onclick="openAct(${x[2].activityId})"><b>${x[1]}</b><span>${x[0]} · ${fD(x[2].startTimeLocal)}</span></div>`).join('')}</div></div></div>`;
  $('#rd').innerHTML=h;ltCharts();
  const cw=id=>Math.max(260,$(id)?.clientWidth||320);
- const V=PL.vo2||[];if(V.length&&$('#vo'))line($('#vo'),V.map(r=>+new Date(r[0]+'T00:00')),[{y:V.map(r=>r[1]),color:'#0ea5e9',fmt:v=>fN(v,1),label:'VO2 max'}],{W:cw('#vo'),h:140,xfmt:xfY,dots:true});
- const P=PL.pred||[];if(P.length>1&&$('#pr'))line($('#pr'),P.map(r=>+new Date(r[0]+'T00:00')),[{y:P.map(r=>r[3]&&r[3]/60),color:'#6366f1',fmt:v=>fT(v*60),label:'Media maratón'}],{W:cw('#pr'),h:140,invert:true,xfmt:xfY,dots:true});
+ const V=PL.vo2||[];if(V.length&&$('#vo'))line($('#vo'),V.map(r=>+new Date(r.fecha+'T00:00')),[{y:V.map(r=>r.valor),color:'#0ea5e9',fmt:v=>fN(v,1),label:'VO2 max'}],{W:cw('#vo'),h:140,xfmt:xfY,dots:true});
+ const P=PL.pred||[];if(P.length>1&&$('#pr'))line($('#pr'),P.map(r=>+new Date(r.fecha+'T00:00')),[{y:P.map(r=>r.media&&r.media/60),color:'#6366f1',fmt:v=>fT(v*60),label:'Media maratón'}],{W:cw('#pr'),h:140,invert:true,xfmt:xfY,dots:true});
  // ritmo, FC y eficiencia
  const rr=[...runs].reverse().filter(r=>r.averageSpeed>0),ma=(a,i)=>{const w=a.slice(Math.max(0,i-4),i+1).filter(x=>x!=null);return w.length?w.reduce((x,y)=>x+y,0)/w.length:null};
  const rx=rr.map(r=>+new Date(r.startTimeLocal.replace(' ','T'))),pv=rr.map(r=>1000/r.averageSpeed/60),xf=v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'});
@@ -858,7 +862,7 @@ function nutDay(k,p){if(!p)return null;const type=['q','l','r'].includes(p.t)?'h
  return {type,name:n[0],col:n[1],kcalN:(n[2][0]+n[2][1])/2+add,kcal:r(n[2].map(x=>x+add)),hc:r(n[3].map(x=>x+(add?75:0)))+' g',why}}
 function renderNu(){
  const W=PL.weight,s=W.series,today=iso(new Date()),M=dayPlan();
- const cur=s.length?s.at(-1)[1]:W.profile,src=s.length?'último pesaje · '+fD(s.at(-1)[0]+' 00:00'):'peso del perfil de Garmin';
+ const cur=s.length?s.at(-1).kg:W.profile,src=s.length?'último pesaje · '+fD(s.at(-1).fecha+' 00:00'):'peso del perfil de Garmin';
  const nd=nutDay(today,M[today]);
  // gasto medio (Garmin) y proyección de pérdida de peso
  const SS=(PL.stats||[]).filter(r=>r.fecha<today&&r.kcal>0),av=a=>a.length?Math.round(a.reduce((x,r)=>x+r.kcal,0)/a.length):0;
@@ -900,7 +904,7 @@ function renderNu(){
  h+=menu('Ejemplo · día suave (jueves)',[['Desayuno','2 tostadas integrales con tomate, aceite y jamón, café con leche'],['Comida','Legumbres con verduras y 150 g de pollo o atún'],['Merienda','Skyr o queso fresco batido con frutos rojos'],['Cena','Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño']]);
  h+=`<div class="card c12"><h2>Reglas</h2>${[['🏁 Carreras','Semana de carrera sin déficit, y 2 días antes de cada carrera, más carbohidratos'],['🛣️ Tiradas largas','Si pasan de 75 min, gel o bebida con carbohidratos durante la carrera. No cuenta para el déficit'],['🎄 Navidad','Del 24/12 al 1/01, mantener peso, no intentar bajar'],['🎯 Al llegar a menos de 70 kg','Sube a ~2400 kcal para mantener durante la preparación de la media'],['⚠️ Señales de alarma','Si duermes peor, notas las series pesadas o estás muy cansado varios días, sube ~200 kcal'],['⚖️ Pesarse','2–3 veces por semana, en ayunas. Fíjate en la media semanal. Regístralo en Garmin Connect y aparecerá aquí'],['🩺 Aviso','Orientación general, no consejo médico. Si tienes alguna condición de salud, consulta a un profesional']].map((x,i)=>`<div style="display:flex;gap:12px;padding:7px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:190px">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>`;
  $('#nu').innerHTML=h;
- if(s.length>=2)line($('#wg'),s.map(x=>+new Date(x[0]+'T00:00')),[{y:s.map(x=>x[1]),color:'#0ea5e9',fmt:v=>fN(v,1)+' kg',label:'Peso'},{y:s.map(()=>70),color:'#22c55e',fmt:v=>fN(v,1)+' kg',label:'Objetivo'}],{xfmt:v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'})});
+ if(s.length>=2)line($('#wg'),s.map(x=>+new Date(x.fecha+'T00:00')),[{y:s.map(x=>x.kg),color:'#0ea5e9',fmt:v=>fN(v,1)+' kg',label:'Peso'},{y:s.map(()=>70),color:'#22c55e',fmt:v=>fN(v,1)+' kg',label:'Objetivo'}],{xfmt:v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'})});
  else $('#wg').innerHTML=`<div class="empty">Aún no hay pesajes en Garmin.<br>Regístralos en Garmin Connect (o con una báscula conectada) y la gráfica aparecerá tras la sincronización diaria.</div>`}
 
 // Los filtros de periodo y tipo solo afectan a Entrenamientos

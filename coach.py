@@ -174,17 +174,17 @@ def coach(rows, det, plan, today=None, lthr=None):
     # ---------------- forma: VO2 y predicciones ----------------
     vo2 = plan.get("vo2") or []
     if len(vo2) >= 2:
-        ref = next((v for v in reversed(vo2) if _d(v[0]) <= today - timedelta(days=56)), vo2[0])
-        d = vo2[-1][1] - ref[1]
+        ref = next((v for v in reversed(vo2) if _d(v["fecha"]) <= today - timedelta(days=56)), vo2[0])
+        d = vo2[-1]["valor"] - ref["valor"]
         (good if d >= -0.5 else watch).append(
-            ["🫁", "VO2 máx", f"{_n(vo2[-1][1])} ({'+' if d >= 0 else '−'}{_n(abs(d))} en 8 semanas)."
+            ["🫁", "VO2 máx", f"{_n(vo2[-1]['valor'])} ({'+' if d >= 0 else '−'}{_n(abs(d))} en 8 semanas)."
              + ("" if d >= -0.5 else " Normal si has bajado volumen; vuelve a subir con la base.")])
-    pred = [p for p in (plan.get("pred") or []) if p[3]]
+    pred = [p for p in (plan.get("pred") or []) if p["media"]]
     half = None
     if pred:
-        half = pred[-1][3]
-        ref = next((p for p in reversed(pred) if _d(p[0]) <= today - timedelta(days=84)), pred[0])
-        d = ref[3] - half
+        half = pred[-1]["media"]
+        ref = next((p for p in reversed(pred) if _d(p["fecha"]) <= today - timedelta(days=84)), pred[0])
+        d = ref["media"] - half
         txt = f"Garmin te da {_fmt_t(half)} en la media ({_pace(21097.5 / half)})"
         if d > 30:
             txt += f", {_fmt_t(d)} mejor que hace 3 meses"
@@ -204,13 +204,13 @@ def coach(rows, det, plan, today=None, lthr=None):
         if not act:
             break
         t = act["duration"]
-        before = [p for p in (plan.get("pred") or []) if _d(p[0]) < rdd and p[2]]
+        before = [p for p in (plan.get("pred") or []) if _d(p["fecha"]) < rdd and p["t10k"]]
         txt = f"{_fmt_t(t)} en {_n(act['distance'] / 1000, 2)} km ({_pace(act.get('averageSpeed'))})"
         if km and abs(km - 10) < 0.6 and before:
-            p10 = before[-1][2] * act["distance"] / 10000
+            p10 = before[-1]["t10k"] * act["distance"] / 10000
             dd = t - p10
-            txt += (f", {_fmt_t(-dd)} mejor que lo que predecía Garmin ({_fmt_t(before[-1][2])})" if dd < 0
-                    else f", {_fmt_t(dd)} por encima de la predicción de Garmin ({_fmt_t(before[-1][2])}), que suele ser optimista")
+            txt += (f", {_fmt_t(-dd)} mejor que lo que predecía Garmin ({_fmt_t(before[-1]['t10k'])})" if dd < 0
+                    else f", {_fmt_t(dd)} por encima de la predicción de Garmin ({_fmt_t(before[-1]['t10k'])}), que suele ser optimista")
         best10 = [r for r in runs if r is not act and 9500 <= r["distance"] <= 10600]
         if best10 and abs((km or 0) - 10) < 0.6:
             pb = min(best10, key=lambda r: r["duration"] * 10000 / r["distance"])
@@ -228,13 +228,13 @@ def coach(rows, det, plan, today=None, lthr=None):
     # ---------------- peso ----------------
     ws = (plan.get("weight") or {}).get("series") or []
     if ws:
-        w = ws[-1][1]
-        old = next((x for x in reversed(ws) if _d(x[0]) <= _d(ws[-1][0]) - timedelta(days=21)), None)
+        w = ws[-1]["kg"]
+        old = next((x for x in reversed(ws) if _d(x["fecha"]) <= _d(ws[-1]["fecha"]) - timedelta(days=21)), None)
         trend = ""
-        if old and abs(old[1] - w) >= 0.2:
-            gap = (_d(ws[-1][0]) - _d(old[0])).days
-            when = f"en {round(gap / 7)} semanas" if gap <= 49 else f"desde el {_d(old[0]).strftime('%d/%m')}"
-            trend = f" ({'−' if old[1] > w else '+'}{_n(abs(w - old[1]))} kg {when})"
+        if old and abs(old["kg"] - w) >= 0.2:
+            gap = (_d(ws[-1]["fecha"]) - _d(old["fecha"])).days
+            when = f"en {round(gap / 7)} semanas" if gap <= 49 else f"desde el {_d(old['fecha']).strftime('%d/%m')}"
+            trend = f" ({'−' if old['kg'] > w else '+'}{_n(abs(w - old['kg']))} kg {when})"
         if w >= 70:
             info.append(["⚖️", "Peso", f"{_n(w)} kg{trend}. Objetivo < 70 kg: faltan {_n(w - 69.9)} kg. "
                                       "Déficit moderado los días suaves y comer bien los días de series y tirada larga."])

@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Umbral, VO2 máx, predicciones y peso como objetos con nombre (spec 0015)
+- **Qué:** `PL.lt` pasa a `{fecha, velocidad, fc, potencia}`, `PL.vo2` a `{fecha, valor}`, `PL.pred` a `{fecha, t5k, t10k, media, maraton}` y `PL.weight.series` a `{fecha, kg}`. Se construyen así en `build_dashboard.py` y el JS (`ltCard`, `ltCharts`, `vo2Card`, `predCard`, `ago()`, gráficas de Forma, `renderNu`) y `coach.py` los leen por nombre. Las tablas `LTS` y `DS` guardan la clave en vez del índice; `LTS` conserva el número de cada gráfica para no cambiar el HTML. `data/weight/manual.json` no cambia.
+- **Por qué:** resuelve 0007/B2. Eran los últimos datos de `PL` leídos por posición.
+- **Ficheros:** `build_dashboard.py`, `coach.py`, regla `plan.md`, `ARQUITECTURA.md` (§4, §4.1, §10), `specs/0015-forma-y-peso-con-nombre/`, backlog de 0007.
+- **Verificación:** sin fechas repetidas en los cuatro bloques, así que el orden no cambia; convertidos de vuelta a listas, son idénticos a los de antes. Huellas SHA-256 iguales en 12 puntos (7 pestañas con sus 8 gráficas de Forma y la de peso, plan, «Qué hacer» de cada día, fichas de Zara y Alcobendas, Resumen). `coach.py` viejo y nuevo dan el mismo Resumen con los mismos datos. Escritorio y móvil sin errores; las gráficas se redibujan al cambiar el tamaño. Ningún valor de salud sale del equipo ni se escribe en el repositorio.
+- **Backlog:** `0007/B2` → `hecho (spec 0015, T5)`.
+
 ## 2026-11-24 — Semanas y carreras de `plan.json` como objetos con nombre (spec 0014)
 - **Qué:** en `plan.json`, cada semana pasa de lista a objeto `{n, lunes, fase, km, larga, clave, cuestas, carrera}` y cada carrera a `{fecha, nombre, distancia, provisional}`. El dashboard (`PL.weeks`, `PL.races`) y `coach.py` las leen por nombre. `comprobar.py plan` exige el formato nuevo: rechaza una lista con un mensaje que dice que es el formato antiguo, nombra el campo que falta o está mal, y avisa de un campo desconocido.
 - **Por qué:** resuelve 0007/B1. Había que contar posiciones para saber qué era cada valor, y el código leía `w[3]`, `r[2]`…: un campo movido de sitio lo desplazaba todo sin dar error.

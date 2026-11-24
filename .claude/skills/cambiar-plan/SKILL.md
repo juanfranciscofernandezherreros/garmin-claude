@@ -19,6 +19,9 @@ Todos los datos del plan están en `plan.json` (raíz del proyecto). No hay que 
 | Una semana (km, tirada, sesión clave) | `semanas` | `[nº, lunes, fase, km, larga, sesión clave, cuestas, carrera]` |
 | Pasos de la sesión de calidad de una semana | `detalle` | `"nº": [[paso, texto], …]` |
 | Carreras | `carreras` | `["AAAA-MM-DD", nombre, distancia, provisional]` |
+| Estrategia de una carrera | `textos.carreras` | `"nombre": [[título, texto], …]` (el nombre debe aparecer en el de la carrera) |
+| Ejercicios de gimnasio o de fuerza en casa | `textos.gimnasio` (`A`, `B`, `L`) o `textos.fuerza_casa` | `[[ejercicio, series], …]` |
+| Texto fijo de un tipo de sesión (Pilates, cycling, activación, descanso…) | `textos.sesiones` | `"nombre": [[título, texto], …]`. No cambies los nombres de las claves |
 
 La semana tipo (qué toca cada día de la semana según su número) es lógica y está en `dayPlan()` de `build_dashboard.py`. Solo se toca con una spec.
 

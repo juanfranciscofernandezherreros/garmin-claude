@@ -15,6 +15,14 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Textos de las sesiones en `plan.json` (spec 0013)
+- **Qué:** nueva sección `textos` en `plan.json` con las rutinas de fuerza en casa y de gimnasio (antes `STR` y `GYM`), la estrategia de cada carrera (`RACE`), la tabla km a km de Zara (`ZARA`) y 17 bloques fijos de la ficha «Qué hacer» de `steps()`. El código solo decide qué texto toca cada día (`TX`, `TS`). `cargar_plan()` exige la sección y `comprobar.py plan` valida su forma y que existan todas las claves `TS.nombre` que usa el código. Se quita una línea muerta de `steps()` (el caso «Pilates antes de Zara» estaba repetido).
+- **Por qué:** resuelve 0006/B1. Para cambiar una frase de una rutina o de una carrera había que tocar el JavaScript.
+- **Ficheros:** `plan.json`, `build_dashboard.py`, `comprobar.py`, regla `plan.md`, skill `cambiar-plan`, `ARQUITECTURA.md` (§6.1, §6.4, §6.5, §10), `specs/0013-textos-de-sesion-a-datos/`, backlog de 0006.
+- **Verificación:** los textos se sacaron ejecutando el propio código en Node, no a mano. Huellas SHA-256 iguales antes y después para `steps()` en los 154 días del plan, para 858 sesiones inventadas (39 casos, uno por rama, en cada una de las 22 semanas) y para el HTML de la ficha de Zara. `comprobar.py plan` pasa con el plan real y falla con su mensaje en seis copias rotas. Dashboard sin errores de consola; las 7 pestañas con contenido; en móvil, sin scroll horizontal.
+- **Durante el cambio:** la primera expresión regular de `comprobar.py` cogía un comentario del código como clave y no veía la clave escrita tras `...`. Corregido antes de verificar.
+- **Backlog:** `0006/B1` → `hecho (spec 0013, T5)`. Nuevos: `0013/B1` (plantillas para los textos con datos) y `0013/B2` (tarjetas fijas de la pestaña Plan).
+
 ## 2026-11-24 — Módulo común para los scripts de entrenamientos (spec 0012)
 - **Qué:** nuevo `scripts/entrenamientos/garmin_comun.py` con `proteger`, `conectar`, `PACE`, `RUN`, `ritmo`, `rango`, `borrar` y `subir`. Los 5 scripts de entrenamientos lo usan y ya no repiten la protección `--ejecutar`, el login, las constantes ni las funciones de ritmo (antes con tres nombres: `rango`, `t` y `target`). README de la carpeta, skill `crear-entrenamiento-garmin` y regla `python.md`: un script nuevo usa el módulo.
 - **Por qué:** resuelve 0002/B2. Cada script copiaba unas 15 líneas iguales; un cambio en la ruta de los tokens o en el formato del ritmo había que hacerlo en cinco sitios.

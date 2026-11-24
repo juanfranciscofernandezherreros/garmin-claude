@@ -81,14 +81,14 @@ def cargar_plan(ruta):
         sys.exit(f"No existe {ruta.name}: es el plan de entrenamiento y es obligatorio.")
     except json.JSONDecodeError as e:
         sys.exit(f"{ruta.name} no es JSON válido: {e.msg} (línea {e.lineno}, columna {e.colno}).")
-    falta = [k for k in ("carreras", "semanas", "detalle", "dias") if k not in p]
+    falta = [k for k in ("carreras", "semanas", "detalle", "dias", "textos") if k not in p]
     if falta:
         sys.exit(f"A {ruta.name} le falta: {', '.join(falta)}.")
     try:
         detalle = {int(k): v for k, v in p["detalle"].items()}  # coach.py busca la semana por número
     except ValueError:
         sys.exit(f"{ruta.name}: las claves de «detalle» deben ser números de semana.")
-    return {"races": p["carreras"], "weeks": p["semanas"], "detail": detalle, "dias": p["dias"]}
+    return {"races": p["carreras"], "weeks": p["semanas"], "detail": detalle, "dias": p["dias"], "textos": p["textos"]}
 
 
 PLAN = cargar_plan(ROOT / "plan.json")
@@ -664,38 +664,28 @@ function renderPl(){
  '</div>';$('#pl').innerHTML=h;renderCal()}
 
 /* ---------- qué hacer cada día ---------- */
-const STR=[['Sentadilla búlgara','3x8 por pierna, bajando en 3 s'],['Step-down desde cajón','3x8 por pierna, controlado: es la bajada de las carreras'],['Peso muerto rumano','3x10'],['Gemelo excéntrico','3x12 por pierna, bajando en 3 s'],['Puente de glúteo','3x12'],['Plancha frontal y lateral','3x30–40 s']];
-const ZARA=[['6:00','6:00','Castellana → Cuzco → Alberto Alcocer → Padre Damián · −13 m · giros y gente'],['5:42','11:42','Padre Damián → Paseo de la Habana · bajada'],['5:38','17:20','Castellana → Nuevos Ministerios → San Juan de la Cruz · −15 m'],['5:36','22:56','Castellana → Gregorio Marañón → Emilio Castelar · −12 m'],['5:35','28:31','Colón → Recoletos · bajada suave'],['5:34','34:05','Cibeles → Prado → Neptuno · bajada suave'],['5:30','39:35','Neptuno → Atocha → Santa María de la Cabeza · −16 m'],['5:18','44:53','Santa María de la Cabeza → Embajadores · −38 m (−3,8 %) · el más rápido'],['5:28','50:21','Embajadores → Legazpi → Chopera'],['5:32','55:53','Chopera → Yeserías · +4 m · últimos 400 m a tope']];
-const RACE={
- 'Zara':[['Salida','Km 1 a 6:00 aunque la bajada te empuje'],['Km 4: control','FC <165 → sigue la tabla · 165–170 → 5:40 hasta el km 7 · >170 → 5:50 (≈58:00)'],['Final','Km 8–10: lo que te quede']],
- '10K Alcobendas':[['Objetivo','Se recalibra con tu tiempo de Zara. Circuito rápido: +22 m / −115 m'],['Salida','Km 1–2 unos 10–15 s/km más lento que el objetivo'],['Centro','Ritmo objetivo estable, FC 162–168'],['Final','Km 8–10: aprieta si vas bien']],
- 'Carrera de la Primavera':[['Plan','Ensayo de la media: no es para darlo todo'],['Ritmo','~6:25 /km los primeros 10 km; si vas bien, los últimos 6 km a 6:15'],['Avituallamiento','Prueba el gel/bebida que usarás en la media'],['Recorrido','Salida y meta en la Explanada del Puente del Rey (Madrid Río). Asfalto. Perfil sin publicar: si entra en Casa de Campo habrá cuestas; regula por esfuerzo']],
- 'MiniTragamillas':[['Plan','10,5 km a ritmo de umbral (5:55–6:05 /km), sin fundirte'],['Terreno','Collado Villalba: ondulado, regula por esfuerzo en las cuestas']],
- 'Media Maratón':[['Km 1–3','6:25 /km, entra en calor'],['Km 4–18','Ritmo objetivo (~6:15 /km, se ajustará en marzo)'],['Km 19–21','Lo que quede'],['Avituallamiento','Gel en el km 8 y 15, agua en cada puesto']],
- 'Marcha':[['Plan','10 km para disfrutar, no para hacer marca'],['Ritmo','Suave, 6:45–7:15 /km o por sensaciones: es 2 semanas después de la media'],['Ojo','Si las piernas aún notan la media, ve todavía más suave']]};
-const GYM={A:[['1. Sentadilla goblet o con barra','3x6–8 · descanso 2 min · bajada en 2–3 s'],['2. Peso muerto rumano','3x8 · descanso 2 min · espalda neutra, siente el isquio'],['3. Step-down excéntrico','2x8 por pierna · descanso 1 min · cajón de 20–30 cm, bajada en 3 s'],['4. Press banca o flexiones','3x8 · descanso 90 s'],['5. Remo con mancuerna','3x10 por brazo · descanso 60 s'],['6. Gemelo excéntrico en escalón','3x12 · descanso 60 s · sube con dos, baja con una en 3 s'],['7. Plancha lateral','2x30 s por lado']],
- B:[['1. Sentadilla búlgara','3x8 por pierna · descanso 90 s · mancuernas'],['2. Hip thrust','3x10 · descanso 90 s · pausa de 1 s arriba'],['3. Zancada atrás','2x8 por pierna · descanso 60 s'],['4. Press militar','3x8 · descanso 90 s'],['5. Dominadas o jalón al pecho','3x8 · descanso 90 s · con goma si hace falta'],['6. Gemelo sentado','3x15 · descanso 45 s'],['7. Pallof press','2x10 por lado · goma o polea']],
- L:[['1. Press banca o flexiones','2x8 · descanso 90 s'],['2. Remo con mancuerna','2x10 por brazo · descanso 60 s'],['3. Press militar','2x8 · descanso 90 s'],['4. Plancha frontal y lateral','2x30 s'],['5. Movilidad','10 min de cadera y tobillo']]};
+// Textos de las sesiones: plan.json → textos (spec 0013). Aquí solo se decide cuál toca; comprobar.py valida que existan las claves de TS que se usan
+const TX=PL.textos,TS=TX.sesiones;
 const COL={end:'#f43f5e',gym:'#a855f7',rest:'#94a3b8',str:'#8b5cf6',hx:'#eab308',q:'#f97316',e:'#14b8a6',l:'#6366f1',r:'#ef4444',px:'#ec4899',bk:'#22c55e',x:'#0ea5e9'};
 const ICO={end:'🫀',gym:'💪',rest:'',str:'🏋️',hx:'🔥',q:'⚡',e:'🏃',l:'🛣️',r:'🏁',px:'🧘',bk:'🚴',x:'🥾'};
 function steps(p,wk){
  if(p.st)return p.st;
- if(p.t==='end')return [['Clase DIF','Performance. De las tres de hoy es la más adecuada: GAP carga mucho la pierna y 30" Day son intervalos intensos, y mañana hay series'],['Qué hacer','La clase sustituye al rodaje del martes: no corras además'],['Intensidad','Moderada (esfuerzo 6–7 sobre 10). Es la semana de Zara: mañana hay series y el domingo, la carrera'],['Si hay carrera o remo','A ritmo cómodo, sin ir a tope en los intervalos'],['Después','Comida con carbohidratos y proteína, y a dormir bien']];
- if(p.t==='gym'){const ex=GYM[p.v].map(x=>p.lite?[x[0],x[1].replace(/^3x/,'2x')]:x);
+ if(p.t==='end')return TS.end;
+ if(p.t==='gym'){const ex=TX.gimnasio[p.v].map(x=>p.lite?[x[0],x[1].replace(/^3x/,'2x')]:x);
   if(p.v==='L')return [['Clase','Funcional, pero solo tren superior y core: nada de pierna ni saltos'],['Por qué','Últimas semanas antes de la media: piernas frescas'],['Si no hay clase así','Haz tú esto:'],...ex];
   return [['Clase','Elige una clase de funcional de FUERZA (sentadilla, peso muerto, empujes, tirones), no un circuito de cardio'],['Piernas','Moderado: deja 2–3 repeticiones en la recámara y pocos saltos. El sábado hay tirada larga'+(p.lite?'. Esta semana, menos volumen':'')],['Si no hay clase de fuerza','Haz la rutina '+p.v+' por tu cuenta (45–50 min):'],...ex,['Señal de alarma','Si el miércoles o el sábado notas las piernas pesadas, la semana siguiente quita esta clase']]}
- if(p.t==='px'&&p.label.includes('Zara'))return [['Pilates','Clase suave: movilidad, core y estiramientos'],['Ojo','Nada de ejercicios intensos de pierna: el domingo es Zara'],['Por qué','Llegar suelto a la carrera sin cansarte']];
- if(p.t==='px')return [['Pilates','Tu clase habitual: core, movilidad de cadera y glúteo'],['Por qué','Suelta el cuerpo antes de la tirada larga del sábado. Nada que te deje cargado']];
- if(p.t==='bk')return p.label.startsWith('DIF')?[['Prioridad','1) Una clase de DIF por la mañana, a intensidad moderada · 2) si no encaja, Pilates · 3) si no hay ninguna, cycling suave 45–60 min'],['Por qué','Semana de recuperación o descarga: no hay tirada larga, así que el sábado queda libre para el gimnasio'],['Ojo','Nada de pierna a tope: el lunes hay funcional y el miércoles series']]:[['Cycling','45–60 min suave (Z2), cadencia alta'],['Por qué','Ese día DIF no abre y no hay Pilates: aeróbico sin impacto en lugar de la tirada larga']];
- if(p.t==='hx'&&p.fv==='soft'&&p.label.includes('Endurance'))return [['Clase DIF','Endurance, a intensidad suave o moderada (esfuerzo 5–6 sobre 10)'],['Por qué','Priorizas DIF sobre Pilates, y el sábado es cycling, así que no afecta a ninguna tirada larga'],['Ojo','Ayer hiciste GAP: si tienes las piernas cargadas, mejor Pilates o descanso']];
- if(p.t==='x'&&p.label.startsWith('Caminata'))return [['Hecho','Caminaste casi 20.000 pasos: cuenta como recuperación activa'],['Rodaje','No hace falta recuperarlo: esta semana importa llegar fresco a Zara']];
- if(p.t==='x')return [['Opciones','Senderismo de 1–3 h, bici 60–90 min en Z2 o descanso total'],['Regla','Que sea suave: el lunes hay funcional y el miércoles series. Nada de clases de funcional el domingo'],['Variar','Cambia de actividad cada semana. Si estás cansado, descansa del todo']];
- if(p.t==='e'&&p.label.startsWith('Rodaje regenerativo'))return [['Rodaje','30 min muy suaves, unos 4 km a 7:15–7:45 /km'],['FC','Z1–Z2 (por debajo de 135). Si sube, camina un poco'],['Para qué','Mover las piernas y recuperar, no entrenar: si algo duele, para'],['Terreno','Llano, sin cuestas ni bajadas'],...(p.label.includes('Core')?[['Core DIF (opcional)','Solo si te apetece, después del rodaje. Nada de pierna: es el día después de Zara']]:[])];
- if(p.t==='e'&&p.label.startsWith('Activación opcional'))return [['Rodaje','3 km muy lentos, más despacio que tu rodaje normal (7:15 /km o más)'],['Rectas','Opcional: 3 x 15 s suaves al final, solo para soltar'],['Si no te apetece','Descansa: no pasa nada'],['Mañana','Zara: deja preparados dorsal, ropa y desayuno']];
- if(p.t==='e'&&p.label.startsWith('Activación'))return [['Rodaje','15–20 min muy suave'],['Rectas','4 x 20 s progresivas'],['Mañana','Carrera: deja preparados dorsal, ropa y desayuno']];
+ if(p.t==='px'&&p.label.includes('Zara'))return TS.px_zara;
+ if(p.t==='px')return TS.px;
+ if(p.t==='bk')return p.label.startsWith('DIF')?TS.bk_dif:TS.bk_cycling;
+ if(p.t==='hx'&&p.fv==='soft'&&p.label.includes('Endurance'))return TS.hx_endurance;
+ if(p.t==='x'&&p.label.startsWith('Caminata'))return TS.x_caminata;
+ if(p.t==='x')return TS.x;
+ if(p.t==='e'&&p.label.startsWith('Rodaje regenerativo'))return [...TS.e_regenerativo,...(p.label.includes('Core')?TS.e_regenerativo_core:[])];
+ if(p.t==='e'&&p.label.startsWith('Activación opcional'))return TS.e_activacion_opcional;
+ if(p.t==='e'&&p.label.startsWith('Activación'))return TS.e_activacion;
  const [n,,ph,km,lg,key,hill]=wk,light=[1,4,8,13,18].includes(n);
  if(p.t==='q'){const d=PL.detail[n]||[];
-  if(p.locked)return [['Sesión del club','Pendiente: el club la publica al principio de cada mes. Cuando la tengas, pásamela y la pongo aquí y en tu Garmin']];
+  if(p.locked)return TS.q_pendiente;
   return d.length?d:[['Sesión',p.label]]}
  if(p.t==='e'){const s=[['Rodaje',`${p.km} km a 6:45–7:15 /km, ritmo conversacional`],['FC','Z2 (117–135). Si sube, ve más lento: manda la FC, no el ritmo']];
   if(p.label.includes('rectas'))s.push(['Rectas',(hill.match(/Mar: ([^.]+)/)||[])[1]||'4–6 rectas de 20 s en llano, recuperando andando']);
@@ -705,22 +695,21 @@ function steps(p,wk){
   if(m)s.push(['Bloque final',`Últimos ${m[1]} km a ritmo de media (~6:15 /km)`]);
   if(e)s.push(['Terreno',`Recorrido ondulado, unos +${e[1]} m`]);if(/bajada controlada/.test(hill))s.push(['Terreno','Con bajadas: zancada corta y rápida, sin frenar con el talón']);
   if(p.km>=16)s.push(['Hidratación','Agua y un gel a partir de 1 h 15 min']);return s}
- if(p.t==='hx'&&p.fv==='strong19')return [['Clase DIF','Strong: fuerza'],['Por qué vale','Faltan 3 días para Zara: una sesión de fuerza moderada no te quita piernas si no te pasas'],['Intensidad','Esfuerzo 6 sobre 10. Pesos cómodos, dejando 3–4 repeticiones en la recámara'],['Piernas','Poco volumen y nada de saltos. Si la clase es muy de pierna, cambia esos ejercicios por tren superior o core'],['Mañana','Pilates suave para soltar']];
- if(p.t==='px'&&p.label.includes('Zara'))return [['Pilates','Clase suave: movilidad, core y estiramientos'],['Ojo','Nada de ejercicios intensos de pierna: el domingo es Zara'],['Por qué','Llegar suelto a la carrera sin cansarte']];
- if(p.t==='hx'){if(p.fv==='gap')return [['Clase DIF','GAP: pierna y glúteo'],['Por qué este día','Es el mejor hueco del mes para pierna: las series fueron ayer, el sábado es cycling (no hay tirada larga) y las próximas series son el miércoles 2/12'],['Intensidad','Puedes apretar (esfuerzo 7–8 sobre 10), pero sin llegar al fallo'],['Clave','Las zancadas, sentadillas y bajadas lentas son lo que te prepara para las carreras en bajada como Alcobendas'],['Después','Proteína y carbohidratos; mañana Pilates para soltar']];
-  if(p.fv==='up')return [['Clase','Funcional, pero solo tren superior y core: nada de pierna ni saltos'],['Por qué','Últimas 3 semanas antes de la media: piernas frescas']];
+ if(p.t==='hx'&&p.fv==='strong19')return TS.hx_strong19;
+ if(p.t==='hx'){if(p.fv==='gap')return TS.hx_gap;
+  if(p.fv==='up')return TS.hx_up;
   if(p.fv==='soft')return [['Clase','Funcional suave: técnica, movilidad o core, esfuerzo 5–6 sobre 10'],['Por qué',p.w===8?'Semana de descarga: que te sobre':'Semana de carrera: llega fresco al domingo'],['Piernas','Poca pierna y nada de saltos']];
   return [['Clase',p.label.includes('DIF')?p.label.replace('Funcional DIF: ','Clase DIF: ')+', intensidad moderada (esfuerzo 6–7 sobre 10)':'Funcional completo, intensidad moderada (esfuerzo 6–7 sobre 10)'],['Piernas','Si hay mucha pierna (zancadas, saltos, sentadillas), controla el volumen: el miércoles hay series y el jueves, funcional de fuerza'],['Carrera','Si hay tramos de carrera, a ritmo cómodo'],['Comer','Algo ligero 1–2 h antes; después, proteína y carbohidratos'],['Control','Carga de Garmin por debajo de 100. Si el miércoles tienes las piernas pesadas, pasa las series al jueves']]}
- if(p.t==='str')return [...STR.map(x=>light?[x[0],x[1].replace(/^3x/,'2x')]:x),['Esta semana',hill]];
- if(p.t==='r'){const k=Object.keys(RACE).find(k=>p.label.includes(k));return RACE[k]||[['Carrera',p.label]]}
- return [['Descanso','Día libre. Puedes caminar o estirar']]}
+ if(p.t==='str')return [...TX.fuerza_casa.map(x=>light?[x[0],x[1].replace(/^3x/,'2x')]:x),['Esta semana',hill]];
+ if(p.t==='r'){const k=Object.keys(TX.carreras).find(k=>p.label.includes(k));return TX.carreras[k]||[['Carrera',p.label]]}
+ return TS.descanso}
 function openSession(k){
  const M=dayPlan(),p=M[k];if(!p)return;const wk=PL.weeks.find(x=>x[0]===p.w),S=steps(p,wk);
  const a=D.filter(r=>dayKey(r.startTimeLocal)===k);
  const col=COL[p.t],ic=ICO[p.t]||'😴';
  let h=`<button class="back" onclick="closeAct()">← Volver</button><div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="ic" style="background:${col}22">${ic}</div><div><h1 style="font-size:20px">${p.label}</h1><div style="color:var(--mut)">${fD(k+' 00:00')}${p.km?' · '+p.km+' km':''} · Semana ${wk[0]} · ${macro(k)}${wkTag(wk)}</div></div></div>`;
  h+=`<div class="card"><h2>Qué hacer</h2>${S.map((s,i)=>`<div style="display:flex;gap:12px;padding:9px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:120px;color:${col}">${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
- if(p.t==='r'&&p.label.includes('Zara'))h+=`<div class="card" style="margin-top:12px"><h2>Km a km (objetivo 55:53 · cotas oficiales: salida 718 m, meta 574 m)</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Km</th><th>Ritmo</th><th>Acumulado</th><th style="text-align:left">Tramo</th></tr></thead><tbody>${ZARA.map((z,i)=>`<tr><td>${i+1}</td><td>${z[0]}</td><td>${z[1]}</td><td style="text-align:left;white-space:normal">${z[2]}</td></tr>`).join('')}</tbody></table></div></div>`;
+ if(p.t==='r'&&p.label.includes('Zara'))h+=`<div class="card" style="margin-top:12px"><h2>Km a km (objetivo 55:53 · cotas oficiales: salida 718 m, meta 574 m)</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Km</th><th>Ritmo</th><th>Acumulado</th><th style="text-align:left">Tramo</th></tr></thead><tbody>${TX.zara_km.map((z,i)=>`<tr><td>${i+1}</td><td>${z[0]}</td><td>${z[1]}</td><td style="text-align:left;white-space:normal">${z[2]}</td></tr>`).join('')}</tbody></table></div></div>`;
  const nd=nutDay(k,p);if(nd)h+=`<div class="card" style="margin-top:12px;border-left:4px solid ${nd.col}"><h2>Alimentación</h2>Día <b>${nd.name.toLowerCase()}</b> · ${nd.kcal} kcal · carbohidratos ${nd.hc} · proteína ~140 g${nd.why?` <span class="sm">(sin déficit: ${nd.why})</span>`:''}</div>`;
  h+=a.length?`<div class="card" style="margin-top:12px"><h2>Hecho ✓</h2>${a.map(r=>`<div style="cursor:pointer;color:var(--ac);padding:4px 0" onclick="openAct(${r.activityId})">${ti(r.type)[1]} ${r.activityName||ti(r.type)[0]} · ${r.distance>0?fN((r.distance/1000),2)+' km · ':''}${fT(r.duration)} →</div>`).join('')}</div>`:'';
  $('#drc').innerHTML=h;$('#dr').style.display='block';$('#drc').scrollTop=0;document.body.style.overflow='hidden'}

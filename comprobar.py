@@ -199,6 +199,48 @@ def _pasos(v):
     return isinstance(v, list) and all(isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) for x in p) for p in v)
 
 
+def _claves_de_textos(codigo):
+    """Claves de textos.sesiones que usa el dashboard: cada «TS.nombre» del código (spec 0013)."""
+    return set(re.findall(r"(?<![\w$])TS\.(\w+)", codigo.read_text(encoding="utf-8")))
+
+
+def _textos(tx, codigo, errores):
+    """Forma de plan.json → textos y claves que necesita el código (spec 0013)."""
+    if not isinstance(tx, dict):
+        errores.append("textos: debe ser un objeto"); return
+    for k in ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones"):
+        if k not in tx: errores.append(f"textos: falta «{k}»")
+    if "fuerza_casa" in tx and not _pasos(tx["fuerza_casa"]):
+        errores.append("textos.fuerza_casa: debe ser una lista de [ejercicio, series]")
+    g = tx.get("gimnasio")
+    if isinstance(g, dict):
+        for r in ("A", "B", "L"):
+            if r not in g: errores.append(f"textos.gimnasio: falta la rutina «{r}»")
+            elif not _pasos(g[r]): errores.append(f"textos.gimnasio.{r}: debe ser una lista de [ejercicio, series]")
+    elif "gimnasio" in tx:
+        errores.append("textos.gimnasio: debe ser un objeto con las rutinas A, B y L")
+    c = tx.get("carreras")
+    if isinstance(c, dict):
+        for k, v in c.items():
+            if not _pasos(v): errores.append(f"textos.carreras.{k}: debe ser una lista de [título, texto]")
+    elif "carreras" in tx:
+        errores.append("textos.carreras: debe ser un objeto {nombre de carrera: pasos}")
+    z = tx.get("zara_km")
+    if "zara_km" in tx and not (isinstance(z, list) and all(isinstance(x, list) and len(x) == 3 and all(isinstance(y, str) for y in x) for x in z)):
+        errores.append("textos.zara_km: debe ser una lista de [ritmo, acumulado, tramo]")
+    s = tx.get("sesiones")
+    if isinstance(s, dict):
+        for k, v in s.items():
+            if not _pasos(v): errores.append(f"textos.sesiones.{k}: debe ser una lista de [título, texto]")
+        usadas = _claves_de_textos(codigo)
+        if not usadas:
+            errores.append(f"no se encuentra ningún TS.nombre en {codigo.name}: no se pueden comprobar las sesiones")
+        for k in sorted(usadas - set(s)):
+            errores.append(f"textos.sesiones: falta «{k}», que usa el dashboard (la ficha de ese día saldría vacía)")
+    elif "sesiones" in tx:
+        errores.append("textos.sesiones: debe ser un objeto {nombre: pasos}")
+
+
 def plan(ruta=None, codigo=None):
     from datetime import timedelta
     ruta = Path(ruta) if ruta else ROOT / "plan.json"
@@ -211,7 +253,7 @@ def plan(ruta=None, codigo=None):
         return _informe("plan", [f"no existe {ruta}"])
     except json.JSONDecodeError as e:
         return _informe("plan", [f"no es JSON válido: {e.msg} (línea {e.lineno}, columna {e.colno})"])
-    falta = [k for k in ("carreras", "semanas", "detalle", "dias") if k not in p]
+    falta = [k for k in ("carreras", "semanas", "detalle", "dias", "textos") if k not in p]
     if falta:
         return _informe("plan", [f"faltan secciones: {', '.join(falta)}"])
     tipos = _tipos_de_dia(codigo)
@@ -289,7 +331,9 @@ def plan(ruta=None, codigo=None):
         raros = set(d) - CAMPOS_DIA
         if raros:
             avisos.append(f"{sitio}: campo desconocido {', '.join(sorted(raros))} (¿errata?); se ignora")
-    print(f"  {len(p['carreras'])} carreras, {len(semanas)} semanas, {len(p['detalle'])} detalles, {len(p['dias'])} días")
+    _textos(p["textos"], codigo, errores)
+    print(f"  {len(p['carreras'])} carreras, {len(semanas)} semanas, {len(p['detalle'])} detalles, {len(p['dias'])} días, "
+          f"{len(p['textos'].get('sesiones', {})) if isinstance(p['textos'], dict) else 0} textos de sesión")
     return _informe("plan", errores, avisos)
 
 

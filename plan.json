@@ -1,5 +1,5 @@
 {
- "_info": "Plan de entrenamiento (spec 0006). Lo lee build_dashboard.py. semanas: [nº, lunes, fase, km, tirada larga, sesión clave, cuestas/fuerza, carrera]. carreras: [fecha, nombre, distancia, provisional 1/0]. detalle: pasos de la sesión de calidad por nº de semana. dias: sesión concreta de una fecha, que sustituye a la de la semana tipo; «nota» no se muestra.",
+ "_info": "Plan de entrenamiento (spec 0006). Lo lee build_dashboard.py. semanas: [nº, lunes, fase, km, tirada larga, sesión clave, cuestas/fuerza, carrera]. carreras: [fecha, nombre, distancia, provisional 1/0]. detalle: pasos de la sesión de calidad por nº de semana. dias: sesión concreta de una fecha, que sustituye a la de la semana tipo; «nota» no se muestra. textos: lo que dice cada sesión (spec 0013): fuerza_casa y gimnasio (rutinas A/B/L) como [ejercicio, series], carreras (estrategia por nombre de carrera), zara_km ([ritmo, acumulado, tramo]) y sesiones (bloques fijos por nombre; el código decide cuál toca cada día).",
  "carreras": [
   [
    "2026-11-22",
@@ -800,6 +800,496 @@
     [
      "Por qué",
      "La semana que viene sube el volumen (30 km y tirada larga de 12 km)"
+    ]
+   ]
+  }
+ },
+ "textos": {
+  "fuerza_casa": [
+   [
+    "Sentadilla búlgara",
+    "3x8 por pierna, bajando en 3 s"
+   ],
+   [
+    "Step-down desde cajón",
+    "3x8 por pierna, controlado: es la bajada de las carreras"
+   ],
+   [
+    "Peso muerto rumano",
+    "3x10"
+   ],
+   [
+    "Gemelo excéntrico",
+    "3x12 por pierna, bajando en 3 s"
+   ],
+   [
+    "Puente de glúteo",
+    "3x12"
+   ],
+   [
+    "Plancha frontal y lateral",
+    "3x30–40 s"
+   ]
+  ],
+  "gimnasio": {
+   "A": [
+    [
+     "1. Sentadilla goblet o con barra",
+     "3x6–8 · descanso 2 min · bajada en 2–3 s"
+    ],
+    [
+     "2. Peso muerto rumano",
+     "3x8 · descanso 2 min · espalda neutra, siente el isquio"
+    ],
+    [
+     "3. Step-down excéntrico",
+     "2x8 por pierna · descanso 1 min · cajón de 20–30 cm, bajada en 3 s"
+    ],
+    [
+     "4. Press banca o flexiones",
+     "3x8 · descanso 90 s"
+    ],
+    [
+     "5. Remo con mancuerna",
+     "3x10 por brazo · descanso 60 s"
+    ],
+    [
+     "6. Gemelo excéntrico en escalón",
+     "3x12 · descanso 60 s · sube con dos, baja con una en 3 s"
+    ],
+    [
+     "7. Plancha lateral",
+     "2x30 s por lado"
+    ]
+   ],
+   "B": [
+    [
+     "1. Sentadilla búlgara",
+     "3x8 por pierna · descanso 90 s · mancuernas"
+    ],
+    [
+     "2. Hip thrust",
+     "3x10 · descanso 90 s · pausa de 1 s arriba"
+    ],
+    [
+     "3. Zancada atrás",
+     "2x8 por pierna · descanso 60 s"
+    ],
+    [
+     "4. Press militar",
+     "3x8 · descanso 90 s"
+    ],
+    [
+     "5. Dominadas o jalón al pecho",
+     "3x8 · descanso 90 s · con goma si hace falta"
+    ],
+    [
+     "6. Gemelo sentado",
+     "3x15 · descanso 45 s"
+    ],
+    [
+     "7. Pallof press",
+     "2x10 por lado · goma o polea"
+    ]
+   ],
+   "L": [
+    [
+     "1. Press banca o flexiones",
+     "2x8 · descanso 90 s"
+    ],
+    [
+     "2. Remo con mancuerna",
+     "2x10 por brazo · descanso 60 s"
+    ],
+    [
+     "3. Press militar",
+     "2x8 · descanso 90 s"
+    ],
+    [
+     "4. Plancha frontal y lateral",
+     "2x30 s"
+    ],
+    [
+     "5. Movilidad",
+     "10 min de cadera y tobillo"
+    ]
+   ]
+  },
+  "carreras": {
+   "Zara": [
+    [
+     "Salida",
+     "Km 1 a 6:00 aunque la bajada te empuje"
+    ],
+    [
+     "Km 4: control",
+     "FC <165 → sigue la tabla · 165–170 → 5:40 hasta el km 7 · >170 → 5:50 (≈58:00)"
+    ],
+    [
+     "Final",
+     "Km 8–10: lo que te quede"
+    ]
+   ],
+   "10K Alcobendas": [
+    [
+     "Objetivo",
+     "Se recalibra con tu tiempo de Zara. Circuito rápido: +22 m / −115 m"
+    ],
+    [
+     "Salida",
+     "Km 1–2 unos 10–15 s/km más lento que el objetivo"
+    ],
+    [
+     "Centro",
+     "Ritmo objetivo estable, FC 162–168"
+    ],
+    [
+     "Final",
+     "Km 8–10: aprieta si vas bien"
+    ]
+   ],
+   "Carrera de la Primavera": [
+    [
+     "Plan",
+     "Ensayo de la media: no es para darlo todo"
+    ],
+    [
+     "Ritmo",
+     "~6:25 /km los primeros 10 km; si vas bien, los últimos 6 km a 6:15"
+    ],
+    [
+     "Avituallamiento",
+     "Prueba el gel/bebida que usarás en la media"
+    ],
+    [
+     "Recorrido",
+     "Salida y meta en la Explanada del Puente del Rey (Madrid Río). Asfalto. Perfil sin publicar: si entra en Casa de Campo habrá cuestas; regula por esfuerzo"
+    ]
+   ],
+   "MiniTragamillas": [
+    [
+     "Plan",
+     "10,5 km a ritmo de umbral (5:55–6:05 /km), sin fundirte"
+    ],
+    [
+     "Terreno",
+     "Collado Villalba: ondulado, regula por esfuerzo en las cuestas"
+    ]
+   ],
+   "Media Maratón": [
+    [
+     "Km 1–3",
+     "6:25 /km, entra en calor"
+    ],
+    [
+     "Km 4–18",
+     "Ritmo objetivo (~6:15 /km, se ajustará en marzo)"
+    ],
+    [
+     "Km 19–21",
+     "Lo que quede"
+    ],
+    [
+     "Avituallamiento",
+     "Gel en el km 8 y 15, agua en cada puesto"
+    ]
+   ],
+   "Marcha": [
+    [
+     "Plan",
+     "10 km para disfrutar, no para hacer marca"
+    ],
+    [
+     "Ritmo",
+     "Suave, 6:45–7:15 /km o por sensaciones: es 2 semanas después de la media"
+    ],
+    [
+     "Ojo",
+     "Si las piernas aún notan la media, ve todavía más suave"
+    ]
+   ]
+  },
+  "zara_km": [
+   [
+    "6:00",
+    "6:00",
+    "Castellana → Cuzco → Alberto Alcocer → Padre Damián · −13 m · giros y gente"
+   ],
+   [
+    "5:42",
+    "11:42",
+    "Padre Damián → Paseo de la Habana · bajada"
+   ],
+   [
+    "5:38",
+    "17:20",
+    "Castellana → Nuevos Ministerios → San Juan de la Cruz · −15 m"
+   ],
+   [
+    "5:36",
+    "22:56",
+    "Castellana → Gregorio Marañón → Emilio Castelar · −12 m"
+   ],
+   [
+    "5:35",
+    "28:31",
+    "Colón → Recoletos · bajada suave"
+   ],
+   [
+    "5:34",
+    "34:05",
+    "Cibeles → Prado → Neptuno · bajada suave"
+   ],
+   [
+    "5:30",
+    "39:35",
+    "Neptuno → Atocha → Santa María de la Cabeza · −16 m"
+   ],
+   [
+    "5:18",
+    "44:53",
+    "Santa María de la Cabeza → Embajadores · −38 m (−3,8 %) · el más rápido"
+   ],
+   [
+    "5:28",
+    "50:21",
+    "Embajadores → Legazpi → Chopera"
+   ],
+   [
+    "5:32",
+    "55:53",
+    "Chopera → Yeserías · +4 m · últimos 400 m a tope"
+   ]
+  ],
+  "sesiones": {
+   "end": [
+    [
+     "Clase DIF",
+     "Performance. De las tres de hoy es la más adecuada: GAP carga mucho la pierna y 30\" Day son intervalos intensos, y mañana hay series"
+    ],
+    [
+     "Qué hacer",
+     "La clase sustituye al rodaje del martes: no corras además"
+    ],
+    [
+     "Intensidad",
+     "Moderada (esfuerzo 6–7 sobre 10). Es la semana de Zara: mañana hay series y el domingo, la carrera"
+    ],
+    [
+     "Si hay carrera o remo",
+     "A ritmo cómodo, sin ir a tope en los intervalos"
+    ],
+    [
+     "Después",
+     "Comida con carbohidratos y proteína, y a dormir bien"
+    ]
+   ],
+   "px_zara": [
+    [
+     "Pilates",
+     "Clase suave: movilidad, core y estiramientos"
+    ],
+    [
+     "Ojo",
+     "Nada de ejercicios intensos de pierna: el domingo es Zara"
+    ],
+    [
+     "Por qué",
+     "Llegar suelto a la carrera sin cansarte"
+    ]
+   ],
+   "px": [
+    [
+     "Pilates",
+     "Tu clase habitual: core, movilidad de cadera y glúteo"
+    ],
+    [
+     "Por qué",
+     "Suelta el cuerpo antes de la tirada larga del sábado. Nada que te deje cargado"
+    ]
+   ],
+   "bk_dif": [
+    [
+     "Prioridad",
+     "1) Una clase de DIF por la mañana, a intensidad moderada · 2) si no encaja, Pilates · 3) si no hay ninguna, cycling suave 45–60 min"
+    ],
+    [
+     "Por qué",
+     "Semana de recuperación o descarga: no hay tirada larga, así que el sábado queda libre para el gimnasio"
+    ],
+    [
+     "Ojo",
+     "Nada de pierna a tope: el lunes hay funcional y el miércoles series"
+    ]
+   ],
+   "bk_cycling": [
+    [
+     "Cycling",
+     "45–60 min suave (Z2), cadencia alta"
+    ],
+    [
+     "Por qué",
+     "Ese día DIF no abre y no hay Pilates: aeróbico sin impacto en lugar de la tirada larga"
+    ]
+   ],
+   "hx_endurance": [
+    [
+     "Clase DIF",
+     "Endurance, a intensidad suave o moderada (esfuerzo 5–6 sobre 10)"
+    ],
+    [
+     "Por qué",
+     "Priorizas DIF sobre Pilates, y el sábado es cycling, así que no afecta a ninguna tirada larga"
+    ],
+    [
+     "Ojo",
+     "Ayer hiciste GAP: si tienes las piernas cargadas, mejor Pilates o descanso"
+    ]
+   ],
+   "x_caminata": [
+    [
+     "Hecho",
+     "Caminaste casi 20.000 pasos: cuenta como recuperación activa"
+    ],
+    [
+     "Rodaje",
+     "No hace falta recuperarlo: esta semana importa llegar fresco a Zara"
+    ]
+   ],
+   "x": [
+    [
+     "Opciones",
+     "Senderismo de 1–3 h, bici 60–90 min en Z2 o descanso total"
+    ],
+    [
+     "Regla",
+     "Que sea suave: el lunes hay funcional y el miércoles series. Nada de clases de funcional el domingo"
+    ],
+    [
+     "Variar",
+     "Cambia de actividad cada semana. Si estás cansado, descansa del todo"
+    ]
+   ],
+   "e_regenerativo": [
+    [
+     "Rodaje",
+     "30 min muy suaves, unos 4 km a 7:15–7:45 /km"
+    ],
+    [
+     "FC",
+     "Z1–Z2 (por debajo de 135). Si sube, camina un poco"
+    ],
+    [
+     "Para qué",
+     "Mover las piernas y recuperar, no entrenar: si algo duele, para"
+    ],
+    [
+     "Terreno",
+     "Llano, sin cuestas ni bajadas"
+    ]
+   ],
+   "e_regenerativo_core": [
+    [
+     "Core DIF (opcional)",
+     "Solo si te apetece, después del rodaje. Nada de pierna: es el día después de Zara"
+    ]
+   ],
+   "e_activacion_opcional": [
+    [
+     "Rodaje",
+     "3 km muy lentos, más despacio que tu rodaje normal (7:15 /km o más)"
+    ],
+    [
+     "Rectas",
+     "Opcional: 3 x 15 s suaves al final, solo para soltar"
+    ],
+    [
+     "Si no te apetece",
+     "Descansa: no pasa nada"
+    ],
+    [
+     "Mañana",
+     "Zara: deja preparados dorsal, ropa y desayuno"
+    ]
+   ],
+   "e_activacion": [
+    [
+     "Rodaje",
+     "15–20 min muy suave"
+    ],
+    [
+     "Rectas",
+     "4 x 20 s progresivas"
+    ],
+    [
+     "Mañana",
+     "Carrera: deja preparados dorsal, ropa y desayuno"
+    ]
+   ],
+   "q_pendiente": [
+    [
+     "Sesión del club",
+     "Pendiente: el club la publica al principio de cada mes. Cuando la tengas, pásamela y la pongo aquí y en tu Garmin"
+    ]
+   ],
+   "hx_strong19": [
+    [
+     "Clase DIF",
+     "Strong: fuerza"
+    ],
+    [
+     "Por qué vale",
+     "Faltan 3 días para Zara: una sesión de fuerza moderada no te quita piernas si no te pasas"
+    ],
+    [
+     "Intensidad",
+     "Esfuerzo 6 sobre 10. Pesos cómodos, dejando 3–4 repeticiones en la recámara"
+    ],
+    [
+     "Piernas",
+     "Poco volumen y nada de saltos. Si la clase es muy de pierna, cambia esos ejercicios por tren superior o core"
+    ],
+    [
+     "Mañana",
+     "Pilates suave para soltar"
+    ]
+   ],
+   "hx_gap": [
+    [
+     "Clase DIF",
+     "GAP: pierna y glúteo"
+    ],
+    [
+     "Por qué este día",
+     "Es el mejor hueco del mes para pierna: las series fueron ayer, el sábado es cycling (no hay tirada larga) y las próximas series son el miércoles 2/12"
+    ],
+    [
+     "Intensidad",
+     "Puedes apretar (esfuerzo 7–8 sobre 10), pero sin llegar al fallo"
+    ],
+    [
+     "Clave",
+     "Las zancadas, sentadillas y bajadas lentas son lo que te prepara para las carreras en bajada como Alcobendas"
+    ],
+    [
+     "Después",
+     "Proteína y carbohidratos; mañana Pilates para soltar"
+    ]
+   ],
+   "hx_up": [
+    [
+     "Clase",
+     "Funcional, pero solo tren superior y core: nada de pierna ni saltos"
+    ],
+    [
+     "Por qué",
+     "Últimas 3 semanas antes de la media: piernas frescas"
+    ]
+   ],
+   "descanso": [
+    [
+     "Descanso",
+     "Día libre. Puedes caminar o estirar"
     ]
    ]
   }

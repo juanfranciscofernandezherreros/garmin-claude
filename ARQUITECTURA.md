@@ -287,8 +287,9 @@ Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin t
 | `semanas` | Una fila por semana, desde el lunes 16/11/2026 hasta la semana de la media. Campos en §4.1. | `PLAN["weeks"]` / `PL.weeks` |
 | `detalle` | Por número de semana, pasos `[paso, texto]` de la sesión de calidad (calentamiento, series, ritmos, enfriamiento, «Ojo», «Garmin»). Las claves se guardan como texto y se convierten a número al cargar, porque `coach.py` las busca por número. | `PLAN["detail"]` / `PL.detail` |
 | `dias` | Sesión concreta de una fecha (`t`, `label`, `km`, `w`, `st`, `fv`), que sustituye a la de la semana tipo. `nota` es un comentario interno que no llega al calendario. | `PL.dias` |
+| `textos` | Lo que dice cada sesión (spec 0013): `fuerza_casa` y `gimnasio` (`A`, `B`, `L`) como `[ejercicio, series]`; `carreras` (estrategia por nombre); `zara_km` (`[ritmo, acumulado, tramo]`); `sesiones` (17 bloques fijos de la ficha «Qué hacer», por nombre). | `PL.textos` → en el JS, `TX` y `TS` (= `TX.sesiones`) |
 
-`cargar_plan()` en `build_dashboard.py` lee el fichero, comprueba que están las cuatro secciones y se para con un mensaje claro (línea y columna) si el JSON no es válido. Después, `comprobar.plan()` valida el formato de cada entrada (spec 0010):
+`cargar_plan()` en `build_dashboard.py` lee el fichero, comprueba que están las cinco secciones y se para con un mensaje claro (línea y columna) si el JSON no es válido. Después, `comprobar.plan()` valida el formato de cada entrada (spec 0010):
 
 | Sección | Errores (paran la generación) |
 |---|---|
@@ -296,6 +297,7 @@ Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin t
 | `semanas` | 8 campos con su tipo; números consecutivos desde 0 (comparados con la semana anterior, para que un hueco se informe una vez); lunes que cae en lunes y a 7 días del anterior. |
 | `detalle` | Clave de una semana existente; pasos `[texto, texto]`. |
 | `dias` | Fecha válida; `t` en las claves de `COL`; `label` no vacío; `km` número; `w` semana existente; `st` pasos `[texto, texto]`; `fv` en `VARIANTES_FV`; `nota` texto. |
+| `textos` | Las cinco partes presentes; pasos `[texto, texto]`; rutinas `A`, `B` y `L`; `zara_km` de tres textos; **cada `TS.nombre` que usa el código existe en `sesiones`** (se leen de `build_dashboard.py` con una expresión regular, como `COL`). |
 
 **Avisos** (no paran): campo desconocido en `dias` y fecha fuera del rango de las semanas.
 
@@ -335,11 +337,12 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `pl
 `steps(p, wk)` decide qué «Qué hacer» muestra cada día:
 
 1. Si el día tiene `st` (pasos a mano), usa esos.
-2. Si es gimnasio, usa `GYM[A|B|L]` (con versión «lite» en semanas de carrera).
+2. Si es gimnasio, usa `textos.gimnasio[A|B|L]` (con versión «lite» en semanas de carrera).
 3. Si es de calidad, usa `PLAN.detail[n]`. Los días sin detalle muestran la etiqueta.
 4. Si es rodaje, añade ritmo, FC (Z2) y rectas según la semana.
 5. Si es tirada larga, añade bloque final a ritmo de media o terreno, según el texto de `key`.
-6. Si es carrera, usa `RACE[nombre]` o `ZARA` (km a km de la carrera de Zara).
+6. Si es carrera, usa `textos.carreras[nombre]`; la ficha de Zara añade la tabla `textos.zara_km`.
+7. Los demás tipos (Pilates, cycling, libre, activación, regenerativo, clases DIF con `fv`, club pendiente, descanso) devuelven un bloque fijo de `textos.sesiones` (`TS.nombre`). Los textos con datos dentro (rodaje, tirada larga, introducción del gimnasio, funcional suave y completo, «Esta semana» de fuerza) se siguen montando en `steps()` (backlog 0013/B1).
 
 ### 6.5 Constantes del front
 
@@ -347,10 +350,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `pl
 |---|---|
 | `T` | Nombre, icono y color de cada `typeKey` de Garmin. |
 | `COL`, `ICO` | Color e icono de cada `t` del plan. |
-| `GYM` | Ejercicios de los días de gimnasio (A, B, L). |
-| `STR` | Ejercicios de los días de fuerza. |
-| `ZARA` | Plan km a km de la carrera de Zara (ritmo, acumulado, tramo). |
-| `RACE` | Notas de cada carrera (por nombre). |
+| `TX`, `TS` | `PL.textos` y `PL.textos.sesiones`: los textos de las sesiones (antes `GYM`, `STR`, `ZARA` y `RACE` en el código; spec 0013). |
 | `NUT` | Calorías y carbohidratos por tipo de día (`hard`, `mid`, `easy`). |
 | `RACEWK` | Semanas con carrera (ajustan la nutrición). |
 
@@ -487,8 +487,8 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y ap
 ## 10. Puntos frágiles y deuda técnica
 
 1. **Índices posicionales** en `PL.weeks`, `PL.races`, `PL.pred`, `PL.lt`, `PL.vo2` y `weight.series`. Ver §4.1. `PL.health` y `PL.stats` ya son objetos con nombre (spec 0007).
-2. **Parte del plan sigue en el código.** Los datos están en `plan.json`, pero la semana tipo (`dayPlan()`) y los textos de las sesiones (`GYM`, `STR`, `RACE`, `ZARA`, `steps()`) siguen en `build_dashboard.py` (backlog 0006/B1). `plan.json` se valida en formato (spec 0010), pero no en contenido: un ritmo o un nombre de sesión equivocados no se detectan.
-3. **Duplicación:** el front tiene `GYM`, `STR`, `RACE`, `ZARA` y textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
+2. **Parte del plan sigue en el código.** Los datos están en `plan.json`, pero la semana tipo (`dayPlan()`) y los textos de sesión con datos dentro (rodaje, tirada larga…) siguen en `steps()` de `build_dashboard.py` (backlog 0013/B1). Los fijos ya están en `plan.json → textos` (spec 0013). `plan.json` se valida en formato (spec 0010), pero no en contenido: un ritmo o un nombre de sesión equivocados no se detectan.
+3. **Duplicación:** `plan.json → textos` y `steps()` tienen los textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.
 5. **`fH` declarada dos veces** en el mismo `<script>` (corregido en la Agenda; si se vuelve a añadir, el dashboard deja de funcionar).
 6. **Ruta de la APK:** `.claude/launch.json` apunta a `../garmin-apk/www`, que no existe en este proyecto.

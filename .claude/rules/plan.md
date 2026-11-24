@@ -14,6 +14,9 @@ Los **datos** del plan viven en `plan.json` (spec 0006). La **semana tipo** (qu�
 | `semanas` | Una fila por semana | `[nº, lunes, fase, km, tirada larga, sesión clave, cuestas/fuerza, carrera]` |
 | `detalle` | Pasos de la sesión de calidad de cada semana | `"nº": [[paso, texto], ...]` |
 | `dias` | Sesión concreta de una fecha; sustituye a la de la semana tipo | `"AAAA-MM-DD": {nota?, t, label, km, w, st?, fv?}` |
+| `textos` | Lo que dice cada sesión (spec 0013): rutinas de fuerza y gimnasio, estrategia de cada carrera, km a km de Zara y bloques fijos de la ficha «Qué hacer» | `fuerza_casa`/`gimnasio.A·B·L`: `[[ejercicio, series], …]` · `carreras`: `{nombre: [[título, texto], …]}` · `zara_km`: `[[ritmo, acumulado, tramo], …]` · `sesiones`: `{nombre: [[título, texto], …]}` |
+
+Las claves de `textos.sesiones` las usa `steps()` como `TS.nombre`; no las renombres sin cambiar el código. `comprobar.py plan` avisa si falta alguna. Los textos con datos dentro (km, semana) siguen en `steps()` (backlog 0013/B1).
 
 ## Cuando el usuario cuente una sesión
 

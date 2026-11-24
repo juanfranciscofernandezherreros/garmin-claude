@@ -1,6 +1,6 @@
 ---
 name: arreglar-sincronizacion
-description: Diagnostica y corrige fallos de la sincronización con Garmin y de la tarea programada (login caducado, PermissionError en los logs, datos que faltan, la tarea que no se ejecuta). Úsalo cuando la sincronización falle, cuando sync.log tenga errores o cuando el dashboard tenga días sin datos.
+description: Diagnostica y corrige fallos de la sincronización con Garmin (login caducado, PermissionError en los logs, datos que faltan, errores de la API). Úsalo cuando la sincronización falle, cuando sync.log tenga errores o cuando el dashboard tenga días sin datos.
 ---
 
 # Arreglar la sincronización
@@ -10,7 +10,6 @@ description: Diagnostica y corrige fallos de la sincronización con Garmin y de 
 - `garmin_sync.py` o `garmin_details.py` terminan con error.
 - `sync.log` o `sync_output.log` muestran `PermissionError`, `WARNING` repetidos o un traceback.
 - El dashboard no muestra actividades de los últimos días.
-- La tarea `GarminDailySync` no ha generado datos a las 07:00.
 
 ## Diagnóstico en este orden
 
@@ -21,15 +20,7 @@ description: Diagnostica y corrige fallos de la sincronización con Garmin y de 
    Get-Content sync_output.log -Tail 40
    ```
 
-2. **Tarea programada:**
-
-   ```powershell
-   Get-ScheduledTaskInfo -TaskName GarminDailySync | Format-List LastRunTime, LastTaskResult, NextRunTime
-   ```
-
-   `LastTaskResult = 0` significa que la última ejecución fue bien. Cualquier otro valor es un fallo.
-
-3. **Probar a mano**, con el mismo `.bat` que usa la tarea:
+2. **Probar a mano**, con el lanzador sin ventana:
 
    ```powershell
    cmd /c "C:\Develop\garmin-claude\run_sync.bat"
@@ -45,7 +36,6 @@ description: Diagnostica y corrige fallos de la sincronización con Garmin y de 
 | `Sync` falla pero `Details` funciona | Error de API de Garmin en una petición | Reintenta en unos minutos. Si persiste, mira el mensaje exacto en el log. |
 | `WARNING ... <metodo> <fecha>` | Garmin no tiene ese dato ese día | Normal en días sin reloj puesto. Solo es un problema si se repite en todos los días recientes. |
 | Días sin datos en `stats`, `sleep` o `hrv` | Los últimos días se completan tarde | `garmin_sync.py` vuelve a bajar los últimos 3 días. Espera a la siguiente ejecución o usa `backfill_stats.py` con la fecha. |
-| La tarea no corre | Equipo apagado a las 07:00 o tarea deshabilitada | Revisa `Get-ScheduledTask -TaskName GarminDailySync` y `Enabled`. |
 
 ## Arreglo
 
@@ -58,4 +48,3 @@ description: Diagnostica y corrige fallos de la sincronización con Garmin y de 
 
 - No borres `sync.log` para «limpiarlo» sin preguntar: es el historial.
 - No cambies `.gitignore` para incluir logs o tokens.
-- No cambies la hora de la tarea programada sin confirmación.

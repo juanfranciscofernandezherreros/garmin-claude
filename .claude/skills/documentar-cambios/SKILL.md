@@ -19,7 +19,7 @@ Este proyecto se documenta **siempre**. Cada cambio se refleja en `ARQUITECTURA.
 | El plan (semana tipo, tipos de día, sesiones) | §6 Plan de entrenamiento |
 | Una pestaña, un componente o una función del front | §7 Front-end |
 | La lógica de la Agenda | §7.5 |
-| La tarea programada o los `.bat` | §9 Lanzadores y tareas |
+| Los `.bat` o la forma de ejecutar el proceso | §9 Lanzadores y tareas |
 | Un problema nuevo que has visto | §10 Puntos frágiles |
 
 Si el cambio afecta a cómo se usa el proyecto (instalación, comandos, pestañas visibles), actualiza también el [README.md](../../../README.md).

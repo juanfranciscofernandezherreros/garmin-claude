@@ -60,7 +60,7 @@ python -m venv .venv
 | `coach.py` | Motor del Resumen. |
 | `ui/mobile.css`, `ui/mobile.js` | Estilos y comportamiento móvil; se incrustan en el HTML. |
 | `serve.py` | Servidor local sin caché. |
-| `run_sync.bat` | Ejecución completa sin interacción (tarea programada). |
+| `run_sync.bat` | Ejecución completa sin interacción ni ventana. No está programado. |
 | `Actualizar dashboard.bat` | Ejecución completa con doble clic. |
 
 La documentación completa está en [ARQUITECTURA.md](ARQUITECTURA.md).

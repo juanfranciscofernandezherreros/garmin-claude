@@ -333,7 +333,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:28px 16px 36px}
  <div class="chips" id="chips"></div>
 </div></header>
 <div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="nu" hidden></div></div>
-<footer>Datos de Garmin Connect · __NACT__ actividades · generado el __BUILT__ · se actualiza cada día a las 07:00</footer>
+<footer>Datos de Garmin Connect · __NACT__ actividades · generado el __BUILT__</footer>
 <div id="dr" role="dialog" aria-modal="true"><div id="drc"></div></div><div id="tip"></div>
 <script id="dj" type="application/json">__DATA__</script>
 <script id="xj" type="application/json">__DET__</script>

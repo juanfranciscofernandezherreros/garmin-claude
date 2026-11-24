@@ -16,7 +16,7 @@ Documentación completa del proyecto: qué hace cada fichero, de dónde salen lo
      ┌────────────────────────┼─────────────────────────────┐
      ▼                        ▼                             ▼
  garmin_sync.py        garmin_details.py            create_*.py / assign_novablast.py
- (diario, 07:00)       (tras el sync)               (manuales: escriben en Garmin)
+ (a mano)              (tras el sync)               (manuales: escriben en Garmin)
      │                        │
      ▼                        ▼
  data/*  (JSON)      data/activity_detail/*.json
@@ -42,7 +42,7 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
 | Fichero | Función | Cuándo se ejecuta |
 |---|---|---|
 | `garmin_login.py` | Pide email, contraseña y MFA en la terminal y guarda **solo los tokens** en `.garmin_tokens`. La contraseña no se guarda. | Una vez, o cuando caduquen los tokens. |
-| `garmin_sync.py` | Descarga los datos diarios de los últimos N días, las actividades, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera. | Cada día (tarea programada) y a mano. |
+| `garmin_sync.py` | Descarga los datos diarios de los últimos N días, las actividades, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera. | A mano, cuando lo pides. |
 | `garmin_details.py` | Descarga el detalle de cada actividad nueva (vueltas, zonas de FC, series, gráficas, series de gimnasio, clima). | Justo después de `garmin_sync.py`. |
 | `backfill_stats.py` | Rellena histórico de `stats`, `sleep` o `hrv` desde una fecha. Salta los días ya descargados, salvo los 3 últimos. | Manual, para rellenar huecos. |
 
@@ -110,7 +110,7 @@ Estos scripts **crean o modifican entrenamientos y zapatillas en Garmin Connect*
 
 | Fichero | Uso |
 |---|---|
-| `run_sync.bat` | **Tarea programada `GarminDailySync`** (07:00). Ejecuta sync, details y dashboard. La salida va a `sync_output.log`. |
+| `run_sync.bat` | Ejecuta sync, details y dashboard sin ventana ni pausa. Ya no está programado; la salida va a `sync_output.log`. |
 | `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los tres pasos con mensajes, abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. |
 
 ### 2.5 Otros
@@ -404,9 +404,7 @@ Las fechas se calculan con `new Date(...)` en la zona horaria del navegador.
 
 ### 9.1 Tarea programada
 
-- **Nombre:** `GarminDailySync`.
-- **Acción:** `C:\Develop\garmin-claude\run_sync.bat`.
-- **Hora:** 07:00, todos los días (comprobado en la tarea programada).
+No hay ninguna. La tarea `GarminDailySync` (07:00) se eliminó: todo el proceso es manual. `run_sync.bat` se conserva por si algún día se quiere programar de nuevo en el Programador de tareas de Windows.
 
 ### 9.2 `run_sync.bat`
 

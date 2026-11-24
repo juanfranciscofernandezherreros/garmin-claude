@@ -1,6 +1,6 @@
 @echo off
 rem Doble clic: sincroniza Garmin, baja detalles, regenera el dashboard y lo abre.
-rem (La tarea programada de las 07:00 sigue usando run_sync.bat, que no abre nada.)
+rem (run_sync.bat hace lo mismo sin ventana ni apertura; no está programado.)
 chcp 65001 >nul
 cd /d "%~dp0"
 set PYTHONIOENCODING=utf-8

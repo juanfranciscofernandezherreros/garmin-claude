@@ -1,5 +1,5 @@
 @echo off
-rem Tarea programada (07:00). Los scripts ya escriben su propio registro en sync.log;
+rem Ejecución sin ventana (no programada). Los scripts ya escriben su propio registro en sync.log;
 rem la salida de consola va a otro fichero para no bloquear sync.log (PermissionError).
 cd /d "%~dp0"
 set PYTHONIOENCODING=utf-8

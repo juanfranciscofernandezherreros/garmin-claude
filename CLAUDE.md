@@ -69,12 +69,11 @@ Reglas de la rutina:
 - `build_dashboard.py`: genera el HTML. Contiene el plan y toda la interfaz.
 - `coach.py`: textos y reglas del Resumen. Cambiar un umbral aquí cambia lo que dice el entrenador.
 - `ui/mobile.js` y `ui/mobile.css`: se incrustan en el HTML en cada generación. No los edites en el HTML generado.
-- `run_sync.bat`: lo ejecuta la tarea programada `GarminDailySync` a las 07:00. No le añadas nada interactivo (pausas, `start`).
+- `run_sync.bat`: ya no está programado. Se conserva sin ventana ni pausas, por si algún día se programa de nuevo.
 - `Actualizar dashboard.bat`: el que usa el usuario con doble clic. Sí puede abrir el navegador y pausarse si hay error.
 
 ## Lo que no hay que tocar sin preguntar
 
-- La tarea programada `GarminDailySync`.
 - La zapatilla y los entrenamientos ya cargados en Garmin.
 - La APK (`garmin-apk`), que vive fuera de este repositorio. Solo se toca si el usuario la nombra.
 - Los datos de `data/`. Se regeneran desde Garmin; no los borres ni los edites a mano.

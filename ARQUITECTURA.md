@@ -102,7 +102,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `create_club_5x1000_progresivo.py` | Pasos en bucle con ritmo que baja serie a serie. | 5x1000 de 6:00 a 5:20 /km (25/11). |
 | `create_zara_race.py` | Un paso por km con descripción y final abierto (`lap.button`). | Zara 10K km a km (22/11). |
 
-#### Material (local, fuera de git)
+#### Material: `scripts/material/`
 
 | Fichero | Qué hace |
 |---|---|
@@ -136,6 +136,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 |---|---|
 | `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, logs, `dashboard.html`, `.claude/settings.local.json`. Los scripts de `scripts/entrenamientos/` y `scripts/material/` sí están versionados. |
 | `README.md` | Instalación, uso diario, estructura y advertencias de privacidad, para personas. |
+| `docs/ingenieria-inversa.html` | Este documento en versión visual (spec 0022): un único HTML sin recursos externos, con tema claro/oscuro, índice, cinco diagramas (ciclo diario, flujo de datos, plan, comprobaciones y SDD), mapa de todos los ficheros de git y la **auditoría del SDD** (cada spec cruzada con su changelog, commit, documentación y una prueba en el código). Escrito a mano: se actualiza junto con este documento. |
 | `CLAUDE.md` | Reglas del proyecto para Claude: idioma, privacidad, entorno, cómo cambiar el plan, documentación y lo que no tocar sin preguntar. |
 | `.claude/skills/actualizar-dashboard/` | Skill: sincronizar Garmin y regenerar `dashboard.html`. |
 | `.claude/skills/cambiar-plan/` | Skill: reflejar en el plan una sesión, semana o carrera. |
@@ -146,7 +147,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `.claude/skills/crear-entrenamiento-garmin/` | Skill: crear y enviar un entrenamiento al reloj, con confirmación previa. |
 | `.claude/skills/ajustar-resumen/` | Skill: cambiar umbrales y textos de `coach.py` y comprobar su efecto. |
 | `.claude/skills/cambio-sdd/` | Skill: proceso SDD completo (spec, aprobación, implementación, verificación y registro). |
-| `.claude/rules/` | Reglas por tema del proyecto: `privacidad.md` y `sdd.md` (siempre), `python.md` (los `.py` de la raíz por nombre y `scripts/**/*.py`), `plan.md` (`build_dashboard.py`), `interfaz.md` (`ui/**`, `build_dashboard.py`), `resumen.md` (`coach.py`), `lanzadores.md` (los dos `.bat` por nombre). Ver spec 0001. |
+| `.claude/rules/` | Reglas por tema del proyecto: `privacidad.md` y `sdd.md` (siempre), `python.md` (los `.py` de la raíz por nombre y `scripts/**/*.py`), `plan.md` (`plan.json`, `build_dashboard.py`), `interfaz.md` (`ui/**`, `build_dashboard.py`), `resumen.md` (`coach.py`), `lanzadores.md` (los dos `.bat` por nombre). Ver spec 0001. |
 | `specs/` | Una carpeta por cambio (`NNNN-nombre/`) con `spec.md` (SDD), `backlog.md` (con el estado de cada ítem) y `tareas.md` (con el ítem de backlog que resuelve cada tarea). No hay backlog global. Plantilla en `specs/_plantilla/` y proceso en `specs/README.md`. |
 | `CHANGELOG.md` | Registro de todos los cambios, con spec, ficheros, verificación y commit. |
 | `.claude/launch.json` | Configuración de previsualización (ver arriba). |
@@ -191,13 +192,13 @@ El script sigue este orden:
    - `wx`: `[°C, humedad, viento]` (la temperatura llega en °F y se convierte).
    - `s`: series reducidas a como máximo 160 puntos (`t`, `hr`, `sp`, `el`, `cad`, `pw`).
    - `sets`: `[ejercicio, repeticiones, peso, duración]` (solo series activas).
-3. **Peso → `PL.weight`.** `series` de Garmin + `manual.json` (manual gana), como objetos `{fecha, kg}`. `profile` = peso del perfil.
-4. **Umbral de lactato → `PL.lt`.** Objetos `{fecha, velocidad (m/s), fc, potencia}`.
-5. **Pasos → `PL.stats`.** Un objeto por día: `{fecha, pasos, objetivo, kcal, kcal_activas}` (ver §4.1).
-6. **Recuperación → `PL.health`.** Un objeto por día con sueño, VFC, pulso, Body Battery y estrés (ver §4.1).
-7. **Rendimiento.** `PL.vo2` = `{fecha, valor}`. `PL.pred` = `{fecha, t5k, t10k, media, maraton}` (segundos).
-8. **Resumen.** `PL.coach = coach(rows, DET, PL, lthr=…)`. Si falla, se escribe `None` y el dashboard se genera igualmente con un aviso.
-9. **Plan.** Lo lee de `plan.json` con `cargar_plan()` y valida su formato con `comprobar.plan()`; si hay errores se para aquí, antes de generar nada: `PL.races`, `PL.detail`, `PL.weeks` y `PL.dias` (ver §6).
+3. **Plan.** Lo lee de `plan.json` con `cargar_plan()` y valida su formato con `comprobar.plan()`; si hay errores se para aquí, antes de leer el resto de datos: `PL.races`, `PL.detail`, `PL.weeks`, `PL.dias` y `PL.textos` (ver §6).
+4. **Peso → `PL.weight`.** `series` de Garmin + `manual.json` (manual gana), como objetos `{fecha, kg}`. `profile` = peso del perfil.
+5. **Umbral de lactato → `PL.lt`.** Objetos `{fecha, velocidad (m/s), fc, potencia}`.
+6. **Pasos → `PL.stats`.** Un objeto por día: `{fecha, pasos, objetivo, kcal, kcal_activas}` (ver §4.1).
+7. **Recuperación → `PL.health`.** Un objeto por día con sueño, VFC, pulso, Body Battery y estrés (ver §4.1).
+8. **Rendimiento.** `PL.vo2` = `{fecha, valor}`. `PL.pred` = `{fecha, t5k, t10k, media, maraton}` (segundos).
+9. **Resumen.** `PL.coach = coach(rows, DET, PL, lthr=…)`. Si falla, se escribe `None` y el dashboard se genera igualmente con un aviso.
 10. **Plantilla.** Reemplaza en `TEMPLATE`:
     - `__BUILT__` → fecha y hora de generación.
     - `__NACT__` → número de actividades.
@@ -312,7 +313,7 @@ Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin t
 |---|---|
 | Lunes | Funcional (clase completa, tren superior o descanso según la semana) |
 | Martes | Rodaje fácil + rectas |
-| Miércoles | Sesión de calidad (la de `PLAN.weeks[i][5]`). Desde diciembre, la publica el club. |
+| Miércoles | Sesión de calidad (la de `semana.clave`). Desde diciembre, la publica el club. |
 | Jueves | Funcional de fuerza (A/B) o descanso |
 | Viernes | Pilates |
 | Sábado | Tirada larga, o cycling/DIF si no hay larga |
@@ -530,6 +531,7 @@ O, en la práctica, doble clic en **Actualizar dashboard.bat**.
 - Cada cambio de código, plan o regla del entrenador se refleja aquí en la misma sesión.
 - Si se añade una pestaña, un campo a `PL` o una tarea programada, actualizar las secciones 2, 4, 6 o 7 según corresponda.
 - Si se añade un fichero al proyecto, añadirlo al inventario de §2.
+- Si el cambio afecta a la arquitectura, actualizar también `docs/ingenieria-inversa.html` (spec 0022): su mapa de ficheros, la sección afectada y, al cerrar una spec, su fila en la auditoría del SDD y el historial.
 - Si es un `.py` o un `.bat` en la raíz, añadirlo también a `paths:` de su regla (`python.md` o `lanzadores.md`). Las reglas listan los ficheros por nombre para no aplicarse a `.venv` (spec 0011); un fichero nuevo sin añadir se quedaría sin su regla.
 - Revisar las fechas de `plan.json → dias` cada semana.
 - Si se añade un script a `scripts/entrenamientos/`, añadirlo a su README y a la tabla de §2.2. Debe usar `garmin_comun.py`; si cambia una pieza común (ruta de los tokens, formato del ritmo), se cambia solo en ese módulo.

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>garmin-claude · Ingeniería inversa</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#e2e8f0;--ac:#2563eb;--ac2:#dbeafe;--ok:#16a34a;--ok2:#dcfce7;--warn:#d97706;--bad:#dc2626;--code:#f1f5f9;--apag:#f1f5f9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--card:#111827;--tx:#e5e7eb;--mut:#94a3b8;--bd:#1f2937;--ac:#60a5fa;--ac2:#172554;--ok:#22c55e;--ok2:#052e16;--warn:#eab308;--bad:#ef4444;--code:#1e293b;--apag:#0f172a}}
+:root[data-theme="dark"]{--bg:#0b1120;--card:#111827;--tx:#e5e7eb;--mut:#94a3b8;--bd:#1f2937;--ac:#60a5fa;--ac2:#172554;--ok:#22c55e;--ok2:#052e16;--warn:#eab308;--bad:#ef4444;--code:#1e293b;--apag:#0f172a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}
+code{background:var(--code);border-radius:4px;padding:1px 5px;font:13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+header.top{background:var(--card);border-bottom:1px solid var(--bd);padding:18px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.top h1{margin:0;font-size:22px;letter-spacing:-.01em}
+header.top p{margin:2px 0 0;color:var(--mut);font-size:13px}
+#tema{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px}
+nav.indice{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+nav.indice ol{list-style:none;margin:0;padding:0}
+nav.indice a{display:block;padding:5px 10px;border-radius:6px;color:var(--mut);text-decoration:none}
+nav.indice a:hover{background:var(--card);color:var(--tx)}
+nav.indice a.on{background:var(--ac2);color:var(--ac);font-weight:600}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px 26px;margin-bottom:22px;scroll-margin-top:16px}
+section h2{margin:0 0 4px;font-size:21px}
+section .lead{color:var(--mut);margin:0 0 14px}
+h3{font-size:16px;margin:22px 0 8px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:var(--bg);font-weight:600;font-size:13px;color:var(--mut);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td:first-child code{overflow-wrap:normal;white-space:nowrap}
+table.aud td,table.aud th{text-align:center;white-space:nowrap}
+table.aud td:first-child,table.aud td:nth-child(2),table.aud td:last-child,table.aud th:last-child{text-align:left}
+table.aud td:last-child{white-space:normal}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpis div{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.kpis b{display:block;font-size:24px;line-height:1.2}
+.kpis span{color:var(--mut);font-size:13px}
+.aviso{border-left:4px solid var(--warn);background:var(--bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.bien{border-left:4px solid var(--ok);background:var(--bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tarjeta{border:1px solid var(--bd);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.tarjeta h4{margin:0 0 4px;font-size:15px}
+.tarjeta p{margin:0;font-size:14px;color:var(--mut)}
+figure.diag{margin:14px 0;overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--bg);padding:8px}
+figure.diag svg{display:block;width:100%;min-width:660px;height:auto}
+.nodo rect{fill:var(--card);stroke:var(--bd);stroke-width:1.5}
+.nodo.acento rect{stroke:var(--ac);fill:var(--ac2)}
+.nodo.ok rect{stroke:var(--ok);fill:var(--ok2)}
+.nodo.apagado rect{fill:var(--apag);stroke-dasharray:4 3}
+svg text{fill:var(--tx);font:600 13px system-ui,sans-serif;text-anchor:middle}
+svg text.sub{font-weight:400;font-size:11.5px;fill:var(--mut)}
+svg text.col{font-weight:700;font-size:12px;fill:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+svg text.nota{font-weight:400;font-size:12px;fill:var(--mut)}
+.flecha line{stroke:var(--mut);stroke-width:1.6}
+.punta{fill:var(--mut)}
+ol.hist{columns:2 320px;padding-left:0;list-style:none}
+ol.hist li{break-inside:avoid;padding:4px 0}
+ol.hist b{display:inline-block;min-width:44px;color:var(--ac)}
+ul.compacta li{margin:4px 0}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
+@media (max-width:1080px){
+ .wrap{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}
+ nav.indice{position:static;max-height:none;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px}
+ nav.indice ol{display:flex;flex-wrap:wrap;gap:4px}
+ nav.indice a{padding:4px 8px;font-size:13px;border:1px solid var(--bd)}
+ section{padding:16px}
+ header.top{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div><h1>garmin-claude · Ingeniería inversa</h1>
+ <p>Cómo funciona el panel de entrenamiento por dentro. Escrito a partir del código el 24/11/2026 (spec 0022). Sin datos personales: solo lógica, formatos y ejemplos genéricos.</p></div>
+ <button id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro">Tema: automático</button>
+</header>
+<div class="wrap">
+<nav class="indice" aria-label="Índice">
+<ol>
+ <li><a href="#vision">1. Visión general</a></li>
+ <li><a href="#ficheros">2. Mapa de ficheros</a></li>
+ <li><a href="#datos">3. Flujo de datos</a></li>
+ <li><a href="#generacion">4. Generación</a></li>
+ <li><a href="#plan">5. Plan de entrenamiento</a></li>
+ <li><a href="#resumen">6. Resumen del entrenador</a></li>
+ <li><a href="#interfaz">7. Interfaz</a></li>
+ <li><a href="#escritura">8. Escritura en Garmin</a></li>
+ <li><a href="#comprobaciones">9. Comprobaciones</a></li>
+ <li><a href="#uso">10. Uso diario</a></li>
+ <li><a href="#claude">11. Trabajo con Claude</a></li>
+ <li><a href="#cambios">12. Frágil y cambios habituales</a></li>
+ <li><a href="#historial">13. Historial</a></li>
+ <li><a href="#auditoria">14. Auditoría del SDD</a></li>
+</ol>
+</nav>
+<main>
+
+<section id="vision">
+<h2>1. Visión general</h2>
+<p class="lead">Un panel personal de entrenamiento que se genera a partir de Garmin Connect y se ve como un único fichero HTML, sin servidor ni internet.</p>
+<div class="kpis">
+ <div><b>1</b><span>fichero HTML con todo dentro</span></div>
+ <div><b>7</b><span>pestañas</span></div>
+ <div><b>47</b><span>ficheros en git (sin contar specs)</span></div>
+ <div><b>6</b><span>modos de comprobación automática</span></div>
+ <div><b>9</b> <span>skills y 7 reglas para Claude</span></div>
+</div>
+<p>La idea central: <b>todo se calcula en Python y se incrusta en el HTML</b>. El navegador no pide datos a nadie; solo pinta, filtra y responde a los clics. Por eso el dashboard se puede abrir con doble clic, sin servidor, y funciona sin conexión.</p>
+<figure class="diag"><svg viewBox="0 0 960 170" role="img" aria-labelledby="t-ciclo">
+<title id="t-ciclo">Ciclo diario: doble clic en el lanzador, sincronización, detalles, generación, comprobaciones y apertura del dashboard</title>
+<defs><marker id="fl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+<g class="nodo"><rect x="10" y="40" width="130" height="70" rx="10"/><text x="75" y="68">Doble clic</text><text x="75" y="88" class="sub">Actualizar dashboard.bat</text></g>
+<g class="nodo"><rect x="170" y="40" width="130" height="70" rx="10"/><text x="235" y="68">garmin_sync.py</text><text x="235" y="88" class="sub">datos de 3 días</text></g>
+<g class="nodo"><rect x="330" y="40" width="130" height="70" rx="10"/><text x="395" y="68">garmin_details.py</text><text x="395" y="88" class="sub">actividades nuevas</text></g>
+<g class="nodo acento"><rect x="490" y="40" width="140" height="70" rx="10"/><text x="560" y="68">build_dashboard.py</text><text x="560" y="88" class="sub">+ coach.py</text></g>
+<g class="nodo ok"><rect x="660" y="40" width="130" height="70" rx="10"/><text x="725" y="68">comprobar.py</text><text x="725" y="88" class="sub">dashboard · navegador</text></g>
+<g class="nodo"><rect x="820" y="40" width="130" height="70" rx="10"/><text x="885" y="68">dashboard.html</text><text x="885" y="88" class="sub">se abre solo</text></g>
+<g class="flecha" marker-end="url(#fl1)"><line x1="140" y1="75" x2="168" y2="75"/><line x1="300" y1="75" x2="328" y2="75"/><line x1="460" y1="75" x2="488" y2="75"/><line x1="630" y1="75" x2="658" y2="75"/><line x1="790" y1="75" x2="818" y2="75"/></g>
+<text x="480" y="150" class="nota">Si un paso falla, la ventana se queda abierta con el error. Todo es manual: no hay nada programado.</text>
+</svg></figure>
+<div class="grid2">
+ <div class="tarjeta"><h4>Descarga</h4><p>Tres scripts hablan con la API de Garmin (biblioteca <code>garminconnect</code>) y guardan JSON en <code>data/</code>.</p></div>
+ <div class="tarjeta"><h4>Plan</h4><p><code>plan.json</code> tiene los datos del plan y todos sus textos. La lógica de la semana tipo está en el código.</p></div>
+ <div class="tarjeta"><h4>Generación</h4><p><code>build_dashboard.py</code> une datos, plan y Resumen (<code>coach.py</code>) y escribe <code>dashboard.html</code>.</p></div>
+ <div class="tarjeta"><h4>Comprobación</h4><p>Cada generación se comprueba sola, también en un navegador sin ventana. Si algo falla, se para y lo enseña.</p></div>
+</div>
+</section>
+
+<section id="ficheros">
+<h2>2. Mapa de ficheros</h2>
+<p class="lead">Todos los ficheros que hay en git (salvo las carpetas de <code>specs/</code>, que están en la sección 13). Generado a partir de <code>git ls-files</code>.</p>
+<div class="tw"><table class=""><thead><tr><th>Grupo</th><th>Fichero</th><th>Qué hace</th><th>Cuándo</th></tr></thead><tbody><tr><td>Descarga</td><td><code>backfill_stats.py</code></td><td>Rellena el histórico de <code>stats</code>, <code>sleep</code> o <code>hrv</code> desde una fecha, saltando lo ya descargado.</td><td>A mano, para rellenar huecos</td></tr><tr><td>Descarga</td><td><code>garmin_details.py</code></td><td>Para cada actividad sin detalle: vueltas, zonas de FC, series de gimnasio, gráficas (ritmo, FC, cadencia, potencia, altitud) y clima. Pausa de 0,3 s entre llamadas.</td><td>Justo después de <code>garmin_sync.py</code></td></tr><tr><td>Descarga</td><td><code>garmin_login.py</code></td><td>Pide email, contraseña y código MFA en la terminal y guarda <b>solo los tokens</b> en <code>.garmin_tokens</code>. La contraseña no se guarda.</td><td>Una vez, o cuando caducan los tokens</td></tr><tr><td>Descarga</td><td><code>garmin_sync.py</code></td><td>Descarga los datos diarios (por defecto, los últimos 3 días; la primera vez 90), las actividades nuevas, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera.</td><td>A mano o desde los <code>.bat</code></td></tr><tr><td>Plan</td><td><code>plan.json</code></td><td>Los <b>datos</b> del plan: carreras, semanas, detalle de las series, sesiones por fecha y todos los textos (incluidas las plantillas con huecos).</td><td>Se edita a mano o con el skill <code>cambiar-plan</code></td></tr><tr><td>Dashboard</td><td><code>build_dashboard.py</code></td><td>El generador: lee <code>data/</code> y <code>plan.json</code>, construye <code>rows</code>, <code>DET</code> y <code>PL</code>, llama a <code>coach.py</code> y escribe <code>dashboard.html</code> con todo el HTML, CSS y JS. Al final ejecuta las comprobaciones.</td><td>Cada vez que se actualiza el dashboard</td></tr><tr><td>Dashboard</td><td><code>coach.py</code></td><td>Motor del <b>Resumen</b>: veredicto, mensaje, avisos, consejos, KPI y volumen de 12 semanas. Devuelve textos ya redactados; no pinta nada.</td><td>Lo llama <code>build_dashboard.py</code></td></tr><tr><td>Dashboard</td><td><code>serve.py</code></td><td>Servidor HTTP local sin caché (<code>no-store</code>), por defecto en el puerto 8765.</td><td>Opcional, para verlo en el navegador</td></tr><tr><td>Dashboard</td><td><code>ui/mobile.css</code></td><td>Estilos para móvil (≤ 860 px): barra inferior, densidad de tarjetas, tablas desplazables. Se incrusta en el HTML.</td><td>En cada generación</td></tr><tr><td>Dashboard</td><td><code>ui/mobile.js</code></td><td>Barra de navegación inferior, tablas desplazables, versiones de <code>bars()</code>/<code>line()</code> al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML.</td><td>En cada generación</td></tr><tr><td>Comprobación</td><td><code>comprobar.py</code></td><td>Comprobaciones automáticas, con seis modos: <code>plan</code>, <code>dashboard</code>, <code>navegador</code>, <code>specs</code>, <code>reglas</code> y <code>entrenamientos</code> (ver la sección 9).</td><td>En la generación, al cerrar una spec o a mano</td></tr><tr><td>Comprobación</td><td><code>comprobar_navegador.js</code></td><td>Maneja Edge o Chrome sin ventana por su protocolo de depuración (WebSocket de Node, sin dependencias) y pulsa cada pestaña en tres vistas.</td><td>Lo lanza <code>comprobar.py navegador</code></td></tr><tr><td>Comprobación</td><td><code>scripts/entrenamientos/arnes.py</code></td><td>Prueba sin Garmin: bloquea la red, cambia <code>garminconnect.Garmin</code> por un falso que anota las llamadas y ejecuta un script con <code>--ejecutar</code>. Imprime solo una huella.</td><td>Lo lanza <code>comprobar.py entrenamientos</code></td></tr><tr><td>Comprobación</td><td><code>scripts/entrenamientos/huellas.json</code></td><td>Huella SHA-256 de lo que envía cada script de entrenamientos.</td><td>Se reescribe con <code>comprobar.py entrenamientos actualizar</code></td></tr><tr><td>Escritura en Garmin</td><td><code>scripts/entrenamientos/create_club_5x1000_progresivo.py</code></td><td>Plantilla: pasos en bucle con un ritmo que baja serie a serie.</td><td>Solo con <code>--ejecutar</code> y confirmación</td></tr><tr><td>Escritura en Garmin</td><td><code>scripts/entrenamientos/create_club_november.py</code></td><td>Plantilla: varias sesiones en una ejecución.</td><td>Solo con <code>--ejecutar</code> y confirmación</td></tr><tr><td>Escritura en Garmin</td><td><code>scripts/entrenamientos/create_workout_10x400.py</code></td><td>Plantilla: grupo de repetición sin ritmo objetivo.</td><td>Solo con <code>--ejecutar</code> y confirmación</td></tr><tr><td>Escritura en Garmin</td><td><code>scripts/entrenamientos/create_workout_300_800.py</code></td><td>Plantilla: dos distancias con ritmo objetivo por paso; borra antes una versión anterior.</td><td>Solo con <code>--ejecutar</code> y confirmación</td></tr><tr><td>Escritura en Garmin</td><td><code>scripts/entrenamientos/create_zara_race.py</code></td><td>Plantilla: plan de carrera km a km con descripción por tramo y final abierto (<code>lap.button</code>).</td><td>Solo con <code>--ejecutar</code> y confirmación</td></tr><tr><td>Escritura en Garmin</td><td><code>scripts/entrenamientos/garmin_comun.py</code></td><td>Módulo común: <code>proteger()</code>, <code>conectar()</code>, <code>ritmo()</code>, <code>rango()</code>, <code>borrar()</code> y <code>subir()</code>.</td><td>Lo importan los scripts de entrenamientos</td></tr><tr><td>Escritura en Garmin</td><td><code>scripts/material/assign_novablast.py</code></td><td>Crea la zapatilla si no existe, la asigna a las carreras desde su estreno y la pone por defecto. No duplica si se repite.</td><td>Solo con <code>--ejecutar</code> y confirmación</td></tr><tr><td>Lanzador</td><td><code>Actualizar dashboard.bat</code></td><td><b>El de doble clic.</b> Los tres pasos con mensajes; abre el dashboard al terminar y se queda abierto si hay error.</td><td>Cuando el usuario quiere sus datos</td></tr><tr><td>Lanzador</td><td><code>run_sync.bat</code></td><td>Sync, detalles y dashboard sin ventana ni pausas; la salida va a <code>sync_output.log</code>. Ya no está programado.</td><td>Si algún día se programa</td></tr><tr><td>Claude</td><td><code>.claude/launch.json</code></td><td>Servidores para el panel de vista previa: <code>dashboard</code> (puerto 8765).</td><td>Al previsualizar</td></tr><tr><td>Claude</td><td><code>.claude/rules/interfaz.md</code></td><td>Regla <code>interfaz</code> (ver la sección 11).</td><td>Automática</td></tr><tr><td>Claude</td><td><code>.claude/rules/lanzadores.md</code></td><td>Regla <code>lanzadores</code> (ver la sección 11).</td><td>Automática</td></tr><tr><td>Claude</td><td><code>.claude/rules/plan.md</code></td><td>Regla <code>plan</code> (ver la sección 11).</td><td>Automática</td></tr><tr><td>Claude</td><td><code>.claude/rules/privacidad.md</code></td><td>Regla <code>privacidad</code> (ver la sección 11).</td><td>Automática</td></tr><tr><td>Claude</td><td><code>.claude/rules/python.md</code></td><td>Regla <code>python</code> (ver la sección 11).</td><td>Automática</td></tr><tr><td>Claude</td><td><code>.claude/rules/resumen.md</code></td><td>Regla <code>resumen</code> (ver la sección 11).</td><td>Automática</td></tr><tr><td>Claude</td><td><code>.claude/rules/sdd.md</code></td><td>Regla <code>sdd</code> (ver la sección 11).</td><td>Automática</td></tr><tr><td>Claude</td><td><code>.claude/skills/actualizar-dashboard/SKILL.md</code></td><td>Skill <code>actualizar-dashboard</code> (ver la sección 11).</td><td>Cuando encaja la petición</td></tr><tr><td>Claude</td><td><code>.claude/skills/ajustar-resumen/SKILL.md</code></td><td>Skill <code>ajustar-resumen</code> (ver la sección 11).</td><td>Cuando encaja la petición</td></tr><tr><td>Claude</td><td><code>.claude/skills/arreglar-sincronizacion/SKILL.md</code></td><td>Skill <code>arreglar-sincronizacion</code> (ver la sección 11).</td><td>Cuando encaja la petición</td></tr><tr><td>Claude</td><td><code>.claude/skills/cambiar-plan/SKILL.md</code></td><td>Skill <code>cambiar-plan</code> (ver la sección 11).</td><td>Cuando encaja la petición</td></tr><tr><td>Claude</td><td><code>.claude/skills/cambio-sdd/SKILL.md</code></td><td>Skill <code>cambio-sdd</code> (ver la sección 11).</td><td>Cuando encaja la petición</td></tr><tr><td>Claude</td><td><code>.claude/skills/crear-entrenamiento-garmin/SKILL.md</code></td><td>Skill <code>crear-entrenamiento-garmin</code> (ver la sección 11).</td><td>Cuando encaja la petición</td></tr><tr><td>Claude</td><td><code>.claude/skills/documentar-cambios/SKILL.md</code></td><td>Skill <code>documentar-cambios</code> (ver la sección 11).</td><td>Cuando encaja la petición</td></tr><tr><td>Claude</td><td><code>.claude/skills/revision-semanal/SKILL.md</code></td><td>Skill <code>revision-semanal</code> (ver la sección 11).</td><td>Cuando encaja la petición</td></tr><tr><td>Claude</td><td><code>.claude/skills/verificar-dashboard/SKILL.md</code></td><td>Skill <code>verificar-dashboard</code> (ver la sección 11).</td><td>Cuando encaja la petición</td></tr><tr><td>Claude</td><td><code>CLAUDE.md</code></td><td>Instrucciones para Claude: idioma, tabla de reglas, rutina manual de skills, ficheros clave y lo que no tocar.</td><td>Lo lee Claude en cada sesión</td></tr><tr><td>Documentación</td><td><code>ARQUITECTURA.md</code></td><td>La referencia técnica que se actualiza en cada cambio. Este HTML la explica de forma visual.</td><td>Se edita con cada cambio</td></tr><tr><td>Documentación</td><td><code>CHANGELOG.md</code></td><td>Registro de cada cambio: qué, por qué, ficheros, verificación y backlog.</td><td>Se añade una entrada por cambio</td></tr><tr><td>Documentación</td><td><code>README.md</code></td><td>Para personas: instalación, uso diario, estructura y privacidad.</td><td>—</td></tr><tr><td>Documentación</td><td><code>scripts/entrenamientos/README.md</code></td><td>Qué enseña cada plantilla, el módulo común y cómo crear un entrenamiento nuevo.</td><td>—</td></tr><tr><td>Documentación</td><td><code>scripts/material/README.md</code></td><td>Uso del script de material.</td><td>—</td></tr><tr><td>Configuración</td><td><code>.gitignore</code></td><td>Deja fuera de git <code>.venv/</code>, <code>.garmin_tokens</code>, <code>data/</code>, los logs, <code>dashboard.html</code> y <code>.claude/settings.local.json</code>.</td><td>—</td></tr></tbody></table></div>
+<h3>Fuera de git (a propósito)</h3>
+<ul class="compacta">
+ <li><code>data/</code>: todo lo descargado de Garmin. Datos de salud: nunca se sube.</li>
+ <li><code>.garmin_tokens</code>: la sesión de Garmin. Es una credencial.</li>
+ <li><code>dashboard.html</code>: el resultado; contiene los datos.</li>
+ <li><code>sync.log</code> y <code>sync_output.log</code>: registros de la sincronización.</li>
+ <li><code>.venv/</code>: el entorno de Python 3.14.</li>
+</ul>
+</section>
+
+<section id="datos">
+<h2>3. Flujo de datos</h2>
+<p class="lead">De la API de Garmin a lo que ves en pantalla, en cuatro saltos.</p>
+<figure class="diag"><svg viewBox="0 0 960 400" role="img" aria-labelledby="t-flujo">
+<title id="t-flujo">Flujo de datos desde Garmin Connect hasta el navegador</title>
+<defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+<text x="80" y="22" class="col">Garmin Connect</text><text x="300" y="22" class="col">data/ (JSON local)</text><text x="555" y="22" class="col">Generador</text><text x="830" y="22" class="col">Navegador</text>
+<g class="nodo"><rect x="10" y="40" width="140" height="300" rx="12"/><text x="80" y="160">API de Garmin</text><text x="80" y="180" class="sub">garminconnect</text><text x="80" y="200" class="sub">tokens en</text><text x="80" y="216" class="sub">.garmin_tokens</text></g>
+<g class="nodo"><rect x="210" y="40" width="180" height="34" rx="8"/><text x="300" y="62" class="sub">activities/ · activity_detail/</text></g>
+<g class="nodo"><rect x="210" y="82" width="180" height="34" rx="8"/><text x="300" y="104" class="sub">stats/ · sleep/ · hrv/</text></g>
+<g class="nodo"><rect x="210" y="124" width="180" height="34" rx="8"/><text x="300" y="146" class="sub">weight/ (+ manual.json)</text></g>
+<g class="nodo"><rect x="210" y="166" width="180" height="34" rx="8"/><text x="300" y="188" class="sub">lactate/ · performance/</text></g>
+<g class="nodo"><rect x="210" y="208" width="180" height="34" rx="8"/><text x="300" y="230" class="sub">profile/</text></g>
+<g class="nodo apagado"><rect x="210" y="250" width="180" height="48" rx="8"/><text x="300" y="270" class="sub">body_battery/ · stress/ · spo2/…</text><text x="300" y="288" class="sub">(se guardan, no se usan)</text></g>
+<g class="nodo acento"><rect x="210" y="306" width="180" height="34" rx="8"/><text x="300" y="328" class="sub">plan.json (a mano)</text></g>
+<g class="nodo acento"><rect x="450" y="40" width="210" height="300" rx="12"/><text x="555" y="70">build_dashboard.py</text>
+<text x="555" y="110" class="sub">rows → D (actividades)</text><text x="555" y="135" class="sub">DET → X (detalle)</text><text x="555" y="160" class="sub">PL: health, stats, weight,</text><text x="555" y="178" class="sub">lt, vo2, pred, plan, textos</text>
+<text x="555" y="210" class="sub">coach.py → PL.coach</text><text x="555" y="245" class="sub">+ ui/mobile.css · mobile.js</text><text x="555" y="280" class="sub">→ comprobar.py</text></g>
+<g class="nodo"><rect x="720" y="40" width="230" height="300" rx="12"/><text x="835" y="70">dashboard.html</text>
+<text x="835" y="105" class="sub">3 bloques JSON: #dj #xj #pj</text><text x="835" y="130" class="sub">7 pestañas, sin internet</text><text x="835" y="165" class="sub">Hoy · Resumen · Agenda</text><text x="835" y="185" class="sub">Rendimiento · Entrenamientos</text><text x="835" y="205" class="sub">Plan · Nutrición</text><text x="835" y="245" class="sub">el navegador solo pinta</text><text x="835" y="263" class="sub">y filtra: no pide datos</text></g>
+<g class="flecha" marker-end="url(#fl2)"><line x1="150" y1="190" x2="208" y2="190"/><line x1="390" y1="190" x2="448" y2="190"/><line x1="660" y1="190" x2="718" y2="190"/></g>
+<text x="480" y="385" class="nota">garmin_sync.py y garmin_details.py escriben en data/; nada se sube a ningún sitio. data/ y dashboard.html están fuera de git.</text>
+</svg></figure>
+<h3>Qué descarga <code>garmin_sync.py</code></h3>
+<div class="tw"><table><thead><tr><th>Carpeta de <code>data/</code></th><th>Origen (API)</th><th>Un fichero por</th><th>Se usa en</th></tr></thead><tbody>
+<tr><td><code>activities/</code></td><td><code>get_activities_by_date</code> + <code>get_activity</code></td><td>actividad (<code>&lt;id&gt;.json</code>) e índice <code>_index_latest.json</code></td><td>Todo: lista, Agenda, Resumen</td></tr>
+<tr><td><code>stats/</code></td><td><code>get_stats</code></td><td>día</td><td>Pasos, calorías; es el índice de días de la recuperación</td></tr>
+<tr><td><code>sleep/</code></td><td><code>get_sleep_data</code></td><td>día</td><td>Sueño (horas, fases, puntuación)</td></tr>
+<tr><td><code>hrv/</code></td><td><code>get_hrv_data</code></td><td>día</td><td>VFC nocturna, media de 7 días, estado y rango</td></tr>
+<tr><td><code>weight/</code></td><td><code>get_body_composition</code> + <code>manual.json</code></td><td>un fichero (último año)</td><td>Peso; lo apuntado a mano manda sobre Garmin el mismo día</td></tr>
+<tr><td><code>lactate/</code></td><td>umbral de lactato (tramos de 364 días)</td><td>un fichero</td><td>Rendimiento: ritmo, FC y potencia en umbral</td></tr>
+<tr><td><code>performance/</code></td><td>VO2 máx. y predicciones de carrera</td><td>dos ficheros</td><td>Rendimiento y Resumen</td></tr>
+<tr><td><code>profile/</code></td><td>perfil y dispositivos</td><td>dos ficheros</td><td>Peso de respaldo y umbral de FC</td></tr>
+<tr><td><code>heart_rate/</code>, <code>stress/</code>, <code>body_battery/</code>, <code>spo2/</code>, <code>respiration/</code>, <code>steps/</code>, <code>training_readiness/</code></td><td>series diarias</td><td>día</td><td>Se guardan; aún no se usan</td></tr>
+</tbody></table></div>
+<p>Modo incremental: por defecto baja los últimos 3 días (la primera vez, 90). <code>--days N</code>, <code>--since FECHA</code> y <code>--activities-only</code> cambian el rango. Las actividades ya guardadas no se vuelven a pedir. Cada fallo se apunta en <code>sync.log</code> y no para el proceso.</p>
+<h3>Qué añade <code>garmin_details.py</code></h3>
+<p>Para cada actividad del índice que aún no tiene fichero en <code>data/activity_detail/</code>: <b>vueltas</b> (<code>splits</code>), <b>tiempo por zona de FC</b>, <b>series de gimnasio</b> (solo fuerza), <b>gráficas</b> (ritmo, FC, cadencia, potencia y altitud, hasta 300 puntos) y <b>clima</b>. Pausa de 0,3 s entre llamadas para no saturar la API.</p>
+</section>
+
+<section id="generacion">
+<h2>4. Generación del dashboard</h2>
+<p class="lead"><code>build_dashboard.py</code> es un script lineal: lee, transforma, incrusta y comprueba.</p>
+<ol>
+ <li><b>Actividades → <code>rows</code></b>: un registro por actividad (fecha, distancia, duración, FC, ritmo, carga, mejores parciales de 1 km, 1 milla y 5 km), de la más reciente a la más antigua.</li>
+ <li><b>Detalle → <code>DET</code></b>: vueltas, zonas, clima, gráficas reducidas a 160 puntos y series de gimnasio.</li>
+ <li><b>Plan</b>: <code>cargar_plan()</code> lee <code>plan.json</code> y <code>comprobar.plan()</code> valida su formato. Con un error se para aquí, antes de leer nada más.</li>
+ <li><b>Peso, umbral, pasos y recuperación</b>: listas de objetos con nombre (<code>{fecha, kg}</code>, <code>{fecha, velocidad, fc, potencia}</code>, <code>{fecha, pasos, kcal…}</code>, <code>{fecha, sueno_h, vfc…}</code>).</li>
+ <li><b>Rendimiento</b>: <code>PL.vo2</code> = <code>{fecha, valor}</code>, <code>PL.pred</code> = <code>{fecha, t5k, t10k, media, maraton}</code> en segundos.</li>
+ <li><b>Resumen</b>: <code>coach(rows, DET, PL)</code>. Si fallara, el dashboard se genera igualmente con un aviso.</li>
+ <li><b>Plantilla</b>: sustituye <code>__DATA__</code>, <code>__DET__</code> y <code>__PLAN__</code> por JSON (con <code>&lt;/</code> escapado para no cerrar el <code>&lt;script&gt;</code>), e incrusta <code>ui/mobile.css</code> y <code>ui/mobile.js</code>.</li>
+ <li><b>Escribe</b> <code>dashboard.html</code> y ejecuta <code>comprobar.py dashboard</code> y, si pasa, <code>comprobar.py navegador</code>. Sale con 1 si algo falla, para que el <code>.bat</code> se pare.</li>
+</ol>
+<h3>Lo que llega al navegador</h3>
+<div class="tw"><table><thead><tr><th>Bloque</th><th>Variable JS</th><th>Contenido</th></tr></thead><tbody>
+<tr><td><code>&lt;script id="dj"&gt;</code></td><td><code>D</code></td><td>Actividades (<code>rows</code>)</td></tr>
+<tr><td><code>&lt;script id="xj"&gt;</code></td><td><code>X</code></td><td>Detalle por actividad (<code>DET</code>)</td></tr>
+<tr><td><code>&lt;script id="pj"&gt;</code></td><td><code>PL</code></td><td>Plan, textos, recuperación, pasos, peso, umbral, VO2, predicciones y Resumen</td></tr>
+</tbody></table></div>
+<h3>Forma de <code>PL</code></h3>
+<p>Desde las specs 0007, 0014 y 0015, <b>todo se lee por nombre</b>; no queda ningún dato leído por posición.</p>
+<div class="tw"><table><thead><tr><th>Campo</th><th>Cada elemento</th></tr></thead><tbody>
+<tr><td><code>PL.health</code></td><td><code>fecha</code>, <code>sueno_h</code>, <code>sueno_pts</code>, <code>profundo_h</code>, <code>rem_h</code>, <code>vfc</code>, <code>vfc_7d</code>, <code>vfc_estado</code>, <code>vfc_baja</code>, <code>vfc_alta</code>, <code>fc_reposo</code>, <code>bb_despertar</code>, <code>bb_max</code>, <code>bb_min</code>, <code>estres</code></td></tr>
+<tr><td><code>PL.stats</code></td><td><code>fecha</code>, <code>pasos</code>, <code>objetivo</code>, <code>kcal</code>, <code>kcal_activas</code></td></tr>
+<tr><td><code>PL.weeks</code></td><td><code>n</code>, <code>lunes</code>, <code>fase</code>, <code>km</code>, <code>larga</code>, <code>clave</code>, <code>cuestas</code>, <code>carrera</code></td></tr>
+<tr><td><code>PL.races</code></td><td><code>fecha</code>, <code>nombre</code>, <code>distancia</code>, <code>provisional</code></td></tr>
+<tr><td><code>PL.lt</code> · <code>PL.vo2</code> · <code>PL.pred</code></td><td><code>{fecha, velocidad, fc, potencia}</code> · <code>{fecha, valor}</code> · <code>{fecha, t5k, t10k, media, maraton}</code></td></tr>
+<tr><td><code>PL.weight</code></td><td><code>profile</code> (peso del perfil) y <code>series</code> de <code>{fecha, kg}</code></td></tr>
+<tr><td><code>PL.detail</code> · <code>PL.dias</code> · <code>PL.textos</code></td><td>De <code>plan.json</code> (sección 5)</td></tr>
+<tr><td><code>PL.coach</code></td><td><code>verdict</code>, <code>msg</code>, <code>good</code>, <code>watch</code>, <code>info</code>, <code>actions</code>, <code>kpi</code>, <code>vol</code>, <code>days_since_run</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="plan">
+<h2>5. Plan de entrenamiento</h2>
+<p class="lead">Los <b>datos y los textos</b> del plan están en <code>plan.json</code>; la <b>lógica</b> (qué toca cada día de la semana según el número de semana) está en <code>dayPlan()</code> y <code>steps()</code>.</p>
+<figure class="diag"><svg viewBox="0 0 960 300" role="img" aria-labelledby="t-plan">
+<title id="t-plan">Cómo se decide qué toca cada día y qué texto se muestra</title>
+<defs><marker id="fl3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+<g class="nodo acento"><rect x="10" y="20" width="200" height="260" rx="12"/><text x="110" y="48">plan.json</text>
+<text x="110" y="85" class="sub">carreras {fecha, nombre…}</text><text x="110" y="110" class="sub">semanas {n, lunes, km…}</text><text x="110" y="135" class="sub">detalle (series por semana)</text><text x="110" y="160" class="sub">dias (sesión por fecha)</text><text x="110" y="185" class="sub">textos: sesiones, frases,</text><text x="110" y="203" class="sub">gimnasio, carreras,</text><text x="110" y="221" class="sub">ritmos, claves…</text></g>
+<g class="nodo"><rect x="270" y="20" width="200" height="120" rx="12"/><text x="370" y="48">dayPlan()</text><text x="370" y="78" class="sub">1. semana tipo por</text><text x="370" y="96" class="sub">número de semana</text><text x="370" y="120" class="sub">2. encima, plan.json → dias</text></g>
+<g class="nodo"><rect x="270" y="160" width="200" height="120" rx="12"/><text x="370" y="188">steps(p, semana)</text><text x="370" y="218" class="sub">condiciones en el código</text><text x="370" y="238" class="sub">→ TS.nombre / TF.nombre</text><text x="370" y="258" class="sub">TPL() rellena {km}, {rutina}…</text></g>
+<g class="nodo"><rect x="530" y="20" width="200" height="120" rx="12"/><text x="630" y="48">Calendario</text><text x="630" y="78" class="sub">pestaña Plan y Agenda</text><text x="630" y="98" class="sub">color e icono por tipo</text><text x="630" y="118" class="sub">(COL, ICO)</text></g>
+<g class="nodo ok"><rect x="530" y="160" width="200" height="120" rx="12"/><text x="630" y="188">Ficha «Qué hacer»</text><text x="630" y="218" class="sub">openSession(fecha)</text><text x="630" y="238" class="sub">+ km a km si es la carrera</text><text x="630" y="258" class="sub">+ alimentación del día</text></g>
+<g class="nodo"><rect x="790" y="90" width="160" height="120" rx="12"/><text x="870" y="118">Lo hecho</text><text x="870" y="148" class="sub">actividades del día</text><text x="870" y="168" class="sub">agVerdict(): Cumplido,</text><text x="870" y="186" class="sub">Más corto, No hecho…</text></g>
+<g class="flecha" marker-end="url(#fl3)"><line x1="210" y1="80" x2="268" y2="80"/><line x1="210" y1="220" x2="268" y2="220"/><line x1="370" y1="140" x2="370" y2="158"/><line x1="470" y1="80" x2="528" y2="80"/><line x1="470" y1="220" x2="528" y2="220"/><line x1="730" y1="80" x2="788" y2="130"/><line x1="730" y1="220" x2="788" y2="175"/></g>
+</svg></figure>
+<h3>Secciones de <code>plan.json</code></h3>
+<p>Secciones: <code>carreras</code>, <code>semanas</code>, <code>detalle</code>, <code>dias</code>, <code>textos</code>. Dentro de <code>textos</code>: <code>fuerza_casa</code>, <code>gimnasio</code>, <code>carreras</code>, <code>zara_km</code>, <code>sesiones</code>, <code>ritmos</code>, <code>ritmos_nota</code>, <code>claves</code>, <code>frases</code>.</p>
+<div class="tw"><table><thead><tr><th>Sección</th><th>Forma</th><th>Para qué</th></tr></thead><tbody>
+<tr><td><code>carreras</code></td><td><code>{"fecha", "nombre", "distancia", "provisional"}</code></td><td>Carreras del plan; el domingo de su semana se convierte en carrera.</td></tr>
+<tr><td><code>semanas</code></td><td><code>{"n", "lunes", "fase", "km", "larga", "clave", "cuestas", "carrera"}</code></td><td>Una por semana, numeradas desde 0 y consecutivas.</td></tr>
+<tr><td><code>detalle</code></td><td><code>{"nº de semana": [[paso, texto], …]}</code></td><td>Las series del miércoles de cada semana.</td></tr>
+<tr><td><code>dias</code></td><td><code>{"AAAA-MM-DD": {t, label, km, w, st?, fv?, nota?}}</code></td><td>Una sesión concreta que sustituye a la de la semana tipo.</td></tr>
+<tr><td><code>textos</code></td><td>rutinas, carreras, km a km, <code>sesiones</code> y <code>frases</code></td><td>Todo lo que dice el plan, incluidas las plantillas con huecos.</td></tr>
+</tbody></table></div>
+<h3>Semana tipo</h3>
+<div class="tw"><table><thead><tr><th>Día</th><th>Sesión base</th></tr></thead><tbody>
+<tr><td>Lunes</td><td>Funcional (completo, suave, solo tren superior o descanso según la semana)</td></tr>
+<tr><td>Martes</td><td>Rodaje fácil + rectas</td></tr>
+<tr><td>Miércoles</td><td>Calidad: la <code>clave</code> de la semana; desde diciembre, la sesión que publica el club</td></tr>
+<tr><td>Jueves</td><td>Funcional de fuerza (rutinas A/B/L) o descanso</td></tr>
+<tr><td>Viernes</td><td>Pilates</td></tr>
+<tr><td>Sábado</td><td>Tirada larga; cycling en semanas de recuperación; activación si el domingo hay carrera</td></tr>
+<tr><td>Domingo</td><td>Carrera, descanso total en semanas de carga o actividad libre suave</td></tr>
+</tbody></table></div>
+<h3>Tipos de día (<code>t</code>)</h3>
+<p><code>q</code> calidad · <code>e</code> rodaje · <code>l</code> tirada larga · <code>r</code> carrera · <code>hx</code> funcional · <code>gym</code> fuerza (A/B/L) · <code>px</code> Pilates · <code>bk</code> cycling/DIF · <code>x</code> libre · <code>end</code> endurance · <code>str</code> fuerza en casa · <code>rest</code> descanso. Cada uno tiene color (<code>COL</code>) e icono (<code>ICO</code>); <code>comprobar.py plan</code> lee los tipos válidos de <code>COL</code>.</p>
+<h3>Cómo elige <code>steps()</code> el «Qué hacer»</h3>
+<ol>
+ <li>Si el día trae <code>st</code> (pasos a mano), se usan esos.</li>
+ <li>Si no, según el tipo y la variante (<code>fv</code>, <code>v</code>, palabras de la etiqueta) devuelve un bloque de <code>textos.sesiones</code> (<code>TS.nombre</code>).</li>
+ <li>Los textos con datos son <b>plantillas</b>: <code>TPL(TS.e_rodaje, {km: 7})</code> rellena los huecos y <code>FR(TF.nombre, …)</code> las frases cortas. Huecos válidos: <code>{clase}</code>, <code>{cuestas}</code>, <code>{km}</code>, <code>{label}</code>, <code>{lite}</code>, <code>{m}</code>, <code>{porque}</code>, <code>{rectas}</code>, <code>{rutina}</code>.</li>
+ <li>La calidad usa <code>detalle</code> de la semana; la carrera, <code>textos.carreras</code> por nombre, y la de 10K tiene además su tabla km a km.</li>
+</ol>
+<div class="aviso">Un hueco sin valor se deja visible (<code>{km}</code>) para que se note. <code>comprobar.py plan</code> rechaza huecos desconocidos y avisa si falta una plantilla o frase que usa el código.</div>
+</section>
+
+<section id="resumen">
+<h2>6. Resumen del entrenador (<code>coach.py</code>)</h2>
+<p class="lead"><code>coach(rows, det, plan, today, lthr)</code> devuelve textos ya redactados; el HTML solo los pinta (<code>renderRs()</code>).</p>
+<div class="tw"><table><thead><tr><th>Mide</th><th>Cómo</th><th>Aviso si…</th></tr></thead><tbody>
+<tr><td>Volumen</td><td>km de la semana y media de 4 semanas frente a las 4 próximas del plan</td><td>por debajo del 70 % (info por debajo del 90 %)</td></tr>
+<tr><td>Constancia</td><td>salidas a correr en 14 días</td><td>3 o menos</td></tr>
+<tr><td>Fuerza</td><td>sesiones de fuerza, HIIT, pilates, yoga o cardio en sala en 14 días</td><td>ninguna</td></tr>
+<tr><td>Tirada larga</td><td>lo más largo en 21 días frente a la próxima larga</td><td>faltan más de 3 km</td></tr>
+<tr><td>Intensidad</td><td>tiempo en Z1–Z2 en 28 días</td><td>menos del 60 %</td></tr>
+<tr><td>Sueño</td><td>media de 14 días</td><td>menos de 6,5 h</td></tr>
+<tr><td>VFC</td><td>estado del último día</td><td>distinto de «equilibrada»</td></tr>
+<tr><td>Pulso en reposo</td><td>7 días frente a los 28 anteriores</td><td>sube 3 ppm o más</td></tr>
+<tr><td>VO2 máx.</td><td>cambio en 8 semanas</td><td>baja más de 0,5</td></tr>
+<tr><td>Predicción de media</td><td>última predicción de Garmin frente a la de hace 3 meses, y frente al objetivo de la media (constante en <code>coach.py</code>)</td><td>— (siempre es informativa)</td></tr>
+<tr><td>Última carrera</td><td>carrera del plan en los últimos 10 días frente a la predicción</td><td>FC sospechosamente baja (posible fallo del sensor)</td></tr>
+<tr><td>Peso</td><td>tendencia de 21 días frente al objetivo (constante en <code>coach.py</code>)</td><td>—</td></tr>
+</tbody></table></div>
+<p><b>Veredicto</b>: 0–1 avisos «En buen camino», 2–3 «Bien, con cosas que ajustar», 4 o más «Toca reajustar». Los decimales de los textos van con coma (<code>_n()</code>). Para cambiar un umbral: skill <code>ajustar-resumen</code>.</p>
+</section>
+
+<section id="interfaz">
+<h2>7. Interfaz</h2>
+<p class="lead">Una página, siete pestañas y dos cajones laterales (actividad y sesión).</p>
+<div class="tw"><table class=""><thead><tr><th><code>data-t</code></th><th>Pestaña</th><th>Función</th><th>Qué muestra</th></tr></thead><tbody><tr><td><code>hoy</code></td><td>Hoy</td><td><code>renderHoy()</code></td><td>Sesión de hoy, próxima carrera y semana; valoración de recuperación; sueño, VFC, Body Battery; pasos y calorías.</td></tr><tr><td><code>rs</code></td><td>Resumen</td><td><code>renderRs()</code></td><td>El Resumen de <code>coach.py</code>: veredicto, KPI, lo que va bien, lo que vigilar y consejos.</td></tr><tr><td><code>ag</code></td><td>Agenda</td><td><code>renderAg()</code></td><td>Una tarjeta por día: plan, lo hecho, recuperación, valoración (<code>agVerdict</code>) y consejo.</td></tr><tr><td><code>rd</code></td><td>Rendimiento</td><td><code>renderRd()</code></td><td>VO2 máx., predicciones de carrera, umbral de lactato (ritmo, FC, potencia) y mejores marcas.</td></tr><tr><td><code>ls</code></td><td>Entrenamientos</td><td><code>renderLs()</code></td><td>Lista filtrable de actividades; cada una abre su ficha (<code>openAct</code>).</td></tr><tr><td><code>pl</code></td><td>Plan</td><td><code>renderPl()</code></td><td>Objetivo y fases, calendario mensual (<code>renderCal</code>), próximas carreras, ritmos de referencia y cumplimiento semanal.</td></tr><tr><td><code>nu</code></td><td>Nutrición</td><td><code>renderNu()</code></td><td>Calorías y carbohidratos por tipo de día (<code>nutDay</code>), proyección y menús de ejemplo.</td></tr></tbody></table></div>
+<h3>Piezas reutilizables</h3>
+<div class="grid2">
+ <div class="tarjeta"><h4><code>bars(el, datos, op)</code></h4><p>Barras en SVG con tooltip. Opciones <code>paso</code> y <code>tfmt</code> para marcas redondas (eje de sueño). <code>ui/mobile.js</code> la sustituye por una versión al ancho real: un cambio va en las dos.</p></div>
+ <div class="tarjeta"><h4><code>line(el, xs, series, op)</code></h4><p>Líneas en SVG con cursor y tooltip; cada serie con su escala. También la sustituye <code>ui/mobile.js</code>.</p></div>
+ <div class="tarjeta"><h4><code>openAct(id)</code> · <code>openSession(fecha)</code></h4><p>Cajones con el detalle de una actividad (vueltas, zonas, series, clima) o la sesión de un día (Qué hacer, alimentación, lo hecho).</p></div>
+ <div class="tarjeta"><h4><code>agVerdict()</code></h4><p>Valoración de cada día de la Agenda: Cumplido (85–120 % de los km), Más corto/largo, Cambiado por…, No hecho, Extra en día de descanso, Hecho, más intenso (límites de FC leídos del plan).</p></div>
+</div>
+<h3>Diseño</h3>
+<ul class="compacta">
+ <li><b>Colores de estado</b> con variables: <code>--ok</code>, <code>--warn</code>, <code>--bad</code>, <code>--neutral</code>, con versión clara y oscura. Los colores de tipo de actividad y de series de gráficas son fijos.</li>
+ <li><b>Decimales con coma</b> en todo lo visible (<code>fN</code>, <code>fR</code>); los datos internos y las coordenadas SVG siguen con punto.</li>
+ <li><b>Tema</b> claro u oscuro según el sistema o el botón; atributo <code>data-theme</code> en <code>&lt;html&gt;</code>.</li>
+ <li><b>Móvil</b> (≤ 860 px, <code>ui/mobile.*</code>): barra inferior con iconos, tablas desplazables, gráficas al ancho real, tarjetas compactas y cajón que se cierra con un gesto.</li>
+</ul>
+</section>
+
+<section id="escritura">
+<h2>8. Escritura en Garmin</h2>
+<p class="lead">Los únicos scripts que <b>cambian la cuenta de Garmin</b>. Todos salen sin tocar nada salvo que se lancen con <code>--ejecutar</code>, y con Claude siempre se pide confirmación antes.</p>
+<div class="grid2">
+ <div class="tarjeta"><h4><code>scripts/entrenamientos/</code></h4><p>Plantillas reales para crear un entrenamiento, programarlo en una fecha y enviarlo al reloj. Un script nuevo solo describe el entrenamiento; lo demás lo pone <code>garmin_comun.py</code>.</p></div>
+ <div class="tarjeta"><h4><code>scripts/material/</code></h4><p><code>assign_novablast.py</code>: crea la zapatilla si no existe, la asigna a las carreras desde su estreno y la pone por defecto. Repetirlo no duplica nada.</p></div>
+</div>
+<h3><code>garmin_comun.py</code></h3>
+<pre><code>proteger(__doc__, __file__)     # sin --ejecutar: sale con «no se ha tocado Garmin»
+api = conectar()                # sesión de .garmin_tokens
+borrar(api, [id])               # opcional: sustituir uno existente
+pasos = [create_warmup_step(…), create_distance_interval_step(…, **rango(5, 30)), …]
+subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía al reloj</code></pre>
+<h3>Probar sin tocar la cuenta</h3>
+<p><code>comprobar.py entrenamientos</code> ejecuta cada <code>create_*.py</code> con <code>--ejecutar</code> dentro de <code>arnes.py</code>, que <b>bloquea la red</b> y sustituye Garmin por un <b>falso</b> que anota las llamadas. Compara la huella de esas llamadas (borrados, entrenamientos, fechas y envíos) con <code>huellas.json</code>. Si un cambio es intencionado: <code>comprobar.py entrenamientos actualizar</code>.</p>
+</section>
+
+<section id="comprobaciones">
+<h2>9. Comprobaciones</h2>
+<p class="lead"><code>comprobar.py</code> tiene seis modos (<code>dashboard</code>, <code>specs</code>, <code>plan</code>, <code>navegador</code>, <code>reglas</code>, <code>entrenamientos</code>). Todos imprimen <code>ERROR</code>/<code>AVISO</code> y salen con 1 si hay errores; ninguno imprime datos personales.</p>
+<figure class="diag"><svg viewBox="0 0 960 290" role="img" aria-labelledby="t-comp">
+<title id="t-comp">Cuándo se ejecuta cada comprobación</title>
+<defs><marker id="fl4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+<text x="120" y="22" class="col">Momento</text><text x="520" y="22" class="col">Qué se ejecuta</text>
+<g class="nodo acento"><rect x="10" y="40" width="220" height="60" rx="10"/><text x="120" y="66">Generar el dashboard</text><text x="120" y="86" class="sub">build_dashboard.py / .bat</text></g>
+<g class="nodo acento"><rect x="10" y="125" width="220" height="60" rx="10"/><text x="120" y="151">Cerrar una spec</text><text x="120" y="171" class="sub">skill cambio-sdd</text></g>
+<g class="nodo acento"><rect x="10" y="210" width="220" height="60" rx="10"/><text x="120" y="236">Crear o cambiar un script</text><text x="120" y="256" class="sub">de entrenamientos</text></g>
+<g class="nodo ok"><rect x="290" y="40" width="150" height="60" rx="10"/><text x="365" y="66">plan</text><text x="365" y="86" class="sub">formato de plan.json</text></g>
+<g class="nodo ok"><rect x="460" y="40" width="150" height="60" rx="10"/><text x="535" y="66">dashboard</text><text x="535" y="86" class="sub">JS, JSON, pestañas</text></g>
+<g class="nodo ok"><rect x="630" y="40" width="320" height="60" rx="10"/><text x="790" y="66">navegador</text><text x="790" y="86" class="sub">Edge sin ventana: escritorio, móvil y oscuro</text></g>
+<g class="nodo ok"><rect x="290" y="125" width="150" height="60" rx="10"/><text x="365" y="151">specs</text><text x="365" y="171" class="sub">criterios, tareas, backlog</text></g>
+<g class="nodo ok"><rect x="460" y="125" width="150" height="60" rx="10"/><text x="535" y="151">reglas</text><text x="535" y="171" class="sub">cada .py/.bat en su regla</text></g>
+<g class="nodo ok"><rect x="290" y="210" width="320" height="60" rx="10"/><text x="450" y="236">entrenamientos</text><text x="450" y="256" class="sub">Garmin falso + red bloqueada → huellas.json</text></g>
+<g class="flecha" marker-end="url(#fl4)"><line x1="230" y1="70" x2="288" y2="70"/><line x1="440" y1="70" x2="458" y2="70"/><line x1="610" y1="70" x2="628" y2="70"/><line x1="230" y1="155" x2="288" y2="155"/><line x1="440" y1="155" x2="458" y2="155"/><line x1="230" y1="240" x2="288" y2="240"/></g>
+<text x="790" y="170" class="nota">Cada una sale con código 1 si falla,</text><text x="790" y="190" class="nota">y la siguiente no se ejecuta.</text>
+</svg></figure>
+<div class="tw"><table><thead><tr><th>Modo</th><th>Detecta</th></tr></thead><tbody>
+<tr><td><code>plan</code></td><td>Formato de <code>plan.json</code>: fechas, lunes que caen en lunes, semanas consecutivas, tipos de día, km numéricos, semanas existentes, variantes, campos desconocidos (aviso), plantillas y frases que usa el código, huecos desconocidos.</td></tr>
+<tr><td><code>dashboard</code></td><td>Sintaxis del JavaScript con <code>node --check</code> (cada bloque y todos juntos, para pillar declaraciones duplicadas), JSON incrustado válido, cada pestaña con contenedor y función.</td></tr>
+<tr><td><code>navegador</code></td><td>Abre el HTML en Edge o Chrome sin ventana (perfil temporal que se borra) en escritorio, móvil y escritorio oscuro. Error con excepciones, <code>console.error</code>, pestañas vacías, gráficas sin dibujar, <code>undefined</code>/<code>NaN</code> en pantalla, scroll horizontal en móvil, tema oscuro que no se aplica o una ficha sin «Qué hacer». Sin navegador o sin Node, solo avisa.</td></tr>
+<tr><td><code>specs</code></td><td>En cada spec cerrada: criterios marcados, tareas hechas, «Revisión al cierre» y los ítems de backlog que resolvió en <code>hecho</code>. Al final ejecuta <code>reglas</code>.</td></tr>
+<tr><td><code>reglas</code></td><td>Cada <code>.py</code> y <code>.bat</code> del proyecto está en <code>paths:</code> de su regla; ningún patrón coge ficheros de <code>.venv</code>.</td></tr>
+<tr><td><code>entrenamientos</code></td><td>Los scripts de entrenamientos siguen enviando lo mismo (Garmin falso, red bloqueada).</td></tr>
+</tbody></table></div>
+<div class="bien">La generación completa tarda unos 8 s: 1,4 s de generar y el resto de comprobar en el navegador las tres vistas.</div>
+</section>
+
+<section id="uso">
+<h2>10. Uso diario</h2>
+<p class="lead">Todo es manual; no hay ninguna tarea programada.</p>
+<div class="grid2">
+ <div class="tarjeta"><h4>Doble clic en <code>Actualizar dashboard.bat</code></h4><p>Sincroniza, descarga detalles, genera, comprueba y abre el dashboard. Si algo falla, la ventana se queda abierta con el error.</p></div>
+ <div class="tarjeta"><h4><code>run_sync.bat</code></h4><p>Lo mismo sin ventana ni pausas, con la salida en <code>sync_output.log</code> (no en <code>sync.log</code>, para evitar el bloqueo del fichero). Se conserva por si se programa.</p></div>
+</div>
+<h3>Ciclo completo a mano</h3>
+<pre><code>.\.venv\Scripts\python.exe garmin_login.py      # solo la primera vez (o si caduca)
+.\.venv\Scripts\python.exe garmin_sync.py
+.\.venv\Scripts\python.exe garmin_details.py
+.\.venv\Scripts\python.exe build_dashboard.py   # genera y comprueba
+.\.venv\Scripts\python.exe serve.py 8765 .      # opcional: http://127.0.0.1:8765/dashboard.html</code></pre>
+</section>
+
+<section id="claude">
+<h2>11. Trabajo con Claude</h2>
+<p class="lead"><code>CLAUDE.md</code> fija el idioma, la privacidad y la rutina; las <b>reglas</b> se aplican solas según el fichero que se toque y los <b>skills</b> guían cada tarea habitual.</p>
+<h3>Reglas (<code>.claude/rules/</code>)</h3>
+<div class="tw"><table class=""><thead><tr><th>Regla</th><th>Se aplica a</th><th>Qué cubre</th></tr></thead><tbody><tr><td><code>interfaz.md</code></td><td><code>ui/**</code>, <code>build_dashboard.py</code></td><td>Español, sin recursos externos, decimales con coma, colores de estado, tema y móvil.</td></tr><tr><td><code>lanzadores.md</code></td><td><code>run_sync.bat</code>, <code>Actualizar dashboard.bat</code></td><td>Rutas relativas, sin pausas en <code>run_sync.bat</code>, logs separados.</td></tr><tr><td><code>plan.md</code></td><td><code>plan.json</code>, <code>build_dashboard.py</code></td><td>Formato de <code>plan.json</code>, plantillas, fechas, objetos con nombre.</td></tr><tr><td><code>privacidad.md</code></td><td><b>siempre</b></td><td>Datos de salud, credenciales, repositorio privado.</td></tr><tr><td><code>python.md</code></td><td><code>backfill_stats.py</code>, <code>build_dashboard.py</code>, <code>coach.py</code>, <code>comprobar.py</code>, <code>garmin_details.py</code>, <code>garmin_login.py</code>, <code>garmin_sync.py</code>, <code>serve.py</code>, <code>scripts/**/*.py</code></td><td><code>.venv</code>, UTF-8, nada contra Garmin sin confirmación, pausas de la API.</td></tr><tr><td><code>resumen.md</code></td><td><code>coach.py</code></td><td>Textos y umbrales del entrenador.</td></tr><tr><td><code>sdd.md</code></td><td><b>siempre</b></td><td>Proceso spec → aprobación → tareas → backlog → registro.</td></tr></tbody></table></div>
+<h3>Skills (<code>.claude/skills/</code>)</h3>
+<div class="tw"><table class=""><thead><tr><th>Skill</th><th>Para qué</th></tr></thead><tbody><tr><td><code>actualizar-dashboard</code></td><td>Sincroniza Garmin, descarga los detalles nuevos y regenera dashboard.html.</td></tr><tr><td><code>ajustar-resumen</code></td><td>Cambia los umbrales, textos o reglas del Resumen del entrenador (coach.py) y comprueba cómo afectan al veredicto, a los avisos y a los consejos.</td></tr><tr><td><code>arreglar-sincronizacion</code></td><td>Diagnostica y corrige fallos de la sincronización con Garmin (login caducado, PermissionError en los logs, datos que faltan, errores de la API).</td></tr><tr><td><code>cambiar-plan</code></td><td>Modifica el plan de entrenamiento del dashboard (sesión de un día, semana completa o carrera) en plan.json y lo regenera.</td></tr><tr><td><code>cambio-sdd</code></td><td>Guía cualquier cambio del proyecto con SDD completo: crea la carpeta de spec (spec.md, backlog.md y tareas.md), espera la aprobación, implementa tarea a tarea, verifica y registra en CHANGELOG.md.</td></tr><tr><td><code>crear-entrenamiento-garmin</code></td><td>Crea y envía al reloj un entrenamiento nuevo en Garmin Connect (series, tirada o sesión con ritmos por paso).</td></tr><tr><td><code>documentar-cambios</code></td><td>Actualiza ARQUITECTURA.md y el README después de cualquier cambio de código, plan, pestaña, regla del entrenador o tarea programada.</td></tr><tr><td><code>revision-semanal</code></td><td>Hace el informe de la semana: km frente al plan, sesiones cumplidas, sueño y recuperación, y qué ajustar la semana siguiente.</td></tr><tr><td><code>verificar-dashboard</code></td><td>Comprueba en el navegador que dashboard.html carga sin errores, que las pestañas funcionan y que la vista móvil no tiene scroll horizontal.</td></tr></tbody></table></div>
+<h3>Proceso SDD</h3>
+<p>Todo cambio del proyecto pasa por una spec en <code>specs/NNNN-nombre/</code> con <code>spec.md</code>, <code>tareas.md</code> y <code>backlog.md</code>. No hay backlog global: cada spec tiene el suyo, y un ítem cambia de estado (<code>pendiente</code> → <code>en curso (spec, tarea)</code> → <code>hecho</code>, o <code>descartado</code> con motivo) en el momento en que cambia la tarea que lo resuelve.</p>
+<figure class="diag"><svg viewBox="0 0 960 250" role="img" aria-labelledby="t-sdd">
+<title id="t-sdd">Proceso SDD de cada cambio</title>
+<defs><marker id="fl5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+<g class="nodo"><rect x="10" y="20" width="170" height="80" rx="10"/><text x="95" y="50">1. Spec</text><text x="95" y="72" class="sub">spec.md · tareas.md</text><text x="95" y="88" class="sub">backlog.md (borrador)</text></g>
+<g class="nodo acento"><rect x="200" y="20" width="170" height="80" rx="10"/><text x="285" y="50">2. Aprobación</text><text x="285" y="72" class="sub">el usuario dice sí;</text><text x="285" y="88" class="sub">sin sí no hay código</text></g>
+<g class="nodo"><rect x="390" y="20" width="170" height="80" rx="10"/><text x="475" y="50">3. Tareas</text><text x="475" y="72" class="sub">una a una; el ítem de</text><text x="475" y="88" class="sub">backlog: en curso → hecho</text></g>
+<g class="nodo ok"><rect x="580" y="20" width="170" height="80" rx="10"/><text x="665" y="50">4. Verificación</text><text x="665" y="72" class="sub">cada criterio, con</text><text x="665" y="88" class="sub">huellas antes/después</text></g>
+<g class="nodo"><rect x="770" y="20" width="180" height="80" rx="10"/><text x="860" y="50">5. Registro</text><text x="860" y="72" class="sub">CHANGELOG.md</text><text x="860" y="88" class="sub">ARQUITECTURA.md</text></g>
+<g class="nodo"><rect x="580" y="140" width="170" height="80" rx="10"/><text x="665" y="170">6. Cierre</text><text x="665" y="192" class="sub">revisión del backlog</text><text x="665" y="208" class="sub">comprobar.py specs</text></g>
+<g class="nodo acento"><rect x="770" y="140" width="180" height="80" rx="10"/><text x="860" y="170">7. Commit</text><text x="860" y="192" class="sub">solo si el usuario quiere;</text><text x="860" y="208" class="sub">ficheros uno a uno</text></g>
+<g class="nodo apagado"><rect x="200" y="140" width="360" height="80" rx="10"/><text x="380" y="170">Si aparece algo nuevo durante el trabajo</text><text x="380" y="192" class="sub">se vuelve a la spec (registro de cambios)</text><text x="380" y="208" class="sub">o va al backlog de la spec si queda fuera</text></g>
+<g class="flecha" marker-end="url(#fl5)"><line x1="180" y1="60" x2="198" y2="60"/><line x1="370" y1="60" x2="388" y2="60"/><line x1="560" y1="60" x2="578" y2="60"/><line x1="750" y1="60" x2="768" y2="60"/><line x1="860" y1="100" x2="700" y2="138"/><line x1="750" y1="180" x2="768" y2="180"/></g>
+</svg></figure>
+</section>
+
+<section id="cambios">
+<h2>12. Puntos frágiles y cambios habituales</h2>
+<h3>Dónde tocar para cada cosa</h3>
+<div class="tw"><table><thead><tr><th>Quiero…</th><th>Se toca</th><th>Con</th></tr></thead><tbody>
+<tr><td>Cambiar la sesión de un día</td><td><code>plan.json → dias</code></td><td>skill <code>cambiar-plan</code></td></tr>
+<tr><td>Cambiar km, tirada o sesión clave de una semana</td><td><code>plan.json → semanas</code> / <code>detalle</code></td><td>skill <code>cambiar-plan</code></td></tr>
+<tr><td>Cambiar un texto (rutina, carrera, rodaje…)</td><td><code>plan.json → textos</code> (sin cambiar los nombres de los huecos)</td><td>skill <code>cambiar-plan</code></td></tr>
+<tr><td>Cambiar qué toca cada día de la semana tipo</td><td><code>dayPlan()</code> en <code>build_dashboard.py</code></td><td>spec SDD</td></tr>
+<tr><td>Hacer el Resumen más exigente o más suave</td><td><code>coach.py</code></td><td>skill <code>ajustar-resumen</code></td></tr>
+<tr><td>Enviar un entrenamiento al reloj</td><td>script nuevo en <code>scripts/entrenamientos/</code></td><td>skill <code>crear-entrenamiento-garmin</code></td></tr>
+<tr><td>Cambiar el aspecto en móvil</td><td><code>ui/mobile.css</code> / <code>ui/mobile.js</code></td><td>spec SDD + <code>verificar-dashboard</code></td></tr>
+<tr><td>Arreglar una sincronización que falla</td><td>tokens, logs, scripts de descarga</td><td>skill <code>arreglar-sincronizacion</code></td></tr>
+</tbody></table></div>
+<h3>Puntos frágiles</h3>
+<ul class="compacta">
+ <li><b>Desestructurar un objeto como lista</b>: en Python, <code>a, b = semana</code> coge los nombres de los campos sin dar error (pasó en la spec 0014).</li>
+ <li><b>Dos versiones de <code>bars()</code> y <code>line()</code></b>: la del generador y la de <code>ui/mobile.js</code>, que es la que se ve.</li>
+ <li><b><code>stats</code>, <code>sleep</code> y <code>hrv</code></b> deben tener las mismas fechas: un día que falte en una carpeta se pierde en la recuperación.</li>
+ <li><b>Fechas en el navegador</b>: la Agenda y el plan usan la zona horaria local.</li>
+ <li><b>Sesiones por fecha</b> (<code>dias</code>): son lo que más cambia; hay que revisarlas cada semana.</li>
+ <li><b>Logs</b> (<code>sync.log</code>, <code>sync_output.log</code>): no rotan.</li>
+ <li><b>Scripts de escritura</b>: protegidos con <code>--ejecutar</code>, pero ejecutados de verdad crean o borran en Garmin.</li>
+ <li><b>Este HTML</b> se escribió a mano: si cambia la arquitectura, hay que actualizarlo junto con <code>ARQUITECTURA.md</code>.</li>
+</ul>
+</section>
+
+<section id="historial">
+<h2>13. Historial de specs</h2>
+<p class="lead">Cada cambio del proyecto desde que se adoptó SDD.</p>
+<ol class="hist"><li><b>0001</b> Reglas por tema en <code>.claude/rules/</code>: unas siempre, otras solo al tocar ciertos ficheros.</li><li><b>0002</b> Scripts de entrenamientos a <code>scripts/entrenamientos/</code>, en git y con la protección <code>--ejecutar</code>.</li><li><b>0003</b> Backlog global y revisión al cierre. Sustituida por la 0004.</li><li><b>0004</b> Backlog por spec, con un estado que cambia en el momento en que cambia la tarea que lo resuelve.</li><li><b>0005</b> <code>comprobar.py dashboard</code> y <code>specs</code>: HTML roto y specs mal cerradas.</li><li><b>0006</b> El plan pasa del código a <code>plan.json</code>.</li><li><b>0007</b> Recuperación y pasos como objetos con nombre.</li><li><b>0008</b> Diseño: portada de Hoy, Agenda compacta y colores de estado con variables.</li><li><b>0009</b> Decimales con coma en todo lo visible.</li><li><b>0010</b> <code>comprobar.py plan</code>: el formato de <code>plan.json</code> se valida antes de generar.</li><li><b>0011</b> Reglas de Python y lanzadores sin coger ficheros de <code>.venv</code>.</li><li><b>0012</b> Módulo común <code>garmin_comun.py</code> para los scripts de entrenamientos.</li><li><b>0013</b> Textos fijos de las sesiones a <code>plan.json → textos</code>.</li><li><b>0014</b> Semanas y carreras de <code>plan.json</code> como objetos con nombre.</li><li><b>0015</b> Umbral, VO2, predicciones y peso como objetos: ya no queda nada leído por posición.</li><li><b>0016</b> Comprobación en un navegador sin ventana en cada generación.</li><li><b>0017</b> Marcas redondas en el eje de la gráfica de sueño.</li><li><b>0018</b> Tarjetas fijas de la pestaña Plan a <code>plan.json</code>.</li><li><b>0019</b> Plantillas con huecos para los textos con datos.</li><li><b>0020</b> Tema oscuro y gráficas en el navegador, <code>comprobar.py reglas</code> y <code>entrenamientos</code>.</li><li><b>0021</b> Script de material a <code>scripts/material/</code>; dos ítems de reglas descartados.</li><li><b>0022</b> Este documento y la auditoría del SDD.</li></ol>
+</section>
+
+<section id="auditoria">
+<h2>14. Auditoría del SDD</h2>
+<p class="lead">Cruce de cada spec con el repositorio, hecho con un script que solo lee: sus tres ficheros, estado final, criterios marcados, tareas hechas, entrada en <code>CHANGELOG.md</code>, commit propio en git, reflejo en <code>ARQUITECTURA.md</code> (o en las reglas, si es de proceso) y una prueba concreta de que lo que entregó sigue en el código.</p>
+<div class="kpis">
+ <div><b>21 / 21</b><span>specs que pasan los 8 controles</span></div>
+ <div><b>20</b><span>ítems de backlog hechos</span></div>
+ <div><b>2</b><span>descartados con motivo</span></div>
+ <div><b>1</b><span>pendiente (el de esta spec, 0022/B1)</span></div>
+</div>
+<div class="tw"><table class="aud"><thead><tr><th>Spec</th><th>Estado</th><th>3 ficheros</th><th>Estado final</th><th>Criterios</th><th>Tareas</th><th>Changelog</th><th>Commit</th><th>Documentado</th><th>En el código</th><th>Prueba en el código</th></tr></thead><tbody><tr><td><b>0001</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>7 reglas en .claude/rules</td></tr><tr><td><b>0002</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>scripts de referencia con --ejecutar</td></tr><tr><td><b>0003</b></td><td>sustituida por 0004</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>sustituida por 0004 (sin entregable propio)</td></tr><tr><td><b>0004</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>plantilla de tareas con columna Backlog</td></tr><tr><td><b>0005</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>comprobar.py dashboard y specs</td></tr><tr><td><b>0006</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>plan en plan.json y cargar_plan()</td></tr><tr><td><b>0007</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>PL.health y PL.stats con nombre</td></tr><tr><td><b>0008</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>variables --ok/--warn/--bad/--neutral</td></tr><tr><td><b>0009</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>fN/fR con coma y _n en coach.py</td></tr><tr><td><b>0010</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>comprobar.py plan</td></tr><tr><td><b>0011</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>python.md lista ficheros por nombre</td></tr><tr><td><b>0012</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>garmin_comun.py usado por los scripts</td></tr><tr><td><b>0013</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>textos de sesión en plan.json (TS)</td></tr><tr><td><b>0014</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>semanas y carreras con nombre</td></tr><tr><td><b>0015</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>lt/vo2/pred/peso con nombre</td></tr><tr><td><b>0016</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>comprobar.py navegador + comprobar_navegador.js</td></tr><tr><td><b>0017</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>eje de sueño con paso</td></tr><tr><td><b>0018</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>tarjetas de Plan desde TX</td></tr><tr><td><b>0019</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>plantillas TPL/FR y frases</td></tr><tr><td><b>0020</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>reglas, entrenamientos y tema oscuro</td></tr><tr><td><b>0021</b></td><td>cerrada</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>scripts/material con --ejecutar y en git</td></tr></tbody></table></div>
+<h3>Lo que la auditoría encontró y se corrigió en esta spec</h3>
+<ul class="compacta">
+ <li><code>ARQUITECTURA.md</code> §6.2 todavía leía la sesión clave por posición (<code>PLAN.weeks[i][5]</code>): ahora <code>semana.clave</code>.</li>
+ <li><code>ARQUITECTURA.md</code> §2.2 decía «Material (local, fuera de git)»: desde la spec 0021 está en <code>scripts/material/</code> y en git.</li>
+ <li><code>ARQUITECTURA.md</code> §4 ponía la carga del plan en el paso 9; en el código es el paso 3 (antes de leer peso, pasos y recuperación).</li>
+ <li><code>ARQUITECTURA.md</code> §2.5 decía que la regla <code>plan.md</code> se aplica solo a <code>build_dashboard.py</code>; también a <code>plan.json</code>.</li>
+ <li><code>specs/README.md</code> no explicaba que un ítem <b>descartado</b> no va en la columna «Backlog» de una tarea (lo aprendido en la spec 0021).</li>
+</ul>
+<div class="bien">Sin otras discrepancias: todas las specs cerradas tienen criterios marcados, tareas hechas, changelog, commit y su entregable en el código. La 0003 figura como «sustituida por 0004», que es su estado final correcto.</div>
+</section>
+
+</main>
+</div>
+<footer>garmin-claude · documentación de ingeniería inversa (spec 0022) · sin recursos externos · ábrelo con doble clic</footer>
+<script>
+(function(){
+ var raiz=document.documentElement,boton=document.getElementById('tema'),modos=['auto','light','dark'],nombres={auto:'automático',light:'claro',dark:'oscuro'};
+ function leer(){try{return localStorage.getItem('doc-tema')||'auto'}catch(e){return 'auto'}}
+ function poner(m){if(m==='auto')raiz.removeAttribute('data-theme');else raiz.setAttribute('data-theme',m);boton.textContent='Tema: '+nombres[m];try{localStorage.setItem('doc-tema',m)}catch(e){}}
+ poner(leer());
+ boton.addEventListener('click',function(){var m=leer();poner(modos[(modos.indexOf(m)+1)%3])});
+ var enlaces=[].slice.call(document.querySelectorAll('nav.indice a'));
+ if('IntersectionObserver' in window){
+  var obs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){enlaces.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main section').forEach(function(s){obs.observe(s)});
+ }
+})();
+</script>
+</body>
+</html>

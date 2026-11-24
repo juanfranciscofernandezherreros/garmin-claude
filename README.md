@@ -68,7 +68,7 @@ python -m venv .venv
 | `run_sync.bat` | Ejecución completa sin interacción ni ventana. No está programado. |
 | `Actualizar dashboard.bat` | Ejecución completa con doble clic. |
 
-La documentación completa está en [ARQUITECTURA.md](ARQUITECTURA.md).
+La documentación completa está en [ARQUITECTURA.md](ARQUITECTURA.md). Para una visión visual del proyecto (diagramas, mapa de ficheros, flujo de datos y auditoría del proceso SDD), abre con doble clic [docs/ingenieria-inversa.html](docs/ingenieria-inversa.html): un único HTML sin internet.
 
 ## Privacidad
 

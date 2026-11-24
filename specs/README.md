@@ -38,6 +38,8 @@ La plantilla está en [_plantilla/](_plantilla/). Sin spec aprobada no se escrib
 
 `pendiente` · `en curso (spec NNNN, Tn)` · `hecho (spec NNNN, Tn)` · `descartado` (con motivo).
 
+Un ítem que una spec **descarta** (decide no hacerlo) no se pone en la columna «Backlog» de la tarea: esa columna es para los ítems que la tarea **resuelve**, y `comprobar.py specs` espera que queden en `hecho` (aclarado en la spec 0021).
+
 ## Reglas
 
 - `spec.md` describe **qué** y **por qué**, con criterios comprobables. El «cómo» va en su sección de diseño, en pocas líneas.

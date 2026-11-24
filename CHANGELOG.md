@@ -15,6 +15,24 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-24 — Ingeniería inversa del proyecto en un HTML y auditoría del SDD (spec 0022)
+- **Qué:**
+  - Nuevo `docs/ingenieria-inversa.html`: un único HTML sin recursos externos, con índice, tema claro/oscuro y cinco diagramas (ciclo diario, flujo de datos, plan, comprobaciones y SDD).
+  - Cubre: mapa de todos los ficheros de git, flujo de datos, generación y forma de `PL`, plan y plantillas, Resumen, interfaz, escritura en Garmin, comprobaciones, uso diario, trabajo con Claude, puntos frágiles, dónde tocar para cada cambio e historial de specs.
+  - Por petición del usuario durante la spec, una **auditoría del SDD**: cada spec 0001–0021 cruzada con sus tres ficheros, estado, criterios, tareas, changelog, commit, documentación y una prueba en el código.
+- **Resultado de la auditoría:**
+  - 21 de 21 specs pasan los 8 controles. El backlog tiene 20 ítems hechos, 2 descartados y 1 pendiente (el de esta spec).
+  - Desajustes de documentación encontrados y corregidos: `ARQUITECTURA.md` leía la sesión clave por posición (§6.2), decía que el material estaba fuera de git (§2.2), ponía la carga del plan en el paso 9 cuando es el 3 (§4) y no decía que `plan.md` se aplica a `plan.json` (§2.5). `specs/README.md` no aclaraba que un ítem descartado no va en la columna «Backlog».
+- **Por qué:** el usuario pidió documentar todo el proyecto en un HTML y comprobar si el SDD está perfecto.
+- **Ficheros:** `docs/ingenieria-inversa.html` (nuevo), `ARQUITECTURA.md`, `specs/README.md`, `README.md`, `CLAUDE.md`, skill `documentar-cambios`, `specs/0022-documentacion-html/`.
+- **Verificación:**
+  - Sin errores de consola en escritorio y en móvil (375 px), sin scroll horizontal, tema oscuro y botón de tema correctos.
+  - Los 14 enlaces del índice llevan a su sección; abre también como fichero local.
+  - Ningún recurso externo.
+  - El cruce con el código encuentra todos los ficheros de git, los 6 modos de `comprobar.py`, las secciones y textos de `plan.json`, los huecos, los skills, las pestañas y los campos de `PL`.
+  - Ningún peso, FC, tiempo, ritmo, carrera real ni fecha de actividad. No se leyó `data/`.
+- **Backlog:** nuevo `0022/B1` (comprobar o generar el HTML automáticamente para que no se quede atrás).
+
 ## 2026-11-24 — Script de material a `scripts/material/` y decisión sobre reglas pendientes (spec 0021)
 - **Qué:**
   - `assign_novablast.py` pasa de la raíz (fuera de git) a `scripts/material/assign_novablast.py`, con la protección `--ejecutar` antes de crear el cliente de Garmin, `ROOT` de la raíz y un `README.md` en la carpeta. Entra en git y sale de `.gitignore`. Su descripción ya no nombra una carrera concreta; el resto del código es idéntico.

@@ -14,3 +14,5 @@ paths:
 - La salida de consola de `run_sync.bat` va a `sync_output.log`, no a `sync.log`. `sync.log` lo escriben los scripts con `logging`; si los dos escriben en el mismo fichero se produce un `PermissionError`.
 - `Actualizar dashboard.bat` es el que usa el usuario con doble clic: sí puede mostrar mensajes, abrir el navegador y pausarse si hay error.
 - Si cambias el orden o los pasos de un `.bat`, revisa también el skill `actualizar-dashboard` y la sección 9 de `ARQUITECTURA.md`.
+- **Saltos de línea CRLF.** Los `.bat` llevan texto con acentos: guárdalos con CRLF o `cmd` los lee mal (comandos partidos como «"genera" no se reconoce»).
+- **Base de datos (spec 0031):** los dos lanzadores empiezan con `cargar_bd.py --preparar` y `docker compose up -d --wait`, y cargan con `cargar_bd.py` tras los detalles. Si Docker no está, avisan y siguen: nunca paran el dashboard por la base de datos.

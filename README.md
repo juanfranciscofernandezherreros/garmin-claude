@@ -43,7 +43,8 @@ python -m venv .venv
 
 ## Uso diario
 
-- **Doble clic en `Actualizar dashboard.bat`:** sincroniza, descarga los detalles nuevos, regenera el dashboard y lo abre.
+- **Doble clic en `Actualizar dashboard.bat`:** levanta la base de datos PostgreSQL en Docker, sincroniza, descarga los detalles nuevos, los carga en la base de datos, regenera el dashboard y lo abre. Si Docker Desktop no está arrancado, avisa y sigue sin base de datos.
+- **Base de datos:** `docker compose up -d --wait` la levanta a mano y `docker compose exec bd psql -U garmin garmin` abre una consola SQL. Solo escucha en `127.0.0.1`; la contraseña está en `.env`, que se crea solo la primera vez y no se sube a git.
 - **Solo generar, sin Garmin:** `python build_dashboard.py` regenera el dashboard con los datos que ya tienes. Al terminar lo comprueba solo y avisa si el HTML ha quedado roto.
 - **Comprobar a mano:** `python comprobar.py plan` revisa el formato de `plan.json`, `python comprobar.py dashboard` revisa el HTML, `python comprobar.py navegador` abre el dashboard en Edge o Chrome sin ventana y pulsa cada pestaña en escritorio, en móvil y en tema oscuro, `python comprobar.py specs` revisa que las specs cerradas estén completas (y las reglas), `python comprobar.py entrenamientos` prueba los scripts de entrenamientos con un Garmin falso, sin tocar tu cuenta, y `python comprobar.py docs` revisa que `docs/ingenieria-inversa.html` siga al día. La generación ya ejecuta `dashboard` y `navegador` al terminar. Necesita Node instalado para la parte de JavaScript y para la del navegador; si falta, avisa y sigue.
 - **`run_sync.bat`:** el mismo proceso, sin ventana ni apertura del navegador. Sirve si algún día quieres programarlo en el Programador de tareas de Windows.
@@ -65,6 +66,9 @@ python -m venv .venv
 | `comprobar.py` | Comprobación automática del formato de `plan.json`, del dashboard (también en un navegador sin ventana) y de las specs. |
 | `comprobar_navegador.js` | Lo usa `comprobar.py navegador` para pulsar cada pestaña en Edge o Chrome sin ventana. |
 | `scripts/entrenamientos/` | Scripts de referencia para crear entrenamientos en Garmin y enviarlos al reloj. |
+| `docker-compose.yml`, `.env.example` | Base de datos PostgreSQL en Docker y plantilla de credenciales. |
+| `db/esquema.sql` | Tablas de la base de datos. |
+| `cargar_bd.py` | Carga `data/` en la base de datos sin duplicar. |
 | `run_sync.bat` | Ejecución completa sin interacción ni ventana. No está programado. |
 | `Actualizar dashboard.bat` | Ejecución completa con doble clic. |
 

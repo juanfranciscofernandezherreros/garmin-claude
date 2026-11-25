@@ -236,3 +236,12 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0030 | CA7 | Leyenda de sueño con cuatro colores y rangos. | Cumple | .slg con 4 entradas: ≥ 80, 60–79, < 60 y sin datos |
 | 0030 | CA8 | Sin scroll horizontal, tema oscuro y comprobar.py navegador OK. | Cumple | scrollWidth = ancho en 375 y 1280 px; navegador: OK. Se corrigió una llave sobrante de la 0028 que anulaba la regla CSS siguiente |
 | 0030 | CA-cierre | Backlog revisado y 0029/B1 hecho. | Cumple | specs/0030 con su Revisión al cierre; 0029/B1 hecho (spec 0030, T1) |
+| 0031 | CA1 | El contenedor arranca sano y solo en 127.0.0.1:5432. | Cumple | docker compose ps: Up (healthy), 127.0.0.1:5432->5432/tcp |
+| 0031 | CA2 | Filas = ficheros de data/. | Cumple | actividades 150 (150 con detalle), diario 618 = 618 ficheros diarios, pesos 6 = 5 de Garmin + 1 manual, métricas 5 |
+| 0031 | CA3 | Dos cargas seguidas dejan las mismas filas. | Cumple | Dos ejecuciones de cargar_bd.py con los mismos recuentos; 0 avisos en sync.log |
+| 0031 | CA4 | Actualizar dashboard.bat levanta, sincroniza, carga y genera, con el recuento de filas. | Cumple | Pasos [1/5] a [5/5]; «Base de datos actualizada: actividades 150, diario 618, pesos 6, metricas 5»; dashboard generado y navegador OK |
+| 0031 | CA5 | Sin Docker avisa y genera el dashboard. | Cumple | Docker fuera del PATH: aviso «la base de datos no está disponible», carga saltada, dashboard generado y código 0 |
+| 0031 | CA6 | .env ignorado y sin la contraseña real en ficheros subidos. | Cumple | git check-ignore .env; la contraseña no aparece en ningún fichero del commit |
+| 0031 | CA7 | Los datos siguen tras down y up. | Cumple | docker compose down + up --wait: 150 actividades; volumen garmin-claude_garmin_pgdata |
+| 0031 | CA8 | comprobar.py reglas, specs y docs OK. | Cumple | reglas: OK (cargar_bd.py en python.md), specs: OK, docs: OK |
+| 0031 | CA-cierre | Backlog revisado. | Cumple | specs/0031 tiene su Revisión al cierre; B1 y B2 pendientes |

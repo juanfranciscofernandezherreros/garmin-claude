@@ -4,9 +4,14 @@
   "que": "Servidores para el panel de vista previa: `dashboard` (puerto 8765).",
   "cuando": "Al previsualizar"
  },
+ ".env.example": {
+  "grupo": "Base de datos",
+  "que": "Plantilla de credenciales de la base de datos. El `.env` real no se sube a git.",
+  "cuando": "La primera vez, para crear `.env`"
+ },
  ".gitignore": {
   "grupo": "Configuración",
-  "que": "Deja fuera de git `.venv/`, `.garmin_tokens`, `data/`, los logs, `dashboard.html` y `.claude/settings.local.json`.",
+  "que": "Deja fuera de git `.venv/`, `.garmin_tokens`, `data/`, los logs, `dashboard.html` `.claude/settings.local.json` y `.env`.",
   "cuando": "—"
  },
  "ARQUITECTURA.md": {
@@ -16,7 +21,7 @@
  },
  "Actualizar dashboard.bat": {
   "grupo": "Lanzador",
-  "que": "**El de doble clic.** Los tres pasos con mensajes; abre el dashboard al terminar y se queda abierto si hay error.",
+  "que": "**El de doble clic.** Cinco pasos con mensajes: base de datos, sync, detalles, carga y dashboard; abre el dashboard al terminar y se queda abierto si hay error. Sin Docker, avisa y sigue.",
   "cuando": "Cuando el usuario quiere sus datos"
  },
  "CHANGELOG.md": {
@@ -44,6 +49,11 @@
   "que": "El generador: lee `data/` y `plan.json`, construye `rows`, `DET` y `PL`, llama a `coach.py` y escribe `dashboard.html` con todo el HTML, CSS y JS. Al final ejecuta las comprobaciones.",
   "cuando": "Cada vez que se actualiza el dashboard"
  },
+ "cargar_bd.py": {
+  "grupo": "Base de datos",
+  "que": "Carga `data/` en PostgreSQL sin duplicar (upsert) con `pg8000`; `--preparar` crea `.env`.",
+  "cuando": "Tras `garmin_details.py`"
+ },
  "coach.py": {
   "grupo": "Dashboard",
   "que": "Motor del **Resumen**: veredicto, mensaje, avisos, consejos, KPI y volumen de 12 semanas. Devuelve textos ya redactados; no pinta nada.",
@@ -58,6 +68,16 @@
   "grupo": "Comprobación",
   "que": "Maneja Edge o Chrome sin ventana por su protocolo de depuración (WebSocket de Node, sin dependencias) y pulsa cada pestaña en tres vistas.",
   "cuando": "Lo lanza `comprobar.py navegador`"
+ },
+ "db/esquema.sql": {
+  "grupo": "Base de datos",
+  "que": "Tablas `actividades`, `diario`, `pesos`, `metricas` y `cargas`, idempotente.",
+  "cuando": "Primer arranque del contenedor y cada carga"
+ },
+ "docker-compose.yml": {
+  "grupo": "Base de datos",
+  "que": "PostgreSQL 17 en Docker: servicio `bd`, volumen `garmin_pgdata`, puerto solo en `127.0.0.1` y comprobación de salud (spec 0031).",
+  "cuando": "Al empezar cada actualización"
  },
  "docs/criterios.md": {
   "grupo": "Documentación",
@@ -126,7 +146,7 @@
  },
  "run_sync.bat": {
   "grupo": "Lanzador",
-  "que": "Sync, detalles y dashboard sin ventana ni pausas; la salida va a `sync_output.log`. Ya no está programado.",
+  "que": "Base de datos, sync, detalles, carga y dashboard sin ventana ni pausas; la salida va a `sync_output.log`. Ya no está programado.",
   "cuando": "Si algún día se programa"
  },
  "scripts/entrenamientos/README.md": {

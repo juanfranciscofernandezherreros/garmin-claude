@@ -15,6 +15,20 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — Base de datos PostgreSQL en Docker (spec 0031)
+- **Qué:**
+  - `docker-compose.yml` con PostgreSQL 17 (servicio `bd`, volumen `garmin_pgdata`, solo en `127.0.0.1:5432`) y `.env.example`; el `.env` real, con contraseña aleatoria, lo crea `cargar_bd.py --preparar` y queda fuera de git.
+  - `db/esquema.sql` con las tablas `actividades`, `diario`, `pesos`, `metricas` y `cargas`.
+  - `cargar_bd.py` carga todo `data/` con upsert (no duplica) usando `pg8000`.
+  - `Actualizar dashboard.bat` y `run_sync.bat` levantan la base de datos al empezar y la cargan tras los detalles; sin Docker, avisan y siguen. Los `.bat` pasan a CRLF.
+  - Skill `actualizar-dashboard`, reglas `python.md` y `lanzadores.md`, README, ARQUITECTURA y `docs/generar.py` (grupo «Base de datos») al día.
+- **Por qué:** pediste una base de datos PostgreSQL con Docker que se levante al iniciar todo.
+- **Decisión durante la implementación:** `psycopg[binary]` no se puede usar porque el Control de aplicaciones de Windows bloquea su DLL; se usa `pg8000`, que es Python puro.
+- **Ficheros:** `docker-compose.yml`, `.env.example`, `db/esquema.sql`, `cargar_bd.py`, `.gitignore`, `Actualizar dashboard.bat`, `run_sync.bat`, `.claude/skills/actualizar-dashboard/SKILL.md`, `.claude/rules/python.md`, `.claude/rules/lanzadores.md`, `README.md`, `ARQUITECTURA.md`, `docs/generar.py`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0031-postgresql-docker/`.
+- **Verificación:** contenedor sano y solo en local; recuentos iguales a los ficheros; dos cargas sin duplicados; datos tras `down`/`up`; lanzador con y sin Docker; `run_sync.bat` OK; `comprobar.py reglas`, `specs` y `docs` OK.
+- **Backlog:** B1 (dashboard leyendo de la base de datos) y B2 (`plan.json` en la base de datos) pendientes.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — Hoy más enfocado, Resumen en frases y acabados (spec 0030)
 - **Qué:**
   - Hoy agrupa sueño, VFC, pulso en reposo y Body Battery en una franja «Cómo estás», y las gráficas de 30 días (sueño, VFC y pulso, pasos y calorías) pasan al final de Forma.

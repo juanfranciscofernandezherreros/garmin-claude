@@ -7,3 +7,6 @@ sync_output.log
 *.log
 dashboard.html
 .claude/settings.local.json
+
+# Credenciales de la base de datos (spec 0031)
+.env

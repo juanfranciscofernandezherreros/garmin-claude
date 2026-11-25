@@ -127,10 +127,21 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 
 | Fichero | Uso |
 |---|---|
-| `run_sync.bat` | Ejecuta sync, details y dashboard sin ventana ni pausa. Ya no está programado; la salida va a `sync_output.log`. |
-| `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los tres pasos con mensajes, abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. |
+| `run_sync.bat` | Levanta la base de datos y ejecuta sync, details, carga en la base de datos y dashboard sin ventana ni pausa. Ya no está programado; la salida va a `sync_output.log`. |
+| `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los cinco pasos con mensajes (base de datos, sync, detalles, carga y dashboard), abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. Sin Docker, avisa y sigue. |
 
-### 2.5 Otros
+### 2.5 Base de datos (spec 0031)
+
+| Fichero | Descripción |
+|---|---|
+| `docker-compose.yml` | Servicio `bd` con `postgres:17-alpine`, proyecto `garmin-claude`, volumen `garmin_pgdata`, puerto solo en `127.0.0.1:5432` y `healthcheck` con `pg_isready`. |
+| `.env.example` | Plantilla de credenciales (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT`). `.env` real: ignorado por git, lo crea `cargar_bd.py --preparar` con contraseña aleatoria. |
+| `db/esquema.sql` | Tablas, idempotente: `actividades` (id, inicio, tipo, nombre, distancia, duración, FC media, calorías, JSON y detalle), `diario` (fecha, tipo y JSON del día), `pesos` (fecha, origen `garmin`/`manual`, kg), `metricas` (lactato, vo2max, predicciones, perfil, dispositivos) y `cargas`. |
+| `cargar_bd.py` | Aplica el esquema y carga `data/` con *upsert* (`ON CONFLICT DO UPDATE`). Driver `pg8000`, Python puro (la DLL de `psycopg` la bloquea el Control de aplicaciones de Windows). Registra en `sync.log` («BD OK …») y en la tabla `cargas`. Sale con 2 si no hay conexión. |
+
+El dashboard sigue generándose desde los JSON de `data/`; la base de datos es un almacén consultable con SQL (`docker compose exec bd psql -U garmin garmin`). Leer el dashboard desde ella es 0031/B1.
+
+### 2.6 Otros
 
 | Fichero | Descripción |
 |---|---|
@@ -484,15 +495,17 @@ No hay ninguna. La tarea `GarminDailySync` (07:00) se eliminó: todo el proceso 
 
 ### 9.2 `run_sync.bat`
 
-1. `garmin_sync.py` → `sync_output.log`.
-2. `garmin_details.py` → `sync_output.log`.
-3. `build_dashboard.py` → `sync_output.log`.
+1. `cargar_bd.py --preparar` y `docker compose up -d --wait` (si falla, `BD=0` y se anota en `sync_output.log`).
+2. `garmin_sync.py` → `sync_output.log`.
+3. `garmin_details.py` → `sync_output.log`.
+4. `cargar_bd.py` (solo con `BD=1`) → `sync_output.log`.
+5. `build_dashboard.py` → `sync_output.log`.
 
 Los scripts escriben su propio registro en `sync.log` con `logging`. La salida de consola va a otro fichero para evitar el `PermissionError` que bloqueaba `sync.log`.
 
 ### 9.3 `Actualizar dashboard.bat`
 
-Igual que `run_sync.bat`, pero con mensajes en pantalla, pausa si hay error y apertura del dashboard al final.
+Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/5] a [5/5]), aviso claro si Docker no está disponible, pausa si hay error y apertura del dashboard al final. Los `.bat` se guardan con saltos de línea CRLF.
 
 ---
 

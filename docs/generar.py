@@ -187,7 +187,7 @@ def construir():
     falta = [f for f in proyecto if f not in que]
     if falta:
         raise FaltaDato("falta la descripción de " + ", ".join(falta) + " en docs/fuente/ficheros.json")
-    orden = ["Descarga", "Plan", "Dashboard", "Comprobación", "Escritura en Garmin", "Lanzador", "Claude", "Documentación", "Configuración"]
+    orden = ["Descarga", "Base de datos", "Plan", "Dashboard", "Comprobación", "Escritura en Garmin", "Lanzador", "Claude", "Documentación", "Configuración"]
     filas_mapa = sorted(((que[f]["grupo"], f) for f in proyecto), key=lambda x: (orden.index(x[0]), x[1]))
     mapa = tabla(["Grupo", "Fichero", "Qué hace", "Cuándo"],
                  [[g, f"<code>{_e(f)}</code>", que[f]["que"], que[f]["cuando"]] for g, f in filas_mapa])

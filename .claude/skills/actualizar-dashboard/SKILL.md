@@ -12,6 +12,13 @@ description: Sincroniza Garmin desde el último día descargado hasta hoy, desca
 
 ## Pasos
 
+0. Levanta la base de datos PostgreSQL (spec 0031). Si Docker no está arrancado, avisa al usuario y sigue: el dashboard no depende de ella.
+
+   ```powershell
+   .\.venv\Scripts\python.exe cargar_bd.py --preparar
+   docker compose up -d --wait
+   ```
+
 1. Si el usuario quiere datos nuevos de Garmin, ejecuta la sincronización completa. Si solo quiere regenerar tras un cambio de código, salta al paso 3.
 
    ```powershell
@@ -33,6 +40,14 @@ description: Sincroniza Garmin desde el último día descargado hasta hoy, desca
    .\.venv\Scripts\python.exe garmin_sync.py --since 2026-11-01
    .\.venv\Scripts\python.exe garmin_sync.py --days 10
    ```
+
+   Después, si la base de datos está arriba, carga lo descargado (no duplica nada):
+
+   ```powershell
+   .\.venv\Scripts\python.exe cargar_bd.py
+   ```
+
+   Para consultarla: `docker compose exec bd psql -U garmin garmin` (tablas `actividades`, `diario`, `pesos`, `metricas` y `cargas`).
 
 2. Revisa que no haya errores en `sync.log` (los nuevos están al final):
 

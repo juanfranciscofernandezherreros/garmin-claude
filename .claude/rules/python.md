@@ -2,6 +2,7 @@
 paths:
   - "backfill_stats.py"
   - "build_dashboard.py"
+  - "cargar_bd.py"
   - "coach.py"
   - "comprobar.py"
   - "garmin_details.py"
@@ -23,3 +24,5 @@ paths:
 - Entre llamadas a la API de Garmin en bucle, mantén la pausa existente (`time.sleep`). No la quites para ir más rápido.
 - Los errores de descarga se registran con `logging` y no paran el proceso completo, como hacen hoy `garmin_sync.py` y `garmin_details.py`.
 - No borres ficheros de `data/`. Se regeneran desde Garmin.
+- **Base de datos (spec 0031):** `cargar_bd.py` usa `pg8000` (Python puro). No uses `psycopg[binary]`: el Control de aplicaciones de Windows bloquea su DLL. La conexión sale de `.env` y solo va a `127.0.0.1`. Toda escritura es *upsert*: repetir la carga no duplica.
+- No escribas la contraseña de `.env` en código, logs, commits ni mensajes.

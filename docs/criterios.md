@@ -219,3 +219,11 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0028 | CA4 | Barra fija arriba en los cuatro anchos, sin scroll horizontal, sin iconos ni barra inferior. | Cumple | top = 0 tras bajar 1500 px; scrollWidth = ancho; sin svg en #tabs ni #bnav |
 | 0028 | CA5 | Tema claro y oscuro; comprobar.py navegador sin errores. | Cumple | navegador: OK en escritorio, móvil y escritorio oscuro |
 | 0028 | CA-cierre | Backlog de la 0028 revisado. | Cumple | specs/0028 tiene su Revisión al cierre; sin ítems |
+| 0029 | CA1 | Actividad: 20 y «Ver 20 más (quedan N)», de 20 en 20 hasta que desaparece. | Cumple | 20 → 40 tras un clic con «quedan 130/110»; al final 150 y sin botón |
+| 0029 | CA2 | Buscar, ordenar, periodo y tipo devuelven la lista a 20 con recuento ajustado. | Cumple | Búsqueda 20 (quedan 50), orden 20, 30 días 20 (quedan 3), tipo 20 (quedan 50) |
+| 0029 | CA3 | Actividad a menos de 6 pantallas en 375 px. | Cumple | 4,0 pantallas (antes 16,6) |
+| 0029 | CA4 | Semana actual y anterior abiertas; antiguas plegadas con cabecera y km; se despliegan y pliegan. | Cumple | 5 semanas, 2 abiertas; la tercera muestra fechas y km, despliega 7 días y se vuelve a plegar |
+| 0029 | CA5 | Agenda a menos de 4 pantallas en 375 px; «Ver 30 días más» funciona. | Cumple | 3,4 pantallas (antes 8); tras el botón, 10 semanas |
+| 0029 | CA6 | Menú ☰ abierto con fondo opaco en claro y oscuro. | Cumple | Abierto: rgb(245,246,248) y rgb(11,14,19) sin backdrop-filter (cerrado, 86 % de opacidad), a 582 y 768 px |
+| 0029 | CA7 | Sin scroll horizontal, fichas desde lista y Agenda, comprobar.py navegador OK. | Cumple | scrollWidth = ancho; ficha abierta desde la lista y desde la Agenda; navegador: OK |
+| 0029 | CA-cierre | Backlog de la 0029 revisado. | Cumple | specs/0029 tiene su Revisión al cierre; B1 pendiente |

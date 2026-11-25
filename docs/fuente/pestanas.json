@@ -9,7 +9,7 @@
  ],
  "ag": [
   "renderAg",
-  "Una tarjeta por día: plan, lo hecho, recuperación, valoración (`agVerdict`) y consejo."
+  "Una tarjeta por día: plan, lo hecho, recuperación, valoración (`agVerdict`) y consejo. Las semanas antiguas salen plegadas (spec 0029)."
  ],
  "rd": [
   "renderRd",
@@ -17,7 +17,7 @@
  ],
  "ls": [
   "renderLs",
-  "Lista filtrable de actividades; cada una abre su ficha (`openAct`)."
+  "Lista filtrable de actividades, de 20 en 20 con «Ver 20 más» (spec 0029); cada una abre su ficha (`openAct`)."
  ],
  "pl": [
   "renderPl",

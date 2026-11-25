@@ -381,7 +381,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `pl
 | `rs` | Resumen | `renderRs` | Veredicto, KPI, avisos y consejos de `coach.py`. |
 | `ag` | Agenda | `renderAg` | Una tarjeta por día: plan, actividades, recuperación, valoración y resumen. |
 | `rd` | Forma | `renderRd` | VO2, predicciones, umbral de lactato, pesos. |
-| `ls` | Actividad | `renderLs` | Lista filtrable por tipo y rango. Abre `openAct`. |
+| `ls` | Actividad | `renderLs` | Lista filtrable por tipo y rango, de 20 en 20 con «Ver 20 más» (`st.lsn`, vuelve a 20 al buscar, ordenar o cambiar periodo, tipo o pestaña; spec 0029). Abre `openAct`. |
 | `pl` | Plan | `renderPl` | Calendario (`renderCal`), semanas y cumplimiento (`compliance`). |
 | `nu` | Nutrición | `renderNu` | Calorías y carbohidratos por día del plan (`nutDay`). |
 
@@ -453,7 +453,7 @@ Todo color de **estado** usa estas variables (`var(--ok)`…). Para un fondo sua
 - Escritorio: `"hoy car sem" / "rec rec rec"`.
 - Móvil (≤ 860 px): `"hoy hoy" / "rec rec" / "car sem"`. La valoración se ve sin desplazar la página, y carrera y semana van compactas en una fila.
 
-**Agenda.** Hoy es la primera tarjeta. Los dos días siguientes van debajo, en la franja «Próximos días» (`.agf`, una línea por día que abre su sesión). La recuperación de cada día es una sola línea de texto (`.agr`, separada con «·» por CSS). En móvil, `ui/mobile.css` reduce el relleno y la letra de las tarjetas.
+**Agenda.** Hoy es la primera tarjeta. Los dos días siguientes van debajo, en la franja «Próximos días» (`.agf`, una línea por día que abre su sesión). La recuperación de cada día es una sola línea de texto (`.agr`, separada con «·» por CSS). En móvil, `ui/mobile.css` reduce el relleno y la letra de las tarjetas. Cada semana va en un `<details class="agwk">` con la cabecera `.agw` (fechas y km) como `<summary>`: la actual y la anterior abiertas, las más antiguas plegadas (spec 0029).
 
 **Decimales (spec 0009).** Todo decimal que se ve lleva coma: en el JavaScript con `fN`/`fR` (§7.4) y en `coach.py` con `_n(x, d)`. La única excepción son las **coordenadas SVG** de `line()` (atributos `d`, `cx`, `cy`), que siguen con `toFixed` porque con coma el dibujo se rompe. Los datos (`PL`, `plan.json`) siguen con punto.
 

@@ -285,7 +285,7 @@ header.topbar .sub .chips{padding:0}
 #navtg{display:none;flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;width:40px;height:36px;cursor:pointer;place-items:center;padding:0}
 #navtg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #navtg .x{display:none}header.topbar.open #navtg .x{display:block}header.topbar.open #navtg .m{display:none}
-header.topbar.open{box-shadow:0 4px 18px rgba(15,23,42,.08)}
+header.topbar.open{box-shadow:0 4px 18px rgba(15,23,42,.08);background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}/* menú ☰ abierto: fondo opaco (spec 0029) */
 /* < 992 px (spec 0028): botón ☰ y menú desplegable en vertical bajo la barra, solo texto */
 @media(max-width:991px){
  #navtg{display:grid}
@@ -329,7 +329,10 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 /* franja de próximos días (spec 0008) */
 .agf{margin-top:8px;padding:10px 14px}.agft{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .agfl{display:flex;gap:10px;padding:5px 0;cursor:pointer;border-top:1px solid var(--bd);font-size:13px}.agfl:first-of-type{border-top:0}.agfl b{min-width:58px;flex:none}
-.agn{margin:8px 0 0;font-size:13.5px;line-height:1.45}.agw{margin:22px 2px 2px;font-weight:600;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.agn{margin:8px 0 0;font-size:13.5px;line-height:1.45}
+.agwk>summary{cursor:pointer;list-style:none;user-select:none}.agwk>summary::-webkit-details-marker{display:none}
+.agwk>summary>span:first-child::before{content:"▸";display:inline-block;width:1em;transition:transform .15s}.agwk[open]>summary>span:first-child::before{transform:rotate(90deg)}
+.agwk:not([open])>summary{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:10px}.agw{margin:22px 2px 2px;font-weight:600;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:8px}
 .cl{display:grid;gap:10px}.cl>div{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}.cl .e{font-size:20px;line-height:1.2}.cl b{display:block}.cl span{color:var(--mut)}
 .cg2 h2 b{color:var(--ok)}.cw2 h2 b{color:var(--warn)}
 footer{color:var(--mut);font-size:12px;text-align:center;padding:28px 16px 36px}
@@ -592,6 +595,7 @@ function renderRd(){
 
 /* ---------- ENTRENAMIENTOS ---------- */
 function renderLs(){
+ st.lsn=20;// lista de 20 en 20 (spec 0029): vuelve a 20 al cambiar periodo, tipo o pestaña
  const R0=filt(),runs=R0.filter(r=>RUN(r.type)&&r.distance>0);
  const km=R0.reduce((a,r)=>a+(r.distance||0),0)/1000,hs=R0.reduce((a,r)=>a+(r.duration||0),0)/3600,cal=R0.reduce((a,r)=>a+(r.calories||0),0);
  const rk=runs.reduce((a,r)=>a+r.distance,0),rt=runs.reduce((a,r)=>a+r.duration,0),days=new Set(R0.map(r=>dayKey(r.startTimeLocal))).size;
@@ -601,13 +605,16 @@ function renderLs(){
   `<div class="card c8"><h2>Volumen semanal <span class="seg" id="met"><button data-m="km" class="${st.met=='km'?'on':''}">km</button><button data-m="h" class="${st.met=='h'?'on':''}">horas</button><button data-m="n" class="${st.met=='n'?'on':''}">sesiones</button></span></h2><div id="g1"></div></div>`+
   `<div class="card c4"><h2>Por tipo (tiempo)</h2><div id="g2"></div></div>`+
   `<div class="card c12"><h2>Calendario de actividad</h2><div id="g3"></div></div></div>`+
-  `<div class="tools"><input id="q" placeholder="Buscar por nombre, tipo o lugar…" value="${st.q}"><select id="so"><option value="date">Más recientes</option><option value="dist">Mayor distancia</option><option value="dur">Mayor duración</option><option value="cal">Más calorías</option></select></div><div class="list" id="lst"></div>`;
+  `<div class="tools"><input id="q" placeholder="Buscar por nombre, tipo o lugar…" value="${st.q}"><select id="so"><option value="date">Más recientes</option><option value="dist">Mayor distancia</option><option value="dur">Mayor duración</option><option value="cal">Más calorías</option></select></div><div class="list" id="lst"></div><div id="lsm" style="text-align:center;margin:16px 0"></div>`;
  const list=()=>{let L=R0;const q=st.q.toLowerCase();if(q)L=L.filter(r=>((r.activityName||'')+ti(r.type)[0]+(r.locationName||'')).toLowerCase().includes(q));L=[...L].sort(so[st.sort]);
+  const resto=L.length-st.lsn;L=L.slice(0,st.lsn);
+  $('#lsm').innerHTML=resto>0?`<button class="btn" id="lsmb">Ver ${Math.min(20,resto)} más (quedan ${resto})</button>`:'';
+  if(resto>0)$('#lsmb').onclick=()=>{st.lsn+=20;list()};
   $('#lst').innerHTML=L.map(r=>{const t=ti(r.type),run=RUN(r.type);
   return `<div class="act" onclick="openAct(${r.activityId})"><div class="ic" style="background:${t[2]}22">${t[1]}</div><div style="min-width:0"><div class="n">${r.activityName||t[0]}</div><div class="s">${fD(r.startTimeLocal)} · ${r.startTimeLocal.slice(11,16)} · ${t[0]}</div></div><div class="m">${r.distance>0?`<div><b>${fN((r.distance/1000),2)}</b><span>km</span></div>`:''}<div><b>${fT(r.duration)}</b><span>tiempo</span></div>${run?`<div><b>${fP(r.averageSpeed)}</b><span>/km</span></div>`:''}${r.averageHR?`<div><b>${Math.round(r.averageHR)}</b><span>bpm</span></div>`:''}</div></div>`}).join('')||'<div class="empty">Nada que mostrar</div>'};
  list();
- $('#so').value=st.sort;$('#so').onchange=e=>{st.sort=e.target.value;list()};
- $('#q').oninput=e=>{st.q=e.target.value;list()};
+ $('#so').value=st.sort;$('#so').onchange=e=>{st.sort=e.target.value;st.lsn=20;list()};
+ $('#q').oninput=e=>{st.q=e.target.value;st.lsn=20;list()};
  // semanal
  const W={};R0.forEach(r=>{const w=wkOf(r.startTimeLocal);W[w]=(W[w]||0)+(st.met=='km'?(r.distance||0)/1000:st.met=='h'?(r.duration||0)/3600:1)});
  const wf={km:v=>fR(Math.round(v*10)/10)+' km',h:v=>fR(Math.round(v*10)/10)+' h',n:v=>Math.round(v)};
@@ -870,10 +877,11 @@ function renderAg(){
   return `<div class="agfl" onclick="openSession('${k}')"><b>${dl}</b><span>${ICO[p.t]||'😴'} ${p.label}${p.km?' · '+p.km+' km':''}</span></div>`}).join('')+`</div>`:'';
  const wkKm=w=>{let pk=0,ak=0;for(let i=0;i<7;i++){const d=new Date(w+'T00:00');d.setDate(d.getDate()+i);const k=iso(d);pk+=(M[k]&&M[k].km)||0;
   (A[k]||[]).forEach(r=>{if(RUN(r.type))ak+=r.distance/1000})}return [ak,pk]};
- let h='',cw='';
+ // semanas plegables (spec 0029): la actual y la anterior abiertas, las más antiguas plegadas
+ let h='',cw='',wi=0;
  ks.forEach(k=>{
   const w=wkOf(k);if(w!==cw){cw=w;const [ak,pk]=wkKm(w),e=new Date(w+'T00:00');e.setDate(e.getDate()+6);
-   h+=`<div class="agw"><span>Semana del ${fD(w+' 00:00')} al ${fD(iso(e)+' 00:00')}</span><span>🏃 ${fN(ak,1)}${pk?' de '+Math.round(pk):''} km</span></div>`}
+   h+=(wi?'</details>':'')+`<details class="agwk"${wi<2?' open':''}><summary class="agw"><span>Semana del ${fD(w+' 00:00')} al ${fD(iso(e)+' 00:00')}</span><span>🏃 ${fN(ak,1)}${pk?' de '+Math.round(pk):''} km</span></summary>`;wi++}
   const p=M[k],a=A[k]||[],hh=H[k],s=S[k],R=agVerdict(k,p,a,hh,today,M);
   let dl=new Date(k+'T00:00').toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});dl=dl[0].toUpperCase()+dl.slice(1);
   h+=`<div class="card ag" style="border-left:4px solid ${R.c}${k>today?';opacity:.75':''}"><div class="agh"><div>`+
@@ -889,6 +897,7 @@ function renderAg(){
     hh&&hh.estres!=null?`<span>Estrés <b>${hh.estres}</b></span>`:'',
     s?`<span>Pasos <b>${s.pasos.toLocaleString('es-ES')}</b></span>`:''].join('')+`</div>`:'')+
    (R.txt?`<p class="agn">${R.txt}</p>`:'')+`</div>`+(k===today?franja:'')});
+ h+=wi?'</details>':'';
  h+=ks.at(-1)>first?`<div style="text-align:center;margin:16px 0"><button class="btn" id="agm">Ver 30 días más</button></div>`:'';
  $('#ag').innerHTML=h;const b=$('#agm');if(b)b.onclick=()=>{st.agn=n+30;renderAg()}}
 

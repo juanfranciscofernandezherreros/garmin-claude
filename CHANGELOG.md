@@ -15,6 +15,14 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — Actividad y Agenda más cortas, y menú ☰ opaco (spec 0029)
+- **Qué:** la lista de Actividad se muestra de 20 en 20 con «Ver 20 más (quedan N)» y vuelve a 20 al buscar, ordenar o cambiar periodo o tipo. En la Agenda, la semana actual y la anterior quedan abiertas y las más antiguas plegadas con su cabecera (fechas y km). Con el menú ☰ abierto, la barra tiene fondo opaco.
+- **Por qué:** mejoras 1 a 3 de la revisión de diseño: en el móvil Actividad medía ~16,6 pantallas y la Agenda ~8, y el menú desplegado se leía mal sobre el contenido.
+- **Ficheros:** `build_dashboard.py`, `ARQUITECTURA.md`, `docs/fuente/pestanas.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0029-actividad-agenda-menu/`.
+- **Verificación:** en 375 px Actividad pasa a 4,0 pantallas y la Agenda a 3,4; paginación, reinicios, plegado y «Ver 30 días más» probados; menú opaco en claro y oscuro; fichas desde lista y Agenda; sin scroll horizontal; `comprobar.py navegador` OK.
+- **Backlog:** B1 (mejoras 4 a 6: Hoy, Resumen y acabados) queda pendiente.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — Fin de semana: spinning el sábado y rodaje de 10 km el domingo (sin spec)
 - **Qué:** en `plan.json` → `dias`, el sábado 28/11 pasa a spinning suave (tipo `bk`) y los 10 km de rodaje fácil se mueven del sábado al domingo 29/11 (antes, día libre). Ambos con los consejos del entrenador.
 - **Por qué:** cambio de plan dictado en el chat, para llegar al rodaje con la mínima fatiga.

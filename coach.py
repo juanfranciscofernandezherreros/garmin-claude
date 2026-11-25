@@ -310,6 +310,7 @@ def coach(rows, det, plan, today=None, lthr=None):
         "date": today.isoformat(),
         "verdict": verdict,
         "msg": " ".join(msg),
+        "msg_partes": msg,  # las mismas frases por separado: el Resumen las pinta como lista (spec 0030)
         "good": good, "watch": watch, "info": info, "actions": actions,
         "kpi": [
             [f"{_km(km_week)} km", "Esta semana" + (f" · plan {cur['km']} km" if cur else "")],

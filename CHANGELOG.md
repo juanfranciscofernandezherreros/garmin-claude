@@ -15,6 +15,18 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — Hoy más enfocado, Resumen en frases y acabados (spec 0030)
+- **Qué:**
+  - Hoy agrupa sueño, VFC, pulso en reposo y Body Battery en una franja «Cómo estás», y las gráficas de 30 días (sueño, VFC y pulso, pasos y calorías) pasan al final de Forma.
+  - El análisis del entrenador sale como lista de frases, 3 a la vista y el resto en «Ver análisis completo». `coach.py` solo añade `msg_partes`; los textos no cambian.
+  - El botón de tema usa iconos SVG, el gris secundario tiene más contraste y la gráfica de sueño tiene leyenda.
+  - Se corrige una llave `}` sobrante que quedó en el CSS en la spec 0028 y anulaba la regla siguiente (el estilo de `.icon-btn`).
+- **Por qué:** mejoras 4 a 6 de la revisión de diseño (0029/B1).
+- **Ficheros:** `build_dashboard.py`, `coach.py`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/pestanas.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0030-hoy-resumen-acabados/`, `specs/0029-actividad-agenda-menu/backlog.md`.
+- **Verificación:** Hoy pasa de 3 a 1,7 pantallas en 375 px; gráficas dibujadas en Forma; frases del Resumen idénticas a `msg`; iconos y guardado del tema; contraste 7,56:1 y 8,3:1; sin scroll horizontal; `comprobar.py navegador` OK.
+- **Backlog:** 0029/B1 hecho; la 0030 no deja pendientes.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — Actividad y Agenda más cortas, y menú ☰ opaco (spec 0029)
 - **Qué:** la lista de Actividad se muestra de 20 en 20 con «Ver 20 más (quedan N)» y vuelve a 20 al buscar, ordenar o cambiar periodo o tipo. En la Agenda, la semana actual y la anterior quedan abiertas y las más antiguas plegadas con su cabecera (fechas y km). Con el menú ☰ abierto, la barra tiene fondo opaco.
 - **Por qué:** mejoras 1 a 3 de la revisión de diseño: en el móvil Actividad medía ~16,6 pantallas y la Agenda ~8, y el menú desplegado se leía mal sobre el contenido.

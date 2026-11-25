@@ -227,3 +227,12 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0029 | CA6 | Menú ☰ abierto con fondo opaco en claro y oscuro. | Cumple | Abierto: rgb(245,246,248) y rgb(11,14,19) sin backdrop-filter (cerrado, 86 % de opacidad), a 582 y 768 px |
 | 0029 | CA7 | Sin scroll horizontal, fichas desde lista y Agenda, comprobar.py navegador OK. | Cumple | scrollWidth = ancho; ficha abierta desde la lista y desde la Agenda; navegador: OK |
 | 0029 | CA-cierre | Backlog de la 0029 revisado. | Cumple | specs/0029 tiene su Revisión al cierre; B1 pendiente |
+| 0030 | CA1 | Hoy: métricas en una sola tarjeta y sin gráficas ni tabla de 30 días. | Cumple | 1 .rsg con 4 elementos y 0 de #h1, #h2 o #dg en Hoy, en 1280 y 375 px |
+| 0030 | CA2 | Hoy a menos de 2 pantallas en 375 px. | Cumple | 1,7 pantallas (antes 3) |
+| 0030 | CA3 | Forma con la sección de 30 días y sus gráficas dibujadas. | Cumple | #h1 con 60 rect, #h2 con 2 líneas y #dg con la tabla, en Forma |
+| 0030 | CA4 | Resumen en lista: 3 visibles, el resto en el desplegable, texto idéntico a msg. | Cumple | 5 frases, 3 a la vista, desplegable cerrado; las frases unidas = PL.coach.msg |
+| 0030 | CA5 | Icono SVG distinto por tema y el botón sigue cambiando y guardando. | Cumple | Auto, claro y oscuro con SVG distintos; data-theme cambia y localStorage guarda la elección |
+| 0030 | CA6 | --mut sobre --card ≥ 4,5:1 en claro y oscuro. | Cumple | 7,56:1 en claro y 8,3:1 en oscuro |
+| 0030 | CA7 | Leyenda de sueño con cuatro colores y rangos. | Cumple | .slg con 4 entradas: ≥ 80, 60–79, < 60 y sin datos |
+| 0030 | CA8 | Sin scroll horizontal, tema oscuro y comprobar.py navegador OK. | Cumple | scrollWidth = ancho en 375 y 1280 px; navegador: OK. Se corrigió una llave sobrante de la 0028 que anulaba la regla CSS siguiente |
+| 0030 | CA-cierre | Backlog revisado y 0029/B1 hecho. | Cumple | specs/0030 con su Revisión al cierre; 0029/B1 hecho (spec 0030, T1) |

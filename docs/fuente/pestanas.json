@@ -1,11 +1,11 @@
 {
  "hoy": [
   "renderHoy",
-  "Sesión de hoy, próxima carrera y semana; valoración de recuperación; sueño, VFC, Body Battery; pasos y calorías."
+  "Sesión de hoy, próxima carrera y semana; valoración de recuperación; franja «Cómo estás» con sueño, VFC, pulso y Body Battery; pasos y calorías de hoy."
  ],
  "rs": [
   "renderRs",
-  "El Resumen de `coach.py`: veredicto, KPI, lo que va bien, lo que vigilar y consejos."
+  "El Resumen de `coach.py`: veredicto, frases del entrenador en lista, KPI, lo que va bien, lo que vigilar y consejos."
  ],
  "ag": [
   "renderAg",
@@ -13,7 +13,7 @@
  ],
  "rd": [
   "renderRd",
-  "VO2 máx., predicciones de carrera, umbral de lactato (ritmo, FC, potencia) y mejores marcas."
+  "VO2 máx., predicciones de carrera, umbral de lactato (ritmo, FC, potencia), mejores marcas y gráficas de recuperación y pasos de 30 días."
  ],
  "ls": [
   "renderLs",

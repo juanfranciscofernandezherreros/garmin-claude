@@ -4,7 +4,7 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| B1 | Hoy más enfocado, Resumen en frases cortas y detalles de acabado (icono de tema, contraste, colores de sueño): mejoras 4 a 6 propuestas el 25/11 | Propuesta de diseño del 25/11 | media | pendiente |
+| B1 | Hoy más enfocado, Resumen en frases cortas y detalles de acabado (icono de tema, contraste, colores de sueño): mejoras 4 a 6 propuestas el 25/11 | Propuesta de diseño del 25/11 | media | hecho (spec 0030, T1) |
 
 ## Estados
 

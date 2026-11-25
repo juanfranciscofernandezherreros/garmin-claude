@@ -233,7 +233,7 @@ El script sigue este orden:
 
 | Otros bloques | Contenido |
 |---|---|
-| `PL.coach` | `vol`, `date`, `verdict`, `msg`, `good`, `watch`, `info`, `actions`, `kpi`, `days_since_run` |
+| `PL.coach` | `vol`, `date`, `verdict`, `msg`, `msg_partes`, `good`, `watch`, `info`, `actions`, `kpi`, `days_since_run` |
 
 ---
 
@@ -267,6 +267,7 @@ El script sigue este orden:
 |---|---|
 | `verdict` | `[color, texto]` |
 | `msg` | Párrafo de resumen en texto. |
+| `msg_partes` | Las mismas frases de `msg`, por separado. El Resumen las pinta como lista: 3 a la vista y el resto en «Ver análisis completo» (spec 0030). |
 | `good`, `watch`, `info` | Listas de `[icono, título, texto]`. |
 | `actions` | Lista de `[icono, título, texto]` para la semana. |
 | `kpi` | Seis tarjetas `[valor, etiqueta]`. |
@@ -377,10 +378,10 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `pl
 
 | `data-t` | Título | Función de render | Qué muestra |
 |---|---|---|---|
-| `hoy` | Hoy | `renderHoy` | Tarjetas de hoy, próxima carrera, semana; recuperación; pasos y calorías. |
-| `rs` | Resumen | `renderRs` | Veredicto, KPI, avisos y consejos de `coach.py`. |
+| `hoy` | Hoy | `renderHoy` | Tarjetas de hoy, próxima carrera, semana; valoración de recuperación; «Cómo estás» (sueño, VFC, pulso y Body Battery en una franja `.rsg`); pasos y calorías de hoy (spec 0030). |
+| `rs` | Resumen | `renderRs` | Veredicto, frases del entrenador en lista (`msg_partes`), KPI, avisos y consejos de `coach.py`. |
 | `ag` | Agenda | `renderAg` | Una tarjeta por día: plan, actividades, recuperación, valoración y resumen. |
-| `rd` | Forma | `renderRd` | VO2, predicciones, umbral de lactato, pesos. |
+| `rd` | Forma | `renderRd` | VO2, predicciones, umbral de lactato, pesos y, al final, «Recuperación y actividad diaria · 30 días» (`recHist()` con leyenda de sueño y `dailyHist()`; spec 0030). |
 | `ls` | Actividad | `renderLs` | Lista filtrable por tipo y rango, de 20 en 20 con «Ver 20 más» (`st.lsn`, vuelve a 20 al buscar, ordenar o cambiar periodo, tipo o pestaña; spec 0029). Abre `openAct`. |
 | `pl` | Plan | `renderPl` | Calendario (`renderCal`), semanas y cumplimiento (`compliance`). |
 | `nu` | Nutrición | `renderNu` | Calorías y carbohidratos por día del plan (`nutDay`). |
@@ -465,6 +466,7 @@ Todo color de **estado** usa estas variables (`var(--ok)`…). Para un fondo sua
 
 - **Navbar superior (specs 0026, 0027 y 0028):** único menú del dashboard. `header.topbar` está fijo arriba (`position: sticky; top: 0`) en todos los anchos, con sombra al bajar (clase `sc`). Enlaces de `#tabs` solo con texto: Hoy, Resumen, Agenda, Forma (`rd`), Actividad (`ls`), Plan y Nutrición, con `aria-current="page"` en la activa (lo pone `setTab()`). Desde 992 px, marca, enlaces y tema en una línea, con la activa subrayada (la línea secundaria de la marca se oculta por debajo de 1200 px). Por debajo de 992 px los enlaces se ocultan y aparece el botón ☰ (`#navtg`): `navMenu(abrir)` pone la clase `open` en la cabecera y `aria-expanded`, y el menú se despliega en vertical; se cierra al elegir sección, con clic fuera, con Escape o con ☰ (que pasa a ✕). Sin iconos ni barra inferior. `#rng` y `#chips` van en la fila `.sub` bajo la barra, solo en Actividad. El CSS está en `build_dashboard.py` (bloque «navbar superior fijo»).
 - **Barra inferior:** retirada en la spec 0027; el único menú es el navbar superior.
+- **Botón de tema (spec 0030):** iconos SVG de medio círculo (automático), sol (claro) y luna (oscuro); guarda la elección en `localStorage`. El gris secundario `--mut` es `#4b5563` en claro y `#a8b3c2` en oscuro (contraste ≥ 4,5:1 sobre las tarjetas).
 - **Tablas:** `wrapTables()` las envuelve para que se desplacen en horizontal.
 - **Gráficos:** `chartW()` y `bars`/`line` usan el ancho real del contenedor. Sustituyen a las del dashboard, así que admiten las mismas opciones (`paso` y `tfmt` en `bars`, spec 0017).
 - **Calendario:** `fixCalendar()`.

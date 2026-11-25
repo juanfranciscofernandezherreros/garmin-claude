@@ -264,6 +264,40 @@ header{background:color-mix(in srgb,var(--bg) 85%,transparent)}
 .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:grid;place-items:center;font-size:18px;flex:none}
 .brand h1{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0}.brand small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 .tabs button,.seg button{font-weight:500;transition:background .15s,color .15s}.tabs button:hover:not(.on),.seg button:hover:not(.on){color:var(--tx)}
+/* ===== navbar fijo y desplegable (spec 0026), como el navbar-expand-lg de Bootstrap 5 ===== */
+header.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--bd);transition:box-shadow .2s}
+header.topbar.sc,header.topbar.open{box-shadow:0 4px 18px rgba(15,23,42,.08)}
+header.topbar .wrap{padding-bottom:0}
+header.topbar .hd{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:0;min-height:60px}
+header.topbar .brand{margin-right:auto;flex:0 1 auto;padding:10px 0}
+header.topbar #theme{flex:none}
+#navtg{display:none;flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;width:40px;height:36px;cursor:pointer;place-items:center;padding:0}
+#navtg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#navtg .x{display:none}header.topbar.open #navtg .x{display:block}header.topbar.open #navtg .m{display:none}
+#tabs{display:flex;gap:2px;align-self:stretch;background:none;border:0;border-radius:0;padding:0}
+#tabs button{position:relative;display:flex;align-items:center;gap:8px;padding:0 11px;border-radius:0;background:none;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;transition:color .15s,background .15s}
+#tabs button .ti{display:none;width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs button::after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--ac);transform:scaleX(0);transition:transform .2s}
+#tabs button:hover:not(.on){color:var(--tx)}
+#tabs button.on{background:none;color:var(--ac)}
+#tabs button.on::after{transform:scaleX(1)}
+#tabs button:focus-visible{outline:2px solid var(--ac);outline-offset:-4px;border-radius:8px}
+header.topbar .sub{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.topbar .sub:has(>:not([hidden])){padding:10px 0}
+header.topbar .sub .chips{padding:0}
+@media(max-width:1199px){header.topbar .brand small{display:none}}
+/* < 992 px: botón ☰ y menú desplegable en vertical bajo la barra */
+@media(max-width:991px){
+ #navtg{display:grid}
+ #tabs{display:none;order:3;flex:0 0 100%;flex-direction:column;gap:2px;padding:6px 0 12px;border-top:1px solid var(--bd);max-height:calc(100vh - 80px);overflow-y:auto}
+ header.topbar.open #tabs{display:flex;animation:navIn .18s ease-out}
+ #tabs button{height:46px;padding:0 12px;border-radius:10px;font-size:15px}
+ #tabs button .ti{display:block}
+ #tabs button::after{display:none}
+ #tabs button:hover:not(.on){background:color-mix(in srgb,var(--tx) 6%,transparent)}
+ #tabs button.on{background:color-mix(in srgb,var(--ac) 12%,transparent)}
+}
+@keyframes navIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .icon-btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;width:36px;height:36px;cursor:pointer;font-size:16px}
 .card{border-radius:var(--r);padding:16px;transition:box-shadow .15s,border-color .15s}
 h2{font-size:11.5px;letter-spacing:.06em;margin-bottom:12px}
@@ -300,15 +334,15 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 .cg2 h2 b{color:var(--ok)}.cw2 h2 b{color:var(--warn)}
 footer{color:var(--mut);font-size:12px;text-align:center;padding:28px 16px 36px}
 @media(max-width:620px){.brand small{display:none}.tabs button,.seg button{padding:6px 9px}
- .tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}
- header{position:static}.hd{gap:8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+ .hd{gap:8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
 </style></head><body>
-<header><div class="wrap">
+<header class="topbar"><div class="wrap">
  <div class="hd"><div class="brand"><div class="logo">🏃</div><div><h1>Mis entrenamientos</h1><small>Media de Madrid · 4 abr 2027 · actualizado __BUILT__</small></div></div>
+  <div class="tabs" id="tabs" role="navigation" aria-label="Secciones"><button data-t="hoy" class="on" aria-current="page">Hoy</button><button data-t="rs">Resumen</button><button data-t="ag">Agenda</button><button data-t="rd">Rendimiento</button><button data-t="ls">Entrenamientos</button><button data-t="pl">Plan</button><button data-t="nu">Nutrición</button></div>
   <button class="icon-btn" id="theme" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
-  <div class="seg" id="rng"><button data-r="30">30 días</button><button data-r="90">90 días</button><button data-r="0" class="on">Todo</button></div>
-  <div class="tabs" id="tabs"><button data-t="hoy" class="on">Hoy</button><button data-t="rs">Resumen</button><button data-t="ag">Agenda</button><button data-t="rd">Rendimiento</button><button data-t="ls">Entrenamientos</button><button data-t="pl">Plan</button><button data-t="nu">Nutrición</button></div></div>
- <div class="chips" id="chips"></div>
+  <button id="navtg" type="button" aria-controls="tabs" aria-expanded="false" aria-label="Abrir el menú"><svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sub"><div class="seg" id="rng"><button data-r="30">30 días</button><button data-r="90">90 días</button><button data-r="0" class="on">Todo</button></div>
+ <div class="chips" id="chips"></div></div>
 </div></header>
 <div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="nu" hidden></div></div>
 <footer>Datos de Garmin Connect · __NACT__ actividades · generado el __BUILT__</footer>
@@ -913,11 +947,17 @@ function renderNu(){
  else $('#wg').innerHTML=`<div class="empty">Aún no hay pesajes en Garmin.<br>Regístralos en Garmin Connect (o con una báscula conectada) y la gráfica aparecerá tras la sincronización diaria.</div>`}
 
 // Los filtros de periodo y tipo solo afectan a Entrenamientos
-function setTab(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===st.tab));['hoy','rs','ag','rd','ls','pl','nu'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,nu:renderNu})[st.tab]()}
+function setTab(){document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['hoy','rs','ag','rd','ls','pl','nu'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,nu:renderNu})[st.tab]()}
 function renderChips(){const base=D.filter(r=>r.startTimeLocal.slice(0,10)>=cutoff()),c={};base.forEach(r=>c[r.type]=(c[r.type]||0)+1);
  $('#chips').innerHTML=`<button class="chip ${st.type==='all'?'on':''}" data-t="all">Todos <em>${base.length}</em></button>`+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<button class="chip ${st.type===t?'on':''}" data-t="${t}"><i style="background:${ti(t)[2]}"></i>${ti(t)[0]} <em>${n}</em></button>`).join('');
  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{st.type=b.dataset.t;renderChips();setTab()})}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;setTab();scrollTo({top:0,behavior:'instant'})});// al cambiar de pestaña, arriba de golpe (spec 0008)
+addEventListener('scroll',()=>$('header.topbar').classList.toggle('sc',scrollY>4),{passive:true});// sombra del menú al bajar (spec 0026)
+// navbar desplegable con ☰ (spec 0026): se cierra al elegir sección, al tocar fuera y con Escape
+function navMenu(abrir){const hd=$('header.topbar'),tg=$('#navtg');hd.classList.toggle('open',abrir);tg.setAttribute('aria-expanded',abrir);tg.setAttribute('aria-label',abrir?'Cerrar el menú':'Abrir el menú')}
+$('#navtg').onclick=e=>{e.stopPropagation();navMenu(!$('header.topbar').classList.contains('open'))};
+document.addEventListener('click',e=>{if($('header.topbar').classList.contains('open')&&!e.target.closest('header.topbar'))navMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('header.topbar').classList.contains('open')){navMenu(false);$('#navtg').focus()}});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{navMenu(false);st.tab=b.dataset.t;setTab();scrollTo({top:0,behavior:'instant'})});// al cambiar de pestaña, arriba de golpe (spec 0008)
 document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.range=+b.dataset.r;document.querySelectorAll('#rng button').forEach(x=>x.classList.toggle('on',x===b));st.type='all';renderChips();setTab()});
 /* tema claro / oscuro / automático (preferencia local del navegador) */
 (()=>{const r=document.documentElement,b=$('#theme'),seq=['','light','dark'],lab={'':'◐','light':'☀','dark':'☾'};

@@ -1,6 +1,6 @@
 ---
 name: actualizar-dashboard
-description: Sincroniza Garmin, descarga los detalles nuevos y regenera dashboard.html. Úsalo cuando el usuario pida actualizar, sincronizar, refrescar o regenerar el dashboard, o tras un cambio en el código que afecte a los datos.
+description: Sincroniza Garmin desde el último día descargado hasta hoy, descarga los detalles nuevos y regenera dashboard.html. Úsalo cuando el usuario pida actualizar, sincronizar, refrescar o regenerar el dashboard, o tras un cambio en el código que afecte a los datos.
 ---
 
 # Actualizar el dashboard
@@ -17,6 +17,21 @@ description: Sincroniza Garmin, descarga los detalles nuevos y regenera dashboar
    ```powershell
    .\.venv\Scripts\python.exe garmin_sync.py
    .\.venv\Scripts\python.exe garmin_details.py
+   ```
+
+   `garmin_sync.py` descarga solo los días que faltan: desde el último día que hay en `data/stats/` hasta hoy (como mínimo los 3 últimos, porque Garmin completa los datos tarde; 90 días si no hay datos). Así no quedan huecos aunque lleve días sin sincronizar. La primera línea de la salida dice desde qué fecha sincroniza (spec 0025).
+
+   Para saber cuál es el último día descargado antes de empezar:
+
+   ```powershell
+   Get-ChildItem data\stats\*.json | Sort-Object Name | Select-Object -Last 1 -ExpandProperty BaseName
+   ```
+
+   Para forzar un rango (por ejemplo, si falta un día antiguo en medio del histórico):
+
+   ```powershell
+   .\.venv\Scripts\python.exe garmin_sync.py --since 2026-11-01
+   .\.venv\Scripts\python.exe garmin_sync.py --days 10
    ```
 
 2. Revisa que no haya errores en `sync.log` (los nuevos están al final):
@@ -39,6 +54,7 @@ description: Sincroniza Garmin, descarga los detalles nuevos y regenera dashboar
 
 ## Qué decir al usuario
 
+- Desde qué día se ha sincronizado y cuántos días.
 - Cuántas actividades hay y si había nuevas.
 - Si el dashboard se ha generado sin avisos.
 - Si hubo algún error, cuál es y si está resuelto.

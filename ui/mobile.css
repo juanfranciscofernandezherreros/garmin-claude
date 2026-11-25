@@ -26,15 +26,12 @@ svg.chx rect.bx{transition:opacity .12s}
   input,textarea{user-select:text;-webkit-user-select:text}
 
   /* ---------- Barra superior compacta y fija ---------- */
-  header{position:sticky!important;top:0;z-index:10;padding-top:var(--safe-t);
-    background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
-  header .wrap{padding-bottom:0}
-  .hd{min-height:var(--top-h);padding:8px 0!important;gap:10px!important;flex-wrap:wrap}
+  /* Navbar fijo con ☰ (spec 0026): la estructura está en build_dashboard.py; aquí solo los tamaños del móvil */
+  header.topbar{position:sticky!important;top:0;z-index:10;padding-top:var(--safe-t)}
   .brand{gap:10px}
   .logo{width:34px;height:34px;border-radius:10px;font-size:17px}
   .brand h1{font-size:18px}
   .brand small{display:none!important}
-  #tabs{display:none!important}
   .icon-btn{width:40px;height:40px;border-radius:12px}
   /* Selector de periodo (solo en Entrenamientos): ancho completo, botones iguales */
   #rng{order:3;width:100%;margin-top:2px}

@@ -116,7 +116,7 @@
  },
  "garmin_sync.py": {
   "grupo": "Descarga",
-  "que": "Descarga los datos diarios (por defecto, los últimos 3 días; la primera vez 90), las actividades nuevas, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera.",
+  "que": "Descarga los datos diarios (por defecto, desde el último día descargado hasta hoy, mínimo 3 días; la primera vez 90), las actividades nuevas, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera.",
   "cuando": "A mano o desde los `.bat`"
  },
  "plan.json": {
@@ -196,7 +196,7 @@
  },
  "ui/mobile.js": {
   "grupo": "Dashboard",
-  "que": "Barra de navegación inferior, tablas desplazables, versiones de `bars()`/`line()` al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML.",
+  "que": "Barra de navegación inferior, iconos del navbar, tablas desplazables, versiones de `bars()`/`line()` al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML.",
   "cuando": "En cada generación"
  }
 }

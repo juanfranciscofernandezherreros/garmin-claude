@@ -15,6 +15,22 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — Navbar fijo arriba y desplegable con ☰ (spec 0026)
+- **Qué:** la cabecera es un navbar fijo arriba en todos los anchos, al estilo del `navbar-expand-lg` de Bootstrap 5 pero sin cargar Bootstrap. Desde 992 px, marca, enlaces y tema en una línea, con la activa subrayada. Por debajo, botón ☰ que despliega las secciones en vertical con icono y texto, y se cierra al elegir, al tocar fuera o con Escape. Se mantiene la barra inferior del móvil. El periodo y los filtros van en una fila bajo la barra, solo en Entrenamientos.
+- **Por qué:** pediste un menú profesional, responsive y siempre arriba, con el desplegable de toda la vida. Una primera versión con pestañas deslizables y sin barra inferior se descartó a petición tuya.
+- **Ficheros:** `build_dashboard.py`, `ui/mobile.js`, `ui/mobile.css`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0026-menu-superior-fijo/`.
+- **Verificación:** navegador interno en 1280, 1000, 768 y 375 px (barra en top 0 tras bajar, una línea en ordenador, ☰ con 7 secciones y cierres, barra inferior con 7 botones, sin scroll horizontal), Entrenamientos con periodo y filtros, ficha de un día, tema oscuro y `comprobar.py navegador` OK.
+- **Backlog:** B1 (llevar el navbar a la APK) queda pendiente.
+- **Commit:** pendiente.
+
+## 2026-11-25 — Sincronizar desde el último día descargado hasta hoy (spec 0025)
+- **Qué:** `garmin_sync.py` calcula por defecto los días a descargar desde el último día de `data/stats/` hasta hoy (mínimo 3; 90 si no hay datos), con pausa entre días en recuperaciones largas y la fecha de inicio en la salida y en `sync.log`. La skill `actualizar-dashboard` lo explica y enseña a forzar un rango con `--since` o `--days`.
+- **Por qué:** antes solo se volvían a bajar los 3 últimos días; si pasaban más días sin sincronizar, quedaban huecos en el dashboard.
+- **Ficheros:** `garmin_sync.py`, `.claude/skills/actualizar-dashboard/SKILL.md`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0025-sincronizar-hasta-hoy/`.
+- **Verificación:** cálculo probado con fechas simuladas (sin datos, ayer, hoy, hace 10 días); ejecución real con Sync OK y dashboard generado sin avisos; `comprobar.py navegador` OK.
+- **Backlog:** B1 (huecos en medio del histórico) queda pendiente.
+- **Commit:** pendiente.
+
 ## 2026-11-24 — Auditoría de los criterios y documentación siempre alineada con las specs (spec 0024)
 - **Qué:**
   - `docs/criterios.md` tiene el veredicto y la prueba de los 183 criterios de las specs 0001 a 0024, y el HTML los muestra con un desplegable por spec.

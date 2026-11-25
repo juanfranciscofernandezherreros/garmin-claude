@@ -47,6 +47,13 @@
   new MutationObserver(syncNav).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class"] });
   syncNav();
 
+  // ---- Iconos en los enlaces del navbar (spec 0026): se ven en el menú desplegado con ☰ ----
+  Array.prototype.forEach.call(tabs.querySelectorAll("button"), function (b) {
+    if (b.querySelector(".ti")) return;
+    b.innerHTML = '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[b.dataset.t] || "") +
+      '</svg><span>' + b.textContent + "</span>";
+  });
+
   // ---- Tablas anchas: envolver en un contenedor con scroll horizontal ----
   function onScrollTw(e) {
     var w = e.currentTarget;

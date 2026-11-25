@@ -22,5 +22,7 @@
  "0021": "Script de material a `scripts/material/`; dos ítems de reglas descartados.",
  "0022": "Este documento y la auditoría del SDD.",
  "0023": "`comprobar.py docs`: avisa si este documento se queda atrás frente al código.",
- "0024": "Auditoría de los 183 criterios de las specs, con veredicto y prueba; el HTML se genera desde el repositorio y no puede quedar desalineado con las specs."
+ "0024": "Auditoría de los 183 criterios de las specs, con veredicto y prueba; el HTML se genera desde el repositorio y no puede quedar desalineado con las specs.",
+ "0025": "`garmin_sync.py` sincroniza desde el último día descargado hasta hoy, sin huecos.",
+ "0026": "Navbar fijo arriba con botón ☰ desplegable por debajo de 992 px; se mantiene la barra inferior del móvil."
 }

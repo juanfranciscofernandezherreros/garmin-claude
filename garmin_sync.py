@@ -1,6 +1,8 @@
 """Descarga datos de Garmin Connect a ./data (incremental, idempotente).
-Uso: python garmin_sync.py [--days N]   (primera vez: --days 90 por defecto)"""
-import argparse, json, sys, logging
+Uso: python garmin_sync.py [--days N | --since AAAA-MM-DD]
+Sin argumentos descarga desde el último día que hay en data/stats/ hasta hoy (mínimo 3 días,
+porque Garmin completa los datos tarde; 90 días si no hay datos). Spec 0025."""
+import argparse, json, re, sys, time, logging
 from datetime import date, timedelta
 from pathlib import Path
 from garminconnect import Garmin
@@ -26,6 +28,19 @@ DAILY = {
 }
 
 
+def ultimo_dia():
+    """Último día descargado: el AAAA-MM-DD.json más reciente de data/stats/, o None."""
+    fechas = [f.stem for f in (DATA / "stats").glob("*.json") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.stem)]
+    return date.fromisoformat(max(fechas)) if fechas else None
+
+
+def dias_a_sincronizar(today, ultimo, minimo=3, primera=90):
+    """Días a descargar (hoy incluido) para cubrir desde el último día descargado hasta hoy."""
+    if ultimo is None:
+        return primera
+    return max(minimo, (today - ultimo).days + 1)
+
+
 def save(path: Path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -44,13 +59,17 @@ def main():
     api.login(str(TOKENS))
 
     today = date.today()
-    first_run = not (DATA / "activities").exists()
-    days = args.days or (90 if first_run else 3)  # re-baja los últimos días (datos se completan tarde)
+    days = args.days or dias_a_sincronizar(today, ultimo_dia())
 
     if args.since:
         days = (today - date.fromisoformat(args.since)).days + 1
+    desde = (today - timedelta(days=days - 1)).isoformat()
+    print(f"Sincronizando {days} días, desde {desde} hasta hoy", flush=True)
+    log.info("Sync desde %s (%d días)", desde, days)
     for i in range(0 if args.activities_only else days):
         d = (today - timedelta(days=i)).isoformat()
+        if days > 3 and i:
+            time.sleep(0.3)  # recuperación larga: no saturar la API
         for folder, method in DAILY.items():
             try:
                 save(DATA / folder / f"{d}.json", getattr(api, method)(d))
@@ -111,8 +130,8 @@ def main():
     except Exception as e:
         log.warning("performance: %s", e)
 
-    log.info("Sync OK (%d días)", days)
-    print("Sync OK")
+    log.info("Sync OK (%d días, desde %s)", days, desde)
+    print(f"Sync OK ({days} días, desde {desde})")
 
 
 if __name__ == "__main__":

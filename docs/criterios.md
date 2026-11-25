@@ -189,3 +189,19 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0024 | CA7 | El HTML muestra veredictos por spec, recuento, sección «Qué sobra» con recomendación y cómo se mantiene alineado. | Cumple | 23 desplegables de criterios, 174 filas con veredicto, recuento por tipo, sección 15 con recomendaciones y el párrafo de la sección 11 |
 | 0024 | CA8 | El HTML abre sin errores de consola en escritorio, móvil y tema oscuro, sin datos personales. | Cumple | Navegador: sin errores; móvil sin desbordamiento; tema oscuro con fondo oscuro; búsqueda de pesos, pulsaciones y tiempos sin resultados |
 | 0024 | CA-cierre | Backlog de la 0024 revisado con el proceso nuevo. | Cumple | specs/0024 tiene su Revisión al cierre; no hay ítems de otras specs que resolver |
+| 0025 | CA1 | Sin argumentos descarga del último día de data/stats a hoy, mínimo 3. | Cumple | dias_a_sincronizar: último hace 10 días → 11; ayer → 3; hoy → 3. Ejecución real: «Sincronizando 3 días, desde 2026-11-23» |
+| 0025 | CA2 | Sin datos previos descarga 90 días. | Cumple | dias_a_sincronizar(hoy, None) → 90 |
+| 0025 | CA3 | --days y --since mandan sobre el cálculo automático. | Cumple | `days = args.days or …` y `--since` recalcula después; código revisado |
+| 0025 | CA4 | La salida y sync.log indican fecha de inicio y días. | Cumple | Salida «Sync OK (3 días, desde 2026-11-23)» y la misma línea en sync.log |
+| 0025 | CA5 | La skill actualizar-dashboard describe el comportamiento y cómo forzar un rango. | Cumple | SKILL.md: párrafo de la spec 0025, último día descargado y ejemplos con --since y --days |
+| 0025 | CA6 | Ejecución real en Sync OK y dashboard sin avisos. | Cumple | Sync OK, Details OK, «dashboard.html generado» sin avisos y navegador: OK en escritorio, móvil y oscuro |
+| 0025 | CA-cierre | Backlog de la 0025 revisado. | Cumple | specs/0025 tiene su Revisión al cierre; B1 pendiente para una spec nueva |
+| 0026 | CA1 | La barra sigue en top 0 tras bajar 1500 px en 1280, 1000, 768 y 375 px. | Cumple | getBoundingClientRect().top = 0 en los cuatro anchos |
+| 0026 | CA2 | En 1280 y 1000 px marca, 7 enlaces y tema en una línea, sin scroll ni ☰. | Cumple | Todos los enlaces y el tema arriba (top < 40), scroll de #tabs 0 y #navtg oculto en ambos anchos |
+| 0026 | CA3 | En 768 y 375 px, ☰ despliega las 7 secciones en vertical y se cierra al elegir, fuera y con Escape; sin scroll horizontal. | Cumple | #navtg visible; al abrir, #tabs en columna con 7 botones; cerrado tras elegir, clic fuera y Escape; scrollWidth = ancho |
+| 0026 | CA4 | En 375 px la barra inferior sigue con 7 botones y marca la misma sección. | Cumple | #bnav display flex, 7 botones, misma sección activa que #tabs |
+| 0026 | CA5 | aria-current en la activa, aria-expanded en ☰ y foco visible. | Cumple | aria-current en la activa tras cambiar; aria-expanded true/false al abrir y cerrar; regla :focus-visible en #tabs button |
+| 0026 | CA6 | Sin tarjetas tapadas y ficha de un día entera con «atrás» visible. | Cumple | Primera tarjeta por debajo del borde de la barra; #dr con z-index 20 por encima y botón «atrás» en top 0, visible |
+| 0026 | CA7 | Periodo y filtros solo en Entrenamientos y funcionando. | Cumple | #rng y 11 chips visibles en Entrenamientos, ocultos en Hoy; 30 días se activa al pulsar |
+| 0026 | CA8 | Tema claro y oscuro correctos; comprobar.py navegador sin errores. | Cumple | Menú desplegado en claro y oscuro revisado en capturas; navegador: OK en escritorio, móvil y oscuro |
+| 0026 | CA-cierre | Backlog de la 0026 revisado. | Cumple | specs/0026 tiene su Revisión al cierre; B1 (APK) pendiente |

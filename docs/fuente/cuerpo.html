@@ -155,7 +155,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 <tr><td><code>profile/</code></td><td>perfil y dispositivos</td><td>dos ficheros</td><td>Peso de respaldo y umbral de FC</td></tr>
 <tr><td><code>heart_rate/</code>, <code>stress/</code>, <code>body_battery/</code>, <code>spo2/</code>, <code>respiration/</code>, <code>steps/</code>, <code>training_readiness/</code></td><td>series diarias</td><td>día</td><td>Se guardan; aún no se usan</td></tr>
 </tbody></table></div>
-<p>Modo incremental: por defecto baja los últimos 3 días (la primera vez, 90). <code>--days N</code>, <code>--since FECHA</code> y <code>--activities-only</code> cambian el rango. Las actividades ya guardadas no se vuelven a pedir. Cada fallo se apunta en <code>sync.log</code> y no para el proceso.</p>
+<p>Modo incremental (spec 0025): por defecto baja desde el último día que hay en <code>data/stats/</code> hasta hoy, con un mínimo de 3 días (si no hay datos, 90), así que no quedan huecos aunque pasen días sin sincronizar. <code>--days N</code>, <code>--since FECHA</code> y <code>--activities-only</code> cambian el rango. Las actividades ya guardadas no se vuelven a pedir. Cada fallo se apunta en <code>sync.log</code> y no para el proceso.</p>
 <h3>Qué añade <code>garmin_details.py</code></h3>
 <p>Para cada actividad del índice que aún no tiene fichero en <code>data/activity_detail/</code>: <b>vueltas</b> (<code>splits</code>), <b>tiempo por zona de FC</b>, <b>series de gimnasio</b> (solo fuerza), <b>gráficas</b> (ritmo, FC, cadencia, potencia y altitud, hasta 300 puntos) y <b>clima</b>. Pausa de 0,3 s entre llamadas para no saturar la API.</p>
 </section>
@@ -254,6 +254,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 {{PESTANAS}}
 <h3>Piezas reutilizables</h3>
 <div class="grid2">
+ <div class="tarjeta"><h4>Navbar · <code>navMenu(abrir)</code></h4><p>Barra fija arriba en todos los anchos (spec 0026). Desde 992 px, enlaces en línea; por debajo, botón ☰ que despliega las secciones en vertical y se cierra al elegir, al tocar fuera o con Escape. En el móvil se mantiene además la barra inferior.</p></div>
  <div class="tarjeta"><h4><code>bars(el, datos, op)</code></h4><p>Barras en SVG con tooltip. Opciones <code>paso</code> y <code>tfmt</code> para marcas redondas (eje de sueño). <code>ui/mobile.js</code> la sustituye por una versión al ancho real: un cambio va en las dos.</p></div>
  <div class="tarjeta"><h4><code>line(el, xs, series, op)</code></h4><p>Líneas en SVG con cursor y tooltip; cada serie con su escala. También la sustituye <code>ui/mobile.js</code>.</p></div>
  <div class="tarjeta"><h4><code>openAct(id)</code> · <code>openSession(fecha)</code></h4><p>Cajones con el detalle de una actividad (vueltas, zonas, series, clima) o la sesión de un día (Qué hacer, alimentación, lo hecho).</p></div>

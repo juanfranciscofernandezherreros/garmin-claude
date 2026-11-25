@@ -71,7 +71,7 @@
  },
  "android/app/src/main/java/com/misentrenamientos/nativa/ui/App.kt": {
   "grupo": "App nativa",
-  "que": "Barra superior con el menú ☰ y las siete secciones del dashboard en su orden; fichas de día y de actividad encima de la sección; botón «atrás».",
+  "que": "Barra de navegación inferior (Hoy, Agenda, Forma, Actividad y «Más» con Resumen, Plan y Nutrición; spec 0035), fichas de día y de actividad encima de la sección y botón «atrás».",
   "cuando": "Al abrir la app"
  },
  "android/app/src/main/java/com/misentrenamientos/nativa/ui/Comun.kt": {

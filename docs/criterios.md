@@ -273,3 +273,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0034 | CA8 | Siete secciones y ninguna tarjeta pendiente. | Cumple | Menú ☰ con las siete; comprobar.py android: «igualdad: 42 de 42», sin avisos |
 | 0034 | CA9 | El dashboard no cambia y las comprobaciones pasan. | Cumple | Huellas de cada sección antes y después de cada traslado a ui/; dashboard, navegador, reglas, specs y docs OK |
 | 0034 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes propios; 0033/B1–B5 hecho (spec 0034) |
+| 0035 | CA1 | Las siete secciones desde la barra inferior. | Cumple | Instalada en el móvil: Hoy, Agenda, Forma, Actividad y «Más» (Resumen, Plan, Nutrición); aceptada por el usuario |
+| 0035 | CA2 | «Atrás» como antes y 42 de 42. | Cumple | Mismos BackHandler (ficha → sección → Hoy); comprobar.py android: igualdad 42 de 42 |
+| 0035 | CA3 | comprobar.py reglas, specs y docs OK. | Cumple | reglas: OK, specs: OK, docs: OK |
+| 0035 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |

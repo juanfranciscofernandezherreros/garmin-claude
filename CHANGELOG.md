@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — Menú inferior en la app nativa (spec 0035)
+- **Qué:** la app nativa pasa del menú ☰ de arriba a una barra inferior de Material 3 con Hoy, Agenda, Forma, Actividad y «Más»; «Más» abre una hoja inferior con Resumen, Plan y Nutrición y, con una de ellas abierta, lleva su nombre. La app de Cordova y el dashboard no cambian.
+- **Por qué:** pediste el menú abajo en la app nativa. Siete destinos no caben con nombre legible en una barra inferior (Material recomienda 3–5).
+- **Ficheros:** `android/app/src/main/java/com/misentrenamientos/nativa/ui/App.kt`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`, `specs/0035-menu-inferior-nativa/`.
+- **Verificación:** compilada e instalada en el móvil, abierta con la barra inferior; `comprobar.py android` 42 de 42; probada y aceptada en el móvil.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — App nativa igual que la de Cordova (spec 0034)
 - **Qué:**
   - La app nativa tiene las siete secciones del dashboard (Hoy, Resumen, Agenda, Forma, Actividad, Plan y Nutrición) con sus mismas tarjetas, textos y números, y la ficha de cada día y de cada actividad. Navega con una barra superior y el menú ☰, como la de Cordova; las fichas se abren encima de la sección.

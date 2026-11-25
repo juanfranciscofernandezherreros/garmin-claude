@@ -15,6 +15,14 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — Botón ☰ desplegable en pantallas estrechas (spec 0028)
+- **Qué:** por debajo de 992 px el navbar muestra el botón ☰, que al hacer clic despliega las secciones en vertical (solo texto) y se cierra al elegir, con clic fuera, con Escape o volviendo a pulsarlo. En ordenador los enlaces siguen en línea.
+- **Por qué:** lo habías pedido y se perdió al quitar los iconos en la spec 0027.
+- **Ficheros:** `build_dashboard.py`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0028-navbar-desplegable/`.
+- **Verificación:** navegador interno en 1280, 1000, 768 y 375 px (☰ solo en pantallas estrechas, 7 secciones al abrir, cierres en los cuatro casos, aria-expanded, barra fija, sin scroll horizontal) y `comprobar.py navegador` OK.
+- **Backlog:** sin ítems; la APK sigue en 0026/B1.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — Navbar superior único, solo texto (spec 0027)
 - **Qué:** el navbar de arriba es el único menú, en todos los anchos, con enlaces solo de texto y la activa subrayada. Las pestañas pasan a llamarse Forma y Actividad. Se quitan la barra inferior del móvil y el botón ☰. En el móvil, los 7 enlaces van repartidos bajo la marca.
 - **Por qué:** querías un solo menú arriba, con los nombres de la barra inferior, y al final un navbar normal y corriente, sin iconos.

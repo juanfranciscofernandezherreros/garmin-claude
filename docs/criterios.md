@@ -207,9 +207,15 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0026 | CA-cierre | Backlog de la 0026 revisado. | Cumple | specs/0026 tiene su Revisión al cierre; B1 (APK) pendiente |
 | 0027 | CA1 | Barra en top 0 tras bajar 1500 px y los 7 botones visibles en 1280, 1000, 768 y 375 px. | Cumple | top = 0 y 7 enlaces dentro del ancho en los cuatro anchos |
 | 0027 | CA2 | Hoy, Resumen, Agenda, Forma, Actividad, Plan y Nutrición, en orden. | Cumple, ampliado por 0027 | Nombres en ese orden; a petición del usuario se quitaron los iconos (0 svg en #tabs) |
-| 0027 | CA3 | Una línea con marca y tema en 1280 y 1000; fila a todo el ancho en 768 y 375; sin texto cortado ni scroll. | Cumple | Enlaces a la misma altura, ninguno recortado, scrollWidth = ancho en los cuatro anchos |
-| 0027 | CA4 | No existen #bnav ni #navtg. | Cumple | Ninguno de los dos en el DOM |
+| 0027 | CA3 | Una línea con marca y tema en 1280 y 1000; fila a todo el ancho en 768 y 375; sin texto cortado ni scroll. | Cumple, ampliado por 0028 | Enlaces a la misma altura, ninguno recortado, scrollWidth = ancho en los cuatro anchos |
+| 0027 | CA4 | No existen #bnav ni #navtg. | Cumple, ampliado por 0028 | Ninguno de los dos en el DOM |
 | 0027 | CA5 | La activa marcada y con aria-current; foco visible. | Cumple | aria-current sigue a la activa al cambiar; subrayado en la activa (la pastilla se quitó con los iconos); regla :focus-visible |
 | 0027 | CA6 | Periodo y filtros solo en Actividad; ficha de un día con «atrás» visible. | Cumple | #rng y 11 chips en Actividad, ocultos en Hoy; 30 días se activa; «atrás» visible |
 | 0027 | CA7 | Tema claro y oscuro; comprobar.py navegador sin errores. | Cumple | Captura en oscuro; navegador: OK en escritorio, móvil y oscuro |
 | 0027 | CA-cierre | Backlog de la 0027 revisado. | Cumple | specs/0027 tiene su Revisión al cierre; sin ítems |
+| 0028 | CA1 | En 1280 y 1000 px, sin ☰ y 7 enlaces en una línea. | Cumple | #navtg oculto y enlaces a la misma altura en ambos anchos |
+| 0028 | CA2 | En 768 y 375 px, enlaces ocultos y ☰ que despliega 7 secciones en vertical, solo texto. | Cumple | #tabs oculto; tras ☰, columna con 7 botones visibles y 0 svg |
+| 0028 | CA3 | Se cierra al elegir, con clic fuera, con Escape y con ☰; aria-expanded correcto. | Cumple | Cerrado en los cuatro casos; aria-expanded true al abrir y false al cerrar; la sección elegida queda activa |
+| 0028 | CA4 | Barra fija arriba en los cuatro anchos, sin scroll horizontal, sin iconos ni barra inferior. | Cumple | top = 0 tras bajar 1500 px; scrollWidth = ancho; sin svg en #tabs ni #bnav |
+| 0028 | CA5 | Tema claro y oscuro; comprobar.py navegador sin errores. | Cumple | navegador: OK en escritorio, móvil y escritorio oscuro |
+| 0028 | CA-cierre | Backlog de la 0028 revisado. | Cumple | specs/0028 tiene su Revisión al cierre; sin ítems |

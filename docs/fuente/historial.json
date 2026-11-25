@@ -25,5 +25,6 @@
  "0024": "Auditoría de los 183 criterios de las specs, con veredicto y prueba; el HTML se genera desde el repositorio y no puede quedar desalineado con las specs.",
  "0025": "`garmin_sync.py` sincroniza desde el último día descargado hasta hoy, sin huecos.",
  "0026": "Navbar fijo arriba con botón ☰ desplegable por debajo de 992 px; se mantiene la barra inferior del móvil.",
- "0027": "Navbar superior único, solo texto, con Forma y Actividad; sin barra inferior ni ☰."
+ "0027": "Navbar superior único, solo texto, con Forma y Actividad; sin barra inferior ni ☰.",
+ "0028": "Vuelve el botón ☰ desplegable en pantallas estrechas, solo texto."
 }

@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — Fin de semana: spinning el sábado y rodaje de 10 km el domingo (sin spec)
+- **Qué:** en `plan.json` → `dias`, el sábado 28/11 pasa a spinning suave (tipo `bk`) y los 10 km de rodaje fácil se mueven del sábado al domingo 29/11 (antes, día libre). Ambos con los consejos del entrenador.
+- **Por qué:** cambio de plan dictado en el chat, para llegar al rodaje con la mínima fatiga.
+- **Ficheros:** `plan.json`.
+- **Verificación:** `comprobar.py plan` OK; dashboard generado sin avisos; `dayPlan()` devuelve spinning el sábado y el rodaje de 10 km el domingo; `comprobar.py navegador` OK.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — Botón ☰ desplegable en pantallas estrechas (spec 0028)
 - **Qué:** por debajo de 992 px el navbar muestra el botón ☰, que al hacer clic despliega las secciones en vertical (solo texto) y se cierra al elegir, con clic fuera, con Escape o volviendo a pulsarlo. En ordenador los enlaces siguen en línea.
 - **Por qué:** lo habías pedido y se perdió al quitar los iconos en la spec 0027.

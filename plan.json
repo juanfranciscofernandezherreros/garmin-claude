@@ -768,38 +768,56 @@
    ]
   },
   "2026-11-28": {
-   "t": "e",
-   "label": "Rodaje 10 km fácil (si llueve: spinning)",
-   "km": 10,
-   "w": 1,
-   "st": [
-    [
-     "Rodaje",
-     "10 km a ritmo fácil, 6:45–7:15 /km, FC en Z2 (por debajo de ~150)"
-    ],
-    [
-     "Si llueve",
-     "Spinning de 45–60 min suave"
-    ],
-    [
-     "Ojo",
-     "Semana de recuperación tras Zara: nada de apretar ni final rápido. Si las piernas van bien en el km 8, puedes acabar en 12 km, pero siempre suave"
-    ]
-   ]
-  },
-  "2026-11-29": {
-   "t": "x",
-   "label": "Libre: caminata o descanso",
+   "nota": "Cambiado por el usuario el 25/11: spinning el sábado y los 10 km pasan al domingo, para llegar al rodaje con la mínima fatiga.",
+   "t": "bk",
+   "label": "Spinning suave",
    "km": 0,
    "w": 1,
    "st": [
     [
-     "Plan",
-     "Caminata o senderismo suave, o descanso total"
+     "Spinning",
+     "45–60 min suave, cadencia alta (85–95 rpm), FC en Z1–Z2 (por debajo de ~135)"
+    ],
+    [
+     "Resistencia",
+     "Baja o media. Si la clase tiene sprints o subidas, hazlos sentado y con poca carga: hoy no se suma fatiga"
+    ],
+    [
+     "Al final",
+     "10 min de movilidad de cadera, cuádriceps y gemelos"
     ],
     [
      "Por qué",
-     "La semana que viene sube el volumen (30 km y tirada larga de 12 km)"
+     "Mañana son los 10 km: el spinning suave mueve las piernas sin impacto y llegas fresco al rodaje"
+    ],
+    [
+     "Después",
+     "Cena normal con algo de hidratos (arroz, pasta o patata) y a dormir pronto"
+    ]
+   ]
+  },
+  "2026-11-29": {
+   "nota": "Los 10 km del sábado movidos al domingo a petición del usuario (25/11).",
+   "t": "e",
+   "label": "Rodaje 10 km fácil",
+   "km": 10,
+   "w": 1,
+   "st": [
+    [
+     "Calentamiento",
+     "10 min andando rápido o trote muy suave y 2–3 min de movilidad de tobillo y cadera"
+    ],
+    [
+     "Rodaje",
+     "10 km a ritmo fácil, 6:45–7:15 /km, FC en Z2 (por debajo de ~150). Debes poder hablar en todo momento"
+    ],
+    [
+     "Ojo",
+     "Semana de recuperación tras Zara: nada de apretar ni final rápido. Si las piernas van bien en el km 8, puedes acabar en 12 km, pero siempre suave"
+    ],
+    [
+     "Recuperación",
+     "Agua y algo con hidratos y proteína en la primera hora. Mañana lunes empieza la semana de 30 km con funcional: estira 10 min al terminar"
     ]
    ]
   }

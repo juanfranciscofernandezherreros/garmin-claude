@@ -164,6 +164,11 @@
   "que": "Plantilla: pasos en bucle con un ritmo que baja serie a serie.",
   "cuando": "Solo con `--ejecutar` y confirmación"
  },
+ "scripts/entrenamientos/create_club_5x1000_progresivo_suave.py": {
+  "grupo": "Escritura en Garmin",
+  "que": "Plantilla: el 5x1000 progresivo 10 s más suave, con el rango de cada serie en su descripción. Sustituyó al anterior el 25/11.",
+  "cuando": "Como referencia; ya ejecutado"
+ },
  "scripts/entrenamientos/create_club_november.py": {
   "grupo": "Escritura en Garmin",
   "que": "Plantilla: varias sesiones en una ejecución.",

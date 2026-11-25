@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — 5x1000 progresivo de hoy 10 s más suave, en el plan y en el reloj (sin spec)
+- **Qué:** en `plan.json` → `detalle` de la semana 1, las series pasan a 6:05–6:15 · 5:55–6:05 · 5:45–5:55 · 5:35–5:45 · 5:25–5:35 /km (antes 6:00 a 5:20), con «Por qué así» y «Ojo» ajustados. En Garmin, con confirmación del usuario, se borró el «Club 5x1000 progresivo» anterior y se subió, programó para el 25/11 y envió al reloj el nuevo con los mismos rangos (`scripts/entrenamientos/create_club_5x1000_progresivo_suave.py`).
+- **Por qué:** cambio de plan dictado en el chat: empezar en 6:05–6:15 y seguir bajando desde ahí, también en el reloj.
+- **Ficheros:** `plan.json`, `scripts/entrenamientos/create_club_5x1000_progresivo_suave.py`, `scripts/entrenamientos/huellas.json`, `scripts/entrenamientos/README.md`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`.
+- **Verificación:** `comprobar.py plan` y `entrenamientos` OK (huella guardada); en Garmin solo queda el entrenamiento nuevo, con los cinco rangos comprobados por lectura; dashboard generado sin avisos y la ficha del 25/11 con los ritmos nuevos; `comprobar.py navegador` OK.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — Base de datos PostgreSQL en Docker (spec 0031)
 - **Qué:**
   - `docker-compose.yml` con PostgreSQL 17 (servicio `bd`, volumen `garmin_pgdata`, solo en `127.0.0.1:5432`) y `.env.example`; el `.env` real, con contraseña aleatoria, lo crea `cargar_bd.py --preparar` y queda fuera de git.

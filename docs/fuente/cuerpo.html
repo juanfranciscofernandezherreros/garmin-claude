@@ -99,8 +99,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
  <li><a href="#claude">11. Trabajo con Claude</a></li>
  <li><a href="#cambios">12. Frágil y cambios habituales</a></li>
  <li><a href="#historial">13. Historial</a></li>
- <li><a href="#auditoria">14. Auditoría del SDD</a></li>
- <li><a href="#sobra">15. Qué sobra o no tiene interés</a></li>
+ <li><a href="#git">14. Histórico en git</a></li>
+ <li><a href="#auditoria">15. Auditoría del SDD</a></li>
+ <li><a href="#sobra">16. Qué sobra o no tiene interés</a></li>
 </ol>
 </nav>
 <main>
@@ -314,7 +315,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 .\.venv\Scripts\python.exe garmin_sync.py
 .\.venv\Scripts\python.exe garmin_details.py
 .\.venv\Scripts\python.exe build_dashboard.py   # genera y comprueba
-.\.venv\Scripts\python.exe serve.py 8765 .      # opcional: http://127.0.0.1:8765/dashboard.html</code></pre>
+.\.venv\Scripts\python.exe serve.py 5180 .      # opcional: http://127.0.0.1:5180/dashboard.html</code></pre>
 </section>
 
 <section id="claude">
@@ -363,8 +364,20 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 {{HISTORIAL}}
 </section>
 
+<section id="git">
+<h2>14. Histórico de cambios en git</h2>
+<p class="lead">Cada commit del repositorio, del más reciente al más antiguo, cruzado con las specs (spec 0036). Sale de <code>git log</code>: solo hash, fecha, título y tamaño del cambio, sin autor ni correo. Llega hasta el commit anterior al que guardó este documento, que no puede contener su propio hash.</p>
+<div class="kpis">
+ <div><b>{{GIT_N}}</b><span>commits, del {{GIT_DESDE}} al {{GIT_HASTA}}</span></div>
+ <div><b>{{GIT_SPEC}}</b><span>citan una spec</span></div>
+ <div><b>{{GIT_SIN}}</b><span>«sin spec» (erratas y cambios dictados en el chat)</span></div>
+ <div><b>{{GIT_OTROS}}</b><span>de antes del SDD u otros</span></div>
+</div>
+{{GIT}}
+</section>
+
 <section id="auditoria">
-<h2>14. Auditoría del SDD</h2>
+<h2>15. Auditoría del SDD</h2>
 <p class="lead">Cruce de cada spec con el repositorio, hecho con un script que solo lee: sus tres ficheros, estado final, criterios marcados, tareas hechas, entrada en <code>CHANGELOG.md</code>, commit propio en git, reflejo en <code>ARQUITECTURA.md</code> (o en las reglas, si es de proceso) y una prueba concreta de que lo que entregó sigue en el código.</p>
 <div class="kpis">
  <div><b>{{AUD_OK}} / {{AUD_TOTAL}}</b><span>specs que pasan los 8 controles</span></div>
@@ -388,7 +401,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 </section>
 
 <section id="sobra">
-<h2>15. Qué sobra o no tiene interés</h2>
+<h2>16. Qué sobra o no tiene interés</h2>
 <p class="lead">Lista para que decidas. <b>No se ha borrado nada</b>: cada eliminación sería una spec propia con tu aprobación (spec 0024).</p>
 <div class="tw"><table><thead><tr><th>Qué</th><th>Dónde está</th><th>Por qué sobra o no aporta</th><th>Recomendación</th></tr></thead><tbody>
 <tr><td>Carpetas de <code>data/</code> que se descargan y no se leen: <code>stress/</code>, <code>spo2/</code>, <code>respiration/</code>, <code>steps/</code>, <code>training_readiness/</code>, <code>body_battery/</code> y <code>heart_rate/</code></td><td><code>garmin_sync.py</code> las descarga; ningún script de dashboard las lee</td><td>Cada una es una llamada a la API por día que no aporta nada hoy. <code>heart_rate</code> solo aparece como nombre de una clave del umbral, no como carpeta.</td><td><b>Decidir.</b> Quitar la descarga si no las vas a usar, o dejarla si quieres tenerlas para más adelante.</td></tr>

@@ -277,3 +277,9 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0035 | CA2 | «Atrás» como antes y 42 de 42. | Cumple | Mismos BackHandler (ficha → sección → Hoy); comprobar.py android: igualdad 42 de 42 |
 | 0035 | CA3 | comprobar.py reglas, specs y docs OK. | Cumple | reglas: OK, specs: OK, docs: OK |
 | 0035 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |
+| 0036 | CA1 | Apartado «Histórico de cambios en git» en el índice, con resumen, tabla y cruce. | Cumple | Sección 14 en el índice; cifras, cruce con specs y tabla en el navegador |
+| 0036 | CA2 | Todos los commits con hash, fecha, título, specs y tamaño, sin autor. | Cumple | 47 filas = git log hasta HEAD; solo %h, %ad, %s y --shortstat; enlaces a specs sin rotos |
+| 0036 | CA3 | comprobar.py docs OK tras hacer commit sin regenerar. | Cumple | Copia del repositorio: docs OK antes del commit, después y tras otro commit sin tocar el HTML |
+| 0036 | CA4 | Comprobaciones OK y documento bien en el navegador. | Cumple | specs, reglas y docs OK; escritorio y móvil oscuro sin scroll horizontal ni errores de consola |
+| 0036 | CA5 | La auditoría no da falsas alarmas. | Cumple | Código buscado también en ui/*.js y «specs NNNN y NNNN» reconocido: 35/35 specs (antes 26/35) |
+| 0036 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |

@@ -1,7 +1,7 @@
 {
  ".claude/launch.json": {
   "grupo": "Claude",
-  "que": "Servidores para el panel de vista previa: `dashboard` (puerto 8765) y `apk-www` (puerto 8766, el `www` de la APK).",
+  "que": "Servidores para el panel de vista previa: `dashboard` (puerto 5180) y `apk-www` (puerto 5181, el `www` de la APK).",
   "cuando": "Al previsualizar"
  },
  ".env.example": {
@@ -311,7 +311,7 @@
  },
  "docs/generar.py": {
   "grupo": "Documentación",
-  "que": "Genera este documento desde el repositorio (spec 0024). Determinista: `comprobar.py docs` lo vuelve a generar y lo compara; si no coincide, la spec no se puede cerrar.",
+  "que": "Genera este documento desde el repositorio (spec 0024). Determinista: `comprobar.py docs` lo vuelve a generar y lo compara; si no coincide, la spec no se puede cerrar. Desde la spec 0036 incluye el histórico de git (`historico_git()`, hasta la referencia de `ref_historico()`) y reconoce «specs NNNN y NNNN» (`specs_citadas()`).",
   "cuando": "Al cerrar cada spec (lo hace el skill `cambio-sdd`)"
  },
  "docs/ingenieria-inversa.html": {
@@ -406,7 +406,7 @@
  },
  "serve.py": {
   "grupo": "Dashboard",
-  "que": "Servidor HTTP local sin caché (`no-store`), por defecto en el puerto 8765.",
+  "que": "Servidor HTTP local sin caché (`no-store`), por defecto en el puerto 5180.",
   "cuando": "Opcional, para verlo en el navegador"
  },
  "ui/actividad.js": {

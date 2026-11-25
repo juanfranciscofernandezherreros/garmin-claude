@@ -15,6 +15,21 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — Histórico de cambios de git en la ingeniería inversa (spec 0036)
+- **Qué:** `docs/ingenieria-inversa.html` tiene una sección nueva, «14. Histórico de cambios en git»: cifras (commits, con spec, «sin spec», otros), cruce con las specs (cerradas sin commit y commits por spec) y la tabla de commits con hash, fecha, título, specs enlazadas al historial y tamaño. Solo datos de `git log`, sin autor ni correo. Es determinista: `comprobar.py docs` no falla después de cada commit. Además, la auditoría deja de dar falsas alarmas: busca el código también en `ui/*.js` y reconoce «specs NNNN y NNNN» (35/35 specs; antes 26/35).
+- **Por qué:** lo pediste, y en la revisión del SDD salió que la auditoría marcaba specs en rojo por fallos del comprobador (ampliación aprobada en el chat).
+- **Ficheros:** `docs/generar.py`, `docs/fuente/cuerpo.html`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `ARQUITECTURA.md`, `specs/0036-historico-git/`.
+- **Verificación:** 47 commits en la tabla; enlaces sin rotos; navegador en escritorio y móvil oscuro; determinismo probado en una copia del repositorio (antes del commit, después y tras otro commit); `comprobar.py specs`, `reglas` y `docs` OK.
+- **Backlog:** B1 (hashes en el CHANGELOG) y B2 (comprobación de commit) pendientes.
+- **Commit:** pendiente.
+
+## 2026-11-25 — Puertos de la vista previa: 5180 y 5181 (sin spec)
+- **Qué:** `serve.py` usa por defecto el puerto 5180 (antes 8765), y `.claude/launch.json` usa 5180 para `dashboard` y 5181 para `apk-www` (antes 8765 y 8766). Skill `verificar-dashboard`, README, ARQUITECTURA e ingeniería inversa al día.
+- **Por qué:** Windows reservó el tramo 8765–8864 tras un reinicio (`netsh int ipv4 show excludedportrange`) y los dos servidores fallaban con `WinError 10013`. Lo pediste en el chat («cámbialo por defecto»).
+- **Ficheros:** `serve.py`, `.claude/launch.json`, `.claude/skills/verificar-dashboard/SKILL.md`, `README.md`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`.
+- **Verificación:** los dos servidores arrancan y el dashboard se ve en el navegador; `comprobar.py specs`, `reglas` y `docs` OK.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — El menú es la única diferencia entre las dos apps (sin spec)
 - **Qué:** queda escrito en la regla `interfaz.md`, en `CLAUDE.md` y en `android/paridad.json` que la única diferencia querida entre la app nativa y la de Cordova es el menú (abajo en la nativa, spec 0035); todo lo demás debe ser igual.
 - **Por qué:** lo dijiste en el chat al aceptar la spec 0035.

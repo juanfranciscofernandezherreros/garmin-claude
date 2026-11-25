@@ -62,6 +62,69 @@ def ficheros_del_proyecto():
     return sorted(f for f in fs if f and not f.startswith("specs/"))
 
 
+# ----------------------------------------------------------------------------- histórico de git (spec 0036)
+
+HTML_REL = "docs/ingenieria-inversa.html"
+
+
+def specs_citadas(titulo):
+    """Specs que cita el título de un commit: «spec 0035», «specs 0032 y 0033», «specs 0025, 0026 y 0027»."""
+    out = []
+    for m in re.finditer(r"\bspecs? ((?:\d{4}(?:, | y )?)+)", titulo):
+        out += re.findall(r"\d{4}", m.group(1))
+    return out
+
+
+def ref_historico():
+    """Hasta qué commit se lista el histórico. El HTML no puede contener el hash del commit que lo guarda, así que:
+    si el HTML tiene cambios sin subir (se acaba de generar), HEAD; si no, el anterior al último commit que lo tocó.
+    Así comprobar.py docs da lo mismo antes y después de hacer commit."""
+    if _git("status", "--porcelain", "--", HTML_REL).strip():
+        return "HEAD"
+    ult = _git("log", "-1", "--format=%H", "--", HTML_REL).strip()
+    return f"{ult}^" if ult else "HEAD"
+
+
+def commits(ref):
+    """[(hash corto, fecha, título, ficheros, +líneas, −líneas)] del más reciente al más antiguo. Sin autor ni correo."""
+    txt = _git("log", ref, "--format=%x1e%h%x1f%ad%x1f%s", "--date=short", "--shortstat")
+    out = []
+    for bloque in txt.split("\x1e")[1:]:
+        cab, _, resto = bloque.partition("\n")
+        h, fecha, tit = cab.split("\x1f", 2)
+        num = lambda pat: int(m.group(1)) if (m := re.search(pat, resto)) else 0
+        out.append((h, fecha, tit, num(r"(\d+) files? changed"), num(r"(\d+) insertions?"), num(r"(\d+) deletions?")))
+    return out
+
+
+def historico_git(ref, lista):
+    C = commits(ref)
+    if not C:
+        return ({"{{GIT_N}}": "0", "{{GIT_SPEC}}": "0", "{{GIT_SIN}}": "0", "{{GIT_OTROS}}": "0", "{{GIT_DESDE}}": "–", "{{GIT_HASTA}}": "–"},
+                '<div class="aviso">No hay historial de git disponible.</div>')
+    con = [c for c in C if specs_citadas(c[2])]
+    sin = [c for c in C if "sin spec" in c[2].lower()]
+    por = {}
+    for c in C:
+        for n in specs_citadas(c[2]):
+            por.setdefault(n, []).append(c[0])
+    enlace = lambda n: f'<a href="#h-{n}">{n}</a>'
+    filas = []
+    for h, fecha, tit, nf, mas, menos in C:
+        sp = specs_citadas(tit)
+        etiqueta = ", ".join(enlace(n) for n in sp) if sp else ("sin spec" if "sin spec" in tit.lower() else "–")
+        filas.append([f"<code>{h}</code>", fecha, html.escape(tit), etiqueta, f"{nf} · +{mas} −{menos}"])
+    tabla_git = tabla(["Commit", "Fecha", "Título", "Spec", "Ficheros · líneas"], filas)
+    cerradas = [n for n, d, st, est in lista if est.startswith("cerrada")]
+    sin_commit = [n for n in cerradas if n not in por]
+    cruce = ('<p><b>Specs cerradas sin ningún commit que las cite:</b> ' +
+             (", ".join(enlace(n) for n in sin_commit) if sin_commit else "ninguna") + ".</p>" +
+             '<p><b>Commits por spec:</b> ' + " · ".join(f"{enlace(n)} {len(v)}" for n, v in sorted(por.items())) + ".</p>")
+    datos = {"{{GIT_N}}": str(len(C)), "{{GIT_SPEC}}": str(len(con)), "{{GIT_SIN}}": str(len(sin)),
+             "{{GIT_OTROS}}": str(len(C) - len(con) - len(sin)), "{{GIT_DESDE}}": C[-1][1], "{{GIT_HASTA}}": C[0][1]}
+    return datos, cruce + tabla_git
+
+
 # ----------------------------------------------------------------------------- specs y criterios
 
 def specs():
@@ -113,10 +176,12 @@ def tipo_veredicto(v):
 
 def auditoria(lista, reg):
     leer = _leer
-    bd, co, cp, nav = leer("build_dashboard.py"), leer("coach.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
+    # el código del dashboard está en build_dashboard.py y, desde la spec 0034, en los ficheros comunes de ui/
+    bd = leer("build_dashboard.py") + "\n" + "\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "ui").glob("*.js")))
+    co, cp, nav = leer("coach.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
     plan, arq, chg = leer("plan.json"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
     mob, pymd, sdd = leer("ui/mobile.js"), leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")
-    log = _git("log", "--format=%s")
+    citadas = {n for t in _git("log", "--format=%s").splitlines() for n in specs_citadas(t)}
     prueba = {  # una prueba concreta en el código de lo que entregó cada spec; para las nuevas basta su registro de criterios
      "0001": ("7 reglas en .claude/rules", lambda: len(list((ROOT / ".claude/rules").glob("*.md"))) == 7),
      "0002": ("scripts de referencia con --ejecutar", lambda: all("proteger(" in p.read_text(encoding="utf-8") for p in (ROOT / "scripts/entrenamientos").glob("create_*.py"))),
@@ -157,7 +222,7 @@ def auditoria(lista, reg):
          "tareas": sust or all(l.rstrip().endswith("| hecha |") for l in filas),
          "changelog": sust or f"spec {n}" in chg,
          # la spec que se está cerrando aún no tiene commit: cuenta como bien (va en el commit de cierre)
-         "commit": f"spec {n}" in log or n == ultima,
+         "commit": n in citadas or n == ultima,
          "arquitectura": True if n == "0003" else ("en curso (spec" in sdd and "No hay backlog global" in sdd) if n == "0004"
                          else bool(re.search(r"specs? [\d, y]*\b" + n + r"\b", arq)),
         }
@@ -170,7 +235,8 @@ def auditoria(lista, reg):
 
 # ----------------------------------------------------------------------------- construir
 
-def construir():
+def construir(ref=None):
+    ref = ref or ref_historico()
     lista = specs()
     reg = registro_criterios()
     fich = json.loads((FUENTE / "ficheros.json").read_text(encoding="utf-8"))
@@ -197,7 +263,8 @@ def construir():
     falta = [n for n in terminadas if n not in hist]
     if falta:
         raise FaltaDato("falta el resumen de la spec " + ", ".join(falta) + " en docs/fuente/historial.json")
-    historial = '<ol class="hist">' + "".join(f"<li><b>{n}</b> {md(hist[n])}</li>" for n in terminadas) + "</ol>"
+    historial = '<ol class="hist">' + "".join(f"<li id=\"h-{n}\"><b>{n}</b> {md(hist[n])}</li>" for n in terminadas) + "</ol>"
+    git_datos, git_html = historico_git(ref, lista)  # spec 0036
 
     # Auditoría por spec
     aud = auditoria(lista, reg)
@@ -277,7 +344,7 @@ def construir():
     svg = (FUENTE / "diagramas.svg").read_text(encoding="utf-8")
     code = lambda s: f"<code>{_e(s)}</code>"
     valores = {
-        "{{MAPA}}": mapa, "{{AUDITORIA}}": auditoria_html, "{{HISTORIAL}}": historial, "{{REGLAS}}": tab_reglas,
+        "{{MAPA}}": mapa, "{{GIT}}": git_html, **git_datos, "{{AUDITORIA}}": auditoria_html, "{{HISTORIAL}}": historial, "{{REGLAS}}": tab_reglas,
         "{{SKILLS}}": tab_skills, "{{PESTANAS}}": tab_tabs, "{{CRITERIOS}}": criterios_html,
         "{{HUECOS}}": ", ".join(f"<code>{{{h}}}</code>" for h in huecos),
         "{{SECCIONES_PLAN}}": ", ".join(code(s) for s in plan if not s.startswith("_")),
@@ -310,7 +377,7 @@ if __name__ == "__main__":
     except Exception:
         pass
     try:
-        h = construir()
+        h = construir("HEAD")
     except FaltaDato as e:
         sys.exit(f"No se ha generado: {e}")
     SALIDA.write_text(h, encoding="utf-8")

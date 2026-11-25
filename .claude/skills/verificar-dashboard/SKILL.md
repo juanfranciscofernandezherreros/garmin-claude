@@ -27,11 +27,11 @@ description: Comprueba en el navegador que dashboard.html carga sin errores, que
 
 1. Arranca el servidor local si no está:
 
-   Usa `preview_start` con el nombre `dashboard` (está en `.claude/launch.json`, puerto 8765). No lances el servidor desde Bash.
+   Usa `preview_start` con el nombre `dashboard` (está en `.claude/launch.json`, puerto 5180). No lances el servidor desde Bash.
 
 2. Carga la página y busca errores de JavaScript:
 
-   - Navega a `http://localhost:8765/dashboard.html?v=N`. Cambia `N` en cada prueba para evitar la caché.
+   - Navega a `http://localhost:5180/dashboard.html?v=N`. Cambia `N` en cada prueba para evitar la caché.
    - Lee la consola con `read_console_messages` y `onlyErrors: true`.
    - Un error `Identifier '...' has already been declared` significa que hay una función o constante duplicada en el `<script>`. Búscala con Grep y elimina la copia que sobra.
 

@@ -28,7 +28,7 @@ Documentación completa del proyecto: qué hace cada fichero, de dónde salen lo
  dashboard.html  (un solo fichero, sin internet)
      │
      ▼
- serve.py (opcional, http://127.0.0.1:8765)  o doble clic en el .html
+ serve.py (opcional, http://127.0.0.1:5180)  o doble clic en el .html
 ```
 
 El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incrusta en el HTML. El navegador solo pinta y filtra.
@@ -121,7 +121,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `serve.py` | Servidor HTTP local sin caché (`no-store`). Uso: `python serve.py [puerto] [carpeta]`. |
 | `comprobar.py` | Comprobaciones automáticas (specs 0005, 0010, 0016, 0020 y 0023). `docs`: `docs/ingenieria-inversa.html` menciona cada fichero de git, modo, pestaña, skill, regla, sección y parte de `plan.json`, hueco y spec cerrada (en el historial y en la auditoría), y no carga nada externo; `specs` lo ejecuta al final, después de `reglas`. `reglas`: cada `.py` y `.bat` del proyecto está en `paths:` de `python.md`/`lanzadores.md`, ningún patrón coge ficheros de `.venv` y aviso si un patrón no coincide con nada; `specs` lo ejecuta al final. `entrenamientos [actualizar]`: ejecuta cada `scripts/entrenamientos/create_*.py` en `arnes.py` y compara con `huellas.json`. `plan`: valida el formato de `plan.json` (ver §6.1). `dashboard`: pasa el JavaScript de `dashboard.html` por `node --check` (cada bloque y todos unidos, para detectar declaraciones duplicadas también entre bloques), valida el JSON incrustado y comprueba que cada pestaña tiene contenedor y función en `setTab()`. `specs`: en cada spec cerrada, criterios marcados, tareas hechas, «Revisión al cierre» y estado `hecho` de los ítems de backlog resueltos. `navegador` (spec 0016): busca Edge o Chrome, lo arranca sin ventana con un puerto de depuración libre y un perfil temporal, ejecuta `comprobar_navegador.js` y siempre cierra el navegador (con todos sus procesos) y borra el perfil. Sale con código 1 si algo falla. No imprime datos. Si `node` no está en el PATH, avisa y omite la parte de JavaScript; si falta Edge/Chrome o Node, `navegador` avisa y sale con 0. `COMPROBAR_NAVEGADOR` fija la ruta del navegador (o `ninguno`, para probar el caso sin navegador). |
 | `comprobar_navegador.js` | Script de Node sin dependencias (usa `fetch` y `WebSocket` de Node 22+) que maneja el navegador por su protocolo de depuración (spec 0016). Abre `dashboard.html` como fichero local en escritorio (1280 px) y en móvil (375 px), pulsa cada pestaña como un usuario y abre la ficha de hoy desde el calendario. Tres pasadas: escritorio, móvil y escritorio con tema oscuro (spec 0020; ahí el fondo de la página debe ser oscuro y el texto claro). Error si hay una excepción o un `console.error`, una pestaña sin contenido (menos de 100 caracteres), un `div` con `id` vacío dentro de una tarjeta (gráfica sin dibujar; se miran solo `div` porque dentro de los SVG hay elementos con id vacíos a propósito), `undefined`, `NaN` o `[object Object]` en el texto visible (sin distinguir mayúsculas: los títulos van en mayúsculas por CSS), scroll horizontal en móvil (comparado con el ancho fijo de 375 px, porque la emulación móvil amplía `innerWidth` si algo desborda) o una ficha sin «Qué hacer». Límite de 30 s. Devuelve un JSON con errores y avisos; solo copia unas pocas palabras de contexto de la página. |
-| `.claude/launch.json` | Configuraciones para el panel de previsualización: `dashboard` (puerto 8765) y `apk-www` (puerto 8766, carpeta `apk/www`, el HTML de la APK; spec 0032). |
+| `.claude/launch.json` | Configuraciones para el panel de previsualización: `dashboard` (puerto 5180) y `apk-www` (puerto 5181, carpeta `apk/www`, el HTML de la APK; spec 0032). |
 
 ### 2.4 Lanzadores (.bat)
 
@@ -177,7 +177,7 @@ Flujo: `build_dashboard.py` → `exportar_app.js` (Node) → `datos.json` → `g
 |---|---|
 | `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, logs, `dashboard.html`, `.claude/settings.local.json`, `.env` y lo de `apk/` que lleva datos o se regenera. Los scripts de `scripts/entrenamientos/` y `scripts/material/` sí están versionados. |
 | `README.md` | Instalación, uso diario, estructura y advertencias de privacidad, para personas. |
-| `docs/generar.py` | Genera `docs/ingenieria-inversa.html` desde el repositorio (spec 0024): mapa de ficheros de git, historial, criterios con su veredicto y auditoría del SDD. Determinista: con el mismo repositorio da el mismo fichero. `comprobar.py docs` lo regenera y lo compara. |
+| `docs/generar.py` | Genera `docs/ingenieria-inversa.html` desde el repositorio (spec 0024): mapa de ficheros de git, historial, criterios con su veredicto y auditoría del SDD. Determinista: con el mismo repositorio da el mismo fichero. `comprobar.py docs` lo regenera y lo compara. Desde la spec 0036 añade la sección «Histórico de cambios en git» (commits con hash, fecha, título, specs y tamaño; sin autor) hasta una referencia determinista: el generador usa `HEAD` y `comprobar.py docs` usa `ref_historico()` (HEAD si el HTML tiene cambios sin subir; si no, el anterior al último commit que lo tocó), así la comprobación no falla tras cada commit. La auditoría busca el código también en `ui/*.js` y reconoce «specs NNNN y NNNN» en los commits. |
 | `docs/fuente/` | Lo que escribe a mano el documento: `cuerpo.html` (texto), `diagramas.svg` (diagramas), `ficheros.json` (descripción de cada fichero), `historial.json` (resumen de cada spec), `reglas.json` y `pestanas.json`. |
 | `docs/criterios.md` | Registro vivo: el veredicto y la prueba de cada criterio de cada spec cerrada (spec 0024). Cada spec nueva añade los suyos al cerrar. |
 | `docs/ingenieria-inversa.html` | Este documento en versión visual (spec 0022): un único HTML sin recursos externos, con tema claro/oscuro, índice, cinco diagramas (ciclo diario, flujo de datos, plan, comprobaciones y SDD), mapa de todos los ficheros de git y la **auditoría del SDD** (cada spec cruzada con su changelog, commit, documentación y una prueba en el código). Se genera con `python docs/generar.py` (spec 0024): no se edita a mano. Al cerrar cada spec se regenera, y `comprobar.py specs` falla si no coincide con el código. |
@@ -571,7 +571,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/7] a [7/7]), aviso c
 .\.venv\Scripts\python.exe build_dashboard.py
 
 # 4. Ver en local (sin caché)
-.\.venv\Scripts\python.exe serve.py 8765 .
+.\.venv\Scripts\python.exe serve.py 5180 .
 ```
 
 O, en la práctica, doble clic en **Actualizar dashboard.bat**.

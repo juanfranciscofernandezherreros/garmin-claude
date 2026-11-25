@@ -33,5 +33,6 @@
  "0032": "APK de Android con Cordova dentro del proyecto, con el mismo HTML que la web en cada generación.",
  "0033": "App nativa en Kotlin y Compose (Hoy, Agenda y Plan) con la lógica del plan común en ui/plan.js.",
  "0034": "App nativa igual que la de Cordova: siete secciones, cálculos comunes en ui/ y comprobación automática de igualdad.",
- "0035": "Menú inferior en la app nativa: cuatro secciones y «Más» con las otras tres."
+ "0035": "Menú inferior en la app nativa: cuatro secciones y «Más» con las otras tres.",
+ "0036": "Histórico de cambios de git en la ingeniería inversa y auditoría sin falsas alarmas."
 }

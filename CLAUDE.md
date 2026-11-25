@@ -69,7 +69,7 @@ Reglas de la rutina:
 - `Actualizar dashboard.bat`: el que usa el usuario con doble clic.
 - `scripts/entrenamientos/`: scripts de referencia para crear entrenamientos en Garmin. Úsalos como plantilla; no los ejecutes con `--ejecutar` sin confirmación.
 - `apk/`: APK de Android (Cordova). `build_dashboard.py` escribe `apk/www/index.html` en cada generación y `apk/compilar.ps1` la compila (paso 6 de los lanzadores). Todo cambio del dashboard llega a la web y a la APK.
-- `android/`: app nativa en Kotlin y Compose (spec 0033). Sus datos los exporta `ui/exportar_app.js` desde `build_dashboard.py`; la lógica del plan está en `ui/plan.js` (común con el dashboard). Las pantallas se mantienen a mano: un cambio de Hoy, Agenda o Plan en el dashboard se lleva también a Kotlin o se apunta en el backlog de la 0033.
+- `android/`: app nativa en Kotlin y Compose (spec 0033). Sus datos los exporta `ui/exportar_app.js` desde `build_dashboard.py`; la lógica del plan está en `ui/plan.js` (común con el dashboard). Las pantallas se mantienen a mano: un cambio de tarjeta en el dashboard se lleva también a Kotlin en el mismo cambio y a `android/paridad.json` (spec 0034); `comprobar.py android` lo exige.
 - `scripts/material/`: scripts de zapatillas y material en Garmin (`assign_novablast.py`). Misma protección `--ejecutar` y misma regla.
 
 ## Lo que no hay que tocar sin preguntar

@@ -1,0 +1,299 @@
+{
+ "_nota": "Igualdad entre el dashboard (app de Cordova) y la app nativa (spec 0034). Una entrada por tarjeta del dashboard (<h2> de texto fijo, por función). comprobar.py android: error si el dashboard tiene una tarjeta que no está aquí o si una «hecha» no aparece en su fichero Kotlin; aviso por cada «pendiente».",
+ "tarjetas": [
+  {
+   "seccion": "hoy",
+   "funcion": "hero",
+   "titulo": "Hoy",
+   "estado": "hecha",
+   "kotlin": "HoyPantalla.kt"
+  },
+  {
+   "seccion": "hoy",
+   "funcion": "hero",
+   "titulo": "Próxima carrera",
+   "estado": "hecha",
+   "kotlin": "HoyPantalla.kt"
+  },
+  {
+   "seccion": "hoy",
+   "funcion": "hero",
+   "titulo": "Esta semana",
+   "estado": "hecha",
+   "kotlin": "HoyPantalla.kt"
+  },
+  {
+   "seccion": "hoy",
+   "funcion": "daily",
+   "titulo": "Pasos y calorías",
+   "estado": "hecha",
+   "kotlin": "HoyPantalla.kt"
+  },
+  {
+   "seccion": "hoy",
+   "funcion": "recovery",
+   "titulo": "Recuperación",
+   "estado": "hecha",
+   "kotlin": "HoyPantalla.kt"
+  },
+  {
+   "seccion": "hoy",
+   "funcion": "recovery",
+   "titulo": "Cómo estás",
+   "estado": "hecha",
+   "kotlin": "HoyPantalla.kt"
+  },
+  {
+   "seccion": "rs",
+   "funcion": "renderRs",
+   "titulo": "Tu entrenador",
+   "estado": "hecha",
+   "kotlin": "ResumenPantalla.kt"
+  },
+  {
+   "seccion": "rs",
+   "funcion": "renderRs",
+   "titulo": "Números clave",
+   "estado": "hecha",
+   "kotlin": "ResumenPantalla.kt"
+  },
+  {
+   "seccion": "rs",
+   "funcion": "renderRs",
+   "titulo": "Prioridades de esta semana",
+   "estado": "hecha",
+   "kotlin": "ResumenPantalla.kt"
+  },
+  {
+   "seccion": "rs",
+   "funcion": "renderRs",
+   "titulo": "Volumen semanal",
+   "estado": "hecha",
+   "kotlin": "ResumenPantalla.kt"
+  },
+  {
+   "seccion": "rs",
+   "funcion": "renderRs",
+   "titulo": "Notas",
+   "estado": "hecha",
+   "kotlin": "ResumenPantalla.kt"
+  },
+  {
+   "seccion": "ag",
+   "funcion": "openSession",
+   "titulo": "Qué hacer",
+   "estado": "hecha",
+   "kotlin": "FichaDia.kt"
+  },
+  {
+   "seccion": "ag",
+   "funcion": "openSession",
+   "titulo": "Km a km",
+   "estado": "hecha",
+   "kotlin": "FichaDia.kt"
+  },
+  {
+   "seccion": "ag",
+   "funcion": "openSession",
+   "titulo": "Alimentación",
+   "estado": "hecha",
+   "kotlin": "FichaDia.kt"
+  },
+  {
+   "seccion": "ag",
+   "funcion": "openSession",
+   "titulo": "Hecho ✓",
+   "estado": "hecha",
+   "kotlin": "FichaDia.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "ltCard",
+   "titulo": "Umbral de lactato",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "dailyHist",
+   "titulo": "Pasos y calorías",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "recHist",
+   "titulo": "Sueño",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "recHist",
+   "titulo": "VFC nocturna y pulso en reposo",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "vo2Card",
+   "titulo": "VO2 max",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "predCard",
+   "titulo": "Predicción de carrera",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "renderRd",
+   "titulo": "Ritmo en carrera",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "renderRd",
+   "titulo": "FC media en carrera",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "renderRd",
+   "titulo": "Eficiencia",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "renderRd",
+   "titulo": "Mejores marcas",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "ls",
+   "funcion": "renderLs",
+   "titulo": "Volumen semanal",
+   "estado": "hecha",
+   "kotlin": "ActividadPantalla.kt"
+  },
+  {
+   "seccion": "ls",
+   "funcion": "renderLs",
+   "titulo": "Por tipo",
+   "estado": "hecha",
+   "kotlin": "ActividadPantalla.kt"
+  },
+  {
+   "seccion": "ls",
+   "funcion": "renderLs",
+   "titulo": "Calendario de actividad",
+   "estado": "hecha",
+   "kotlin": "ActividadPantalla.kt"
+  },
+  {
+   "seccion": "ls",
+   "funcion": "openAct",
+   "titulo": "Zonas de frecuencia cardíaca",
+   "estado": "hecha",
+   "kotlin": "FichaActividad.kt"
+  },
+  {
+   "seccion": "ls",
+   "funcion": "openAct",
+   "titulo": "Evolución",
+   "estado": "hecha",
+   "kotlin": "FichaActividad.kt"
+  },
+  {
+   "seccion": "ls",
+   "funcion": "openAct",
+   "titulo": "Vueltas",
+   "estado": "hecha",
+   "kotlin": "FichaActividad.kt"
+  },
+  {
+   "seccion": "ls",
+   "funcion": "openAct",
+   "titulo": "Series",
+   "estado": "hecha",
+   "kotlin": "FichaActividad.kt"
+  },
+  {
+   "seccion": "pl",
+   "funcion": "compliance",
+   "titulo": "Cumplimiento del plan",
+   "estado": "hecha",
+   "kotlin": "PlanPantalla.kt"
+  },
+  {
+   "seccion": "pl",
+   "funcion": "renderPl",
+   "titulo": "Para qué es este plan",
+   "estado": "hecha",
+   "kotlin": "PlanPantalla.kt"
+  },
+  {
+   "seccion": "pl",
+   "funcion": "renderPl",
+   "titulo": "Próximas carreras",
+   "estado": "hecha",
+   "kotlin": "PlanPantalla.kt"
+  },
+  {
+   "seccion": "pl",
+   "funcion": "renderPl",
+   "titulo": "Ritmos de referencia",
+   "estado": "hecha",
+   "kotlin": "PlanPantalla.kt"
+  },
+  {
+   "seccion": "pl",
+   "funcion": "renderPl",
+   "titulo": "Cuestas y bajadas",
+   "estado": "hecha",
+   "kotlin": "PlanPantalla.kt"
+  },
+  {
+   "seccion": "nu",
+   "funcion": "renderNu",
+   "titulo": "Gasto y pérdida prevista",
+   "estado": "hecha",
+   "kotlin": "NutricionPantalla.kt"
+  },
+  {
+   "seccion": "nu",
+   "funcion": "renderNu",
+   "titulo": "Esta semana",
+   "estado": "hecha",
+   "kotlin": "NutricionPantalla.kt"
+  },
+  {
+   "seccion": "nu",
+   "funcion": "renderNu",
+   "titulo": "Calorías por tipo de día",
+   "estado": "hecha",
+   "kotlin": "NutricionPantalla.kt"
+  },
+  {
+   "seccion": "nu",
+   "funcion": "renderNu",
+   "titulo": "Peso",
+   "estado": "hecha",
+   "kotlin": "NutricionPantalla.kt"
+  },
+  {
+   "seccion": "nu",
+   "funcion": "renderNu",
+   "titulo": "Reglas",
+   "estado": "hecha",
+   "kotlin": "NutricionPantalla.kt"
+  }
+ ]
+}

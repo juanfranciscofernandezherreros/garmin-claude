@@ -42,8 +42,11 @@ $adb = Join-Path $sdk "platform-tools\adb.exe"
 if (-not (Test-Path $adb)) { Paso "sin adb: copia dist\Entrenamientos.apk al móvil para instalarla"; exit 0 }
 $moviles = @(& $adb devices | Select-String "`tdevice$")
 if ($moviles.Count -eq 0) { Paso "no hay ningún móvil conectado por USB: no se instala (la APK queda en dist)"; exit 0 }
-Paso "instalando en el móvil conectado..."
-& $adb install -r dist\Entrenamientos.apk
-if ($LASTEXITCODE -ne 0) { Write-Host "  AVISO NATIVA: no se ha podido instalar en el móvil; la APK queda en dist"; exit 0 }
-Paso "instalada en el móvil"
+# Instala en cada dispositivo conectado (móvil y, si está abierto, el emulador): con varios, adb necesita -s
+foreach ($m in $moviles) {
+    $serie = ($m.Line -split "`t")[0]
+    Paso "instalando en $serie..."
+    & $adb -s $serie install -r dist\Entrenamientos.apk
+    if ($LASTEXITCODE -ne 0) { Write-Host "  AVISO NATIVA: no se ha podido instalar en $serie; la APK queda en dist" } else { Paso "instalada en $serie" }
+}
 exit 0

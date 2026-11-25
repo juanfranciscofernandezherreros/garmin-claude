@@ -26,6 +26,18 @@ private val Oscuro = darkColorScheme(
     surfaceContainer = Color(0xFF141922), outline = Color(0xFF232A35), outlineVariant = Color(0xFF232A35),
 )
 
+/** Colores de estado del dashboard (--ok, --warn, --bad, --neutral) en claro y en oscuro. */
+@Composable
+fun colorEstado(estado: String): Color {
+    val o = isSystemInDarkTheme()
+    return Color(when (estado) {
+        "ok" -> if (o) 0xFF22C55E else 0xFF16A34A
+        "warn" -> if (o) 0xFFEAB308 else 0xFFD97706
+        "bad" -> if (o) 0xFFEF4444 else 0xFFDC2626
+        else -> 0xFF94A3B8
+    })
+}
+
 @Composable
 fun TemaEntrenamientos(contenido: @Composable () -> Unit) {
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Oscuro else Claro, content = contenido)

@@ -263,3 +263,13 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0033 | CA7 | Sin datos ni compilados en git. | Cumple | git status: solo código y recursos de android/; datos.json, build y dist ignorados |
 | 0033 | CA8 | comprobar.py reglas, specs y docs OK. | Cumple | reglas: OK (salta gradlew.bat y build), specs: OK, docs: OK |
 | 0033 | CA-cierre | Backlog revisado. | Cumple | B1 a B7 pendientes |
+| 0034 | CA1 | comprobar.py android falla con una tarjeta nueva sin llevar y con una «hecha» que no está en Kotlin. | Cumple | Prueba con un <h2> inventado y una tarjeta marcada hecha sin código: los dos errores; al deshacer, OK |
+| 0034 | CA2 | Hoy igual que en Cordova. | Cumple | ui/salud.js; huellas de recovery() y daily() iguales; mismos valores en el móvil (8 h 06, 92 ms, 47 ppm, 99, 1633 pasos, 26/30) |
+| 0034 | CA3 | Resumen igual que en Cordova. | Cumple | ui/resumen.js (volBarras); huella de #rs igual; capturas comparadas en el móvil |
+| 0034 | CA4 | Forma igual, con gráficas nativas. | Cumple | ui/forma.js; nueve huellas de Forma iguales; umbral, VO2, predicción y récords comparados con el dashboard |
+| 0034 | CA5 | Actividad: lista, filtro y detalle iguales. | Cumple | ui/actividad.js y ui/tipos.js; huellas de 5 combinaciones y de los 150 detalles iguales; totales de «Todo» y 30 días iguales |
+| 0034 | CA6 | Agenda y Plan con todas sus tarjetas. | No cumple → corregido | La Agenda nativa de la 0033 enseñaba otra cosa: rehecha como renderAg(); Plan con calendario mensual. ui/agenda.js, ui/plan.js, ui/formato.js; huellas de Agenda, Plan y 154 fichas iguales |
+| 0034 | CA7 | Nutrición igual que en Cordova. | Cumple | ui/nutricion.js (nutricionVista); huella de #nu igual; los mismos textos en el emulador (2597 kcal, 489 kcal, 15 feb 27) |
+| 0034 | CA8 | Siete secciones y ninguna tarjeta pendiente. | Cumple | Menú ☰ con las siete; comprobar.py android: «igualdad: 42 de 42», sin avisos |
+| 0034 | CA9 | El dashboard no cambia y las comprobaciones pasan. | Cumple | Huellas de cada sección antes y después de cada traslado a ui/; dashboard, navegador, reglas, specs y docs OK |
+| 0034 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes propios; 0033/B1–B5 hecho (spec 0034) |

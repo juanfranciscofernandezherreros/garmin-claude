@@ -15,6 +15,19 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — App nativa igual que la de Cordova (spec 0034)
+- **Qué:**
+  - La app nativa tiene las siete secciones del dashboard (Hoy, Resumen, Agenda, Forma, Actividad, Plan y Nutrición) con sus mismas tarjetas, textos y números, y la ficha de cada día y de cada actividad. Navega con una barra superior y el menú ☰, como la de Cordova; las fichas se abren encima de la sección.
+  - Todo lo que el dashboard calculaba en JavaScript para pintar sale a ficheros comunes de `ui/` sin DOM (`formato`, `tipos`, `salud`, `resumen`, `forma`, `actividad`, `agenda`, `nutricion` y más funciones en `plan`). El dashboard los incrusta y solo pinta; `ui/exportar_app.js` los ejecuta para `datos.json` (versión 7). El dashboard no cambia: se comparó la huella del HTML de cada sección antes y después de cada traslado.
+  - Comprobación de igualdad: `android/paridad.json` con las 42 tarjetas del dashboard; `comprobar.py android` falla si aparece una tarjeta sin llevar a la app o si una «hecha» no está en Kotlin. La regla `interfaz.md` exige llevar cada cambio de tarjeta a la app nativa en el mismo cambio.
+  - La Agenda nativa de la 0033 no era la del dashboard (enseñaba el plan de las semanas siguientes): se rehízo, y el calendario mensual pasó al Plan, como en el dashboard.
+  - `compilar.ps1` (las dos apps) instala en cada dispositivo conectado (`adb -s`).
+- **Por qué:** la app nativa tenía menos que la de Cordova y nada impedía que se separaran.
+- **Ficheros:** `ui/formato.js`, `ui/tipos.js`, `ui/salud.js`, `ui/resumen.js`, `ui/forma.js`, `ui/actividad.js`, `ui/agenda.js`, `ui/nutricion.js`, `ui/plan.js`, `ui/exportar_app.js`, `build_dashboard.py`, `comprobar.py`, `android/paridad.json`, `android/app/src/main/java/…` (pantallas, gráficas, modelos y navegación), `apk/compilar.ps1`, `android/compilar.ps1`, `.claude/rules/interfaz.md`, `CLAUDE.md`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0034-app-nativa-paridad/`, `specs/0033-app-nativa-kotlin/backlog.md`.
+- **Verificación:** huellas del dashboard iguales en todas las secciones; números de cada sección comparados entre las dos apps (móvil y emulador); `comprobar.py android` 42 de 42; `dashboard`, `navegador`, `reglas`, `specs` y `docs` OK.
+- **Backlog:** 0033/B1–B5 hechos; siguen 0033/B6 (widget) y B7 (retirar Cordova).
+- **Commit:** pendiente.
+
 ## 2026-11-25 — App nativa en Kotlin y Compose: Hoy, Agenda y Plan (spec 0033)
 - **Qué:**
   - La lógica del plan (`dayPlan()`, `steps()`, `nutDay()` y sus constantes) sale de `build_dashboard.py` a `ui/plan.js`, que se incrusta en el HTML donde estaba: el dashboard no cambia.

@@ -56,6 +56,67 @@ fun generadoTexto(g: String): String = try {
     LocalDateTime.parse(g).format(DateTimeFormatter.ofPattern("d/MM/yyyy HH:mm", ES))
 } catch (e: Exception) { g }
 
+/** Horas como fH() del dashboard: «8 h 06» (los minutos se redondean y 60 pasa a 00, igual que allí). */
+fun fH(h: Double?): String {
+    if (h == null) return "–"
+    val m = (Math.round((h % 1) * 60) % 60).toInt()
+    return "${Math.floor(h).toInt()} h ${"%02d".format(m)}"
+}
+
+/** Valor ya redondeado con coma decimal, como fR() del dashboard. */
+fun fR(v: Double?): String = when {
+    v == null -> "–"
+    v == Math.floor(v) -> v.toLong().toString()
+    else -> v.toString().replace('.', ',')
+}
+
+/** Entero con separador de miles como toLocaleString('es-ES'): solo a partir de 10.000. */
+fun nf(v: Double): String {
+    val n = Math.round(v)
+    return if (Math.abs(n) >= 10000) String.format(ES, "%,d", n) else n.toString()
+}
+
+/** Fecha corta con día de la semana, como fdS() del dashboard: «mar, 24 nov». */
+fun fdS(f: String): String =
+    LocalDate.parse(f).format(DateTimeFormatter.ofPattern("EEE, d MMM", ES)).replace(".", "")
+
+/** Número entero sin decimales («47»), para ppm, ms y puntuaciones. */
+fun ent(v: Double): String = Math.round(v).toString()
+
+private fun dos(n: Long) = "%02d".format(n)
+
+/** Ritmo desde velocidad en m/s, como fP() del dashboard: «4:48». */
+fun fP(v: Double?): String {
+    if (v == null || v <= 0.3) return "–"
+    val m = 1000 / v / 60
+    return "${Math.floor(m).toLong()}:${dos(Math.round((m % 1) * 60) % 60)}"
+}
+
+/** Minutos decimales a «m:ss», como fmM() del dashboard. */
+fun fmM(v: Double): String = "${Math.floor(v).toLong()}:${dos(Math.round((v % 1) * 60) % 60)}"
+
+/** Tiempo en segundos, como fT() del dashboard: «1h 57m» o «23:38». */
+fun fT(seg: Double): String {
+    val s = Math.round(seg)
+    val h = s / 3600; val m = s % 3600 / 60
+    return if (h > 0) "${h}h ${dos(m)}m" else "$m:${dos(s % 60)}"
+}
+
+/** Número con d decimales y coma, sin separador de miles, como fN() del dashboard. */
+fun fN(v: Double?, d: Int = 1): String = if (v == null || v.isNaN()) "–" else String.format(ES, "%.${d}f", v)
+
+/** Fecha de una gráfica (días desde 1970) como «22 nov» o, con año, «22 nov 26». */
+fun ejeFecha(dia: Double, anyo: Boolean = false): String =
+    LocalDate.ofEpochDay(dia.toLong()).format(DateTimeFormatter.ofPattern(if (anyo) "d MMM yy" else "d MMM", ES)).replace(".", "")
+
+/** Días desde 1970 de una fecha «AAAA-MM-DD» o «AAAA-MM-DD HH:MM:SS» (con la hora como fracción). */
+fun diaX(f: String): Double {
+    val d = LocalDate.parse(f.take(10)).toEpochDay().toDouble()
+    if (f.length < 16) return d
+    val h = f.substring(11, 13).toDouble(); val m = f.substring(14, 16).toDouble()
+    return d + (h * 60 + m) / 1440
+}
+
 fun duracion(s: Int): String {
     val h = s / 3600; val m = (s % 3600) / 60; val ss = s % 60
     return if (h > 0) "%d:%02d:%02d".format(h, m, ss) else "%d:%02d".format(m, ss)
@@ -63,13 +124,31 @@ fun duracion(s: Int): String {
 
 private val TIPOS = mapOf(
     "running" to ("Carrera" to "🏃"), "treadmill_running" to ("Cinta" to "🏃"),
-    "strength_training" to ("Fuerza" to "🏋️"), "pilates" to ("Pilates" to "🧘"), "yoga" to ("Yoga" to "🧘"),
+    "strength_training" to ("Fuerza" to "🏋️"), "pilates" to ("Pilates" to "🧘"), "yoga" to ("Yoga" to "🧘‍♂️"),
     "cycling" to ("Ciclismo" to "🚴"), "indoor_cycling" to ("Spinning" to "🚴"), "paddelball" to ("Pádel" to "🎾"),
     "walking" to ("Caminata" to "🚶"), "hiking" to ("Senderismo" to "🥾"),
 )
 /** Nombre e icono de un tipo de actividad de Garmin (mismo mapa T del dashboard). */
 fun tipoActividad(t: String): Pair<String, String> = TIPOS[t] ?: (t.replace('_', ' ').replaceFirstChar { it.uppercase(ES) } to "🏅")
 fun esCarrera(t: String) = t == "running" || t == "treadmill_running"
+
+/** Color escrito como en el CSS del dashboard: «var(--ok)» (colores de estado) o «#94a3b8». */
+@Composable
+fun colorCss(c: String): Color =
+    if (c.startsWith("var(--")) colorEstado(c.removePrefix("var(--").removeSuffix(")")) else com.misentrenamientos.nativa.datos.colorDe(c)
+
+/** Texto con <b>…</b> (como el objetivo del plan) a texto con negritas. */
+fun conNegritas(html: String): androidx.compose.ui.text.AnnotatedString = androidx.compose.ui.text.buildAnnotatedString {
+    var resto = html
+    while (resto.isNotEmpty()) {
+        val i = resto.indexOf("<b>")
+        if (i < 0) { append(resto); break }
+        append(resto.substring(0, i))
+        val j = resto.indexOf("</b>", i).let { if (it < 0) resto.length else it }
+        pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold)); append(resto.substring(i + 3, j)); pop()
+        resto = if (j + 4 <= resto.length) resto.substring(j + 4) else ""
+    }
+}
 
 @Composable
 fun Tarjeta(modifier: Modifier = Modifier, borde: Color? = null, contenido: @Composable ColumnScope.() -> Unit) {

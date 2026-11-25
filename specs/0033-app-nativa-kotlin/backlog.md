@@ -4,11 +4,11 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| B1 | Pantalla Resumen completa (avisos, consejos, KPI y volumen de 12 semanas) | Fase 2 | media | pendiente |
-| B2 | Franja «Cómo estás» en Hoy: sacar `recovery()` a un fichero común y exportarla | Fase 2 | media | pendiente |
-| B3 | Pantalla Forma con gráficas nativas (umbral, VO2 máx., sueño, VFC) | Fase 3 | baja | pendiente |
-| B4 | Pantalla Actividad: lista y detalle de cada actividad | Fase 3 | baja | pendiente |
-| B5 | Pantalla Nutrición | Fase 3 | baja | pendiente |
+| B1 | Pantalla Resumen completa (avisos, consejos, KPI y volumen de 12 semanas) | Fase 2 | media | hecho (spec 0034, T3) |
+| B2 | Franja «Cómo estás» en Hoy: sacar `recovery()` a un fichero común y exportarla | Fase 2 | media | hecho (spec 0034, T2) |
+| B3 | Pantalla Forma con gráficas nativas (umbral, VO2 máx., sueño, VFC) | Fase 3 | baja | hecho (spec 0034, T4) |
+| B4 | Pantalla Actividad: lista y detalle de cada actividad | Fase 3 | baja | hecho (spec 0034, T5) |
+| B5 | Pantalla Nutrición | Fase 3 | baja | hecho (spec 0034, T7) |
 | B6 | Widget de pantalla de inicio con la sesión de hoy | Idea | baja | pendiente |
 | B7 | Decidir si se retira la app de Cordova (`apk/`) | Alcance de la spec | baja | pendiente |
 

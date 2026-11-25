@@ -1,5 +1,6 @@
 package com.misentrenamientos.nativa.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,7 +32,7 @@ import com.misentrenamientos.nativa.datos.colorDe
 /** Ficha de un día: lo mismo que openSession() del dashboard (Qué hacer, Alimentación y Hecho). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FichaDia(d: Datos, dia: Dia, onVolver: () -> Unit) {
+fun FichaDia(d: Datos, dia: Dia, onVolver: () -> Unit, abrirActividad: (Long) -> Unit = {}) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -52,9 +53,8 @@ fun FichaDia(d: Datos, dia: Dia, onVolver: () -> Unit) {
                     IconoDia(dia, 52)
                     Column {
                         Text(dia.titulo, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                        Secundario(listOfNotNull(
-                            if (dia.km > 0) "${num(dia.km)} km" else null, "Semana ${dia.semana}", dia.fase.ifEmpty { null },
-                        ).joinToString(" · "))
+                        // Como openSession(): fecha · km · Semana n · macrociclo y etiqueta de la semana
+                        Secundario(fechaCorta(dia.fecha) + (if (dia.km > 0) " · ${num(dia.km)} km" else "") + " · Semana ${dia.semana} · ${dia.macro}${dia.etiqueta}")
                     }
                 }
             }
@@ -70,6 +70,18 @@ fun FichaDia(d: Datos, dia: Dia, onVolver: () -> Unit) {
                     }
                 }
             }
+            // Km a km (solo la carrera de Zara: kmAKm() de ui/plan.js)
+            val zara = d.planPestana?.zaraKm.orEmpty()
+            if (dia.kmAKm && zara.isNotEmpty()) item {
+                Tarjeta {
+                    Etiqueta("Km a km (objetivo 55:53 · cotas oficiales: salida 718 m, meta 574 m)")
+                    Fila(listOf("Km", "Ritmo", "Acumulado", "Tramo"), cabecera = true, pesos = listOf(.4f, .8f, 1f, 2.2f))
+                    zara.forEachIndexed { i, z ->
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                        Fila(listOf("${i + 1}", z.ritmo, z.acumulado, z.tramo), pesos = listOf(.4f, .8f, 1f, 2.2f))
+                    }
+                }
+            }
             dia.comida?.let { c ->
                 item {
                     Tarjeta(borde = colorDe(c.color)) {
@@ -79,11 +91,17 @@ fun FichaDia(d: Datos, dia: Dia, onVolver: () -> Unit) {
                     }
                 }
             }
-            val hechas = d.hechasDe(dia.fecha)
-            if (hechas.isNotEmpty()) item {
+            // Hecho ✓: las actividades del día; al tocar una se abre su detalle, como en el dashboard
+            val a = d.actividad
+            val del = a?.lista?.filter { it.inicio.startsWith(dia.fecha) }.orEmpty()
+            if (a != null && del.isNotEmpty()) item {
                 Tarjeta {
                     Etiqueta("Hecho ✓", MaterialTheme.colorScheme.primary)
-                    hechas.forEach { FilaHecha(it) }
+                    del.forEach { r ->
+                        val t = a.tipo(r.tipo)
+                        Text("${t.icono} ${r.nombre.ifEmpty { t.nombre }} · " + (if (r.distancia > 0) "${fN(r.distancia / 1000, 2)} km · " else "") + "${fT(r.duracion)} →",
+                            color = MaterialTheme.colorScheme.primary, modifier = Modifier.clickable { abrirActividad(r.id) }.padding(vertical = 4.dp))
+                    }
                 }
             }
         }

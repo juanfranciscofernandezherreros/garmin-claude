@@ -59,14 +59,19 @@
   "que": "Modelos de `datos.json`, `cargarDatos()` y `VERSION_DATOS` (debe coincidir con `VERSION` de `ui/exportar_app.js`).",
   "cuando": "Al abrir la app"
  },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/ActividadPantalla.kt": {
+  "grupo": "App nativa",
+  "que": "Actividad: periodo, tipo, totales, volumen semanal, por tipo, calendario, búsqueda, orden y lista de 20 en 20 (como `renderLs()`).",
+  "cuando": "Al abrir la app"
+ },
  "android/app/src/main/java/com/misentrenamientos/nativa/ui/AgendaPantalla.kt": {
   "grupo": "App nativa",
-  "que": "Agenda: semanas desplegables desde la actual (dos abiertas) con cada día.",
+  "que": "Agenda: días desde hoy hacia atrás con su valoración, actividades, salud y comentario, por semanas plegables, con «Próximos días» y «Ver 30 días más» (como `renderAg()`).",
   "cuando": "Al abrir la app"
  },
  "android/app/src/main/java/com/misentrenamientos/nativa/ui/App.kt": {
   "grupo": "App nativa",
-  "que": "Barra de navegación inferior (Hoy, Agenda, Plan), ficha de día y botón «atrás».",
+  "que": "Barra superior con el menú ☰ y las siete secciones del dashboard en su orden; fichas de día y de actividad encima de la sección; botón «atrás».",
   "cuando": "Al abrir la app"
  },
  "android/app/src/main/java/com/misentrenamientos/nativa/ui/Comun.kt": {
@@ -74,19 +79,44 @@
   "que": "Piezas comunes: tarjeta, etiquetas, icono del día, actividad hecha y formato en español (coma decimal, fechas).",
   "cuando": "Al abrir la app"
  },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/FichaActividad.kt": {
+  "grupo": "App nativa",
+  "que": "Detalle de una actividad: datos, zonas de FC, evolución (FC, ritmo, altitud, cadencia, potencia), vueltas y series (como `openAct()`).",
+  "cuando": "Al tocar una actividad"
+ },
  "android/app/src/main/java/com/misentrenamientos/nativa/ui/FichaDia.kt": {
   "grupo": "App nativa",
-  "que": "Ficha de un día: Qué hacer, Alimentación y Hecho (como `openSession()`).",
+  "que": "Ficha de un día: subtítulo, Qué hacer, km a km (Zara), Alimentación y Hecho con enlace a cada actividad (como `openSession()`).",
   "cuando": "Al tocar un día"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/FormaPantalla.kt": {
+  "grupo": "App nativa",
+  "que": "Forma: umbral de lactato, VO2 máx., predicción, ritmo, FC y eficiencia en carrera, mejores marcas, sueño, VFC y pasos de 30 días (como `renderRd()`).",
+  "cuando": "Al abrir la app"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/Graficas.kt": {
+  "grupo": "App nativa",
+  "que": "Gráficas nativas: `Barras` (como `bars()`) y `Lineas` (como `line()`: varias series, eje invertido para ritmos y valor del punto tocado).",
+  "cuando": "Al abrir la app"
  },
  "android/app/src/main/java/com/misentrenamientos/nativa/ui/HoyPantalla.kt": {
   "grupo": "App nativa",
   "que": "Hoy: sesión del día, hecho, Resumen, próxima carrera, km de la semana y mañana.",
   "cuando": "Al abrir la app"
  },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/NutricionPantalla.kt": {
+  "grupo": "App nativa",
+  "que": "Nutrición: gasto y pérdida prevista, peso, hoy, esta semana, calorías por tipo de día, gráfica de peso, menús y reglas (como `renderNu()`).",
+  "cuando": "Al abrir la app"
+ },
  "android/app/src/main/java/com/misentrenamientos/nativa/ui/PlanPantalla.kt": {
   "grupo": "App nativa",
-  "que": "Plan: carreras y fases con sus semanas.",
+  "que": "Plan: para qué es el plan, días para la media, próximas carreras, cumplimiento, calendario mensual, ritmos de referencia y cuestas y bajadas (como `renderPl()` y `renderCal()`).",
+  "cuando": "Al abrir la app"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/ResumenPantalla.kt": {
+  "grupo": "App nativa",
+  "que": "Resumen: entrenador, números clave, prioridades, volumen semanal, lo que va bien, a vigilar y notas (como `renderRs()`).",
   "cuando": "Al abrir la app"
  },
  "android/app/src/main/java/com/misentrenamientos/nativa/ui/Tema.kt": {
@@ -126,7 +156,7 @@
  },
  "android/compilar.ps1": {
   "grupo": "App nativa",
-  "que": "Comprueba `datos.json` (`comprobar.py android`), compila con `gradlew assembleDebug`, deja `android/dist/Entrenamientos.apk` y la instala con `adb` si hay un móvil conectado. Sale con 3 si faltan Java o el SDK.",
+  "que": "Comprueba `datos.json` (`comprobar.py android`), compila con `gradlew assembleDebug`, deja `android/dist/Entrenamientos.apk` y la instala con `adb -s` en cada dispositivo conectado (móvil o emulador). Sale con 3 si faltan Java o el SDK.",
   "cuando": "Paso [7/7] de los lanzadores"
  },
  "android/gradle.properties": {
@@ -154,6 +184,11 @@
   "que": "Wrapper de Gradle 8.14.2 (Windows). Lo usa `android/compilar.ps1`.",
   "cuando": "Al compilar"
  },
+ "android/paridad.json": {
+  "grupo": "App nativa",
+  "que": "Lista de las tarjetas del dashboard con su sección y si ya están en la app nativa (`hecha` + fichero Kotlin, o `pendiente`). `comprobar.py android` falla si el dashboard tiene una tarjeta que no está aquí (spec 0034).",
+  "cuando": "Al añadir o llevar una tarjeta"
+ },
  "android/settings.gradle.kts": {
   "grupo": "App nativa",
   "que": "Proyecto Gradle «Entrenamientos» con el módulo `:app` (spec 0033).",
@@ -161,7 +196,7 @@
  },
  "apk/compilar.ps1": {
   "grupo": "APK",
-  "que": "Comprueba el `www` (`comprobar.py apk`), compila `apk/dist/GarminAPK.apk` y la instala con `adb` si hay un móvil conectado. Sale con 3 si faltan Node, Java o el SDK.",
+  "que": "Comprueba el `www` (`comprobar.py apk`), compila `apk/dist/GarminAPK.apk` y la instala con `adb -s` en cada dispositivo conectado (móvil o emulador). Sale con 3 si faltan Node, Java o el SDK.",
   "cuando": "Paso [6/6] de los lanzadores"
  },
  "apk/config.xml": {
@@ -374,10 +409,30 @@
   "que": "Servidor HTTP local sin caché (`no-store`), por defecto en el puerto 8765.",
   "cuando": "Opcional, para verlo en el navegador"
  },
+ "ui/actividad.js": {
+  "grupo": "Dashboard",
+  "que": "Cálculo de la sección Actividad (spec 0034): filtro por periodo y tipo, botones de tipo, totales, volumen semanal, tiempo por tipo, calendario, orden, búsqueda, datos de cabecera del detalle y serie de ritmo. Lo usan el dashboard y la app nativa.",
+  "cuando": "En cada generación"
+ },
+ "ui/agenda.js": {
+  "grupo": "Dashboard",
+  "que": "Cálculo de la Agenda (spec 0034): `agVerdict()` (valoración y comentario de cada día), `agendaDatos()`, `agendaSemana()`, fechas largas y cortas, línea de cada actividad y salud del día. Lo usan el dashboard y la app nativa.",
+  "cuando": "En cada generación"
+ },
  "ui/exportar_app.js": {
   "grupo": "App nativa",
-  "que": "Ejecuta `ui/plan.js` con Node sobre los datos del dashboard y escribe `android/app/src/main/assets/datos.json` (agenda con pasos, actividades, semanas, carreras y Resumen).",
+  "que": "Ejecuta los ficheros comunes de `ui/` (`formato`, `tipos`, `plan`, `salud`, `resumen`, `forma`, `actividad`, `agenda` y `nutricion`) con Node sobre los datos del dashboard y escribe `android/app/src/main/assets/datos.json`.",
   "cuando": "Lo llama `build_dashboard.py`"
+ },
+ "ui/forma.js": {
+  "grupo": "Dashboard",
+  "que": "Cálculo de la sección Forma (spec 0034): `umbralDatos()`, `vo2Datos()`, `predDatos()`, `carrerasSeries()` (ritmo, FC y eficiencia con media móvil), `marcasDatos()` (mejores marcas y récords) y `nivelSueno()`. Lo usan el dashboard y la app nativa.",
+  "cuando": "En cada generación"
+ },
+ "ui/formato.js": {
+  "grupo": "Dashboard",
+  "que": "Formato y fechas en español (`fN`, `fT`, `fP`, `fR`, `fD`, `fH`, `fdS`, `lc`), `iso`, `wkOf`, `dayKey` y `RUN`. Se incrusta al principio del script del dashboard y es lo primero que carga `exportar_app.js`: los textos de las dos apps salen con el mismo formato (spec 0034).",
+  "cuando": "En cada generación"
  },
  "ui/mobile.css": {
   "grupo": "Dashboard",
@@ -389,9 +444,29 @@
   "que": "Tablas desplazables, versiones de `bars()`/`line()` al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML.",
   "cuando": "En cada generación"
  },
+ "ui/nutricion.js": {
+  "grupo": "Dashboard",
+  "que": "Sección Nutrición (spec 0034): `nutricionVista()` con el gasto, la proyección de peso, los tipos de día, la semana, los menús y las reglas, con los textos ya formateados. Lo usan el dashboard y la app nativa.",
+  "cuando": "En cada generación"
+ },
  "ui/plan.js": {
   "grupo": "Dashboard",
-  "que": "Lógica del plan: `dayPlan()` (semana tipo y `plan.json → dias`), `steps()` (Qué hacer), `nutDay()` y sus constantes. Fuente única para el dashboard (se incrusta en el HTML) y la app nativa (spec 0033).",
+  "que": "Lógica del plan: `dayPlan()`, `steps()`, `nutDay()` y sus constantes, y desde la spec 0034 el macrociclo (`MACRO`, `macro`, `wkTag`, `PH`), las fases y el objetivo, `semanaActualPlan()`, `cumplimientoDatos()`, `carrerasPorDia()` y `kmAKm()`. Fuente única para el dashboard y la app nativa.",
+  "cuando": "En cada generación"
+ },
+ "ui/resumen.js": {
+  "grupo": "Dashboard",
+  "que": "Cálculo de la sección Resumen (spec 0034): `volBarras()`, el valor y el color (real, plan o semana en curso) de cada barra del volumen semanal. Lo usan el dashboard y la app nativa.",
+  "cuando": "En cada generación"
+ },
+ "ui/salud.js": {
+  "grupo": "Dashboard",
+  "que": "Cálculo de la salud de Hoy (spec 0034): `recuperacionDatos()` (valoración «¿entreno como está previsto?» y «Cómo estás») y `pasosDatos()`. Devuelve datos; el dashboard pinta y la app nativa los recibe en `datos.json`.",
+  "cuando": "En cada generación"
+ },
+ "ui/tipos.js": {
+  "grupo": "Dashboard",
+  "que": "Tabla de tipos de actividad de Garmin (`T`: nombre, icono y color) y `ti()`. Fuente única para el dashboard y la app nativa (spec 0034).",
   "cuando": "En cada generación"
  }
 }

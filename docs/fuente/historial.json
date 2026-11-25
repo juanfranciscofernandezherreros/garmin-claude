@@ -31,5 +31,6 @@
  "0030": "Hoy con franja «Cómo estás», gráficas de 30 días en Forma, Resumen en frases e iconos de tema.",
  "0031": "Base de datos PostgreSQL en Docker que se levanta y se carga al actualizar.",
  "0032": "APK de Android con Cordova dentro del proyecto, con el mismo HTML que la web en cada generación.",
- "0033": "App nativa en Kotlin y Compose (Hoy, Agenda y Plan) con la lógica del plan común en ui/plan.js."
+ "0033": "App nativa en Kotlin y Compose (Hoy, Agenda y Plan) con la lógica del plan común en ui/plan.js.",
+ "0034": "App nativa igual que la de Cordova: siete secciones, cálculos comunes en ui/ y comprobación automática de igualdad."
 }

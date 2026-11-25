@@ -763,7 +763,53 @@ def android(ruta=None):
     except FileNotFoundError:
         avisos.append("git no está disponible: no se ha comprobado que datos.json esté fuera del repositorio")
     print(f"  datos.json: {len(d.get('agenda', []))} días, {sum(len(v) for v in d.get('hechas', {}).values())} actividades, {round(len(texto) / 1024)} KB")
+    _paridad(base, errores, avisos)
     return _informe("android", errores, avisos)
+
+
+def tarjetas_dashboard(raiz=None):
+    """[(función, título)] de cada tarjeta del dashboard: <h2> con texto fijo, en build_dashboard.py y ui/*.js (spec 0034)."""
+    raiz = Path(raiz) if raiz else ROOT
+    src = (raiz / "build_dashboard.py").read_text(encoding="utf-8")
+    src += "\n" + "\n".join(p.read_text(encoding="utf-8") for p in sorted((raiz / "ui").glob("*.js")))
+    fn, pares = None, []
+    for linea in src.split("\n"):
+        m = re.match(r"\s*function (\w+)\(", linea)
+        if m:
+            fn = m.group(1)
+        for t in re.findall(r"<h2[^>]*>([^<$]+)", linea):
+            t = re.sub(r"\s*[·:(].*$", "", t).strip()
+            if t and (fn, t) not in pares:
+                pares.append((fn, t))
+    return pares
+
+
+def _paridad(base, errores, avisos):
+    """Igualdad entre el dashboard y la app nativa (spec 0034): cada tarjeta del dashboard está en android/paridad.json,
+    y cada una marcada «hecha» aparece en su fichero Kotlin."""
+    f = base / "paridad.json"
+    if not f.exists():
+        errores.append("falta android/paridad.json (lista de tarjetas del dashboard en la app nativa)")
+        return
+    lista = json.loads(f.read_text(encoding="utf-8")).get("tarjetas", [])
+    conocidas = {(e.get("funcion"), e.get("titulo")) for e in lista}
+    for fn, t in tarjetas_dashboard(base.parent):
+        if (fn, t) not in conocidas:
+            errores.append(f"tarjeta del dashboard sin llevar a la app nativa: «{t}» ({fn}). Añádela a la app y a android/paridad.json")
+    ui = base / "app" / "src" / "main" / "java" / "com" / "misentrenamientos" / "nativa" / "ui"
+    pend = []
+    for e in lista:
+        if e.get("estado") == "hecha":
+            kt = ui / e.get("kotlin", "")
+            if not e.get("kotlin") or not kt.is_file() or e["titulo"] not in kt.read_text(encoding="utf-8"):
+                errores.append(f"«{e['titulo']}» está como hecha pero no aparece en {e.get('kotlin') or '(sin fichero)'}")
+        elif e.get("estado") == "pendiente":
+            pend.append(f"{e.get('seccion')}: {e['titulo']}")
+        else:
+            errores.append(f"«{e.get('titulo')}» con estado desconocido: {e.get('estado')}")
+    if pend:
+        avisos.append(f"{len(pend)} tarjetas del dashboard aún no están en la app nativa: " + ", ".join(pend))
+    print(f"  igualdad: {len(lista) - len(pend)} de {len(lista)} tarjetas en la app nativa")
 
 
 if __name__ == "__main__":

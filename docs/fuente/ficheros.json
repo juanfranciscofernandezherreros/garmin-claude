@@ -196,7 +196,7 @@
  },
  "ui/mobile.js": {
   "grupo": "Dashboard",
-  "que": "Barra de navegación inferior, iconos del navbar, tablas desplazables, versiones de `bars()`/`line()` al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML.",
+  "que": "Tablas desplazables, versiones de `bars()`/`line()` al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML.",
   "cuando": "En cada generación"
  }
 }

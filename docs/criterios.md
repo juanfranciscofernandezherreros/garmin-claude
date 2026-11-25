@@ -198,10 +198,18 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0025 | CA-cierre | Backlog de la 0025 revisado. | Cumple | specs/0025 tiene su Revisión al cierre; B1 pendiente para una spec nueva |
 | 0026 | CA1 | La barra sigue en top 0 tras bajar 1500 px en 1280, 1000, 768 y 375 px. | Cumple | getBoundingClientRect().top = 0 en los cuatro anchos |
 | 0026 | CA2 | En 1280 y 1000 px marca, 7 enlaces y tema en una línea, sin scroll ni ☰. | Cumple | Todos los enlaces y el tema arriba (top < 40), scroll de #tabs 0 y #navtg oculto en ambos anchos |
-| 0026 | CA3 | En 768 y 375 px, ☰ despliega las 7 secciones en vertical y se cierra al elegir, fuera y con Escape; sin scroll horizontal. | Cumple | #navtg visible; al abrir, #tabs en columna con 7 botones; cerrado tras elegir, clic fuera y Escape; scrollWidth = ancho |
-| 0026 | CA4 | En 375 px la barra inferior sigue con 7 botones y marca la misma sección. | Cumple | #bnav display flex, 7 botones, misma sección activa que #tabs |
-| 0026 | CA5 | aria-current en la activa, aria-expanded en ☰ y foco visible. | Cumple | aria-current en la activa tras cambiar; aria-expanded true/false al abrir y cerrar; regla :focus-visible en #tabs button |
+| 0026 | CA3 | En 768 y 375 px, ☰ despliega las 7 secciones en vertical y se cierra al elegir, fuera y con Escape; sin scroll horizontal. | Cumple, ampliado por 0027 | #navtg visible; al abrir, #tabs en columna con 7 botones; cerrado tras elegir, clic fuera y Escape; scrollWidth = ancho |
+| 0026 | CA4 | En 375 px la barra inferior sigue con 7 botones y marca la misma sección. | Cumple, ampliado por 0027 | #bnav display flex, 7 botones, misma sección activa que #tabs |
+| 0026 | CA5 | aria-current en la activa, aria-expanded en ☰ y foco visible. | Cumple, ampliado por 0027 | aria-current en la activa tras cambiar; aria-expanded true/false al abrir y cerrar; regla :focus-visible en #tabs button |
 | 0026 | CA6 | Sin tarjetas tapadas y ficha de un día entera con «atrás» visible. | Cumple | Primera tarjeta por debajo del borde de la barra; #dr con z-index 20 por encima y botón «atrás» en top 0, visible |
 | 0026 | CA7 | Periodo y filtros solo en Entrenamientos y funcionando. | Cumple | #rng y 11 chips visibles en Entrenamientos, ocultos en Hoy; 30 días se activa al pulsar |
 | 0026 | CA8 | Tema claro y oscuro correctos; comprobar.py navegador sin errores. | Cumple | Menú desplegado en claro y oscuro revisado en capturas; navegador: OK en escritorio, móvil y oscuro |
 | 0026 | CA-cierre | Backlog de la 0026 revisado. | Cumple | specs/0026 tiene su Revisión al cierre; B1 (APK) pendiente |
+| 0027 | CA1 | Barra en top 0 tras bajar 1500 px y los 7 botones visibles en 1280, 1000, 768 y 375 px. | Cumple | top = 0 y 7 enlaces dentro del ancho en los cuatro anchos |
+| 0027 | CA2 | Hoy, Resumen, Agenda, Forma, Actividad, Plan y Nutrición, en orden. | Cumple, ampliado por 0027 | Nombres en ese orden; a petición del usuario se quitaron los iconos (0 svg en #tabs) |
+| 0027 | CA3 | Una línea con marca y tema en 1280 y 1000; fila a todo el ancho en 768 y 375; sin texto cortado ni scroll. | Cumple | Enlaces a la misma altura, ninguno recortado, scrollWidth = ancho en los cuatro anchos |
+| 0027 | CA4 | No existen #bnav ni #navtg. | Cumple | Ninguno de los dos en el DOM |
+| 0027 | CA5 | La activa marcada y con aria-current; foco visible. | Cumple | aria-current sigue a la activa al cambiar; subrayado en la activa (la pastilla se quitó con los iconos); regla :focus-visible |
+| 0027 | CA6 | Periodo y filtros solo en Actividad; ficha de un día con «atrás» visible. | Cumple | #rng y 11 chips en Actividad, ocultos en Hoy; 30 días se activa; «atrás» visible |
+| 0027 | CA7 | Tema claro y oscuro; comprobar.py navegador sin errores. | Cumple | Captura en oscuro; navegador: OK en escritorio, móvil y oscuro |
+| 0027 | CA-cierre | Backlog de la 0027 revisado. | Cumple | specs/0027 tiene su Revisión al cierre; sin ítems |

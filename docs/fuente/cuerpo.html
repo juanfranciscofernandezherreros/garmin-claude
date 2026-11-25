@@ -150,8 +150,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 <tr><td><code>sleep/</code></td><td><code>get_sleep_data</code></td><td>día</td><td>Sueño (horas, fases, puntuación)</td></tr>
 <tr><td><code>hrv/</code></td><td><code>get_hrv_data</code></td><td>día</td><td>VFC nocturna, media de 7 días, estado y rango</td></tr>
 <tr><td><code>weight/</code></td><td><code>get_body_composition</code> + <code>manual.json</code></td><td>un fichero (último año)</td><td>Peso; lo apuntado a mano manda sobre Garmin el mismo día</td></tr>
-<tr><td><code>lactate/</code></td><td>umbral de lactato (tramos de 364 días)</td><td>un fichero</td><td>Rendimiento: ritmo, FC y potencia en umbral</td></tr>
-<tr><td><code>performance/</code></td><td>VO2 máx. y predicciones de carrera</td><td>dos ficheros</td><td>Rendimiento y Resumen</td></tr>
+<tr><td><code>lactate/</code></td><td>umbral de lactato (tramos de 364 días)</td><td>un fichero</td><td>Forma: ritmo, FC y potencia en umbral</td></tr>
+<tr><td><code>performance/</code></td><td>VO2 máx. y predicciones de carrera</td><td>dos ficheros</td><td>Forma y Resumen</td></tr>
 <tr><td><code>profile/</code></td><td>perfil y dispositivos</td><td>dos ficheros</td><td>Peso de respaldo y umbral de FC</td></tr>
 <tr><td><code>heart_rate/</code>, <code>stress/</code>, <code>body_battery/</code>, <code>spo2/</code>, <code>respiration/</code>, <code>steps/</code>, <code>training_readiness/</code></td><td>series diarias</td><td>día</td><td>Se guardan; aún no se usan</td></tr>
 </tbody></table></div>
@@ -168,7 +168,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
  <li><b>Detalle → <code>DET</code></b>: vueltas, zonas, clima, gráficas reducidas a 160 puntos y series de gimnasio.</li>
  <li><b>Plan</b>: <code>cargar_plan()</code> lee <code>plan.json</code> y <code>comprobar.plan()</code> valida su formato. Con un error se para aquí, antes de leer nada más.</li>
  <li><b>Peso, umbral, pasos y recuperación</b>: listas de objetos con nombre (<code>{fecha, kg}</code>, <code>{fecha, velocidad, fc, potencia}</code>, <code>{fecha, pasos, kcal…}</code>, <code>{fecha, sueno_h, vfc…}</code>).</li>
- <li><b>Rendimiento</b>: <code>PL.vo2</code> = <code>{fecha, valor}</code>, <code>PL.pred</code> = <code>{fecha, t5k, t10k, media, maraton}</code> en segundos.</li>
+ <li><b>Forma</b>: <code>PL.vo2</code> = <code>{fecha, valor}</code>, <code>PL.pred</code> = <code>{fecha, t5k, t10k, media, maraton}</code> en segundos.</li>
  <li><b>Resumen</b>: <code>coach(rows, DET, PL)</code>. Si fallara, el dashboard se genera igualmente con un aviso.</li>
  <li><b>Plantilla</b>: sustituye <code>__DATA__</code>, <code>__DET__</code> y <code>__PLAN__</code> por JSON (con <code>&lt;/</code> escapado para no cerrar el <code>&lt;script&gt;</code>), e incrusta <code>ui/mobile.css</code> y <code>ui/mobile.js</code>.</li>
  <li><b>Escribe</b> <code>dashboard.html</code> y ejecuta <code>comprobar.py dashboard</code> y, si pasa, <code>comprobar.py navegador</code>. Sale con 1 si algo falla, para que el <code>.bat</code> se pare.</li>
@@ -254,7 +254,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 {{PESTANAS}}
 <h3>Piezas reutilizables</h3>
 <div class="grid2">
- <div class="tarjeta"><h4>Navbar · <code>navMenu(abrir)</code></h4><p>Barra fija arriba en todos los anchos (spec 0026). Desde 992 px, enlaces en línea; por debajo, botón ☰ que despliega las secciones en vertical y se cierra al elegir, al tocar fuera o con Escape. En el móvil se mantiene además la barra inferior.</p></div>
+ <div class="tarjeta"><h4>Navbar superior</h4><p>Único menú, fijo arriba en todos los anchos (specs 0026 y 0027). Enlaces solo con texto y la activa subrayada; en el móvil, los 7 enlaces repartidos bajo la marca. Sin barra inferior ni botón ☰.</p></div>
  <div class="tarjeta"><h4><code>bars(el, datos, op)</code></h4><p>Barras en SVG con tooltip. Opciones <code>paso</code> y <code>tfmt</code> para marcas redondas (eje de sueño). <code>ui/mobile.js</code> la sustituye por una versión al ancho real: un cambio va en las dos.</p></div>
  <div class="tarjeta"><h4><code>line(el, xs, series, op)</code></h4><p>Líneas en SVG con cursor y tooltip; cada serie con su escala. También la sustituye <code>ui/mobile.js</code>.</p></div>
  <div class="tarjeta"><h4><code>openAct(id)</code> · <code>openSession(fecha)</code></h4><p>Cajones con el detalle de una actividad (vueltas, zonas, series, clima) o la sesión de un día (Qué hacer, alimentación, lo hecho).</p></div>

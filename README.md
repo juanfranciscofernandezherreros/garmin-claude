@@ -7,8 +7,8 @@ Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga
 - **Hoy:** la sesión del día, la próxima carrera, la semana en curso y la recuperación.
 - **Resumen:** un análisis del entrenador (`coach.py`) con veredicto, avisos, consejos y los números clave.
 - **Agenda:** una tarjeta por día con el plan, lo que hiciste, la recuperación y un resumen escrito, con consejo para el día siguiente.
-- **Rendimiento:** VO2 máx., predicciones de carrera, umbral de lactato y peso.
-- **Entrenamientos:** lista filtrable de actividades, con detalle de vueltas, zonas de FC, series y clima.
+- **Forma:** VO2 máx., predicciones de carrera, umbral de lactato y peso.
+- **Actividad:** lista filtrable de actividades, con detalle de vueltas, zonas de FC, series y clima.
 - **Plan:** calendario del plan de entrenamiento y cumplimiento semanal.
 - **Nutrición:** calorías y carbohidratos según el tipo de día.
 

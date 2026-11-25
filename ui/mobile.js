@@ -1,58 +1,10 @@
-/* Comportamiento móvil del dashboard (web y APK): navegación inferior, tablas desplazables, gráficos al ancho real
+/* Comportamiento móvil del dashboard (web y APK): tablas desplazables, gráficos al ancho real
    con exploración táctil y botón "atrás" de Android. build_dashboard.py lo incrusta en dashboard.html. */
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
   var tabs = $("#tabs");
   if (!tabs) return;
-
-  var ICONS = {
-    hoy: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
-    rs: '<rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M8.5 12.5l2 2 4-4"/><path d="M8.5 17.5h7"/>',
-    ag: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
-    rd: '<path d="M3 17l5-6 4 3 6-8"/><path d="M15 6h3v3"/><path d="M3 21h18"/>',
-    ls: '<circle cx="13.5" cy="4.5" r="1.8"/><path d="M9 21l2.5-6 3 2.5V22"/><path d="M6.5 12.5 9 9l4 1 2.5 3.5 3-1"/><path d="M11.5 15 13 10"/>',
-    pl: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M8 17h2"/>',
-    nu: '<path d="M12 8c-1.5-3-6-3-6.5 1.5C5 14 8 20 10 20c1 0 1.2-.6 2-.6s1 .6 2 .6c2 0 5-6 4.5-10.5C18 5 13.5 5 12 8z"/><path d="M12 8c0-2 1-3.5 3-4"/>'
-  };
-  var SHORT = { rd: "Forma", ls: "Actividad" };
-
-  // ---- Navegación inferior construida a partir de las pestañas originales ----
-  var nav = document.createElement("nav");
-  nav.id = "bnav";
-  nav.setAttribute("aria-label", "Secciones");
-  Array.prototype.forEach.call(tabs.querySelectorAll("button"), function (orig) {
-    var t = orig.dataset.t, b = document.createElement("button");
-    b.type = "button";
-    b.dataset.t = t;
-    b.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[t] || "") +
-      '</svg></span><span class="lb">' + (SHORT[t] || orig.textContent) + "</span>";
-    b.onclick = function () {
-      if (orig.classList.contains("on")) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-      orig.click();
-      window.scrollTo(0, 0);
-    };
-    nav.appendChild(b);
-  });
-  document.body.appendChild(nav);
-
-  function syncNav() {
-    var cur = tabs.querySelector("button.on");
-    Array.prototype.forEach.call(nav.children, function (b) {
-      var on = cur && b.dataset.t === cur.dataset.t;
-      b.classList.toggle("on", !!on);
-      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
-    });
-  }
-  new MutationObserver(syncNav).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class"] });
-  syncNav();
-
-  // ---- Iconos en los enlaces del navbar (spec 0026): se ven en el menú desplegado con ☰ ----
-  Array.prototype.forEach.call(tabs.querySelectorAll("button"), function (b) {
-    if (b.querySelector(".ti")) return;
-    b.innerHTML = '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[b.dataset.t] || "") +
-      '</svg><span>' + b.textContent + "</span>";
-  });
 
   // ---- Tablas anchas: envolver en un contenedor con scroll horizontal ----
   function onScrollTw(e) {

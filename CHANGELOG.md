@@ -15,6 +15,14 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — Navbar superior único, solo texto (spec 0027)
+- **Qué:** el navbar de arriba es el único menú, en todos los anchos, con enlaces solo de texto y la activa subrayada. Las pestañas pasan a llamarse Forma y Actividad. Se quitan la barra inferior del móvil y el botón ☰. En el móvil, los 7 enlaces van repartidos bajo la marca.
+- **Por qué:** querías un solo menú arriba, con los nombres de la barra inferior, y al final un navbar normal y corriente, sin iconos.
+- **Ficheros:** `build_dashboard.py`, `ui/mobile.js`, `ui/mobile.css`, `README.md`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/diagramas.svg`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0027-menu-iconos-arriba/`.
+- **Verificación:** navegador interno en 1280, 1000, 768 y 375 px (barra en top 0, 7 enlaces visibles en una línea, sin texto cortado, sin scroll horizontal, sin #bnav ni #navtg), Actividad con periodo y filtros, ficha de un día, tema oscuro y `comprobar.py navegador` OK.
+- **Backlog:** sin ítems; la APK sigue en 0026/B1.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — Navbar fijo arriba y desplegable con ☰ (spec 0026)
 - **Qué:** la cabecera es un navbar fijo arriba en todos los anchos, al estilo del `navbar-expand-lg` de Bootstrap 5 pero sin cargar Bootstrap. Desde 992 px, marca, enlaces y tema en una línea, con la activa subrayada. Por debajo, botón ☰ que despliega las secciones en vertical con icono y texto, y se cierra al elegir, al tocar fuera o con Escape. Se mantiene la barra inferior del móvil. El periodo y los filtros van en una fila bajo la barra, solo en Entrenamientos.
 - **Por qué:** pediste un menú profesional, responsive y siempre arriba, con el desplegable de toda la vida. Una primera versión con pestañas deslizables y sin barra inferior se descartó a petición tuya.

@@ -1,8 +1,7 @@
 /* Diseño móvil del dashboard (web y APK). build_dashboard.py lo incrusta en dashboard.html.
-   Por debajo de 860 px: navegación inferior, cabecera compacta, tablas desplazables y detalle a pantalla completa.
+   Por debajo de 860 px: navbar superior solo texto (spec 0027), cabecera compacta, tablas desplazables y detalle a pantalla completa.
    En ordenador solo se aplican los gráficos y el tooltip. */
 
-#bnav{display:none}
 /* ---------- Gráficos ---------- */
 /* Se dibujan al ancho real (app.js), así que 1 unidad = 1 px y el texto es legible */
 svg text{font-size:11px;font-weight:500}
@@ -20,9 +19,9 @@ svg.chx rect.bx{transition:opacity .12s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media(max-width:860px){
-  :root{--nav-h:64px;--top-h:56px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+  :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
   html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
-  body{font-size:15px;padding-bottom:calc(var(--nav-h) + var(--safe-b));user-select:none;-webkit-user-select:none}
+  body{font-size:15px;padding-bottom:var(--safe-b);user-select:none;-webkit-user-select:none}
   input,textarea{user-select:text;-webkit-user-select:text}
 
   /* ---------- Barra superior compacta y fija ---------- */
@@ -33,25 +32,12 @@ svg.chx rect.bx{transition:opacity .12s}
   .brand h1{font-size:18px}
   .brand small{display:none!important}
   .icon-btn{width:40px;height:40px;border-radius:12px}
-  /* Selector de periodo (solo en Entrenamientos): ancho completo, botones iguales */
+  /* Selector de periodo (solo en Actividad): ancho completo, botones iguales */
   #rng{order:3;width:100%;margin-top:2px}
   #rng button{flex:1;padding:8px 0}
   #chips{padding:2px 0 10px!important}
   .chip{min-height:34px}
 
-  /* ---------- Navegación inferior estilo app ---------- */
-  #bnav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;
-    height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);
-    background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border-top:1px solid var(--bd);box-shadow:0 -2px 12px rgba(15,23,42,.05)}
-  #bnav button{flex:1;min-width:0;border:0;background:none;color:var(--mut);font:inherit;font-size:11px;font-weight:600;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:6px 2px}
-  #bnav .ic{display:grid;place-items:center;width:56px;height:30px;border-radius:99px;transition:background .2s,color .2s}
-  #bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  #bnav span.lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  #bnav button.on{color:var(--ac)}
-  #bnav button.on .ic{background:color-mix(in srgb,var(--ac) 16%,transparent)}
-  #bnav button:active .ic{transform:scale(.92)}
 
   /* ---------- Contenido ---------- */
   .wrap{padding-left:14px!important;padding-right:14px!important}
@@ -94,7 +80,6 @@ svg.chx rect.bx{transition:opacity .12s}
   @keyframes apIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 
   footer{padding-bottom:20px}
-  #bnav{display:flex}
 }
 /* Filas "etiqueta + texto" (Nutrición): apiladas en pantallas estrechas */
 @media(max-width:620px){

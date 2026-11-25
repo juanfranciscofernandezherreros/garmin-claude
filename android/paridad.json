@@ -1,5 +1,5 @@
 {
- "_nota": "Igualdad entre el dashboard (app de Cordova) y la app nativa (spec 0034). Una entrada por tarjeta del dashboard (<h2> de texto fijo, por función). comprobar.py android: error si el dashboard tiene una tarjeta que no está aquí o si una «hecha» no aparece en su fichero Kotlin; aviso por cada «pendiente».",
+ "_nota": "Igualdad entre el dashboard (app de Cordova) y la app nativa (spec 0034). Una entrada por tarjeta del dashboard (<h2> de texto fijo, por función). comprobar.py android: error si el dashboard tiene una tarjeta que no está aquí o si una «hecha» no aparece en su fichero Kotlin; aviso por cada «pendiente». La única diferencia querida entre las dos apps es el menú: abajo en la nativa (spec 0035).",
  "tarjetas": [
   {
    "seccion": "hoy",

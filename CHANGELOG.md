@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — El menú es la única diferencia entre las dos apps (sin spec)
+- **Qué:** queda escrito en la regla `interfaz.md`, en `CLAUDE.md` y en `android/paridad.json` que la única diferencia querida entre la app nativa y la de Cordova es el menú (abajo en la nativa, spec 0035); todo lo demás debe ser igual.
+- **Por qué:** lo dijiste en el chat al aceptar la spec 0035.
+- **Ficheros:** `.claude/rules/interfaz.md`, `CLAUDE.md`, `android/paridad.json`.
+- **Verificación:** `comprobar.py reglas`, `specs`, `docs` y `android` OK.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — Menú inferior en la app nativa (spec 0035)
 - **Qué:** la app nativa pasa del menú ☰ de arriba a una barra inferior de Material 3 con Hoy, Agenda, Forma, Actividad y «Más»; «Más» abre una hoja inferior con Resumen, Plan y Nutrición y, con una de ellas abierta, lleva su nombre. La app de Cordova y el dashboard no cambian.
 - **Por qué:** pediste el menú abajo en la app nativa. Siete destinos no caben con nombre legible en una barra inferior (Material recomienda 3–5).

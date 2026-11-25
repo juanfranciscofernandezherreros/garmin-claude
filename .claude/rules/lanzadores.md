@@ -2,6 +2,8 @@
 paths:
   - "run_sync.bat"
   - "Actualizar dashboard.bat"
+  - "apk/compilar.ps1"
+  - "android/compilar.ps1"
 ---
 
 <!-- Ficheros por nombre para no coger activate.bat ni deactivate.bat de .venv (spec 0011). Un .bat nuevo se añade aquí. -->
@@ -15,4 +17,6 @@ paths:
 - `Actualizar dashboard.bat` es el que usa el usuario con doble clic: sí puede mostrar mensajes, abrir el navegador y pausarse si hay error.
 - Si cambias el orden o los pasos de un `.bat`, revisa también el skill `actualizar-dashboard` y la sección 9 de `ARQUITECTURA.md`.
 - **Saltos de línea CRLF.** Los `.bat` llevan texto con acentos: guárdalos con CRLF o `cmd` los lee mal (comandos partidos como «"genera" no se reconoce»).
+- **APK (spec 0032):** los dos lanzadores terminan con `powershell -NoProfile -ExecutionPolicy Bypass -File "apk\compilar.ps1"`. Sale con 3 si faltan herramientas y con 1 si falla la compilación: el lanzador avisa y sigue, nunca para el dashboard por la APK.
+- **App nativa (spec 0033):** paso [7/7] con `android/compilar.ps1`, mismos códigos de salida y el mismo criterio: nunca para el lanzador.
 - **Base de datos (spec 0031):** los dos lanzadores empiezan con `cargar_bd.py --preparar` y `docker compose up -d --wait`, y cargan con `cargar_bd.py` tras los detalles. Si Docker no está, avisan y siguen: nunca paran el dashboard por la base de datos.

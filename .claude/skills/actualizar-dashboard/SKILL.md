@@ -65,7 +65,23 @@ description: Sincroniza Garmin desde el último día descargado hasta hoy, desca
 
    La salida debe ser `dashboard.html generado: N actividades, X KB`. Si aparece «Aviso: no se pudo generar el resumen del entrenador», el Resumen ha fallado: lee el mensaje y corrígelo en `coach.py` antes de dar la tarea por terminada.
 
-4. Verifica con el skill `verificar-dashboard`.
+   La generación escribe también `apk/www/index.html` (spec 0032) y `android/app/src/main/assets/datos.json` (spec 0033, necesita Node): la web y las dos apps quedan con los mismos datos.
+
+4. Compila la APK con ese dashboard (si hay un móvil conectado por USB con depuración, se instala sola):
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File apk\compilar.ps1
+   ```
+
+   Código 3: faltan Node, Java o el SDK de Android; dilo y sigue. Código 1: ha fallado la compilación; enseña el error. Si el usuario solo quería ver el dashboard en el ordenador, puedes saltar este paso, pero díselo: la app se queda con el dashboard anterior.
+
+5. Compila la app nativa en Kotlin con esos datos (mismos códigos de salida que el paso 4):
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File android\compilar.ps1
+   ```
+
+6. Verifica con el skill `verificar-dashboard`.
 
 ## Qué decir al usuario
 

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.misentrenamientos.dashboard" version="1.1.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>Mis entrenamientos</name>
+    <description>Dashboard de entrenamiento de Garmin, disponible sin conexión (spec 0032).</description>
+    <author>garmin-claude</author>
+    <!-- www/index.html lo escribe build_dashboard.py en cada generación: dashboard.html + cordova.js. No se sube a git. -->
+    <content src="index.html" />
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <preference name="Fullscreen" value="false" />
+    <preference name="DisallowOverscroll" value="true" />
+    <preference name="BackgroundColor" value="0xfff4f5f7" />
+    <platform name="android">
+        <preference name="AndroidEdgeToEdge" value="false" />
+        <preference name="AndroidWindowSplashScreenBackground" value="#2563EB" />
+        <resource-file src="res/build-extras.gradle" target="app/build-extras.gradle" />
+        <icon density="mdpi" src="res/android/icon-foreground.xml" foreground="res/android/icon-foreground.xml" background="res/android/icon-background.xml" monochrome="res/android/icon-monochrome.xml" />
+        <icon density="hdpi" src="res/android/icon-foreground.xml" foreground="res/android/icon-foreground.xml" background="res/android/icon-background.xml" monochrome="res/android/icon-monochrome.xml" />
+        <icon density="xhdpi" src="res/android/icon-foreground.xml" foreground="res/android/icon-foreground.xml" background="res/android/icon-background.xml" monochrome="res/android/icon-monochrome.xml" />
+        <icon density="xxhdpi" src="res/android/icon-foreground.xml" foreground="res/android/icon-foreground.xml" background="res/android/icon-background.xml" monochrome="res/android/icon-monochrome.xml" />
+        <icon density="xxxhdpi" src="res/android/icon-foreground.xml" foreground="res/android/icon-foreground.xml" background="res/android/icon-background.xml" monochrome="res/android/icon-monochrome.xml" />
+    </platform>
+</widget>

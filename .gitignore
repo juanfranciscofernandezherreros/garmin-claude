@@ -10,3 +10,21 @@ dashboard.html
 
 # Credenciales de la base de datos (spec 0031)
 .env
+
+# APK de Android (spec 0032): el www lleva tus datos; lo demás se regenera
+apk/www/index.html
+apk/node_modules/
+apk/platforms/
+apk/plugins/
+apk/dist/
+*.keystore
+*.jks
+
+# App nativa en Kotlin (spec 0033): datos.json lleva tus datos; lo demás se regenera
+android/app/src/main/assets/datos.json
+android/dist/
+android/build/
+android/app/build/
+android/.gradle/
+android/.kotlin/
+android/local.properties

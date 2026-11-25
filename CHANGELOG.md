@@ -15,6 +15,33 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-25 — App nativa en Kotlin y Compose: Hoy, Agenda y Plan (spec 0033)
+- **Qué:**
+  - La lógica del plan (`dayPlan()`, `steps()`, `nutDay()` y sus constantes) sale de `build_dashboard.py` a `ui/plan.js`, que se incrusta en el HTML donde estaba: el dashboard no cambia.
+  - `ui/exportar_app.js` ejecuta esa misma lógica con Node y escribe `android/app/src/main/assets/datos.json` en cada generación (agenda con pasos y alimentación, actividades, semanas, carreras y Resumen).
+  - App «Entrenamientos» en `android/` (Kotlin, Jetpack Compose, Material 3, id `com.misentrenamientos.nativa`): barra inferior con Hoy, Agenda (semanas desplegables y ficha de día) y Plan; tema claro y oscuro con los colores del dashboard; sin permiso de Internet. Convive con la de Cordova.
+  - `android/compilar.ps1` y paso [7/7] en `Actualizar dashboard.bat` y `run_sync.bat`; modo `comprobar.py android`; `comprobar.py plan` lee `ui/plan.js`.
+  - Reglas `interfaz.md` y `lanzadores.md`, `CLAUDE.md`, skill `actualizar-dashboard`, README, ARQUITECTURA e ingeniería inversa (grupo «App nativa»).
+- **Por qué:** pediste una APK nativa en Kotlin con pantallas propias, en un directorio nuevo y conviviendo con la de Cordova.
+- **Ficheros:** `ui/plan.js`, `ui/exportar_app.js`, `android/` (Gradle, código Kotlin, recursos y `compilar.ps1`), `build_dashboard.py`, `comprobar.py`, `Actualizar dashboard.bat`, `run_sync.bat`, `.gitignore`, `.claude/rules/interfaz.md`, `.claude/rules/lanzadores.md`, `.claude/skills/actualizar-dashboard/SKILL.md`, `CLAUDE.md`, `README.md`, `ARQUITECTURA.md`, `docs/generar.py`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0033-app-nativa-kotlin/`.
+- **Verificación:** huella del plan de los 154 días idéntica antes y después del refactor; tres fechas de `datos.json` iguales que en el dashboard; compilación sin avisos; capturas en el emulador (Pixel 7, Android 16) de Hoy, Agenda, ficha y Plan en claro y oscuro, con dos correcciones (hueco en las tarjetas y km de la semana); las dos apps instaladas a la vez; lanzador de siete pasos con código 0 y sin Java avisa y sigue; `comprobar.py android`, `reglas`, `specs` y `docs` OK.
+- **Backlog:** B1–B7 pendientes (Resumen completo, «Cómo estás», Forma, Actividad, Nutrición, widget y decidir sobre Cordova).
+- **Commit:** pendiente.
+
+## 2026-11-25 — APK de Android con Cordova dentro del proyecto (spec 0032)
+- **Qué:**
+  - Proyecto Cordova en `apk/` (mismo id que la APK antigua, así se instala encima): `config.xml`, `package.json`, `package-lock.json`, icono y `build-extras.gradle`.
+  - `build_dashboard.py` escribe en cada generación `apk/www/index.html` = `dashboard.html` + `cordova.js` (`html_apk()` de `comprobar.py`): la web y la app son el mismo HTML.
+  - `apk/compilar.ps1` comprueba el `www`, compila `apk/dist/GarminAPK.apk` y la instala con `adb` si hay un móvil conectado. Sale con 3 si faltan Node, Java o el SDK.
+  - Paso [6/6] «APK» en `Actualizar dashboard.bat` y al final de `run_sync.bat`; si falla, avisan y siguen.
+  - Modo nuevo `comprobar.py apk`; `comprobar.py reglas` salta las dependencias de `apk/`.
+  - `.gitignore`, `CLAUDE.md`, reglas `interfaz.md` y `lanzadores.md`, skill `actualizar-dashboard`, `.claude/launch.json` (`apk-www` → `apk/www`), README, ARQUITECTURA e ingeniería inversa (grupo «APK»).
+- **Por qué:** pediste que el proyecto tenga su propia APK con Cordova y que cada cambio se aplique en los dos sitios. La APK antigua (`C:\Develop\garmin-apk`, fuera del repositorio) se había quedado en el 23/11 y su comprobación buscaba la barra inferior retirada.
+- **Ficheros:** `apk/config.xml`, `apk/package.json`, `apk/package-lock.json`, `apk/compilar.ps1`, `apk/res/`, `build_dashboard.py`, `comprobar.py`, `Actualizar dashboard.bat`, `run_sync.bat`, `.gitignore`, `.claude/launch.json`, `.claude/rules/interfaz.md`, `.claude/rules/lanzadores.md`, `.claude/skills/actualizar-dashboard/SKILL.md`, `CLAUDE.md`, `README.md`, `ARQUITECTURA.md`, `docs/generar.py`, `docs/fuente/ficheros.json`, `docs/fuente/cuerpo.html`, `docs/ingenieria-inversa.html`, `specs/0032-apk-cordova/`.
+- **Verificación:** `comprobar.py apk` OK; la APK compilada (3,7 MB) lleva un `index.html` idéntico al `www`; `Actualizar dashboard.bat` y `run_sync.bat` hacen los seis pasos con código 0; sin Node, aviso y código 0; `www` en el panel `apk-www` a 375 px sin scroll horizontal en las siete pestañas; `comprobar.py reglas` y `docs` OK. Instalación automática en el emulador del SDK (Android 16) y reinstalación encima, ambas «Success».
+- **Backlog:** 0026/B1 hecho (spec 0032, T3); B1 (borrar la carpeta antigua) y B2 (APK firmada) pendientes.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — 5x1000 progresivo de hoy 10 s más suave, en el plan y en el reloj (sin spec)
 - **Qué:** en `plan.json` → `detalle` de la semana 1, las series pasan a 6:05–6:15 · 5:55–6:05 · 5:45–5:55 · 5:35–5:45 · 5:25–5:35 /km (antes 6:00 a 5:20), con «Por qué así» y «Ojo» ajustados. En Garmin, con confirmación del usuario, se borró el «Club 5x1000 progresivo» anterior y se subió, programó para el 25/11 y envió al reloj el nuevo con los mismos rangos (`scripts/entrenamientos/create_club_5x1000_progresivo_suave.py`).
 - **Por qué:** cambio de plan dictado en el chat: empezar en 6:05–6:15 y seguir bajando desde ahí, también en el reloj.

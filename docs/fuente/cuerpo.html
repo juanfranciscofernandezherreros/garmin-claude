@@ -288,7 +288,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 
 <section id="comprobaciones">
 <h2>9. Comprobaciones</h2>
-<p class="lead"><code>comprobar.py</code> tiene siete modos ({{MODOS}}). Todos imprimen <code>ERROR</code>/<code>AVISO</code> y salen con 1 si hay errores; ninguno imprime datos personales.</p>
+<p class="lead"><code>comprobar.py</code> tiene {{N_MODOS}} modos ({{MODOS}}). Todos imprimen <code>ERROR</code>/<code>AVISO</code> y salen con 1 si hay errores; ninguno imprime datos personales.</p>
 {{SVG:comprobaciones}}
 <div class="tw"><table><thead><tr><th>Modo</th><th>Detecta</th></tr></thead><tbody>
 <tr><td><code>plan</code></td><td>Formato de <code>plan.json</code>: fechas, lunes que caen en lunes, semanas consecutivas, tipos de día, km numéricos, semanas existentes, variantes, campos desconocidos (aviso), plantillas y frases que usa el código, huecos desconocidos.</td></tr>
@@ -393,12 +393,12 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <div class="tw"><table><thead><tr><th>Qué</th><th>Dónde está</th><th>Por qué sobra o no aporta</th><th>Recomendación</th></tr></thead><tbody>
 <tr><td>Carpetas de <code>data/</code> que se descargan y no se leen: <code>stress/</code>, <code>spo2/</code>, <code>respiration/</code>, <code>steps/</code>, <code>training_readiness/</code>, <code>body_battery/</code> y <code>heart_rate/</code></td><td><code>garmin_sync.py</code> las descarga; ningún script de dashboard las lee</td><td>Cada una es una llamada a la API por día que no aporta nada hoy. <code>heart_rate</code> solo aparece como nombre de una clave del umbral, no como carpeta.</td><td><b>Decidir.</b> Quitar la descarga si no las vas a usar, o dejarla si quieres tenerlas para más adelante.</td></tr>
 <tr><td><code>run_sync.bat</code></td><td>Raíz; nombrado en ARQUITECTURA, CLAUDE.md, README, skills y reglas</td><td>Ya no está programado. Sigue documentado en seis sitios, y la regla <code>lanzadores.md</code> lo protege.</td><td><b>Mantener</b> si piensas programarlo algún día; si no, quitarlo y limpiar esas menciones.</td></tr>
-<tr><td>Entrada <code>apk-www</code> en <code>.claude/launch.json</code></td><td>Apunta a <code>../garmin-apk/www</code>, un proyecto fuera de este repositorio</td><td>No sirve para este panel, aunque la carpeta exista. Este proyecto no la toca (CLAUDE.md).</td><td><b>Quitar</b> la entrada, o dejarla si usas el panel de la APK desde aquí.</td></tr>
+<tr><td>Carpeta antigua <code>C:\Develop\garmin-apk</code></td><td>Fuera de este repositorio, sin git</td><td>Desde la spec 0032 la APK vive en <code>apk/</code> y se compila al actualizar. La antigua ya no se usa.</td><td><b>Borrarla</b> cuando compruebes la nueva en el móvil (0032/B1).</td></tr>
 <tr><td>Identificadores <code>OBSOLETO</code> en cuatro scripts de entrenamientos</td><td><code>create_club_5x1000_progresivo.py</code>, <code>create_club_november.py</code>, <code>create_workout_300_800.py</code>, <code>create_zara_race.py</code></td><td>Son IDs de entrenamientos ya borrados en Garmin. Están marcados para que nadie los reutilice, pero ocupan líneas y ya no hacen nada.</td><td><b>Mantener</b> como registro, o quitarlos de los scripts y dejarlos en el changelog.</td></tr>
 <tr><td>Plantillas de entrenamientos pasados (cinco scripts con fechas de noviembre)</td><td><code>scripts/entrenamientos/</code></td><td>Sus fechas ya pasaron. Siguen siendo ejemplos de cómo crear un entrenamiento, que es para lo que se creó la carpeta (spec 0002).</td><td><b>Mantener</b>: son plantillas, no tareas pendientes.</td></tr>
 <tr><td>Spec 0003 (backlog global)</td><td><code>specs/0003-backlog-al-cierre/</code></td><td>Está sustituida por la 0004. Las specs no se borran (sdd.md): sirve de historial.</td><td><b>Mantener</b> como histórico.</td></tr>
 </tbody></table></div>
-<div class="aviso">Antes de esta auditoría, ARQUITECTURA.md decía que <code>../garmin-apk/www</code> no existía. Sí existe, fuera del repositorio. Ya está corregido.</div>
+<div class="aviso">La APK estaba fuera del repositorio (<code>../garmin-apk</code>) y se quedó atrás desde la spec 0026. Desde la spec 0032 está en <code>apk/</code>: cada generación escribe su <code>www</code> y el lanzador la compila.</div>
 </section>
 
 </main>

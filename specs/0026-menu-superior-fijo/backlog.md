@@ -4,7 +4,7 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| B1 | Llevar el menú nuevo a la APK (`npm run sync` y compilar) cuando lo pidas | Alcance de la spec | media | pendiente |
+| B1 | Llevar el menú nuevo a la APK (`npm run sync` y compilar) cuando lo pidas | Alcance de la spec | media | hecho (spec 0032, T3) |
 
 ## Estados
 

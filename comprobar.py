@@ -1,4 +1,4 @@
-"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016, 0020 y 0023).
+"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016, 0020, 0023, 0032 y 0033).
 
 Uso:
   python comprobar.py dashboard [ruta_html]    comprueba dashboard.html (o la ruta dada)
@@ -8,6 +8,8 @@ Uso:
   python comprobar.py entrenamientos [actualizar]  ejecuta los scripts de entrenamientos con un Garmin falso y compara huellas
   python comprobar.py docs [ruta_html]         comprueba que docs/ingenieria-inversa.html está al día con el código
   python comprobar.py navegador [ruta_html]    abre dashboard.html en Edge o Chrome sin ventana y pulsa cada pestaña
+  python comprobar.py apk [ruta_html]          comprueba que apk/www/index.html es el dashboard actual + cordova.js (spec 0032)
+  python comprobar.py android [ruta_json]      comprueba datos.json de la app nativa en Kotlin (spec 0033)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -179,15 +181,24 @@ def specs(carpeta=None):
 
 # ----------------------------------------------------------------------------- plan.json (spec 0010)
 
-# Variantes de clase funcional (`fv`). Se usan en `dayPlan()` y `steps()` de build_dashboard.py.
+# Variantes de clase funcional (`fv`). Se usan en `dayPlan()` y `steps()` de ui/plan.js (spec 0033; antes en build_dashboard.py).
 VARIANTES_FV = {"full", "soft", "up", "gap", "strong19"}
 CAMPOS_DIA = {"t", "label", "km", "w", "st", "fv", "nota"}
 CAMPOS_CARRERA = ("fecha", "nombre", "distancia", "provisional")
 
 
+def _texto_codigo(codigo):
+    """Código del dashboard: el .py y, desde la spec 0033, la lógica del plan en ui/plan.js que se incrusta en él."""
+    texto = codigo.read_text(encoding="utf-8")
+    plan_js = codigo.parent / "ui" / "plan.js"
+    if codigo.name == "build_dashboard.py" and plan_js.exists():
+        texto += "\n" + plan_js.read_text(encoding="utf-8")
+    return texto
+
+
 def _tipos_de_dia(codigo):
     """Tipos de día válidos: las claves del mapa de colores COL del dashboard (una sola fuente)."""
-    m = re.search(r"const COL=\{([^}]*)\}", codigo.read_text(encoding="utf-8"))
+    m = re.search(r"const COL=\{([^}]*)\}", _texto_codigo(codigo))
     return set(re.findall(r"(\w+)\s*:", m.group(1))) if m else set()
 
 
@@ -211,7 +222,7 @@ def _pasos(v):
 
 def _claves_de_textos(codigo, prefijo="TS"):
     """Claves de textos que usa el dashboard: cada «TS.nombre» (sesiones, spec 0013) o «TF.nombre» (frases, spec 0019)."""
-    return set(re.findall(r"(?<![\w$])" + prefijo + r"\.(\w+)", codigo.read_text(encoding="utf-8")))
+    return set(re.findall(r"(?<![\w$])" + prefijo + r"\.(\w+)", _texto_codigo(codigo)))
 
 
 HUECOS = {"km", "rutina", "lite", "rectas", "m", "porque", "clase", "cuestas", "label"}  # que rellena steps() (spec 0019)
@@ -508,6 +519,12 @@ def _ficheros(raiz, dentro_de_venv=False):
         rel = p.relative_to(raiz)
         if not dentro_de_venv and rel.parts and rel.parts[0] in EXCLUIR:
             continue
+        # Dependencias y compilados de la APK (spec 0032): son de terceros y se regeneran
+        if rel.parts[:1] == ("apk",) and len(rel.parts) > 1 and rel.parts[1] in ("node_modules", "platforms", "plugins", "dist"):
+            continue
+        # App nativa (spec 0033): compilados de Gradle y su wrapper generado (gradlew.bat no es un lanzador nuestro)
+        if rel.parts[:1] == ("android",) and (rel.name == "gradlew.bat" or "build" in rel.parts or ".gradle" in rel.parts or "dist" in rel.parts):
+            continue
         if any(x in ("__pycache__", ".git") for x in rel.parts) or not p.is_file():
             continue
         out.append(rel.as_posix())
@@ -653,12 +670,108 @@ def docs(ruta=None):
     return _informe("docs", errores, avisos)
 
 
+# ----------------------------------------------------------------------------- apk (spec 0032)
+
+CORDOVA_JS = '<script src="cordova.js"></script>'
+
+
+def html_apk(html):
+    """El index.html de la APK: el dashboard tal cual, con cordova.js antes del cierre (botón «atrás» de Android)."""
+    assert html.endswith("</body></html>")
+    return html[: -len("</body></html>")] + CORDOVA_JS + "</body></html>"
+
+
+def apk(ruta=None):
+    """Comprueba que apk/www/index.html es dashboard.html + cordova.js, sin recursos externos y fuera de git."""
+    errores, avisos = [], []
+    www = Path(ruta) if ruta else ROOT / "apk" / "www" / "index.html"
+    web = ROOT / "dashboard.html"
+    if not (ROOT / "apk" / "config.xml").exists():
+        errores.append("falta apk/config.xml (proyecto Cordova)")
+    if not www.exists():
+        errores.append(f"no existe {www.name}: genera el dashboard con build_dashboard.py")
+        return _informe("apk", errores)
+    h = www.read_text(encoding="utf-8")
+    if not web.exists():
+        errores.append("no existe dashboard.html")
+    elif h != html_apk(web.read_text(encoding="utf-8")):
+        errores.append("apk/www/index.html no es el dashboard actual: vuelve a ejecutar build_dashboard.py")
+    if h.count(CORDOVA_JS) != 1:
+        errores.append("cordova.js debe aparecer una vez")
+    if 'name="viewport"' not in h:
+        errores.append("falta la etiqueta viewport para móvil")
+    ext = re.findall(r"<(?:script|link|img|iframe)[^>]+(?:src|href)=[\"'](?:https?:)?//[^\"']+", h, re.I)
+    for m in ext:
+        errores.append(f"recurso externo (la app debe funcionar sin conexión): {m[:80]}")
+    try:
+        r = subprocess.run(["git", "ls-files", "apk/www", "apk/dist"], cwd=ROOT, capture_output=True, text=True)
+        if r.stdout.strip():
+            errores.append("hay ficheros con datos personales de la APK en git: " + ", ".join(r.stdout.split()))
+    except FileNotFoundError:
+        avisos.append("git no está disponible: no se ha comprobado que el www esté fuera del repositorio")
+    print(f"  apk/www/index.html: {round(len(h) / 1024)} KB")
+    return _informe("apk", errores, avisos)
+
+
+# ----------------------------------------------------------------------------- android (spec 0033)
+
+def android(ruta=None):
+    """Comprueba android/app/src/main/assets/datos.json: versión que espera la app, apartados completos,
+    al día con dashboard.html y fuera de git."""
+    errores, avisos = [], []
+    base = ROOT / "android"
+    f = Path(ruta) if ruta else base / "app" / "src" / "main" / "assets" / "datos.json"
+    if not (base / "app" / "build.gradle.kts").exists():
+        errores.append("falta android/app/build.gradle.kts (proyecto de la app nativa)")
+    if not f.exists():
+        errores.append("no existe datos.json: genera el dashboard con build_dashboard.py (necesita Node)")
+        return _informe("android", errores)
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        return _informe("android", [f"datos.json no es JSON válido: {e.msg}"])
+    js = (ROOT / "ui" / "exportar_app.js").read_text(encoding="utf-8")
+    kt = base / "app" / "src" / "main" / "java" / "com" / "misentrenamientos" / "nativa" / "datos" / "Datos.kt"
+    v_js = re.search(r"const VERSION = (\d+)", js)
+    v_kt = re.search(r"const val VERSION_DATOS = (\d+)", kt.read_text(encoding="utf-8")) if kt.exists() else None
+    if not (v_js and v_kt) or v_js.group(1) != v_kt.group(1):
+        errores.append("la versión de ui/exportar_app.js (VERSION) y la de Datos.kt (VERSION_DATOS) no coinciden")
+    elif d.get("version") != int(v_js.group(1)):
+        errores.append(f"datos.json es de la versión {d.get('version')}; la app espera {v_js.group(1)}: vuelve a generar")
+    for k in ("generado", "hoy", "agenda", "hechas", "semanas", "carreras", "resumen"):
+        if k not in d:
+            errores.append(f"falta el apartado «{k}»")
+    for i, a in enumerate(d.get("agenda", [])):
+        falta = [k for k in ("fecha", "tipo", "titulo", "km", "semana", "color", "pasos") if k not in a]
+        if falta:
+            errores.append(f"agenda[{i}] sin {', '.join(falta)}")
+            break
+    if not d.get("agenda"):
+        errores.append("la agenda está vacía")
+    if d.get("resumen") is None:
+        avisos.append("sin Resumen del entrenador (coach.py falló al generar)")
+    web = ROOT / "dashboard.html"
+    if web.exists() and f.stat().st_mtime + 120 < web.stat().st_mtime:
+        errores.append("datos.json es más antiguo que dashboard.html: la exportación ha fallado en la última generación")
+    texto = f.read_text(encoding="utf-8")
+    if re.search(r"https?://", texto):
+        avisos.append("datos.json contiene direcciones web (la app no las abre: no tiene permiso de Internet)")
+    try:
+        r = subprocess.run(["git", "ls-files", "android/app/src/main/assets", "android/dist"], cwd=ROOT, capture_output=True, text=True)
+        if r.stdout.strip():
+            errores.append("hay datos personales de la app nativa en git: " + ", ".join(r.stdout.split()))
+    except FileNotFoundError:
+        avisos.append("git no está disponible: no se ha comprobado que datos.json esté fuera del repositorio")
+    print(f"  datos.json: {len(d.get('agenda', []))} días, {sum(len(v) for v in d.get('hechas', {}).values())} actividades, {round(len(texto) / 1024)} KB")
+    return _informe("android", errores, avisos)
+
+
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

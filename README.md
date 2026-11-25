@@ -43,10 +43,12 @@ python -m venv .venv
 
 ## Uso diario
 
-- **Doble clic en `Actualizar dashboard.bat`:** levanta la base de datos PostgreSQL en Docker, sincroniza, descarga los detalles nuevos, los carga en la base de datos, regenera el dashboard y lo abre. Si Docker Desktop no está arrancado, avisa y sigue sin base de datos.
+- **Doble clic en `Actualizar dashboard.bat`:** levanta la base de datos PostgreSQL en Docker, sincroniza, descarga los detalles nuevos, los carga en la base de datos, regenera el dashboard, compila la APK de Android con el mismo dashboard (y la instala si tienes el móvil conectado por USB con la depuración activada) compila también la app nativa en Kotlin con los mismos datos y abre el dashboard. Si Docker Desktop no está arrancado o faltan las herramientas de Android, avisa y sigue.
 - **Base de datos:** `docker compose up -d --wait` la levanta a mano y `docker compose exec bd psql -U garmin garmin` abre una consola SQL. Solo escucha en `127.0.0.1`; la contraseña está en `.env`, que se crea solo la primera vez y no se sube a git.
 - **Solo generar, sin Garmin:** `python build_dashboard.py` regenera el dashboard con los datos que ya tienes. Al terminar lo comprueba solo y avisa si el HTML ha quedado roto.
 - **Comprobar a mano:** `python comprobar.py plan` revisa el formato de `plan.json`, `python comprobar.py dashboard` revisa el HTML, `python comprobar.py navegador` abre el dashboard en Edge o Chrome sin ventana y pulsa cada pestaña en escritorio, en móvil y en tema oscuro, `python comprobar.py specs` revisa que las specs cerradas estén completas (y las reglas), `python comprobar.py entrenamientos` prueba los scripts de entrenamientos con un Garmin falso, sin tocar tu cuenta, y `python comprobar.py docs` revisa que `docs/ingenieria-inversa.html` siga al día. La generación ya ejecuta `dashboard` y `navegador` al terminar. Necesita Node instalado para la parte de JavaScript y para la del navegador; si falta, avisa y sigue.
+- **APK de Android:** está en `apk/` (Cordova). Cada generación copia el dashboard a `apk/www/index.html`, así la web y la app son iguales. Para compilarla sola: `powershell -ExecutionPolicy Bypass -File apk\compilar.ps1` (deja `apk\dist\GarminAPK.apk`). Necesita Node, un JDK 17+ y el SDK de Android; `python comprobar.py apk` comprueba que la app lleva el dashboard actual.
+- **App nativa en Kotlin:** está en `android/` (Jetpack Compose), con las pantallas Hoy, Agenda y Plan. Sus datos (`datos.json`) se exportan en cada generación con la misma lógica del plan que el dashboard (`ui/plan.js`). Para compilarla sola: `powershell -ExecutionPolicy Bypass -File android\compilar.ps1` (deja `android\dist\Entrenamientos.apk`). Se instala junto a la de Cordova. `python comprobar.py android` revisa sus datos.
 - **`run_sync.bat`:** el mismo proceso, sin ventana ni apertura del navegador. Sirve si algún día quieres programarlo en el Programador de tareas de Windows.
 - **Vista local sin caché:** `python serve.py 8765 .` y abre `http://127.0.0.1:8765/dashboard.html`.
 
@@ -69,6 +71,9 @@ python -m venv .venv
 | `docker-compose.yml`, `.env.example` | Base de datos PostgreSQL en Docker y plantilla de credenciales. |
 | `db/esquema.sql` | Tablas de la base de datos. |
 | `cargar_bd.py` | Carga `data/` en la base de datos sin duplicar. |
+| `android/` | App nativa en Kotlin (Compose) con Hoy, Agenda y Plan; `android/compilar.ps1` la compila e instala. |
+| `ui/plan.js`, `ui/exportar_app.js` | Lógica del plan común al dashboard y a la app nativa, y su exportación a `datos.json`. |
+| `apk/` | APK de Android (Cordova) con el mismo dashboard; `apk/compilar.ps1` la compila e instala. |
 | `run_sync.bat` | Ejecución completa sin interacción ni ventana. No está programado. |
 | `Actualizar dashboard.bat` | Ejecución completa con doble clic. |
 
@@ -82,6 +87,8 @@ Este proyecto maneja datos de salud y entrenamiento. Por eso el repositorio no i
 - `.garmin_tokens`: credenciales de sesión de Garmin.
 - `dashboard.html`: contiene todos tus datos incrustados.
 - Los logs (`sync.log`, `sync_output.log`).
+- `apk/www/index.html` y la APK compilada (`apk/dist/`): llevan el dashboard con tus datos.
+- `android/app/src/main/assets/datos.json` y la app nativa compilada (`android/dist/`).
 
 Mantén el repositorio privado. Si lo compartes, revisa antes que no se cuele nada de lo anterior.
 

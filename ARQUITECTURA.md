@@ -121,14 +121,14 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `serve.py` | Servidor HTTP local sin caché (`no-store`). Uso: `python serve.py [puerto] [carpeta]`. |
 | `comprobar.py` | Comprobaciones automáticas (specs 0005, 0010, 0016, 0020 y 0023). `docs`: `docs/ingenieria-inversa.html` menciona cada fichero de git, modo, pestaña, skill, regla, sección y parte de `plan.json`, hueco y spec cerrada (en el historial y en la auditoría), y no carga nada externo; `specs` lo ejecuta al final, después de `reglas`. `reglas`: cada `.py` y `.bat` del proyecto está en `paths:` de `python.md`/`lanzadores.md`, ningún patrón coge ficheros de `.venv` y aviso si un patrón no coincide con nada; `specs` lo ejecuta al final. `entrenamientos [actualizar]`: ejecuta cada `scripts/entrenamientos/create_*.py` en `arnes.py` y compara con `huellas.json`. `plan`: valida el formato de `plan.json` (ver §6.1). `dashboard`: pasa el JavaScript de `dashboard.html` por `node --check` (cada bloque y todos unidos, para detectar declaraciones duplicadas también entre bloques), valida el JSON incrustado y comprueba que cada pestaña tiene contenedor y función en `setTab()`. `specs`: en cada spec cerrada, criterios marcados, tareas hechas, «Revisión al cierre» y estado `hecho` de los ítems de backlog resueltos. `navegador` (spec 0016): busca Edge o Chrome, lo arranca sin ventana con un puerto de depuración libre y un perfil temporal, ejecuta `comprobar_navegador.js` y siempre cierra el navegador (con todos sus procesos) y borra el perfil. Sale con código 1 si algo falla. No imprime datos. Si `node` no está en el PATH, avisa y omite la parte de JavaScript; si falta Edge/Chrome o Node, `navegador` avisa y sale con 0. `COMPROBAR_NAVEGADOR` fija la ruta del navegador (o `ninguno`, para probar el caso sin navegador). |
 | `comprobar_navegador.js` | Script de Node sin dependencias (usa `fetch` y `WebSocket` de Node 22+) que maneja el navegador por su protocolo de depuración (spec 0016). Abre `dashboard.html` como fichero local en escritorio (1280 px) y en móvil (375 px), pulsa cada pestaña como un usuario y abre la ficha de hoy desde el calendario. Tres pasadas: escritorio, móvil y escritorio con tema oscuro (spec 0020; ahí el fondo de la página debe ser oscuro y el texto claro). Error si hay una excepción o un `console.error`, una pestaña sin contenido (menos de 100 caracteres), un `div` con `id` vacío dentro de una tarjeta (gráfica sin dibujar; se miran solo `div` porque dentro de los SVG hay elementos con id vacíos a propósito), `undefined`, `NaN` o `[object Object]` en el texto visible (sin distinguir mayúsculas: los títulos van en mayúsculas por CSS), scroll horizontal en móvil (comparado con el ancho fijo de 375 px, porque la emulación móvil amplía `innerWidth` si algo desborda) o una ficha sin «Qué hacer». Límite de 30 s. Devuelve un JSON con errores y avisos; solo copia unas pocas palabras de contexto de la página. |
-| `.claude/launch.json` | Configuraciones para el panel de previsualización: `dashboard` (puerto 8765) y `apk-www` (puerto 8766, carpeta `../garmin-apk/www`, que no existe en este proyecto). |
+| `.claude/launch.json` | Configuraciones para el panel de previsualización: `dashboard` (puerto 8765) y `apk-www` (puerto 8766, carpeta `apk/www`, el HTML de la APK; spec 0032). |
 
 ### 2.4 Lanzadores (.bat)
 
 | Fichero | Uso |
 |---|---|
-| `run_sync.bat` | Levanta la base de datos y ejecuta sync, details, carga en la base de datos y dashboard sin ventana ni pausa. Ya no está programado; la salida va a `sync_output.log`. |
-| `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los cinco pasos con mensajes (base de datos, sync, detalles, carga y dashboard), abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. Sin Docker, avisa y sigue. |
+| `run_sync.bat` | Levanta la base de datos y ejecuta sync, details, carga en la base de datos, dashboard, APK y app nativa sin ventana ni pausa. Ya no está programado; la salida va a `sync_output.log`. |
+| `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los siete pasos con mensajes (base de datos, sync, detalles, carga, dashboard, APK y app nativa), abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. Sin Docker o sin herramientas de Android, avisa y sigue. |
 
 ### 2.5 Base de datos (spec 0031)
 
@@ -141,11 +141,39 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 
 El dashboard sigue generándose desde los JSON de `data/`; la base de datos es un almacén consultable con SQL (`docker compose exec bd psql -U garmin garmin`). Leer el dashboard desde ella es 0031/B1.
 
-### 2.6 Otros
+### 2.6 APK de Android (spec 0032)
 
 | Fichero | Descripción |
 |---|---|
-| `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, logs, `dashboard.html`, `.claude/settings.local.json`. Los scripts de `scripts/entrenamientos/` y `scripts/material/` sí están versionados. |
+| `apk/config.xml` | Proyecto Cordova «Mis entrenamientos», id `com.misentrenamientos.dashboard` (el mismo que la APK antigua, así se instala encima). Abre `www/index.html`, sin conexión. |
+| `apk/package.json`, `apk/package-lock.json` | `cordova` 12 y `cordova-android` 15, con versiones fijas. |
+| `apk/res/` | Icono adaptable (pulso blanco sobre `#2563EB`) y `build-extras.gradle` (la APK se llama `GarminAPK.apk`). |
+| `apk/compilar.ps1` | 1) Comprueba Node, Java y el SDK de Android (si falta algo, sale con 3 y no compila); 2) `npm install` solo la primera vez; 3) `comprobar.py apk`; 4) `cordova platform add` la primera vez y `cordova build android`; 5) copia a `apk/dist/GarminAPK.apk`; 6) si `adb devices` ve un móvil, `adb install -r`. Opción `-SinInstalar`. |
+| `apk/www/index.html` | **No está en git** (lleva tus datos). Lo escribe `build_dashboard.py` en cada generación: `dashboard.html` + `<script src="cordova.js">` (`html_apk()` de `comprobar.py`). |
+
+Así la web y la APK son siempre el mismo HTML: cualquier cambio de interfaz o de plan llega a las dos con solo regenerar, y el lanzador compila la app con él. `node_modules/`, `platforms/`, `plugins/` y `dist/` se regeneran y están en `.gitignore`. La carpeta antigua `C:\Develop\garmin-apk` ya no se usa (0032/B1).
+
+### 2.7 App nativa en Kotlin (spec 0033)
+
+Segunda app, «Entrenamientos» (`com.misentrenamientos.nativa`), con pantallas nativas en Jetpack Compose y Material 3. Convive con la de Cordova (ids distintos).
+
+| Fichero | Descripción |
+|---|---|
+| `ui/plan.js` | Lógica del plan sacada de `build_dashboard.py`: `dayPlan()`, `steps()`, `nutDay()`, `COL`, `ICO`, `TX`/`TS`/`TF`, `FR`, `TPL`, `NUT`, `RACEWK`. `build_dashboard.py` la incrusta donde estaba (marca `/*__PLAN_JS__*/`), así el dashboard no cambia. Necesita `PL` e `iso()` y no usa el DOM. `comprobar.py plan` la lee junto con `build_dashboard.py` (`_texto_codigo()`). |
+| `ui/exportar_app.js` | `node ui/exportar_app.js entrada.json salida.json`: ejecuta `plan.js` en un contexto aislado (`vm`) y escribe `datos.json`. |
+| `android/app/src/main/assets/datos.json` | **No está en git.** `version`, `generado`, `hoy`, `agenda` (cada día: fecha, tipo, título, km, semana, fase, color, icono, pendiente, pasos, comida), `hechas` (actividades por fecha), `semanas`, `carreras` y `resumen` (veredicto, frases y KPI de `coach.py`). |
+| `android/` (Gradle) | AGP 8.10.1, Kotlin 2.1.21, Gradle 8.14.2 (wrapper), Compose BOM 2025.05.01, `minSdk 26`, `compileSdk`/`targetSdk 36`. |
+| `android/app/src/main/java/.../datos/Datos.kt` | Modelos `@Serializable` y `cargarDatos()`. Si `version` ≠ `VERSION_DATOS`, la app muestra un aviso en vez de fallar. |
+| `.../ui/App.kt` y pantallas | `NavigationBar` con Hoy, Agenda y Plan (estado con `rememberSaveable`, sin librería de navegación); `FichaDia` a pantalla completa; `BackHandler` cierra la ficha y vuelve a Hoy. La fecha de referencia es la del móvil (`LocalDate.now()`), no la de la generación. |
+| `android/compilar.ps1` | Igual que `apk/compilar.ps1`, con `gradlew assembleDebug` → `android/dist/Entrenamientos.apk`. |
+
+Flujo: `build_dashboard.py` → `exportar_app.js` (Node) → `datos.json` → `gradlew` → APK. Un cambio de **plan o de datos** llega solo a la web, a la APK de Cordova y a la nativa. Un cambio de **pantallas** del dashboard no: hay que llevarlo a Kotlin (regla `interfaz.md`) o apuntarlo en el backlog de la 0033. Si cambia el formato de `datos.json`, se sube `VERSION` en `exportar_app.js` y `VERSION_DATOS` en `Datos.kt` a la vez (`comprobar.py android` lo exige).
+
+### 2.8 Otros
+
+| Fichero | Descripción |
+|---|---|
+| `.gitignore` | Excluye `.venv/`, `.garmin_tokens/`, `data/`, logs, `dashboard.html`, `.claude/settings.local.json`, `.env` y lo de `apk/` que lleva datos o se regenera. Los scripts de `scripts/entrenamientos/` y `scripts/material/` sí están versionados. |
 | `README.md` | Instalación, uso diario, estructura y advertencias de privacidad, para personas. |
 | `docs/generar.py` | Genera `docs/ingenieria-inversa.html` desde el repositorio (spec 0024): mapa de ficheros de git, historial, criterios con su veredicto y auditoría del SDD. Determinista: con el mismo repositorio da el mismo fichero. `comprobar.py docs` lo regenera y lo compara. |
 | `docs/fuente/` | Lo que escribe a mano el documento: `cuerpo.html` (texto), `diagramas.svg` (diagramas), `ficheros.json` (descripción de cada fichero), `historial.json` (resumen de cada spec), `reglas.json` y `pestanas.json`. |
@@ -499,13 +527,15 @@ No hay ninguna. La tarea `GarminDailySync` (07:00) se eliminó: todo el proceso 
 2. `garmin_sync.py` → `sync_output.log`.
 3. `garmin_details.py` → `sync_output.log`.
 4. `cargar_bd.py` (solo con `BD=1`) → `sync_output.log`.
-5. `build_dashboard.py` → `sync_output.log`.
+5. `build_dashboard.py` → `sync_output.log` (escribe también `apk/www/index.html`).
+6. `apk/compilar.ps1` → `sync_output.log` (spec 0032). Si falla o faltan herramientas, queda anotado; la web ya está generada.
+7. `android/compilar.ps1` → `sync_output.log` (spec 0033), con el mismo criterio.
 
 Los scripts escriben su propio registro en `sync.log` con `logging`. La salida de consola va a otro fichero para evitar el `PermissionError` que bloqueaba `sync.log`.
 
 ### 9.3 `Actualizar dashboard.bat`
 
-Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/5] a [5/5]), aviso claro si Docker no está disponible, pausa si hay error y apertura del dashboard al final. Los `.bat` se guardan con saltos de línea CRLF.
+Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/7] a [7/7]), aviso claro si Docker o las herramientas de Android no están disponibles (los pasos 6 y 7 nunca paran el lanzador), pausa si hay error y apertura del dashboard al final. Los `.bat` se guardan con saltos de línea CRLF.
 
 ---
 
@@ -516,7 +546,8 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/5] a [5/5]), aviso c
 3. **Duplicación:** `plan.json → textos` y `steps()` tienen los textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.
 5. **`fH` declarada dos veces** en el mismo `<script>` (corregido en la Agenda; si se vuelve a añadir, el dashboard deja de funcionar).
-6. **Ruta de la APK:** `.claude/launch.json` apunta a `../garmin-apk/www`. La carpeta existe, pero está fuera de este repositorio (es el proyecto de la APK, con su propio `www/index.html`). Este proyecto no la toca salvo que el usuario la nombre (CLAUDE.md). Si se deja de usar, quitar la configuración `apk-www` de `launch.json`.
+6. **APK y app nativa (specs 0032 y 0033):** la app nativa repite en Kotlin las pantallas Hoy, Agenda y Plan; un cambio de diseño del dashboard no le llega solo. La lógica del plan sí es común (`ui/plan.js`).
+   **APK (spec 0032):** vive en `apk/`. Su `www` se escribe en cada generación y `comprobar.py apk` falla si no es el dashboard actual o si sus datos entran en git. La APK es una instantánea: hay que reinstalarla (el lanzador lo hace si el móvil está conectado por USB) para ver datos nuevos. La primera compilación descarga Gradle; sin red puede fallar, y el lanzador sigue. La carpeta antigua `C:\Develop\garmin-apk` ya no se usa (0032/B1).
 7. **Scripts de escritura en Garmin.** Los de `scripts/entrenamientos/` tienen fechas y ritmos fijos; la protección `--ejecutar` evita lanzarlos por error, pero ejecutados con esa opción duplicarían entrenamientos o borrarían por ID. `scripts/material/assign_novablast.py` tiene la misma protección (spec 0021); ejecutado no duplica la zapatilla ni las asignaciones.
 8. **`stats`, `sleep` y `hrv` deben tener las mismas fechas;** si falta un día en una carpeta, ese día se pierde en el índice de recuperación.
 9. **Los logs de `sync.log` y `sync_output.log`** no rotan. Crecen sin límite.

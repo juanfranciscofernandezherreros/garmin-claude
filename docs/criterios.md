@@ -245,3 +245,21 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0031 | CA7 | Los datos siguen tras down y up. | Cumple | docker compose down + up --wait: 150 actividades; volumen garmin-claude_garmin_pgdata |
 | 0031 | CA8 | comprobar.py reglas, specs y docs OK. | Cumple | reglas: OK (cargar_bd.py en python.md), specs: OK, docs: OK |
 | 0031 | CA-cierre | Backlog revisado. | Cumple | specs/0031 tiene su Revisión al cierre; B1 y B2 pendientes |
+| 0032 | CA1 | apk/ con el proyecto Cordova y sin datos ni dependencias en git. | Cumple | git check-ignore: apk/www/index.html, apk/dist, apk/node_modules, apk/platforms |
+| 0032 | CA2 | apk/www/index.html = dashboard.html + cordova.js. | Cumple | build_dashboard.py lo escribe; comprobar.py apk: OK |
+| 0032 | CA3 | compilar.ps1 genera GarminAPK.apk con el dashboard actual. | Cumple | apk/dist/GarminAPK.apk 3,7 MB; su assets/www/index.html idéntico al www (cmp) |
+| 0032 | CA4 | Actualizar dashboard.bat hace los pasos y deja web y APK iguales. | Cumple, ampliado por 0033 | Pasos [1/6] a [6/6] con código 0; desde la 0033 son siete |
+| 0032 | CA5 | Sin Node, aviso y código 0. | Cumple | Node fuera del PATH: «AVISO APK: no se encuentra node», código 3 del script y 0 del lanzador |
+| 0032 | CA6 | Con móvil, se instala encima; sin móvil, lo dice. | Cumple | Emulador Android 16: instalación automática «Success» y adb install -r encima «Success»; sin dispositivo: «no hay ningún móvil conectado» |
+| 0032 | CA7 | Sin conexión y como la web en móvil. | Cumple | Panel apk-www a 375 px: 7 pestañas sin scroll horizontal; en el emulador, Hoy y menú ☰ correctos |
+| 0032 | CA8 | comprobar.py reglas, specs y docs OK. | Cumple | reglas: OK (salta apk/node_modules y platforms), specs: OK, docs: OK |
+| 0032 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes; 0026/B1 hecho (spec 0032, T3) |
+| 0033 | CA1 | Dashboard igual tras sacar la lógica a ui/plan.js. | Cumple | SHA-256 de dayPlan()+steps()+nutDay() de los 154 días idéntico antes y después; dashboard y navegador OK |
+| 0033 | CA2 | datos.json escrito y coincide con el dashboard. | Cumple | comprobar.py android: OK; 3 fechas (hoy, 29/11, 13/12) con el mismo SHA-256 que en el dashboard |
+| 0033 | CA3 | compilar.ps1 genera Entrenamientos.apk. | Cumple | android/dist/Entrenamientos.apk 9,3 MB, sin avisos de Kotlin; assets/datos.json idéntico al exportado |
+| 0033 | CA4 | Hoy, Agenda con ficha y Plan, claro y oscuro, sin conexión. | No cumple → corregido | Capturas en el emulador: hueco en las tarjetas y km de la semana distintos del dashboard; corregidos y vueltos a capturar. Sin permiso de Internet |
+| 0033 | CA5 | Las dos apps instaladas a la vez. | Cumple | pm list packages: com.misentrenamientos.nativa y com.misentrenamientos.dashboard |
+| 0033 | CA6 | Siete pasos; sin Java, aviso y código 0. | Cumple | [1/7] a [7/7] con código 0; Java fuera del PATH: «AVISO NATIVA: no se encuentra Java» y lanzador sigue |
+| 0033 | CA7 | Sin datos ni compilados en git. | Cumple | git status: solo código y recursos de android/; datos.json, build y dist ignorados |
+| 0033 | CA8 | comprobar.py reglas, specs y docs OK. | Cumple | reglas: OK (salta gradlew.bat y build), specs: OK, docs: OK |
+| 0033 | CA-cierre | Backlog revisado. | Cumple | B1 a B7 pendientes |

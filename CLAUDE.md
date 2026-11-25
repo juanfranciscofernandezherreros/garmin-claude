@@ -12,9 +12,9 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 | [sdd.md](.claude/rules/sdd.md) | siempre | Proceso de spec, aprobación, backlog, tareas y registro. |
 | [python.md](.claude/rules/python.md) | los `.py` de la raíz (por nombre) y `scripts/**/*.py` | `.venv`, UTF-8, escrituras en Garmin, pausas de la API. |
 | [plan.md](.claude/rules/plan.md) | `plan.json`, `build_dashboard.py` | Formato de `plan.json` (semanas y carreras con nombre), cambios del plan, fechas, índices posicionales. |
-| [interfaz.md](.claude/rules/interfaz.md) | `ui/**`, `build_dashboard.py` | Español, sin recursos externos, móvil y tema. |
+| [interfaz.md](.claude/rules/interfaz.md) | `ui/**`, `build_dashboard.py`, `android/**` | Español, sin recursos externos, móvil y tema; web, APK y app nativa. |
 | [resumen.md](.claude/rules/resumen.md) | `coach.py` | Textos del entrenador y umbrales. |
-| [lanzadores.md](.claude/rules/lanzadores.md) | `run_sync.bat`, `Actualizar dashboard.bat` | Rutas, pausas y logs de los lanzadores. |
+| [lanzadores.md](.claude/rules/lanzadores.md) | `run_sync.bat`, `Actualizar dashboard.bat`, `apk/compilar.ps1`, `android/compilar.ps1` | Rutas, pausas y logs de los lanzadores. |
 
 ## Idioma
 
@@ -48,7 +48,7 @@ Todo se ejecuta a mano, cuando el usuario lo pide. No hay nada programado que de
 |---|---|---|
 | Quiere ver sus datos de hoy o de ayer | `actualizar-dashboard` | `verificar-dashboard` si hubo cambios de interfaz |
 | Falla la sincronización o hay días sin datos | `arreglar-sincronizacion` | `actualizar-dashboard` (solo generación) |
-| Dice qué sesión hace o va a hacer | `cambiar-plan` | `actualizar-dashboard` (solo generación), `verificar-dashboard` |
+| Dice qué sesión hace o va a hacer | `cambiar-plan` | `actualizar-dashboard` (solo generación, que también exporta los datos de las dos apps), `verificar-dashboard` |
 | Quiere balance de la semana (normalmente el lunes) | `revision-semanal` | `cambiar-plan` si decide ajustar la semana |
 | Quiere enviar un entrenamiento al reloj | `crear-entrenamiento-garmin` | `cambiar-plan` para que el dashboard lo muestre |
 | Quiere un Resumen más exigente o más suave | `ajustar-resumen` | `actualizar-dashboard` (solo generación), `verificar-dashboard` |
@@ -68,10 +68,12 @@ Reglas de la rutina:
 - `run_sync.bat`: ya no está programado. Se conserva sin ventana ni pausas.
 - `Actualizar dashboard.bat`: el que usa el usuario con doble clic.
 - `scripts/entrenamientos/`: scripts de referencia para crear entrenamientos en Garmin. Úsalos como plantilla; no los ejecutes con `--ejecutar` sin confirmación.
+- `apk/`: APK de Android (Cordova). `build_dashboard.py` escribe `apk/www/index.html` en cada generación y `apk/compilar.ps1` la compila (paso 6 de los lanzadores). Todo cambio del dashboard llega a la web y a la APK.
+- `android/`: app nativa en Kotlin y Compose (spec 0033). Sus datos los exporta `ui/exportar_app.js` desde `build_dashboard.py`; la lógica del plan está en `ui/plan.js` (común con el dashboard). Las pantallas se mantienen a mano: un cambio de Hoy, Agenda o Plan en el dashboard se lleva también a Kotlin o se apunta en el backlog de la 0033.
 - `scripts/material/`: scripts de zapatillas y material en Garmin (`assign_novablast.py`). Misma protección `--ejecutar` y misma regla.
 
 ## Lo que no hay que tocar sin preguntar
 
 - La zapatilla y los entrenamientos ya cargados en Garmin.
-- La APK (`garmin-apk`), que vive fuera de este repositorio. Solo se toca si el usuario la nombra.
+- La carpeta antigua `C:\Develop\garmin-apk`, que ya no se usa (spec 0032). La APK de este proyecto está en `apk/` y sí se mantiene con cada cambio.
 - Los datos de `data/`. Se regeneran desde Garmin; no los borres ni los edites a mano.

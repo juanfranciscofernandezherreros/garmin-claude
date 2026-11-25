@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mismo pulso que la app de Cordova, sobre verde azulado para distinguirlas en el móvil -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/icono_fondo" />
+    <foreground android:drawable="@drawable/ic_pulso" />
+    <monochrome android:drawable="@drawable/ic_pulso" />
+</adaptive-icon>

@@ -1,7 +1,7 @@
 {
  ".claude/launch.json": {
   "grupo": "Claude",
-  "que": "Servidores para el panel de vista previa: `dashboard` (puerto 8765).",
+  "que": "Servidores para el panel de vista previa: `dashboard` (puerto 8765) y `apk-www` (puerto 8766, el `www` de la APK).",
   "cuando": "Al previsualizar"
  },
  ".env.example": {
@@ -11,7 +11,7 @@
  },
  ".gitignore": {
   "grupo": "Configuración",
-  "que": "Deja fuera de git `.venv/`, `.garmin_tokens`, `data/`, los logs, `dashboard.html` `.claude/settings.local.json` y `.env`.",
+  "que": "Deja fuera de git `.venv/`, `.garmin_tokens`, `data/`, los logs, `dashboard.html`, `.claude/settings.local.json`, `.env` y lo de la APK que lleva datos o se regenera (`apk/www/index.html`, `node_modules`, `platforms`, `dist`). También `datos.json` y los compilados de `android/`.",
   "cuando": "—"
  },
  "ARQUITECTURA.md": {
@@ -21,7 +21,7 @@
  },
  "Actualizar dashboard.bat": {
   "grupo": "Lanzador",
-  "que": "**El de doble clic.** Cinco pasos con mensajes: base de datos, sync, detalles, carga y dashboard; abre el dashboard al terminar y se queda abierto si hay error. Sin Docker, avisa y sigue.",
+  "que": "**El de doble clic.** Siete pasos con mensajes: base de datos, sync, detalles, carga, dashboard, APK y app nativa; abre el dashboard al terminar y se queda abierto si hay error. Sin Docker o sin herramientas de Android, avisa y sigue.",
   "cuando": "Cuando el usuario quiere sus datos"
  },
  "CHANGELOG.md": {
@@ -39,6 +39,166 @@
   "que": "Para personas: instalación, uso diario, estructura y privacidad.",
   "cuando": "—"
  },
+ "android/app/build.gradle.kts": {
+  "grupo": "App nativa",
+  "que": "Módulo de la app: id `com.misentrenamientos.nativa`, SDK 26–36, Compose, Material 3 y `kotlinx.serialization`; la APK se llama `Entrenamientos.apk`.",
+  "cuando": "Al compilar"
+ },
+ "android/app/src/main/AndroidManifest.xml": {
+  "grupo": "App nativa",
+  "que": "Una actividad, sin permiso de Internet.",
+  "cuando": "Al compilar"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/MainActivity.kt": {
+  "grupo": "App nativa",
+  "que": "Carga `datos.json` y pinta `App()` con el tema.",
+  "cuando": "Al abrir la app"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/datos/Datos.kt": {
+  "grupo": "App nativa",
+  "que": "Modelos de `datos.json`, `cargarDatos()` y `VERSION_DATOS` (debe coincidir con `VERSION` de `ui/exportar_app.js`).",
+  "cuando": "Al abrir la app"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/AgendaPantalla.kt": {
+  "grupo": "App nativa",
+  "que": "Agenda: semanas desplegables desde la actual (dos abiertas) con cada día.",
+  "cuando": "Al abrir la app"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/App.kt": {
+  "grupo": "App nativa",
+  "que": "Barra de navegación inferior (Hoy, Agenda, Plan), ficha de día y botón «atrás».",
+  "cuando": "Al abrir la app"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/Comun.kt": {
+  "grupo": "App nativa",
+  "que": "Piezas comunes: tarjeta, etiquetas, icono del día, actividad hecha y formato en español (coma decimal, fechas).",
+  "cuando": "Al abrir la app"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/FichaDia.kt": {
+  "grupo": "App nativa",
+  "que": "Ficha de un día: Qué hacer, Alimentación y Hecho (como `openSession()`).",
+  "cuando": "Al tocar un día"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/HoyPantalla.kt": {
+  "grupo": "App nativa",
+  "que": "Hoy: sesión del día, hecho, Resumen, próxima carrera, km de la semana y mañana.",
+  "cuando": "Al abrir la app"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/PlanPantalla.kt": {
+  "grupo": "App nativa",
+  "que": "Plan: carreras y fases con sus semanas.",
+  "cuando": "Al abrir la app"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/Tema.kt": {
+  "grupo": "App nativa",
+  "que": "Colores claro y oscuro del dashboard para Material 3.",
+  "cuando": "Al abrir la app"
+ },
+ "android/app/src/main/res/drawable/ic_pulso.xml": {
+  "grupo": "App nativa",
+  "que": "Pulso blanco del icono (el mismo de la APK de Cordova).",
+  "cuando": "Al compilar"
+ },
+ "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+  "grupo": "App nativa",
+  "que": "Icono adaptable sobre verde azulado, para distinguirla de la de Cordova.",
+  "cuando": "Al compilar"
+ },
+ "android/app/src/main/res/values-night/themes.xml": {
+  "grupo": "App nativa",
+  "que": "Tema de la ventana en oscuro.",
+  "cuando": "Al compilar"
+ },
+ "android/app/src/main/res/values/strings.xml": {
+  "grupo": "App nativa",
+  "que": "Nombre de la app: «Entrenamientos».",
+  "cuando": "Al compilar"
+ },
+ "android/app/src/main/res/values/themes.xml": {
+  "grupo": "App nativa",
+  "que": "Tema de la ventana en claro y color del icono.",
+  "cuando": "Al compilar"
+ },
+ "android/build.gradle.kts": {
+  "grupo": "App nativa",
+  "que": "Versiones de los plugins: Android 8.10, Kotlin 2.1, Compose y serialización.",
+  "cuando": "Al compilar"
+ },
+ "android/compilar.ps1": {
+  "grupo": "App nativa",
+  "que": "Comprueba `datos.json` (`comprobar.py android`), compila con `gradlew assembleDebug`, deja `android/dist/Entrenamientos.apk` y la instala con `adb` si hay un móvil conectado. Sale con 3 si faltan Java o el SDK.",
+  "cuando": "Paso [7/7] de los lanzadores"
+ },
+ "android/gradle.properties": {
+  "grupo": "App nativa",
+  "que": "Opciones de Gradle (memoria, AndroidX).",
+  "cuando": "Al compilar"
+ },
+ "android/gradle/wrapper/gradle-wrapper.jar": {
+  "grupo": "App nativa",
+  "que": "Programa del wrapper de Gradle (generado).",
+  "cuando": "Al compilar"
+ },
+ "android/gradle/wrapper/gradle-wrapper.properties": {
+  "grupo": "App nativa",
+  "que": "Versión de Gradle que descarga el wrapper.",
+  "cuando": "Al compilar"
+ },
+ "android/gradlew": {
+  "grupo": "App nativa",
+  "que": "Wrapper de Gradle 8.14.2 (Linux y macOS).",
+  "cuando": "Al compilar"
+ },
+ "android/gradlew.bat": {
+  "grupo": "App nativa",
+  "que": "Wrapper de Gradle 8.14.2 (Windows). Lo usa `android/compilar.ps1`.",
+  "cuando": "Al compilar"
+ },
+ "android/settings.gradle.kts": {
+  "grupo": "App nativa",
+  "que": "Proyecto Gradle «Entrenamientos» con el módulo `:app` (spec 0033).",
+  "cuando": "Al compilar"
+ },
+ "apk/compilar.ps1": {
+  "grupo": "APK",
+  "que": "Comprueba el `www` (`comprobar.py apk`), compila `apk/dist/GarminAPK.apk` y la instala con `adb` si hay un móvil conectado. Sale con 3 si faltan Node, Java o el SDK.",
+  "cuando": "Paso [6/6] de los lanzadores"
+ },
+ "apk/config.xml": {
+  "grupo": "APK",
+  "que": "Proyecto Cordova de la app «Mis entrenamientos» (id `com.misentrenamientos.dashboard`): abre `www/index.html` sin conexión, icono y nombre de la APK (spec 0032).",
+  "cuando": "Lo lee Cordova al compilar"
+ },
+ "apk/package-lock.json": {
+  "grupo": "APK",
+  "que": "Versiones exactas de Cordova, para que la compilación sea siempre igual.",
+  "cuando": "`npm install`"
+ },
+ "apk/package.json": {
+  "grupo": "APK",
+  "que": "Dependencias de la APK: `cordova` 12 y `cordova-android` 15.",
+  "cuando": "`npm install` la primera vez"
+ },
+ "apk/res/android/icon-background.xml": {
+  "grupo": "APK",
+  "que": "Fondo azul del icono adaptable.",
+  "cuando": "Al compilar"
+ },
+ "apk/res/android/icon-foreground.xml": {
+  "grupo": "APK",
+  "que": "Línea de pulso blanca del icono adaptable.",
+  "cuando": "Al compilar"
+ },
+ "apk/res/android/icon-monochrome.xml": {
+  "grupo": "APK",
+  "que": "Icono monocromo (iconos temáticos de Android).",
+  "cuando": "Al compilar"
+ },
+ "apk/res/build-extras.gradle": {
+  "grupo": "APK",
+  "que": "Hace que la APK se llame siempre `GarminAPK.apk`.",
+  "cuando": "Al compilar"
+ },
  "backfill_stats.py": {
   "grupo": "Descarga",
   "que": "Rellena el histórico de `stats`, `sleep` o `hrv` desde una fecha, saltando lo ya descargado.",
@@ -46,7 +206,7 @@
  },
  "build_dashboard.py": {
   "grupo": "Dashboard",
-  "que": "El generador: lee `data/` y `plan.json`, construye `rows`, `DET` y `PL`, llama a `coach.py` y escribe `dashboard.html` con todo el HTML, CSS y JS. Al final ejecuta las comprobaciones.",
+  "que": "El generador: lee `data/` y `plan.json`, construye `rows`, `DET` y `PL`, llama a `coach.py` y escribe `dashboard.html` con todo el HTML, CSS y JS, su copia para la APK en `apk/www/index.html` y, con `ui/exportar_app.js`, los datos de la app nativa. Al final ejecuta las comprobaciones.",
   "cuando": "Cada vez que se actualiza el dashboard"
  },
  "cargar_bd.py": {
@@ -61,7 +221,7 @@
  },
  "comprobar.py": {
   "grupo": "Comprobación",
-  "que": "Comprobaciones automáticas, con siete modos: `plan`, `dashboard`, `navegador`, `specs`, `reglas`, `entrenamientos` y `docs` (ver la sección 9).",
+  "que": "Comprobaciones automáticas, con nueve modos: `plan`, `dashboard`, `navegador`, `specs`, `reglas`, `entrenamientos`, `docs`, `apk` y `android` (ver la sección 9).",
   "cuando": "En la generación, al cerrar una spec o a mano"
  },
  "comprobar_navegador.js": {
@@ -146,7 +306,7 @@
  },
  "run_sync.bat": {
   "grupo": "Lanzador",
-  "que": "Base de datos, sync, detalles, carga y dashboard sin ventana ni pausas; la salida va a `sync_output.log`. Ya no está programado.",
+  "que": "Base de datos, sync, detalles, carga, dashboard, APK y app nativa sin ventana ni pausas; la salida va a `sync_output.log`. Ya no está programado.",
   "cuando": "Si algún día se programa"
  },
  "scripts/entrenamientos/README.md": {
@@ -214,14 +374,24 @@
   "que": "Servidor HTTP local sin caché (`no-store`), por defecto en el puerto 8765.",
   "cuando": "Opcional, para verlo en el navegador"
  },
+ "ui/exportar_app.js": {
+  "grupo": "App nativa",
+  "que": "Ejecuta `ui/plan.js` con Node sobre los datos del dashboard y escribe `android/app/src/main/assets/datos.json` (agenda con pasos, actividades, semanas, carreras y Resumen).",
+  "cuando": "Lo llama `build_dashboard.py`"
+ },
  "ui/mobile.css": {
   "grupo": "Dashboard",
-  "que": "Estilos para móvil (≤ 860 px): barra inferior, densidad de tarjetas, tablas desplazables. Se incrusta en el HTML.",
+  "que": "Estilos para móvil: navbar fijo, densidad de tarjetas, tablas desplazables. Se incrusta en el HTML (web y APK).",
   "cuando": "En cada generación"
  },
  "ui/mobile.js": {
   "grupo": "Dashboard",
   "que": "Tablas desplazables, versiones de `bars()`/`line()` al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML.",
+  "cuando": "En cada generación"
+ },
+ "ui/plan.js": {
+  "grupo": "Dashboard",
+  "que": "Lógica del plan: `dayPlan()` (semana tipo y `plan.json → dias`), `steps()` (Qué hacer), `nutDay()` y sus constantes. Fuente única para el dashboard (se incrusta en el HTML) y la app nativa (spec 0033).",
   "cuando": "En cada generación"
  }
 }

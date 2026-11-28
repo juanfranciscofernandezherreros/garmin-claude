@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — OpenAPI y Swagger de la API local (spec 0050)
+- **Qué:** `docs/openapi.json` describe en OpenAPI 3.1 todo lo que atiende `notas_local.py`, y el programa sirve Swagger UI en `api/docs` desde una copia local (`ui/vendor/swagger-ui/`). `comprobar.py docs` exige que la descripción y las rutas coincidan.
+- **Por qué:** lo pediste: ver y probar la API sin leer el código ni usar `curl`.
+- **Ficheros:** `docs/openapi.json`, `ui/vendor/swagger-ui/`, `.gitattributes`, `notas_local.py`, `comprobar.py`, regla `privacidad.md`, README, ARQUITECTURA e ingeniería inversa.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
 ## 2026-11-28 — README sin la sección «Tener al día el programa» (sin spec)
 - **Qué:** se quita la sección y la fila de «Si algo falla» que la citaba pasa a decir que se vuelva a abrir el dashboard.
 - **Por qué:** lo pediste; ya la habías quitado en tu copia.

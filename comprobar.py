@@ -613,6 +613,30 @@ def entrenamientos(accion=None):
 
 # ----------------------------------------------------------------------------- docs (spec 0023)
 
+METODOS_HTTP = {"get", "put", "post", "delete", "options", "head", "patch", "trace"}
+
+
+def rutas_openapi(ruta=None):
+    """Errores si docs/openapi.json no describe exactamente las rutas y métodos de notas_local.RUTAS."""
+    import notas_local
+    ruta = Path(ruta) if ruta else ROOT / "docs" / "openapi.json"
+    try:
+        api = json.loads(ruta.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"no se puede leer {ruta.name}: {type(e).__name__}"]
+    errores = []
+    if not str(api.get("openapi", "")).startswith("3.1"):
+        errores.append(f"{ruta.name} no es OpenAPI 3.1")
+    if [s.get("url") for s in api.get("servers", [])] != [f"http://127.0.0.1:{notas_local.PUERTO}"]:
+        errores.append(f"{ruta.name}: el servidor debe ser http://127.0.0.1:{notas_local.PUERTO}")
+    descritas = {p: {m for m in ops if m in METODOS_HTTP} for p, ops in api.get("paths", {}).items()}
+    for p in sorted(set(notas_local.RUTAS) | set(descritas)):
+        a, b = notas_local.RUTAS.get(p, set()), descritas.get(p, set())
+        for m in sorted(a - b): errores.append(f"{ruta.name} no describe {m.upper()} {p}")
+        for m in sorted(b - a): errores.append(f"{ruta.name} describe {m.upper()} {p}, que notas_local.py no atiende")
+    return errores
+
+
 def docs(ruta=None):
     """Que docs/ingenieria-inversa.html (escrito a mano) mencione todo lo que hay en el código y las specs cerradas."""
     ruta = Path(ruta) if ruta else ROOT / "docs" / "ingenieria-inversa.html"
@@ -651,6 +675,9 @@ def docs(ruta=None):
     for s in faltan("textos", plan_bd.TEXTOS, texto): errores.append(f"falta la parte «{s}» de los textos del plan")
     for hc in sorted(HUECOS):
         if "{" + hc + "}" not in texto: errores.append(f"falta el hueco «{{{hc}}}» de las plantillas")
+
+    # Descripción OpenAPI (spec 0050): las mismas rutas y métodos que atiende notas_local.py
+    errores += rutas_openapi()
 
     # Specs cerradas: en el historial y en la auditoría
     hist = re.search(r'<ol class="hist">(.*?)</ol>', h, re.S)

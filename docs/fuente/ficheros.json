@@ -466,7 +466,7 @@
  },
  "notas_local.py": {
   "grupo": "Dashboard",
-  "que": "Sirve el dashboard al día en el ordenador (lo vuelve a calcular si algo cambió en Supabase), `api/datos` y las notas; solo `127.0.0.1`.",
+  "que": "Sirve el dashboard al día en el ordenador (lo vuelve a calcular si algo cambió en Supabase), `api/datos`, las notas y la documentación de la API (`api/docs`); solo `127.0.0.1`.",
   "cuando": "Al abrir el dashboard"
  },
  "Abrir dashboard.bat": {
@@ -488,5 +488,40 @@
   "grupo": "Dashboard",
   "que": "Calcula los datos del dashboard desde Supabase (`construir()`): actividades, detalle, plan, salud, forma y Resumen de `coach.py`.",
   "cuando": "Al generar y al abrir el dashboard"
+ },
+ "docs/openapi.json": {
+  "grupo": "Documentación",
+  "que": "Descripción OpenAPI 3.1 de la API local; `comprobar.py docs` exige que coincida con las rutas de `notas_local.py`.",
+  "cuando": "Al cambiar una ruta"
+ },
+ "ui/vendor/swagger-ui/LICENSE": {
+  "grupo": "Dashboard",
+  "que": "Licencia Apache 2.0 de Swagger UI.",
+  "cuando": "—"
+ },
+ "ui/vendor/swagger-ui/NOTICE": {
+  "grupo": "Dashboard",
+  "que": "Aviso de Swagger UI, tal cual del paquete.",
+  "cuando": "—"
+ },
+ "ui/vendor/swagger-ui/README.md": {
+  "grupo": "Dashboard",
+  "que": "Origen, versión, integridad y SHA-256 de la copia de Swagger UI.",
+  "cuando": "Al actualizar Swagger UI"
+ },
+ "ui/vendor/swagger-ui/swagger-ui-bundle.js": {
+  "grupo": "Dashboard",
+  "que": "Código de Swagger UI que sirve `api/docs`.",
+  "cuando": "Al abrir `api/docs`"
+ },
+ "ui/vendor/swagger-ui/swagger-ui.css": {
+  "grupo": "Dashboard",
+  "que": "Estilos de Swagger UI que sirve `api/docs`.",
+  "cuando": "Al abrir `api/docs`"
+ },
+ ".gitattributes": {
+  "grupo": "Configuración",
+  "que": "Deja `ui/vendor/` sin cambiar los finales de línea, para que la huella de Swagger UI siga valiendo.",
+  "cuando": "—"
  }
 }

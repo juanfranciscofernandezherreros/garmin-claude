@@ -116,10 +116,10 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
  <div><b>7</b><span>modos de comprobación automática</span></div>
  <div><b>{{N_SKILLS}}</b> <span>skills y {{N_REGLAS}} reglas para Claude</span></div>
 </div>
-<p>La idea central: <b>todo se calcula en Python y se incrusta en el HTML</b>. El navegador no pide datos a nadie; solo pinta, filtra y responde a los clics. Por eso el dashboard se puede abrir con doble clic, sin servidor, y funciona sin conexión.</p>
+<p>La idea central: <b>todo se calcula en Python y se incrusta en el HTML</b>. El navegador no pide datos a nadie; solo pinta, filtra y responde a los clics. Por eso el dashboard se puede abrir con doble clic, sin servidor, y se abre sin conexión (generarlo sí la necesita).</p>
 {{SVG:ciclo}}
 <div class="grid2">
- <div class="tarjeta"><h4>Descarga</h4><p>Tres scripts hablan con la API de Garmin (biblioteca <code>garminconnect</code>) y guardan JSON en <code>data/</code>.</p></div>
+ <div class="tarjeta"><h4>Descarga</h4><p>Tres scripts hablan con la API de Garmin (biblioteca <code>garminconnect</code>) y lo guardan en Supabase.</p></div>
  <div class="tarjeta"><h4>Plan</h4><p>La tabla <code>garmin.plan</code> de Supabase tiene los datos del plan y todos sus textos. La lógica de la semana tipo está en el código.</p></div>
  <div class="tarjeta"><h4>Generación</h4><p><code>build_dashboard.py</code> une datos, plan y Resumen (<code>coach.py</code>) y escribe <code>dashboard.html</code>.</p></div>
  <div class="tarjeta"><h4>Comprobación</h4><p>Cada generación se comprueba sola, también en un navegador sin ventana. Si algo falla, se para y lo enseña.</p></div>
@@ -132,7 +132,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 {{MAPA}}
 <h3>Fuera de git (a propósito)</h3>
 <ul class="compacta">
- <li><code>data/</code>: todo lo descargado de Garmin. Datos de salud: nunca se sube.</li>
+ <li><code>.env</code>: la conexión a Supabase, donde están los datos de salud. Es una credencial.</li>
+ <li><code>data/</code>: ficheros de antes de la spec 0041; ya no se usan.</li>
  <li><code>.garmin_tokens</code>: la sesión de Garmin. Es una credencial.</li>
  <li><code>dashboard.html</code>: el resultado; contiene los datos.</li>
  <li><code>sync.log</code> y <code>sync_output.log</code>: registros de la sincronización.</li>
@@ -145,20 +146,20 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 <p class="lead">De la API de Garmin a lo que ves en pantalla, en cuatro saltos.</p>
 {{SVG:flujo}}
 <h3>Qué descarga <code>garmin_sync.py</code></h3>
-<div class="tw"><table><thead><tr><th>Carpeta de <code>data/</code></th><th>Origen (API)</th><th>Un fichero por</th><th>Se usa en</th></tr></thead><tbody>
-<tr><td><code>activities/</code></td><td><code>get_activities_by_date</code> + <code>get_activity</code></td><td>actividad (<code>&lt;id&gt;.json</code>) e índice <code>_index_latest.json</code></td><td>Todo: lista, Agenda, Resumen</td></tr>
-<tr><td><code>stats/</code></td><td><code>get_stats</code></td><td>día</td><td>Pasos, calorías; es el índice de días de la recuperación</td></tr>
-<tr><td><code>sleep/</code></td><td><code>get_sleep_data</code></td><td>día</td><td>Sueño (horas, fases, puntuación)</td></tr>
-<tr><td><code>hrv/</code></td><td><code>get_hrv_data</code></td><td>día</td><td>VFC nocturna, media de 7 días, estado y rango</td></tr>
-<tr><td><code>weight/</code></td><td><code>get_body_composition</code> + <code>manual.json</code></td><td>un fichero (último año)</td><td>Peso; lo apuntado a mano manda sobre Garmin el mismo día</td></tr>
-<tr><td><code>lactate/</code></td><td>umbral de lactato (tramos de 364 días)</td><td>un fichero</td><td>Forma: ritmo, FC y potencia en umbral</td></tr>
-<tr><td><code>performance/</code></td><td>VO2 máx. y predicciones de carrera</td><td>dos ficheros</td><td>Forma y Resumen</td></tr>
-<tr><td><code>profile/</code></td><td>perfil y dispositivos</td><td>dos ficheros</td><td>Peso de respaldo y umbral de FC</td></tr>
-<tr><td><code>heart_rate/</code>, <code>stress/</code>, <code>body_battery/</code>, <code>spo2/</code>, <code>respiration/</code>, <code>steps/</code>, <code>training_readiness/</code></td><td>series diarias</td><td>día</td><td>Se guardan; aún no se usan</td></tr>
+<div class="tw"><table><thead><tr><th>Dato (tabla de Supabase)</th><th>Origen (API)</th><th>Una fila por</th><th>Se usa en</th></tr></thead><tbody>
+<tr><td><code>actividades</code></td><td><code>get_activities_by_date</code> + <code>get_activity</code></td><td>actividad</td><td>Todo: lista, Agenda, Resumen</td></tr>
+<tr><td><code>diario</code> · <code>stats</code></td><td><code>get_stats</code></td><td>día</td><td>Pasos, calorías; es el índice de días de la recuperación</td></tr>
+<tr><td><code>diario</code> · <code>sleep</code></td><td><code>get_sleep_data</code></td><td>día</td><td>Sueño (horas, fases, puntuación)</td></tr>
+<tr><td><code>diario</code> · <code>hrv</code></td><td><code>get_hrv_data</code></td><td>día</td><td>VFC nocturna, media de 7 días, estado y rango</td></tr>
+<tr><td><code>pesos</code></td><td><code>get_body_composition</code> + pesajes a mano</td><td>día y origen</td><td>Peso; lo apuntado a mano manda sobre Garmin el mismo día</td></tr>
+<tr><td><code>metricas</code> · <code>lactato</code></td><td>umbral de lactato (tramos de 364 días)</td><td>nombre</td><td>Forma: ritmo, FC y potencia en umbral</td></tr>
+<tr><td><code>metricas</code> · <code>vo2max</code>, <code>predicciones</code></td><td>VO2 máx. y predicciones de carrera</td><td>nombre</td><td>Forma y Resumen</td></tr>
+<tr><td><code>metricas</code> · <code>perfil</code>, <code>dispositivos</code></td><td>perfil y dispositivos</td><td>nombre</td><td>Peso de respaldo y umbral de FC</td></tr>
+<tr><td><code>diario</code> · <code>heart_rate</code>, <code>stress</code>, <code>body_battery</code>, <code>spo2</code>, <code>respiration</code>, <code>steps</code>, <code>training_readiness</code></td><td>series diarias</td><td>día</td><td>Se guardan; aún no se usan</td></tr>
 </tbody></table></div>
-<p>Modo incremental (spec 0025): por defecto baja desde el último día que hay en <code>data/stats/</code> hasta hoy, con un mínimo de 3 días (si no hay datos, 90), así que no quedan huecos aunque pasen días sin sincronizar. <code>--days N</code>, <code>--since FECHA</code> y <code>--activities-only</code> cambian el rango. Las actividades ya guardadas no se vuelven a pedir. Cada fallo se apunta en <code>sync.log</code> y no para el proceso.</p>
+<p>Modo incremental (spec 0025): por defecto baja desde el último día con <code>stats</code> en Supabase hasta hoy, con un mínimo de 3 días (si no hay datos, 90), así que no quedan huecos aunque pasen días sin sincronizar. <code>--days N</code>, <code>--since FECHA</code> y <code>--activities-only</code> cambian el rango. Las actividades ya guardadas no se vuelven a pedir. Cada fallo se apunta en <code>sync.log</code> y no para el proceso.</p>
 <h3>Qué añade <code>garmin_details.py</code></h3>
-<p>Para cada actividad del índice que aún no tiene fichero en <code>data/activity_detail/</code>: <b>vueltas</b> (<code>splits</code>), <b>tiempo por zona de FC</b>, <b>series de gimnasio</b> (solo fuerza), <b>gráficas</b> (ritmo, FC, cadencia, potencia y altitud, hasta 300 puntos) y <b>clima</b>. Pausa de 0,3 s entre llamadas para no saturar la API.</p>
+<p>Para cada actividad guardada que aún no tiene detalle: <b>vueltas</b> (<code>splits</code>), <b>tiempo por zona de FC</b>, <b>series de gimnasio</b> (solo fuerza), <b>gráficas</b> (ritmo, FC, cadencia, potencia y altitud, hasta 300 puntos) y <b>clima</b>. Pausa de 0,3 s entre llamadas para no saturar la API.</p>
 </section>
 
 <section id="generacion">
@@ -404,7 +405,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <h2>16. Qué sobra o no tiene interés</h2>
 <p class="lead">Lista para que decidas. <b>No se ha borrado nada</b>: cada eliminación sería una spec propia con tu aprobación (spec 0024).</p>
 <div class="tw"><table><thead><tr><th>Qué</th><th>Dónde está</th><th>Por qué sobra o no aporta</th><th>Recomendación</th></tr></thead><tbody>
-<tr><td>Carpetas de <code>data/</code> que se descargan y no se leen: <code>stress/</code>, <code>spo2/</code>, <code>respiration/</code>, <code>steps/</code>, <code>training_readiness/</code>, <code>body_battery/</code> y <code>heart_rate/</code></td><td><code>garmin_sync.py</code> las descarga; ningún script de dashboard las lee</td><td>Cada una es una llamada a la API por día que no aporta nada hoy. <code>heart_rate</code> solo aparece como nombre de una clave del umbral, no como carpeta.</td><td><b>Decidir.</b> Quitar la descarga si no las vas a usar, o dejarla si quieres tenerlas para más adelante.</td></tr>
+<tr><td>Datos diarios que se descargan y no se leen: <code>stress</code>, <code>spo2</code>, <code>respiration</code>, <code>steps</code>, <code>training_readiness</code>, <code>body_battery</code> y <code>heart_rate</code></td><td><code>garmin_sync.py</code> los guarda; el generador no los usa</td><td>Cada uno es una llamada a la API por día que hoy no aporta nada, y el generador además los descarga de Supabase.</td><td><b>Decidir.</b> Quitar la descarga si no los vas a usar, o dejarla si quieres tenerlos para más adelante.</td></tr>
 <tr><td><code>run_sync.bat</code></td><td>Raíz; nombrado en ARQUITECTURA, CLAUDE.md, README, skills y reglas</td><td>Ya no está programado. Sigue documentado en seis sitios, y la regla <code>lanzadores.md</code> lo protege.</td><td><b>Mantener</b> si piensas programarlo algún día; si no, quitarlo y limpiar esas menciones.</td></tr>
 <tr><td>Carpeta antigua <code>C:\Develop\garmin-apk</code></td><td>Fuera de este repositorio, sin git</td><td>Desde la spec 0032 la APK vive en <code>apk/</code> y se compila al actualizar. La antigua ya no se usa.</td><td><b>Borrarla</b> cuando compruebes la nueva en el móvil (0032/B1).</td></tr>
 <tr><td>Identificadores <code>OBSOLETO</code> en cuatro scripts de entrenamientos</td><td><code>create_club_5x1000_progresivo.py</code>, <code>create_club_november.py</code>, <code>create_workout_300_800.py</code>, <code>create_zara_race.py</code></td><td>Son IDs de entrenamientos ya borrados en Garmin. Están marcados para que nadie los reutilice, pero ocupan líneas y ya no hacen nada.</td><td><b>Mantener</b> como registro, o quitarlos de los scripts y dejarlos en el changelog.</td></tr>

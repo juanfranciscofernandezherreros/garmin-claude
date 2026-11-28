@@ -40,7 +40,7 @@ Los tipos de día (`t`) y su significado están en la sección 6.3 de [ARQUITECT
 6. Comprueba la pestaña **Plan** y la **Agenda** con el skill `verificar-dashboard`.
 7. Registra el cambio en `CHANGELOG.md` como «sin spec» (es un cambio de plan dictado en el chat).
 
-Si Supabase no responde, no se puede cambiar el plan: dilo. No edites `data/plan_cache.json`.
+Si Supabase no responde, no se puede cambiar el plan: dilo.
 
 ## Ejemplo
 

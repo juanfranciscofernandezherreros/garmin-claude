@@ -7,19 +7,17 @@ Uso:
 Secciones: dias (clave AAAA-MM-DD), semanas (n), carreras («fecha nombre»), detalle (n.º de semana), textos (parte).
 Antes de escribir se valida el plan entero; con errores no se escribe nada. El valor anterior queda en
 garmin.plan_historial. La conexión sale de SUPABASE_DB_URL (entorno o .env) y nunca se muestra.
-Si Supabase no responde, leer() usa la copia local data/plan_cache.json (no se edita a mano).
+No hay copia local (spec 0041): sin conexión no hay plan.
 """
 import json
 import os
 import re
 import ssl
 import sys
-from datetime import datetime
 from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).parent
-COPIA = ROOT / "data" / "plan_cache.json"
 CERTIFICADO = ROOT / "certs" / "supabase-ca.crt"
 
 # Forma del plan. comprobar.py docs y docs/generar.py la usan para no depender de la red.
@@ -102,30 +100,16 @@ def _leer_remoto(con):
 
 
 def leer():
-    """El plan de Supabase. Sin conexión devuelve la última copia local y lo avisa."""
+    """El plan de Supabase."""
+    con = conectar()
     try:
-        con = conectar()
-        try:
-            plan = _leer_remoto(con)
-        finally:
-            con.close()
+        return _leer_remoto(con)
+    except PlanError:
+        raise
     except Exception as e:
-        motivo = str(e) if isinstance(e, PlanError) else f"error al leer el plan ({type(e).__name__})"
-        if not COPIA.exists():
-            raise PlanError(f"{motivo}, y no hay copia local del plan") from None
-        copia = json.loads(COPIA.read_text(encoding="utf-8"))
-        print(f"Aviso: {motivo}. Se usa la copia local del plan del {copia['guardado']}.", file=sys.stderr)
-        return copia["plan"]
-    _guardar_copia(plan)
-    return plan
-
-
-def _guardar_copia(plan):
-    COPIA.parent.mkdir(parents=True, exist_ok=True)
-    texto = json.dumps({"guardado": datetime.now().strftime("%Y-%m-%d %H:%M"), "plan": plan}, ensure_ascii=False, indent=1)
-    temporal = COPIA.with_suffix(".tmp")
-    temporal.write_text(texto, encoding="utf-8")
-    temporal.replace(COPIA)
+        raise PlanError(f"no se puede leer el plan ({type(e).__name__})") from None
+    finally:
+        con.close()
 
 
 def clave_de(seccion, datos):
@@ -188,7 +172,6 @@ def _cambiar(seccion, clave, datos=None, borrar=False):
                     "WHERE garmin.plan.datos IS DISTINCT FROM EXCLUDED.datos",
                     s=seccion, c=clave, d=json.dumps(datos, ensure_ascii=False))
         con.run("COMMIT")
-        _guardar_copia(nuevo)
     except PlanError:
         raise
     except Exception as e:

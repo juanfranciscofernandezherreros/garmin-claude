@@ -31,6 +31,7 @@ description: Diagnostica y corrige fallos de la sincronización con Garmin (logi
 
 | Síntoma | Causa | Solución |
 |---|---|---|
+| `no se puede conectar con Supabase` | Sin red, proyecto pausado o `SUPABASE_DB_URL` mal | Comprueba la red y el estado del proyecto en el panel de Supabase. La cadena la corrige el usuario en `.env`; no la muestres. |
 | `PermissionError` sobre `sync.log` | Otro proceso tiene el fichero abierto, o los scripts vuelven a escribir en el log de consola | `run_sync.bat` ya manda la salida a `sync_output.log`. Comprueba que el `.bat` no ha vuelto a redirigir a `sync.log`. |
 | `No hay tokens. Ejecuta primero garmin_login.py` | Los tokens han caducado o faltan | El usuario debe ejecutar `garmin_login.py` él mismo. Tú no pidas ni guardes la contraseña. |
 | `Sync` falla pero `Details` funciona | Error de API de Garmin en una petición | Reintenta en unos minutos. Si persiste, mira el mensaje exacto en el log. |

@@ -17,14 +17,14 @@
 <svg viewBox="0 0 960 400" role="img" aria-labelledby="t-flujo">
 <title id="t-flujo">Flujo de datos desde Garmin Connect hasta el navegador</title>
 <defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
-<text x="80" y="22" class="col">Garmin Connect</text><text x="300" y="22" class="col">data/ (JSON local)</text><text x="555" y="22" class="col">Generador</text><text x="830" y="22" class="col">Navegador</text>
+<text x="80" y="22" class="col">Garmin Connect</text><text x="300" y="22" class="col">Supabase (garmin)</text><text x="555" y="22" class="col">Generador</text><text x="830" y="22" class="col">Navegador</text>
 <g class="nodo"><rect x="10" y="40" width="140" height="300" rx="12"/><text x="80" y="160">API de Garmin</text><text x="80" y="180" class="sub">garminconnect</text><text x="80" y="200" class="sub">tokens en</text><text x="80" y="216" class="sub">.garmin_tokens</text></g>
-<g class="nodo"><rect x="210" y="40" width="180" height="34" rx="8"/><text x="300" y="62" class="sub">activities/ · activity_detail/</text></g>
-<g class="nodo"><rect x="210" y="82" width="180" height="34" rx="8"/><text x="300" y="104" class="sub">stats/ · sleep/ · hrv/</text></g>
-<g class="nodo"><rect x="210" y="124" width="180" height="34" rx="8"/><text x="300" y="146" class="sub">weight/ (+ manual.json)</text></g>
-<g class="nodo"><rect x="210" y="166" width="180" height="34" rx="8"/><text x="300" y="188" class="sub">lactate/ · performance/</text></g>
-<g class="nodo"><rect x="210" y="208" width="180" height="34" rx="8"/><text x="300" y="230" class="sub">profile/</text></g>
-<g class="nodo apagado"><rect x="210" y="250" width="180" height="48" rx="8"/><text x="300" y="270" class="sub">body_battery/ · stress/ · spo2/…</text><text x="300" y="288" class="sub">(se guardan, no se usan)</text></g>
+<g class="nodo"><rect x="210" y="40" width="180" height="34" rx="8"/><text x="300" y="62" class="sub">actividades (con detalle)</text></g>
+<g class="nodo"><rect x="210" y="82" width="180" height="34" rx="8"/><text x="300" y="104" class="sub">diario: stats · sleep · hrv</text></g>
+<g class="nodo"><rect x="210" y="124" width="180" height="34" rx="8"/><text x="300" y="146" class="sub">pesos</text></g>
+<g class="nodo"><rect x="210" y="166" width="180" height="34" rx="8"/><text x="300" y="188" class="sub">metricas: lactato, vo2max…</text></g>
+<g class="nodo"><rect x="210" y="208" width="180" height="34" rx="8"/><text x="300" y="230" class="sub">metricas: perfil</text></g>
+<g class="nodo apagado"><rect x="210" y="250" width="180" height="48" rx="8"/><text x="300" y="270" class="sub">diario: stress · spo2…</text><text x="300" y="288" class="sub">(se guardan, no se usan)</text></g>
 <g class="nodo acento"><rect x="210" y="306" width="180" height="34" rx="8"/><text x="300" y="328" class="sub">garmin.plan (Supabase)</text></g>
 <g class="nodo acento"><rect x="450" y="40" width="210" height="300" rx="12"/><text x="555" y="70">build_dashboard.py</text>
 <text x="555" y="110" class="sub">rows → D (actividades)</text><text x="555" y="135" class="sub">DET → X (detalle)</text><text x="555" y="160" class="sub">PL: health, stats, weight,</text><text x="555" y="178" class="sub">lt, vo2, pred, plan, textos</text>
@@ -32,7 +32,7 @@
 <g class="nodo"><rect x="720" y="40" width="230" height="300" rx="12"/><text x="835" y="70">dashboard.html</text>
 <text x="835" y="105" class="sub">3 bloques JSON: #dj #xj #pj</text><text x="835" y="130" class="sub">7 pestañas, sin internet</text><text x="835" y="165" class="sub">Hoy · Resumen · Agenda</text><text x="835" y="185" class="sub">Forma · Actividad</text><text x="835" y="205" class="sub">Plan · Nutrición</text><text x="835" y="245" class="sub">el navegador solo pinta</text><text x="835" y="263" class="sub">y filtra: no pide datos</text></g>
 <g class="flecha"><line x1="150" y1="190" x2="208" y2="190"/><line x1="390" y1="190" x2="448" y2="190"/><line x1="660" y1="190" x2="718" y2="190"/></g>
-<text x="480" y="385" class="nota">garmin_sync.py y garmin_details.py escriben en data/; nada se sube a ningún sitio. data/ y dashboard.html están fuera de git.</text>
+<text x="480" y="385" class="nota">garmin_sync.py y garmin_details.py guardan en Supabase, sin ficheros intermedios. dashboard.html y .env están fuera de git.</text>
 </svg>
 <!--/flujo-->
 

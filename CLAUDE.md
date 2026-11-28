@@ -62,6 +62,7 @@ Reglas de la rutina:
 ## Ficheros clave
 
 - `plan_bd.py`: lee y guarda el plan de entrenamiento, que vive en Supabase (`garmin.plan`). Un cambio de plan se hace con él, no en el código. Necesita `SUPABASE_DB_URL` en `.env`.
+- `datos_bd.py`: lee y guarda en Supabase los datos de Garmin y los pesajes a mano.
 - `build_dashboard.py`: genera el HTML. Contiene la semana tipo y toda la interfaz.
 - `coach.py`: textos y reglas del Resumen. Cambiar un umbral aquí cambia lo que dice el entrenador.
 - `ui/mobile.js` y `ui/mobile.css`: se incrustan en el HTML en cada generación.
@@ -76,4 +77,4 @@ Reglas de la rutina:
 
 - La zapatilla y los entrenamientos ya cargados en Garmin.
 - La carpeta antigua `C:\Develop\garmin-apk`, que ya no se usa (spec 0032). La APK de este proyecto está en `apk/` y sí se mantiene con cada cambio.
-- Los datos de `data/`. Se regeneran desde Garmin; no los borres ni los edites a mano.
+- Los datos de Garmin de Supabase: se escriben solo con la sincronización y `datos_bd.py`. La carpeta `data/` ya no se usa, pero no la borres sin preguntar.

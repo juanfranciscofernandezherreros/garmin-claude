@@ -2,7 +2,7 @@
 paths:
   - "backfill_stats.py"
   - "build_dashboard.py"
-  - "cargar_bd.py"
+  - "datos_bd.py"
   - "coach.py"
   - "comprobar.py"
   - "garmin_details.py"
@@ -24,7 +24,7 @@ paths:
 - Un script nuevo que escriba en Garmin va en `scripts/entrenamientos/` (o en `scripts/material/` si es de zapatillas u otro material, con la misma protección `--ejecutar`) y usa su módulo común `garmin_comun.py`: `proteger(__doc__, __file__)` antes de `conectar()`, y `subir()` para crear, programar y enviar (ver su README). No copies el login ni la protección.
 - Entre llamadas a la API de Garmin en bucle, mantén la pausa existente (`time.sleep`). No la quites para ir más rápido.
 - Los errores de descarga se registran con `logging` y no paran el proceso completo, como hacen hoy `garmin_sync.py` y `garmin_details.py`.
-- No borres ficheros de `data/`. Se regeneran desde Garmin.
-- **Base de datos (spec 0031):** `cargar_bd.py` usa `pg8000` (Python puro). No uses `psycopg[binary]`: el Control de aplicaciones de Windows bloquea su DLL. La conexión sale de `.env` y solo va a `127.0.0.1`. Toda escritura es *upsert*: repetir la carga no duplica.
+- `data/` ya no se usa (spec 0041), pero no borres sus ficheros sin que el usuario lo confirme. No escribas datos de Garmin en ficheros.
+- **Datos en Supabase (spec 0041):** `datos_bd.py` es la única puerta a las tablas de Garmin del esquema `garmin`. Usa `pg8000` (Python puro; no `psycopg[binary]`: el Control de aplicaciones de Windows bloquea su DLL). Toda escritura es *upsert*: repetir la sincronización no duplica. No hay copia local.
 - No escribas la contraseña de `.env` en código, logs, commits ni mensajes.
 - **Plan en Supabase (spec 0040):** `plan_bd.py` es el único que lee y escribe `garmin.plan`. Sus errores no muestran la cadena de conexión: no añadas `str(e)` de la conexión a un mensaje.

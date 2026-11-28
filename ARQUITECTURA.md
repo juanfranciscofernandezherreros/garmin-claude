@@ -19,11 +19,11 @@ Documentación completa del proyecto: qué hace cada fichero, de dónde salen lo
  (a mano)              (tras el sync)               (manuales: escriben en Garmin)
      │                        │
      ▼                        ▼
- data/*  (JSON)      data/activity_detail/*.json
+ Supabase, esquema garmin  ◄── datos_bd.py · plan_bd.py (también el plan)
      │
      ▼
  build_dashboard.py ──importa──► coach.py
-     │  (lee data/, arma rows + DET + PLAN, incrusta todo)
+     │  (lee de Supabase, arma rows + DET + PLAN, incrusta todo)
      ▼
  dashboard.html  (un solo fichero, sin internet)
      │
@@ -42,16 +42,16 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
 | Fichero | Función | Cuándo se ejecuta |
 |---|---|---|
 | `garmin_login.py` | Pide email, contraseña y MFA en la terminal y guarda **solo los tokens** en `.garmin_tokens`. La contraseña no se guarda. | Una vez, o cuando caduquen los tokens. |
-| `garmin_sync.py` | Descarga los datos diarios desde el último día descargado hasta hoy, las actividades, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera. | A mano, cuando lo pides. |
+| `garmin_sync.py` | Guarda en Supabase los datos diarios desde el último día guardado hasta hoy, las actividades, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera. | A mano, cuando lo pides. |
 | `garmin_details.py` | Descarga el detalle de cada actividad nueva (vueltas, zonas de FC, series, gráficas, series de gimnasio, clima). | Justo después de `garmin_sync.py`. |
-| `backfill_stats.py` | Rellena histórico de `stats`, `sleep` o `hrv` desde una fecha. Salta los días ya descargados, salvo los 3 últimos. | Manual, para rellenar huecos. |
+| `backfill_stats.py` | Rellena histórico de `stats`, `sleep` o `hrv` en Supabase desde una fecha. Salta los días ya guardados, salvo los 3 últimos. | Manual, para rellenar huecos. |
 
 #### `garmin_sync.py` en detalle
 
-- **Modo incremental (spec 0025):** `ultimo_dia()` busca el `AAAA-MM-DD.json` más reciente de `data/stats/` y `dias_a_sincronizar()` calcula los días desde ese día hasta hoy, con un mínimo de **3** (Garmin completa los datos tarde). Si no hay datos, baja **90 días**. Así no quedan huecos aunque pasen días sin sincronizar. Si son más de 3 días, hace una pausa de 0,3 s entre días. La salida y `sync.log` dicen desde qué fecha sincroniza. `--days N`, `--since FECHA` y `--activities-only` mandan sobre el cálculo automático.
-- **Datos diarios** (una carpeta por tipo, un JSON por día):
+- **Modo incremental (spec 0025):** `BD.ultimo_dia()` busca en Supabase el último día con `stats` y `dias_a_sincronizar()` calcula los días desde ese día hasta hoy, con un mínimo de **3** (Garmin completa los datos tarde). Si no hay datos, baja **90 días**. Así no quedan huecos aunque pasen días sin sincronizar. Si son más de 3 días, hace una pausa de 0,3 s entre días. La salida y `sync.log` dicen desde qué fecha sincroniza y cuántos registros ha guardado. `--days N`, `--since FECHA` y `--activities-only` mandan sobre el cálculo automático.
+- **Datos diarios** (tabla `garmin.diario`, una fila por fecha y tipo, con la respuesta completa en `jsonb`):
 
-  | Carpeta | Método de la API |
+  | Tipo | Método de la API |
   |---|---|
   | `stats` | `get_stats` |
   | `sleep` | `get_sleep_data` |
@@ -64,16 +64,15 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
   | `steps` | `get_steps_data` |
   | `training_readiness` | `get_training_readiness` |
 
-- **Actividades:** guarda `data/activities/_index_latest.json` (el índice de los últimos días, que se reescribe cada vez) y un fichero por actividad `data/activities/<id>.json`. Las actividades ya guardadas **no se vuelven a bajar**. Cada una lleva un campo `_details` con la respuesta de `get_activity`.
-- **Perfil:** `data/profile/user_profile.json` y `devices.json`.
-- **Báscula:** `data/weight/body_composition.json` (último año).
-- **Umbral de lactato:** `data/lactate/lactate_threshold.json`, dos años en tramos de 364 días (la API no admite más de 366).
-- **Rendimiento:** `data/performance/vo2max.json` (semanal, último año) y `race_predictions.json` (mensual + la de hoy).
+- **Conexión primero:** si Supabase no responde, se para antes de pedir nada a Garmin. Ningún dato pasa por ficheros.
+- **Actividades:** tabla `garmin.actividades`, una fila por actividad. Las ya guardadas **no se vuelven a bajar**. Cada una lleva un campo `_details` con la respuesta de `get_activity`.
+- **Métricas** (tabla `garmin.metricas`, una fila por nombre): `perfil`, `dispositivos`, `composicion` (báscula, último año), `lactato` (dos años en tramos de 364 días; la API no admite más de 366), `vo2max` (semanal, último año) y `predicciones` (mensual + la de hoy).
+- **Pesos** (tabla `garmin.pesos`): salen de `composicion`. En el periodo que cubre la respuesta manda Garmin; lo anterior y lo apuntado a mano se conservan.
 - **Registro:** escribe en `sync.log` (`logging`). Cada fallo se registra como `WARNING` y no detiene el proceso.
 
 #### `garmin_details.py` en detalle
 
-- Lee `_index_latest.json` y, para cada actividad sin fichero en `data/activity_detail/`, llama a:
+- Pide a Supabase las actividades sin detalle (`BD.sin_detalle()`) y, para cada una, llama a:
   - `splits` → vueltas (`lapDTOs`)
   - `hr_zones` → tiempo por zona de FC
   - `exercise_sets` → series de gimnasio (solo si el tipo contiene «strength»)
@@ -112,8 +111,8 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 
 | Fichero | Función |
 |---|---|
-| `build_dashboard.py` | Generador. Lee `data/` y el plan (con `plan_bd.py`), construye los datos, llama a `coach.py` y escribe `dashboard.html`. Contiene la semana tipo del plan y todo el HTML/CSS/JS de la página. |
-| `plan_bd.py` | **El plan de entrenamiento** en Supabase (spec 0040, ver §6): `leer()` (con copia local `data/plan_cache.json` si no hay conexión), `poner()` y `borrar()` (validan el plan entero antes de escribir) y la forma del plan (`SECCIONES`, `TEXTOS`). CLI: `ver`, `poner`, `borrar`. |
+| `build_dashboard.py` | Generador. Lee de Supabase los datos (`datos_bd.leer_todo()`) y el plan (`plan_bd.leer()`), construye los datos, llama a `coach.py` y escribe `dashboard.html`. Contiene la semana tipo del plan y todo el HTML/CSS/JS de la página. |
+| `plan_bd.py` | **El plan de entrenamiento** en Supabase (spec 0040, ver §6): `leer()` (sin copia local: necesita conexión), `poner()` y `borrar()` (validan el plan entero antes de escribir) y la forma del plan (`SECCIONES`, `TEXTOS`). CLI: `ver`, `poner`, `borrar`. |
 | `db/esquema_supabase.sql` | Esquema `garmin` de Supabase: copia de las tablas de Garmin, `plan`, `plan_historial` y su disparador. RLS sin políticas. |
 | `coach.py` | Motor del **Resumen**: calcula veredicto, mensajes, KPI, volumen semanal y acciones. Devuelve solo datos ya redactados. |
 | `dashboard.html` | Resultado. Ignorado por git (`.gitignore`). |
@@ -129,18 +128,16 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | Fichero | Uso |
 |---|---|
 | `run_sync.bat` | Levanta la base de datos y ejecuta sync, details, carga en la base de datos, dashboard, APK y app nativa sin ventana ni pausa. Ya no está programado; la salida va a `sync_output.log`. |
-| `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los siete pasos con mensajes (base de datos, sync, detalles, carga, dashboard, APK y app nativa), abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. Sin Docker o sin herramientas de Android, avisa y sigue. |
+| `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los cinco pasos con mensajes (sync, detalles, dashboard, APK y app nativa), abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. |
 
 ### 2.5 Base de datos (spec 0031)
 
 | Fichero | Descripción |
 |---|---|
-| `docker-compose.yml` | Servicio `bd` con `postgres:17-alpine`, proyecto `garmin-claude`, volumen `garmin_pgdata`, puerto solo en `127.0.0.1:5432` y `healthcheck` con `pg_isready`. |
-| `.env.example` | Plantilla de credenciales (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT`). `.env` real: ignorado por git, lo crea `cargar_bd.py --preparar` con contraseña aleatoria. |
-| `db/esquema.sql` | Tablas, idempotente: `actividades` (id, inicio, tipo, nombre, distancia, duración, FC media, calorías, JSON y detalle), `diario` (fecha, tipo y JSON del día), `pesos` (fecha, origen `garmin`/`manual`, kg), `metricas` (lactato, vo2max, predicciones, perfil, dispositivos) y `cargas`. |
-| `cargar_bd.py` | Aplica el esquema y carga `data/` con *upsert* (`ON CONFLICT DO UPDATE`). Driver `pg8000`, Python puro (la DLL de `psycopg` la bloquea el Control de aplicaciones de Windows). Registra en `sync.log` («BD OK …») y en la tabla `cargas`. Sale con 2 si no hay conexión. |
+| `datos_bd.py` | **Los datos de Garmin** en Supabase (spec 0041): `BD` (escritura *upsert*; rehace la conexión si se cae), `leer_todo()` (una foto de todas las tablas para el generador) y los pesajes a mano (`peso`, `quitar-peso`, `pesos`). Driver `pg8000`, Python puro. |
+| `.env.example` | Ejemplo de `SUPABASE_DB_URL`. La cadena real va en `.env`, ignorado por git. |
 
-El dashboard sigue generándose desde los JSON de `data/`; la base de datos es un almacén consultable con SQL (`docker compose exec bd psql -U garmin garmin`). Leer el dashboard desde ella es 0031/B1.
+Hasta la spec 0041 los datos pasaban por ficheros en `data/` y una PostgreSQL local en Docker (spec 0031); las dos cosas se retiraron.
 
 ### 2.6 APK de Android (spec 0032)
 
@@ -199,26 +196,25 @@ Flujo: `build_dashboard.py` → `exportar_app.js` (Node) → `datos.json` → `g
 | `.venv/` | Entorno virtual de Python. Python 3.14. |
 | `sync.log` | Registro de `garmin_sync.py`, `garmin_details.py` y `build_dashboard.py`. |
 | `sync_output.log` | Salida de consola de `run_sync.bat`. |
-| `data/` | Todos los datos descargados (ver §3). |
+| `data/` | Ficheros de antes de la spec 0041. Ya no se leen ni se escriben (borrarlos es 0041/B1). |
 
 ---
 
-## 3. Datos (`data/`)
+## 3. Datos (Supabase, esquema `garmin`)
 
-| Carpeta | Ficheros | Contenido |
+Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado en todas las tablas, sin políticas y sin permisos para la clave pública; el esquema no está expuesto en la API. Definición en `db/esquema_supabase.sql`.
+
+| Tabla | Una fila por | Contenido |
 |---|---|---|
-| `activities/` | ~149 `<id>.json` + `_index_latest.json` | Resumen de cada actividad. Campo `activityType.typeKey` para el tipo. |
-| `activity_detail/` | ~149 `<id>.json` | `splits`, `hr_zones`, `exercise_sets`, `series`, `weather`. |
-| `stats/` | 177 `<fecha>.json` | Pasos, calorías, objetivo de pasos, estrés medio, Body Battery, FC en reposo. |
-| `sleep/` | 177 `<fecha>.json` | `dailySleepDTO`: duración, fases, puntuación. |
-| `hrv/` | 177 `<fecha>.json` | `hrvSummary`: VFC de la noche, media semanal, estado, línea base. |
-| `body_battery/`, `heart_rate/`, `stress/`, `spo2/`, `respiration/`, `steps/`, `training_readiness/` | 11 cada una | Series diarias. Descargadas solo los últimos días; aún no se usan en el dashboard. |
-| `weight/` | `body_composition.json`, `manual.json` (opcional) | Pesajes de Garmin. `manual.json` tiene **prioridad** sobre Garmin para el mismo día. Formato: `{"series": [["YYYY-MM-DD", peso], ...]}`. |
-| `lactate/` | `lactate_threshold.json` | Historial de umbral: `speed` (décimas de m/s), `heart_rate`, `power`. |
-| `performance/` | `vo2max.json`, `race_predictions.json` | VO2 máx. semanal y predicciones 5K / 10K / media / maratón. |
-| `profile/` | `user_profile.json`, `devices.json` | Perfil (peso en gramos, umbral de FC) y dispositivos. |
+| `actividades` | actividad | `id`, `inicio`, `tipo`, `nombre`, distancia, duración, FC media, calorías, la respuesta de Garmin (`datos`, con `activityType.typeKey`) y `detalle` (`splits`, `hr_zones`, `exercise_sets`, `series`, `weather`). |
+| `diario` | fecha y tipo | `stats` (pasos, calorías, estrés, Body Battery, FC en reposo), `sleep` (`dailySleepDTO`), `hrv` (`hrvSummary`) y `heart_rate`, `stress`, `body_battery`, `spo2`, `respiration`, `steps`, `training_readiness` (aún no se usan en el dashboard). |
+| `pesos` | fecha y origen | `garmin` o `manual`; el manual manda sobre Garmin el mismo día. |
+| `metricas` | nombre | `perfil` (peso en gramos, umbral de FC), `dispositivos`, `composicion`, `lactato` (`speed` en décimas de m/s, `heart_rate`, `power`), `vo2max` y `predicciones`. |
+| `cargas` | sincronización | Cuántos registros se guardaron y cuánto tardó. |
+| `plan` y `plan_historial` | entrada del plan | Ver §6. |
+| `notas` | nota | Vacía; la usará el trabajo de notas de la Agenda, aún sin mezclar. |
 
-> **Nota:** `stats`, `sleep` y `hrv` deben tener las mismas fechas. `build_dashboard.py` usa `data/stats` como índice de días para construir `PL.health`.
+> **Nota:** `build_dashboard.py` usa las fechas de `stats` como índice de días para construir `PL.health`.
 
 ---
 
@@ -226,7 +222,7 @@ Flujo: `build_dashboard.py` → `exportar_app.js` (Node) → `datos.json` → `g
 
 El script sigue este orden:
 
-1. **Actividades → `rows`.** Lee `data/activities/*.json` (excepto los que empiezan por `_`). Por cada una guarda:
+1. **Actividades → `rows`.** Pide todo a Supabase de una vez (`datos_bd.leer_todo()`); si no puede, se para sin tocar el dashboard anterior. Por cada actividad guarda:
    - Campos: `activityId`, `activityName`, `startTimeLocal`, `distance`, `duration`, `calories`, `averageHR`, `maxHR`, `elevationGain`, `averageSpeed`, `aerobicTrainingEffect`, `vO2MaxValue`, `activityTrainingLoad`, `locationName`.
    - `type` = `activityType.typeKey`.
    - `fs` = mejores parciales de 1 km, 1 milla y 5 km (segundos).
@@ -269,7 +265,7 @@ El script sigue este orden:
 | `PL.lt` | `fecha` · `velocidad` (m/s) · `fc` · `potencia` (W) (spec 0015) |
 | `PL.vo2` | `fecha` · `valor` (spec 0015) |
 | `PL.pred` | `fecha` · `t5k` · `t10k` · `media` · `maraton`, en segundos (spec 0015) |
-| `PL.weight.series` | `fecha` · `kg` (spec 0015). `data/weight/manual.json` sigue como `[fecha, kg]` y se convierte al leerlo. |
+| `PL.weight.series` | `fecha` · `kg` (spec 0015), de la tabla `pesos`. |
 
 **Ya no quedan listas por posición** en `PL` (specs 0007, 0014 y 0015). Un dato nuevo se añade como objeto con nombre.
 
@@ -526,19 +522,17 @@ No hay ninguna. La tarea `GarminDailySync` (07:00) se eliminó: todo el proceso 
 
 ### 9.2 `run_sync.bat`
 
-1. `cargar_bd.py --preparar` y `docker compose up -d --wait` (si falla, `BD=0` y se anota en `sync_output.log`).
-2. `garmin_sync.py` → `sync_output.log`.
-3. `garmin_details.py` → `sync_output.log`.
-4. `cargar_bd.py` (solo con `BD=1`) → `sync_output.log`.
-5. `build_dashboard.py` → `sync_output.log` (escribe también `apk/www/index.html`).
-6. `apk/compilar.ps1` → `sync_output.log` (spec 0032). Si falla o faltan herramientas, queda anotado; la web ya está generada.
-7. `android/compilar.ps1` → `sync_output.log` (spec 0033), con el mismo criterio.
+1. `garmin_sync.py` → `sync_output.log`.
+2. `garmin_details.py` → `sync_output.log`.
+3. `build_dashboard.py` → `sync_output.log` (escribe también `apk/www/index.html`).
+4. `apk/compilar.ps1` → `sync_output.log` (spec 0032). Si falla o faltan herramientas, queda anotado; la web ya está generada.
+5. `android/compilar.ps1` → `sync_output.log` (spec 0033), con el mismo criterio.
 
 Los scripts escriben su propio registro en `sync.log` con `logging`. La salida de consola va a otro fichero para evitar el `PermissionError` que bloqueaba `sync.log`.
 
 ### 9.3 `Actualizar dashboard.bat`
 
-Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/7] a [7/7]), aviso claro si Docker o las herramientas de Android no están disponibles (los pasos 6 y 7 nunca paran el lanzador), pausa si hay error y apertura del dashboard al final. Los `.bat` se guardan con saltos de línea CRLF.
+Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/5] a [5/5]), aviso claro si faltan las herramientas de Android (los pasos 4 y 5 nunca paran el lanzador), pausa si hay error y apertura del dashboard al final. Los `.bat` se guardan con saltos de línea CRLF.
 
 ---
 

@@ -1,14 +1,20 @@
-"""Genera dashboard.html (un solo archivo, sin internet) desde data/activities y data/activity_detail."""
+"""Genera dashboard.html (un solo archivo, que se abre sin internet) con los datos y el plan de Supabase."""
 import json
+import datos_bd
 import plan_bd
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-# Todas las actividades guardadas (un JSON por actividad). No usar _index_latest.json:
-# la sincronización diaria lo reescribe solo con los últimos días.
-acts = [json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "data/activities").glob("*.json")
-        if not f.name.startswith("_")]
+# Todo sale de Supabase (spec 0041). Si no se puede leer, se para aquí y el dashboard anterior no se toca.
+try:
+    BD = datos_bd.leer_todo()
+except plan_bd.PlanError as e:
+    sys.exit(f"No se puede generar el dashboard: {e}.")
+if not BD["actividades"]:
+    sys.exit("No hay actividades en Supabase: ejecuta antes garmin_sync.py.")
+acts = BD["actividades"]
+METRICAS = BD["metricas"]
 
 
 def rnd(v, n=1):
@@ -37,10 +43,9 @@ def down(v, step):
 
 DET = {}
 for r in rows:
-    f = ROOT / "data/activity_detail" / f"{r['activityId']}.json"
-    if not f.exists():
+    d = BD["detalles"].get(r["activityId"])
+    if d is None:
         continue
-    d = json.loads(f.read_text(encoding="utf-8"))
     o = {}
     o["laps"] = [[rnd(l.get("distance"), 0), rnd(l.get("duration"), 0), l.get("averageHR"), l.get("maxHR"),
                   rnd(l.get("averageSpeed"), 3), l.get("elevationGain"), rnd(l.get("averageRunCadence"), 0),
@@ -96,29 +101,20 @@ PLAN = cargar_plan(_plan)
 # Peso: pesajes de Garmin (si los hay) y peso del perfil como respaldo
 WEIGHT = {"profile": None, "series": []}
 try:
-    prof = json.loads((ROOT / "data/profile/user_profile.json").read_text(encoding="utf-8"))
+    prof = METRICAS["perfil"]
     WEIGHT["profile"] = round(prof["userData"]["weight"] / 1000, 1)
 except Exception:
     pass
-wf = ROOT / "data/weight/body_composition.json"
-if wf.exists():
-    bc = json.loads(wf.read_text(encoding="utf-8"))
-    WEIGHT["series"] = sorted([x["calendarDate"], round(x["weight"] / 1000, 1)]
-                              for x in (bc.get("dateWeightList") or []) if x.get("weight"))
-# Pesajes apuntados a mano (data/weight/manual.json): mandan sobre los de Garmin del mismo día
-mf = ROOT / "data/weight/manual.json"
-if mf.exists():
-    man = {d: float(w) for d, w in json.loads(mf.read_text(encoding="utf-8")).get("series", [])}
-    WEIGHT["series"] = sorted([[d, w] for d, w in WEIGHT["series"] if d not in man] + [[d, w] for d, w in man.items()])
+# Pesajes de Garmin y apuntados a mano: los de mano mandan sobre los de Garmin del mismo día
+WEIGHT["series"] = sorted([d, w] for d, w in {**BD["pesos"]["garmin"], **BD["pesos"]["manual"]}.items())
 # Al dashboard llegan como objetos {fecha, kg} (spec 0015); arriba se ordenan como pares
 WEIGHT["series"] = [{"fecha": d, "kg": w} for d, w in WEIGHT["series"]]
 PLAN["weight"] = WEIGHT
 
 # Umbral de lactato: {fecha, velocidad (m/s), fc, potencia (W)} (spec 0015). Garmin guarda la velocidad en décimas de m/s
 LT = {}
-lf = ROOT / "data/lactate/lactate_threshold.json"
-if lf.exists():
-    lt = json.loads(lf.read_text(encoding="utf-8"))
+if METRICAS.get("lactato"):
+    lt = METRICAS["lactato"]
     for key, campo, f in (("speed", "velocidad", lambda v: round(v * 10, 3)), ("heart_rate", "fc", round), ("power", "potencia", round)):
         for x in lt.get(key) or []:
             if x.get("value") is not None:
@@ -127,22 +123,12 @@ PLAN["lt"] = sorted(LT.values(), key=lambda r: r["fecha"])
 
 # Pasos y calorías diarias (spec 0007): objetos {fecha, pasos, objetivo, kcal, kcal_activas}
 STATS = []
-for f in sorted((ROOT / "data/stats").glob("*.json")):
-    try:
-        s = json.loads(f.read_text(encoding="utf-8"))
-    except Exception:
-        continue
+for fecha, s in sorted(BD["diario"]["stats"].items()):
+    s = s or {}
     if s.get("totalSteps") is not None or s.get("totalKilocalories"):
-        STATS.append({"fecha": f.stem, "pasos": s.get("totalSteps") or 0, "objetivo": s.get("dailyStepGoal") or 10000,
+        STATS.append({"fecha": fecha, "pasos": s.get("totalSteps") or 0, "objetivo": s.get("dailyStepGoal") or 10000,
                       "kcal": round(s.get("totalKilocalories") or 0), "kcal_activas": round(s.get("activeKilocalories") or 0)})
 PLAN["stats"] = STATS
-
-
-def jload(p):
-    try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
-        return None
 
 
 def hrs(s):
@@ -152,13 +138,13 @@ def hrs(s):
 # Recuperación diaria (spec 0007): objetos {fecha, sueno_h, sueno_pts, profundo_h, rem_h, vfc, vfc_7d, vfc_estado,
 #  vfc_baja, vfc_alta, fc_reposo, bb_despertar, bb_max, bb_min, estres}
 HEALTH = []
-for f in sorted((ROOT / "data/stats").glob("*.json")):
-    s = jload(f) or {}
-    sl = (jload(ROOT / "data/sleep" / f.name) or {}).get("dailySleepDTO") or {}
-    hv = (jload(ROOT / "data/hrv" / f.name) or {}).get("hrvSummary") or {}
+for fecha, s in sorted(BD["diario"]["stats"].items()):
+    s = s or {}
+    sl = (BD["diario"]["sleep"].get(fecha) or {}).get("dailySleepDTO") or {}
+    hv = (BD["diario"]["hrv"].get(fecha) or {}).get("hrvSummary") or {}
     bl = hv.get("baseline") or {}
     stress = s.get("averageStressLevel")
-    HEALTH.append({"fecha": f.stem, "sueno_h": hrs(sl.get("sleepTimeSeconds")),
+    HEALTH.append({"fecha": fecha, "sueno_h": hrs(sl.get("sleepTimeSeconds")),
                    "sueno_pts": ((sl.get("sleepScores") or {}).get("overall") or {}).get("value"),
                    "profundo_h": hrs(sl.get("deepSleepSeconds")), "rem_h": hrs(sl.get("remSleepSeconds")),
                    "vfc": hv.get("lastNightAvg"), "vfc_7d": hv.get("weeklyAvg"), "vfc_estado": hv.get("status"),
@@ -169,20 +155,19 @@ for f in sorted((ROOT / "data/stats").glob("*.json")):
 PLAN["health"] = HEALTH
 
 # VO2 max semanal {fecha, valor} y predicciones de carrera {fecha, t5k, t10k, media, maraton} en segundos (spec 0015)
-perf = ROOT / "data/performance"
 PLAN["vo2"] = [{"fecha": d, "valor": v} for d, v in sorted(
                    [g["calendarDate"], g.get("vo2MaxPreciseValue") or g.get("vo2MaxValue")]
-                   for g in ((x or {}).get("generic") for x in (jload(perf / "vo2max.json") or []))
+                   for g in ((x or {}).get("generic") for x in (METRICAS.get("vo2max") or []))
                    if g and g.get("calendarDate") and (g.get("vo2MaxPreciseValue") or g.get("vo2MaxValue")))]
 PLAN["pred"] = [{"fecha": d, "t5k": a, "t10k": b, "media": c, "maraton": m} for d, a, b, c, m in sorted(
                     {x["calendarDate"]: [x["calendarDate"], x.get("time5K"), x.get("time10K"), x.get("timeHalfMarathon"),
                                          x.get("timeMarathon")]
-                     for x in (jload(perf / "race_predictions.json") or []) if x and x.get("calendarDate")}.values())]
+                     for x in (METRICAS.get("predicciones") or []) if x and x.get("calendarDate")}.values())]
 
 # Resumen del entrenador personal (coach.py): se recalcula en cada generación
 from coach import coach as _coach
 try:
-    _lthr = (jload(ROOT / "data/profile/user_profile.json") or {}).get("userData", {}).get("lactateThresholdHeartRate")
+    _lthr = (METRICAS.get("perfil") or {}).get("userData", {}).get("lactateThresholdHeartRate")
     PLAN["coach"] = _coach(rows, DET, PLAN, lthr=_lthr)
 except Exception as e:  # el dashboard se genera aunque falle el análisis
     print("Aviso: no se pudo generar el resumen del entrenador:", e)

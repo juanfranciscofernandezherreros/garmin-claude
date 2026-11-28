@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — Todos los datos en Supabase, sin ficheros JSON (spec 0041)
+- **Qué:** la sincronización, los detalles y el relleno histórico guardan directamente en Supabase con `datos_bd.py`, y el generador lee de allí. Se retiran Docker, `cargar_bd.py`, `db/esquema.sql`, el paso 1b de la skill y la copia local del plan: sin conexión no se genera. Los pesajes a mano se apuntan con `datos_bd.py peso`. `data/` deja de usarse y no se ha borrado.
+- **Por qué:** pediste todo en Supabase y nada en JSON; se descartó Kafka Connect.
+- **Ficheros:** `datos_bd.py`, `garmin_sync.py`, `garmin_details.py`, `backfill_stats.py`, `build_dashboard.py`, `plan_bd.py`, lanzadores, `.env.example`, `.gitignore`, reglas, skills, README, ARQUITECTURA, CLAUDE.md e ingeniería inversa.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
 ## 2026-11-28 — El plan vive en Supabase (spec 0040)
 - **Qué:** el plan se lee y se guarda en `garmin.plan` con `plan_bd.py`; `plan.json` se retira. Historial de valores anteriores, validación antes de escribir y copia local para generar sin conexión. El lunes 30/11 pasa a X45 (estiramientos) y 1 h de rodaje suave (cambio dictado en el chat). El esquema `garmin` y la copia de los datos de Garmin se habían creado antes en el chat, sin spec.
 - **Por qué:** pediste que todo esté en Supabase y no en el JSON.

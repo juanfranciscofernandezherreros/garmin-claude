@@ -292,3 +292,14 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0040 | CA7 | La clave pública no lee ni escribe plan ni plan_historial. | Cumple | REST con la clave pública rechazado; anon y authenticated sin uso del esquema ni permisos; RLS en las 8 tablas y 0 políticas |
 | 0040 | CA8 | Ni la cadena de conexión ni la contraseña en ficheros de git ni en errores. | Cumple | Búsqueda de la contraseña en los ficheros seguidos: 0; errores de CA5 sin ella; en la carpeta principal queda un .env.example sin commitear que sí la tiene (aviso al usuario) |
 | 0040 | CA-cierre | Backlog revisado. | Cumple | B1–B3 pendientes; 0031/B2 hecho (spec 0040, T3) |
+| 0041 | CA1 | Cada registro de data/ existe en Supabase con el mismo contenido. | Cumple | Comparación registro a registro: 155 actividades con detalle, 1670 diarios, 6 métricas y 6 pesos iguales, 0 ausentes (antes faltaba la composición corporal y difería una métrica) |
+| 0041 | CA2 | Una sincronización no crea ni modifica ficheros de datos. | Cumple | Dos sincronizaciones reales: 30 registros diarios cada una; sin carpeta data/ y sin ficheros nuevos salvo sync.log |
+| 0041 | CA3 | Dos sincronizaciones seguidas no duplican. | Cumple | Mismos recuentos antes y después; actividad de prueba guardada dos veces: una fila |
+| 0041 | CA4 | Sin data/, el dashboard se genera con los mismos datos. | Cumple | Los 3 bloques de datos, sin diferencias con el generado desde data/; solo cambia la hora de generación |
+| 0041 | CA5 | Con Docker parado funciona. | Cumple | Sincronizaciones hechas con el contenedor del proyecto parado; el código ya no llama a Docker |
+| 0041 | CA6 | Sin conexión se para con mensaje claro, sin secretos y sin tocar el dashboard. | Cumple | Host inexistente en generación, sync y detalles: código 1, sin traza ni secretos, dashboard.html idéntico |
+| 0041 | CA7 | Un fallo en un registro se anota y no para el resto. | Cumple | Registro rechazado por la base y conexión viva; con un Garmin y una base de mentira, 8 de 10 tipos guardados y avisos de los 2 que fallan |
+| 0041 | CA8 | Un pesaje a mano aparece y manda sobre Garmin. | Cumple | Pesaje de prueba en el dashboard generado; al quitarlo vuelve el de Garmin |
+| 0041 | CA9 | comprobar.py OK en escritorio y móvil. | Cumple | plan, specs, reglas, docs, dashboard, navegador (escritorio, móvil y oscuro) y apk OK |
+| 0041 | CA10 | La clave pública no accede y no hay secretos en git. | Cumple | anon y authenticated sin uso del esquema ni permisos, RLS en las 8 tablas, 0 políticas, REST rechazado y contraseña en 0 ficheros de la rama |
+| 0041 | CA-cierre | Backlog revisado. | Cumple | B1–B3 pendientes; 0040/B1 hecho (spec 0041, T4); 0040/B2 descartado |

@@ -32,7 +32,7 @@ Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no 
 - Cada entrada es JSON estricto: comillas dobles, sin comas finales, sin comentarios (usa `nota`).
 - `plan_bd.py` valida el plan entero antes de escribir; con errores no escribe nada. No escribas en `garmin.plan` con SQL directo: te saltas la validación.
 - El valor anterior de cada fila cambiada o borrada queda en `garmin.plan_historial`.
-- `data/plan_cache.json` es una copia de respaldo para generar sin conexión. No se edita.
+- No hay copia local del plan (spec 0041): sin conexión no se puede leer ni cambiar.
 - Fechas siempre `AAAA-MM-DD`.
 - Ritmos en `min:seg /km`, con el mismo formato que el resto del plan.
 - Si el día tiene carrera, `t:"r"` y la distancia en `km`.

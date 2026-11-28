@@ -4,8 +4,8 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| B1 | Que build_dashboard.py lea de Supabase también los datos de Garmin, en lugar de data/ | Alcance de la spec | media | pendiente |
-| B2 | Pasar la copia a Supabase (paso 1b de actualizar-dashboard) a un script, para que también la hagan los lanzadores | Revisión de la skill | media | pendiente |
+| B1 | Que build_dashboard.py lea de Supabase también los datos de Garmin, en lugar de data/ | Alcance de la spec | media | hecho (spec 0041, T4) |
+| B2 | Pasar la copia a Supabase (paso 1b de actualizar-dashboard) a un script, para que también la hagan los lanzadores | Revisión de la skill | media | descartado |
 | B3 | Cerrar la spec 0037 como sustituida y recoger lo que quede de ella | Registro de la spec | baja | pendiente |
 
 ## Estados
@@ -29,3 +29,5 @@ Obligatoria antes de cerrar la spec.
 ## Reglas
 
 - Si algo aparece durante la implementación y es necesario para el objetivo, **no va aquí**: se añade a la spec y se pide aprobación.
+
+- 2026-11-28: B2 descartado por la spec 0041: la sincronización guarda directamente en Supabase, así que no hay copia que hacer desde los lanzadores.

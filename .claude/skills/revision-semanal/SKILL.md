@@ -12,14 +12,14 @@ description: Hace el informe de la semana: km frente al plan, sesiones cumplidas
 
 ## Fuentes de datos
 
-Todo sale de los ficheros locales. No hace falta llamar a Garmin salvo que los datos estén desfasados (ver el skill `actualizar-dashboard`).
+Todo sale de Supabase (`datos_bd.leer_todo()` devuelve actividades y datos diarios) o del dashboard ya generado. No hace falta llamar a Garmin salvo que los datos estén desfasados (ver el skill `actualizar-dashboard`).
 
 | Dato | Dónde |
 |---|---|
 | Semana del plan (km, tirada larga, sesión clave) | `plan_bd.py ver semanas` |
 | Sesiones planificadas por día | Semana tipo de `dayPlan()` en `build_dashboard.py` más las sesiones por fecha (`plan_bd.py ver dias`). Lo más fiable es `dayPlan()` en el navegador, que ya las combina |
-| Actividades reales | `data/activities/*.json` (campos `startTimeLocal`, `distance`, `duration`, `averageHR`, `aerobicTrainingEffect`) |
-| Sueño, VFC, Body Battery, FC en reposo | `data/sleep/`, `data/hrv/`, `data/stats/`. Ya combinados por día en `PL.health` del dashboard (objetos con `sueno_h`, `sueno_pts`, `vfc`, `vfc_estado`, `fc_reposo`, `bb_despertar`…; ver `ARQUITECTURA.md` §4.1) |
+| Actividades reales | `datos_bd.leer_todo()["actividades"]` (campos `startTimeLocal`, `distance`, `duration`, `averageHR`, `aerobicTrainingEffect`) |
+| Sueño, VFC, Body Battery, FC en reposo | Ya combinados por día en `PL.health` del dashboard (objetos con `sueno_h`, `sueno_pts`, `vfc`, `vfc_estado`, `fc_reposo`, `bb_despertar`…; ver `ARQUITECTURA.md` §4.1); en crudo, `leer_todo()["diario"]` |
 
 El cálculo de la Agenda (`agVerdict`) ya compara plan y realidad día a día: úsalo como referencia para la lógica, pero no lo copies a mano si hay una forma más sencilla de sacar los datos.
 
@@ -46,4 +46,4 @@ El cálculo de la Agenda (`agVerdict`) ya compara plan y realidad día a día: �
 ## No hacer
 
 - No escribas en Garmin.
-- No cambies `data/` ni los tokens.
+- No cambies los datos de Supabase ni los tokens.

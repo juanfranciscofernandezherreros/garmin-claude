@@ -30,7 +30,7 @@ import com.misentrenamientos.nativa.datos.Recuperacion
 
 /** Hoy: las mismas tarjetas y en el mismo orden que renderHoy() del dashboard (spec 0034). */
 @Composable
-fun HoyPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit) {
+fun HoyPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit, abrirActividad: (Long) -> Unit) {
     val hoy = d.hoyLocal
     val r = d.salud?.recuperacion
     val p = d.salud?.pasos
@@ -39,7 +39,7 @@ fun HoyPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit) {
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { SesionHoy(d, hoy, abrir) }
+        item { SesionHoy(d, hoy, abrir, abrirActividad) }
         if (r != null) item { Valoracion(r) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -54,10 +54,13 @@ fun HoyPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit) {
 }
 
 @Composable
-private fun SesionHoy(d: Datos, hoy: String, abrir: (String) -> Unit) {
-    val dia = d.dia(hoy)
+private fun SesionHoy(d: Datos, hoy: String, abrir: (String) -> Unit, abrirActividad: (Long) -> Unit) {
+    // Como tarjetaHoy() de ui/plan.js (spec 0043): con lo de hoy hecho, se enseña mañana
+    val deHoy = d.dia(hoy)
+    val manana = if (deHoy?.hecho == true) d.dia(java.time.LocalDate.parse(hoy).plusDays(1).toString()) else null
+    val dia = manana ?: deHoy
     Tarjeta(borde = dia?.colorUi ?: MaterialTheme.colorScheme.outline) {
-        Etiqueta("Hoy · ${fechaCorta(hoy)}")
+        Etiqueta("${if (manana != null) "Mañana" else "Hoy"} · ${fechaCorta(dia?.fecha ?: hoy)}")
         if (dia == null) {
             Text("Fuera del plan", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             return@Tarjeta
@@ -69,7 +72,15 @@ private fun SesionHoy(d: Datos, hoy: String, abrir: (String) -> Unit) {
                 Secundario((if (dia.km > 0) "${num(dia.km)} km · " else "") + "${dia.comida?.kcal ?: ""} kcal")
             }
         }
-        Button(onClick = { abrir(hoy) }) { Text("Ver sesión") }
+        Button(onClick = { abrir(dia.fecha) }) { Text("Ver sesión") }
+        if (manana != null) {
+            // Todas las actividades de hoy en orden de realización
+            Secundario("✓ Hoy hecho:")
+            d.hechasDe(hoy).sortedBy { it.hora }.forEach { h ->
+                androidx.compose.material3.TextButton(onClick = { abrirActividad(h.id) }) { Text(h.texto) }
+            }
+            androidx.compose.material3.TextButton(onClick = { abrir(hoy) }) { Text("Ver el plan de hoy") }
+        }
     }
 }
 

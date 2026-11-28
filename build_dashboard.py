@@ -397,7 +397,7 @@ function line(el,xs,sers,{h=150,xfmt=v=>v,invert=false,W=640,dots=false}={}){
 /* ---------- RESUMEN ---------- */
 /* ---------- portada: hoy, próxima carrera, semana ---------- */
 function hero(ver=''){
- const today=iso(new Date()),M=dayPlan(),p=M[today];
+ const today=iso(new Date()),M=dayPlan(),T0=tarjetaHoy(today,M),dia=T0.fecha,p=M[dia];
  const nx=PL.races.find(r=>r.fecha>=today);
  const d0=new Date(today+'T00:00');d0.setDate(d0.getDate()-((d0.getDay()+6)%7));
  let pk=0,ak=0;for(let i=0;i<7;i++){const x=new Date(d0);x.setDate(x.getDate()+i);const k=iso(x);pk+=(M[k]&&M[k].km)||0;
@@ -405,7 +405,7 @@ function hero(ver=''){
  const days=nx?Math.round((new Date(nx.fecha+'T00:00')-new Date(today+'T00:00'))/864e5):0;
  const last=D[0];
  return `<div class="hero">`+
-  `<div class="card h-hoy" style="border-left:4px solid ${p?COL[p.t]:'var(--bd)'}"><h2>Hoy · ${fD(today+' 00:00')}</h2>${p?`<div class="row"><div class="ic" style="background:${COL[p.t]}22">${ICO[p.t]||'😴'}</div><div><div class="big">${p.label}</div><div class="sm">${p.km?p.km+' km · ':''}${(nutDay(today,p)||{}).kcal||''} kcal</div></div></div><button class="btn" onclick="openSession('${today}')">Ver sesión</button>`:'<div class="big">Fuera del plan</div>'}</div>`+ver+
+  `<div class="card h-hoy" style="border-left:4px solid ${p?COL[p.t]:'var(--bd)'}"><h2>${T0.hecho?'Mañana':'Hoy'} · ${fD(dia+' 00:00')}</h2>${p?`<div class="row"><div class="ic" style="background:${COL[p.t]}22">${ICO[p.t]||'😴'}</div><div><div class="big">${p.label}</div><div class="sm">${p.km?p.km+' km · ':''}${(nutDay(dia,p)||{}).kcal||''} kcal</div></div></div><button class="btn" onclick="openSession('${dia}')">Ver sesión</button>`:'<div class="big">Fuera del plan</div>'}${T0.hecho?`<div class="sm">✓ Hoy hecho:${hechasDelDia(today).map(r=>`<div style="margin-top:4px"><a href="#" style="color:var(--ac)" onclick="openAct(${r.activityId});return false">${escN(textoHecha(r))}</a></div>`).join('')}<div style="margin-top:8px"><a href="#" style="color:var(--mut)" onclick="openSession('${today}');return false">Ver el plan de hoy</a></div></div>`:''}</div>`+ver+
   `<div class="card h-car"><h2>Próxima carrera</h2>${nx?`<div class="big">${nx.nombre}</div><div class="sm">${nx.distancia} · ${fD(nx.fecha+' 00:00')}${nx.provisional?' · fecha provisional':''}</div><div class="dias">${days===0?'¡Hoy!':days+' días'}</div>`:'<div class="sm">Sin carreras próximas</div>'}</div>`+
   `<div class="card h-sem"><h2>Esta semana</h2><div class="big">${fN(ak,1)} <span class="sm">de ${Math.round(pk)} km</span></div><div class="bar"><i style="width:${pk?Math.min(100,ak/pk*100):0}%"></i></div><div class="sm" style="margin-top:auto">Última actividad: <a href="#" style="color:var(--ac)" onclick="openAct(${last.activityId});return false">${last.activityName||ti(last.type)[0]}</a> · ${fD(last.startTimeLocal)}</div></div>`+
  `</div>`}

@@ -313,3 +313,10 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0042 | CA8 | Las cuatro anotaciones del 24 al 27, una sola vez. | Cumple | 4 copiadas; al repetir la copia, 0; total 4 |
 | 0042 | CA9 | Móvil sin scroll horizontal y comprobaciones OK. | Cumple | 375 px sin scroll horizontal ni errores de consola; specs, reglas, docs, dashboard, navegador, apk y android OK (aviso: 1 tarjeta pendiente en la nativa, B3) |
 | 0042 | CA-cierre | Backlog revisado. | Cumple | B1, B2 y B3 pendientes |
+| 0043 | CA1 | Sin la actividad de hoy, la tarjeta muestra la sesión de hoy. | Cumple | En el navegador, quitando las actividades de hoy: «Hoy» y sin «Hoy hecho» |
+| 0043 | CA2 | Con lo de hoy hecho, muestra la sesión de mañana. | Cumple | Con los datos reales: «Mañana · 29 nov» y Descanso |
+| 0043 | CA3 | Se listan todas las actividades de hoy en orden, cada una abre su ficha y queda el enlace al plan de hoy. | Cumple | Con una segunda actividad de prueba salen las dos en orden; el enlace abre la ficha; un nombre con HTML se ve como texto |
+| 0043 | CA4 | En descanso o libre no cambia. | Cumple | tarjetaHoy() en un día de descanso devuelve hoy |
+| 0043 | CA5 | La app nativa aplica la misma regla. | Cumple | Mismo código en HoyPantalla.kt, formato de datos 9; compila y comprobar.py android OK. Sin probar en un móvil |
+| 0043 | CA6 | Sin errores de consola ni scroll horizontal en móvil. | Cumple | 375 px sin scroll horizontal ni errores; dashboard y navegador OK |
+| 0043 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |

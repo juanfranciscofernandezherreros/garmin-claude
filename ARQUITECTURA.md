@@ -111,7 +111,8 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 
 | Fichero | Función |
 |---|---|
-| `build_dashboard.py` | Generador. Lee de Supabase los datos (`datos_bd.leer_todo()`) y el plan (`plan_bd.leer()`), construye los datos, llama a `coach.py` y escribe `dashboard.html`. Contiene la semana tipo del plan y todo el HTML/CSS/JS de la página. |
+| `build_dashboard.py` | Plantilla y generación (spec 0049): `pagina(datos)` devuelve el HTML completo; al ejecutarlo escribe `dashboard.html`, `apk/www/index.html` y los datos de la app nativa, y lanza las comprobaciones. Los datos salen de `datos_dashboard.py`. |
+| `datos_dashboard.py` | `construir()`: lee Supabase (`datos_bd.leer_todo()` y `plan_bd.leer()`), valida el plan, construye `rows`, `DET` y `PL`, llama a `coach.py` y devuelve `{D, X, PL, leido}`. Los errores se lanzan como `ErrorDatos`. |
 | `plan_bd.py` | **El plan de entrenamiento** en Supabase (spec 0040, ver §6): `leer()` (sin copia local: necesita conexión), `poner()` y `borrar()` (validan el plan entero antes de escribir) y la forma del plan (`SECCIONES`, `TEXTOS`). CLI: `ver`, `poner`, `borrar`. |
 | `db/esquema_supabase.sql` | Esquema `garmin` de Supabase: copia de las tablas de Garmin, `plan`, `plan_historial` y su disparador. RLS sin políticas. |
 | `coach.py` | Motor del **Resumen**: calcula veredicto, mensajes, KPI, volumen semanal y acciones. Devuelve solo datos ya redactados. |
@@ -135,7 +136,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | Fichero | Descripción |
 |---|---|
 | `datos_bd.py` | **Los datos de Garmin** en Supabase (spec 0041): `BD` (escritura *upsert*; rehace la conexión si se cae), `leer_todo()` (una foto de todas las tablas para el generador) y los pesajes a mano (`peso`, `quitar-peso`, `pesos`). Driver `pg8000`, Python puro. |
-| `notas_local.py` | Programa del ordenador (spec 0042): en `127.0.0.1:5182` sirve solo `dashboard.html` y `api/notas` (GET, POST, PATCH, DELETE) sobre `garmin.notas`. Comprueba `Host` y `Origin` y exige la cabecera `X-Notas`. |
+| `notas_local.py` | Programa del ordenador (specs 0042 y 0049): en `127.0.0.1:5182` sirve el dashboard **calculado en ese momento** (`/`), `api/datos` (los mismos datos en JSON) y `api/notas` (GET, POST, PATCH, DELETE) sobre `garmin.notas`. Guarda el último cálculo en memoria y solo lo repite si cambia la huella de las tablas (filas y última modificación) o el día; `?fresco=1` lo fuerza. Si Supabase no responde, devuelve una página de error. Comprueba `Host` y `Origin` y exige `X-Notas` en las API. |
 | `Abrir dashboard.bat` | Arranca `notas_local.py --abrir`. |
 | `ui/notas.js` | `agruparNotas()`: orden de la agenda de notas, sin DOM. |
 | `ui/NotasPantalla.kt` | Pestaña Notas de la app nativa: explica que las notas se usan en el ordenador. |
@@ -232,7 +233,9 @@ En todas las pestañas y en la app nativa son el total semanal del plan (`semana
 
 ---
 
-## 4. Generación del dashboard (`build_dashboard.py`)
+## 4. Generación del dashboard (`datos_dashboard.py` y `build_dashboard.py`)
+
+Desde la spec 0049, el cálculo está en `datos_dashboard.construir()` y la página en `build_dashboard.pagina()`. Hay dos formas de usarlas: `notas_local.py` las llama al abrir la página, para verla al día sin generar nada, y `build_dashboard.py` escribe el HTML estático, la APK y los datos de la app nativa. Los pasos de abajo son los de `construir()`.
 
 El script sigue este orden:
 
@@ -274,7 +277,7 @@ El script sigue este orden:
 |---|---|
 | `PL.health` | `fecha` · `sueno_h` (horas) · `sueno_pts` (puntuación) · `profundo_h` · `rem_h` · `vfc` (noche, ms) · `vfc_7d` · `vfc_estado` (`BALANCED`, `UNBALANCED`, `LOW`, `POOR`) · `vfc_baja` / `vfc_alta` (tu rango) · `fc_reposo` · `bb_despertar` · `bb_max` · `bb_min` · `estres` (medio) |
 | `PL.stats` | `fecha` · `pasos` · `objetivo` · `kcal` (totales) · `kcal_activas` |
-| `PL.weeks` | `n` nº de semana · `lunes` · `fase` · `km` · `larga` tirada larga en km · `clave` sesión clave · `cuestas` cuestas/fuerza · `carrera` (spec 0014) |
+| `PL.weeks` | `n` nº de semana · `lunes` · `fase` · `km` · `larga` tirada larga en km · `clave` sesión clave · `cuestas` cuestas/fuerza · `carrera` (spec 0014) · `calidad`, opcional: km de la sesión del miércoles (spec 0048) |
 | `PL.races` | `fecha` · `nombre` · `distancia` (texto, p. ej. `"10,5K"`) · `provisional` (1/0) (spec 0014) |
 | `PL.lt` | `fecha` · `velocidad` (m/s) · `fc` · `potencia` (W) (spec 0015) |
 | `PL.vo2` | `fecha` · `valor` (spec 0015) |
@@ -367,9 +370,9 @@ Los **datos** del plan están en Supabase, proyecto `garmin-claude`, tabla `garm
 
 | Día | Sesión |
 |---|---|
-| Lunes | Funcional (clase completa, tren superior o descanso según la semana) |
+| Lunes | Funcional suave (spec 0048), tren superior o descanso según la semana |
 | Martes | Rodaje fácil + rectas |
-| Miércoles | Sesión de calidad (la de `semana.clave`). Desde diciembre, la publica el club. Lleva los km que quedan para llegar al total (spec 0047). |
+| Miércoles | Sesión de calidad del plan (la de `semana.clave` y su `detalle`), con los km de `semana.calidad` (spec 0048). Si va al club, su sesión se apunta en `dias`. |
 | Jueves | Funcional de fuerza (A/B) o descanso |
 | Viernes | De la semana 6 a la 18 sin carrera, rodaje corto (Pilates opcional); el resto, Pilates |
 | Sábado | Tirada larga si la semana la tiene (si no, cycling/DIF o descanso); activación si el domingo hay carrera |

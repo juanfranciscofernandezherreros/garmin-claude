@@ -52,7 +52,7 @@ Todo se ejecuta a mano, cuando el usuario lo pide. No hay nada programado que de
 - `plan_bd.py`: lee y guarda el plan de entrenamiento, que vive en Supabase (`garmin.plan`). Un cambio de plan se hace con él, no en el código. Necesita `SUPABASE_DB_URL` en `.env`.
 - `datos_bd.py`: lee y guarda en Supabase los datos de Garmin y los pesajes a mano.
 - `notas_local.py` y `Abrir dashboard.bat`: abren el dashboard en el ordenador y guardan las notas de la pestaña Notas.
-- `build_dashboard.py`: genera el HTML. Contiene la semana tipo y toda la interfaz.
+- `build_dashboard.py`: plantilla del HTML y generación de la copia estática y de las apps. Contiene toda la interfaz; los datos los calcula `datos_dashboard.py`, que también usa `notas_local.py` para servir el dashboard al día.
 - `coach.py`: textos y reglas del Resumen. Cambiar un umbral aquí cambia lo que dice el entrenador.
 - `ui/mobile.js` y `ui/mobile.css`: se incrustan en el HTML en cada generación.
 - `run_sync.bat`: ya no está programado. Se conserva sin ventana ni pausas.

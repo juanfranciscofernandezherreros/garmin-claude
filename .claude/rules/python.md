@@ -3,6 +3,7 @@ paths:
   - "backfill_stats.py"
   - "build_dashboard.py"
   - "datos_bd.py"
+  - "datos_dashboard.py"
   - "coach.py"
   - "comprobar.py"
   - "garmin_details.py"

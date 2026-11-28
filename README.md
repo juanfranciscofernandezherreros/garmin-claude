@@ -19,17 +19,15 @@ Funciona en escritorio y en móvil, con barra de navegación inferior y tema cla
 
 **Cada día, una sola cosa: doble clic en `Actualizar dashboard.bat`** (o pídeselo a Claude con `/dashboard-al-dia`, que además trae el código y no compila las apps). Necesitas internet. No hace falta Docker.
 
-Nada se actualiza solo: los datos se ponen al día cuando ejecutas ese fichero.
-
 Hace esto, en orden:
 
 1. Descarga de Garmin lo que falte desde la última vez y lo guarda en Supabase.
 2. Descarga el detalle de las actividades nuevas.
-3. Genera el dashboard con tus datos, tu plan y tus entrenamientos de hoy.
+3. Genera una copia del dashboard y comprueba que se ve bien.
 4. Compila la app de Android y la app nativa. Si tienes el móvil conectado por USB con la depuración activada, las instala. Si falta algo para compilarlas, avisa y sigue.
 5. Abre el dashboard en el navegador, junto con una ventana negra.
 
-**No cierres esa ventana negra mientras uses el dashboard:** es la que permite ver y guardar las notas. Cuando termines, ciérrala.
+**Mientras esa ventana negra esté abierta, el dashboard se lee de Supabase cada vez que recargas la página** (`http://127.0.0.1:5182`). Un cambio del plan, una nota o un pesaje se ven con solo recargar, sin generar nada; los datos nuevos de Garmin sí necesitan sincronizar. Al pie hay un enlace «Volver a leer» por si quieres forzarlo. Cuando termines, cierra la ventana.
 
 ### Qué usar en cada caso
 
@@ -38,16 +36,16 @@ Hace esto, en orden:
 | Ver mis datos de hoy (por ejemplo, después de entrenar) | Primero sincroniza el reloj con Garmin Connect y después doble clic en `Actualizar dashboard.bat`. |
 | Solo abrir el dashboard, sin descargar nada | Doble clic en `Abrir dashboard.bat`. |
 | Apuntar una nota | Ábrelo como arriba y usa la pestaña **Notas**. |
-| Cambiar el plan | Díselo a Claude y después ejecuta `Actualizar dashboard.bat`. |
+| Cambiar el plan | Díselo a Claude y recarga el dashboard. Para llevarlo a las apps, ejecuta `Actualizar dashboard.bat`. |
 | Apuntar un pesaje a mano | `.\.venv\Scripts\python.exe datos_bd.py peso AAAA-MM-DD KG` y después `Actualizar dashboard.bat`. |
 
-Abre siempre el dashboard con uno de esos dos ficheros. Si abres `dashboard.html` directamente, verás los datos de la última vez que se generó y la pestaña Notas no funcionará.
+Abre siempre el dashboard con uno de esos dos ficheros. Si abres `dashboard.html` directamente, verás la copia de la última vez que se generó y la pestaña Notas no funcionará. Las apps del móvil también llevan esa copia.
 
 ### Tener al día el programa
 
 Esto es distinto de los datos: sirve para traer los cambios del programa que se hayan subido a `main`. `Actualizar dashboard.bat` **no** lo hace.
 
-1. Cierra la ventana negra del dashboard, si está abierta.
+1. Cierra la ventana negra del dashboard, si está abierta: el programa nuevo se carga al volver a abrirla.
 2. En PowerShell:
 
    ```powershell
@@ -133,7 +131,8 @@ El detalle de cada fallo queda en `sync.log`.
 | `comprobar.py` | Comprobación automática del formato del plan, del dashboard (también en un navegador sin ventana) y de las specs. |
 | `comprobar_navegador.js` | Lo usa `comprobar.py navegador` para pulsar cada pestaña en Edge o Chrome sin ventana. |
 | `scripts/entrenamientos/` | Scripts de referencia para crear entrenamientos en Garmin y enviarlos al reloj. |
-| `notas_local.py`, `Abrir dashboard.bat` | Abren el dashboard en el ordenador y guardan las notas. |
+| `notas_local.py`, `Abrir dashboard.bat` | Abren el dashboard en el ordenador, al día con Supabase, y guardan las notas. |
+| `datos_dashboard.py` | Calcula los datos del dashboard desde Supabase. |
 | `datos_bd.py` | Guarda y lee en Supabase los datos de Garmin y los pesajes a mano. |
 | `.env.example`, `db/esquema_supabase.sql` | Ejemplo de la cadena de conexión y tablas de Supabase. |
 | `android/` | App nativa en Kotlin (Compose) con Hoy, Agenda y Plan; `android/compilar.ps1` la compila e instala. |

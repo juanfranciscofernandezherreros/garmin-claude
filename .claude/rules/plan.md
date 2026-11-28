@@ -11,7 +11,7 @@ Los **datos** del plan viven en Supabase, tabla `garmin.plan` (spec 0040), y se 
 | Sección del plan | Qué es | Formato |
 |---|---|---|
 | `carreras` | Carreras del plan | `{"fecha": "AAAA-MM-DD", "nombre", "distancia", "provisional": 1/0}` |
-| `semanas` | Una por semana | `{"n", "lunes", "fase", "km", "larga" (tirada larga, km), "clave" (sesión clave), "cuestas" (cuestas/fuerza), "carrera"}` |
+| `semanas` | Una por semana | `{"n", "lunes", "fase", "km", "larga" (tirada larga, km), "clave" (sesión clave), "cuestas" (cuestas/fuerza), "carrera", "calidad"? (km de la sesión del miércoles, spec 0048)}` |
 | `detalle` | Pasos de la sesión de calidad de cada semana | `"nº": [[paso, texto], ...]` |
 | `dias` | Sesión concreta de una fecha; sustituye a la de la semana tipo | `"AAAA-MM-DD": {nota?, t, label, km, w, st?, fv?}` |
 | `textos` | Lo que dice cada sesión (spec 0013): rutinas de fuerza y gimnasio, estrategia de cada carrera, km a km de Zara y bloques fijos de la ficha «Qué hacer». También las tarjetas fijas de la pestaña Plan (spec 0018): `ritmos`, `ritmos_nota` y `claves` | `fuerza_casa`/`gimnasio.A·B·L`: `[[ejercicio, series], …]` · `carreras`: `{nombre: [[título, texto], …]}` · `zara_km`: `[[ritmo, acumulado, tramo], …]` · `sesiones`: `{nombre: [[título, texto], …]}` |

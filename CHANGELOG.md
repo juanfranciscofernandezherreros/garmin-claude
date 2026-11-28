@@ -15,6 +15,20 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — El dashboard se lee de Supabase al abrirlo (spec 0049)
+- **Qué:** `datos_dashboard.py` calcula los datos; `notas_local.py` sirve la página con los datos del momento (y `api/datos`), recalculando solo si algo cambió; `build_dashboard.py` queda para la copia estática, las apps y las comprobaciones.
+- **Por qué:** lo pediste: con todo en Supabase no debería hacer falta regenerar para ver un cambio.
+- **Ficheros:** `datos_dashboard.py`, `build_dashboard.py`, `notas_local.py`, `docs/generar.py`, reglas, skill, README, ARQUITECTURA, CLAUDE.md e ingeniería inversa.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
+## 2026-11-28 — Plan rehecho tras el análisis (spec 0048)
+- **Qué:** objetivo único de 2:10 con ritmos coherentes; los miércoles muestran la sesión del plan con sus km; pico de 42 km con 4 días de carrera; lunes de funcional suave para no pasar de 3 días exigentes; textos de la pestaña Plan al día.
+- **Por qué:** el análisis encontró objetivos y ritmos contradictorios, series ocultas y demasiada carga.
+- **Ficheros:** `ui/plan.js`, `build_dashboard.py`, `comprobar.py`, regla `plan.md`, ARQUITECTURA e ingeniería inversa; plan en Supabase.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
 ## 2026-11-28 — Reparto de los km de la semana entre los días (spec 0047)
 - **Qué:** el miércoles recibe los km restantes, hay un cuarto rodaje el viernes de la semana 6 a la 18 y la tirada no se sustituye por bici. Ajustada la semana del 30/11.
 - **Por qué:** los días no sumaban el total semanal.

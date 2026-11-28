@@ -28,7 +28,7 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 
 ## Cambios
 
-- Verifica en el navegador, en escritorio y en móvil, antes de dar algo por hecho. Usa el skill `verificar-dashboard`.
+- Verifica en el navegador, en escritorio y en móvil, antes de dar algo por hecho: consola sin errores, pestañas con contenido y, a 375 px, sin scroll horizontal.
 - Documenta el cambio en `ARQUITECTURA.md` **en la misma sesión**. Cada fichero, función, pestaña o tarea nueva debe aparecer allí. Si el cambio afecta a la arquitectura (ficheros, flujo de datos, `PL`, pestañas, comprobaciones, skills o reglas), actualiza también sus fuentes en `docs/fuente/` y regenera con `python docs/generar.py` (nunca edites `docs/ingenieria-inversa.html` a mano).
 - Si cambia el flujo de uso, actualiza también el README.
 - Todo cambio sigue el proceso SDD de la regla `sdd.md`.
@@ -42,22 +42,10 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 
 ## Rutina manual
 
-Todo se ejecuta a mano, cuando el usuario lo pide. No hay nada programado que dependa de Claude. Esta tabla dice qué skill encaja en cada momento y qué va después, para que no haya pasos sueltos:
+Todo se ejecuta a mano, cuando el usuario lo pide. No hay nada programado que dependa de Claude. Hay **un solo skill**, `dashboard-al-dia`: trae el código, sincroniza Garmin, regenera, comprueba y abre el dashboard.
 
-| Momento | Skill | Después |
-|---|---|---|
-| Quiere ver sus datos de hoy o de ayer | `actualizar-dashboard` | `verificar-dashboard` si hubo cambios de interfaz |
-| Falla la sincronización o hay días sin datos | `arreglar-sincronizacion` | `actualizar-dashboard` (solo generación) |
-| Dice qué sesión hace o va a hacer | `cambiar-plan` | `actualizar-dashboard` (solo generación, que también exporta los datos de las dos apps), `verificar-dashboard` |
-| Quiere balance de la semana (normalmente el lunes) | `revision-semanal` | `cambiar-plan` si decide ajustar la semana |
-| Quiere enviar un entrenamiento al reloj | `crear-entrenamiento-garmin` | `cambiar-plan` para que el dashboard lo muestre |
-| Quiere un Resumen más exigente o más suave | `ajustar-resumen` | `actualizar-dashboard` (solo generación), `verificar-dashboard` |
-| Ha cambiado código, plan o interfaz | `documentar-cambios` | — siempre al final |
-
-Reglas de la rutina:
-- Un skill no empieza otro sin decírselo al usuario. Si el paso siguiente es de otro skill, pregunta antes de seguir.
-- Si el usuario pide solo ver el dashboard, no sincronices con Garmin: usa solo la generación.
-- Cualquier cambio que afecte a la ejecución (script, `.bat`) termina con `documentar-cambios`.
+- Si el usuario pide solo ver o regenerar el dashboard, no sincronices con Garmin.
+- Para el resto de tareas se siguen las reglas: el plan, `plan.md`; el proceso de cambios, `sdd.md`; el Resumen, `resumen.md`; escrituras en Garmin, `python.md` y `scripts/entrenamientos/README.md`.
 
 ## Ficheros clave
 

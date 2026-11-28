@@ -12,6 +12,6 @@ Todo cambio del proyecto (código, plan, interfaz, documentación o configuraci�
 
 No hay backlog global: cada spec tiene el suyo.
 
-Las únicas excepciones al proceso son las erratas de una línea y los cambios de plan dictados en el chat (cubiertos por `cambiar-plan`). Aun así se registran con «sin spec».
+Las únicas excepciones al proceso son las erratas de una línea y los cambios de plan dictados en el chat (ver `plan.md`). Aun así se registran con «sin spec».
 
-El skill `cambio-sdd` lleva el proceso paso a paso.
+

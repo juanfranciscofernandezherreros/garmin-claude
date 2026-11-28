@@ -329,3 +329,8 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0045 | CA3 | Esta semana queda en 20 km con tirada de 12. | Cumple | Guardado con plan_bd.py, validado; el valor anterior queda en el historial |
 | 0045 | CA4 | Sin errores ni scroll horizontal en móvil. | Cumple | 375 px sin scroll horizontal en Hoy y Agenda; consola sin errores; dashboard y navegador OK |
 | 0045 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |
+| 0046 | CA1 | Solo queda un skill en el proyecto. | Cumple | `.claude/skills/` contiene solo dashboard-al-dia; las nueve anteriores borradas (siguen en el historial de git) |
+| 0046 | CA2 | El skill deja el dashboard al día y abierto, sin compilar apps. | Cumple | Pasos 2 y 3 ejecutados en la carpeta principal; el paso 1 (git pull) y el 4 (abrir) no se han ejecutado desde esta sesión |
+| 0046 | CA3 | No quedan referencias a las skills borradas en reglas ni documentación viva. | Cumple | Búsqueda sin resultados fuera de specs y registros históricos |
+| 0046 | CA4 | Las comprobaciones pasan. | Cumple | specs, reglas y docs OK |
+| 0046 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |

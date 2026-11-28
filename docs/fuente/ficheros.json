@@ -31,7 +31,7 @@
  },
  "CLAUDE.md": {
   "grupo": "Claude",
-  "que": "Instrucciones para Claude: idioma, tabla de reglas, rutina manual de skills, ficheros clave y lo que no tocar.",
+  "que": "Instrucciones para Claude: idioma, tabla de reglas, rutina manual, ficheros clave y lo que no tocar.",
   "cuando": "Lo lee Claude en cada sesión"
  },
  "README.md": {
@@ -297,7 +297,7 @@
  "docs/generar.py": {
   "grupo": "Documentación",
   "que": "Genera este documento desde el repositorio (spec 0024). Determinista: `comprobar.py docs` lo vuelve a generar y lo compara; si no coincide, la spec no se puede cerrar. Desde la spec 0036 incluye el histórico de git (`historico_git()`, hasta la referencia de `ref_historico()`) y reconoce «specs NNNN y NNNN» (`specs_citadas()`).",
-  "cuando": "Al cerrar cada spec (lo hace el skill `cambio-sdd`)"
+  "cuando": "Al cerrar cada spec"
  },
  "docs/ingenieria-inversa.html": {
   "grupo": "Documentación",
@@ -452,7 +452,7 @@
  "plan_bd.py": {
   "grupo": "Plan",
   "que": "El plan de entrenamiento en Supabase: lee (con copia local sin conexión) y guarda validando antes.",
-  "cuando": "Al generar y con el skill `cambiar-plan`"
+  "cuando": "Al generar y al cambiar el plan"
  },
  "db/esquema_supabase.sql": {
   "grupo": "Base de datos",

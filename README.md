@@ -17,7 +17,7 @@ Funciona en escritorio y en móvil, con barra de navegación inferior y tema cla
 
 ## Cómo arrancarlo y tenerlo al día
 
-**Cada día, una sola cosa: doble clic en `Actualizar dashboard.bat`.** Necesitas internet. No hace falta Docker.
+**Cada día, una sola cosa: doble clic en `Actualizar dashboard.bat`** (o pídeselo a Claude con `/dashboard-al-dia`, que además trae el código y no compila las apps). Necesitas internet. No hace falta Docker.
 
 Nada se actualiza solo: los datos se ponen al día cuando ejecutas ese fichero.
 
@@ -38,7 +38,7 @@ Hace esto, en orden:
 | Ver mis datos de hoy (por ejemplo, después de entrenar) | Primero sincroniza el reloj con Garmin Connect y después doble clic en `Actualizar dashboard.bat`. |
 | Solo abrir el dashboard, sin descargar nada | Doble clic en `Abrir dashboard.bat`. |
 | Apuntar una nota | Ábrelo como arriba y usa la pestaña **Notas**. |
-| Cambiar el plan | Díselo a Claude (skill `cambiar-plan`) y después ejecuta `Actualizar dashboard.bat`. |
+| Cambiar el plan | Díselo a Claude y después ejecuta `Actualizar dashboard.bat`. |
 | Apuntar un pesaje a mano | `.\.venv\Scripts\python.exe datos_bd.py peso AAAA-MM-DD KG` y después `Actualizar dashboard.bat`. |
 
 Abre siempre el dashboard con uno de esos dos ficheros. Si abres `dashboard.html` directamente, verás los datos de la última vez que se generó y la pestaña Notas no funcionará.

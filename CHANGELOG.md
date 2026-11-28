@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — Un solo skill: dashboard-al-dia (spec 0046)
+- **Qué:** nuevo skill que trae el código, sincroniza Garmin, regenera, comprueba y abre el dashboard, sin compilar las apps. Se borran los nueve anteriores y sus referencias.
+- **Por qué:** lo pediste.
+- **Ficheros:** `.claude/skills/`, `.claude/rules/`, `CLAUDE.md`, README, ARQUITECTURA, `scripts/entrenamientos/README.md` e ingeniería inversa.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
 ## 2026-11-28 — Los mismos km previstos en todas las pestañas (spec 0045)
 - **Qué:** Hoy, Agenda, Plan y la app nativa usan el total semanal del plan, como el Resumen. La semana del 23 al 29 pasa a 20 km con tirada de 12.
 - **Por qué:** los km no coincidían entre pestañas.

@@ -11,5 +11,5 @@ paths:
 - Decimales con coma: usa `_n(x, d)` en lugar de `f"{x:.1f}"` (spec 0009).
 - Cada aviso tiene la forma `[icono, título, texto]` y entra en `good`, `watch` o `info`. Un aviso en `watch` cuenta para el veredicto.
 - Cualquier umbral nuevo o cambiado se documenta en `ARQUITECTURA.md` §5.3.
-- Antes de cerrar un cambio, regenera y comprueba que el veredicto y los avisos tienen sentido (skill `ajustar-resumen`).
+- Antes de cerrar un cambio, regenera y comprueba que el veredicto y los avisos tienen sentido.
 - No dejes textos en inglés en el Resumen.

@@ -369,10 +369,10 @@ Los **datos** del plan están en Supabase, proyecto `garmin-claude`, tabla `garm
 |---|---|
 | Lunes | Funcional (clase completa, tren superior o descanso según la semana) |
 | Martes | Rodaje fácil + rectas |
-| Miércoles | Sesión de calidad (la de `semana.clave`). Desde diciembre, la publica el club. |
+| Miércoles | Sesión de calidad (la de `semana.clave`). Desde diciembre, la publica el club. Lleva los km que quedan para llegar al total (spec 0047). |
 | Jueves | Funcional de fuerza (A/B) o descanso |
-| Viernes | Pilates |
-| Sábado | Tirada larga, o cycling/DIF si no hay larga |
+| Viernes | De la semana 6 a la 18 sin carrera, rodaje corto (Pilates opcional); el resto, Pilates |
+| Sábado | Tirada larga si la semana la tiene (si no, cycling/DIF o descanso); activación si el domingo hay carrera |
 | Domingo | Carrera si hay una, descanso o libre |
 
 Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `dias` (en el plan) (sin su `nota`). Van después para que sustituyan a la semana tipo. Son las que más cambian; hay que revisarlas al cambiar de semana.

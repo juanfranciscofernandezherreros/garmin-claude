@@ -334,3 +334,8 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0046 | CA3 | No quedan referencias a las skills borradas en reglas ni documentación viva. | Cumple | Búsqueda sin resultados fuera de specs y registros históricos |
 | 0046 | CA4 | Las comprobaciones pasan. | Cumple | specs, reglas y docs OK |
 | 0046 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |
+| 0047 | CA1 | De la semana del 30/11 a la de la media, los km de los días suman el total semanal. | Cumple | 18 semanas comprobadas con los datos generados; margen de 0,5 km en las semanas con carrera de distancia decimal |
+| 0047 | CA2 | Desde la semana del 21/12 hay 4 días de carrera. | Cumple | 4 salidas en todas las semanas del 21/12 a la media |
+| 0047 | CA3 | Una semana con tirada la conserva aunque antes tocara bici. | Cumple | Las semanas del 14/12 y del 11/01 tienen su tirada el sábado |
+| 0047 | CA4 | Las comprobaciones pasan y la app nativa compila. | Cumple | plan, dashboard, navegador y android OK; compila. Sin probar en un móvil |
+| 0047 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente; 0045/B1 hecho (spec 0047, T1) |

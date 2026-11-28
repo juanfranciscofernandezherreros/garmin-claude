@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — README sin la sección «Tener al día el programa» (sin spec)
+- **Qué:** se quita la sección y la fila de «Si algo falla» que la citaba pasa a decir que se vuelva a abrir el dashboard.
+- **Por qué:** lo pediste; ya la habías quitado en tu copia.
+- **Ficheros:** `README.md`, `CHANGELOG.md`.
+- **Verificación:** `comprobar.py specs` OK.
+- **Commit:** pendiente.
+
 ## 2026-11-28 — El dashboard se lee de Supabase al abrirlo (spec 0049)
 - **Qué:** `datos_dashboard.py` calcula los datos; `notas_local.py` sirve la página con los datos del momento (y `api/datos`), recalculando solo si algo cambió; `build_dashboard.py` queda para la copia estática, las apps y las comprobaciones.
 - **Por qué:** lo pediste: con todo en Supabase no debería hacer falta regenerar para ver un cambio.

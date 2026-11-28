@@ -41,21 +41,6 @@ Hace esto, en orden:
 
 Abre siempre el dashboard con uno de esos dos ficheros. Si abres `dashboard.html` directamente, verás la copia de la última vez que se generó y la pestaña Notas no funcionará. Las apps del móvil también llevan esa copia.
 
-### Tener al día el programa
-
-Esto es distinto de los datos: sirve para traer los cambios del programa que se hayan subido a `main`. `Actualizar dashboard.bat` **no** lo hace.
-
-1. Cierra la ventana negra del dashboard, si está abierta: el programa nuevo se carga al volver a abrirla.
-2. En PowerShell:
-
-   ```powershell
-   git -C C:\Develop\garmin-claude pull --ff-only
-   ```
-
-3. Doble clic en `Actualizar dashboard.bat`.
-
-Si `git pull` da un error, no lo fuerces: mira con `git -C C:\Develop\garmin-claude status` qué ficheros has cambiado y pide ayuda antes de descartarlos.
-
 ### Primera vez (o en otro ordenador)
 
 Necesitas Windows, Python 3.14 (o compatible), Git, una cuenta de Garmin Connect y el proyecto de Supabase. Para compilar las apps, además, Node, un JDK 17 o posterior y el SDK de Android. Los comandos se ejecutan dentro de la carpeta del proyecto.
@@ -99,7 +84,7 @@ Necesitas Windows, Python 3.14 (o compatible), Git, una cuenta de Garmin Connect
 | `No hay tokens` o error al entrar en Garmin | Ejecuta otra vez `garmin_login.py`. |
 | Falta la actividad de hoy | Sincroniza el reloj con Garmin Connect y vuelve a ejecutar `Actualizar dashboard.bat`. |
 | La pestaña Notas dice que no puede guardar | Abre el dashboard con `Abrir dashboard.bat` y deja su ventana abierta. |
-| El dashboard se ve como antes de un cambio del programa | Sigue los pasos de «Tener al día el programa». |
+| El dashboard se ve como antes de un cambio del programa | Cierra la ventana negra y vuelve a abrir el dashboard. |
 | `El puerto 5182 ya está en uso` | Normalmente el dashboard ya está abierto. Si acabas de actualizar el programa, cierra la ventana anterior y vuelve a abrirlo. |
 
 El detalle de cada fallo queda en `sync.log`.

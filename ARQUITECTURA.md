@@ -184,15 +184,7 @@ Flujo: `build_dashboard.py` → `exportar_app.js` (Node) → `datos.json` → `g
 | `docs/criterios.md` | Registro vivo: el veredicto y la prueba de cada criterio de cada spec cerrada (spec 0024). Cada spec nueva añade los suyos al cerrar. |
 | `docs/ingenieria-inversa.html` | Este documento en versión visual (spec 0022): un único HTML sin recursos externos, con tema claro/oscuro, índice, cinco diagramas (ciclo diario, flujo de datos, plan, comprobaciones y SDD), mapa de todos los ficheros de git y la **auditoría del SDD** (cada spec cruzada con su changelog, commit, documentación y una prueba en el código). Se genera con `python docs/generar.py` (spec 0024): no se edita a mano. Al cerrar cada spec se regenera, y `comprobar.py specs` falla si no coincide con el código. |
 | `CLAUDE.md` | Reglas del proyecto para Claude: idioma, privacidad, entorno, cómo cambiar el plan, documentación y lo que no tocar sin preguntar. |
-| `.claude/skills/actualizar-dashboard/` | Skill: sincronizar Garmin y regenerar `dashboard.html`. |
-| `.claude/skills/cambiar-plan/` | Skill: reflejar en el plan una sesión, semana o carrera. |
-| `.claude/skills/verificar-dashboard/` | Skill: comprobar en el navegador la consola, las pestañas y la vista móvil. |
-| `.claude/skills/documentar-cambios/` | Skill: actualizar `ARQUITECTURA.md` y el README tras un cambio. |
-| `.claude/skills/revision-semanal/` | Skill: informe de la semana (km frente al plan, sueño, recuperación y ajustes). |
-| `.claude/skills/arreglar-sincronizacion/` | Skill: diagnóstico y arreglo de la sincronización y de los lanzadores. |
-| `.claude/skills/crear-entrenamiento-garmin/` | Skill: crear y enviar un entrenamiento al reloj, con confirmación previa. |
-| `.claude/skills/ajustar-resumen/` | Skill: cambiar umbrales y textos de `coach.py` y comprobar su efecto. |
-| `.claude/skills/cambio-sdd/` | Skill: proceso SDD completo (spec, aprobación, implementación, verificación y registro). |
+| `.claude/skills/dashboard-al-dia/` | El único skill (spec 0046): trae el código, sincroniza Garmin, regenera, comprueba y abre el dashboard. |
 | `.claude/rules/` | Reglas por tema del proyecto: `privacidad.md` y `sdd.md` (siempre), `python.md` (los `.py` de la raíz por nombre y `scripts/**/*.py`), `plan.md` (`plan_bd.py`, `build_dashboard.py`), `interfaz.md` (`ui/**`, `build_dashboard.py`), `resumen.md` (`coach.py`), `lanzadores.md` (los dos `.bat` por nombre). Ver spec 0001. |
 | `specs/` | Una carpeta por cambio (`NNNN-nombre/`) con `spec.md` (SDD), `backlog.md` (con el estado de cada ítem) y `tareas.md` (con el ítem de backlog que resuelve cada tarea). No hay backlog global. Plantilla en `specs/_plantilla/` y proceso en `specs/README.md`. |
 | `CHANGELOG.md` | Registro de todos los cambios, con spec, ficheros, verificación y commit. |

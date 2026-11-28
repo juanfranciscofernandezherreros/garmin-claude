@@ -25,7 +25,7 @@ Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no 
 1. Cambio puntual: guarda la fecha en `dias` con `plan_bd.py poner`. Si ya existe, se actualiza.
 2. Cambio de semana: `semanas` y `detalle`.
 3. Añade en `st` los consejos del entrenador para esa sesión. `nota` es un comentario interno que no se muestra.
-4. Regenera con el skill `actualizar-dashboard` (solo generación). Antes de generar, `comprobar.py plan` valida el formato (spec 0010); con errores la generación se para y dice sección, entrada y motivo. Los tipos de día válidos son las claves de `COL` en `build_dashboard.py`; las variantes `fv` válidas están en `VARIANTES_FV` de `comprobar.py` (si añades una en el código, añádela también ahí).
+4. Mira antes lo que hay con `plan_bd.py ver dias AAAA-MM-DD`, guarda la entrada desde un fichero temporal fuera del proyecto (`plan_bd.py poner dias AAAA-MM-DD fichero.json`; claves: `semanas` su `n`, `carreras` «fecha nombre», `detalle` n.º de semana, `textos` la parte entera) y regenera con el skill `dashboard-al-dia` (solo generación). Anótalo en `CHANGELOG.md` como «sin spec». Antes de generar, `comprobar.py plan` valida el formato (spec 0010); con errores la generación se para y dice sección, entrada y motivo. Los tipos de día válidos son las claves de `COL` en `build_dashboard.py`; las variantes `fv` válidas están en `VARIANTES_FV` de `comprobar.py` (si añades una en el código, añádela también ahí).
 
 ## Formato
 

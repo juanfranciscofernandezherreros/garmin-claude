@@ -61,4 +61,4 @@ Los **pasos** se siguen creando con la biblioteca: `create_warmup_step`, `create
    .\.venv\Scripts\python.exe scripts\entrenamientos\create_mi_sesion.py --ejecutar
    ```
 
-Con Claude, el skill `crear-entrenamiento-garmin` hace estos pasos y te pide confirmación antes del último.
+Con Claude, pídelo en el chat: sigue estos pasos y te pide confirmación antes del último.

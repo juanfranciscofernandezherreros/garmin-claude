@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — Hoy pasa a la sesión de mañana (spec 0043)
+- **Qué:** con lo de hoy hecho, la primera tarjeta de Hoy muestra la sesión de mañana y lista las actividades de hoy. También en la app nativa.
+- **Por qué:** el cambio estaba en otra rama y no había llegado a `main`.
+- **Ficheros:** `ui/plan.js`, `build_dashboard.py`, `ui/exportar_app.js`, `android/` (`Datos.kt`, `HoyPantalla.kt`, `App.kt`), ARQUITECTURA e ingeniería inversa.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
 ## 2026-11-28 — Pestaña Notas (spec 0042)
 - **Qué:** pestaña Notas tipo agenda. En el ordenador se crean, editan y borran notas, guardadas en Supabase por `notas_local.py`, sin cuentas. El dashboard se abre con `Abrir dashboard.bat`. En las apps la pestaña lo explica. Se copiaron las anotaciones de «Suplementos y agua» del 24 al 27.
 - **Por qué:** lo pediste; se descartó el inicio de sesión.

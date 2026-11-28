@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const VERSION = 7; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
+const VERSION = 9; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
 const [entrada, salida] = process.argv.slice(2);
 if (!entrada || !salida) { console.error("Uso: node ui/exportar_app.js <entrada.json> <salida.json>"); process.exit(2); }
 
@@ -19,7 +19,7 @@ const FICHEROS = ["formato.js", "tipos.js", "plan.js", "salud.js", "resumen.js",
 const planJs = FICHEROS.map(f => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n;\n");
 // Esperan PL y D (actividades) globales, como en el dashboard
 const L = vm.runInNewContext(
-  planJs + "\n;({T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,volBarras,umbralDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
+  planJs + "\n;({sesionHecha,textoHecha,T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,volBarras,umbralDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
   "filtrarActividades,tiposPeriodo,totalesActividades,volumenSemanalAct,porTipoAct,calendarioAct,opacidadCal,ordenarActividades,kpisActividad,ritmoDetalle," +
   "macro,wkTag,PH,kmAKm,FASES_PLAN,OBJETIVO_PLAN,semanaActualPlan,cumplimientoDatos,carrerasPorDia,agendaDatos,agendaSemana,diaLargo,diaCorto,lineaActividad,saludDia,nutricionVista})",
   { PL: E.PL, D: E.D }, { filename: FICHEROS.join("+") });
@@ -33,6 +33,7 @@ const agenda = Object.keys(M).sort().map(fecha => {
     fecha, tipo: p.t, titulo: p.label, km: typeof p.km === "number" ? p.km : 0, semana: p.w,
     fase: wk ? wk.fase : "", color: L.COL[p.t] || "#94a3b8", icono: L.ICO[p.t] || "",
     pendiente: !!p.locked,
+    hecho: L.sesionHecha(p, E.D.filter(r => r.startTimeLocal.slice(0, 10) === fecha)),
     // Subtítulo de la ficha (openSession()): macrociclo y etiqueta de la semana; y si lleva la tabla km a km
     macro: L.macro(fecha), etiqueta: wk ? L.wkTag(wk) : "", kmAKm: L.kmAKm(p),
     pasos: (wk ? L.steps(p, wk) : []).map(([a, b]) => ({ titulo: String(a), texto: String(b) })),
@@ -44,7 +45,7 @@ const hechas = {};
 for (const r of E.D) {
   const f = r.startTimeLocal.slice(0, 10);
   (hechas[f] = hechas[f] || []).push({
-    tipo: r.type, nombre: r.activityName || "", km: r.distance ? Math.round(r.distance / 10) / 100 : 0,
+    id: r.activityId, texto: L.textoHecha(r), tipo: r.type, nombre: r.activityName || "", km: r.distance ? Math.round(r.distance / 10) / 100 : 0,
     duracion_s: Math.round(r.duration || 0), fc: r.averageHR || null, hora: r.startTimeLocal.slice(11, 16),
   });
 }

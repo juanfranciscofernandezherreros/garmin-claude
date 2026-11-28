@@ -69,6 +69,18 @@ function dayPlan(){
  Object.entries(PL.dias||{}).forEach(([k,v])=>{const {nota,...d}=v;M[k]=d});
  return M}
 
+/* ---------- primera tarjeta de Hoy (spec 0043) ---------- */
+// ¿Está hecho el entrenamiento del día? Carrera a pie: hace falta una carrera; resto: una actividad que no lo sea.
+// Descanso y libre nunca cuentan como hechos. acts: actividades de ese día
+const sesionHecha=(p,acts)=>{if(!p||['rest','x'].includes(p.t))return false;const run=['q','e','l','r'].includes(p.t);return acts.some(r=>RUN(r.type)===run)};
+// Todas las actividades de un día, en orden de realización, y su texto en la tarjeta de Hoy
+const hechasDelDia=k=>D.filter(r=>r.startTimeLocal.slice(0,10)===k).sort((a,b)=>a.startTimeLocal.localeCompare(b.startTimeLocal));
+const textoHecha=r=>`${r.activityName||ti(r.type)[0]} · ${fT(r.duration||0)}`;
+// Qué día enseña la tarjeta: hoy, o mañana si lo de hoy está hecho y mañana está en el plan
+function tarjetaHoy(today,M){const d=new Date(today+'T00:00');d.setDate(d.getDate()+1);const sig=iso(d);
+ const hecho=!!M[sig]&&sesionHecha(M[today],hechasDelDia(today));
+ return {fecha:hecho?sig:today,hecho}}
+
 /* ---------- alimentación de cada día ---------- */
 const NUT={hard:['Duro','#f97316',[2400,2500],[300,330]],mid:['Medio','#eab308',[2100,2100],[240,240]],easy:['Suave','#14b8a6',[1800,1900],[180,180]]};
 const RACEWK=[0,3,12,15,19,21];

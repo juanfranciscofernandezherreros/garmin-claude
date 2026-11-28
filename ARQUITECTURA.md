@@ -228,6 +228,12 @@ La pinta `renderNo()` en el navegador; no sale de los datos generados. Pide `api
 
 ---
 
+### Primera tarjeta de Hoy (spec 0043)
+
+Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que enseñe la sesión de mañana, y debajo salen todas las actividades de hoy (`hechasDelDia()`, `textoHecha()`) con un enlace al plan de hoy. La regla está en `ui/plan.js`; la app nativa la recibe como `hecho` en cada día de `datos.json` (formato 9).
+
+---
+
 ## 4. Generación del dashboard (`build_dashboard.py`)
 
 El script sigue este orden:

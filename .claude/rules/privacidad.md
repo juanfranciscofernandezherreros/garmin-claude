@@ -9,3 +9,4 @@ Este proyecto maneja datos de salud, peso y entrenamiento. Aplica en todo moment
 - Cuando describas un problema con datos, habla de la lógica y de los números agregados, no de valores concretos de una persona.
 - Los datos de Garmin y el plan viven en Supabase, esquema `garmin` (specs 0040 y 0041): RLS activado, sin políticas y sin permisos para la clave pública. No crees políticas ni expongas el esquema en la API sin preguntar. Las credenciales de Garmin (`.garmin_tokens`) no se suben a ningún sitio.
 - `.env.example` **está en git**: solo valores de ejemplo. La cadena real de Supabase va únicamente en `.env`.
+- **Notas (spec 0042):** `notas_local.py` solo escucha en `127.0.0.1` y solo sirve el dashboard y las notas. No lo abras a la red, no le hagas servir otros ficheros ni registres el texto de las notas.

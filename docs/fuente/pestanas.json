@@ -26,5 +26,9 @@
  "nu": [
   "renderNu",
   "Calorías y carbohidratos por tipo de día (`nutDay`), proyección y menús de ejemplo."
+ ],
+ "no": [
+  "renderNo",
+  "Agenda de notas: crear, editar y borrar en el ordenador, con `notas_local.py`."
  ]
 }

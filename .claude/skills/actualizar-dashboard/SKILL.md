@@ -52,6 +52,8 @@ Los datos de Garmin y el plan están en Supabase (specs 0040 y 0041): hace falta
 
 4. Verifica con el skill `verificar-dashboard`.
 
+Para que la pestaña Notas funcione, el dashboard se abre con `Abrir dashboard.bat`, no con el fichero suelto.
+
 ## Qué decir al usuario
 
 - Desde qué día se ha sincronizado y cuántos días.

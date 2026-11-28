@@ -326,16 +326,22 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 footer{color:var(--mut);font-size:12px;text-align:center;padding:28px 16px 36px}
 @media(max-width:620px){.brand small{display:none}.tabs button,.seg button{padding:6px 9px}
  .hd{gap:8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+/* Notas (spec 0042) */
+#no .nform form{display:grid;gap:8px;max-width:520px}
+#no input,#no textarea{font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;width:100%;min-width:0}
+#no .nota{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--bd);padding:10px 0 2px;margin-top:8px}
+#no .nt{white-space:pre-wrap;overflow-wrap:anywhere;flex:1 1 220px;min-width:0}
+#no .nbs{display:flex;gap:6px}
 </style></head><body>
 <header class="topbar"><div class="wrap">
  <div class="hd"><div class="brand"><div class="logo">🏃</div><div><h1>Mis entrenamientos</h1><small>Media de Madrid · 4 abr 2027 · actualizado __BUILT__</small></div></div>
-  <div class="tabs" id="tabs" role="navigation" aria-label="Secciones"><button data-t="hoy" class="on" aria-current="page">Hoy</button><button data-t="rs">Resumen</button><button data-t="ag">Agenda</button><button data-t="rd">Forma</button><button data-t="ls">Actividad</button><button data-t="pl">Plan</button><button data-t="nu">Nutrición</button></div>
+  <div class="tabs" id="tabs" role="navigation" aria-label="Secciones"><button data-t="hoy" class="on" aria-current="page">Hoy</button><button data-t="rs">Resumen</button><button data-t="ag">Agenda</button><button data-t="rd">Forma</button><button data-t="ls">Actividad</button><button data-t="pl">Plan</button><button data-t="nu">Nutrición</button><button data-t="no">Notas</button></div>
   <button class="icon-btn" id="theme" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
   <button id="navtg" type="button" aria-controls="tabs" aria-expanded="false" aria-label="Abrir el menú"><svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="sub"><div class="seg" id="rng"><button data-r="30">30 días</button><button data-r="90">90 días</button><button data-r="0" class="on">Todo</button></div>
  <div class="chips" id="chips"></div></div>
 </div></header>
-<div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="nu" hidden></div></div>
+<div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="nu" hidden></div><div id="no" hidden></div></div>
 <footer>Datos de Garmin Connect · __NACT__ actividades · generado el __BUILT__</footer>
 <div id="dr" role="dialog" aria-modal="true"><div id="drc"></div></div><div id="tip"></div>
 <script id="dj" type="application/json">__DATA__</script>
@@ -741,8 +747,65 @@ function renderNu(){
  if(s.length>=2)line($('#wg'),s.map(x=>+new Date(x.fecha+'T00:00')),[{y:s.map(x=>x.kg),color:'#0ea5e9',fmt:v=>fN(v,1)+' kg',label:'Peso'},{y:s.map(()=>70),color:'#22c55e',fmt:v=>fN(v,1)+' kg',label:'Objetivo'}],{xfmt:v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'})});
  else $('#wg').innerHTML=`<div class="empty">${V.sinPeso}</div>`}
 
+/* ---------- NOTAS (spec 0042): agenda de notas guardada en Supabase ---------- */
+/*__NOTAS_JS__*/
+const escN=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Las guarda notas_local.py, el programa que sirve el dashboard en el ordenador («Abrir dashboard.bat»)
+let notasTurno=0;
+const NOTAS_AVISO='Las notas se escriben y se leen en el ordenador: abre el dashboard con «Abrir dashboard.bat». Si abres el fichero suelto o usas el móvil, esta pestaña no puede guardarlas.';
+class NotasError extends Error{constructor(texto,sinPrograma){super(texto);this.sinPrograma=!!sinPrograma}}
+async function notasApi(metodo,ruta,cuerpo){
+ if(!location.protocol.startsWith('http'))throw new NotasError(NOTAS_AVISO,true);
+ let r,d;
+ try{r=await fetch('api/notas'+ruta,{method:metodo,headers:{'X-Notas':'1','Content-Type':'application/json'},body:cuerpo?JSON.stringify(cuerpo):undefined})}
+ catch(e){throw new NotasError('No responde el programa del dashboard. Vuelve a abrirlo con «Abrir dashboard.bat».',true)}
+ // Sin el programa (otro servidor o la app del móvil) no llega JSON
+ if(!(r.headers.get('content-type')||'').includes('application/json'))throw new NotasError(NOTAS_AVISO,true);
+ try{d=await r.json()}catch(e){throw new NotasError('Respuesta no válida.')}
+ if(!r.ok)throw new NotasError(d.error||'No se ha podido completar.');
+ return d;
+}
+function notasDia(d){
+ return `<div class="card c12" style="border-left:4px solid ${d.hoy?'var(--ac)':d.futuro?'var(--neutral)':'var(--bd)'}"><b>${diaLargo(d.fecha)}</b>${d.hoy?' <span class="sm">· hoy</span>':''}`+
+  d.notas.map(n=>`<div class="nota" data-id="${Number(n.id)}"><span class="nt">${escN(n.texto)}</span><span class="nbs"><button class="btn sec" data-ed="${Number(n.id)}">Editar</button><button class="btn sec" data-del="${Number(n.id)}">Borrar</button></span></div>`).join('')+`</div>`;
+}
+async function renderNo(){
+ const el=$('#no'),turno=++notasTurno;
+ el.innerHTML='<div class="empty">Cargando notas…</div>';
+ let notas;
+ try{notas=await notasApi('GET','')}
+ catch(e){if(turno!==notasTurno)return;
+  el.innerHTML=`<div class="card c12"><h2>Tus notas</h2><p>Una agenda de notas por fecha.</p><p role="alert">${escN(e.message)}</p><button class="btn" id="nreintentar">Reintentar</button></div>`;
+  el.querySelector('#nreintentar').onclick=()=>renderNo();return}
+ if(turno!==notasTurno)return;
+ const dias=agruparNotas(notas,iso(new Date()));
+ el.innerHTML=`<div class="grid"><div class="card c12 nform"><h2>Nueva nota</h2><form id="nnueva"><input type="date" id="nfecha" value="${iso(new Date())}" aria-label="Fecha" required>
+  <textarea id="ntexto" maxlength="2000" rows="3" placeholder="Qué quieres apuntar" aria-label="Texto de la nota" required></textarea>
+  <button class="btn" type="submit">Añadir nota</button></form><div id="nerr" class="sm" role="alert" style="color:var(--warn)"></div></div>`+
+  (dias.length?dias.map(notasDia).join(''):'<div class="card c12"><div class="empty">Todavía no hay notas.</div></div>')+`</div>`;
+ notasEnlazar(el);
+}
+function notasEnlazar(el){
+ const fallo=e=>{el.querySelector('#nerr').textContent='No se ha guardado. '+e.message;el.querySelector('#nerr').scrollIntoView({block:'nearest'})};
+ // Si falla, el formulario se queda como está para no perder lo escrito
+ const enviar=async(boton,accion)=>{boton.disabled=true;try{await accion();renderNo()}catch(e){boton.disabled=false;fallo(e)}};
+ el.querySelector('#nnueva').onsubmit=ev=>{ev.preventDefault();
+  const f=el.querySelector('#nfecha').value,t=el.querySelector('#ntexto').value.trim();
+  if(!f||!t){el.querySelector('#nerr').textContent='Falta la fecha o el texto.';return}
+  enviar(el.querySelector('#nnueva button'),()=>notasApi('POST','',{fecha:f,texto:t}))};
+ el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('¿Borrar esta nota?'))enviar(b,()=>notasApi('DELETE','/'+b.dataset.del))});
+ el.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{
+  const fila=b.closest('.nota'),texto=fila.querySelector('.nt').textContent;
+  fila.innerHTML=`<textarea rows="3" maxlength="2000" aria-label="Texto de la nota">${escN(texto)}</textarea><span class="nbs"><button class="btn" data-ok>Guardar</button><button class="btn sec" data-cancel>Cancelar</button></span>`;
+  fila.querySelector('[data-cancel]').onclick=()=>renderNo();
+  fila.querySelector('[data-ok]').onclick=ev=>{const t=fila.querySelector('textarea').value.trim();
+   if(!t){el.querySelector('#nerr').textContent='El texto no puede estar vacío.';return}
+   enviar(ev.target,()=>notasApi('PATCH','/'+Number(fila.dataset.id),{texto:t}))};
+ });
+}
+
 // Los filtros de periodo y tipo solo afectan a Entrenamientos
-function setTab(){document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['hoy','rs','ag','rd','ls','pl','nu'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,nu:renderNu})[st.tab]()}
+function setTab(){document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['hoy','rs','ag','rd','ls','pl','nu','no'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,nu:renderNu,no:renderNo})[st.tab]()}
 function renderChips(){const TP=tiposPeriodo(st.range);  // ui/actividad.js (spec 0034)
  $('#chips').innerHTML=`<button class="chip ${st.type==='all'?'on':''}" data-t="all">Todos <em>${TP.total}</em></button>`+TP.tipos.map(([t,n])=>`<button class="chip ${st.type===t?'on':''}" data-t="${t}"><i style="background:${ti(t)[2]}"></i>${ti(t)[0]} <em>${n}</em></button>`).join('');
  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{st.type=b.dataset.t;renderChips();setTab()})}
@@ -778,6 +841,7 @@ UI = ROOT / "ui"
 html = html.replace("/*__FORMATO_JS__*/", (UI / "formato.js").read_text(encoding="utf-8").rstrip("\n"), 1)
 html = html.replace("/*__AGENDA_JS__*/", (UI / "agenda.js").read_text(encoding="utf-8").rstrip("\n"), 1)
 html = html.replace("/*__NUTRICION_JS__*/", (UI / "nutricion.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+html = html.replace("/*__NOTAS_JS__*/", (UI / "notas.js").read_text(encoding="utf-8").rstrip("\n"), 1)  # spec 0042
 html = html.replace("/*__TIPOS_JS__*/", (UI / "tipos.js").read_text(encoding="utf-8").rstrip("\n"), 1)
 html = html.replace("/*__ACTIVIDAD_JS__*/", (UI / "actividad.js").read_text(encoding="utf-8").rstrip("\n"), 1)
 html = html.replace("/*__FORMA_JS__*/", (UI / "forma.js").read_text(encoding="utf-8").rstrip("\n"), 1)

@@ -303,3 +303,13 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0041 | CA9 | comprobar.py OK en escritorio y móvil. | Cumple | plan, specs, reglas, docs, dashboard, navegador (escritorio, móvil y oscuro) y apk OK |
 | 0041 | CA10 | La clave pública no accede y no hay secretos en git. | Cumple | anon y authenticated sin uso del esquema ni permisos, RLS en las 8 tablas, 0 políticas, REST rechazado y contraseña en 0 ficheros de la rama |
 | 0041 | CA-cierre | Backlog revisado. | Cumple | B1–B3 pendientes; 0040/B1 hecho (spec 0041, T4); 0040/B2 descartado |
+| 0042 | CA1 | La pestaña Notas está en el menú de la web y de las dos apps. | Cumple | 8 pestañas en dashboard.html (el mismo HTML de la APK); en la nativa, dentro de «Más»; las dos compilan. Sin probar en un móvil |
+| 0042 | CA2 | En el ordenador se crean, editan y borran notas sin cuenta ni contraseña, y se guardan en Supabase. | Cumple | En el navegador contra Supabase: crear, recargar, editar y borrar una nota de prueba |
+| 0042 | CA3 | Agenda: hoy y próximos primero, después los pasados. | Cumple | La nota de prueba antigua queda la última; las del 24 al 27 van de la más reciente a la más antigua |
+| 0042 | CA4 | El programa solo acepta al propio equipo y solo sirve el dashboard y las notas. | Cumple | Escucha en 127.0.0.1; .env y el código dan 404; sin cabecera propia, con otro Host o desde otro origen, 403 |
+| 0042 | CA5 | El navegador no recibe credenciales y la tabla no se expone. | Cumple | garmin.notas sin permisos para anon ni authenticated; el HTML no lleva claves |
+| 0042 | CA6 | Donde no se puede guardar, la pestaña lo explica y el resto funciona. | Cumple | Fichero suelto: comprobar.py navegador OK con el aviso; la app nativa muestra el mismo aviso |
+| 0042 | CA7 | El texto se muestra como texto. | Cumple | Una nota con etiquetas HTML se ve literal |
+| 0042 | CA8 | Las cuatro anotaciones del 24 al 27, una sola vez. | Cumple | 4 copiadas; al repetir la copia, 0; total 4 |
+| 0042 | CA9 | Móvil sin scroll horizontal y comprobaciones OK. | Cumple | 375 px sin scroll horizontal ni errores de consola; specs, reglas, docs, dashboard, navegador, apk y android OK (aviso: 1 tarjeta pendiente en la nativa, B3) |
+| 0042 | CA-cierre | Backlog revisado. | Cumple | B1, B2 y B3 pendientes |

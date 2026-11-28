@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — Pestaña Notas (spec 0042)
+- **Qué:** pestaña Notas tipo agenda. En el ordenador se crean, editan y borran notas, guardadas en Supabase por `notas_local.py`, sin cuentas. El dashboard se abre con `Abrir dashboard.bat`. En las apps la pestaña lo explica. Se copiaron las anotaciones de «Suplementos y agua» del 24 al 27.
+- **Por qué:** lo pediste; se descartó el inicio de sesión.
+- **Ficheros:** `notas_local.py`, `Abrir dashboard.bat`, `Actualizar dashboard.bat`, `ui/notas.js`, `build_dashboard.py`, `android/`, `comprobar.py`, `db/esquema_supabase.sql`, reglas, skill, README, ARQUITECTURA, CLAUDE.md e ingeniería inversa.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
 ## 2026-11-28 — Todos los datos en Supabase, sin ficheros JSON (spec 0041)
 - **Qué:** la sincronización, los detalles y el relleno histórico guardan directamente en Supabase con `datos_bd.py`, y el generador lee de allí. Se retiran Docker, `cargar_bd.py`, `db/esquema.sql`, el paso 1b de la skill y la copia local del plan: sin conexión no se genera. Los pesajes a mano se apuntan con `datos_bd.py peso`. `data/` deja de usarse y no se ha borrado.
 - **Por qué:** pediste todo en Supabase y nada en JSON; se descartó Kafka Connect.

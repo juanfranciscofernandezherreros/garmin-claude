@@ -320,3 +320,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0043 | CA5 | La app nativa aplica la misma regla. | Cumple | Mismo código en HoyPantalla.kt, formato de datos 9; compila y comprobar.py android OK. Sin probar en un móvil |
 | 0043 | CA6 | Sin errores de consola ni scroll horizontal en móvil. | Cumple | 375 px sin scroll horizontal ni errores; dashboard y navegador OK |
 | 0043 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |
+| 0044 | CA1 | El README dice qué ejecutar cada día para tener los datos al día. | Cumple | Sección «Cómo arrancarlo y tenerlo al día», primera línea y tabla de casos |
+| 0044 | CA2 | Distingue actualizar los datos de actualizar el programa. | Cumple | Apartado «Tener al día el programa» con git pull --ff-only |
+| 0044 | CA3 | Explica la primera puesta en marcha y los fallos habituales, sin secretos. | Cumple | Apartados «Primera vez» y «Si algo falla»; incluye pg8000, que faltaba; ninguna credencial |
+| 0044 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes propios; 0043/B1 descartado |

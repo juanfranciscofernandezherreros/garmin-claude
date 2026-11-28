@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — Guía de arranque en el README (spec 0044)
+- **Qué:** el README explica qué ejecutar cada día, cómo actualizar el programa, la primera puesta en marcha y los fallos habituales. Se descarta 0043/B1.
+- **Por qué:** lo pediste.
+- **Ficheros:** `README.md`, specs, criterios e ingeniería inversa.
+- **Verificación:** nombres de ficheros y comandos revisados contra el código; `comprobar.py specs` OK.
+- **Commit:** pendiente.
+
 ## 2026-11-28 — Hoy pasa a la sesión de mañana (spec 0043)
 - **Qué:** con lo de hoy hecho, la primera tarjeta de Hoy muestra la sesión de mañana y lista las actividades de hoy. También en la app nativa.
 - **Por qué:** el cambio estaba en otra rama y no había llegado a `main`.

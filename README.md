@@ -11,42 +11,106 @@ Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga
 - **Actividad:** lista filtrable de actividades, con detalle de vueltas, zonas de FC, series y clima.
 - **Plan:** calendario del plan de entrenamiento y cumplimiento semanal.
 - **Nutrición:** calorías y carbohidratos según el tipo de día.
+- **Notas:** agenda de notas por fecha (se usa en el ordenador).
 
 Funciona en escritorio y en móvil, con barra de navegación inferior y tema claro u oscuro.
 
-## Requisitos
+## Cómo arrancarlo y tenerlo al día
 
-- Windows con Python 3.14 (o compatible).
-- Una cuenta de Garmin Connect.
-- Entorno virtual en `.venv` con la biblioteca `garminconnect`.
+**Cada día, una sola cosa: doble clic en `Actualizar dashboard.bat`.** Necesitas internet. No hace falta Docker.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install garminconnect
-```
+Nada se actualiza solo: los datos se ponen al día cuando ejecutas ese fichero.
 
-## Primer uso
+Hace esto, en orden:
 
-1. Inicia sesión una vez para guardar los tokens de Garmin. La contraseña no se guarda.
+1. Descarga de Garmin lo que falte desde la última vez y lo guarda en Supabase.
+2. Descarga el detalle de las actividades nuevas.
+3. Genera el dashboard con tus datos, tu plan y tus entrenamientos de hoy.
+4. Compila la app de Android y la app nativa. Si tienes el móvil conectado por USB con la depuración activada, las instala. Si falta algo para compilarlas, avisa y sigue.
+5. Abre el dashboard en el navegador, junto con una ventana negra.
+
+**No cierres esa ventana negra mientras uses el dashboard:** es la que permite ver y guardar las notas. Cuando termines, ciérrala.
+
+### Qué usar en cada caso
+
+| Quiero… | Haz esto |
+|---|---|
+| Ver mis datos de hoy (por ejemplo, después de entrenar) | Primero sincroniza el reloj con Garmin Connect y después doble clic en `Actualizar dashboard.bat`. |
+| Solo abrir el dashboard, sin descargar nada | Doble clic en `Abrir dashboard.bat`. |
+| Apuntar una nota | Ábrelo como arriba y usa la pestaña **Notas**. |
+| Cambiar el plan | Díselo a Claude (skill `cambiar-plan`) y después ejecuta `Actualizar dashboard.bat`. |
+| Apuntar un pesaje a mano | `.\.venv\Scripts\python.exe datos_bd.py peso AAAA-MM-DD KG` y después `Actualizar dashboard.bat`. |
+
+Abre siempre el dashboard con uno de esos dos ficheros. Si abres `dashboard.html` directamente, verás los datos de la última vez que se generó y la pestaña Notas no funcionará.
+
+### Tener al día el programa
+
+Esto es distinto de los datos: sirve para traer los cambios del programa que se hayan subido a `main`. `Actualizar dashboard.bat` **no** lo hace.
+
+1. Cierra la ventana negra del dashboard, si está abierta.
+2. En PowerShell:
+
+   ```powershell
+   git -C C:\Develop\garmin-claude pull --ff-only
+   ```
+
+3. Doble clic en `Actualizar dashboard.bat`.
+
+Si `git pull` da un error, no lo fuerces: mira con `git -C C:\Develop\garmin-claude status` qué ficheros has cambiado y pide ayuda antes de descartarlos.
+
+### Primera vez (o en otro ordenador)
+
+Necesitas Windows, Python 3.14 (o compatible), Git, una cuenta de Garmin Connect y el proyecto de Supabase. Para compilar las apps, además, Node, un JDK 17 o posterior y el SDK de Android. Los comandos se ejecutan dentro de la carpeta del proyecto.
+
+1. Crea el entorno de Python:
+
+   ```powershell
+   python -m venv .venv
+   ```
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install garminconnect pg8000
+   ```
+
+2. Si **no** tienes ya un fichero `.env`, créalo a partir del ejemplo:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Ábrelo y pon en `SUPABASE_DB_URL` la cadena de conexión real: en el panel de Supabase, botón **Connect**, sustituyendo la contraseña. Escríbela solo en `.env`, nunca en `.env.example`.
+
+3. Inicia sesión una vez en Garmin. La contraseña no se guarda, solo la sesión:
 
    ```powershell
    .\.venv\Scripts\python.exe garmin_login.py
    ```
 
-2. Descarga los datos y genera el dashboard.
+4. Doble clic en `Actualizar dashboard.bat`. Si la base de datos está vacía, la primera vez descarga 90 días. Para traer desde una fecha concreta:
 
    ```powershell
-   .\.venv\Scripts\python.exe garmin_sync.py --days 90
-   .\.venv\Scripts\python.exe garmin_details.py
-   .\.venv\Scripts\python.exe build_dashboard.py
+   .\.venv\Scripts\python.exe garmin_sync.py --since 2026-06-01
    ```
 
-## Uso diario
+### Si algo falla
 
-- **Doble clic en `Actualizar dashboard.bat`:** sincroniza Garmin (lo guarda en Supabase), descarga los detalles nuevos, regenera el dashboard, compila la APK de Android con el mismo dashboard (y la instala si tienes el móvil conectado por USB con la depuración activada), compila también la app nativa en Kotlin y abre el dashboard. Si faltan las herramientas de Android, avisa y sigue. No hace falta Docker.
+| Mensaje o síntoma | Qué hacer |
+|---|---|
+| `No se puede conectar con Supabase` | Comprueba internet, que el proyecto no esté pausado en el panel de Supabase y la cadena de `.env`. |
+| `falta SUPABASE_DB_URL en .env` | Repite el paso 2 de «Primera vez». |
+| `No hay tokens` o error al entrar en Garmin | Ejecuta otra vez `garmin_login.py`. |
+| Falta la actividad de hoy | Sincroniza el reloj con Garmin Connect y vuelve a ejecutar `Actualizar dashboard.bat`. |
+| La pestaña Notas dice que no puede guardar | Abre el dashboard con `Abrir dashboard.bat` y deja su ventana abierta. |
+| El dashboard se ve como antes de un cambio del programa | Sigue los pasos de «Tener al día el programa». |
+| `El puerto 5182 ya está en uso` | Normalmente el dashboard ya está abierto. Si acabas de actualizar el programa, cierra la ventana anterior y vuelve a abrirlo. |
+
+El detalle de cada fallo queda en `sync.log`.
+
+## Otras tareas
+
 - **Pesajes a mano:** `python datos_bd.py peso AAAA-MM-DD KG` los apunta (mandan sobre los de Garmin del mismo día); `pesos` los lista y `quitar-peso AAAA-MM-DD` borra uno.
 - **Notas:** abre el dashboard con `Abrir dashboard.bat` (deja la ventana abierta) y escribe en la pestaña Notas. No hay que crear ninguna cuenta. Con el fichero suelto o en el móvil no se pueden usar.
-- **Solo generar, sin Garmin:** `python build_dashboard.py` regenera el dashboard con los datos que ya tienes. Al terminar lo comprueba solo y avisa si el HTML ha quedado roto.
+- **Solo generar, sin Garmin:** `.\.venv\Scripts\python.exe build_dashboard.py` regenera el dashboard con los datos que ya hay en Supabase (necesita internet). Al terminar lo comprueba solo y avisa si el HTML ha quedado roto.
 - **Comprobar a mano:** `python comprobar.py plan` revisa el formato del plan, `python comprobar.py dashboard` revisa el HTML, `python comprobar.py navegador` abre el dashboard en Edge o Chrome sin ventana y pulsa cada pestaña en escritorio, en móvil y en tema oscuro, `python comprobar.py specs` revisa que las specs cerradas estén completas (y las reglas), `python comprobar.py entrenamientos` prueba los scripts de entrenamientos con un Garmin falso, sin tocar tu cuenta, y `python comprobar.py docs` revisa que `docs/ingenieria-inversa.html` siga al día. La generación ya ejecuta `dashboard` y `navegador` al terminar. Necesita Node instalado para la parte de JavaScript y para la del navegador; si falta, avisa y sigue.
 - **APK de Android:** está en `apk/` (Cordova). Cada generación copia el dashboard a `apk/www/index.html`, así la web y la app son iguales. Para compilarla sola: `powershell -ExecutionPolicy Bypass -File apk\compilar.ps1` (deja `apk\dist\GarminAPK.apk`). Necesita Node, un JDK 17+ y el SDK de Android; `python comprobar.py apk` comprueba que la app lleva el dashboard actual.
 - **App nativa en Kotlin:** está en `android/` (Jetpack Compose), con las pantallas Hoy, Agenda y Plan. Sus datos (`datos.json`) se exportan en cada generación con la misma lógica del plan que el dashboard (`ui/plan.js`). Para compilarla sola: `powershell -ExecutionPolicy Bypass -File android\compilar.ps1` (deja `android\dist\Entrenamientos.apk`). Se instala junto a la de Cordova. `python comprobar.py android` revisa sus datos.

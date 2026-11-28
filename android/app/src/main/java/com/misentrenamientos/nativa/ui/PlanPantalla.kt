@@ -188,12 +188,14 @@ private fun CalendarioMes(d: Datos, p: PlanPestana, abrir: (String) -> Unit, abr
         while (true) {
             val ws = inicio.plusDays(7L * w)
             if (ws.isAfter(ym.atEndOfMonth())) break
-            var pk = 0.0; var ak = 0.0
+            // Como kmPlanSemana() de ui/plan.js (spec 0045): el total semanal del plan; fuera de él, la suma de los días
+            val semana = d.semanas.firstOrNull { it.lunes == ws.toString() }
+            var pk = semana?.km ?: 0.0; var ak = 0.0
             Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 for (i in 0..6) {
                     val dia = ws.plusDays(i.toLong()); val k = dia.toString()
                     val plan = d.dia(k); val hecho = p.kmDia[k]
-                    if (plan != null) pk += plan.km
+                    if (plan != null && semana == null) pk += plan.km
                     if (hecho != null) ak += hecho
                     val enMes = dia.monthValue == ym.monthValue
                     val borde = when { k == hoy -> MaterialTheme.colorScheme.primary; plan?.tipo == "r" -> Color(0xFFEF4444); else -> MaterialTheme.colorScheme.outline }

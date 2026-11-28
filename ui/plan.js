@@ -98,12 +98,16 @@ const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf
 const FASES_PLAN=[['16 nov–13 dic','Carreras de 10K','Zara y Alcobendas, dos 10K rápidos en bajada'],['14 dic–17 ene','Base','Volumen, fuerza y tiradas de 12–16 km'],['18 ene–21 mar','Específica','Tiradas de 17–20 km con bloques a ritmo de media · 16K y MiniTragamillas como ensayos'],['22 mar–4 abr','Puesta a punto','Menos volumen para llegar fresco a la media'],['5–18 abr','Recuperación','Descanso tras la media y Marcha contra el Cáncer (10K)']];
 // Objetivo del plan (HTML con <b>): el mismo texto en el dashboard y en la app nativa
 const OBJETIVO_PLAN='Preparar la <b>Media Maratón de Madrid del 4 de abril de 2027</b> con un objetivo de <b>2:05–2:10</b>, pasando antes por 4 carreras (Zara, Alcobendas, 16K Primavera y MiniTragamillas), con la Marcha contra el Cáncer después, y bajando a <b>menos de 70 kg</b>, combinando la carrera con entrenamiento funcional y Pilates.';
+// Km previstos de la semana que empieza el lunes (spec 0045): el total semanal del plan, el mismo que usa el Resumen.
+// Solo fuera de las semanas del plan se suman los días
+function kmPlanSemana(lunes,M){const w=PL.weeks.find(x=>x.lunes===lunes);if(w)return w.km;
+ let s=0;for(let i=0;i<7;i++){const d=new Date(lunes+'T00:00');d.setDate(d.getDate()+i);const p=M[iso(d)];s+=(p&&p.km)||0}return s}
 // Semana del plan que contiene hoy: número, fase, km de carrera y sesión de cada día
 function semanaActualPlan(today){
  const cw=PL.weeks.find(w=>{const e=new Date(w.lunes+'T00:00');e.setDate(e.getDate()+7);return today>=w.lunes&&today<iso(e)});if(!cw)return null;
- const M=dayPlan(),d0=new Date(cw.lunes+'T00:00'),dias=[];let km=0;
- for(let i=0;i<7;i++){const x=new Date(d0);x.setDate(x.getDate()+i);const p=M[iso(x)];km+=p.km||0;dias.push({d:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][i],label:p.label.replace(/ 🔒/,''),km:p.km||0})}
- return {n:cw.n,fase:macro(today),km,dias}}
+ const M=dayPlan(),d0=new Date(cw.lunes+'T00:00'),dias=[];
+ for(let i=0;i<7;i++){const x=new Date(d0);x.setDate(x.getDate()+i);const p=M[iso(x)];dias.push({d:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][i],label:p.label.replace(/ 🔒/,''),km:p.km||0})}
+ return {n:cw.n,fase:macro(today),km:cw.km,dias}}
 // Carreras de cada día (para el calendario mensual)
 function carrerasPorDia(){const act={};D.filter(r=>RUN(r.type)).forEach(r=>{const k=dayKey(r.startTimeLocal);(act[k]=act[k]||[]).push(r)});return act}
 // ¿La ficha del día lleva la tabla km a km? (solo la carrera de Zara)
@@ -115,8 +119,8 @@ function cumplimientoDatos(today){
  D.filter(r=>RUN(r.type)).forEach(r=>{const w=wkOf(r.startTimeLocal);A[w]=(A[w]||0)+(r.distance||0)/1000});
  return PL.weeks.filter(w=>w.lunes<=today).reverse().map(w=>{
   const ds=[...Array(7)].map((_,i)=>{const x=new Date(w.lunes+'T00:00');x.setDate(x.getDate()+i);return iso(x)});
-  const live=ds[6]>=today;let pk=0,plan=0,done=0,q=null,l=null,rc=null;
-  ds.forEach(k=>{const p=M[k];if(!p)return;pk+=p.km||0;const acts=byDay[k]||[],runs=acts.filter(r=>RUN(r.type));
+  const live=ds[6]>=today,pk=w.km;let plan=0,done=0,q=null,l=null,rc=null;
+  ds.forEach(k=>{const p=M[k];if(!p)return;const acts=byDay[k]||[],runs=acts.filter(r=>RUN(r.type));
    const past=k<today||acts.length;
    if(!['rest','x'].includes(p.t)&&past){plan++;if(acts.length)done++}
    if(p.t==='q'&&past)q=!!runs.length;

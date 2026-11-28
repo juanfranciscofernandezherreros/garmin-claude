@@ -39,5 +39,6 @@
  "0041": "Garmin se guarda y se lee directamente en Supabase: sin ficheros JSON, sin Docker y sin copia local.",
  "0042": "Pestaña Notas tipo agenda, guardada en Supabase a través de un programa local, sin cuentas.",
  "0043": "Hoy pasa a la sesión de mañana cuando la de hoy está hecha y lista todo lo realizado.",
- "0044": "Guía en el README para arrancar, tener los datos al día y actualizar el programa."
+ "0044": "Guía en el README para arrancar, tener los datos al día y actualizar el programa.",
+ "0045": "Los km previstos de cada semana son los mismos en todas las pestañas y en la app nativa."
 }

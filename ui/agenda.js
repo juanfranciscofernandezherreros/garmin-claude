@@ -68,7 +68,7 @@ function agendaDatos(n,hoy){
  const dias=ks.map(k=>{const p=M[k],a=A[k]||[];return {k,p,a,h:H[k],s:S[k],R:agVerdict(k,p,a,H[k],today,M)}});
  return {M,today,first,ks,fut,dias,mas:ks.at(-1)>first}}
 // Km de carrera hechos y previstos de la semana que empieza el lunes w
-function agendaSemana(w,M){let pk=0,ak=0;for(let i=0;i<7;i++){const d=new Date(w+'T00:00');d.setDate(d.getDate()+i);const k=iso(d);pk+=(M[k]&&M[k].km)||0;
+function agendaSemana(w,M){const pk=kmPlanSemana(w,M);let ak=0;for(let i=0;i<7;i++){const d=new Date(w+'T00:00');d.setDate(d.getDate()+i);const k=iso(d);
  D.forEach(r=>{if(dayKey(r.startTimeLocal)===k&&RUN(r.type))ak+=r.distance/1000})}return [ak,pk]}
 // Fecha larga con mayúscula: «Martes, 24 de noviembre»
 function diaLargo(k){const dl=new Date(k+'T00:00').toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});return dl[0].toUpperCase()+dl.slice(1)}

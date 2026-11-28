@@ -234,6 +234,12 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 
 ---
 
+### Km previstos de la semana (spec 0045)
+
+En todas las pestañas y en la app nativa son el total semanal del plan (`semanas[].km`), con `kmPlanSemana()` de `ui/plan.js`; el Resumen (`coach.py`) ya usaba ese valor. Los km de cada sesión solo se muestran en su día. Fuera de las semanas del plan se suman los días.
+
+---
+
 ## 4. Generación del dashboard (`build_dashboard.py`)
 
 El script sigue este orden:

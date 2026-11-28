@@ -15,6 +15,20 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — Reparto de los km de la semana entre los días (spec 0047)
+- **Qué:** el miércoles recibe los km restantes, hay un cuarto rodaje el viernes de la semana 6 a la 18 y la tirada no se sustituye por bici. Ajustada la semana del 30/11.
+- **Por qué:** los días no sumaban el total semanal.
+- **Ficheros:** `ui/plan.js`, ARQUITECTURA e ingeniería inversa; plan en Supabase.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
+## 2026-11-28 — Plan reestructurado hasta la media maratón, con test VAM (sin spec)
+- **Qué:** nuevos totales y tiradas de las semanas del 30/11 al 29/03, sin repetir tirada en semanas seguidas y con pico de 37 km. La semana del 21/12 queda con 4 días de carrera y el test VAM el 23. Actualizados dos textos fijos de la pestaña Plan.
+- **Por qué:** cambio de plan aprobado en el chat.
+- **Ficheros:** ninguno del programa; el plan está en Supabase. `CHANGELOG.md`.
+- **Verificación:** validación del plan al guardar; dashboard regenerado con las comprobaciones OK.
+- **Commit:** pendiente.
+
 ## 2026-11-28 — Un solo skill: dashboard-al-dia (spec 0046)
 - **Qué:** nuevo skill que trae el código, sincroniza Garmin, regenera, comprueba y abre el dashboard, sin compilar las apps. Se borran los nueve anteriores y sus referencias.
 - **Por qué:** lo pediste.

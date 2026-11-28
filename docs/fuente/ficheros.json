@@ -463,5 +463,25 @@
   "grupo": "Base de datos",
   "que": "Los datos de Garmin en Supabase: guarda (upsert) y lee actividades, datos diarios, pesos y métricas; pesajes a mano.",
   "cuando": "Al sincronizar y al generar"
+ },
+ "notas_local.py": {
+  "grupo": "Dashboard",
+  "que": "Sirve el dashboard en el ordenador y guarda las notas en Supabase; solo `127.0.0.1`.",
+  "cuando": "Al abrir el dashboard"
+ },
+ "Abrir dashboard.bat": {
+  "grupo": "Lanzador",
+  "que": "Doble clic: abre el dashboard con las notas funcionando.",
+  "cuando": "Para usar las notas"
+ },
+ "ui/notas.js": {
+  "grupo": "Dashboard",
+  "que": "Orden de la agenda de notas, sin DOM.",
+  "cuando": "En cada generación"
+ },
+ "android/app/src/main/java/com/misentrenamientos/nativa/ui/NotasPantalla.kt": {
+  "grupo": "App nativa",
+  "que": "Pestaña Notas: explica que se usan en el ordenador.",
+  "cuando": "Al abrir la pestaña"
  }
 }

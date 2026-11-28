@@ -32,7 +32,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "android\compilar.ps1" || ec
 
 echo.
 echo Listo. Abriendo el dashboard...
-start "" "%~dp0dashboard.html"
+start "" "%~dp0Abrir dashboard.bat"
 timeout /t 5 >nul
 exit /b 0
 

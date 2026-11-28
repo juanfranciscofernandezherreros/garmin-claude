@@ -294,6 +294,19 @@
    "titulo": "Reglas",
    "estado": "hecha",
    "kotlin": "NutricionPantalla.kt"
+  },
+  {
+   "seccion": "no",
+   "funcion": "renderNo",
+   "titulo": "Tus notas",
+   "estado": "hecha",
+   "kotlin": "NotasPantalla.kt"
+  },
+  {
+   "seccion": "no",
+   "funcion": "renderNo",
+   "titulo": "Nueva nota",
+   "estado": "pendiente"
   }
  ]
 }

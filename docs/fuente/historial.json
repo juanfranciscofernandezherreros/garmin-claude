@@ -36,5 +36,6 @@
  "0035": "Menú inferior en la app nativa: cuatro secciones y «Más» con las otras tres.",
  "0036": "Histórico de cambios de git en la ingeniería inversa y auditoría sin falsas alarmas.",
  "0040": "El plan pasa de plan.json a Supabase, con historial de cambios, validación al guardar y copia local sin conexión.",
- "0041": "Garmin se guarda y se lee directamente en Supabase: sin ficheros JSON, sin Docker y sin copia local."
+ "0041": "Garmin se guarda y se lee directamente en Supabase: sin ficheros JSON, sin Docker y sin copia local.",
+ "0042": "Pestaña Notas tipo agenda, guardada en Supabase a través de un programa local, sin cuentas."
 }

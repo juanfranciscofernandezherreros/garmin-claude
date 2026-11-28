@@ -30,14 +30,13 @@ CREATE TABLE IF NOT EXISTS garmin.cargas (
     id SERIAL PRIMARY KEY, fecha TIMESTAMPTZ NOT NULL DEFAULT now(), filas JSONB NOT NULL, segundos NUMERIC(8, 2)
 );
 
-CREATE SEQUENCE IF NOT EXISTS garmin.notas_id_seq;
+-- Pestaña Notas (spec 0042): las lee y escribe notas_local.py
 CREATE TABLE IF NOT EXISTS garmin.notas (
-    id BIGINT PRIMARY KEY DEFAULT nextval('garmin.notas_id_seq'), fecha DATE NOT NULL,
-    texto TEXT NOT NULL CHECK (length(texto) >= 1 AND length(texto) <= 2000),
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, fecha DATE NOT NULL,
+    texto TEXT NOT NULL CHECK (length(btrim(texto)) >= 1 AND length(texto) <= 2000),
     creada TIMESTAMPTZ NOT NULL DEFAULT now(), modificada TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS notas_fecha ON garmin.notas (fecha);
-ALTER SEQUENCE garmin.notas_id_seq OWNED BY garmin.notas.id;
 
 -- El plan de entrenamiento: fuente única (la lee y la escribe plan_bd.py)
 CREATE TABLE IF NOT EXISTS garmin.plan (

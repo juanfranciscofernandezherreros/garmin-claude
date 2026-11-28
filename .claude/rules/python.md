@@ -9,6 +9,7 @@ paths:
   - "garmin_login.py"
   - "garmin_sync.py"
   - "plan_bd.py"
+  - "notas_local.py"
   - "serve.py"
   - "scripts/**/*.py"
   - "docs/*.py"

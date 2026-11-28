@@ -783,7 +783,7 @@ def tarjetas_dashboard(raiz=None):
     src += "\n" + "\n".join(p.read_text(encoding="utf-8") for p in sorted((raiz / "ui").glob("*.js")))
     fn, pares = None, []
     for linea in src.split("\n"):
-        m = re.match(r"\s*function (\w+)\(", linea)
+        m = re.match(r"\s*(?:async\s+)?function (\w+)\(", linea)
         if m:
             fn = m.group(1)
         for t in re.findall(r"<h2[^>]*>([^<$]+)", linea):

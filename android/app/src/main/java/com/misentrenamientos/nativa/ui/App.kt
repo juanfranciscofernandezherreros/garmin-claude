@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
@@ -40,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.misentrenamientos.nativa.datos.Carga
 import com.misentrenamientos.nativa.datos.Datos
 
-// Las siete secciones del dashboard, en su orden. abajo = está en la barra inferior; si no, va en «Más» (spec 0035)
+// Las ocho secciones del dashboard, en su orden. abajo = está en la barra inferior; si no, va en «Más» (spec 0035)
 private enum class Seccion(val titulo: String, val icono: ImageVector, val abajo: Boolean) {
     HOY("Hoy", Icons.Filled.Home, true),
     RESUMEN("Resumen", Icons.Filled.Star, false),
@@ -49,6 +50,7 @@ private enum class Seccion(val titulo: String, val icono: ImageVector, val abajo
     ACTIVIDAD("Actividad", Icons.AutoMirrored.Filled.List, true),
     PLAN("Plan", Icons.Filled.DateRange, false),
     NUTRICION("Nutrición", Icons.Filled.Favorite, false),
+    NOTAS("Notas", Icons.Filled.Edit, false),
 }
 
 @Composable
@@ -114,9 +116,10 @@ private fun Principal(d: Datos) {
                 Seccion.ACTIVIDAD -> ActividadPantalla(d, mod) { act = it }
                 Seccion.PLAN -> PlanPantalla(d, mod, { ficha = it }, { act = it })
                 Seccion.NUTRICION -> NutricionPantalla(d, mod)
+                Seccion.NOTAS -> NotasPantalla(mod)
             }
         }
-        // «Más»: Resumen, Plan y Nutrición en una hoja que sube desde abajo
+        // «Más»: Resumen, Plan, Nutrición y Notas en una hoja que sube desde abajo
         if (mas) ModalBottomSheet(onDismissRequest = { mas = false }) {
             Column(Modifier.padding(bottom = 24.dp)) {
                 Seccion.entries.filter { !it.abajo }.forEach { s ->

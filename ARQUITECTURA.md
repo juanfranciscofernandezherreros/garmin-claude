@@ -135,6 +135,10 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | Fichero | Descripción |
 |---|---|
 | `datos_bd.py` | **Los datos de Garmin** en Supabase (spec 0041): `BD` (escritura *upsert*; rehace la conexión si se cae), `leer_todo()` (una foto de todas las tablas para el generador) y los pesajes a mano (`peso`, `quitar-peso`, `pesos`). Driver `pg8000`, Python puro. |
+| `notas_local.py` | Programa del ordenador (spec 0042): en `127.0.0.1:5182` sirve solo `dashboard.html` y `api/notas` (GET, POST, PATCH, DELETE) sobre `garmin.notas`. Comprueba `Host` y `Origin` y exige la cabecera `X-Notas`. |
+| `Abrir dashboard.bat` | Arranca `notas_local.py --abrir`. |
+| `ui/notas.js` | `agruparNotas()`: orden de la agenda de notas, sin DOM. |
+| `ui/NotasPantalla.kt` | Pestaña Notas de la app nativa: explica que las notas se usan en el ordenador. |
 | `.env.example` | Ejemplo de `SUPABASE_DB_URL`. La cadena real va en `.env`, ignorado por git. |
 
 Hasta la spec 0041 los datos pasaban por ficheros en `data/` y una PostgreSQL local en Docker (spec 0031); las dos cosas se retiraron.
@@ -212,9 +216,15 @@ Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en colum
 | `metricas` | nombre | `perfil` (peso en gramos, umbral de FC), `dispositivos`, `composicion`, `lactato` (`speed` en décimas de m/s, `heart_rate`, `power`), `vo2max` y `predicciones`. |
 | `cargas` | sincronización | Cuántos registros se guardaron y cuánto tardó. |
 | `plan` y `plan_historial` | entrada del plan | Ver §6. |
-| `notas` | nota | Vacía; la usará el trabajo de notas de la Agenda, aún sin mezclar. |
+| `notas` | nota | Las de la pestaña Notas (spec 0042): `fecha` y `texto`. Las lee y escribe `notas_local.py`. |
 
 > **Nota:** `build_dashboard.py` usa las fechas de `stats` como índice de días para construir `PL.health`.
+
+---
+
+### Pestaña Notas (`no`, spec 0042)
+
+La pinta `renderNo()` en el navegador; no sale de los datos generados. Pide `api/notas` a `notas_local.py` (`notasApi`), y cada día lo pinta `notasDia`. Hoy y próximos van primero y después los pasados. Con el fichero suelto o sin ese programa (la APK), muestra un aviso. Para usarla se abre el dashboard con `Abrir dashboard.bat`.
 
 ---
 

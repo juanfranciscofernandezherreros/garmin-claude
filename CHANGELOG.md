@@ -15,6 +15,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — Los mismos km previstos en todas las pestañas (spec 0045)
+- **Qué:** Hoy, Agenda, Plan y la app nativa usan el total semanal del plan, como el Resumen. La semana del 23 al 29 pasa a 20 km con tirada de 12.
+- **Por qué:** los km no coincidían entre pestañas.
+- **Ficheros:** `ui/plan.js`, `ui/agenda.js`, `build_dashboard.py`, `android/` (`HoyPantalla.kt`, `PlanPantalla.kt`), ARQUITECTURA e ingeniería inversa; plan en Supabase.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
 ## 2026-11-28 — Guía de arranque en el README (spec 0044)
 - **Qué:** el README explica qué ejecutar cada día, cómo actualizar el programa, la primera puesta en marcha y los fallos habituales. Se descarta 0043/B1.
 - **Por qué:** lo pediste.

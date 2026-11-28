@@ -400,7 +400,7 @@ function hero(ver=''){
  const today=iso(new Date()),M=dayPlan(),T0=tarjetaHoy(today,M),dia=T0.fecha,p=M[dia];
  const nx=PL.races.find(r=>r.fecha>=today);
  const d0=new Date(today+'T00:00');d0.setDate(d0.getDate()-((d0.getDay()+6)%7));
- let pk=0,ak=0;for(let i=0;i<7;i++){const x=new Date(d0);x.setDate(x.getDate()+i);const k=iso(x);pk+=(M[k]&&M[k].km)||0;
+ const pk=kmPlanSemana(iso(d0),M);let ak=0;for(let i=0;i<7;i++){const x=new Date(d0);x.setDate(x.getDate()+i);const k=iso(x);
   D.forEach(r=>{if(RUN(r.type)&&dayKey(r.startTimeLocal)===k)ak+=r.distance/1000})}
  const days=nx?Math.round((new Date(nx.fecha+'T00:00')-new Date(today+'T00:00'))/864e5):0;
  const last=D[0];
@@ -681,9 +681,9 @@ function renderCal(){
  const act=carrerasPorDia();  // ui/plan.js
  const I=ICO,C=COL;
  let h=`<h2><span>Calendario · ${first.toLocaleDateString('es',{month:'long',year:'numeric'})}</span><span><button class="back" id="pm0">←</button> <button class="back" id="pm1">→</button></span></h2><div class="cg">`+['Lun','Mar','Mié','Jue','Vie','Sáb','Dom','Semana'].map(x=>`<div class="ch">${x}</div>`).join('');
- for(let w=0;;w++){const ws=new Date(start);ws.setDate(ws.getDate()+7*w);if(ws>last)break;let pk=0,ak=0;
+ for(let w=0;;w++){const ws=new Date(start);ws.setDate(ws.getDate()+7*w);if(ws>last)break;const pk=kmPlanSemana(iso(ws),M);let ak=0;
   for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(d.getDate()+i);const k=iso(d),p=M[k],a=act[k],inM=d.getMonth()===Mo-1;
-   if(p)pk+=p.km||0;if(a)ak+=a.reduce((x,r)=>x+r.distance/1000,0);
+   if(a)ak+=a.reduce((x,r)=>x+r.distance/1000,0);
    h+=`<div class="cc${inM?'':' out'}${k===today?' td':''}${k===st.pd?' sel':''}${p&&p.t==='r'?' rc':''}" data-k="${k}"><div class="dn">${d.getDate()}</div>`+
     (p&&p.t!=='rest'?`<div class="chip2" style="border-left:3px solid ${C[p.t]};background:${C[p.t]}1f"><span class="lb">${p.label}</span><b>${I[p.t]} ${p.km?p.km+' km':''}</b></div>`:'')+
     (a?`<div class="done">✓ ${fN(a.reduce((x,r)=>x+r.distance/1000,0),1)} km</div>`:'')+`</div>`}

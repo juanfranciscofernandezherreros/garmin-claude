@@ -324,3 +324,8 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0044 | CA2 | Distingue actualizar los datos de actualizar el programa. | Cumple | Apartado «Tener al día el programa» con git pull --ff-only |
 | 0044 | CA3 | Explica la primera puesta en marcha y los fallos habituales, sin secretos. | Cumple | Apartados «Primera vez» y «Si algo falla»; incluye pg8000, que faltaba; ninguna credencial |
 | 0044 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes propios; 0043/B1 descartado |
+| 0045 | CA1 | Todas las pestañas muestran los mismos km previstos por semana. | Cumple | En el navegador, las 22 semanas: Hoy, Agenda, cumplimiento y semana actual de Plan, calendario y gráfica del Resumen usan el mismo valor |
+| 0045 | CA2 | La app nativa usa la misma regla. | Cumple | Hoy y calendario toman el total semanal; compila y comprobar.py android OK. Sin probar en un móvil |
+| 0045 | CA3 | Esta semana queda en 20 km con tirada de 12. | Cumple | Guardado con plan_bd.py, validado; el valor anterior queda en el historial |
+| 0045 | CA4 | Sin errores ni scroll horizontal en móvil. | Cumple | 375 px sin scroll horizontal en Hoy y Agenda; consola sin errores; dashboard y navegador OK |
+| 0045 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |

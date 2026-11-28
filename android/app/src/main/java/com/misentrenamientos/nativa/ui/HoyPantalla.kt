@@ -121,10 +121,11 @@ private fun EstaSemana(d: Datos, hoy: String, modifier: Modifier) {
     Tarjeta(modifier) {
         Etiqueta("Esta semana")
         if (s == null) { Secundario("Fuera del plan"); return@Tarjeta }
-        // Igual que hero() del dashboard: km de carrera hechos frente a la suma de los km de los días de la semana
+        // Igual que hero() del dashboard: km de carrera hechos frente a los previstos de la semana
         val fechas = d.diasDeSemana(s)
         val hecho = fechas.flatMap { d.hechasDe(it) }.filter { esCarrera(it.tipo) }.sumOf { it.km }
-        val plan = fechas.sumOf { d.dia(it)?.km ?: 0.0 }
+        // Como kmPlanSemana() de ui/plan.js (spec 0045): el total semanal del plan
+        val plan = d.semanas.firstOrNull { it.lunes == fechas.first() }?.km ?: fechas.sumOf { d.dia(it)?.km ?: 0.0 }
         Text("${String.format(ES, "%.1f", hecho)} de ${Math.round(plan)} km", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         LinearProgressIndicator(
             progress = { if (plan > 0) (hecho / plan).toFloat().coerceIn(0f, 1f) else 0f },

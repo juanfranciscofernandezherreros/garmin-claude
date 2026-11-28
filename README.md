@@ -46,7 +46,7 @@ python -m venv .venv
 - **Doble clic en `Actualizar dashboard.bat`:** levanta la base de datos PostgreSQL en Docker, sincroniza, descarga los detalles nuevos, los carga en la base de datos, regenera el dashboard, compila la APK de Android con el mismo dashboard (y la instala si tienes el móvil conectado por USB con la depuración activada) compila también la app nativa en Kotlin con los mismos datos y abre el dashboard. Si Docker Desktop no está arrancado o faltan las herramientas de Android, avisa y sigue.
 - **Base de datos:** `docker compose up -d --wait` la levanta a mano y `docker compose exec bd psql -U garmin garmin` abre una consola SQL. Solo escucha en `127.0.0.1`; la contraseña está en `.env`, que se crea solo la primera vez y no se sube a git.
 - **Solo generar, sin Garmin:** `python build_dashboard.py` regenera el dashboard con los datos que ya tienes. Al terminar lo comprueba solo y avisa si el HTML ha quedado roto.
-- **Comprobar a mano:** `python comprobar.py plan` revisa el formato de `plan.json`, `python comprobar.py dashboard` revisa el HTML, `python comprobar.py navegador` abre el dashboard en Edge o Chrome sin ventana y pulsa cada pestaña en escritorio, en móvil y en tema oscuro, `python comprobar.py specs` revisa que las specs cerradas estén completas (y las reglas), `python comprobar.py entrenamientos` prueba los scripts de entrenamientos con un Garmin falso, sin tocar tu cuenta, y `python comprobar.py docs` revisa que `docs/ingenieria-inversa.html` siga al día. La generación ya ejecuta `dashboard` y `navegador` al terminar. Necesita Node instalado para la parte de JavaScript y para la del navegador; si falta, avisa y sigue.
+- **Comprobar a mano:** `python comprobar.py plan` revisa el formato del plan, `python comprobar.py dashboard` revisa el HTML, `python comprobar.py navegador` abre el dashboard en Edge o Chrome sin ventana y pulsa cada pestaña en escritorio, en móvil y en tema oscuro, `python comprobar.py specs` revisa que las specs cerradas estén completas (y las reglas), `python comprobar.py entrenamientos` prueba los scripts de entrenamientos con un Garmin falso, sin tocar tu cuenta, y `python comprobar.py docs` revisa que `docs/ingenieria-inversa.html` siga al día. La generación ya ejecuta `dashboard` y `navegador` al terminar. Necesita Node instalado para la parte de JavaScript y para la del navegador; si falta, avisa y sigue.
 - **APK de Android:** está en `apk/` (Cordova). Cada generación copia el dashboard a `apk/www/index.html`, así la web y la app son iguales. Para compilarla sola: `powershell -ExecutionPolicy Bypass -File apk\compilar.ps1` (deja `apk\dist\GarminAPK.apk`). Necesita Node, un JDK 17+ y el SDK de Android; `python comprobar.py apk` comprueba que la app lleva el dashboard actual.
 - **App nativa en Kotlin:** está en `android/` (Jetpack Compose), con las pantallas Hoy, Agenda y Plan. Sus datos (`datos.json`) se exportan en cada generación con la misma lógica del plan que el dashboard (`ui/plan.js`). Para compilarla sola: `powershell -ExecutionPolicy Bypass -File android\compilar.ps1` (deja `android\dist\Entrenamientos.apk`). Se instala junto a la de Cordova. `python comprobar.py android` revisa sus datos.
 - **`run_sync.bat`:** el mismo proceso, sin ventana ni apertura del navegador. Sirve si algún día quieres programarlo en el Programador de tareas de Windows.
@@ -60,12 +60,12 @@ python -m venv .venv
 | `garmin_sync.py` | Descarga datos diarios, actividades, perfil, báscula, umbral y rendimiento. |
 | `garmin_details.py` | Descarga el detalle de cada actividad nueva. |
 | `backfill_stats.py` | Rellena histórico de estadísticas, sueño o VFC desde una fecha. |
-| `plan.json` | El plan de entrenamiento: carreras, semanas, sesiones de calidad y sesiones concretas por fecha. |
-| `build_dashboard.py` | Genera `dashboard.html` a partir de los datos y de `plan.json`. |
+| `plan_bd.py` | Lee y guarda el plan de entrenamiento (carreras, semanas, series y sesiones por fecha) en Supabase. |
+| `build_dashboard.py` | Genera `dashboard.html` a partir de los datos y del plan. |
 | `coach.py` | Motor del Resumen. |
 | `ui/mobile.css`, `ui/mobile.js` | Estilos y comportamiento móvil; se incrustan en el HTML. |
 | `serve.py` | Servidor local sin caché. |
-| `comprobar.py` | Comprobación automática del formato de `plan.json`, del dashboard (también en un navegador sin ventana) y de las specs. |
+| `comprobar.py` | Comprobación automática del formato del plan, del dashboard (también en un navegador sin ventana) y de las specs. |
 | `comprobar_navegador.js` | Lo usa `comprobar.py navegador` para pulsar cada pestaña en Edge o Chrome sin ventana. |
 | `scripts/entrenamientos/` | Scripts de referencia para crear entrenamientos en Garmin y enviarlos al reloj. |
 | `docker-compose.yml`, `.env.example` | Base de datos PostgreSQL en Docker y plantilla de credenciales. |
@@ -94,6 +94,6 @@ Mantén el repositorio privado. Si lo compartes, revisa antes que no se cuele na
 
 ## Limitaciones
 
-- El plan de entrenamiento está en `plan.json`. Edítalo y regenera; antes de generar se valida su formato (fechas, tipos de día, km, semanas) y, si hay un error, la generación se para y dice en qué sección, en qué entrada y qué está mal. La semana tipo (qué toca cada día) sigue en el código.
+- El plan de entrenamiento está en Supabase (tabla `garmin.plan`). Pon en `.env` la línea `SUPABASE_DB_URL=…` (cadena de conexión del proyecto; nunca en `.env.example`). Se consulta y cambia con `python plan_bd.py ver|poner|borrar`; antes de escribir se valida y, si hay un error, no se guarda nada. Cada valor anterior queda en `garmin.plan_historial`. Sin conexión, el dashboard se genera con la copia `data/plan_cache.json` y avisa. Opcional: guarda el certificado de Supabase en `certs/supabase-ca.crt` para que se verifique el servidor. La semana tipo (qué toca cada día) sigue en el código.
 - Los scripts de entrenamientos están en [scripts/entrenamientos/](scripts/entrenamientos/README.md) como referencia para crear sesiones nuevas. No tocan Garmin salvo que se ejecuten con `--ejecutar`.
 - Las rutas y el entorno están pensados para Windows.

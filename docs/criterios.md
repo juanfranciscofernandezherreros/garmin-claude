@@ -283,3 +283,12 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0036 | CA4 | Comprobaciones OK y documento bien en el navegador. | Cumple | specs, reglas y docs OK; escritorio y móvil oscuro sin scroll horizontal ni errores de consola |
 | 0036 | CA5 | La auditoría no da falsas alarmas. | Cumple | Código buscado también en ui/*.js y «specs NNNN y NNNN» reconocido: 35/35 specs (antes 26/35) |
 | 0036 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |
+| 0040 | CA1 | El plan de Supabase es igual al del fichero salvo el lunes 30/11. | Cumple | plan_bd.leer() frente al plan.json de la carpeta principal: única diferencia dias.2026-11-30 |
+| 0040 | CA2 | Sin plan.json se genera el dashboard y muestra el plan de Supabase en escritorio y móvil. | Cumple | 155 actividades; dashboard y navegador OK; el lunes X45 en Agenda y Plan (escritorio) y en Agenda y ficha (móvil), sin scroll horizontal |
+| 0040 | CA3 | Un día cambiado con plan_bd.py se lee después y el valor anterior queda en el historial. | Cumple | Día de prueba: guardado, cambiado y borrado; historial con UPDATE y DELETE; la generación lee de la misma función |
+| 0040 | CA4 | Un cambio no válido se rechaza sin escribir. | Cumple | Tipo, km en texto, fecha imposible y clave de semana: rechazados, mismas filas y mismo valor |
+| 0040 | CA5 | Sin conexión usa la copia con aviso y fecha; sin copia se para con mensaje claro. | Cumple | Contraseña errónea y host inexistente, con y sin copia |
+| 0040 | CA6 | comprobar.py plan, docs y specs OK; docs sin red. | Cumple | plan, specs, reglas y docs OK; docs toma la forma del plan de plan_bd.py sin conectar |
+| 0040 | CA7 | La clave pública no lee ni escribe plan ni plan_historial. | Cumple | REST con la clave pública rechazado; anon y authenticated sin uso del esquema ni permisos; RLS en las 8 tablas y 0 políticas |
+| 0040 | CA8 | Ni la cadena de conexión ni la contraseña en ficheros de git ni en errores. | Cumple | Búsqueda de la contraseña en los ficheros seguidos: 0; errores de CA5 sin ella; en la carpeta principal queda un .env.example sin commitear que sí la tiene (aviso al usuario) |
+| 0040 | CA-cierre | Backlog revisado. | Cumple | B1–B3 pendientes; 0031/B2 hecho (spec 0040, T3) |

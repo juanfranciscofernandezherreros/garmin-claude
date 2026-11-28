@@ -241,7 +241,7 @@
  },
  "build_dashboard.py": {
   "grupo": "Dashboard",
-  "que": "El generador: lee `data/` y `plan.json`, construye `rows`, `DET` y `PL`, llama a `coach.py` y escribe `dashboard.html` con todo el HTML, CSS y JS, su copia para la APK en `apk/www/index.html` y, con `ui/exportar_app.js`, los datos de la app nativa. Al final ejecuta las comprobaciones.",
+  "que": "El generador: lee `data/` y el plan, construye `rows`, `DET` y `PL`, llama a `coach.py` y escribe `dashboard.html` con todo el HTML, CSS y JS, su copia para la APK en `apk/www/index.html` y, con `ui/exportar_app.js`, los datos de la app nativa. Al final ejecuta las comprobaciones.",
   "cuando": "Cada vez que se actualiza el dashboard"
  },
  "cargar_bd.py": {
@@ -333,11 +333,6 @@
   "grupo": "Descarga",
   "que": "Descarga los datos diarios (por defecto, desde el último día descargado hasta hoy, mínimo 3 días; la primera vez 90), las actividades nuevas, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera.",
   "cuando": "A mano o desde los `.bat`"
- },
- "plan.json": {
-  "grupo": "Plan",
-  "que": "Los **datos** del plan: carreras, semanas, detalle de las series, sesiones por fecha y todos los textos (incluidas las plantillas con huecos).",
-  "cuando": "Se edita a mano o con el skill `cambiar-plan`"
  },
  "run_sync.bat": {
   "grupo": "Lanzador",
@@ -468,5 +463,15 @@
   "grupo": "Dashboard",
   "que": "Tabla de tipos de actividad de Garmin (`T`: nombre, icono y color) y `ti()`. Fuente única para el dashboard y la app nativa (spec 0034).",
   "cuando": "En cada generación"
+ },
+ "plan_bd.py": {
+  "grupo": "Plan",
+  "que": "El plan de entrenamiento en Supabase: lee (con copia local sin conexión) y guarda validando antes.",
+  "cuando": "Al generar y con el skill `cambiar-plan`"
+ },
+ "db/esquema_supabase.sql": {
+  "grupo": "Base de datos",
+  "que": "Esquema `garmin` de Supabase: tablas de Garmin, `plan` y `plan_historial`, con RLS.",
+  "cuando": "Al crear o cambiar el esquema"
  }
 }

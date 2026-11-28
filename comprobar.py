@@ -3,7 +3,7 @@
 Uso:
   python comprobar.py dashboard [ruta_html]    comprueba dashboard.html (o la ruta dada)
   python comprobar.py specs [carpeta_specs]    comprueba las specs cerradas de specs/ (o la carpeta dada)
-  python comprobar.py plan [ruta_plan]         comprueba el formato de plan.json (o la ruta dada)
+  python comprobar.py plan [ruta_plan]         comprueba el formato del plan de Supabase (o de un JSON dado)
   python comprobar.py reglas                    comprueba que cada .py y .bat está en su regla y que ninguna regla coge .venv
   python comprobar.py entrenamientos [actualizar]  ejecuta los scripts de entrenamientos con un Garmin falso y compara huellas
   python comprobar.py docs [ruta_html]         comprueba que docs/ingenieria-inversa.html está al día con el código
@@ -179,7 +179,7 @@ def specs(carpeta=None):
     return max(codigo, reglas(carpeta.parent), docs(carpeta.parent / "docs" / "ingenieria-inversa.html"))
 
 
-# ----------------------------------------------------------------------------- plan.json (spec 0010)
+# ----------------------------------------------------------------------------- plan (specs 0010 y 0040)
 
 # Variantes de clase funcional (`fv`). Se usan en `dayPlan()` y `steps()` de ui/plan.js (spec 0033; antes en build_dashboard.py).
 VARIANTES_FV = {"full", "soft", "up", "gap", "strong19"}
@@ -229,7 +229,7 @@ HUECOS = {"km", "rutina", "lite", "rectas", "m", "porque", "clase", "cuestas", "
 
 
 def _textos(tx, codigo, errores):
-    """Forma de plan.json → textos y claves que necesita el código (spec 0013)."""
+    """Forma de los textos del plan y claves que necesita el código (spec 0013)."""
     if not isinstance(tx, dict):
         errores.append("textos: debe ser un objeto"); return
     for k in ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones", "ritmos", "ritmos_nota", "claves", "frases"):
@@ -286,18 +286,27 @@ def _textos(tx, codigo, errores):
             errores.append(f"{sitio}: hueco desconocido «{{{h}}}» (válidos: {', '.join(sorted(HUECOS))})")
 
 
-def plan(ruta=None, codigo=None):
+def plan(ruta=None, codigo=None, datos=None):
+    """Valida el plan: el que se le pasa en datos, el de un fichero JSON (ruta) o, si no, el de Supabase."""
     from datetime import timedelta
-    ruta = Path(ruta) if ruta else ROOT / "plan.json"
+    import plan_bd
     codigo = Path(codigo) if codigo else ROOT / "build_dashboard.py"
-    print(f"Comprobando {ruta.name}")
+    print(f"Comprobando {Path(ruta).name if ruta else 'el plan'}")
     errores, avisos = [], []
-    try:
-        p = json.loads(ruta.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return _informe("plan", [f"no existe {ruta}"])
-    except json.JSONDecodeError as e:
-        return _informe("plan", [f"no es JSON válido: {e.msg} (línea {e.lineno}, columna {e.colno})"])
+    if datos is not None:
+        p = datos
+    elif ruta:
+        try:
+            p = json.loads(Path(ruta).read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return _informe("plan", [f"no existe {ruta}"])
+        except json.JSONDecodeError as e:
+            return _informe("plan", [f"no es JSON válido: {e.msg} (línea {e.lineno}, columna {e.colno})"])
+    else:
+        try:
+            p = plan_bd.leer()
+        except plan_bd.PlanError as e:
+            return _informe("plan", [str(e)])
     falta = [k for k in ("carreras", "semanas", "detalle", "dias", "textos") if k not in p]
     if falta:
         return _informe("plan", [f"faltan secciones: {', '.join(falta)}"])
@@ -634,10 +643,10 @@ def docs(ruta=None):
     reglas_md = sorted(p.name for p in (ROOT / ".claude" / "rules").glob("*.md"))
     for s in faltan("regla", reglas_md, texto): errores.append(f"falta la regla «{s}»")
 
-    # plan.json: secciones y partes de textos; huecos de plantillas
-    p = json.loads((ROOT / "plan.json").read_text(encoding="utf-8"))
-    for s in faltan("sección", [k for k in p if not k.startswith("_")], texto): errores.append(f"falta la sección «{s}» de plan.json")
-    for s in faltan("textos", list(p.get("textos", {})), texto): errores.append(f"falta la parte «{s}» de plan.json → textos")
+    # Plan: secciones y partes de textos (de plan_bd.py, sin red); huecos de plantillas
+    import plan_bd
+    for s in faltan("sección", plan_bd.SECCIONES, texto): errores.append(f"falta la sección «{s}» del plan")
+    for s in faltan("textos", plan_bd.TEXTOS, texto): errores.append(f"falta la parte «{s}» de los textos del plan")
     for hc in sorted(HUECOS):
         if "{" + hc + "}" not in texto: errores.append(f"falta el hueco «{{{hc}}}» de las plantillas")
 

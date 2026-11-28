@@ -179,7 +179,7 @@ def auditoria(lista, reg):
     # el código del dashboard está en build_dashboard.py y, desde la spec 0034, en los ficheros comunes de ui/
     bd = leer("build_dashboard.py") + "\n" + "\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "ui").glob("*.js")))
     co, cp, nav = leer("coach.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
-    plan, arq, chg = leer("plan.json"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
+    plan, arq, chg = leer("plan_bd.py"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
     mob, pymd, sdd = leer("ui/mobile.js"), leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")
     citadas = {n for t in _git("log", "--format=%s").splitlines() for n in specs_citadas(t)}
     prueba = {  # una prueba concreta en el código de lo que entregó cada spec; para las nuevas basta su registro de criterios
@@ -188,14 +188,14 @@ def auditoria(lista, reg):
      "0003": ("sustituida por 0004 (sin entregable propio)", lambda: True),
      "0004": ("plantilla de tareas con columna Backlog", lambda: "| Backlog |" in leer("specs/_plantilla/tareas.md")),
      "0005": ("comprobar.py dashboard y specs", lambda: "def dashboard(" in cp and "def specs(" in cp),
-     "0006": ("plan en plan.json y cargar_plan()", lambda: bool(plan) and "def cargar_plan(" in bd),
+     "0006": ("plan como datos y cargar_plan()", lambda: bool(plan) and "def cargar_plan(" in bd),
      "0007": ("PL.health y PL.stats con nombre", lambda: "bb_despertar" in bd and "kcal_activas" in bd),
      "0008": ("variables --ok/--warn/--bad/--neutral", lambda: all(v in bd for v in ("--ok", "--warn", "--bad", "--neutral"))),
      "0009": ("fN/fR con coma y _n en coach.py", lambda: "const fN=" in bd and "def _n(" in co),
      "0010": ("comprobar.py plan", lambda: "def plan(" in cp and "_validar_plan" in bd),
      "0011": ("python.md lista ficheros por nombre", lambda: '"coach.py"' in pymd and '"**/*.py"' not in pymd.split("---")[1]),
      "0012": ("garmin_comun.py usado por los scripts", lambda: (ROOT / "scripts/entrenamientos/garmin_comun.py").exists()),
-     "0013": ("textos de sesión en plan.json (TS)", lambda: '"sesiones"' in plan and "TS=TX.sesiones" in bd),
+     "0013": ("textos de sesión en el plan (TS)", lambda: '"sesiones"' in plan and "TS=TX.sesiones" in bd),
      "0014": ("semanas y carreras con nombre", lambda: '"lunes"' in plan and "w.lunes" in bd and 'w["lunes"]' in co),
      "0015": ("lt/vo2/pred/peso con nombre", lambda: '"velocidad"' in bd and "a.valor" in bd and 'p["media"]' in co),
      "0016": ("comprobar.py navegador + comprobar_navegador.js", lambda: "def navegador(" in cp and bool(nav)),
@@ -304,7 +304,9 @@ def construir(ref=None):
     cp = _leer("comprobar.py")
     modos = re.findall(r'"(\w+)"\s*:', re.search(r"modos = \{([^}]*)\}", cp)[1])
     huecos = sorted(re.search(r"HUECOS = \{([^}]*)\}", cp)[1].replace('"', "").replace(" ", "").split(","))
-    plan = json.loads(_leer("plan.json"))
+    forma = _leer("plan_bd.py")
+    secciones, textos_plan = (re.findall(r'"(\w+)"', re.search(nombre + r" = \(([^)]*)\)", forma)[1])
+                              for nombre in ("SECCIONES", "TEXTOS"))
     skills = sorted(p.name for p in (ROOT / ".claude/skills").iterdir() if p.is_dir())
     desc_sk = {s: re.search(r"description: (.+)", (ROOT / ".claude/skills" / s / "SKILL.md").read_text(encoding="utf-8"))[1]
                .split(". Úsalo")[0].split(". Escribe")[0] for s in skills}
@@ -347,8 +349,8 @@ def construir(ref=None):
         "{{MAPA}}": mapa, "{{GIT}}": git_html, **git_datos, "{{AUDITORIA}}": auditoria_html, "{{HISTORIAL}}": historial, "{{REGLAS}}": tab_reglas,
         "{{SKILLS}}": tab_skills, "{{PESTANAS}}": tab_tabs, "{{CRITERIOS}}": criterios_html,
         "{{HUECOS}}": ", ".join(f"<code>{{{h}}}</code>" for h in huecos),
-        "{{SECCIONES_PLAN}}": ", ".join(code(s) for s in plan if not s.startswith("_")),
-        "{{TEXTOS}}": ", ".join(code(s) for s in plan["textos"]), "{{MODOS}}": ", ".join(code(m) for m in modos),
+        "{{SECCIONES_PLAN}}": ", ".join(code(s) for s in secciones),
+        "{{TEXTOS}}": ", ".join(code(s) for s in textos_plan), "{{MODOS}}": ", ".join(code(m) for m in modos),
         "{{N_MODOS}}": str(len(modos)), "{{N_FICHEROS}}": str(len(proyecto)), "{{FECHA}}": f"{dd}/{m_}/{a}",
         "{{ULTIMA_SPEC}}": ultima, "{{AUD_TOTAL}}": str(len(aud)), "{{AUD_OK}}": str(perfectas),
         "{{BK_HECHO}}": str(estados.get("hecho", 0)), "{{BK_DESC}}": str(estados.get("descartado", 0)),

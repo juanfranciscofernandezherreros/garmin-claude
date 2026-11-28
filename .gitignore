@@ -10,6 +10,8 @@ dashboard.html
 
 # Credenciales de la base de datos (spec 0031)
 .env
+# Certificado de Supabase, si se descarga (spec 0040)
+certs/
 
 # APK de Android (spec 0032): el www lleva tus datos; lo demás se regenera
 apk/www/index.html

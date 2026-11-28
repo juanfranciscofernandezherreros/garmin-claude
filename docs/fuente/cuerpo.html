@@ -120,7 +120,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 {{SVG:ciclo}}
 <div class="grid2">
  <div class="tarjeta"><h4>Descarga</h4><p>Tres scripts hablan con la API de Garmin (biblioteca <code>garminconnect</code>) y guardan JSON en <code>data/</code>.</p></div>
- <div class="tarjeta"><h4>Plan</h4><p><code>plan.json</code> tiene los datos del plan y todos sus textos. La lógica de la semana tipo está en el código.</p></div>
+ <div class="tarjeta"><h4>Plan</h4><p>La tabla <code>garmin.plan</code> de Supabase tiene los datos del plan y todos sus textos. La lógica de la semana tipo está en el código.</p></div>
  <div class="tarjeta"><h4>Generación</h4><p><code>build_dashboard.py</code> une datos, plan y Resumen (<code>coach.py</code>) y escribe <code>dashboard.html</code>.</p></div>
  <div class="tarjeta"><h4>Comprobación</h4><p>Cada generación se comprueba sola, también en un navegador sin ventana. Si algo falla, se para y lo enseña.</p></div>
 </div>
@@ -167,7 +167,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 <ol>
  <li><b>Actividades → <code>rows</code></b>: un registro por actividad (fecha, distancia, duración, FC, ritmo, carga, mejores parciales de 1 km, 1 milla y 5 km), de la más reciente a la más antigua.</li>
  <li><b>Detalle → <code>DET</code></b>: vueltas, zonas, clima, gráficas reducidas a 160 puntos y series de gimnasio.</li>
- <li><b>Plan</b>: <code>cargar_plan()</code> lee <code>plan.json</code> y <code>comprobar.plan()</code> valida su formato. Con un error se para aquí, antes de leer nada más.</li>
+ <li><b>Plan</b>: <code>plan_bd.leer()</code> lo trae de Supabase y <code>comprobar.plan()</code> valida su formato. Con un error se para aquí, antes de leer nada más.</li>
  <li><b>Peso, umbral, pasos y recuperación</b>: listas de objetos con nombre (<code>{fecha, kg}</code>, <code>{fecha, velocidad, fc, potencia}</code>, <code>{fecha, pasos, kcal…}</code>, <code>{fecha, sueno_h, vfc…}</code>).</li>
  <li><b>Forma</b>: <code>PL.vo2</code> = <code>{fecha, valor}</code>, <code>PL.pred</code> = <code>{fecha, t5k, t10k, media, maraton}</code> en segundos.</li>
  <li><b>Resumen</b>: <code>coach(rows, DET, PL)</code>. Si fallara, el dashboard se genera igualmente con un aviso.</li>
@@ -189,16 +189,16 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 <tr><td><code>PL.races</code></td><td><code>fecha</code>, <code>nombre</code>, <code>distancia</code>, <code>provisional</code></td></tr>
 <tr><td><code>PL.lt</code> · <code>PL.vo2</code> · <code>PL.pred</code></td><td><code>{fecha, velocidad, fc, potencia}</code> · <code>{fecha, valor}</code> · <code>{fecha, t5k, t10k, media, maraton}</code></td></tr>
 <tr><td><code>PL.weight</code></td><td><code>profile</code> (peso del perfil) y <code>series</code> de <code>{fecha, kg}</code></td></tr>
-<tr><td><code>PL.detail</code> · <code>PL.dias</code> · <code>PL.textos</code></td><td>De <code>plan.json</code> (sección 5)</td></tr>
+<tr><td><code>PL.detail</code> · <code>PL.dias</code> · <code>PL.textos</code></td><td>Del plan (sección 5)</td></tr>
 <tr><td><code>PL.coach</code></td><td><code>verdict</code>, <code>msg</code>, <code>msg_partes</code>, <code>good</code>, <code>watch</code>, <code>info</code>, <code>actions</code>, <code>kpi</code>, <code>vol</code>, <code>days_since_run</code></td></tr>
 </tbody></table></div>
 </section>
 
 <section id="plan">
 <h2>5. Plan de entrenamiento</h2>
-<p class="lead">Los <b>datos y los textos</b> del plan están en <code>plan.json</code>; la <b>lógica</b> (qué toca cada día de la semana según el número de semana) está en <code>dayPlan()</code> y <code>steps()</code>.</p>
+<p class="lead">Los <b>datos y los textos</b> del plan están en Supabase (<code>garmin.plan</code>, spec 0040); la <b>lógica</b> (qué toca cada día de la semana según el número de semana) está en <code>dayPlan()</code> y <code>steps()</code>.</p>
 {{SVG:plan}}
-<h3>Secciones de <code>plan.json</code></h3>
+<h3>Secciones del plan</h3>
 <p>Secciones: {{SECCIONES_PLAN}}. Dentro de <code>textos</code>: {{TEXTOS}}.</p>
 <div class="tw"><table><thead><tr><th>Sección</th><th>Forma</th><th>Para qué</th></tr></thead><tbody>
 <tr><td><code>carreras</code></td><td><code>{"fecha", "nombre", "distancia", "provisional"}</code></td><td>Carreras del plan; el domingo de su semana se convierte en carrera.</td></tr>
@@ -292,13 +292,13 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <p class="lead"><code>comprobar.py</code> tiene {{N_MODOS}} modos ({{MODOS}}). Todos imprimen <code>ERROR</code>/<code>AVISO</code> y salen con 1 si hay errores; ninguno imprime datos personales.</p>
 {{SVG:comprobaciones}}
 <div class="tw"><table><thead><tr><th>Modo</th><th>Detecta</th></tr></thead><tbody>
-<tr><td><code>plan</code></td><td>Formato de <code>plan.json</code>: fechas, lunes que caen en lunes, semanas consecutivas, tipos de día, km numéricos, semanas existentes, variantes, campos desconocidos (aviso), plantillas y frases que usa el código, huecos desconocidos.</td></tr>
+<tr><td><code>plan</code></td><td>Formato del plan: fechas, lunes que caen en lunes, semanas consecutivas, tipos de día, km numéricos, semanas existentes, variantes, campos desconocidos (aviso), plantillas y frases que usa el código, huecos desconocidos.</td></tr>
 <tr><td><code>dashboard</code></td><td>Sintaxis del JavaScript con <code>node --check</code> (cada bloque y todos juntos, para pillar declaraciones duplicadas), JSON incrustado válido, cada pestaña con contenedor y función.</td></tr>
 <tr><td><code>navegador</code></td><td>Abre el HTML en Edge o Chrome sin ventana (perfil temporal que se borra) en escritorio, móvil y escritorio oscuro. Error con excepciones, <code>console.error</code>, pestañas vacías, gráficas sin dibujar, <code>undefined</code>/<code>NaN</code> en pantalla, scroll horizontal en móvil, tema oscuro que no se aplica o una ficha sin «Qué hacer». Sin navegador o sin Node, solo avisa.</td></tr>
 <tr><td><code>specs</code></td><td>En cada spec cerrada: criterios marcados, tareas hechas, «Revisión al cierre» y los ítems de backlog que resolvió en <code>hecho</code>. Al final ejecuta <code>reglas</code> y <code>docs</code>.</td></tr>
 <tr><td><code>reglas</code></td><td>Cada <code>.py</code> y <code>.bat</code> del proyecto está en <code>paths:</code> de su regla; ningún patrón coge ficheros de <code>.venv</code>.</td></tr>
 <tr><td><code>entrenamientos</code></td><td>Los scripts de entrenamientos siguen enviando lo mismo (Garmin falso, red bloqueada).</td></tr>
-<tr><td><code>docs</code></td><td>Este documento sigue al día: menciona cada fichero de git, modo, pestaña, skill, regla, sección de <code>plan.json</code>, hueco y spec cerrada, y no carga nada externo (spec 0023).</td></tr>
+<tr><td><code>docs</code></td><td>Este documento sigue al día: menciona cada fichero de git, modo, pestaña, skill, regla, sección del plan, hueco y spec cerrada, y no carga nada externo (spec 0023).</td></tr>
 </tbody></table></div>
 <div class="bien">La generación completa tarda unos 8 s: 1,4 s de generar y el resto de comprobar en el navegador las tres vistas.</div>
 </section>
@@ -336,9 +336,9 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <h2>12. Puntos frágiles y cambios habituales</h2>
 <h3>Dónde tocar para cada cosa</h3>
 <div class="tw"><table><thead><tr><th>Quiero…</th><th>Se toca</th><th>Con</th></tr></thead><tbody>
-<tr><td>Cambiar la sesión de un día</td><td><code>plan.json → dias</code></td><td>skill <code>cambiar-plan</code></td></tr>
-<tr><td>Cambiar km, tirada o sesión clave de una semana</td><td><code>plan.json → semanas</code> / <code>detalle</code></td><td>skill <code>cambiar-plan</code></td></tr>
-<tr><td>Cambiar un texto (rutina, carrera, rodaje…)</td><td><code>plan.json → textos</code> (sin cambiar los nombres de los huecos)</td><td>skill <code>cambiar-plan</code></td></tr>
+<tr><td>Cambiar la sesión de un día</td><td><code>garmin.plan → dias</code></td><td>skill <code>cambiar-plan</code></td></tr>
+<tr><td>Cambiar km, tirada o sesión clave de una semana</td><td><code>garmin.plan → semanas</code> / <code>detalle</code></td><td>skill <code>cambiar-plan</code></td></tr>
+<tr><td>Cambiar un texto (rutina, carrera, rodaje…)</td><td><code>garmin.plan → textos</code> (sin cambiar los nombres de los huecos)</td><td>skill <code>cambiar-plan</code></td></tr>
 <tr><td>Cambiar qué toca cada día de la semana tipo</td><td><code>dayPlan()</code> en <code>build_dashboard.py</code></td><td>spec SDD</td></tr>
 <tr><td>Hacer el Resumen más exigente o más suave</td><td><code>coach.py</code></td><td>skill <code>ajustar-resumen</code></td></tr>
 <tr><td>Enviar un entrenamiento al reloj</td><td>script nuevo en <code>scripts/entrenamientos/</code></td><td>skill <code>crear-entrenamiento-garmin</code></td></tr>
@@ -394,7 +394,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
  <li><code>ARQUITECTURA.md</code> §6.2 todavía leía la sesión clave por posición (<code>PLAN.weeks[i][5]</code>): ahora <code>semana.clave</code>.</li>
  <li><code>ARQUITECTURA.md</code> §2.2 decía «Material (local, fuera de git)»: desde la spec 0021 está en <code>scripts/material/</code> y en git.</li>
  <li><code>ARQUITECTURA.md</code> §4 ponía la carga del plan en el paso 9; en el código es el paso 3 (antes de leer peso, pasos y recuperación).</li>
- <li><code>ARQUITECTURA.md</code> §2.5 decía que la regla <code>plan.md</code> se aplica solo a <code>build_dashboard.py</code>; también a <code>plan.json</code>.</li>
+ <li><code>ARQUITECTURA.md</code> §2.5 decía que la regla <code>plan.md</code> se aplica solo a <code>build_dashboard.py</code>; también al fichero del plan que había entonces.</li>
  <li><code>specs/README.md</code> no explicaba que un ítem <b>descartado</b> no va en la columna «Backlog» de una tarea (lo aprendido en la spec 0021).</li>
 </ul>
 <div class="bien">Sin otras discrepancias: todas las specs cerradas tienen criterios marcados, tareas hechas, changelog, commit y su entregable en el código. La 0003 figura como «sustituida por 0004», que es su estado final correcto.</div>

@@ -1,5 +1,6 @@
 """Genera dashboard.html (un solo archivo, sin internet) desde data/activities y data/activity_detail."""
 import json
+import plan_bd
 import sys
 from pathlib import Path
 
@@ -72,30 +73,25 @@ for r in rows:
         o["sets"] = sets
     DET[r["activityId"]] = o
 
-# Plan de entrenamiento (spec 0006): vive en plan.json, se edita ahí sin tocar código.
+# Plan de entrenamiento: vive en Supabase (spec 0040); se cambia con plan_bd.py, sin tocar código.
 # Por dentro se mantienen los nombres de siempre (races, weeks, detail) para no cambiar el resto del programa.
-def cargar_plan(ruta):
-    try:
-        p = json.loads(ruta.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        sys.exit(f"No existe {ruta.name}: es el plan de entrenamiento y es obligatorio.")
-    except json.JSONDecodeError as e:
-        sys.exit(f"{ruta.name} no es JSON válido: {e.msg} (línea {e.lineno}, columna {e.colno}).")
-    falta = [k for k in ("carreras", "semanas", "detalle", "dias", "textos") if k not in p]
-    if falta:
-        sys.exit(f"A {ruta.name} le falta: {', '.join(falta)}.")
+def cargar_plan(p):
     try:
         detalle = {int(k): v for k, v in p["detalle"].items()}  # coach.py busca la semana por número
     except ValueError:
-        sys.exit(f"{ruta.name}: las claves de «detalle» deben ser números de semana.")
+        sys.exit("Plan: las claves de «detalle» deben ser números de semana.")
     return {"races": p["carreras"], "weeks": p["semanas"], "detail": detalle, "dias": p["dias"], "textos": p["textos"]}
 
 
-PLAN = cargar_plan(ROOT / "plan.json")
-# Formato de plan.json (spec 0010): con errores se para antes de generar nada
+try:
+    _plan = plan_bd.leer()
+except plan_bd.PlanError as e:
+    sys.exit(f"No se puede leer el plan: {e}.")
+# Formato del plan (spec 0010): con errores se para antes de generar nada
 from comprobar import plan as _validar_plan
-if _validar_plan(ROOT / "plan.json"):
-    sys.exit("plan.json tiene errores de formato (detalle arriba). Corrígelos y vuelve a generar.")
+if _validar_plan(datos=_plan):
+    sys.exit("El plan tiene errores de formato (detalle arriba). Corrígelos con plan_bd.py y vuelve a generar.")
+PLAN = cargar_plan(_plan)
 
 # Peso: pesajes de Garmin (si los hay) y peso del perfil como respaldo
 WEIGHT = {"profile": None, "series": []}

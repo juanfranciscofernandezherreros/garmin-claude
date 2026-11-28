@@ -8,6 +8,7 @@ paths:
   - "garmin_details.py"
   - "garmin_login.py"
   - "garmin_sync.py"
+  - "plan_bd.py"
   - "serve.py"
   - "scripts/**/*.py"
   - "docs/*.py"
@@ -26,3 +27,4 @@ paths:
 - No borres ficheros de `data/`. Se regeneran desde Garmin.
 - **Base de datos (spec 0031):** `cargar_bd.py` usa `pg8000` (Python puro). No uses `psycopg[binary]`: el Control de aplicaciones de Windows bloquea su DLL. La conexión sale de `.env` y solo va a `127.0.0.1`. Toda escritura es *upsert*: repetir la carga no duplica.
 - No escribas la contraseña de `.env` en código, logs, commits ni mensajes.
+- **Plan en Supabase (spec 0040):** `plan_bd.py` es el único que lee y escribe `garmin.plan`. Sus errores no muestran la cadena de conexión: no añadas `str(e)` de la conexión a un mensaje.

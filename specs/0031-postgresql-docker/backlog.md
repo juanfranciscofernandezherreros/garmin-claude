@@ -5,7 +5,7 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
 | B1 | Que build_dashboard.py lea los datos de PostgreSQL en lugar de los JSON de data/ | Alcance de la spec | media | pendiente |
-| B2 | Guardar también el plan (plan.json) en la base de datos | Alcance de la spec | baja | pendiente |
+| B2 | Guardar también el plan (plan.json) en la base de datos | Alcance de la spec | baja | hecho (spec 0040, T3) |
 
 ## Estados
 

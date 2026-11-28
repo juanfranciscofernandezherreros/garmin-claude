@@ -1,177 +1,16 @@
-"""Genera dashboard.html (un solo archivo, que se abre sin internet) con los datos y el plan de Supabase."""
+"""Genera dashboard.html con los datos y el plan de Supabase, y los datos de las apps (APK y app nativa).
+
+La plantilla de la página está aquí (pagina()); el cálculo de los datos, en datos_dashboard.py (spec 0049).
+notas_local.py usa las dos cosas para servir el dashboard al día sin generar nada.
+"""
 import json
-import datos_bd
-import plan_bd
 import sys
 from pathlib import Path
 
+from datos_dashboard import ErrorDatos, construir
+
 ROOT = Path(__file__).parent
-# Todo sale de Supabase (spec 0041). Si no se puede leer, se para aquí y el dashboard anterior no se toca.
-try:
-    BD = datos_bd.leer_todo()
-except plan_bd.PlanError as e:
-    sys.exit(f"No se puede generar el dashboard: {e}.")
-if not BD["actividades"]:
-    sys.exit("No hay actividades en Supabase: ejecuta antes garmin_sync.py.")
-acts = BD["actividades"]
-METRICAS = BD["metricas"]
-
-
-def rnd(v, n=1):
-    return None if v is None else round(v, n)
-
-
-KEYS = ["activityId", "activityName", "startTimeLocal", "distance", "duration", "calories", "averageHR",
-        "maxHR", "elevationGain", "averageSpeed", "aerobicTrainingEffect", "vO2MaxValue",
-        "activityTrainingLoad", "locationName"]
-rows = []
-for a in acts:
-    r = {k: a.get(k) for k in KEYS}
-    r["type"] = a["activityType"]["typeKey"]
-    r["fs"] = [rnd(a.get("fastestSplit_1000"), 0), rnd(a.get("fastestSplit_1609"), 0), rnd(a.get("fastestSplit_5000"), 0)]
-    for k in ("distance", "duration", "averageSpeed"):
-        r[k] = rnd(r[k], 2)
-    rows.append(r)
-rows.sort(key=lambda r: r["startTimeLocal"], reverse=True)
-
-MAXPTS = 160
-
-
-def down(v, step):
-    return None if v is None else v[::step]
-
-
-DET = {}
-for r in rows:
-    d = BD["detalles"].get(r["activityId"])
-    if d is None:
-        continue
-    o = {}
-    o["laps"] = [[rnd(l.get("distance"), 0), rnd(l.get("duration"), 0), l.get("averageHR"), l.get("maxHR"),
-                  rnd(l.get("averageSpeed"), 3), l.get("elevationGain"), rnd(l.get("averageRunCadence"), 0),
-                  l.get("averagePower")] for l in (d.get("splits") or {}).get("lapDTOs", [])]
-    o["zones"] = [[z["zoneNumber"], round(z["secsInZone"]), z["zoneLowBoundary"]] for z in (d.get("hr_zones") or [])]
-    w = d.get("weather") or {}
-    if w.get("temp") is not None:
-        o["wx"] = [round((w["temp"] - 32) * 5 / 9), w.get("relativeHumidity"), w.get("windSpeed")]
-    s = d.get("series") or {}
-    idx = {m["key"]: m["metricsIndex"] for m in s.get("metricDescriptors", [])}
-    ms = [m["metrics"] for m in s.get("activityDetailMetrics", [])]
-    if ms:
-        step = max(1, len(ms) // MAXPTS)
-        ms = ms[::step]
-
-        def col(key, n=1):
-            i = idx.get(key)
-            return None if i is None else [rnd(m[i], n) for m in ms]
-        ss = {"t": col("sumDuration", 0), "hr": col("directHeartRate", 0), "sp": col("directSpeed", 2),
-              "el": col("directElevation", 0), "cad": col("directRunCadence", 0), "pw": col("directPower", 0)}
-        o["s"] = {k: v for k, v in ss.items() if v and any(x is not None for x in v)}
-    sets = []
-    for st in (d.get("exercise_sets") or {}).get("exerciseSets", []) or []:
-        if st.get("setType") != "ACTIVE":
-            continue
-        ex = (st.get("exercises") or [{}])[0]
-        sets.append([ex.get("name") or ex.get("category"), st.get("repetitionCount"), st.get("weight"),
-                     round(st.get("duration") or 0)])
-    if sets:
-        o["sets"] = sets
-    DET[r["activityId"]] = o
-
-# Plan de entrenamiento: vive en Supabase (spec 0040); se cambia con plan_bd.py, sin tocar código.
-# Por dentro se mantienen los nombres de siempre (races, weeks, detail) para no cambiar el resto del programa.
-def cargar_plan(p):
-    try:
-        detalle = {int(k): v for k, v in p["detalle"].items()}  # coach.py busca la semana por número
-    except ValueError:
-        sys.exit("Plan: las claves de «detalle» deben ser números de semana.")
-    return {"races": p["carreras"], "weeks": p["semanas"], "detail": detalle, "dias": p["dias"], "textos": p["textos"]}
-
-
-try:
-    _plan = plan_bd.leer()
-except plan_bd.PlanError as e:
-    sys.exit(f"No se puede leer el plan: {e}.")
-# Formato del plan (spec 0010): con errores se para antes de generar nada
-from comprobar import plan as _validar_plan
-if _validar_plan(datos=_plan):
-    sys.exit("El plan tiene errores de formato (detalle arriba). Corrígelos con plan_bd.py y vuelve a generar.")
-PLAN = cargar_plan(_plan)
-
-# Peso: pesajes de Garmin (si los hay) y peso del perfil como respaldo
-WEIGHT = {"profile": None, "series": []}
-try:
-    prof = METRICAS["perfil"]
-    WEIGHT["profile"] = round(prof["userData"]["weight"] / 1000, 1)
-except Exception:
-    pass
-# Pesajes de Garmin y apuntados a mano: los de mano mandan sobre los de Garmin del mismo día
-WEIGHT["series"] = sorted([d, w] for d, w in {**BD["pesos"]["garmin"], **BD["pesos"]["manual"]}.items())
-# Al dashboard llegan como objetos {fecha, kg} (spec 0015); arriba se ordenan como pares
-WEIGHT["series"] = [{"fecha": d, "kg": w} for d, w in WEIGHT["series"]]
-PLAN["weight"] = WEIGHT
-
-# Umbral de lactato: {fecha, velocidad (m/s), fc, potencia (W)} (spec 0015). Garmin guarda la velocidad en décimas de m/s
-LT = {}
-if METRICAS.get("lactato"):
-    lt = METRICAS["lactato"]
-    for key, campo, f in (("speed", "velocidad", lambda v: round(v * 10, 3)), ("heart_rate", "fc", round), ("power", "potencia", round)):
-        for x in lt.get(key) or []:
-            if x.get("value") is not None:
-                LT.setdefault(x["from"], {"fecha": x["from"], "velocidad": None, "fc": None, "potencia": None})[campo] = f(x["value"])
-PLAN["lt"] = sorted(LT.values(), key=lambda r: r["fecha"])
-
-# Pasos y calorías diarias (spec 0007): objetos {fecha, pasos, objetivo, kcal, kcal_activas}
-STATS = []
-for fecha, s in sorted(BD["diario"]["stats"].items()):
-    s = s or {}
-    if s.get("totalSteps") is not None or s.get("totalKilocalories"):
-        STATS.append({"fecha": fecha, "pasos": s.get("totalSteps") or 0, "objetivo": s.get("dailyStepGoal") or 10000,
-                      "kcal": round(s.get("totalKilocalories") or 0), "kcal_activas": round(s.get("activeKilocalories") or 0)})
-PLAN["stats"] = STATS
-
-
-def hrs(s):
-    return None if not s else round(s / 3600, 2)
-
-
-# Recuperación diaria (spec 0007): objetos {fecha, sueno_h, sueno_pts, profundo_h, rem_h, vfc, vfc_7d, vfc_estado,
-#  vfc_baja, vfc_alta, fc_reposo, bb_despertar, bb_max, bb_min, estres}
-HEALTH = []
-for fecha, s in sorted(BD["diario"]["stats"].items()):
-    s = s or {}
-    sl = (BD["diario"]["sleep"].get(fecha) or {}).get("dailySleepDTO") or {}
-    hv = (BD["diario"]["hrv"].get(fecha) or {}).get("hrvSummary") or {}
-    bl = hv.get("baseline") or {}
-    stress = s.get("averageStressLevel")
-    HEALTH.append({"fecha": fecha, "sueno_h": hrs(sl.get("sleepTimeSeconds")),
-                   "sueno_pts": ((sl.get("sleepScores") or {}).get("overall") or {}).get("value"),
-                   "profundo_h": hrs(sl.get("deepSleepSeconds")), "rem_h": hrs(sl.get("remSleepSeconds")),
-                   "vfc": hv.get("lastNightAvg"), "vfc_7d": hv.get("weeklyAvg"), "vfc_estado": hv.get("status"),
-                   "vfc_baja": bl.get("balancedLow"), "vfc_alta": bl.get("balancedUpper"),
-                   "fc_reposo": s.get("restingHeartRate"), "bb_despertar": s.get("bodyBatteryAtWakeTime"),
-                   "bb_max": s.get("bodyBatteryHighestValue"), "bb_min": s.get("bodyBatteryLowestValue"),
-                   "estres": stress if stress is not None and stress >= 0 else None})
-PLAN["health"] = HEALTH
-
-# VO2 max semanal {fecha, valor} y predicciones de carrera {fecha, t5k, t10k, media, maraton} en segundos (spec 0015)
-PLAN["vo2"] = [{"fecha": d, "valor": v} for d, v in sorted(
-                   [g["calendarDate"], g.get("vo2MaxPreciseValue") or g.get("vo2MaxValue")]
-                   for g in ((x or {}).get("generic") for x in (METRICAS.get("vo2max") or []))
-                   if g and g.get("calendarDate") and (g.get("vo2MaxPreciseValue") or g.get("vo2MaxValue")))]
-PLAN["pred"] = [{"fecha": d, "t5k": a, "t10k": b, "media": c, "maraton": m} for d, a, b, c, m in sorted(
-                    {x["calendarDate"]: [x["calendarDate"], x.get("time5K"), x.get("time10K"), x.get("timeHalfMarathon"),
-                                         x.get("timeMarathon")]
-                     for x in (METRICAS.get("predicciones") or []) if x and x.get("calendarDate")}.values())]
-
-# Resumen del entrenador personal (coach.py): se recalcula en cada generación
-from coach import coach as _coach
-try:
-    _lthr = (METRICAS.get("perfil") or {}).get("userData", {}).get("lactateThresholdHeartRate")
-    PLAN["coach"] = _coach(rows, DET, PLAN, lthr=_lthr)
-except Exception as e:  # el dashboard se genera aunque falle el análisis
-    print("Aviso: no se pudo generar el resumen del entrenador:", e)
-    PLAN["coach"] = None
+UI = ROOT / "ui"
 
 TEMPLATE = r"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -342,7 +181,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:28px 16px 36px}
  <div class="chips" id="chips"></div></div>
 </div></header>
 <div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="nu" hidden></div><div id="no" hidden></div></div>
-<footer>Datos de Garmin Connect · __NACT__ actividades · generado el __BUILT__</footer>
+<footer>Datos de Garmin Connect · __NACT__ actividades · leídos de Supabase el __BUILT__<span id="recarga" hidden> · <a href="?fresco=1" style="color:var(--ac)">Volver a leer</a></span></footer>
 <div id="dr" role="dialog" aria-modal="true"><div id="drc"></div></div><div id="tip"></div>
 <script id="dj" type="application/json">__DATA__</script>
 <script id="xj" type="application/json">__DET__</script>
@@ -528,7 +367,7 @@ function predCard(){
  const ch=d=>{if(d==null)return '–';return `<span style="color:${d<0?'var(--ok)':d>0?'var(--bad)':'var(--mut)'}">${d<0?'−':d>0?'+':''}${fT(Math.abs(d))}</span>`};
  return `<div class="card c6" style="border-top:3px solid #6366f1"><h2>Predicción de carrera · Garmin</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Distancia</th><th>Tiempo</th><th>Ritmo</th><th>vs 3 meses</th><th>vs 1 año</th></tr></thead><tbody>`+
   Pd.filas.map(F=>`<tr><td><b>${F.nombre}</b></td><td><b>${F.t?fT(F.t):'–'}</b></td><td>${F.t?fP(F.metros/F.t)+' /km':'–'}</td><td>${ch(F.tresMeses)}</td><td>${ch(F.unAnyo)}</td></tr>`).join('')+
-  `</tbody></table></div><div class="sm" style="margin-top:8px">Actualizada el ${fD(Pd.fecha+' 00:00')}. Objetivo del plan para la media: 2:05–2:10. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.</div><div class="sm" style="margin-top:8px">Evolución de la predicción de la media:</div><div id="pr" style="margin-top:8px"></div></div>`}
+  `</tbody></table></div><div class="sm" style="margin-top:8px">Actualizada el ${fD(Pd.fecha+' 00:00')}. Objetivo del plan para la media: 2:10, que se revisa tras Alcobendas y el test VAM. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.</div><div class="sm" style="margin-top:8px">Evolución de la predicción de la media:</div><div id="pr" style="margin-top:8px"></div></div>`}
 function renderRd(){
  // Cálculos en ui/forma.js (spec 0034): récords, marcas y series de carrera, los mismos que recibe la app nativa
  const MK=marcasDatos(),{longest,best,me,mc,mv}=MK;
@@ -824,63 +663,81 @@ document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.range=+b.d
  const ap=()=>{if(t)r.dataset.theme=t;else delete r.dataset.theme;b.innerHTML=lab[t];b.title='Tema: '+(t||'automático')};ap();
  b.onclick=()=>{t=seq[(seq.indexOf(t)+1)%3];try{localStorage.setItem('theme',t)}catch(e){}ap();setTab()}})();
 renderChips();setTab();
+// Servido por notas_local.py (spec 0049): enlace para volver a leer Supabase
+if(location.protocol.startsWith('http'))$('#recarga').hidden=false;
 </script></body></html>"""
+
 
 def js(o, **kw):
     return json.dumps(o, separators=(",", ":"), **kw).replace("</", "<\\/")
 
 
-from datetime import datetime
-html = TEMPLATE.replace("__BUILT__", datetime.now().strftime("%d/%m/%Y %H:%M")).replace("__NACT__", str(len(rows))) \
-    .replace("__DATA__", js(rows, ensure_ascii=False)).replace("__DET__", js(DET)).replace("__PLAN__", js(PLAN, ensure_ascii=False))
-# Diseño móvil (el mismo en la web y en la APK): ui/mobile.css y ui/mobile.js se incrustan en el HTML
-UI = ROOT / "ui"
-# Lógica del plan (spec 0033): ui/plan.js, la misma que usa la app nativa
-# Salud de Hoy (spec 0034): ui/salud.js, el mismo cálculo que recibe la app nativa
-# Secciones del dashboard que comparten cálculo con la app nativa (spec 0034): tipos, Actividad, Forma y Resumen
-html = html.replace("/*__FORMATO_JS__*/", (UI / "formato.js").read_text(encoding="utf-8").rstrip("\n"), 1)
-html = html.replace("/*__AGENDA_JS__*/", (UI / "agenda.js").read_text(encoding="utf-8").rstrip("\n"), 1)
-html = html.replace("/*__NUTRICION_JS__*/", (UI / "nutricion.js").read_text(encoding="utf-8").rstrip("\n"), 1)
-html = html.replace("/*__NOTAS_JS__*/", (UI / "notas.js").read_text(encoding="utf-8").rstrip("\n"), 1)  # spec 0042
-html = html.replace("/*__TIPOS_JS__*/", (UI / "tipos.js").read_text(encoding="utf-8").rstrip("\n"), 1)
-html = html.replace("/*__ACTIVIDAD_JS__*/", (UI / "actividad.js").read_text(encoding="utf-8").rstrip("\n"), 1)
-html = html.replace("/*__FORMA_JS__*/", (UI / "forma.js").read_text(encoding="utf-8").rstrip("\n"), 1)
-html = html.replace("/*__RESUMEN_JS__*/", (UI / "resumen.js").read_text(encoding="utf-8").rstrip("\n"), 1)
-html = html.replace("/*__SALUD_JS__*/", (UI / "salud.js").read_text(encoding="utf-8").rstrip("\n"), 1)
-html = html.replace("/*__PLAN_JS__*/", (UI / "plan.js").read_text(encoding="utf-8").rstrip("\n"), 1)
-_css = (UI / "mobile.css").read_text(encoding="utf-8")
-_js = (UI / "mobile.js").read_text(encoding="utf-8")
-assert html.count("</style></head>") == 1 and html.endswith("</script></body></html>")
-html = html.replace("</style></head>", _css + "</style></head>", 1)
-html = html[: -len("</body></html>")] + "<script>" + _js + "</script></body></html>"
-(ROOT / "dashboard.html").write_text(html, encoding="utf-8")
-print("dashboard.html generado:", len(rows), "actividades,", round(len(html) / 1024), "KB")
-# APK (spec 0032): el www de la app es este mismo HTML más cordova.js, así la web y la APK nunca se separan
-from comprobar import html_apk as _html_apk
-if (ROOT / "apk" / "config.xml").exists():
-    (ROOT / "apk" / "www").mkdir(exist_ok=True)
-    (ROOT / "apk" / "www" / "index.html").write_text(_html_apk(html), encoding="utf-8")
-    print("apk/www/index.html actualizado (mismo dashboard + cordova.js)")
-# App nativa (spec 0033): los mismos datos y la misma lógica del plan (ui/plan.js), exportados con Node a datos.json
-if (ROOT / "android" / "app").exists():
-    import shutil as _sh, subprocess as _sp, tempfile as _tf
-    _node = _sh.which("node")
-    if not _node:
-        print("Aviso: sin Node no se exportan los datos de la app nativa (android/)")
-    else:
-        with _tf.TemporaryDirectory() as _d:
-            _ent = Path(_d) / "entrada.json"
-            _ent.write_text(json.dumps({"PL": PLAN, "D": rows, "X": DET, "generado": datetime.now().strftime("%Y-%m-%dT%H:%M"),
-                                        "hoy": datetime.now().strftime("%Y-%m-%d")}, ensure_ascii=False), encoding="utf-8")
-            _r = _sp.run([_node, str(UI / "exportar_app.js"), str(_ent),
-                          str(ROOT / "android" / "app" / "src" / "main" / "assets" / "datos.json")],
-                         capture_output=True, text=True, encoding="utf-8", errors="replace")
-        print(_r.stdout.strip() or "Aviso: la exportación de la app nativa no ha dicho nada")
-        if _r.returncode:
-            print("Aviso: no se han exportado los datos de la app nativa:", _r.stderr.strip()[-300:])
+def pagina(datos):
+    """El HTML completo del dashboard con estos datos (los de construir())."""
+    html = TEMPLATE.replace("__BUILT__", datos["leido"]).replace("__NACT__", str(len(datos["D"]))) \
+        .replace("__DATA__", js(datos["D"], ensure_ascii=False)).replace("__DET__", js(datos["X"])).replace("__PLAN__", js(datos["PL"], ensure_ascii=False))
+    # Diseño móvil (el mismo en la web y en la APK): ui/mobile.css y ui/mobile.js se incrustan en el HTML
+    # Lógica del plan (spec 0033): ui/plan.js, la misma que usa la app nativa
+    # Salud de Hoy (spec 0034): ui/salud.js, el mismo cálculo que recibe la app nativa
+    # Secciones del dashboard que comparten cálculo con la app nativa (spec 0034): tipos, Actividad, Forma y Resumen
+    html = html.replace("/*__FORMATO_JS__*/", (UI / "formato.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+    html = html.replace("/*__AGENDA_JS__*/", (UI / "agenda.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+    html = html.replace("/*__NUTRICION_JS__*/", (UI / "nutricion.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+    html = html.replace("/*__NOTAS_JS__*/", (UI / "notas.js").read_text(encoding="utf-8").rstrip("\n"), 1)  # spec 0042
+    html = html.replace("/*__TIPOS_JS__*/", (UI / "tipos.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+    html = html.replace("/*__ACTIVIDAD_JS__*/", (UI / "actividad.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+    html = html.replace("/*__FORMA_JS__*/", (UI / "forma.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+    html = html.replace("/*__RESUMEN_JS__*/", (UI / "resumen.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+    html = html.replace("/*__SALUD_JS__*/", (UI / "salud.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+    html = html.replace("/*__PLAN_JS__*/", (UI / "plan.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+    _css = (UI / "mobile.css").read_text(encoding="utf-8")
+    _js = (UI / "mobile.js").read_text(encoding="utf-8")
+    assert html.count("</style></head>") == 1 and html.endswith("</script></body></html>")
+    html = html.replace("</style></head>", _css + "</style></head>", 1)
+    html = html[: -len("</body></html>")] + "<script>" + _js + "</script></body></html>"
+    return html
 
-# Comprobación automática del HTML generado (spec 0005) y, si pasa, en un navegador sin ventana (spec 0016):
-# si algo falla, sale con error para que «Actualizar dashboard.bat» se pare y lo enseñe.
-from comprobar import dashboard as _comprobar, navegador as _comprobar_navegador
-_codigo = _comprobar(ROOT / "dashboard.html")
-sys.exit(_codigo or _comprobar_navegador(ROOT / "dashboard.html"))
+
+def main():
+    from datetime import datetime
+    try:
+        datos = construir()
+    except ErrorDatos as e:
+        sys.exit(str(e))
+    rows, DET, PLAN = datos["D"], datos["X"], datos["PL"]
+    html = pagina(datos)
+    (ROOT / "dashboard.html").write_text(html, encoding="utf-8")
+    print("dashboard.html generado:", len(rows), "actividades,", round(len(html) / 1024), "KB")
+    # APK (spec 0032): el www de la app es este mismo HTML más cordova.js, así la web y la APK nunca se separan
+    from comprobar import html_apk as _html_apk
+    if (ROOT / "apk" / "config.xml").exists():
+        (ROOT / "apk" / "www").mkdir(exist_ok=True)
+        (ROOT / "apk" / "www" / "index.html").write_text(_html_apk(html), encoding="utf-8")
+        print("apk/www/index.html actualizado (mismo dashboard + cordova.js)")
+    # App nativa (spec 0033): los mismos datos y la misma lógica del plan (ui/plan.js), exportados con Node a datos.json
+    if (ROOT / "android" / "app").exists():
+        import shutil as _sh, subprocess as _sp, tempfile as _tf
+        _node = _sh.which("node")
+        if not _node:
+            print("Aviso: sin Node no se exportan los datos de la app nativa (android/)")
+        else:
+            with _tf.TemporaryDirectory() as _d:
+                _ent = Path(_d) / "entrada.json"
+                _ent.write_text(json.dumps({"PL": PLAN, "D": rows, "X": DET, "generado": datetime.now().strftime("%Y-%m-%dT%H:%M"),
+                                            "hoy": datetime.now().strftime("%Y-%m-%d")}, ensure_ascii=False), encoding="utf-8")
+                _r = _sp.run([_node, str(UI / "exportar_app.js"), str(_ent),
+                              str(ROOT / "android" / "app" / "src" / "main" / "assets" / "datos.json")],
+                             capture_output=True, text=True, encoding="utf-8", errors="replace")
+            print(_r.stdout.strip() or "Aviso: la exportación de la app nativa no ha dicho nada")
+            if _r.returncode:
+                print("Aviso: no se han exportado los datos de la app nativa:", _r.stderr.strip()[-300:])
+
+    # Comprobación automática del HTML generado (spec 0005) y, si pasa, en un navegador sin ventana (spec 0016):
+    # si algo falla, sale con error para que «Actualizar dashboard.bat» se pare y lo enseñe.
+    from comprobar import dashboard as _comprobar, navegador as _comprobar_navegador
+    _codigo = _comprobar(ROOT / "dashboard.html")
+    sys.exit(_codigo or _comprobar_navegador(ROOT / "dashboard.html"))
+
+
+if __name__ == "__main__":
+    main()

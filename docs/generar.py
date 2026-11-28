@@ -177,7 +177,7 @@ def tipo_veredicto(v):
 def auditoria(lista, reg):
     leer = _leer
     # el código del dashboard está en build_dashboard.py y, desde la spec 0034, en los ficheros comunes de ui/
-    bd = leer("build_dashboard.py") + "\n" + "\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "ui").glob("*.js")))
+    bd = leer("build_dashboard.py") + "\n" + leer("datos_dashboard.py") + "\n" + "\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "ui").glob("*.js")))
     co, cp, nav = leer("coach.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
     plan, arq, chg = leer("plan_bd.py"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
     mob, pymd, sdd = leer("ui/mobile.js"), leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")

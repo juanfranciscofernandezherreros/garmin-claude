@@ -38,7 +38,7 @@ function steps(p,wk){
  if(p.t==='hx'&&p.fv==='strong19')return TS.hx_strong19;
  if(p.t==='hx'){if(p.fv==='gap')return TS.hx_gap;
   if(p.fv==='up')return TS.hx_up;
-  if(p.fv==='soft')return TPL(TS.hx_soft,{porque:p.w===8?TF.hx_soft_descarga:TF.hx_soft_carrera});
+  if(p.fv==='soft')return TPL(TS.hx_soft,{porque:p.w===8?TF.hx_soft_descarga:[3,12,15].includes(p.w)?TF.hx_soft_carrera:TF.hx_soft_carga});
   return TPL(TS.hx_full,{clase:p.label.includes('DIF')?FR(TF.hx_full_dif,{clase:p.label.replace('Funcional DIF: ','Clase DIF: ')}):TF.hx_full})}
  if(p.t==='str')return [...TX.fuerza_casa.map(x=>light?[x[0],x[1].replace(/^3x/,'2x')]:x),...TPL(TS.str_semana,{cuestas:hill})];
  if(p.t==='r'){const k=Object.keys(TX.carreras).find(k=>p.label.includes(k));return TX.carreras[k]||TPL(TS.r_otra,{label:p.label})}
@@ -49,20 +49,25 @@ function dayPlan(){
  const M={},races={};PL.races.forEach(r=>races[r.fecha]=r);
  PL.weeks.forEach(w=>{const {n,lunes:s,fase:ph,km,larga:lg,clave:key,cuestas:hill,carrera:race}=w,d0=new Date(s+'T00:00');
   const day=i=>{const x=new Date(d0);x.setDate(x.getDate()+i);return iso(x)};
-  // Semana tipo: Lun funcional · Mar rodaje · Mié calidad · Jue fuerza o descanso · Vie rodaje corto o Pilates · Sáb larga (o cycling) · Dom libre (o carrera)
+  // Semana tipo (spec 0048): Lun funcional suave · Mar rodaje · Mié calidad · Jue fuerza o descanso · Vie rodaje suave o Pilates · Sáb larga (o cycling) · Dom libre (o carrera)
   const rc=races[day(6)]||null,rkm=rc?parseFloat(rc.distancia.replace(',','.'))||0:0,bike=[1,4,8,20].includes(n);
   // Reparto (spec 0047): lo que no es tirada o carrera se divide entre los demás días de carrera, de modo que sumen el total.
   // De la semana 6 a la 18, si no hay carrera, hay un cuarto día: un rodaje corto el viernes
-  const rest=Math.max(0,km-(rc?rkm+3:lg)),cuarto=!rc&&n>=6&&n<=18,f=cuarto?Math.round(rest*.25):0,a=Math.round((rest-f)*(cuarto?.5:.45)),b=Math.max(0,Math.round(rest)-f-a);
+  // Con «calidad» (spec 0048) el miércoles lleva sus km reales y el resto se reparte entre martes y viernes
+  const cuarto=!rc&&n>=6&&n<=18,cal=typeof w.calidad==='number'?w.calidad:null,base=rc?rkm+3:lg;
+  let a,b,f;
+  if(cal!==null){const r=Math.max(0,+(km-base-cal).toFixed(1));b=cal;a=cuarto?Math.round(r*.55):r;f=cuarto?+(r-a).toFixed(1):0}
+  else{const rest=Math.max(0,km-base);f=cuarto?Math.round(rest*.25):0;a=Math.round((rest-f)*(cuarto?.5:.45));b=Math.max(0,Math.round(rest)-f-a)}
   const set=(i,o)=>{M[day(i)]={...o,w:n}};
   // Funcional: 2 clases fuertes por semana (lunes completo, jueves fuerza). Suave en carrera/descarga; nada tras carrera
-  set(0,[1,4,13,16].includes(n)?{t:'rest',label:'Descanso / movilidad (vienes de carrera)'}:[17,18,19].includes(n)?{t:'hx',label:'Funcional: solo tren superior y core',km:0,fv:'up'}:[0,20,21].includes(n)?{t:'rest',label:'Descanso'}:[3,8,12,15].includes(n)?{t:'hx',label:'Funcional suave',km:0,fv:'soft'}:{t:'hx',label:'Funcional: clase completa',km:0,fv:'full'});
+  set(0,[1,4,13,16].includes(n)?{t:'rest',label:'Descanso / movilidad (vienes de carrera)'}:[17,18,19].includes(n)?{t:'hx',label:'Funcional: solo tren superior y core',km:0,fv:'up'}:[0,20,21].includes(n)?{t:'rest',label:'Descanso'}:[3,8,12,15].includes(n)?{t:'hx',label:'Funcional suave',km:0,fv:'soft'}:{t:'hx',label:'Funcional suave',km:0,fv:'soft'});
   set(1,{t:'e',label:'Rodaje fácil + rectas',km:a});
   // Desde diciembre, la sesión del miércoles la publica el club cada mes
-  set(2,n>=2?{t:'q',label:'Club: pendiente 🔒',km:b,locked:1}:{t:'q',label:key.replace(/^Mié:\s*/,''),km:b});
+  // La sesión del plan, visible (spec 0048). Si va al club, se apunta su sesión en «dias»
+  set(2,{t:'q',label:key.replace(/^Mié:\s*/,''),km:b});
   // Jueves: funcional de fuerza (rutina A/B si no hay clase). Ligero en semanas de carrera y descarga; nada tras la media
   set(3,[0,3,12,15,19].includes(n)?{t:'rest',label:'Descanso (semana de carrera)'}:[1,4,8,13,20,21].includes(n)?{t:'rest',label:'Descanso (semana de recuperación)'}:[17,18].includes(n)?{t:'gym',label:'Funcional: solo tren superior y core',km:0,v:'L'}:{t:'gym',label:'Funcional de fuerza',km:0,v:n%2?'A':'B',lite:n===16});
-  set(4,f?{t:'e',label:'Rodaje muy suave (Pilates opcional)',km:f}:{t:'px',label:'Pilates',km:0});
+  set(4,f?{t:'e',label:'Rodaje suave',km:f}:{t:'px',label:'Pilates',km:0});
   set(5,rc?{t:'e',label:'Activación: rodaje corto + rectas',km:3}:lg?{t:'l',label:'Tirada larga',km:lg}:bike?{t:'bk',label:'DIF, Pilates o cycling suave',km:0}:{t:'rest',label:'Descanso'});
   // Domingo: carrera, descanso total en semanas de más carga, o actividad libre suave
   set(6,rc?{t:'r',label:rc.nombre,km:rkm}:[9,10,11,14,16,17].includes(n)?{t:'rest',label:'Descanso total (semana de carga)'}:{t:'x',label:'Libre: senderismo, bici o descanso',km:0});
@@ -99,7 +104,7 @@ const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf
 // Fases del plan para «Para qué es este plan»: [fechas, nombre, qué se hace]
 const FASES_PLAN=[['16 nov–13 dic','Carreras de 10K','Zara y Alcobendas, dos 10K rápidos en bajada'],['14 dic–17 ene','Base','Volumen, fuerza y tiradas de 12–16 km'],['18 ene–21 mar','Específica','Tiradas de 17–20 km con bloques a ritmo de media · 16K y MiniTragamillas como ensayos'],['22 mar–4 abr','Puesta a punto','Menos volumen para llegar fresco a la media'],['5–18 abr','Recuperación','Descanso tras la media y Marcha contra el Cáncer (10K)']];
 // Objetivo del plan (HTML con <b>): el mismo texto en el dashboard y en la app nativa
-const OBJETIVO_PLAN='Preparar la <b>Media Maratón de Madrid del 4 de abril de 2027</b> con un objetivo de <b>2:05–2:10</b>, pasando antes por 4 carreras (Zara, Alcobendas, 16K Primavera y MiniTragamillas), con la Marcha contra el Cáncer después, y bajando a <b>menos de 70 kg</b>, combinando la carrera con entrenamiento funcional y Pilates.';
+const OBJETIVO_PLAN='Preparar la <b>Media Maratón de Madrid del 4 de abril de 2027</b> con un objetivo de <b>2:10</b> (se revisa tras Alcobendas y el test VAM), pasando antes por 4 carreras (Zara, Alcobendas, 16K Primavera y MiniTragamillas), con la Marcha contra el Cáncer después, y bajando a <b>menos de 70 kg</b>, combinando la carrera con entrenamiento funcional y Pilates.';
 // Km previstos de la semana que empieza el lunes (spec 0045): el total semanal del plan, el mismo que usa el Resumen.
 // Solo fuera de las semanas del plan se suman los días
 function kmPlanSemana(lunes,M){const w=PL.weeks.find(x=>x.lunes===lunes);if(w)return w.km;

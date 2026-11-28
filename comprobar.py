@@ -347,7 +347,9 @@ def plan(ruta=None, codigo=None, datos=None):
         if falta: errores.append(f"{sitio}: falta {', '.join(falta)}")
         for nombre, ok in tipos_sem.items():
             if nombre in s and not ok(s[nombre]): errores.append(f"{sitio}: «{nombre}» no válido: {json.dumps(s[nombre], ensure_ascii=False)}")
-        raros = set(s) - set(tipos_sem)
+        # «calidad» (spec 0048): km de la sesión del miércoles; opcional
+        if "calidad" in s and not _num(s["calidad"]): errores.append(f"{sitio}: «calidad» debe ser un número")
+        raros = set(s) - set(tipos_sem) - {"calidad"}
         if raros: avisos.append(f"{sitio}: campo desconocido {', '.join(sorted(raros))} (¿errata?); se ignora")
         n = s.get("n")
         if isinstance(n, int) and not isinstance(n, bool):

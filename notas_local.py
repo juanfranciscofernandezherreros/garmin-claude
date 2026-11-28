@@ -1,10 +1,16 @@
-"""Abre el dashboard en el ordenador y guarda las notas en Supabase (tabla garmin.notas, spec 0042).
+"""Sirve el dashboard al día en el ordenador (spec 0049) y guarda las notas en Supabase (garmin.notas, spec 0042).
 
 Uso: python notas_local.py [--abrir] [--puerto N]
-Solo escucha en 127.0.0.1 y solo sirve el dashboard y las notas: ningún otro fichero del proyecto.
+Solo escucha en 127.0.0.1 y solo sirve el dashboard, api/datos y las notas: ningún otro fichero del proyecto.
+Cada vez que se abre la página, mira si algo ha cambiado en Supabase; si no, usa lo que ya tiene en memoria.
+Con ?fresco=1 vuelve a leerlo todo.
 La conexión sale de .env, como en el resto del programa; el navegador no recibe ninguna credencial.
 """
 import argparse
+import contextlib
+import html as _html
+import io
+import threading
 import json
 import re
 import sys
@@ -13,13 +19,49 @@ from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import build_dashboard
+from datos_dashboard import ErrorDatos, construir
 from plan_bd import PlanError, conectar
 
 ROOT = Path(__file__).parent
-DASHBOARD = ROOT / "dashboard.html"
 PUERTO = 5182
 MAXIMO = 2000
 CAMPOS = "id, fecha, texto"
+
+
+# Lo último leído de Supabase y la «huella» de las tablas cuando se leyó
+_cache = {"huella": None, "datos": None, "html": None}
+_cerrojo = threading.Lock()
+TABLAS = ("plan", "actividades", "diario", "pesos", "metricas")
+
+
+def huella():
+    """Algo que cambia cuando cambia cualquier dato del dashboard: filas y última modificación de cada tabla, y el día."""
+    partes = ", ".join(f"(SELECT count(*)::text || '/' || coalesce(max(actualizado)::text, '') FROM garmin.{t})" for t in TABLAS)
+    con = conectar()
+    try:
+        return (date.today().isoformat(), *con.run(f"SELECT {partes}")[0])
+    finally:
+        con.close()
+
+
+def datos_actuales(fresco=False):
+    """Los datos y el HTML del dashboard, recalculados solo si algo ha cambiado (o si se pide)."""
+    with _cerrojo:
+        h = huella()
+        if fresco or h != _cache["huella"] or _cache["datos"] is None:
+            with contextlib.redirect_stdout(io.StringIO()):  # las comprobaciones del plan escriben; aquí no interesa
+                datos = construir()
+            _cache.update(huella=h, datos=datos, html=build_dashboard.pagina(datos).encode("utf-8"))
+        return _cache["datos"], _cache["html"]
+
+
+def pagina_error(mensaje):
+    return ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>Mis entrenamientos</title></head><body style="font:16px system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px">'
+            f"<h1>No se pueden leer los datos</h1><p>{_html.escape(mensaje)}</p>"
+            "<p>Comprueba la conexión y vuelve a cargar la página. El último dashboard generado sigue en <code>dashboard.html</code>.</p>"
+            "</body></html>").encode("utf-8")
 
 
 class Mala(Exception):
@@ -95,11 +137,20 @@ class Manejador(BaseHTTPRequestHandler):
         origen = self.headers.get("Origin")
         if self.headers.get("Host") not in propios or (origen and origen.removeprefix("http://") not in propios):
             raise Mala(403, "Petición no permitida.")
-        ruta = self.path.split("?")[0]
+        ruta, _, consulta = self.path.partition("?")
+        fresco = "fresco=1" in consulta.split("&")
         if metodo == "GET" and ruta in ("/", "/dashboard.html"):
-            if not DASHBOARD.exists():
-                raise Mala(404, "No existe dashboard.html: genéralo primero.")
-            return self._responder(200, DASHBOARD.read_bytes(), "text/html; charset=utf-8")
+            try:
+                return self._responder(200, datos_actuales(fresco)[1], "text/html; charset=utf-8")
+            except (ErrorDatos, PlanError) as e:
+                return self._responder(503, pagina_error(str(e)), "text/html; charset=utf-8")
+        if metodo == "GET" and ruta == "/api/datos":
+            if self.headers.get("X-Notas") != "1":
+                raise Mala(403, "Petición no permitida.")
+            try:
+                return self._responder(200, datos_actuales(fresco)[0])
+            except ErrorDatos as e:
+                raise Mala(503, str(e)) from None
         m = re.fullmatch(r"/api/notas(?:/(\d{1,15}))?", ruta)
         if not m:
             raise Mala(404, "No existe.")

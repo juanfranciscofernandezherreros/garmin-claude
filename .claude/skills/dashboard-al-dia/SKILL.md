@@ -29,6 +29,8 @@ Guarda directamente en Supabase, sin duplicar: desde el último día guardado ha
 
 ## 3. Generar y comprobar
 
+Con `notas_local.py` abierto, el dashboard ya muestra lo último de Supabase al recargar (spec 0049). La generación sigue haciendo falta para la copia estática, las apps y las comprobaciones.
+
 ```powershell
 .\.venv\Scripts\python.exe build_dashboard.py
 ```
@@ -43,7 +45,7 @@ Las notas solo funcionan si lo sirve el programa local, en `http://127.0.0.1:518
 if (-not (Get-NetTCPConnection -LocalPort 5182 -State Listen -ErrorAction SilentlyContinue)) { Start-Process ".\Abrir dashboard.bat" }
 ```
 
-Si ya estaba abierto, basta con recargar la página (Ctrl+F5). Si el paso 1 trajo cambios en `notas_local.py`, pide al usuario que cierre la ventana negra y vuelve a abrirlo.
+Si ya estaba abierto, basta con recargar la página: lee Supabase de nuevo si algo ha cambiado (o con «Volver a leer» al pie). Si el paso 1 trajo cambios en el código (`notas_local.py`, `datos_dashboard.py`, `build_dashboard.py` o `ui/`), pide al usuario que cierre la ventana negra y vuelve a abrirlo.
 
 ## Qué decir al usuario
 

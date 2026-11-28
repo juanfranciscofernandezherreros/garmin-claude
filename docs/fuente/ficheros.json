@@ -241,8 +241,8 @@
  },
  "build_dashboard.py": {
   "grupo": "Dashboard",
-  "que": "El generador: lee de Supabase los datos y el plan, construye `rows`, `DET` y `PL`, llama a `coach.py` y escribe `dashboard.html` con todo el HTML, CSS y JS, su copia para la APK en `apk/www/index.html` y, con `ui/exportar_app.js`, los datos de la app nativa. Al final ejecuta las comprobaciones.",
-  "cuando": "Cada vez que se actualiza el dashboard"
+  "que": "Plantilla de la página (`pagina()`) y generación: escribe `dashboard.html`, su copia para la APK en `apk/www/index.html` y, con `ui/exportar_app.js`, los datos de la app nativa. Los datos salen de `datos_dashboard.py`. Al final ejecuta las comprobaciones.",
+  "cuando": "Para las apps y como copia sin conexión"
  },
  "coach.py": {
   "grupo": "Dashboard",
@@ -466,7 +466,7 @@
  },
  "notas_local.py": {
   "grupo": "Dashboard",
-  "que": "Sirve el dashboard en el ordenador y guarda las notas en Supabase; solo `127.0.0.1`.",
+  "que": "Sirve el dashboard al día en el ordenador (lo vuelve a calcular si algo cambió en Supabase), `api/datos` y las notas; solo `127.0.0.1`.",
   "cuando": "Al abrir el dashboard"
  },
  "Abrir dashboard.bat": {
@@ -483,5 +483,10 @@
   "grupo": "App nativa",
   "que": "Pestaña Notas: explica que se usan en el ordenador.",
   "cuando": "Al abrir la pestaña"
+ },
+ "datos_dashboard.py": {
+  "grupo": "Dashboard",
+  "que": "Calcula los datos del dashboard desde Supabase (`construir()`): actividades, detalle, plan, salud, forma y Resumen de `coach.py`.",
+  "cuando": "Al generar y al abrir el dashboard"
  }
 }

@@ -339,3 +339,18 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0047 | CA3 | Una semana con tirada la conserva aunque antes tocara bici. | Cumple | Las semanas del 14/12 y del 11/01 tienen su tirada el sábado |
 | 0047 | CA4 | Las comprobaciones pasan y la app nativa compila. | Cumple | plan, dashboard, navegador y android OK; compila. Sin probar en un móvil |
 | 0047 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente; 0045/B1 hecho (spec 0047, T1) |
+| 0048 | CA1 | Un solo objetivo para la media y ritmos coherentes con él. | Cumple | 2:10 (6:10 /km) en el objetivo, los ritmos, los bloques de las tiradas, el texto de Forma y las carreras de preparación; umbral 5:50–6:00, más rápido que el ritmo de media |
+| 0048 | CA2 | Los miércoles muestran la sesión del plan con sus km. | Cumple | 0 miércoles bloqueados; la ficha del 20/01 muestra 4x1200 con 10 km |
+| 0048 | CA3 | Pico de 40–42 km con 4 días de carrera. | Cumple | Pico de 42 km (semana del 22/02); 4 salidas en todas las semanas del 07/12 a la media salvo la del 14/12 |
+| 0048 | CA4 | Como máximo 3 días exigentes por semana. | Cumple | Ninguna semana pasa de 3; el lunes es funcional suave con su motivo |
+| 0048 | CA5 | Los días de cada semana suman su total. | Cumple | 18 semanas del 30/11 a la media, sin diferencias |
+| 0048 | CA6 | Las comprobaciones pasan. | Cumple | plan, dashboard, navegador, android, specs, reglas y docs OK; consola sin errores |
+| 0048 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes; 0047/B1 sigue pendiente (falta el test) |
+| 0049 | CA1 | Un cambio del plan aparece al recargar, sin generar. | Cumple | Día de prueba guardado con plan_bd.py: aparece al recargar (4,6 s) y desaparece al quitarlo |
+| 0049 | CA2 | api/datos coincide con lo que incrusta la generación. | Cumple | api/datos = página servida = HTML generado; y la generación tras separar el código es igual a la de antes, también datos.json |
+| 0049 | CA3 | Sin conexión, la página lo dice y no queda en blanco. | Cumple | Página de error 503 con el motivo, sin secretos |
+| 0049 | CA4 | Recarga con caché en menos de 2 s; primera carga medida. | Cumple | Primera carga 5,3 s; recargas 0,3 s |
+| 0049 | CA5 | api/datos rechaza peticiones ajenas y no sirve otros ficheros. | Cumple | Sin cabecera, otro Host u otro origen: 403; .env y el código: 404 |
+| 0049 | CA6 | La generación sigue produciendo la APK y datos.json, con las comprobaciones en OK. | Cumple | dashboard, navegador, apk y android OK |
+| 0049 | CA7 | Escritorio, móvil y oscuro sin errores ni scroll horizontal, también servida. | Cumple | Página servida: 8 pestañas con contenido; a 375 px en oscuro, sin scroll horizontal; consola sin errores |
+| 0049 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |

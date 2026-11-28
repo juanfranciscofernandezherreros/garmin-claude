@@ -1,7 +1,8 @@
 """Sirve el dashboard al día en el ordenador (spec 0049) y guarda las notas en Supabase (garmin.notas, spec 0042).
 
 Uso: python notas_local.py [--abrir] [--puerto N]
-Solo escucha en 127.0.0.1 y solo sirve el dashboard, api/datos y las notas: ningún otro fichero del proyecto.
+Solo escucha en 127.0.0.1 y solo sirve el dashboard, api/datos, las notas y la documentación de la API
+(api/docs y api/openapi.json, spec 0050): ningún otro fichero del proyecto.
 Cada vez que se abre la página, mira si algo ha cambiado en Supabase; si no, usa lo que ya tiene en memoria.
 Con ?fresco=1 vuelve a leerlo todo.
 La conexión sale de .env, como en el resto del programa; el navegador no recibe ninguna credencial.
@@ -27,6 +28,43 @@ ROOT = Path(__file__).parent
 PUERTO = 5182
 MAXIMO = 2000
 CAMPOS = "id, fecha, texto"
+
+
+# Documentación de la API (spec 0050): rutas fijas, nunca un nombre sacado de la petición
+VENDOR = ROOT / "ui" / "vendor" / "swagger-ui"
+FICHEROS_DOCS = {
+    "/api/openapi.json": (ROOT / "docs" / "openapi.json", "application/json; charset=utf-8"),
+    "/api/docs/swagger-ui-bundle.js": (VENDOR / "swagger-ui-bundle.js", "text/javascript; charset=utf-8"),
+    "/api/docs/swagger-ui.css": (VENDOR / "swagger-ui.css", "text/css; charset=utf-8"),
+}
+# Lo que atiende el programa; comprobar.py docs exige que docs/openapi.json describa exactamente esto
+RUTAS = {
+    "/": {"get"}, "/dashboard.html": {"get"}, "/api/datos": {"get"},
+    "/api/notas": {"get", "post"}, "/api/notas/{id}": {"patch", "delete"},
+    "/api/docs": {"get"}, **{r: {"get"} for r in FICHEROS_DOCS},
+}
+PAGINA_DOCS = """<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>API local del dashboard</title>
+<link rel="stylesheet" href="/api/docs/swagger-ui.css">
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#fff;overflow-x:hidden}
+.aviso{font:14px system-ui,sans-serif;margin:0;padding:10px 16px;background:#fff4d6;color:#5c4400;border-bottom:1px solid #e6cf8a}
+.swagger-ui .wrapper{padding:0 16px;box-sizing:border-box;max-width:100%}
+.swagger-ui .opblock .opblock-summary{flex-wrap:wrap}
+.swagger-ui .opblock .opblock-summary-path{word-break:break-all}
+.swagger-ui table{display:block;overflow-x:auto}
+.swagger-ui .highlight-code,.swagger-ui pre{max-width:100%;overflow-x:auto}
+</style></head><body>
+<p class="aviso">Las pruebas trabajan sobre tus notas reales. Para probar, crea una nota y bórrala después.</p>
+<div id="swagger-ui"></div>
+<script src="/api/docs/swagger-ui-bundle.js"></script>
+<script>
+SwaggerUIBundle({
+  url: "/api/openapi.json", dom_id: "#swagger-ui", validatorUrl: null, deepLinking: true,
+  requestInterceptor: function (r) { r.headers["X-Notas"] = "1"; return r; }
+});
+</script></body></html>""".encode("utf-8")
 
 
 # Lo último leído de Supabase y la «huella» de las tablas cuando se leyó
@@ -151,6 +189,17 @@ class Manejador(BaseHTTPRequestHandler):
                 return self._responder(200, datos_actuales(fresco)[0])
             except ErrorDatos as e:
                 raise Mala(503, str(e)) from None
+        if metodo == "GET" and ruta == "/api/docs":
+            return self._responder(200, PAGINA_DOCS, "text/html; charset=utf-8")
+        if metodo == "GET" and ruta == "/api/openapi.json":
+            # El servidor de la descripción es la misma dirección por la que se ha pedido (ya comprobada arriba),
+            # para que Swagger no haga peticiones a otro origen
+            api = json.loads(FICHEROS_DOCS[ruta][0].read_text(encoding="utf-8"))
+            api["servers"] = [{**api["servers"][0], "url": "http://" + self.headers.get("Host")}]
+            return self._responder(200, api)
+        if metodo == "GET" and ruta in FICHEROS_DOCS:
+            fichero, tipo = FICHEROS_DOCS[ruta]
+            return self._responder(200, fichero.read_bytes(), tipo)
         m = re.fullmatch(r"/api/notas(?:/(\d{1,15}))?", ruta)
         if not m:
             raise Mala(404, "No existe.")

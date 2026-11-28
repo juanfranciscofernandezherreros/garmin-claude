@@ -354,3 +354,10 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0049 | CA6 | La generación sigue produciendo la APK y datos.json, con las comprobaciones en OK. | Cumple | dashboard, navegador, apk y android OK |
 | 0049 | CA7 | Escritorio, móvil y oscuro sin errores ni scroll horizontal, también servida. | Cumple | Página servida: 8 pestañas con contenido; a 375 px en oscuro, sin scroll horizontal; consola sin errores |
 | 0049 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |
+| 0050 | CA1 | openapi.json es OpenAPI 3.1 válido y describe todas las rutas. | Cumple | openapi-spec-validator 0.7.1: OK; rutas, métodos, cabecera y errores revisados con el código |
+| 0050 | CA2 | api/docs muestra Swagger sin internet ni errores. | Cumple | Ningún recurso de otro origen; consola sin mensajes |
+| 0050 | CA3 | Desde Swagger se listan, crean, cambian y borran notas, y se pide api/datos. | Cumple | Nota de prueba creada, cambiada y borrada; «Try it out» de GET /api/notas: 200 con X-Notas; api/datos 200 |
+| 0050 | CA4 | api/docs y api/openapi.json rechazan peticiones ajenas; no se sirven otros ficheros. | Cumple | Otro Host u otro origen: 403; .env, código, rutas con .. y LICENSE: 404 |
+| 0050 | CA5 | comprobar.py docs falla sin una ruta y da OK con todas. | Cumple | Sin POST /api/notas: «no describe POST /api/notas»; completo: sin errores |
+| 0050 | CA6 | Swagger a 375 px sin scroll horizontal. | Cumple | scrollWidth 375 a 375 px |
+| 0050 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |

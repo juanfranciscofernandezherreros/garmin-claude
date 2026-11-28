@@ -37,6 +37,7 @@ Hace esto, en orden:
 | Solo abrir el dashboard, sin descargar nada | Doble clic en `Abrir dashboard.bat`. |
 | Apuntar una nota | Ábrelo como arriba y usa la pestaña **Notas**. |
 | Cambiar el plan | Díselo a Claude y recarga el dashboard. Para llevarlo a las apps, ejecuta `Actualizar dashboard.bat`. |
+| Ver o probar la API del programa local | Con el dashboard abierto, entra en `http://127.0.0.1:5182/api/docs` (Swagger). Las pruebas usan tus notas reales. |
 | Apuntar un pesaje a mano | `.\.venv\Scripts\python.exe datos_bd.py peso AAAA-MM-DD KG` y después `Actualizar dashboard.bat`. |
 
 Abre siempre el dashboard con uno de esos dos ficheros. Si abres `dashboard.html` directamente, verás la copia de la última vez que se generó y la pestaña Notas no funcionará. Las apps del móvil también llevan esa copia.
@@ -117,6 +118,7 @@ El detalle de cada fallo queda en `sync.log`.
 | `comprobar_navegador.js` | Lo usa `comprobar.py navegador` para pulsar cada pestaña en Edge o Chrome sin ventana. |
 | `scripts/entrenamientos/` | Scripts de referencia para crear entrenamientos en Garmin y enviarlos al reloj. |
 | `notas_local.py`, `Abrir dashboard.bat` | Abren el dashboard en el ordenador, al día con Supabase, y guardan las notas. |
+| `docs/openapi.json`, `ui/vendor/swagger-ui/` | Descripción OpenAPI de la API local y la copia de Swagger UI que la muestra en `api/docs`. |
 | `datos_dashboard.py` | Calcula los datos del dashboard desde Supabase. |
 | `datos_bd.py` | Guarda y lee en Supabase los datos de Garmin y los pesajes a mano. |
 | `.env.example`, `db/esquema_supabase.sql` | Ejemplo de la cadena de conexión y tablas de Supabase. |

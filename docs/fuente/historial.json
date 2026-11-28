@@ -44,5 +44,6 @@
  "0046": "Un solo skill, dashboard-al-dia, en lugar de nueve.",
  "0047": "La semana tipo reparte todos los km semanales entre los días de carrera.",
  "0048": "Plan rehecho: objetivo 2:10 con ritmos coherentes, miércoles visibles, pico de 42 km y como máximo 3 días exigentes.",
- "0049": "El dashboard se sirve al día desde Supabase al abrirlo, sin regenerar; la generación queda para las apps."
+ "0049": "El dashboard se sirve al día desde Supabase al abrirlo, sin regenerar; la generación queda para las apps.",
+ "0050": "Descripción OpenAPI de la API local y página Swagger en api/docs, sin nada de internet."
 }

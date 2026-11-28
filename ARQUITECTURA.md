@@ -19,11 +19,11 @@ Documentación completa del proyecto: qué hace cada fichero, de dónde salen lo
  (a mano)              (tras el sync)               (manuales: escriben en Garmin)
      │                        │
      ▼                        ▼
- data/*  (JSON)      data/activity_detail/*.json
+ Supabase, esquema garmin  ◄── datos_bd.py · plan_bd.py (también el plan)
      │
      ▼
  build_dashboard.py ──importa──► coach.py
-     │  (lee data/, arma rows + DET + PLAN, incrusta todo)
+     │  (lee de Supabase, arma rows + DET + PLAN, incrusta todo)
      ▼
  dashboard.html  (un solo fichero, sin internet)
      │
@@ -42,16 +42,16 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
 | Fichero | Función | Cuándo se ejecuta |
 |---|---|---|
 | `garmin_login.py` | Pide email, contraseña y MFA en la terminal y guarda **solo los tokens** en `.garmin_tokens`. La contraseña no se guarda. | Una vez, o cuando caduquen los tokens. |
-| `garmin_sync.py` | Descarga los datos diarios desde el último día descargado hasta hoy, las actividades, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera. | A mano, cuando lo pides. |
+| `garmin_sync.py` | Guarda en Supabase los datos diarios desde el último día guardado hasta hoy, las actividades, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera. | A mano, cuando lo pides. |
 | `garmin_details.py` | Descarga el detalle de cada actividad nueva (vueltas, zonas de FC, series, gráficas, series de gimnasio, clima). | Justo después de `garmin_sync.py`. |
-| `backfill_stats.py` | Rellena histórico de `stats`, `sleep` o `hrv` desde una fecha. Salta los días ya descargados, salvo los 3 últimos. | Manual, para rellenar huecos. |
+| `backfill_stats.py` | Rellena histórico de `stats`, `sleep` o `hrv` en Supabase desde una fecha. Salta los días ya guardados, salvo los 3 últimos. | Manual, para rellenar huecos. |
 
 #### `garmin_sync.py` en detalle
 
-- **Modo incremental (spec 0025):** `ultimo_dia()` busca el `AAAA-MM-DD.json` más reciente de `data/stats/` y `dias_a_sincronizar()` calcula los días desde ese día hasta hoy, con un mínimo de **3** (Garmin completa los datos tarde). Si no hay datos, baja **90 días**. Así no quedan huecos aunque pasen días sin sincronizar. Si son más de 3 días, hace una pausa de 0,3 s entre días. La salida y `sync.log` dicen desde qué fecha sincroniza. `--days N`, `--since FECHA` y `--activities-only` mandan sobre el cálculo automático.
-- **Datos diarios** (una carpeta por tipo, un JSON por día):
+- **Modo incremental (spec 0025):** `BD.ultimo_dia()` busca en Supabase el último día con `stats` y `dias_a_sincronizar()` calcula los días desde ese día hasta hoy, con un mínimo de **3** (Garmin completa los datos tarde). Si no hay datos, baja **90 días**. Así no quedan huecos aunque pasen días sin sincronizar. Si son más de 3 días, hace una pausa de 0,3 s entre días. La salida y `sync.log` dicen desde qué fecha sincroniza y cuántos registros ha guardado. `--days N`, `--since FECHA` y `--activities-only` mandan sobre el cálculo automático.
+- **Datos diarios** (tabla `garmin.diario`, una fila por fecha y tipo, con la respuesta completa en `jsonb`):
 
-  | Carpeta | Método de la API |
+  | Tipo | Método de la API |
   |---|---|
   | `stats` | `get_stats` |
   | `sleep` | `get_sleep_data` |
@@ -64,16 +64,15 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
   | `steps` | `get_steps_data` |
   | `training_readiness` | `get_training_readiness` |
 
-- **Actividades:** guarda `data/activities/_index_latest.json` (el índice de los últimos días, que se reescribe cada vez) y un fichero por actividad `data/activities/<id>.json`. Las actividades ya guardadas **no se vuelven a bajar**. Cada una lleva un campo `_details` con la respuesta de `get_activity`.
-- **Perfil:** `data/profile/user_profile.json` y `devices.json`.
-- **Báscula:** `data/weight/body_composition.json` (último año).
-- **Umbral de lactato:** `data/lactate/lactate_threshold.json`, dos años en tramos de 364 días (la API no admite más de 366).
-- **Rendimiento:** `data/performance/vo2max.json` (semanal, último año) y `race_predictions.json` (mensual + la de hoy).
+- **Conexión primero:** si Supabase no responde, se para antes de pedir nada a Garmin. Ningún dato pasa por ficheros.
+- **Actividades:** tabla `garmin.actividades`, una fila por actividad. Las ya guardadas **no se vuelven a bajar**. Cada una lleva un campo `_details` con la respuesta de `get_activity`.
+- **Métricas** (tabla `garmin.metricas`, una fila por nombre): `perfil`, `dispositivos`, `composicion` (báscula, último año), `lactato` (dos años en tramos de 364 días; la API no admite más de 366), `vo2max` (semanal, último año) y `predicciones` (mensual + la de hoy).
+- **Pesos** (tabla `garmin.pesos`): salen de `composicion`. En el periodo que cubre la respuesta manda Garmin; lo anterior y lo apuntado a mano se conservan.
 - **Registro:** escribe en `sync.log` (`logging`). Cada fallo se registra como `WARNING` y no detiene el proceso.
 
 #### `garmin_details.py` en detalle
 
-- Lee `_index_latest.json` y, para cada actividad sin fichero en `data/activity_detail/`, llama a:
+- Pide a Supabase las actividades sin detalle (`BD.sin_detalle()`) y, para cada una, llama a:
   - `splits` → vueltas (`lapDTOs`)
   - `hr_zones` → tiempo por zona de FC
   - `exercise_sets` → series de gimnasio (solo si el tipo contiene «strength»)
@@ -112,14 +111,15 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 
 | Fichero | Función |
 |---|---|
-| `build_dashboard.py` | Generador. Lee `data/` y `plan.json`, construye los datos, llama a `coach.py` y escribe `dashboard.html`. Contiene la semana tipo del plan y todo el HTML/CSS/JS de la página. |
-| `plan.json` | **Datos del plan de entrenamiento**: carreras, semanas, detalle de las sesiones de calidad y sesiones concretas por fecha. Se edita sin tocar código (spec 0006, ver §6). |
+| `build_dashboard.py` | Generador. Lee de Supabase los datos (`datos_bd.leer_todo()`) y el plan (`plan_bd.leer()`), construye los datos, llama a `coach.py` y escribe `dashboard.html`. Contiene la semana tipo del plan y todo el HTML/CSS/JS de la página. |
+| `plan_bd.py` | **El plan de entrenamiento** en Supabase (spec 0040, ver §6): `leer()` (sin copia local: necesita conexión), `poner()` y `borrar()` (validan el plan entero antes de escribir) y la forma del plan (`SECCIONES`, `TEXTOS`). CLI: `ver`, `poner`, `borrar`. |
+| `db/esquema_supabase.sql` | Esquema `garmin` de Supabase: copia de las tablas de Garmin, `plan`, `plan_historial` y su disparador. RLS sin políticas. |
 | `coach.py` | Motor del **Resumen**: calcula veredicto, mensajes, KPI, volumen semanal y acciones. Devuelve solo datos ya redactados. |
 | `dashboard.html` | Resultado. Ignorado por git (`.gitignore`). |
 | `ui/mobile.css` | Estilos para móvil. Se incrusta en el HTML. |
 | `ui/mobile.js` | Tablas desplazables, gráficos al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML. |
 | `serve.py` | Servidor HTTP local sin caché (`no-store`). Uso: `python serve.py [puerto] [carpeta]`. |
-| `comprobar.py` | Comprobaciones automáticas (specs 0005, 0010, 0016, 0020 y 0023). `docs`: `docs/ingenieria-inversa.html` menciona cada fichero de git, modo, pestaña, skill, regla, sección y parte de `plan.json`, hueco y spec cerrada (en el historial y en la auditoría), y no carga nada externo; `specs` lo ejecuta al final, después de `reglas`. `reglas`: cada `.py` y `.bat` del proyecto está en `paths:` de `python.md`/`lanzadores.md`, ningún patrón coge ficheros de `.venv` y aviso si un patrón no coincide con nada; `specs` lo ejecuta al final. `entrenamientos [actualizar]`: ejecuta cada `scripts/entrenamientos/create_*.py` en `arnes.py` y compara con `huellas.json`. `plan`: valida el formato de `plan.json` (ver §6.1). `dashboard`: pasa el JavaScript de `dashboard.html` por `node --check` (cada bloque y todos unidos, para detectar declaraciones duplicadas también entre bloques), valida el JSON incrustado y comprueba que cada pestaña tiene contenedor y función en `setTab()`. `specs`: en cada spec cerrada, criterios marcados, tareas hechas, «Revisión al cierre» y estado `hecho` de los ítems de backlog resueltos. `navegador` (spec 0016): busca Edge o Chrome, lo arranca sin ventana con un puerto de depuración libre y un perfil temporal, ejecuta `comprobar_navegador.js` y siempre cierra el navegador (con todos sus procesos) y borra el perfil. Sale con código 1 si algo falla. No imprime datos. Si `node` no está en el PATH, avisa y omite la parte de JavaScript; si falta Edge/Chrome o Node, `navegador` avisa y sale con 0. `COMPROBAR_NAVEGADOR` fija la ruta del navegador (o `ninguno`, para probar el caso sin navegador). |
+| `comprobar.py` | Comprobaciones automáticas (specs 0005, 0010, 0016, 0020 y 0023). `docs`: `docs/ingenieria-inversa.html` menciona cada fichero de git, modo, pestaña, skill, regla, sección y parte del plan, hueco y spec cerrada (en el historial y en la auditoría), y no carga nada externo; `specs` lo ejecuta al final, después de `reglas`. `reglas`: cada `.py` y `.bat` del proyecto está en `paths:` de `python.md`/`lanzadores.md`, ningún patrón coge ficheros de `.venv` y aviso si un patrón no coincide con nada; `specs` lo ejecuta al final. `entrenamientos [actualizar]`: ejecuta cada `scripts/entrenamientos/create_*.py` en `arnes.py` y compara con `huellas.json`. `plan`: valida el formato de `plan.json` (ver §6.1). `dashboard`: pasa el JavaScript de `dashboard.html` por `node --check` (cada bloque y todos unidos, para detectar declaraciones duplicadas también entre bloques), valida el JSON incrustado y comprueba que cada pestaña tiene contenedor y función en `setTab()`. `specs`: en cada spec cerrada, criterios marcados, tareas hechas, «Revisión al cierre» y estado `hecho` de los ítems de backlog resueltos. `navegador` (spec 0016): busca Edge o Chrome, lo arranca sin ventana con un puerto de depuración libre y un perfil temporal, ejecuta `comprobar_navegador.js` y siempre cierra el navegador (con todos sus procesos) y borra el perfil. Sale con código 1 si algo falla. No imprime datos. Si `node` no está en el PATH, avisa y omite la parte de JavaScript; si falta Edge/Chrome o Node, `navegador` avisa y sale con 0. `COMPROBAR_NAVEGADOR` fija la ruta del navegador (o `ninguno`, para probar el caso sin navegador). |
 | `comprobar_navegador.js` | Script de Node sin dependencias (usa `fetch` y `WebSocket` de Node 22+) que maneja el navegador por su protocolo de depuración (spec 0016). Abre `dashboard.html` como fichero local en escritorio (1280 px) y en móvil (375 px), pulsa cada pestaña como un usuario y abre la ficha de hoy desde el calendario. Tres pasadas: escritorio, móvil y escritorio con tema oscuro (spec 0020; ahí el fondo de la página debe ser oscuro y el texto claro). Error si hay una excepción o un `console.error`, una pestaña sin contenido (menos de 100 caracteres), un `div` con `id` vacío dentro de una tarjeta (gráfica sin dibujar; se miran solo `div` porque dentro de los SVG hay elementos con id vacíos a propósito), `undefined`, `NaN` o `[object Object]` en el texto visible (sin distinguir mayúsculas: los títulos van en mayúsculas por CSS), scroll horizontal en móvil (comparado con el ancho fijo de 375 px, porque la emulación móvil amplía `innerWidth` si algo desborda) o una ficha sin «Qué hacer». Límite de 30 s. Devuelve un JSON con errores y avisos; solo copia unas pocas palabras de contexto de la página. |
 | `.claude/launch.json` | Configuraciones para el panel de previsualización: `dashboard` (puerto 5180) y `apk-www` (puerto 5181, carpeta `apk/www`, el HTML de la APK; spec 0032). |
 
@@ -128,18 +128,16 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | Fichero | Uso |
 |---|---|
 | `run_sync.bat` | Levanta la base de datos y ejecuta sync, details, carga en la base de datos, dashboard, APK y app nativa sin ventana ni pausa. Ya no está programado; la salida va a `sync_output.log`. |
-| `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los siete pasos con mensajes (base de datos, sync, detalles, carga, dashboard, APK y app nativa), abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. Sin Docker o sin herramientas de Android, avisa y sigue. |
+| `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los cinco pasos con mensajes (sync, detalles, dashboard, APK y app nativa), abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. |
 
 ### 2.5 Base de datos (spec 0031)
 
 | Fichero | Descripción |
 |---|---|
-| `docker-compose.yml` | Servicio `bd` con `postgres:17-alpine`, proyecto `garmin-claude`, volumen `garmin_pgdata`, puerto solo en `127.0.0.1:5432` y `healthcheck` con `pg_isready`. |
-| `.env.example` | Plantilla de credenciales (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT`). `.env` real: ignorado por git, lo crea `cargar_bd.py --preparar` con contraseña aleatoria. |
-| `db/esquema.sql` | Tablas, idempotente: `actividades` (id, inicio, tipo, nombre, distancia, duración, FC media, calorías, JSON y detalle), `diario` (fecha, tipo y JSON del día), `pesos` (fecha, origen `garmin`/`manual`, kg), `metricas` (lactato, vo2max, predicciones, perfil, dispositivos) y `cargas`. |
-| `cargar_bd.py` | Aplica el esquema y carga `data/` con *upsert* (`ON CONFLICT DO UPDATE`). Driver `pg8000`, Python puro (la DLL de `psycopg` la bloquea el Control de aplicaciones de Windows). Registra en `sync.log` («BD OK …») y en la tabla `cargas`. Sale con 2 si no hay conexión. |
+| `datos_bd.py` | **Los datos de Garmin** en Supabase (spec 0041): `BD` (escritura *upsert*; rehace la conexión si se cae), `leer_todo()` (una foto de todas las tablas para el generador) y los pesajes a mano (`peso`, `quitar-peso`, `pesos`). Driver `pg8000`, Python puro. |
+| `.env.example` | Ejemplo de `SUPABASE_DB_URL`. La cadena real va en `.env`, ignorado por git. |
 
-El dashboard sigue generándose desde los JSON de `data/`; la base de datos es un almacén consultable con SQL (`docker compose exec bd psql -U garmin garmin`). Leer el dashboard desde ella es 0031/B1.
+Hasta la spec 0041 los datos pasaban por ficheros en `data/` y una PostgreSQL local en Docker (spec 0031); las dos cosas se retiraron.
 
 ### 2.6 APK de Android (spec 0032)
 
@@ -191,33 +189,32 @@ Flujo: `build_dashboard.py` → `exportar_app.js` (Node) → `datos.json` → `g
 | `.claude/skills/crear-entrenamiento-garmin/` | Skill: crear y enviar un entrenamiento al reloj, con confirmación previa. |
 | `.claude/skills/ajustar-resumen/` | Skill: cambiar umbrales y textos de `coach.py` y comprobar su efecto. |
 | `.claude/skills/cambio-sdd/` | Skill: proceso SDD completo (spec, aprobación, implementación, verificación y registro). |
-| `.claude/rules/` | Reglas por tema del proyecto: `privacidad.md` y `sdd.md` (siempre), `python.md` (los `.py` de la raíz por nombre y `scripts/**/*.py`), `plan.md` (`plan.json`, `build_dashboard.py`), `interfaz.md` (`ui/**`, `build_dashboard.py`), `resumen.md` (`coach.py`), `lanzadores.md` (los dos `.bat` por nombre). Ver spec 0001. |
+| `.claude/rules/` | Reglas por tema del proyecto: `privacidad.md` y `sdd.md` (siempre), `python.md` (los `.py` de la raíz por nombre y `scripts/**/*.py`), `plan.md` (`plan_bd.py`, `build_dashboard.py`), `interfaz.md` (`ui/**`, `build_dashboard.py`), `resumen.md` (`coach.py`), `lanzadores.md` (los dos `.bat` por nombre). Ver spec 0001. |
 | `specs/` | Una carpeta por cambio (`NNNN-nombre/`) con `spec.md` (SDD), `backlog.md` (con el estado de cada ítem) y `tareas.md` (con el ítem de backlog que resuelve cada tarea). No hay backlog global. Plantilla en `specs/_plantilla/` y proceso en `specs/README.md`. |
 | `CHANGELOG.md` | Registro de todos los cambios, con spec, ficheros, verificación y commit. |
 | `.claude/launch.json` | Configuración de previsualización (ver arriba). |
 | `.venv/` | Entorno virtual de Python. Python 3.14. |
 | `sync.log` | Registro de `garmin_sync.py`, `garmin_details.py` y `build_dashboard.py`. |
 | `sync_output.log` | Salida de consola de `run_sync.bat`. |
-| `data/` | Todos los datos descargados (ver §3). |
+| `data/` | Ficheros de antes de la spec 0041. Ya no se leen ni se escriben (borrarlos es 0041/B1). |
 
 ---
 
-## 3. Datos (`data/`)
+## 3. Datos (Supabase, esquema `garmin`)
 
-| Carpeta | Ficheros | Contenido |
+Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado en todas las tablas, sin políticas y sin permisos para la clave pública; el esquema no está expuesto en la API. Definición en `db/esquema_supabase.sql`.
+
+| Tabla | Una fila por | Contenido |
 |---|---|---|
-| `activities/` | ~149 `<id>.json` + `_index_latest.json` | Resumen de cada actividad. Campo `activityType.typeKey` para el tipo. |
-| `activity_detail/` | ~149 `<id>.json` | `splits`, `hr_zones`, `exercise_sets`, `series`, `weather`. |
-| `stats/` | 177 `<fecha>.json` | Pasos, calorías, objetivo de pasos, estrés medio, Body Battery, FC en reposo. |
-| `sleep/` | 177 `<fecha>.json` | `dailySleepDTO`: duración, fases, puntuación. |
-| `hrv/` | 177 `<fecha>.json` | `hrvSummary`: VFC de la noche, media semanal, estado, línea base. |
-| `body_battery/`, `heart_rate/`, `stress/`, `spo2/`, `respiration/`, `steps/`, `training_readiness/` | 11 cada una | Series diarias. Descargadas solo los últimos días; aún no se usan en el dashboard. |
-| `weight/` | `body_composition.json`, `manual.json` (opcional) | Pesajes de Garmin. `manual.json` tiene **prioridad** sobre Garmin para el mismo día. Formato: `{"series": [["YYYY-MM-DD", peso], ...]}`. |
-| `lactate/` | `lactate_threshold.json` | Historial de umbral: `speed` (décimas de m/s), `heart_rate`, `power`. |
-| `performance/` | `vo2max.json`, `race_predictions.json` | VO2 máx. semanal y predicciones 5K / 10K / media / maratón. |
-| `profile/` | `user_profile.json`, `devices.json` | Perfil (peso en gramos, umbral de FC) y dispositivos. |
+| `actividades` | actividad | `id`, `inicio`, `tipo`, `nombre`, distancia, duración, FC media, calorías, la respuesta de Garmin (`datos`, con `activityType.typeKey`) y `detalle` (`splits`, `hr_zones`, `exercise_sets`, `series`, `weather`). |
+| `diario` | fecha y tipo | `stats` (pasos, calorías, estrés, Body Battery, FC en reposo), `sleep` (`dailySleepDTO`), `hrv` (`hrvSummary`) y `heart_rate`, `stress`, `body_battery`, `spo2`, `respiration`, `steps`, `training_readiness` (aún no se usan en el dashboard). |
+| `pesos` | fecha y origen | `garmin` o `manual`; el manual manda sobre Garmin el mismo día. |
+| `metricas` | nombre | `perfil` (peso en gramos, umbral de FC), `dispositivos`, `composicion`, `lactato` (`speed` en décimas de m/s, `heart_rate`, `power`), `vo2max` y `predicciones`. |
+| `cargas` | sincronización | Cuántos registros se guardaron y cuánto tardó. |
+| `plan` y `plan_historial` | entrada del plan | Ver §6. |
+| `notas` | nota | Vacía; la usará el trabajo de notas de la Agenda, aún sin mezclar. |
 
-> **Nota:** `stats`, `sleep` y `hrv` deben tener las mismas fechas. `build_dashboard.py` usa `data/stats` como índice de días para construir `PL.health`.
+> **Nota:** `build_dashboard.py` usa las fechas de `stats` como índice de días para construir `PL.health`.
 
 ---
 
@@ -225,7 +222,7 @@ Flujo: `build_dashboard.py` → `exportar_app.js` (Node) → `datos.json` → `g
 
 El script sigue este orden:
 
-1. **Actividades → `rows`.** Lee `data/activities/*.json` (excepto los que empiezan por `_`). Por cada una guarda:
+1. **Actividades → `rows`.** Pide todo a Supabase de una vez (`datos_bd.leer_todo()`); si no puede, se para sin tocar el dashboard anterior. Por cada actividad guarda:
    - Campos: `activityId`, `activityName`, `startTimeLocal`, `distance`, `duration`, `calories`, `averageHR`, `maxHR`, `elevationGain`, `averageSpeed`, `aerobicTrainingEffect`, `vO2MaxValue`, `activityTrainingLoad`, `locationName`.
    - `type` = `activityType.typeKey`.
    - `fs` = mejores parciales de 1 km, 1 milla y 5 km (segundos).
@@ -236,7 +233,7 @@ El script sigue este orden:
    - `wx`: `[°C, humedad, viento]` (la temperatura llega en °F y se convierte).
    - `s`: series reducidas a como máximo 160 puntos (`t`, `hr`, `sp`, `el`, `cad`, `pw`).
    - `sets`: `[ejercicio, repeticiones, peso, duración]` (solo series activas).
-3. **Plan.** Lo lee de `plan.json` con `cargar_plan()` y valida su formato con `comprobar.plan()`; si hay errores se para aquí, antes de leer el resto de datos: `PL.races`, `PL.detail`, `PL.weeks`, `PL.dias` y `PL.textos` (ver §6).
+3. **Plan.** Lo lee de Supabase con `plan_bd.leer()` y valida su formato con `comprobar.plan()`; si hay errores se para aquí, antes de leer el resto de datos: `PL.races`, `PL.detail`, `PL.weeks`, `PL.dias` y `PL.textos` (ver §6).
 4. **Peso → `PL.weight`.** `series` de Garmin + `manual.json` (manual gana), como objetos `{fecha, kg}`. `profile` = peso del perfil.
 5. **Umbral de lactato → `PL.lt`.** Objetos `{fecha, velocidad (m/s), fc, potencia}`.
 6. **Pasos → `PL.stats`.** Un objeto por día: `{fecha, pasos, objetivo, kcal, kcal_activas}` (ver §4.1).
@@ -268,7 +265,7 @@ El script sigue este orden:
 | `PL.lt` | `fecha` · `velocidad` (m/s) · `fc` · `potencia` (W) (spec 0015) |
 | `PL.vo2` | `fecha` · `valor` (spec 0015) |
 | `PL.pred` | `fecha` · `t5k` · `t10k` · `media` · `maraton`, en segundos (spec 0015) |
-| `PL.weight.series` | `fecha` · `kg` (spec 0015). `data/weight/manual.json` sigue como `[fecha, kg]` y se convierte al leerlo. |
+| `PL.weight.series` | `fecha` · `kg` (spec 0015), de la tabla `pesos`. |
 
 **Ya no quedan listas por posición** en `PL` (specs 0007, 0014 y 0015). Un dato nuevo se añade como objeto con nombre.
 
@@ -328,9 +325,9 @@ El script sigue este orden:
 
 ## 6. Plan de entrenamiento
 
-Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin tocar código. La **semana tipo** es lógica y sigue en `dayPlan()`.
+Los **datos** del plan están en Supabase, proyecto `garmin-claude`, tabla `garmin.plan` (spec 0040; antes, en un fichero JSON del repositorio): una fila por día, semana, carrera, número de detalle y parte de textos (`seccion`, `clave`, `datos`). Se cambian con `plan_bd.py`, sin tocar código; un disparador guarda el valor anterior en `garmin.plan_historial`. La conexión sale de `SUPABASE_DB_URL` en `.env`; va cifrada y solo verifica el certificado del servidor si existe `certs/supabase-ca.crt`. La **semana tipo** es lógica y sigue en `dayPlan()`.
 
-### 6.1 Estructura de `plan.json`
+### 6.1 Estructura del plan
 
 | Sección | Qué es | Dentro del programa |
 |---|---|---|
@@ -340,7 +337,7 @@ Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin t
 | `dias` | Sesión concreta de una fecha (`t`, `label`, `km`, `w`, `st`, `fv`), que sustituye a la de la semana tipo. `nota` es un comentario interno que no llega al calendario. | `PL.dias` |
 | `textos` | Lo que dice cada sesión (spec 0013): `fuerza_casa` y `gimnasio` (`A`, `B`, `L`) como `[ejercicio, series]`; `carreras` (estrategia por nombre); `zara_km` (`[ritmo, acumulado, tramo]`); `sesiones` (17 bloques fijos de la ficha «Qué hacer», por nombre); `ritmos`, `ritmos_nota` y `claves` (tarjetas «Ritmos de referencia» y «Cuestas y bajadas» de la pestaña Plan, spec 0018); 17 plantillas más en `sesiones` y 6 `frases` con huecos `{km}`, `{rutina}`… que rellena `steps()` (spec 0019). | `PL.textos` → en el JS, `TX` y `TS` (= `TX.sesiones`) |
 
-`cargar_plan()` en `build_dashboard.py` lee el fichero, comprueba que están las cinco secciones y se para con un mensaje claro (línea y columna) si el JSON no es válido. Después, `comprobar.plan()` valida el formato de cada entrada (spec 0010):
+`plan_bd.leer()` monta el plan a partir de las filas y comprueba que están las cinco secciones. Después, `comprobar.plan()` valida el formato de cada entrada (spec 0010), igual que antes de cada escritura:
 
 | Sección | Errores (paran la generación) |
 |---|---|
@@ -364,7 +361,7 @@ Los **datos** del plan están en `plan.json` (spec 0006) y se editan ahí, sin t
 | Sábado | Tirada larga, o cycling/DIF si no hay larga |
 | Domingo | Carrera si hay una, descanso o libre |
 
-Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `plan.json → dias` (sin su `nota`). Van después para que sustituyan a la semana tipo. Son las que más cambian; hay que revisarlas al cambiar de semana.
+Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `dias` (en el plan) (sin su `nota`). Van después para que sustituyan a la semana tipo. Son las que más cambian; hay que revisarlas al cambiar de semana.
 
 ### 6.3 Tipos de día (`t`)
 
@@ -497,7 +494,7 @@ Todo color de **estado** usa estas variables (`var(--ok)`…). Para un fondo sua
 
 **Agenda.** Hoy es la primera tarjeta. Los dos días siguientes van debajo, en la franja «Próximos días» (`.agf`, una línea por día que abre su sesión). La recuperación de cada día es una sola línea de texto (`.agr`, separada con «·» por CSS). En móvil, `ui/mobile.css` reduce el relleno y la letra de las tarjetas. Cada semana va en un `<details class="agwk">` con la cabecera `.agw` (fechas y km) como `<summary>`: la actual y la anterior abiertas, las más antiguas plegadas (spec 0029).
 
-**Decimales (spec 0009).** Todo decimal que se ve lleva coma: en el JavaScript con `fN`/`fR` (§7.4) y en `coach.py` con `_n(x, d)`. La única excepción son las **coordenadas SVG** de `line()` (atributos `d`, `cx`, `cy`), que siguen con `toFixed` porque con coma el dibujo se rompe. Los datos (`PL`, `plan.json`) siguen con punto.
+**Decimales (spec 0009).** Todo decimal que se ve lleva coma: en el JavaScript con `fN`/`fR` (§7.4) y en `coach.py` con `_n(x, d)`. La única excepción son las **coordenadas SVG** de `line()` (atributos `d`, `cx`, `cy`), que siguen con `toFixed` porque con coma el dibujo se rompe. Los datos (`PL`, el plan) siguen con punto.
 
 **Pestañas.** Al cambiar de pestaña, la página vuelve arriba de golpe (`behavior:'instant'`), porque el desplazamiento suave no siempre termina mientras se repinta la pestaña.
 
@@ -525,27 +522,25 @@ No hay ninguna. La tarea `GarminDailySync` (07:00) se eliminó: todo el proceso 
 
 ### 9.2 `run_sync.bat`
 
-1. `cargar_bd.py --preparar` y `docker compose up -d --wait` (si falla, `BD=0` y se anota en `sync_output.log`).
-2. `garmin_sync.py` → `sync_output.log`.
-3. `garmin_details.py` → `sync_output.log`.
-4. `cargar_bd.py` (solo con `BD=1`) → `sync_output.log`.
-5. `build_dashboard.py` → `sync_output.log` (escribe también `apk/www/index.html`).
-6. `apk/compilar.ps1` → `sync_output.log` (spec 0032). Si falla o faltan herramientas, queda anotado; la web ya está generada.
-7. `android/compilar.ps1` → `sync_output.log` (spec 0033), con el mismo criterio.
+1. `garmin_sync.py` → `sync_output.log`.
+2. `garmin_details.py` → `sync_output.log`.
+3. `build_dashboard.py` → `sync_output.log` (escribe también `apk/www/index.html`).
+4. `apk/compilar.ps1` → `sync_output.log` (spec 0032). Si falla o faltan herramientas, queda anotado; la web ya está generada.
+5. `android/compilar.ps1` → `sync_output.log` (spec 0033), con el mismo criterio.
 
 Los scripts escriben su propio registro en `sync.log` con `logging`. La salida de consola va a otro fichero para evitar el `PermissionError` que bloqueaba `sync.log`.
 
 ### 9.3 `Actualizar dashboard.bat`
 
-Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/7] a [7/7]), aviso claro si Docker o las herramientas de Android no están disponibles (los pasos 6 y 7 nunca paran el lanzador), pausa si hay error y apertura del dashboard al final. Los `.bat` se guardan con saltos de línea CRLF.
+Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/5] a [5/5]), aviso claro si faltan las herramientas de Android (los pasos 4 y 5 nunca paran el lanzador), pausa si hay error y apertura del dashboard al final. Los `.bat` se guardan con saltos de línea CRLF.
 
 ---
 
 ## 10. Puntos frágiles y deuda técnica
 
 1. **Índices posicionales:** resuelto. Todos los bloques de `PL` son objetos con nombre (specs 0007, 0014 y 0015). El riesgo que queda es desestructurar un objeto como si fuera una lista (en Python, `a, b = fila` coge los nombres sin dar error); ver la regla `plan.md`.
-2. **Parte del plan sigue en el código.** Los datos están en `plan.json`, pero la semana tipo (`dayPlan()`) y las condiciones de qué texto toca cada día siguen en `steps()`. Todos los textos, también los que llevan datos, están en `plan.json → textos` (specs 0013, 0018 y 0019). `plan.json` se valida en formato (spec 0010), pero no en contenido: un ritmo o un nombre de sesión equivocados no se detectan.
-3. **Duplicación:** `plan.json → textos` y `steps()` tienen los textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
+2. **Parte del plan sigue en el código.** Los datos están en Supabase, pero la semana tipo (`dayPlan()`) y las condiciones de qué texto toca cada día siguen en `steps()`. Todos los textos, también los que llevan datos, están en `textos` (en el plan) (specs 0013, 0018 y 0019). El plan se valida en formato (spec 0010), pero no en contenido: un ritmo o un nombre de sesión equivocados no se detectan.
+3. **Duplicación:** `textos` (en el plan) y `steps()` tienen los textos de sesión; `coach.py` tiene textos parecidos. Un cambio de plan puede dejar uno desactualizado.
 4. **Fechas con zona horaria:** la Agenda y `dayPlan()` usan `new Date("YYYY-MM-DD")` en el navegador.
 5. **`fH` declarada dos veces** en el mismo `<script>` (corregido en la Agenda; si se vuelve a añadir, el dashboard deja de funcionar).
 6. **APK y app nativa (specs 0032 y 0033):** la app nativa repite en Kotlin las pantallas Hoy, Agenda y Plan; un cambio de diseño del dashboard no le llega solo. La lógica del plan sí es común (`ui/plan.js`).
@@ -585,5 +580,5 @@ O, en la práctica, doble clic en **Actualizar dashboard.bat**.
 - Si se añade un fichero al proyecto, añadirlo al inventario de §2.
 - Si el cambio afecta a la arquitectura, cambiar sus fuentes en `docs/fuente/` y ejecutar `python docs/generar.py` (spec 0024). Al cerrar una spec: sus criterios con veredicto en `docs/criterios.md`, su resumen en `docs/fuente/historial.json` y regenerar.
 - Si es un `.py` o un `.bat` en la raíz, añadirlo también a `paths:` de su regla (`python.md` o `lanzadores.md`). Las reglas listan los ficheros por nombre para no aplicarse a `.venv` (spec 0011); un fichero nuevo sin añadir se quedaría sin su regla.
-- Revisar las fechas de `plan.json → dias` cada semana.
+- Revisar las fechas de `dias` (en el plan) cada semana.
 - Si se añade un script a `scripts/entrenamientos/`, añadirlo a su README y a la tabla de §2.2. Debe usar `garmin_comun.py`; si cambia una pieza común (ruta de los tokens, formato del ritmo), se cambia solo en ese módulo.

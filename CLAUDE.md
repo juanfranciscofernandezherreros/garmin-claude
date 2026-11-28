@@ -11,7 +11,7 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 | [privacidad.md](.claude/rules/privacidad.md) | siempre | Datos de salud, credenciales, repositorio privado. |
 | [sdd.md](.claude/rules/sdd.md) | siempre | Proceso de spec, aprobación, backlog, tareas y registro. |
 | [python.md](.claude/rules/python.md) | los `.py` de la raíz (por nombre) y `scripts/**/*.py` | `.venv`, UTF-8, escrituras en Garmin, pausas de la API. |
-| [plan.md](.claude/rules/plan.md) | `plan.json`, `build_dashboard.py` | Formato de `plan.json` (semanas y carreras con nombre), cambios del plan, fechas, índices posicionales. |
+| [plan.md](.claude/rules/plan.md) | `plan_bd.py`, `build_dashboard.py` | Formato del plan (semanas y carreras con nombre), cambios del plan, fechas, índices posicionales. |
 | [interfaz.md](.claude/rules/interfaz.md) | `ui/**`, `build_dashboard.py`, `android/**` | Español, sin recursos externos, móvil y tema; web, APK y app nativa. |
 | [resumen.md](.claude/rules/resumen.md) | `coach.py` | Textos del entrenador y umbrales. |
 | [lanzadores.md](.claude/rules/lanzadores.md) | `run_sync.bat`, `Actualizar dashboard.bat`, `apk/compilar.ps1`, `android/compilar.ps1` | Rutas, pausas y logs de los lanzadores. |
@@ -61,7 +61,8 @@ Reglas de la rutina:
 
 ## Ficheros clave
 
-- `plan.json`: datos del plan de entrenamiento (carreras, semanas, detalle y sesiones por fecha). Un cambio de plan se hace aquí, no en el código.
+- `plan_bd.py`: lee y guarda el plan de entrenamiento, que vive en Supabase (`garmin.plan`). Un cambio de plan se hace con él, no en el código. Necesita `SUPABASE_DB_URL` en `.env`.
+- `datos_bd.py`: lee y guarda en Supabase los datos de Garmin y los pesajes a mano.
 - `build_dashboard.py`: genera el HTML. Contiene la semana tipo y toda la interfaz.
 - `coach.py`: textos y reglas del Resumen. Cambiar un umbral aquí cambia lo que dice el entrenador.
 - `ui/mobile.js` y `ui/mobile.css`: se incrustan en el HTML en cada generación.
@@ -76,4 +77,4 @@ Reglas de la rutina:
 
 - La zapatilla y los entrenamientos ya cargados en Garmin.
 - La carpeta antigua `C:\Develop\garmin-apk`, que ya no se usa (spec 0032). La APK de este proyecto está en `apk/` y sí se mantiene con cada cambio.
-- Los datos de `data/`. Se regeneran desde Garmin; no los borres ni los edites a mano.
+- Los datos de Garmin de Supabase: se escriben solo con la sincronización y `datos_bd.py`. La carpeta `data/` ya no se usa, pero no la borres sin preguntar.

@@ -2,7 +2,7 @@
    build_dashboard.py lo incrusta en el HTML (donde estaba) y ui/exportar_app.js lo ejecuta con Node para android/.
    Necesita las variables globales PL e iso(). No uses el DOM aquí: Node no lo tiene. */
 /* ---------- qué hacer cada día ---------- */
-// Textos de las sesiones: plan.json → textos (spec 0013). Aquí solo se decide cuál toca; comprobar.py valida que existan las claves de TS que se usan
+// Textos de las sesiones: plan → textos (spec 0013). Aquí solo se decide cuál toca; comprobar.py valida que existan las claves de TS que se usan
 const TX=PL.textos,TS=TX.sesiones,TF=TX.frases;
 // Plantillas (spec 0019): {hueco} se rellena con el valor dado; un hueco sin valor se deja tal cual para que se vea
 const FR=(f,v={})=>f.replace(/\{(\w+)\}/g,(m,k)=>k in v?String(v[k]):m),TPL=(ps,v={})=>ps.map(([a,b])=>[a,FR(b,v)]);
@@ -65,7 +65,7 @@ function dayPlan(){
   // Domingo: carrera, descanso total en semanas de más carga, o actividad libre suave
   set(6,rc?{t:'r',label:rc.nombre,km:rkm}:[9,10,11,14,16,17].includes(n)?{t:'rest',label:'Descanso total (semana de carga)'}:{t:'x',label:'Libre: senderismo, bici o descanso',km:0});
  });
- // Sesiones concretas por fecha (plan.json → dias). Van después de la semana tipo para sustituirla; «nota» no se muestra
+ // Sesiones concretas por fecha (plan → dias). Van después de la semana tipo para sustituirla; «nota» no se muestra
  Object.entries(PL.dias||{}).forEach(([k,v])=>{const {nota,...d}=v;M[k]=d});
  return M}
 

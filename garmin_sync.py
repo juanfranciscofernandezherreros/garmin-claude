@@ -1,15 +1,16 @@
-"""Descarga datos de Garmin Connect a ./data (incremental, idempotente).
+"""Descarga datos de Garmin Connect y los guarda en Supabase (incremental, idempotente; spec 0041).
 Uso: python garmin_sync.py [--days N | --since AAAA-MM-DD]
-Sin argumentos descarga desde el último día que hay en data/stats/ hasta hoy (mínimo 3 días,
+Sin argumentos descarga desde el último día guardado en Supabase hasta hoy (mínimo 3 días,
 porque Garmin completa los datos tarde; 90 días si no hay datos). Spec 0025."""
-import argparse, json, re, sys, time, logging
+import argparse, os, sys, time, logging
 from datetime import date, timedelta
 from pathlib import Path
 from garminconnect import Garmin
 
+import datos_bd
+
 ROOT = Path(__file__).parent
-TOKENS = ROOT / ".garmin_tokens"
-DATA = ROOT / "data"
+TOKENS = Path(os.environ.get("GARMINTOKENS") or ROOT / ".garmin_tokens")
 logging.basicConfig(filename=ROOT / "sync.log", level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("sync")
@@ -28,22 +29,11 @@ DAILY = {
 }
 
 
-def ultimo_dia():
-    """Último día descargado: el AAAA-MM-DD.json más reciente de data/stats/, o None."""
-    fechas = [f.stem for f in (DATA / "stats").glob("*.json") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.stem)]
-    return date.fromisoformat(max(fechas)) if fechas else None
-
-
 def dias_a_sincronizar(today, ultimo, minimo=3, primera=90):
     """Días a descargar (hoy incluido) para cubrir desde el último día descargado hasta hoy."""
     if ultimo is None:
         return primera
     return max(minimo, (today - ultimo).days + 1)
-
-
-def save(path: Path, obj):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def main():
@@ -55,59 +45,78 @@ def main():
 
     if not TOKENS.exists():
         sys.exit("No hay tokens. Ejecuta primero garmin_login.py")
+    # Primero Supabase: sin él no merece la pena pedir nada a Garmin
+    try:
+        bd = datos_bd.BD()
+    except datos_bd.ErrorBD as e:
+        log.error("Sync: %s", e)
+        sys.exit(f"Error: {e}. No se ha descargado nada.")
+    try:
+        sincronizar(bd, args)
+    except datos_bd.ErrorBD as e:
+        log.error("Sync interrumpida: %s", e)
+        sys.exit(f"Error: {e}. La sincronización se ha interrumpido; vuelve a ejecutarla.")
+    finally:
+        bd.cerrar()
+
+
+def intentar(que, accion, nivel=logging.WARNING):
+    """Un fallo suelto se anota y no para el resto; perder la base de datos, sí."""
+    try:
+        accion()
+        return True
+    except datos_bd.ErrorBD:
+        raise
+    except Exception as e:
+        log.log(nivel, "%s: %s", que, e)
+        return False
+
+
+def sincronizar(bd, args):
+    t0 = time.time()
     api = Garmin()
     api.login(str(TOKENS))
 
     today = date.today()
-    days = args.days or dias_a_sincronizar(today, ultimo_dia())
+    days = args.days or dias_a_sincronizar(today, bd.ultimo_dia())
 
     if args.since:
         days = (today - date.fromisoformat(args.since)).days + 1
     desde = (today - timedelta(days=days - 1)).isoformat()
     print(f"Sincronizando {days} días, desde {desde} hasta hoy", flush=True)
     log.info("Sync desde %s (%d días)", desde, days)
+    cuenta = {"diario": 0, "actividades_nuevas": 0}
     for i in range(0 if args.activities_only else days):
         d = (today - timedelta(days=i)).isoformat()
         if days > 3 and i:
             time.sleep(0.3)  # recuperación larga: no saturar la API
-        for folder, method in DAILY.items():
-            try:
-                save(DATA / folder / f"{d}.json", getattr(api, method)(d))
-            except Exception as e:
-                log.warning("%s %s: %s", folder, d, e)
+        for tipo, method in DAILY.items():
+            cuenta["diario"] += intentar(f"{tipo} {d}", lambda: bd.guardar_diario(d, tipo, getattr(api, method)(d)))
 
-    # Actividades (con detalle)
-    start = (today - timedelta(days=days)).isoformat()
-    try:
-        acts = api.get_activities_by_date(start, today.isoformat())
-        save(DATA / "activities" / "_index_latest.json", acts)
-        for a in acts:
-            f = DATA / "activities" / f"{a['activityId']}.json"
-            if f.exists():
+    # Actividades: solo las nuevas; el detalle lo baja garmin_details.py
+    def actividades():
+        start = (today - timedelta(days=days)).isoformat()
+        guardadas = bd.ids_actividades()
+        for a in api.get_activities_by_date(start, today.isoformat()):
+            if a["activityId"] in guardadas:
                 continue
             try:
                 a["_details"] = api.get_activity(a["activityId"])
             except Exception as e:
                 log.warning("activity %s: %s", a["activityId"], e)
-            save(f, a)
-    except Exception as e:
-        log.error("activities: %s", e)
+            cuenta["actividades_nuevas"] += intentar(f"activity {a['activityId']}", lambda: bd.guardar_actividad(a))
 
-    try:
-        save(DATA / "profile" / "user_profile.json", api.get_user_profile())
-        save(DATA / "profile" / "devices.json", api.get_devices())
-    except Exception as e:
-        log.warning("profile: %s", e)
+    intentar("activities", actividades, logging.ERROR)
+
+    intentar("profile", lambda: bd.guardar_metrica("perfil", api.get_user_profile()))
+    intentar("devices", lambda: bd.guardar_metrica("dispositivos", api.get_devices()))
 
     # Peso: último año de pesajes (báscula o registro manual en Garmin Connect)
-    try:
-        save(DATA / "weight" / "body_composition.json",
-             api.get_body_composition((today - timedelta(days=365)).isoformat(), today.isoformat()))
-    except Exception as e:
-        log.warning("weight: %s", e)
+    intentar("weight", lambda: bd.guardar_composicion(
+        api.get_body_composition((today - timedelta(days=365)).isoformat(), today.isoformat())))
 
     # Umbral de lactato (ritmo, FC y potencia): histórico de 2 años, la API admite tramos de 366 días como máximo
-    try:
+    def lactato():
         lt = {"speed": [], "heart_rate": [], "power": []}
         end = today
         for _ in range(2):
@@ -116,22 +125,24 @@ def main():
             for k in lt:
                 lt[k] += r.get(k) or []
             end = start_lt - timedelta(days=1)
-        save(DATA / "lactate" / "lactate_threshold.json", lt)
-    except Exception as e:
-        log.warning("lactate: %s", e)
+        bd.guardar_metrica("lactato", lt)
+
+    intentar("lactate", lactato)
 
     # VO2 max (semanal) y predicciones de carrera (mensual + la de hoy): último año
-    try:
+    def rendimiento():
         y0 = (today - timedelta(days=364)).isoformat()
-        save(DATA / "performance" / "vo2max.json", api.get_max_metrics_range(y0, today.isoformat(), aggregation="weekly"))
+        bd.guardar_metrica("vo2max", api.get_max_metrics_range(y0, today.isoformat(), aggregation="weekly"))
         preds = api.get_race_predictions(y0, today.isoformat(), "monthly") or []
         preds.append(api.get_race_predictions())
-        save(DATA / "performance" / "race_predictions.json", preds)
-    except Exception as e:
-        log.warning("performance: %s", e)
+        bd.guardar_metrica("predicciones", preds)
 
-    log.info("Sync OK (%d días, desde %s)", days, desde)
-    print(f"Sync OK ({days} días, desde {desde})")
+    intentar("performance", rendimiento)
+
+    intentar("cargas", lambda: bd.registrar_carga(cuenta, time.time() - t0))
+    resumen = f"{cuenta['diario']} registros diarios, {cuenta['actividades_nuevas']} actividades nuevas"
+    log.info("Sync OK (%d días, desde %s; %s)", days, desde, resumen)
+    print(f"Sync OK ({days} días, desde {desde}): {resumen}")
 
 
 if __name__ == "__main__":

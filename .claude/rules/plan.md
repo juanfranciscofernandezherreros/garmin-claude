@@ -1,14 +1,14 @@
 ---
 paths:
-  - "plan.json"
+  - "plan_bd.py"
   - "build_dashboard.py"
 ---
 
 # Reglas para el plan de entrenamiento
 
-Los **datos** del plan viven en `plan.json` (spec 0006). La **semana tipo** (qué toca cada día según la semana) es lógica y sigue en `dayPlan()` de `build_dashboard.py`.
+Los **datos** del plan viven en Supabase, tabla `garmin.plan` (spec 0040), y se leen y escriben solo con `plan_bd.py`. No hay `plan.json`. La **semana tipo** (qué toca cada día según la semana) es lógica y sigue en `dayPlan()` de `build_dashboard.py`.
 
-| Sección de `plan.json` | Qué es | Formato |
+| Sección del plan | Qué es | Formato |
 |---|---|---|
 | `carreras` | Carreras del plan | `{"fecha": "AAAA-MM-DD", "nombre", "distancia", "provisional": 1/0}` |
 | `semanas` | Una por semana | `{"n", "lunes", "fase", "km", "larga" (tirada larga, km), "clave" (sesión clave), "cuestas" (cuestas/fuerza), "carrera"}` |
@@ -22,14 +22,17 @@ Las claves de `textos.sesiones` las usa `steps()` como `TS.nombre`; no las renom
 
 Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no basta con aconsejarle en el chat**: hay que reflejarlo en el dashboard.
 
-1. Cambio puntual: añade o actualiza la fecha en `dias` de `plan.json`. Si ya existe, actualízala; no la dupliques.
+1. Cambio puntual: guarda la fecha en `dias` con `plan_bd.py poner`. Si ya existe, se actualiza.
 2. Cambio de semana: `semanas` y `detalle`.
 3. Añade en `st` los consejos del entrenador para esa sesión. `nota` es un comentario interno que no se muestra.
 4. Regenera con el skill `actualizar-dashboard` (solo generación). Antes de generar, `comprobar.py plan` valida el formato (spec 0010); con errores la generación se para y dice sección, entrada y motivo. Los tipos de día válidos son las claves de `COL` en `build_dashboard.py`; las variantes `fv` válidas están en `VARIANTES_FV` de `comprobar.py` (si añades una en el código, añádela también ahí).
 
 ## Formato
 
-- `plan.json` es JSON estricto: comillas dobles, sin comas finales, sin comentarios (usa `nota`).
+- Cada entrada es JSON estricto: comillas dobles, sin comas finales, sin comentarios (usa `nota`).
+- `plan_bd.py` valida el plan entero antes de escribir; con errores no escribe nada. No escribas en `garmin.plan` con SQL directo: te saltas la validación.
+- El valor anterior de cada fila cambiada o borrada queda en `garmin.plan_historial`.
+- No hay copia local del plan (spec 0041): sin conexión no se puede leer ni cambiar.
 - Fechas siempre `AAAA-MM-DD`.
 - Ritmos en `min:seg /km`, con el mismo formato que el resto del plan.
 - Si el día tiene carrera, `t:"r"` y la distancia en `km`.

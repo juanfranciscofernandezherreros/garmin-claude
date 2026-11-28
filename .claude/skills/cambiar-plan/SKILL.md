@@ -1,6 +1,6 @@
 ---
 name: cambiar-plan
-description: Modifica el plan de entrenamiento del dashboard (sesión de un día, semana completa o carrera) en plan.json y lo regenera. Úsalo cuando el usuario diga qué hace o qué va a hacer un día, cambie una sesión, añada una carrera o pida ajustar la semana.
+description: Modifica el plan de entrenamiento del dashboard (sesión de un día, semana completa o carrera), guardado en Supabase, y regenera el dashboard. Úsalo cuando el usuario diga qué hace o qué va a hacer un día, cambie una sesión, añada una carrera o pida ajustar la semana.
 ---
 
 # Cambiar el plan
@@ -11,9 +11,9 @@ Si el usuario dice qué sesión hace o va a hacer, **el cambio va al dashboard**
 
 ## Dónde está cada cosa
 
-Todos los datos del plan están en `plan.json` (raíz del proyecto). No hay que tocar código.
+Todos los datos del plan están en Supabase (tabla `garmin.plan`, spec 0040) y se manejan con `plan_bd.py`. No hay `plan.json` ni hay que tocar código.
 
-| Qué cambia | Sección de `plan.json` | Forma |
+| Qué cambia | Sección del plan | Forma |
 |---|---|---|
 | Un día concreto | `dias` | `"AAAA-MM-DD": {"t": …, "label": …, "km": …, "w": …, "st": [[título, texto], …]}` |
 | Una semana (km, tirada, sesión clave) | `semanas` | `{"n": 3, "lunes": "AAAA-MM-DD", "fase": …, "km": …, "larga": …, "clave": …, "cuestas": …, "carrera": …}` |
@@ -32,19 +32,22 @@ Los tipos de día (`t`) y su significado están en la sección 6.3 de [ARQUITECT
 
 ## Pasos
 
-1. Busca si ya existe esa fecha en `dias`. Si existe, actualízala en lugar de duplicarla.
-2. Escribe la entrada con `t`, `label`, `km` y `w` (número de semana). Si la sesión tiene pasos concretos, añade `st`. Si quieres dejar un comentario interno, usa `nota`: no se muestra.
+1. Mira lo que hay: `.\.venv\Scripts\python.exe plan_bd.py ver dias AAAA-MM-DD` (o `ver semanas 3`, `ver textos gimnasio`). Para cambiar una entrada, parte de lo que devuelve.
+2. Escribe en un fichero temporal, fuera del proyecto, el JSON de **esa entrada** (en `dias`: `t`, `label`, `km`, `w` y, si la sesión tiene pasos, `st`; `nota` es un comentario interno que no se muestra).
 3. Si la fecha es hoy o mañana, añade además los consejos del entrenador en `st`: calentamiento, ritmos, FC y una nota de recuperación.
-4. Regenera con el skill `actualizar-dashboard` (solo el paso de generación). Antes de generar se valida el formato de `plan.json` (spec 0010): fechas, tipo de día, `km` numérico, semana existente, pasos `[título, texto]`. Si hay un error, la generación se para y dice la sección, la entrada y el motivo (por ejemplo `dias.2026-11-31: fecha no válida o imposible`). Un campo desconocido solo da aviso. Para comprobarlo sin generar: `.\.venv\Scripts\python.exe comprobar.py plan`.
-5. Comprueba la pestaña **Plan** y la **Agenda** con el skill `verificar-dashboard`.
-6. Registra el cambio en `CHANGELOG.md` como «sin spec» (es un cambio de plan dictado en el chat).
+4. Guárdala: `.\.venv\Scripts\python.exe plan_bd.py poner dias AAAA-MM-DD <fichero>`. Claves: `semanas` → su `n`; `carreras` → `"fecha nombre"`; `detalle` → n.º de semana; `textos` → la parte entera. Se valida el plan completo antes de escribir (spec 0010): con errores no se guarda nada y se dice el motivo. Para borrar: `plan_bd.py borrar SECCION CLAVE`. Cambiar la fecha o el nombre de una carrera es guardar la nueva y borrar la anterior.
+5. Regenera con el skill `actualizar-dashboard` (solo el paso de generación).
+6. Comprueba la pestaña **Plan** y la **Agenda** con el skill `verificar-dashboard`.
+7. Registra el cambio en `CHANGELOG.md` como «sin spec» (es un cambio de plan dictado en el chat).
+
+Si Supabase no responde, no se puede cambiar el plan: dilo.
 
 ## Ejemplo
 
-El usuario dice: «mañana hago 6 x 800 a 5:10».
+El usuario dice: «mañana hago 6 x 800 a 5:10». Fichero para `poner dias 2026-11-25`:
 
 ```json
-"2026-11-25": {"t": "q", "label": "Series: 6 x 800 m", "km": 0, "w": 1, "st": [
+{"t": "q", "label": "Series: 6 x 800 m", "km": 0, "w": 1, "st": [
   ["Calentamiento", "15 min suave + 3 rectas"],
   ["Series", "6 x 800 m a 5:10 /km · 2 min de trote"],
   ["Enfriamiento", "10 min suave"],

@@ -6,8 +6,8 @@
  },
  ".env.example": {
   "grupo": "Base de datos",
-  "que": "Plantilla de credenciales de la base de datos. El `.env` real no se sube a git.",
-  "cuando": "La primera vez, para crear `.env`"
+  "que": "Ejemplo de `SUPABASE_DB_URL`; la cadena real va en `.env`.",
+  "cuando": "Al preparar el equipo"
  },
  ".gitignore": {
   "grupo": "Configuración",
@@ -21,7 +21,7 @@
  },
  "Actualizar dashboard.bat": {
   "grupo": "Lanzador",
-  "que": "**El de doble clic.** Siete pasos con mensajes: base de datos, sync, detalles, carga, dashboard, APK y app nativa; abre el dashboard al terminar y se queda abierto si hay error. Sin Docker o sin herramientas de Android, avisa y sigue.",
+  "que": "Doble clic: sync, detalles, dashboard, APK y app nativa, y abre el dashboard.",
   "cuando": "Cuando el usuario quiere sus datos"
  },
  "CHANGELOG.md": {
@@ -236,18 +236,13 @@
  },
  "backfill_stats.py": {
   "grupo": "Descarga",
-  "que": "Rellena el histórico de `stats`, `sleep` o `hrv` desde una fecha, saltando lo ya descargado.",
+  "que": "Rellena días antiguos de estadísticas, sueño o VFC en Supabase.",
   "cuando": "A mano, para rellenar huecos"
  },
  "build_dashboard.py": {
   "grupo": "Dashboard",
-  "que": "El generador: lee `data/` y `plan.json`, construye `rows`, `DET` y `PL`, llama a `coach.py` y escribe `dashboard.html` con todo el HTML, CSS y JS, su copia para la APK en `apk/www/index.html` y, con `ui/exportar_app.js`, los datos de la app nativa. Al final ejecuta las comprobaciones.",
+  "que": "El generador: lee de Supabase los datos y el plan, construye `rows`, `DET` y `PL`, llama a `coach.py` y escribe `dashboard.html` con todo el HTML, CSS y JS, su copia para la APK en `apk/www/index.html` y, con `ui/exportar_app.js`, los datos de la app nativa. Al final ejecuta las comprobaciones.",
   "cuando": "Cada vez que se actualiza el dashboard"
- },
- "cargar_bd.py": {
-  "grupo": "Base de datos",
-  "que": "Carga `data/` en PostgreSQL sin duplicar (upsert) con `pg8000`; `--preparar` crea `.env`.",
-  "cuando": "Tras `garmin_details.py`"
  },
  "coach.py": {
   "grupo": "Dashboard",
@@ -263,16 +258,6 @@
   "grupo": "Comprobación",
   "que": "Maneja Edge o Chrome sin ventana por su protocolo de depuración (WebSocket de Node, sin dependencias) y pulsa cada pestaña en tres vistas.",
   "cuando": "Lo lanza `comprobar.py navegador`"
- },
- "db/esquema.sql": {
-  "grupo": "Base de datos",
-  "que": "Tablas `actividades`, `diario`, `pesos`, `metricas` y `cargas`, idempotente.",
-  "cuando": "Primer arranque del contenedor y cada carga"
- },
- "docker-compose.yml": {
-  "grupo": "Base de datos",
-  "que": "PostgreSQL 17 en Docker: servicio `bd`, volumen `garmin_pgdata`, puerto solo en `127.0.0.1` y comprobación de salud (spec 0031).",
-  "cuando": "Al empezar cada actualización"
  },
  "docs/criterios.md": {
   "grupo": "Documentación",
@@ -321,7 +306,7 @@
  },
  "garmin_details.py": {
   "grupo": "Descarga",
-  "que": "Para cada actividad sin detalle: vueltas, zonas de FC, series de gimnasio, gráficas (ritmo, FC, cadencia, potencia, altitud) y clima. Pausa de 0,3 s entre llamadas.",
+  "que": "Baja el detalle de las actividades que no lo tienen y lo guarda en Supabase.",
   "cuando": "Justo después de `garmin_sync.py`"
  },
  "garmin_login.py": {
@@ -331,17 +316,12 @@
  },
  "garmin_sync.py": {
   "grupo": "Descarga",
-  "que": "Descarga los datos diarios (por defecto, desde el último día descargado hasta hoy, mínimo 3 días; la primera vez 90), las actividades nuevas, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera.",
+  "que": "Descarga los datos diarios (por defecto, desde el último día guardado hasta hoy, mínimo 3 días; la primera vez 90), las actividades nuevas, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones, y lo guarda en Supabase.",
   "cuando": "A mano o desde los `.bat`"
- },
- "plan.json": {
-  "grupo": "Plan",
-  "que": "Los **datos** del plan: carreras, semanas, detalle de las series, sesiones por fecha y todos los textos (incluidas las plantillas con huecos).",
-  "cuando": "Se edita a mano o con el skill `cambiar-plan`"
  },
  "run_sync.bat": {
   "grupo": "Lanzador",
-  "que": "Base de datos, sync, detalles, carga, dashboard, APK y app nativa sin ventana ni pausas; la salida va a `sync_output.log`. Ya no está programado.",
+  "que": "Sync, detalles, dashboard, APK y app nativa sin ventana ni pausas; la salida va a `sync_output.log`. Ya no está programado.",
   "cuando": "Si algún día se programa"
  },
  "scripts/entrenamientos/README.md": {
@@ -468,5 +448,20 @@
   "grupo": "Dashboard",
   "que": "Tabla de tipos de actividad de Garmin (`T`: nombre, icono y color) y `ti()`. Fuente única para el dashboard y la app nativa (spec 0034).",
   "cuando": "En cada generación"
+ },
+ "plan_bd.py": {
+  "grupo": "Plan",
+  "que": "El plan de entrenamiento en Supabase: lee (con copia local sin conexión) y guarda validando antes.",
+  "cuando": "Al generar y con el skill `cambiar-plan`"
+ },
+ "db/esquema_supabase.sql": {
+  "grupo": "Base de datos",
+  "que": "Esquema `garmin` de Supabase: tablas de Garmin, `plan` y `plan_historial`, con RLS.",
+  "cuando": "Al crear o cambiar el esquema"
+ },
+ "datos_bd.py": {
+  "grupo": "Base de datos",
+  "que": "Los datos de Garmin en Supabase: guarda (upsert) y lee actividades, datos diarios, pesos y métricas; pesajes a mano.",
+  "cuando": "Al sincronizar y al generar"
  }
 }

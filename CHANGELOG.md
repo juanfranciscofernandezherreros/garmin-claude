@@ -15,6 +15,36 @@ Formato de cada entrada:
 
 ---
 
+## 2026-11-28 — Todos los datos en Supabase, sin ficheros JSON (spec 0041)
+- **Qué:** la sincronización, los detalles y el relleno histórico guardan directamente en Supabase con `datos_bd.py`, y el generador lee de allí. Se retiran Docker, `cargar_bd.py`, `db/esquema.sql`, el paso 1b de la skill y la copia local del plan: sin conexión no se genera. Los pesajes a mano se apuntan con `datos_bd.py peso`. `data/` deja de usarse y no se ha borrado.
+- **Por qué:** pediste todo en Supabase y nada en JSON; se descartó Kafka Connect.
+- **Ficheros:** `datos_bd.py`, `garmin_sync.py`, `garmin_details.py`, `backfill_stats.py`, `build_dashboard.py`, `plan_bd.py`, lanzadores, `.env.example`, `.gitignore`, reglas, skills, README, ARQUITECTURA, CLAUDE.md e ingeniería inversa.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
+## 2026-11-28 — El plan vive en Supabase (spec 0040)
+- **Qué:** el plan se lee y se guarda en `garmin.plan` con `plan_bd.py`; `plan.json` se retira. Historial de valores anteriores, validación antes de escribir y copia local para generar sin conexión. El lunes 30/11 pasa a X45 (estiramientos) y 1 h de rodaje suave (cambio dictado en el chat). El esquema `garmin` y la copia de los datos de Garmin se habían creado antes en el chat, sin spec.
+- **Por qué:** pediste que todo esté en Supabase y no en el JSON.
+- **Ficheros:** `plan_bd.py`, `db/esquema_supabase.sql`, `build_dashboard.py`, `comprobar.py`, `docs/generar.py`, `plan.json` (retirado), `.env.example`, `.gitignore`, reglas, skills `cambiar-plan`, `revision-semanal` y `actualizar-dashboard`, `ui/plan.js` (comentarios), README, ARQUITECTURA, ingeniería inversa.
+- **Verificación:** los criterios de la spec, en `docs/criterios.md`.
+- **Commit:** pendiente.
+
+---
+
+## 2026-11-27 — Sábado 28: rodaje Z2 de 12 km en lugar de spinning (sin spec)
+- **Qué:** la sesión del 28 de noviembre pasa de «Spinning suave» a «Rodaje Z2 12 km (Dehesa de Villalba)», con caminar si hace falta. El domingo 29 pasa de «Rodaje 10 km fácil» a descanso.
+- **Por qué:** fatiga acumulada, dictada por el usuario en el chat (cambio de plan, sin spec).
+- **Ficheros:** `plan.json`, `CHANGELOG.md`.
+- **Verificación:** `comprobar.py plan` OK. Pendiente de generar el dashboard en la carpeta principal, que tiene los datos.
+- **Commit:** pendiente.
+
+## 2026-11-27 — Suplementos y agua en la Agenda (sin spec)
+- **Qué:** nota «Suplementos y agua» en las sesiones del 24, 25, 26 y 27 de noviembre: sin coca-cola los cuatro días; creatina el 26 y 27; batido de proteína y agua del 24 al 27. El 25 no tenía entrada propia: se creó con la sesión de la semana tipo («5x1000 m progresivo», 8 km), copiando los pasos de `detalle` "1".
+- **Por qué:** registro pedido por el usuario en el chat (cambio de plan dictado, sin spec).
+- **Ficheros:** `plan.json`, `CHANGELOG.md`.
+- **Verificación:** `comprobar.py plan` OK; generación sin errores de validación. Las comprobaciones de navegador fallan en esta copia de trabajo porque no tiene `data/` (0 actividades), no por este cambio; falta verlo con datos.
+- **Commit:** pendiente.
+
 ## 2026-11-25 — Histórico de cambios de git en la ingeniería inversa (spec 0036)
 - **Qué:** `docs/ingenieria-inversa.html` tiene una sección nueva, «14. Histórico de cambios en git»: cifras (commits, con spec, «sin spec», otros), cruce con las specs (cerradas sin commit y commits por spec) y la tabla de commits con hash, fecha, título, specs enlazadas al historial y tamaño. Solo datos de `git log`, sin autor ni correo. Es determinista: `comprobar.py docs` no falla después de cada commit. Además, la auditoría deja de dar falsas alarmas: busca el código también en `ui/*.js` y reconoce «specs NNNN y NNNN» (35/35 specs; antes 26/35).
 - **Por qué:** lo pediste, y en la revisión del SDD salió que la auditoría marcaba specs en rojo por fallos del comprobador (ampliación aprobada en el chat).

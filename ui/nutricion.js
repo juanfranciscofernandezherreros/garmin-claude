@@ -13,20 +13,44 @@ const MENUS_NUT={hard:['Ejemplo · día duro',[['Desayuno','80 g de avena con le
  easy:['Ejemplo · día suave',[['Desayuno','2 tostadas integrales con tomate, aceite y jamón, café con leche'],['Comida','Legumbres con verduras y 150 g de pollo o atún'],['Merienda','Skyr o queso fresco batido con frutos rojos'],['Cena','Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño']]]};
 const SIN_DEFICIT_NUT='Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).';
 const AVISO_COMIDA_NUT='Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista.';
-// Qué comer hoy (tarjeta de Hoy): null si el día está fuera del plan. M: dayPlan()
-function comidaDeHoy(today,M){
- const nd=nutDay(today,M[today]);if(!nd)return null;
+const REGLAS_NUT=[['🏁 Carreras','Semana de carrera sin déficit, y 2 días antes de cada carrera, más carbohidratos'],['🛣️ Tiradas largas','Si pasan de 75 min, gel o bebida con carbohidratos durante la carrera. No cuenta para el déficit'],['🎄 Navidad','Del 24/12 al 1/01, mantener peso, no intentar bajar'],['🎯 Al llegar a menos de 70 kg','Sube a ~2400 kcal para mantener durante la preparación de la media'],['⚠️ Señales de alarma','Si duermes peor, notas las series pesadas o estás muy cansado varios días, sube ~200 kcal'],['⚖️ Pesarse','2–3 veces por semana, en ayunas. Fíjate en la media semanal. Regístralo en Garmin Connect y aparecerá aquí'],['🩺 Aviso','Orientación general, no consejo médico. Si tienes alguna condición de salud, consulta a un profesional']];
+// Qué comer un día (specs 0053 y 0054): null si está fuera del plan. M: dayPlan().
+// «Hoy sin déficit» solo si la fecha es la de hoy
+function comidaDelDia(k,M,hoy){
+ const nd=nutDay(k,M[k]);if(!nd)return null;
  return {tipo:`Día ${nd.name.toLowerCase()}`,col:nd.col,
   kp:[[`${nd.kcal} kcal`,'Calorías'],[nd.hc,'Carbohidratos'],['~140 g','Proteína'],['~65 g','Grasa']],
   menu:MENUS_NUT[nd.type][1],
-  sinDeficit:nd.why?`Hoy sin déficit (${nd.why}). ${SIN_DEFICIT_NUT}`:null,
+  sinDeficit:nd.why?`${k===hoy?'Hoy sin':'Sin'} déficit (${nd.why}). ${SIN_DEFICIT_NUT}`:null,
   aviso:AVISO_COMIDA_NUT}}
-const REGLAS_NUT=[['🏁 Carreras','Semana de carrera sin déficit, y 2 días antes de cada carrera, más carbohidratos'],['🛣️ Tiradas largas','Si pasan de 75 min, gel o bebida con carbohidratos durante la carrera. No cuenta para el déficit'],['🎄 Navidad','Del 24/12 al 1/01, mantener peso, no intentar bajar'],['🎯 Al llegar a menos de 70 kg','Sube a ~2400 kcal para mantener durante la preparación de la media'],['⚠️ Señales de alarma','Si duermes peor, notas las series pesadas o estás muy cansado varios días, sube ~200 kcal'],['⚖️ Pesarse','2–3 veces por semana, en ayunas. Fíjate en la media semanal. Regístralo en Garmin Connect y aparecerá aquí'],['🩺 Aviso','Orientación general, no consejo médico. Si tienes alguna condición de salud, consulta a un profesional']];
+// La tarjeta de Hoy
+const comidaDeHoy=(today,M)=>comidaDelDia(today,M,today);
+// Calendario de comidas (spec 0054): meses del plan de lunes a domingo (null = hueco de otro mes), el detalle de cada
+// día y el que sale elegido al abrir: hoy; si no está en el plan, el primero que venga o, si no queda, el último.
+// hoy: null para que ningún detalle diga «hoy» (la app nativa guarda todos los días de una vez)
+function calendarioNutricion(today,M,hoy){
+ const claves=Object.keys(M).filter(k=>nutDay(k,M[k])).sort();
+ if(!claves.length)return null;
+ const mayus=s=>s[0].toUpperCase()+s.slice(1);
+ const meses=[],dias={},fin=claves.at(-1).slice(0,7);
+ // a mediodía, para que ningún cambio de hora mueva la fecha
+ const d=new Date(claves[0].slice(0,7)+'-01T12:00');
+ while(iso(d).slice(0,7)<=fin){
+  const mes=iso(d).slice(0,7),celdas=Array((d.getDay()+6)%7).fill(null);
+  const titulo=mayus(d.toLocaleDateString('es',{month:'long'}))+' '+d.getFullYear();
+  while(iso(d).slice(0,7)===mes){
+   const k=iso(d),nd=nutDay(k,M[k]),largo=d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+   celdas.push({fecha:k,dia:d.getDate(),col:nd?nd.col:null,tipo:nd?nd.name:null,etiqueta:`${largo}: ${nd?'día '+nd.name.toLowerCase():'fuera del plan'}`});
+   if(nd)dias[k]={titulo:mayus(largo),sesion:M[k].label,comida:comidaDelDia(k,M,hoy)};
+   d.setDate(d.getDate()+1)}
+  while(celdas.length%7)celdas.push(null);
+  meses.push({mes,titulo,semanas:Array.from({length:celdas.length/7},(_,i)=>celdas.slice(i*7,i*7+7))})}
+ const inicial=dias[today]?today:claves.find(k=>k>today)||claves.at(-1);
+ return {meses,dias,inicial,leyenda:['hard','mid','easy'].map(t=>[NUT[t][1],NUT[t][0]])}}
 // Todo lo que enseña la sección, con los textos ya formateados como en el dashboard
 function nutricionVista(today){
  const W=PL.weight,s=W.series,M=dayPlan(),meta=META_NUT;
  const cur=s.length?s.at(-1).kg:W.profile,src=s.length?'último pesaje · '+fD(s.at(-1).fecha+' 00:00'):'peso del perfil de Garmin';
- const nd=nutDay(today,M[today]);
  // gasto medio (Garmin) y proyección de pérdida de peso
  const SS=(PL.stats||[]).filter(r=>r.fecha<today&&r.kcal>0),av=a=>a.length?Math.round(a.reduce((x,r)=>x+r.kcal,0)/a.length):0;
  const gAll=av(SS),g30=av(SS.slice(-30));
@@ -37,9 +61,6 @@ function nutricionVista(today){
   return {hit,eneKg,inAvg:days?Math.round(sumIn/days):0}};
  const PG=proj(gAll),PP=proj(2400);
  const fx=v=>v.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
- const d0=new Date(today+'T00:00');d0.setDate(d0.getDate()-((d0.getDay()+6)%7));
- const semana=[...Array(7)].map((_,i)=>{const x=new Date(d0);x.setDate(x.getDate()+i);const k=iso(x),n=nutDay(k,M[k]);
-  return {d:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][i]+' '+x.getDate(),hoy:k===today,col:n?n.col:null,nombre:n?n.name:null,kcal:n?n.kcal+' kcal':null,hc:n?'HC '+n.hc:null}});
  const r=a=>a[0]===a[1]?'~'+a[0]:a.join('–');
  return {
   gasto:[[`${gAll.toLocaleString('es-ES')} kcal`,`Gasto medio diario según Garmin (${SS.length} días)`],[`${g30.toLocaleString('es-ES')} kcal`,'Gasto medio, últimos 30 días'],
@@ -48,8 +69,6 @@ function nutricionVista(today){
   escenarios:[['Según Garmin',gAll,PG],['Prudente (Garmin suele sobrestimar)',2400,PP]].map(([n,g,P])=>[n,`${g.toLocaleString('es-ES')} kcal`,`${fx(Math.min(P.eneKg||0,(cur||0)-meta))} kg`,`${cur?fx(Math.max(meta,cur-(P.eneKg||0))):'–'} kg`,P.hit?fD(P.hit+' 00:00'):'después del 4/04']),
   notaGasto:NOTA_GASTO_NUT,
   kpis:[[`${fR(cur)} kg`,'Peso actual',src],['< 70 kg','Objetivo','hacia finales de enero'],[`${cur?fN(Math.max(0,cur-69.5),1):'–'} kg`,'Faltan (hasta 69,5)','a ~0,3 kg por semana'],['~140 g','Proteína diaria','y ~65 g de grasa, todos los días']],
-  hoy:nd?{titulo:`Hoy · ${fD(today+' 00:00')}`,col:nd.col,kp:[[nd.name,`Tipo de día (${M[today].label})`],[`${nd.kcal} kcal`,'Calorías'],[nd.hc,'Carbohidratos'],...(nd.why?[['Sin déficit',nd.why]]:[])]}:null,
-  semana,
   tipos:CUANDO_NUT.map(([t,w])=>{const n=NUT[t];return {col:n[1],nombre:n[0],cuando:w,con:r(n[2]),sin:n[2][0]===n[2][1]?'~'+(n[2][0]+300):n[2].map(x=>x+300).join('–'),hc:r(n[3])+' g'}}),
   notaTipos:NOTA_TIPOS_NUT,
   peso:s.map(x=>({fecha:x.fecha,kg:x.kg})),sinPeso:SIN_PESO_NUT,

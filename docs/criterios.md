@@ -386,3 +386,12 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0053 | CA6 | Escritorio, 375 px y oscuro sin errores ni scroll horizontal. | Cumple | Consola sin errores; scrollWidth 375; navegador: OK |
 | 0053 | CA7 | La app nativa recibe y pinta lo mismo; android OK y compila. | Cumple | android: OK y assembleDebug sin errores; pantalla no vista en un dispositivo |
 | 0053 | CA-cierre | Backlog revisado. | Cumple | 0052/B1 hecho; B1–B3 pendientes |
+| 0054 | CA1 | Meses del plan de lunes a domingo con el color de cada tipo. | Cumple | Pruebas en Node (columnas, días por mes, cambio de hora) y navegador |
+| 0054 | CA2 | Cada día enseña lo mismo que daría «Qué comer hoy». | Cumple | Todos los días del plan de prueba; navegador |
+| 0054 | CA3 | Abre con hoy y «Hoy» vuelve; regla fuera del plan. | Cumple | Pruebas en Node y navegador |
+| 0054 | CA4 | Días fuera del plan no pulsables y flechas limitadas. | Cumple | Navegador: primer y último mes |
+| 0054 | CA5 | Sin déficit con motivo, sin «hoy» en otro día. | Cumple | Pruebas en Node y navegador |
+| 0054 | CA6 | Teclado y fecha y tipo sin depender del color. | Cumple | Intro elige el día y conserva el foco; cada celda lleva texto y etiqueta. Sin probar con lector de pantalla |
+| 0054 | CA7 | Escritorio, 375 px y oscuro sin errores ni scroll horizontal. | Cumple | 8 pestañas con scrollWidth 375; navegador: OK |
+| 0054 | CA8 | La app nativa tiene lo mismo; android OK y compila. | Cumple | android: OK y assembleDebug sin errores; pantalla no vista en un dispositivo |
+| 0054 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |

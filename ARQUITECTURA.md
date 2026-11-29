@@ -246,7 +246,13 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 
 ### Hoy: qué comer (spec 0053)
 
-`comidaDeHoy()` de `ui/nutricion.js` da el tipo de día de `nutDay()`, calorías, carbohidratos, proteína, grasa, el menú de ejemplo de ese tipo (`MENUS_NUT`: `hard`, `mid`, `easy`), la línea de los días sin déficit y el aviso. La tarjeta «Qué comer hoy» de `hero()` es siempre la de hoy y enlaza a Nutrición con `irA()`. En la app nativa llega como `comidaHoy` (`datos.json`, formato 11) y solo sale el día de la generación.
+`comidaDeHoy()` de `ui/nutricion.js` (que usa `comidaDelDia()`) da el tipo de día de `nutDay()`, calorías, carbohidratos, proteína, grasa, el menú de ejemplo de ese tipo (`MENUS_NUT`: `hard`, `mid`, `easy`), la línea de los días sin déficit y el aviso. La tarjeta «Qué comer hoy» de `hero()` es siempre la de hoy y enlaza a Nutrición con `irA()`. En la app nativa llega como `comidaHoy` (`datos.json`, formato 11) y solo sale el día de la generación.
+
+---
+
+### Nutrición: calendario de comidas (spec 0054)
+
+`calendarioNutricion()` de `ui/nutricion.js` da los meses del plan de lunes a domingo, el detalle de cada día (`comidaDelDia()`, la misma de Hoy), la leyenda y el día elegido al abrir (hoy; si no está en el plan, el siguiente o el último). Lo pinta `pintarCalNu()`; el día y el mes elegidos están en `st.nd` y `st.nm`. Sustituye a las tarjetas «Hoy» y «Esta semana» de Nutrición. En la app nativa llega como `calendarioComidas` (`datos.json`, formato 12), sin textos que digan «hoy».
 
 ---
 
@@ -462,7 +468,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 | `rd` | Forma | `renderRd` | VO2, predicciones, umbral de lactato, pesos y, al final, «Recuperación y actividad diaria · 30 días» (`recHist()` con leyenda de sueño y `dailyHist()`; spec 0030). |
 | `ls` | Actividad | `renderLs` | Lista filtrable por tipo y rango, de 20 en 20 con «Ver 20 más» (`st.lsn`, vuelve a 20 al buscar, ordenar o cambiar periodo, tipo o pestaña; spec 0029). Abre `openAct`. |
 | `pl` | Plan | `renderPl` | Calendario (`renderCal`), semanas y cumplimiento (`compliance`). |
-| `nu` | Nutrición | `renderNu` | Calorías y carbohidratos por día del plan (`nutDay`). |
+| `nu` | Nutrición | `renderNu` | Calendario de comidas (`pintarCalNu`), calorías y carbohidratos por tipo de día (`nutDay`), menús y reglas. |
 
 `setTab()` oculta las demás, muestra la elegida y llama a su render.
 

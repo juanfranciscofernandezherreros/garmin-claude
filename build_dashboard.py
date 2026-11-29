@@ -54,6 +54,13 @@ input{flex:1;min-width:160px}
 #dr{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20}
 #drc{position:absolute;right:0;top:0;bottom:0;width:min(760px,100%);background:var(--bg);overflow:auto;padding:16px;box-shadow:-8px 0 30px rgba(0,0,0,.25)}
 .back{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+.ncw{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}.ncw>div{flex:1 1 300px;min-width:0}
+.ncn{display:flex;align-items:center;gap:8px;margin-bottom:10px}.ncn b{flex:1;text-align:center}.ncn button:disabled{opacity:.35;cursor:default}
+.ncal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.ncal i{font-style:normal;font-size:11px;color:var(--mut);text-align:center}
+.ncal button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 0;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-top:4px solid var(--bd);border-radius:8px;font:inherit;cursor:pointer;overflow:hidden}
+.ncal button small{font-size:10px;color:var(--mut)}.ncal button:disabled{opacity:.4;cursor:default}
+.ncal button.hoy b{text-decoration:underline;color:var(--ac)}.ncal button.sel{background:color-mix(in srgb,var(--ac) 16%,var(--card));box-shadow:0 0 0 2px var(--ac)}
+.ncal button:focus-visible{outline:2px solid var(--tx);outline-offset:2px}.ncd{padding-left:12px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}
 .kp div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}.kp b{display:block;font-size:17px}.kp span{font-size:11px;color:var(--mut)}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
@@ -194,7 +201,7 @@ const $=s=>document.querySelector(s);
 const tip=$('#tip');
 function tipOn(e,h){tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY+14)+'px'}
 const tipOff=()=>tip.style.display='none';
-let st={range:0,type:'all',tab:'hoy',q:'',sort:'date',met:'km',pm:'',pd:''};
+let st={range:0,type:'all',tab:'hoy',q:'',sort:'date',met:'km',pm:'',pd:'',nm:'',nd:''};
 const cutoff=()=>st.range?iso(new Date(Date.now()-st.range*864e5)):'';
 const filt=()=>filtrarActividades(st.range,st.type);  // ui/actividad.js (spec 0034)
 
@@ -571,6 +578,28 @@ function renderAg(){
  const n=st.agn||30;$('#ag').innerHTML=h;const b=$('#agm');if(b)b.onclick=()=>{st.agn=n+30;renderAg()}}
 /* ---------- NUTRICIÓN ---------- */
 /*__NUTRICION_JS__*/
+// Calendario y comida del día elegido. Los datos salen de calendarioNutricion() de ui/nutricion.js.
+// foco: selector del botón que debe conservar el foco al repintar (para usarlo con el teclado)
+function pintarCalNu(foco){
+ const el=$('#ncal'),today=iso(new Date()),C=calendarioNutricion(today,dayPlan(),today);
+ if(!C){el.innerHTML='<div class="empty">El plan no tiene días.</div>';return}
+ const esc=t=>t.replace(/</g,'&lt;');
+ if(!C.dias[st.nd])st.nd=C.inicial;
+ if(!C.meses.some(m=>m.mes===st.nm))st.nm=st.nd.slice(0,7);
+ const i=C.meses.findIndex(m=>m.mes===st.nm),m=C.meses[i],D1=C.dias[st.nd],c=D1.comida;
+ const celda=x=>!x?'<span></span>':`<button type="button" data-d="${x.fecha}" class="${x.fecha===st.nd?'sel ':''}${x.fecha===today?'hoy':''}" ${x.col?`style="border-top-color:${x.col}"`:'disabled'} aria-label="${x.etiqueta}" aria-pressed="${x.fecha===st.nd}"${x.fecha===today?' aria-current="date"':''}><b>${x.dia}</b><small>${x.tipo||'–'}</small></button>`;
+ el.innerHTML=`<div class="ncw"><div>`+
+  `<div class="ncn"><button type="button" class="btn" data-m="-1" aria-label="Mes anterior" ${i?'':'disabled'}>‹</button><b aria-live="polite">${m.titulo}</b><button type="button" class="btn" data-m="1" aria-label="Mes siguiente" ${i<C.meses.length-1?'':'disabled'}>›</button><button type="button" class="btn" data-hoy="1">Hoy</button></div>`+
+  `<div class="ncal">${['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(x=>`<i>${x}</i>`).join('')}${m.semanas.flat().map(celda).join('')}</div>`+
+  `<div class="slg">${C.leyenda.map(([col,n])=>`<span><i style="background:${col}"></i>${n}</span>`).join('')}</div></div>`+
+  `<div class="ncd" style="border-left:4px solid ${c.col}" aria-live="polite"><b style="font-size:18px">${D1.titulo}</b><div class="sm">${c.tipo} · ${esc(D1.sesion)}</div>`+
+  `<div class="kp">${c.kp.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>`+
+  (c.sinDeficit?`<div class="sm">➕ ${c.sinDeficit}</div>`:'')+`${pasosSesion(c.menu,c.col)}<div class="sm" style="margin-top:8px">${c.aviso}</div></div></div>`;
+ const repintar=f=>pintarCalNu(f);
+ el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.nd=b.dataset.d;repintar(`[data-d="${st.nd}"]`)});
+ el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.nm=C.meses[i+ +b.dataset.m].mes;repintar(`[data-m="${b.dataset.m}"]:not(:disabled),[data-hoy]`)});
+ el.querySelector('[data-hoy]').onclick=()=>{st.nd=C.inicial;st.nm=st.nd.slice(0,7);repintar('[data-hoy]')};
+ if(foco)el.querySelector(foco)?.focus()}
 function renderNu(){
  // Cálculos y textos en ui/nutricion.js (spec 0034), los mismos que recibe la app nativa; aquí solo se pinta
  const today=iso(new Date()),V=nutricionVista(today),s=V.peso;
@@ -578,15 +607,12 @@ function renderNu(){
  let h=`<div class="grid">`+
   `<div class="card c12" style="border-left:4px solid var(--ok)"><h2>Gasto y pérdida prevista</h2><div class="kp" style="margin-top:0">`+
    V.gasto.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')+`</div>`+
-   `<table style="margin-top:6px"><thead><tr><th>Escenario</th><th>Gasto diario</th><th>Perdido a 31/01</th><th>Peso a 31/01</th><th>Llegas a 69,5 kg</th></tr></thead><tbody>`+
+   `<div class="tw" style="max-height:none;margin-top:6px"><table><thead><tr><th>Escenario</th><th>Gasto diario</th><th>Perdido a 31/01</th><th>Peso a 31/01</th><th>Llegas a 69,5 kg</th></tr></thead><tbody>`+
    V.escenarios.map(e=>`<tr>${e.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+
-   `</tbody></table><div class="sm" style="margin-top:8px">${V.notaGasto}</div></div>`+
+   `</tbody></table></div><div class="sm" style="margin-top:8px">${V.notaGasto}</div></div>`+
   V.kpis.map(([b,t,sm])=>`<div class="card kpi c3"><b>${esc(b)}</b><span>${t}</span><br><small>${sm}</small></div>`).join('');
- if(V.hoy)h+=`<div class="card c12" style="border-left:4px solid ${V.hoy.col}"><h2>${V.hoy.titulo}</h2><div class="kp">${V.hoy.kp.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div></div>`;
- // semana
- h+=`<div class="card c12"><h2>Esta semana</h2><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">`;
- V.semana.forEach(x=>{h+=`<div style="border:1px solid var(--bd);border-top:4px solid ${x.col||'var(--bd)'};border-radius:8px;padding:6px;min-width:0;${x.hoy?'box-shadow:0 0 0 1px var(--ac)':''}"><div class="sm">${x.d}</div>${x.nombre?`<b style="font-size:13px">${x.nombre}</b><div class="sm">${x.kcal}</div><div class="sm">${x.hc}</div>`:'<div class="sm">–</div>'}</div>`});
- h+=`</div></div>`;
+ // calendario de comidas (spec 0054): lo pinta pintarCalNu() dentro de la tarjeta
+ h+=`<div class="card c12"><h2>Calendario de comidas</h2><div id="ncal"></div></div>`;
  // tabla
  h+=`<div class="card c6"><h2>Calorías por tipo de día</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Tipo</th><th>Cuándo</th><th>Con déficit</th><th>Sin déficit</th><th>Carbohidratos</th></tr></thead><tbody>${V.tipos.map(t=>`<tr><td><span style="color:${t.col}">●</span> ${t.nombre}</td><td style="text-align:left;white-space:normal">${t.cuando}</td><td>${t.con}</td><td>${t.sin}</td><td>${t.hc}</td></tr>`).join('')}</tbody></table></div><div class="sm" style="margin-top:8px">${V.notaTipos}</div></div>`;
  h+=`<div class="card c6"><h2>Peso</h2><div id="wg"></div></div>`;
@@ -595,6 +621,7 @@ function renderNu(){
  V.menus.forEach(m=>{h+=menu(m.titulo,m.items)});
  h+=`<div class="card c12"><h2>Reglas</h2>${V.reglas.map((x,i)=>`<div style="display:flex;gap:12px;padding:7px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:190px">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>`;
  $('#nu').innerHTML=h;
+ pintarCalNu();
  if(s.length>=2)line($('#wg'),s.map(x=>+new Date(x.fecha+'T00:00')),[{y:s.map(x=>x.kg),color:'#0ea5e9',fmt:v=>fN(v,1)+' kg',label:'Peso'},{y:s.map(()=>70),color:'#22c55e',fmt:v=>fN(v,1)+' kg',label:'Objetivo'}],{xfmt:v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'})});
  else $('#wg').innerHTML=`<div class="empty">${V.sinPeso}</div>`}
 

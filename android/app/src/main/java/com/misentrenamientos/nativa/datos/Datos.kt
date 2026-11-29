@@ -7,7 +7,7 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 /** Versión del formato de assets/datos.json que entiende esta app. Debe coincidir con VERSION de ui/exportar_app.js. */
-const val VERSION_DATOS = 11
+const val VERSION_DATOS = 12
 
 @Serializable
 data class Datos(
@@ -23,6 +23,7 @@ data class Datos(
     val planPestana: PlanPestana? = null,
     val nutricion: Nutricion? = null,
     val comidaHoy: ComidaHoy? = null,
+    val calendarioComidas: CalendarioComidas? = null,
     val semanas: List<Semana> = emptyList(),
     val carreras: List<Carrera> = emptyList(),
     val resumen: Resumen? = null,
@@ -376,16 +377,26 @@ data class ZaraKm(val ritmo: String, val acumulado: String, val tramo: String)
 @Serializable
 data class Nutricion(
     val gasto: List<List<String>> = emptyList(), val escenarios: List<List<String>> = emptyList(), val notaGasto: String = "",
-    val kpis: List<List<String>> = emptyList(), val hoy: NutHoy? = null, val semana: List<NutDiaSemana> = emptyList(),
+    val kpis: List<List<String>> = emptyList(),
     val tipos: List<NutTipo> = emptyList(), val notaTipos: String = "", val peso: List<PesoPunto> = emptyList(), val sinPeso: String = "",
     val menus: List<Menu> = emptyList(), val reglas: List<List<String>> = emptyList(),
 )
 
+/** Calendario de comidas (calendarioNutricion() de ui/nutricion.js, spec 0054). Una celda nula es de otro mes. */
 @Serializable
-data class NutHoy(val titulo: String, val col: String, val kp: List<List<String>> = emptyList())
+data class CalendarioComidas(
+    val meses: List<MesComidas> = emptyList(), val dias: Map<String, DiaComida> = emptyMap(), val inicial: String = "",
+    val leyenda: List<List<String>> = emptyList(),
+)
 
 @Serializable
-data class NutDiaSemana(val d: String, val hoy: Boolean = false, val col: String? = null, val nombre: String? = null, val kcal: String? = null, val hc: String? = null)
+data class MesComidas(val mes: String, val titulo: String, val semanas: List<List<CeldaComida?>> = emptyList())
+
+@Serializable
+data class CeldaComida(val fecha: String, val dia: Int, val col: String? = null, val tipo: String? = null, val etiqueta: String = "")
+
+@Serializable
+data class DiaComida(val titulo: String, val sesion: String = "", val comida: ComidaHoy)
 
 @Serializable
 data class NutTipo(val col: String, val nombre: String, val cuando: String, val con: String, val sin: String, val hc: String)

@@ -1,6 +1,6 @@
 # 0056 — El plan sin contradicciones (SDD)
 
-- **Estado:** en curso
+- **Estado:** cerrada
 - **Fecha:** 2026-11-29
 - **Tipo:** corrección y datos
 - **Afecta a:** plan en Supabase (`textos`, `detalle`, `semanas`, `dias`), `ui/plan.js`, `ui/nutricion.js`, `coach.py`, `comprobar.py` y documentación
@@ -87,15 +87,15 @@ Las frases que anuncian otro día dejan de ser fijas: se rellenan con la sesión
 
 ## Criterios de aceptación
 
-- [ ] CA1 — Los ritmos de las cuatro carreras quedan como en la tabla A y los de la media suman 2:10.
-- [ ] CA2 — Los kilómetros y el tipo de día quedan como en la tabla B, y cada semana sigue cuadrando con la suma de sus días.
-- [ ] CA3 — Los textos de la tabla C quedan como se indica.
-- [ ] CA4 — En todos los días del plan, ninguna frase anuncia una sesión que no sea la del calendario.
-- [ ] CA5 — Si se cambia la sesión de un día, las frases que la anuncian cambian solas.
-- [ ] CA6 — El Resumen cumple la tabla E, probado en un lunes, un miércoles, un viernes, un domingo sin carrera y un domingo con carrera.
-- [ ] CA7 — `comprobar.py` (plan, dashboard, navegador, apk y android) da OK, sin huecos `{…}` sin rellenar en ningún día.
-- [ ] CA8 — El plan solo se cambia con `plan_bd.py`, y se puede volver al valor anterior desde su historial.
-- [ ] CA-cierre — Backlog revisado: el estado de cada ítem de `backlog.md` es correcto y está su «Revisión al cierre». Los ítems de otras specs que resolvió esta spec están marcados `hecho` en su backlog de origen. (Fijo en todas las specs.)
+- [x] CA1 — Los ritmos de las cuatro carreras quedan como en la tabla A y los de la media suman 2:10.
+- [x] CA2 — Los kilómetros y el tipo de día quedan como en la tabla B, y cada semana sigue cuadrando con la suma de sus días.
+- [x] CA3 — Los textos de la tabla C quedan como se indica.
+- [x] CA4 — En todos los días del plan, ninguna frase anuncia una sesión que no sea la del calendario.
+- [x] CA5 — Si se cambia la sesión de un día, las frases que la anuncian cambian solas.
+- [x] CA6 — El Resumen cumple la tabla E, probado en un lunes, un miércoles, un viernes, un domingo sin carrera y un domingo con carrera.
+- [x] CA7 — `comprobar.py` (plan, dashboard, navegador, apk y android) da OK, sin huecos `{…}` sin rellenar en ningún día.
+- [x] CA8 — El plan solo se cambia con `plan_bd.py`, y se puede volver al valor anterior desde su historial.
+- [x] CA-cierre — Backlog revisado: el estado de cada ítem de `backlog.md` es correcto y está su «Revisión al cierre». Los ítems de otras specs que resolvió esta spec están marcados `hecho` en su backlog de origen. (Fijo en todas las specs.)
 
 ## Diseño
 
@@ -122,3 +122,4 @@ Las frases que anuncian otro día dejan de ser fijas: se rellenan con la sesión
 - 2026-11-29 — creada en borrador.
 - 2026-11-29 — aprobada por el usuario; en curso.
 - 2026-11-29 — al probar CA6 se vio que un domingo con tirada larga en el calendario (27/12) no puede saltar a la semana siguiente: se trata como un domingo con carrera.
+- 2026-11-29 — cerrada: código en la versión principal, plan escrito, criterios verificados y backlog revisado. Queda anotado en B5 un texto de la semana pico que la revisión inicial no había detectado.

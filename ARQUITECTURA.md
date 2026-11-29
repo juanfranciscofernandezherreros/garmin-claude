@@ -266,6 +266,13 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 
 ---
 
+### Frases que miran el calendario y fecha de referencia del Resumen (spec 0056)
+
+- **Huecos:** `steps(p, wk, fecha, M)` de `ui/plan.js` llama a `pasosBase()` y rellena `{manana}`, `{miercoles}`, `{jueves}` y `{sabado}` con la etiqueta de ese día en `dayPlan()` (`huecosDelCalendario()`). Una frase del plan que anuncie otro día debe usar un hueco, no escribir la sesión a mano.
+- **Resumen (`coach.py`):** la semana de referencia es la de hoy; un domingo sin carrera ni tirada larga, la siguiente. Las prioridades solo incluyen el miércoles y la tirada si no han pasado. La próxima larga es la primera con fecha igual o posterior (`_fecha_larga()`: el día marcado como `l` en `dias` o el sábado). Objetivo de la media: `OBJETIVO_MEDIA` (2:10); meta de peso: `META_PESO` (69,5 kg), la misma de Nutrición.
+
+---
+
 ### Km previstos de la semana (spec 0045)
 
 En todas las pestañas y en la app nativa son el total semanal del plan (`semanas[].km`), con `kmPlanSemana()` de `ui/plan.js`; el Resumen (`coach.py`) ya usaba ese valor. Los km de cada sesión solo se muestran en su día. Fuera de las semanas del plan se suman los días.

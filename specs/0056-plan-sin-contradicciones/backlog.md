@@ -8,6 +8,7 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 | B2 | Decidir si la fuerza del jueves 3/12 encaja con la semana de afinado | revisión del plan | media | pendiente |
 | B3 | Que `comprobar.py plan` detecte por sí solo las frases que contradicen el calendario | revisión de la spec | media | pendiente |
 | B4 | Comparar los entrenamientos guardados en Garmin con el plan | revisión del plan | baja | pendiente |
+| B5 | La sesión del miércoles de la semana del 22/2 dice «el sábado, la larga más larga», pero la del 13/3 es 1 km más larga | implementación | baja | pendiente |
 
 ## Estados
 
@@ -24,8 +25,8 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 
 Obligatoria antes de cerrar la spec.
 
-- **Fecha:** —
-- **Resultado:** —
+- **Fecha:** 2026-11-29
+- **Resultado:** B1–B5 siguen `pendiente`. La spec no resolvía ítems de otras specs.
 
 ## Reglas
 

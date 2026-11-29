@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-29 — El plan sin contradicciones (spec 0056)
+- **Qué:** ritmos de las carreras coherentes con 2:10; kilómetros reales de dos miércoles de abril y un rodaje opcional que ya no cuenta como día duro; textos y fases corregidos; las frases que anuncian otro día toman la sesión real; el Resumen solo habla de lo que queda.
+- **Por qué:** una revisión de las 22 semanas encontró textos que contradecían el calendario y ritmos incompatibles entre sí.
+- **Ficheros:** `ui/plan.js`, `ui/nutricion.js`, `ui/exportar_app.js`, `build_dashboard.py`, `coach.py`, `comprobar.py`, regla `plan.md` y documentación; plan en Supabase (textos, semanas 19 y 21, detalle 21 y los días 29/11 y 7/4).
+- **Verificación:** ensayo con una copia del plan; después, 13 comprobaciones sobre todos los días con el plan real y 10 del Resumen con fechas fijas; `plan`, `dashboard`, `navegador`, `apk` y `android` en OK; la app nativa compila (no instalada ni vista en un móvil). Valores anteriores en `garmin.plan_historial`.
+- **Commit:** pendiente.
+
 ## 2026-11-29 — Zapatillas, estado de entrenamiento y técnica de carrera (spec 0055)
 - **Qué:** tres tarjetas nuevas en Forma (zapatillas, estado de entrenamiento y equilibrio de carga), con la fecha del dato, y cuatro datos de técnica en la ficha de cada actividad. Igual en la app nativa (`datos.json`, formato 13). La sincronización pide zapatillas y estado solo con consultas de lectura.
 - **Por qué:** estaban en la cuenta de Garmin o ya guardados y no se veían.

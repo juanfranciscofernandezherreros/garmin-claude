@@ -1,0 +1,11 @@
+<!-- Datos del reloj (spec 0059). Los JSON los escribe build_dashboard.py (datos_reloj()) y están fuera de git:
+     llevan el plan y datos de salud. Sin ellos no se compila: compilar.ps1 lo avisa. -->
+<resources>
+    <jsonData id="Hoy" filename="jsonData/hoy.json" scope="glance"/>
+    <jsonData id="Reloj" filename="jsonData/reloj.json"/>
+    <jsonData id="Sem0" filename="jsonData/sem0.json"/>
+    <jsonData id="Sem1" filename="jsonData/sem1.json"/>
+    <jsonData id="Sem2" filename="jsonData/sem2.json"/>
+    <jsonData id="Sem3" filename="jsonData/sem3.json"/>
+    <jsonData id="Sem4" filename="jsonData/sem4.json"/>
+</resources>

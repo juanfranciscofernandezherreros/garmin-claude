@@ -104,6 +104,7 @@ El detalle de cada fallo queda en `sync.log`.
 - **Comprobar a mano:** `python comprobar.py plan` revisa el formato del plan, `python comprobar.py dashboard` revisa el HTML, `python comprobar.py navegador` abre el dashboard en Edge o Chrome sin ventana y pulsa cada pestaña en escritorio, en móvil y en tema oscuro, `python comprobar.py specs` revisa que las specs cerradas estén completas (y las reglas), `python comprobar.py entrenamientos` prueba los scripts de entrenamientos con un Garmin falso, sin tocar tu cuenta, y `python comprobar.py docs` revisa que `docs/ingenieria-inversa.html` siga al día. La generación ya ejecuta `dashboard` y `navegador` al terminar. Necesita Node instalado para la parte de JavaScript y para la del navegador; si falta, avisa y sigue.
 - **APK de Android:** está en `apk/` (Cordova). Cada generación copia el dashboard a `apk/www/index.html`, así la web y la app son iguales. Para compilarla sola: `powershell -ExecutionPolicy Bypass -File apk\compilar.ps1` (deja `apk\dist\GarminAPK.apk`). Necesita Node, un JDK 17+ y el SDK de Android; `python comprobar.py apk` comprueba que la app lleva el dashboard actual.
 - **App nativa en Kotlin:** está en `android/` (Jetpack Compose), con las pantallas Hoy, Agenda y Plan. Sus datos (`datos.json`) se exportan en cada generación con la misma lógica del plan que el dashboard (`ui/plan.js`). Para compilarla sola: `powershell -ExecutionPolicy Bypass -File android\compilar.ps1` (deja `android\dist\Entrenamientos.apk`). Se instala junto a la de Cordova. `python comprobar.py android` revisa sus datos.
+- **App del reloj (Forerunner 255):** está en `connectiq/` (Monkey C, Connect IQ). Enseña en el reloj la sesión de hoy (también en las vistas rápidas), el Resumen, la semana del plan con los pasos, las carreras y la forma, sin móvil ni red. Cada generación deja sus datos en `connectiq/resources/jsonData/`; no se compila sola. Para compilarla, cuando quieras: `powershell -ExecutionPolicy Bypass -File connectiq\compilar.ps1` (deja `connectiq\bin\Plan.prg`, que se copia a `GARMIN\APPS` del reloj por USB). Necesita Java, el SDK de Connect IQ y una clave de desarrollador; los pasos están en [connectiq/README.md](connectiq/README.md). `python comprobar.py connectiq` revisa la app y sus datos.
 - **`run_sync.bat`:** el mismo proceso, sin ventana ni apertura del navegador. Sirve si algún día quieres programarlo en el Programador de tareas de Windows.
 - **Vista local sin caché:** `python serve.py 5180 .` y abre `http://127.0.0.1:5180/dashboard.html`.
 
@@ -131,6 +132,7 @@ El detalle de cada fallo queda en `sync.log`.
 | `db/0057_usuarios.sql`, `db/0057_deshacer.sql` | Paso a datos por usuario (spec 0057) y vuelta atrás. |
 | `android/` | App nativa en Kotlin (Compose) con Hoy, Agenda y Plan; `android/compilar.ps1` la compila e instala. |
 | `ui/plan.js`, `ui/exportar_app.js` | Lógica del plan común al dashboard y a la app nativa, y su exportación a `datos.json`. |
+| `connectiq/` | App del reloj (Connect IQ) para el Forerunner 255; `connectiq/compilar.ps1` la compila a mano. |
 | `apk/` | APK de Android (Cordova) con el mismo dashboard; `apk/compilar.ps1` la compila e instala. |
 | `run_sync.bat` | Ejecución completa sin interacción ni ventana. No está programado. |
 | `Actualizar dashboard.bat` | Ejecución completa con doble clic. |
@@ -148,6 +150,7 @@ Este proyecto maneja datos de salud y entrenamiento. Por eso el repositorio no i
 - Los logs (`sync.log`, `sync_output.log`).
 - `apk/www/index.html` y la APK compilada (`apk/dist/`): llevan el dashboard con tus datos.
 - `android/app/src/main/assets/datos.json` y la app nativa compilada (`android/dist/`).
+- Los datos del reloj (`connectiq/resources/jsonData/`), la app del reloj compilada (`connectiq/bin/`, `*.prg`) y la clave de desarrollador (`*.der`, `*.pem`), que se guarda fuera del repositorio.
 
 Mantén el repositorio privado. Si lo compartes, revisa antes que no se cuele nada de lo anterior.
 

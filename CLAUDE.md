@@ -14,7 +14,8 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 | [plan.md](.claude/rules/plan.md) | `plan_bd.py`, `build_dashboard.py` | Formato del plan (semanas y carreras con nombre), cambios del plan, fechas, índices posicionales. |
 | [interfaz.md](.claude/rules/interfaz.md) | `ui/**`, `build_dashboard.py`, `android/**` | Español, sin recursos externos, móvil y tema; web, APK y app nativa. |
 | [resumen.md](.claude/rules/resumen.md) | `coach.py` | Textos del entrenador y umbrales. |
-| [lanzadores.md](.claude/rules/lanzadores.md) | `run_sync.bat`, `Actualizar dashboard.bat`, `apk/compilar.ps1`, `android/compilar.ps1` | Rutas, pausas y logs de los lanzadores. |
+| [lanzadores.md](.claude/rules/lanzadores.md) | `run_sync.bat`, `Actualizar dashboard.bat`, `apk/compilar.ps1`, `android/compilar.ps1`, `connectiq/compilar.ps1` | Rutas, pausas y logs de los lanzadores. |
+| [connectiq.md](.claude/rules/connectiq.md) | `connectiq/**` | App del reloj: sin red ni permisos, datos de `datos_reloj()`, fuera de git, memoria. |
 
 ## Idioma
 
@@ -60,6 +61,7 @@ Todo se ejecuta a mano, cuando el usuario lo pide. No hay nada programado que de
 - `scripts/entrenamientos/`: scripts de referencia para crear entrenamientos en Garmin. Úsalos como plantilla; no los ejecutes con `--ejecutar` sin confirmación.
 - `apk/`: APK de Android (Cordova). `build_dashboard.py` escribe `apk/www/index.html` en cada generación y `apk/compilar.ps1` la compila (paso 6 de los lanzadores). Todo cambio del dashboard llega a la web y a la APK.
 - `android/`: app nativa en Kotlin y Compose (spec 0033). Sus datos los exporta `ui/exportar_app.js` desde `build_dashboard.py`; la lógica del plan está en `ui/plan.js` (común con el dashboard). Las pantallas se mantienen a mano: un cambio de tarjeta en el dashboard se lleva también a Kotlin en el mismo cambio y a `android/paridad.json` (spec 0034); `comprobar.py android` lo exige. La única diferencia querida entre la app nativa y la de Cordova es el menú (abajo en la nativa, spec 0035).
+- `connectiq/`: app del reloj en Monkey C para el Forerunner 255 (spec 0059). Sus datos los escribe `datos_reloj()` de `build_dashboard.py` a partir de `datos.json` de la app nativa, en `connectiq/resources/jsonData/` (fuera de git). Se compila solo cuando el usuario lo pide, con `connectiq/compilar.ps1`; no escribe nada en Garmin Connect.
 - `scripts/material/`: scripts de zapatillas y material en Garmin (`assign_novablast.py`). Misma protección `--ejecutar` y misma regla.
 
 ## Lo que no hay que tocar sin preguntar

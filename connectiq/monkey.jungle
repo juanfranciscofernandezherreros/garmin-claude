@@ -1,0 +1,4 @@
+# App del reloj «Plan» (spec 0059). Lo usa compilar.ps1: monkeyc -f monkey.jungle -d fr255
+project.manifest = manifest.xml
+base.sourcePath = source
+base.resourcePath = resources

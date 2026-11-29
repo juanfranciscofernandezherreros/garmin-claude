@@ -5,6 +5,7 @@ paths:
   - "Abrir dashboard.bat"
   - "apk/compilar.ps1"
   - "android/compilar.ps1"
+  - "connectiq/compilar.ps1"
 ---
 
 <!-- Ficheros por nombre para no coger activate.bat ni deactivate.bat de .venv (spec 0011). Un .bat nuevo se añade aquí. -->
@@ -20,5 +21,6 @@ paths:
 - **Saltos de línea CRLF.** Los `.bat` llevan texto con acentos: guárdalos con CRLF o `cmd` los lee mal (comandos partidos como «"genera" no se reconoce»).
 - **APK (spec 0032):** los dos lanzadores terminan con `powershell -NoProfile -ExecutionPolicy Bypass -File "apk\compilar.ps1"`. Sale con 3 si faltan herramientas y con 1 si falla la compilación: el lanzador avisa y sigue, nunca para el dashboard por la APK.
 - **App nativa (spec 0033):** paso [5/5] con `android/compilar.ps1`, mismos códigos de salida y el mismo criterio: nunca para el lanzador.
+- **App del reloj (spec 0059):** `connectiq/compilar.ps1` se ejecuta a mano, nunca desde los lanzadores. Mismos códigos de salida (3 falta SDK, Java, clave o datos; 1 error al compilar). Busca el SDK en `current-sdk.cfg` y la clave en `%USERPROFILE%\.connectiq\`; no pide contraseñas ni usa la red.
 - **Supabase (spec 0041):** los lanzadores necesitan conexión. Si la sincronización o la generación fallan, `Actualizar dashboard.bat` se para con el mensaje y el dashboard anterior se conserva.
 - **Notas (spec 0042):** `Abrir dashboard.bat` arranca `notas_local.py` y abre el dashboard; `Actualizar dashboard.bat` termina llamándolo. La ventana tiene que seguir abierta para usar las notas.

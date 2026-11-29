@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-29 — App del reloj en Connect IQ (spec 0059, en curso)
+- **Qué:** carpeta nueva `connectiq/` con la app «Plan» en Monkey C para el Forerunner 255: vista rápida con la sesión de hoy y, al abrirla, Hoy, Resumen, Semana (con pasos), Carreras y Forma. `build_dashboard.py` escribe sus datos (`datos_reloj()`) recortando `datos.json` de la app nativa; `connectiq/compilar.ps1` la compila a mano; comprobación nueva `comprobar.py connectiq` y regla `connectiq.md`.
+- **Por qué:** ver el plan y el Resumen en el reloj sin sacar el móvil.
+- **Ficheros:** `connectiq/`, `build_dashboard.py`, `comprobar.py`, `.gitignore`, reglas `connectiq.md` y `lanzadores.md`, `CLAUDE.md`, README, ARQUITECTURA, `docs/fuente/` y `docs/generar.py`.
+- **Verificación:** `connectiq`, `reglas`, `specs` y `docs` en OK; datos generados (35 días, 16,6 KB); `compilar.ps1` sin SDK avisa y sale con 3; con el SDK 9.3.0 compila sin errores ni avisos para `fr255` y `fr255m`. Simulador: vista rápida del 255 (6,8 de 59,9 KB) y pantalla Hoy. Instalada en el reloj por el usuario: funciona. Sin comprobar en el reloj los casos sin datos (CA6).
+- **Commit:** pendiente.
+
 ## 2026-11-29 — El botón de sincronizar pasa a ser flotante (spec 0058)
 - **Qué:** el botón «Sincronizar con Garmin» deja el pie y pasa a ser un botón redondo azul fijo abajo a la derecha, en todas las pestañas, con los mensajes en un globo encima.
 - **Por qué:** al pie, con letra pequeña, no se encontraba.

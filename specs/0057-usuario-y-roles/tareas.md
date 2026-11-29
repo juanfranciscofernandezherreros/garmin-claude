@@ -4,11 +4,11 @@ Desglose de la spec en tareas pequeñas y comprobables, en orden de ejecución.
 
 | # | Tarea | Criterios | Backlog | Estado |
 |---|---|---|---|---|
-| T1 | Escribir la migración y la de deshacer, y ensayarla en Supabase sin guardar | CA1, CA2, CA3, CA4, CA7 | — | pendiente |
+| T1 | Escribir la migración y la de deshacer, y ensayarla en Supabase sin guardar | CA1, CA2, CA3, CA4, CA7 | — | hecha |
 | T2 | Usuario activo y filtro por usuario en `plan_bd.py`, `datos_bd.py` y `notas_local.py`, probados con un segundo usuario que se deshace | CA5 | — | hecha |
-| T3 | Pasar el código a la versión principal y, a la vez, aplicar la migración | CA1, CA2, CA3, CA4, CA7 | — | en curso |
-| T4 | Comprobar sincronización, plan, pesajes, notas y dashboard | CA6 | — | pendiente |
-| T5 | Esquema base, ARQUITECTURA, README, regla de privacidad, CHANGELOG, ingeniería inversa y revisión del backlog | CA-cierre | — | pendiente |
+| T3 | Pasar el código a la versión principal y, a la vez, aplicar la migración | CA1, CA2, CA3, CA4, CA7 | — | hecha |
+| T4 | Comprobar sincronización, plan, pesajes, notas y dashboard | CA6 | — | hecha |
+| T5 | Esquema base, ARQUITECTURA, README, regla de privacidad, CHANGELOG, ingeniería inversa y revisión del backlog | CA-cierre | — | hecha |
 
 - **Backlog:** el ítem de backlog que resuelve la tarea, como `spec/ID` (por ejemplo `0002/B2`), o `—` si no resuelve ninguno.
 - **Estados:** `pendiente`, `en curso`, `hecha`, `bloqueada` (con motivo).

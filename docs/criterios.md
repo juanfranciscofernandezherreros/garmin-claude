@@ -413,3 +413,11 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0056 | CA7 | Comprobaciones OK y ningún hueco sin rellenar. | Cumple | plan, dashboard, navegador, apk y android: OK |
 | 0056 | CA8 | El plan se cambia con plan_bd.py y se puede deshacer. | Cumple | 7 entradas con valor anterior en plan_historial; la del 7/4 es nueva |
 | 0056 | CA-cierre | Backlog revisado. | Cumple | B1–B5 pendientes |
+| 0057 | CA1 | Tres tablas nuevas y un usuario con ROLE_USER y ROLE_RUNNER. | Cumple | Consulta al aplicar la migración y `python datos_bd.py usuario` |
+| 0057 | CA2 | `user_id` obligatorio con clave ajena en las ocho tablas, sin filas sin usuario. | Cumple | Consultas al catálogo en las ocho tablas |
+| 0057 | CA3 | No se pierde ni cambia ningún dato y el historial del plan no gana filas. | Cumple | Mismas filas y misma huella del contenido en las ocho tablas, antes y después |
+| 0057 | CA4 | Las claves de diario, pesos, métricas y plan incluyen el usuario. | Cumple | Consulta de las claves primarias |
+| 0057 | CA5 | El código no lee ni cambia datos de otro usuario. | Cumple | Segundo usuario dentro de una transacción deshecha, antes y después de migrar |
+| 0057 | CA6 | Funcionan sincronización, plan, pesajes, notas y dashboard. | Cumple | Sincronización y generación reales; nota creada, cambiada y borrada; pesajes leídos en real y escritos en la prueba deshecha, igual que el cambio de plan; plan, dashboard y navegador: OK |
+| 0057 | CA7 | Tablas nuevas con RLS, sin políticas ni permisos para la clave pública. | Cumple | Consulta al catálogo |
+| 0057 | CA-cierre | Backlog revisado. | Cumple | B1–B4 pendientes |

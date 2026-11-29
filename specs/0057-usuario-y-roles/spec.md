@@ -32,14 +32,14 @@ Todo lo guardado pertenece a un usuario concreto, que tiene los roles `ROLE_USER
 
 ## Criterios de aceptación
 
-- [ ] CA1 — Existen las tres tablas, y el usuario tiene exactamente `ROLE_USER` y `ROLE_RUNNER`.
-- [ ] CA2 — Las ocho tablas tienen `user_id` obligatorio con clave ajena; ninguna fila queda sin usuario.
-- [ ] CA3 — No se pierde ni se modifica ningún dato: mismas filas y mismo contenido antes y después, y el historial del plan no gana filas.
-- [ ] CA4 — Las claves primarias de `diario`, `pesos`, `metricas` y `plan` incluyen el usuario.
-- [ ] CA5 — Probado con un segundo usuario dentro de una transacción que se deshace: el código no lee ni cambia datos de otro usuario.
-- [ ] CA6 — Funcionan la sincronización, el plan, los pesajes, las notas y el dashboard; `plan`, `dashboard` y `navegador` en OK.
-- [ ] CA7 — Las tablas nuevas tienen RLS activado, sin políticas ni permisos para la clave pública.
-- [ ] CA-cierre — Backlog revisado: el estado de cada ítem de `backlog.md` es correcto y está su «Revisión al cierre».
+- [x] CA1 — Existen las tres tablas, y el usuario tiene exactamente `ROLE_USER` y `ROLE_RUNNER`.
+- [x] CA2 — Las ocho tablas tienen `user_id` obligatorio con clave ajena; ninguna fila queda sin usuario.
+- [x] CA3 — No se pierde ni se modifica ningún dato: mismas filas y mismo contenido antes y después, y el historial del plan no gana filas.
+- [x] CA4 — Las claves primarias de `diario`, `pesos`, `metricas` y `plan` incluyen el usuario.
+- [x] CA5 — Probado con un segundo usuario dentro de una transacción que se deshace: el código no lee ni cambia datos de otro usuario.
+- [x] CA6 — Funcionan la sincronización, el plan, los pesajes, las notas y el dashboard; `plan`, `dashboard` y `navegador` en OK.
+- [x] CA7 — Las tablas nuevas tienen RLS activado, sin políticas ni permisos para la clave pública.
+- [x] CA-cierre — Backlog revisado: el estado de cada ítem de `backlog.md` es correcto y está su «Revisión al cierre».
 
 ## Diseño
 
@@ -67,3 +67,4 @@ Todo lo guardado pertenece a un usuario concreto, que tiene los roles `ROLE_USER
 ## Registro de cambios de la spec
 
 - 2026-11-29 — creada.
+- 2026-11-29 — cerrada: código en la versión principal, migración aplicada, criterios verificados y backlog revisado.

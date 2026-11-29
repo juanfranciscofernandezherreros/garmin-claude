@@ -3,7 +3,7 @@
    Necesita PL, dayPlan(), nutDay(), NUT y ui/formato.js. Sin DOM. */
 const META_NUT=69.5;
 // Tabla «Calorías por tipo de día»: tipo y cuándo toca
-const CUANDO_NUT=[['hard','Mié series · Sáb larga · carrera'],['mid','Lun funcional · Mar rodaje · Jue funcional fuerza · cycling'],['easy','Vie Pilates · Dom libre']];
+const CUANDO_NUT=[['hard','Series o umbral, tirada larga y carrera'],['mid','Rodajes, activaciones, funcional, fuerza y cycling'],['easy','Pilates, descanso y días libres']];
 const NOTA_GASTO_NUT='Cálculo: (gasto − lo que comes) ÷ 7700 kcal por kg, desde el 23/11. Sin déficit en semanas de carrera ni en Navidad. Al llegar a 69,5 kg pasas a comer para mantener. Es una estimación: el peso real dirá si hay que ajustar.';
 const NOTA_TIPOS_NUT='Sin déficit: hasta el 22/11, semanas de carrera y Navidad (24/12–1/01). Media semanal con déficit: ~2100 kcal frente a un gasto estimado de ~2400.';
 const SIN_PESO_NUT='Aún no hay pesajes en Garmin.<br>Regístralos en Garmin Connect (o con una báscula conectada) y la gráfica aparecerá tras la sincronización diaria.';

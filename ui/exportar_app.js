@@ -36,7 +36,7 @@ const agenda = Object.keys(M).sort().map(fecha => {
     hecho: L.sesionHecha(p, E.D.filter(r => r.startTimeLocal.slice(0, 10) === fecha)),
     // Subtítulo de la ficha (openSession()): macrociclo y etiqueta de la semana; y si lleva la tabla km a km
     macro: L.macro(fecha), etiqueta: wk ? L.wkTag(wk) : "", kmAKm: L.kmAKm(p),
-    pasos: (wk ? L.steps(p, wk) : []).map(([a, b]) => ({ titulo: String(a), texto: String(b) })),
+    pasos: (wk ? L.steps(p, wk, fecha, M) : []).map(([a, b]) => ({ titulo: String(a), texto: String(b) })),
     comida: nd ? { nombre: nd.name, color: nd.col, kcal: nd.kcal, hc: nd.hc, motivo: nd.why } : null,
   };
 });

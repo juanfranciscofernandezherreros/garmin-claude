@@ -8,7 +8,20 @@ const TX=PL.textos,TS=TX.sesiones,TF=TX.frases;
 const FR=(f,v={})=>f.replace(/\{(\w+)\}/g,(m,k)=>k in v?String(v[k]):m),TPL=(ps,v={})=>ps.map(([a,b])=>[a,FR(b,v)]);
 const COL={end:'#f43f5e',gym:'#a855f7',rest:'#94a3b8',str:'#8b5cf6',hx:'#eab308',q:'#f97316',e:'#14b8a6',l:'#6366f1',r:'#ef4444',px:'#ec4899',bk:'#22c55e',x:'#0ea5e9'};
 const ICO={end:'🫀',gym:'💪',rest:'',str:'🏋️',hx:'🔥',q:'⚡',e:'🏃',l:'🛣️',r:'🏁',px:'🧘',bk:'🚴',x:'🥾'};
-function steps(p,wk){
+// Huecos que anuncian otro día (spec 0056): se rellenan con la sesión real del calendario, así una frase no puede
+// anunciar algo distinto de lo que toca. {manana}: el día siguiente; {miercoles}, {jueves}, {sabado}: el próximo
+const SIGUIENTES={manana:null,miercoles:3,jueves:4,sabado:6};
+function huecosDelCalendario(fecha,M){
+ const mas=n=>{const d=new Date(fecha+'T12:00');d.setDate(d.getDate()+n);return d};
+ return Object.fromEntries(Object.entries(SIGUIENTES).map(([hueco,semana])=>{
+  let n=1;if(semana!=null)while(mas(n).getDay()!==semana)n++;
+  const p=M[iso(mas(n))];return [hueco,p?p.label:'fuera del plan']}))}
+// Qué hacer en una sesión. Con la fecha, rellena además los huecos del calendario (M: dayPlan(), si ya está hecho)
+function steps(p,wk,fecha,M){
+ const S=pasosBase(p,wk);
+ if(!fecha||!S.some(x=>/\{(manana|miercoles|jueves|sabado)\}/.test(x[1])))return S;
+ return TPL(S,huecosDelCalendario(fecha,M||dayPlan()))}
+function pasosBase(p,wk){
  if(p.st)return p.st;
  if(p.t==='end')return TS.end;
  if(p.t==='gym'){const ex=TX.gimnasio[p.v].map(x=>p.lite?[x[0],x[1].replace(/^3x/,'2x')]:x);
@@ -102,7 +115,7 @@ const macro=k=>(MACRO.find(m=>k>=m[0]&&k<=m[1])||['','',''])[2];
 const wkTag=w=>['Descarga','Recuperación'].includes(w.fase)?' · semana de '+w.fase.toLowerCase():w.carrera?' · semana de carrera':'';
 const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf6','Base':'#22c55e','Descarga':'#94a3b8','Específica':'#f97316','Carrera':'#ef4444'};
 // Fases del plan para «Para qué es este plan»: [fechas, nombre, qué se hace]
-const FASES_PLAN=[['16 nov–13 dic','Carreras de 10K','Zara y Alcobendas, dos 10K rápidos en bajada'],['14 dic–17 ene','Base','Volumen, fuerza y tiradas de 12–16 km'],['18 ene–21 mar','Específica','Tiradas de 17–20 km con bloques a ritmo de media · 16K y MiniTragamillas como ensayos'],['22 mar–4 abr','Puesta a punto','Menos volumen para llegar fresco a la media'],['5–18 abr','Recuperación','Descanso tras la media y Marcha contra el Cáncer (10K)']];
+const FASES_PLAN=[['16 nov–13 dic','Carreras de 10K','Zara y Alcobendas, dos 10K rápidos en bajada'],['14 dic–17 ene','Base','Volumen, fuerza y tiradas de 11–15 km'],['18 ene–21 mar','Específica','Tiradas de 14–20 km con bloques a ritmo de media · 16K y MiniTragamillas como ensayos'],['22 mar–4 abr','Puesta a punto','Menos volumen para llegar fresco a la media'],['5–18 abr','Recuperación','Descanso tras la media y Marcha contra el Cáncer (10K)']];
 // Objetivo del plan (HTML con <b>): el mismo texto en el dashboard y en la app nativa
 const OBJETIVO_PLAN='Preparar la <b>Media Maratón de Madrid del 4 de abril de 2027</b> con un objetivo de <b>2:10</b> (se revisa tras Alcobendas y el test VAM), pasando antes por 4 carreras (Zara, Alcobendas, 16K Primavera y MiniTragamillas), con la Marcha contra el Cáncer después, y bajando a <b>menos de 70 kg</b>, combinando la carrera con entrenamiento funcional y Pilates.';
 // Km previstos de la semana que empieza el lunes (spec 0045): el total semanal del plan, el mismo que usa el Resumen.

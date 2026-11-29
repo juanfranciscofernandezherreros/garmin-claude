@@ -252,7 +252,7 @@ function hero(ver=''){
  const days=nx?Math.round((new Date(nx.fecha+'T00:00')-new Date(today+'T00:00'))/864e5):0;
  const last=D[0];
  // pasos de la misma sesión que enseña la tarjeta Hoy, con steps() como la ficha del día (spec 0052)
- const wk=p&&PL.weeks.find(x=>x.n===p.w),pasos=p?steps(p,wk):[];
+ const wk=p&&PL.weeks.find(x=>x.n===p.w),pasos=p?steps(p,wk,dia,M):[];
  const que=pasos.length?`<div class="card h-que" style="border-left:4px solid ${COL[p.t]}"><h2>Qué hacer</h2><div class="sm">${T0.hecho?'Mañana':'Hoy'} · ${p.label}</div><div>${pasosSesion(pasos,COL[p.t])}</div></div>`:'';
  // comida de hoy (spec 0053): siempre la de hoy, aunque la tarjeta de la sesión ya enseñe mañana. Datos de ui/nutricion.js
  const C=comidaDeHoy(today,M);
@@ -538,7 +538,7 @@ function renderPl(){
 
 /*__PLAN_JS__*/
 function openSession(k){
- const M=dayPlan(),p=M[k];if(!p)return;const wk=PL.weeks.find(x=>x.n===p.w),S=steps(p,wk);
+ const M=dayPlan(),p=M[k];if(!p)return;const wk=PL.weeks.find(x=>x.n===p.w),S=steps(p,wk,k,M);
  const a=D.filter(r=>dayKey(r.startTimeLocal)===k);
  const col=COL[p.t],ic=ICO[p.t]||'😴';
  let h=`<button class="back" onclick="closeAct()">← Volver</button><div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="ic" style="background:${col}22">${ic}</div><div><h1 style="font-size:20px">${p.label}</h1><div style="color:var(--mut)">${fD(k+' 00:00')}${p.km?' · '+p.km+' km':''} · Semana ${wk.n} · ${macro(k)}${wkTag(wk)}</div></div></div>`;

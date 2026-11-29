@@ -170,9 +170,15 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 .cl{display:grid;gap:10px}.cl>div{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}.cl .e{font-size:20px;line-height:1.2}.cl b{display:block}.cl span{color:var(--mut)}
 .cg2 h2 b{color:var(--ok)}.cw2 h2 b{color:var(--warn)}
 footer{color:var(--mut);font-size:12px;text-align:center;padding:28px 16px 36px}
-#sincro{border:0;background:none;padding:0;font:inherit;color:var(--ac);text-decoration:underline;cursor:pointer}
-#sincro:disabled{color:var(--mut);cursor:progress;text-decoration:none}
-#sincmsg{display:block;margin-top:6px;overflow-wrap:anywhere}#sincmsg:empty{display:none}
+/* Botón flotante «Sincronizar con Garmin» (spec 0058): redondo, azul, abajo a la derecha */
+#sincro{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border:0;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.45),0 2px 4px rgba(0,0,0,.2);transition:transform .15s,background .15s}
+#sincro[hidden]{display:none}#sincro:hover{background:#1d4ed8;transform:scale(1.06)}#sincro:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+#sincro svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#sincro:disabled{cursor:progress;background:#3b82f6}#sincro:disabled svg{animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+#sincmsg{position:fixed;right:20px;bottom:88px;z-index:40;max-width:min(360px,calc(100vw - 40px));box-sizing:border-box;padding:10px 14px;border-radius:12px;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:13px;overflow-wrap:anywhere;cursor:pointer}
+#sincmsg:empty{display:none}
+body.con-sincro footer{padding-bottom:96px}
 @media(max-width:620px){.brand small{display:none}.tabs button,.seg button{padding:6px 9px}
  .hd{gap:8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
 /* Notas (spec 0042) */
@@ -191,7 +197,8 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:28px 16px 36px}
  <div class="chips" id="chips"></div></div>
 </div></header>
 <div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="nu" hidden></div><div id="no" hidden></div></div>
-<footer>Datos de Garmin Connect · __NACT__ actividades · leídos de Supabase el __BUILT__<span id="recarga" hidden> · <a href="?fresco=1" style="color:var(--ac)">Volver a leer</a><span id="sincsep"> · </span><button type="button" id="sincro">Sincronizar con Garmin</button><span id="sincmsg" role="status"></span></span></footer>
+<footer>Datos de Garmin Connect · __NACT__ actividades · leídos de Supabase el __BUILT__<span id="recarga" hidden> · <a href="?fresco=1" style="color:var(--ac)">Volver a leer</a></span></footer>
+<button type="button" id="sincro" hidden title="Sincronizar con Garmin" aria-label="Sincronizar con Garmin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button><div id="sincmsg" role="status" title="Pulsa para cerrar"></div>
 <div id="dr" role="dialog" aria-modal="true"><div id="drc"></div></div><div id="tip"></div>
 <script id="dj" type="application/json">__DATA__</script>
 <script id="xj" type="application/json">__DET__</script>
@@ -725,12 +732,16 @@ document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.range=+b.d
 renderChips();setTab();
 // Servido por notas_local.py (spec 0049): enlace para volver a leer Supabase
 if(location.protocol.startsWith('http'))$('#recarga').hidden=false;
-// Sincronizar con Garmin desde la página (spec 0058): notas_local.py ejecuta la sincronización y se vuelve a leer
+// Sincronizar con Garmin desde la página (spec 0058): botón flotante azul, abajo a la derecha, en todas las pestañas.
+// Solo con notas_local.py (http con puerto); la APK de Cordova se sirve como https://localhost y no puede sincronizar
 (()=>{const b=$('#sincro'),msg=$('#sincmsg'),CLAVE='sincro-resumen';
- // Solo con notas_local.py (http con puerto); la APK de Cordova se sirve como https://localhost y no puede sincronizar
- if(!(location.protocol==='http:'&&location.port)){b.hidden=true;$('#sincsep').hidden=true;return}
- try{const r=sessionStorage.getItem(CLAVE);if(r){msg.textContent=r;sessionStorage.removeItem(CLAVE)}}catch(e){}
- b.onclick=async()=>{b.disabled=true;b.textContent='Sincronizando…';msg.textContent='Trayendo lo último de Garmin. Puede tardar un minuto.';
+ if(!(location.protocol==='http:'&&location.port))return;
+ b.hidden=false;document.body.classList.add('con-sincro');
+ let quitar;const aviso=(texto,segundos)=>{clearTimeout(quitar);msg.textContent=texto;if(segundos)quitar=setTimeout(()=>msg.textContent='',segundos*1000)};
+ msg.onclick=()=>aviso('');
+ try{const r=sessionStorage.getItem(CLAVE);if(r){aviso(r,12);sessionStorage.removeItem(CLAVE)}}catch(e){}
+ b.onclick=async()=>{b.disabled=true;b.setAttribute('aria-label','Sincronizando…');b.title='Sincronizando…';
+  aviso('Sincronizando con Garmin… Puede tardar un minuto.');
   let texto;
   try{const r=await fetch('api/sincronizar',{method:'POST',headers:{'X-Notas':'1'}});
    const d=(r.headers.get('content-type')||'').includes('application/json')?await r.json():{};
@@ -739,7 +750,7 @@ if(location.protocol.startsWith('http'))$('#recarga').hidden=false;
     location.href=location.pathname+'?fresco=1';return}
    texto=d.error||'No se ha podido sincronizar.'}
   catch(e){texto='No responde el programa del dashboard. Vuelve a abrirlo con «Abrir dashboard.bat».'}
-  msg.textContent=texto;b.disabled=false;b.textContent='Sincronizar con Garmin'}})();
+  aviso(texto);b.disabled=false;b.setAttribute('aria-label','Sincronizar con Garmin');b.title='Sincronizar con Garmin'}})();
 </script></body></html>"""
 
 

@@ -3,7 +3,7 @@
 - **Estado:** cerrada
 - **Fecha:** 2026-11-29
 - **Tipo:** funcionalidad
-- **Afecta a:** `notas_local.py` (ruta nueva `POST api/sincronizar`), `build_dashboard.py` (botón al pie), `docs/openapi.json`, regla `privacidad.md`, `comprobar.py` y `comprobar_navegador.js`, skill `dashboard-al-dia`, README, ARQUITECTURA y `docs/fuente/`
+- **Afecta a:** `notas_local.py` (ruta nueva `POST api/sincronizar`), `build_dashboard.py` (botón flotante), `docs/openapi.json`, regla `privacidad.md`, `comprobar.py` y `comprobar_navegador.js`, skill `dashboard-al-dia`, README, ARQUITECTURA y `docs/fuente/`
 - **Backlog:** [backlog.md](backlog.md)
 - **Tareas:** [tareas.md](tareas.md)
 
@@ -24,8 +24,8 @@ Desde el propio dashboard, abierto en el ordenador, un botón «Sincronizar con 
 - La respuesta lleva solo el resumen de recuentos que ya imprime `garmin_sync.py` (días, actividades nuevas, actualizadas, huecos, que ya no están en Garmin) y si ha ido bien. Ningún dato de salud ni de peso.
 - Si faltan los tokens o han caducado, el mensaje dice que hay que ejecutar `garmin_login.py` en la terminal. El programa nunca pide ni recibe la contraseña.
 - Si `garmin_sync.py` avisa de actividades que ya no están en Garmin, se muestra el aviso y no se borra nada.
-- Al pie de la página servida, junto a «Volver a leer», un botón «Sincronizar con Garmin». Mientras trabaja se desactiva y pone «Sincronizando…»; al terminar enseña el resumen y vuelve a leer los datos (`?fresco=1`). Si falla, enseña el error y deja la página como estaba.
-- El botón solo aparece cuando la página la sirve el programa local, igual que «Volver a leer». En la copia estática `dashboard.html` y en las apps del móvil no se ve.
+- Un botón redondo azul flotante, abajo a la derecha y en todas las pestañas (como el de WhatsApp), con el icono de sincronizar y el nombre «Sincronizar con Garmin». Mientras trabaja se desactiva y el icono gira; los mensajes salen en un globo encima del botón. Al terminar enseña el resumen y vuelve a leer los datos (`?fresco=1`). Si falla, enseña el error y deja la página como estaba.
+- El botón solo aparece cuando la página la sirve el programa local (`http:` con puerto). En la copia estática `dashboard.html` y en las apps del móvil no se ve.
 - `docs/openapi.json` describe la ruta nueva (lo exige `comprobar.py docs`).
 - La regla `privacidad.md` añade `api/sincronizar` a la lista cerrada de rutas de `notas_local.py`.
 - Comprobaciones: `comprobar.py` y el navegador sin ventana verifican que la ruta rechaza peticiones sin cabecera o de otro origen y que el botón aparece solo en la versión servida, en escritorio, móvil (375 px, sin scroll horizontal) y tema oscuro. La prueba automática **no** llama a Garmin.
@@ -38,7 +38,7 @@ Desde el propio dashboard, abierto en el ordenador, un botón «Sincronizar con 
 
 ## Criterios de aceptación
 
-- [x] CA1 — En `http://127.0.0.1:5182`, el pie muestra «Sincronizar con Garmin». Al pulsarlo se sincroniza, aparece el resumen de recuentos y la página enseña los datos nuevos sin recargar a mano.
+- [x] CA1 — En `http://127.0.0.1:5182`, abajo a la derecha se ve el botón flotante «Sincronizar con Garmin». Al pulsarlo se sincroniza, aparece el resumen de recuentos y la página enseña los datos nuevos sin recargar a mano.
 - [x] CA2 — `POST api/sincronizar` sin la cabecera `X-Notas`, con otro `Host` o con otro `Origin` responde 403 y no ejecuta nada.
 - [x] CA3 — Dos pulsaciones seguidas lanzan una sola sincronización; la segunda recibe «Ya se está sincronizando».
 - [x] CA4 — Sin tokens (o caducados), el botón enseña que hay que ejecutar `garmin_login.py` y no se rompe la página.
@@ -51,7 +51,7 @@ Desde el propio dashboard, abierto en el ordenador, un botón «Sincronizar con 
 ## Diseño
 
 - **Servidor (`notas_local.py`):** función `sincronizar()` con un `threading.Lock` propio (no el de la caché). Usa `subprocess.run([sys.executable, ROOT / "garmin_sync.py"], cwd=ROOT, capture_output=True, timeout=...)` y lo mismo con `garmin_details.py` solo si el primero ha ido bien. De la salida se queda con la línea `Sync OK (...)` y con los avisos de actividades que ya no están; el resto se descarta. El código de salida distinto de 0 se traduce a un mensaje fijo (sin tokens, error de Garmin, error de Supabase). Al terminar, vacía la huella de la caché para que la siguiente lectura sea fresca. Se añade a `RUTAS`.
-- **Página (`build_dashboard.py`):** botón dentro de `#recarga` en el pie, que ya se muestra solo en la versión servida. Un `fetch` con `X-Notas: 1`; al volver, enseña el resumen unos segundos y llama a la misma lectura que «Volver a leer».
+- **Página (`build_dashboard.py`):** botón fijo `#sincro` (redondo, azul `#2563eb`, 56 px, abajo a la derecha) y globo `#sincmsg` encima. Un `fetch` con `X-Notas: 1`; al volver, guarda el resumen, recarga con `?fresco=1` y lo enseña 12 s. Con el botón visible, el pie deja sitio debajo para que no tape su texto.
 - **App nativa y Cordova:** no cambian. El botón está fuera de las tarjetas y no se muestra sin el programa local, así que no entra en `android/paridad.json`.
 - **Por qué un botón y no sincronizar al abrir:** sincronizar tarda decenas de segundos y llama a la API de Garmin; hacerlo en cada apertura volvería lenta la página y multiplicaría las llamadas. Queda en el backlog por si se quiere después.
 - **Alternativa descartada:** que la página llame a Garmin directamente. Obligaría a dar los tokens al navegador.
@@ -76,3 +76,4 @@ Desde el propio dashboard, abierto en el ordenador, un botón «Sincronizar con 
 - 2026-11-29 — creada y aprobada.
 - 2026-11-29 — el botón exige `http:` con puerto, porque la APK de Cordova se sirve como `https://localhost` (dentro del CA6). Comprobación nueva `comprobar.py servidor` (T3).
 - 2026-11-29 — cerrada.
+- 2026-11-29 — a petición del usuario, que no lo encontraba al pie, el botón pasa a ser flotante, redondo y azul, abajo a la derecha (estilo WhatsApp). La comprobación del navegador mira `hidden` y `display`, porque un elemento fijo no tiene `offsetParent`.

@@ -421,7 +421,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0057 | CA6 | Funcionan sincronización, plan, pesajes, notas y dashboard. | Cumple | Sincronización y generación reales; nota creada, cambiada y borrada; pesajes leídos en real y escritos en la prueba deshecha, igual que el cambio de plan; plan, dashboard y navegador: OK |
 | 0057 | CA7 | Tablas nuevas con RLS, sin políticas ni permisos para la clave pública. | Cumple | Consulta al catálogo |
 | 0057 | CA-cierre | Backlog revisado. | Cumple | B1–B4 pendientes |
-| 0058 | CA1 | El pie servido muestra «Sincronizar con Garmin», sincroniza, enseña el resumen y relee los datos. | Cumple | Prueba real en el programa local: resumen en el pie y página con ?fresco=1 |
+| 0058 | CA1 | El botón flotante «Sincronizar con Garmin» sincroniza, enseña el resumen y relee los datos. | Cumple | Prueba real en el programa local: resumen y página con ?fresco=1; botón flotante visto en escritorio y en móvil |
 | 0058 | CA2 | api/sincronizar sin X-Notas, con otro Host o con otro Origin responde 403 y no ejecuta nada. | Cumple | comprobar.py servidor en OK |
 | 0058 | CA3 | Dos pulsaciones seguidas lanzan una sola sincronización; la segunda recibe «Ya se está sincronizando». | Cumple | comprobar.py servidor y prueba real: botón desactivado y 409 |
 | 0058 | CA4 | Sin tokens, el botón dice que hay que ejecutar garmin_login.py y la página no se rompe. | Cumple | Prueba real con GARMINTOKENS en una carpeta vacía y comprobar.py servidor |

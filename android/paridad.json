@@ -24,6 +24,13 @@
   },
   {
    "seccion": "hoy",
+   "funcion": "hero",
+   "titulo": "Qué hacer",
+   "estado": "hecha",
+   "kotlin": "HoyPantalla.kt"
+  },
+  {
+   "seccion": "hoy",
    "funcion": "daily",
    "titulo": "Pasos y calorías",
    "estado": "hecha",

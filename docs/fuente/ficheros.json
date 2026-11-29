@@ -306,7 +306,7 @@
  },
  "garmin_details.py": {
   "grupo": "Descarga",
-  "que": "Baja el detalle de las actividades que no lo tienen y lo guarda en Supabase.",
+  "que": "Baja los apartados que falten en el detalle de cada actividad y los guarda en Supabase.",
   "cuando": "Justo después de `garmin_sync.py`"
  },
  "garmin_login.py": {
@@ -316,7 +316,7 @@
  },
  "garmin_sync.py": {
   "grupo": "Descarga",
-  "que": "Descarga los datos diarios (por defecto, desde el último día guardado hasta hoy, mínimo 3 días; la primera vez 90), las actividades nuevas, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones, y lo guarda en Supabase.",
+  "que": "Descarga los datos diarios (por defecto, desde el último día guardado hasta hoy, mínimo 7 días; la primera vez 90), rellena huecos, las actividades nuevas y cambiadas (avisa de las borradas), el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones, y lo guarda en Supabase.",
   "cuando": "A mano o desde los `.bat`"
  },
  "run_sync.bat": {
@@ -441,7 +441,7 @@
  },
  "ui/salud.js": {
   "grupo": "Dashboard",
-  "que": "Cálculo de la salud de Hoy (spec 0034): `recuperacionDatos()` (valoración «¿entreno como está previsto?» y «Cómo estás») y `pasosDatos()`. Devuelve datos; el dashboard pinta y la app nativa los recibe en `datos.json`.",
+  "que": "Cálculo de la salud de Hoy (spec 0034): `recuperacionDatos()` (valoración «¿entreno como está previsto?» y «Cómo estás») `pasosDatos()` y `sincronizacionDatos()` (spec 0052). Devuelve datos; el dashboard pinta y la app nativa los recibe en `datos.json`.",
   "cuando": "En cada generación"
  },
  "ui/tipos.js": {

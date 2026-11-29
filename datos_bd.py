@@ -79,9 +79,16 @@ class BD:
             nombre=a.get("activityName"), dist=a.get("distance"), dur=a.get("duration"), fc=a.get("averageHR"),
             cal=a.get("calories"), datos=_j(a), detalle=_j(detalle))
 
-    def guardar_detalle(self, actividad_id, detalle):
-        self.run("UPDATE garmin.actividades SET detalle = CAST(:d AS JSONB), actualizado = now() WHERE id = :id",
-                 id=actividad_id, d=_j(detalle))
+    def guardar_detalle(self, actividad_id, detalle, quitar=None):
+        """Añade o sustituye los apartados que se pasan; el resto del detalle se conserva (spec 0051).
+        `quitar` es el nombre de un apartado que deja de tener sentido."""
+        self.run("UPDATE garmin.actividades SET detalle = (COALESCE(detalle, CAST('{}' AS JSONB)) || CAST(:d AS JSONB)) "
+                 "- CAST(:q AS TEXT), actualizado = now() WHERE id = :id",
+                 id=actividad_id, d=_j(detalle), q=quitar or "")
+
+    def borrar_actividad(self, actividad_id):
+        """Solo para las borradas en Garmin y solo si se pide (garmin_sync.py --borrar-eliminadas)."""
+        self.run("DELETE FROM garmin.actividades WHERE id = :id", id=actividad_id)
 
     def guardar_metrica(self, nombre, datos):
         self.run("INSERT INTO garmin.metricas (nombre, datos) VALUES (:n, CAST(:d AS JSONB)) "
@@ -128,9 +135,16 @@ class BD:
     def ids_actividades(self):
         return {i for (i,) in self.run("SELECT id FROM garmin.actividades")}
 
-    def sin_detalle(self):
-        """(id, tipo) de las actividades a las que les falta el detalle, de la más antigua a la más nueva."""
-        return [(i, t or "") for i, t in self.run("SELECT id, tipo FROM garmin.actividades WHERE detalle IS NULL ORDER BY inicio")]
+    def actividades_desde(self, fecha):
+        """{id: (día, datos)} de las actividades que empiezan ese día o después."""
+        return {i: (dia.isoformat(), datos) for i, dia, datos in self.run(
+            "SELECT id, CAST(inicio AS DATE), datos FROM garmin.actividades WHERE inicio >= CAST(:f AS DATE)", f=fecha)}
+
+    def claves_detalle(self):
+        """(id, tipo, apartados que ya tiene su detalle) de cada actividad, de la más antigua a la más nueva."""
+        return [(i, t or "", set(claves or [])) for i, t, claves in self.run(
+            "SELECT id, tipo, CASE WHEN jsonb_typeof(detalle) = 'object' THEN ARRAY(SELECT jsonb_object_keys(detalle)) END "
+            "FROM garmin.actividades ORDER BY inicio")]
 
 
 def pesos_de(composicion):
@@ -153,13 +167,14 @@ def leer_todo():
         pesos = {"garmin": {}, "manual": {}}
         for fecha, origen, kg in con.run("SELECT fecha, origen, kg FROM garmin.pesos ORDER BY fecha"):
             pesos[origen][fecha.isoformat()] = float(kg)
+        sync = con.run("SELECT max(fecha) FROM garmin.cargas")[0][0]
         con.run("COMMIT")
     except Exception as e:
         raise ErrorBD(f"no se pueden leer los datos de Supabase ({type(e).__name__})") from None
     finally:
         con.close()
     return {"actividades": [d for d, _ in filas], "detalles": {d["activityId"]: det for d, det in filas if det is not None},
-            "diario": diario, "metricas": metricas, "pesos": pesos}
+            "diario": diario, "metricas": metricas, "pesos": pesos, "sync": sync}
 
 
 def main(args):

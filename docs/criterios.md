@@ -361,3 +361,20 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0050 | CA5 | comprobar.py docs falla sin una ruta y da OK con todas. | Cumple | Sin POST /api/notas: «no describe POST /api/notas»; completo: sin errores |
 | 0050 | CA6 | Swagger a 375 px sin scroll horizontal. | Cumple | scrollWidth 375 a 375 px |
 | 0050 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |
+| 0051 | CA1 | Las actividades cambiadas se actualizan y conservan lo demás; sin diferencias no se reescribe. | Cumple | Simulado: nombre cambiado conserva los demás campos; sin cambios, 0 escrituras |
+| 0051 | CA2 | Si cambia algo más que el nombre se vuelve a bajar el detalle; si falla se conserva. | Cumple | Simulado: distancia cambiada y descarga con fallo |
+| 0051 | CA3 | Las borradas en Garmin se avisan; solo se borran con la opción. | Cumple | Simulado: sin opción no borra; con ella, solo la ausente |
+| 0051 | CA4 | Con la lista vacía o con fallo no se marca ni se borra. | Cumple | Simulado, también con --borrar-eliminadas |
+| 0051 | CA5 | Mínimo 7 días y huecos de los últimos 90. | Cumple | Simulado con dias_a_sincronizar() y huecos(); --days y --since sin cambios en el código |
+| 0051 | CA6 | El detalle incompleto se completa sin perder lo que tenía. | Cumple | Simulado y SQL real con fila ficticia en transacción deshecha |
+| 0051 | CA7 | La salida y el log dan los tres recuentos, sin valores ni nombres. | Cumple | Salida real y sync.log; el nombre de prueba no aparece en la salida |
+| 0051 | CA8 | Ejecución real en Sync OK, la segunda sin actualizadas y dashboard OK. | Cumple | Dos «Sync OK» con 0 actualizadas; dashboard: OK y navegador: OK |
+| 0051 | CA-cierre | Backlog revisado. | Cumple | B1–B4 pendientes |
+| 0052 | CA1 | Los datos de otro día salen con su fecha, sin «hoy» ni «anoche». | Cumple | Pruebas en Node y navegador sin las filas de hoy |
+| 0052 | CA2 | Sin señales de hoy dice «Sin datos de hoy»; con parte, nombra las que faltan. | Cumple | Pruebas en Node; antes, con la fila vacía, decía «Adelante con lo previsto» |
+| 0052 | CA3 | Con todas las señales, misma recomendación y números. | Cumple | 7 casos comparados con la versión anterior |
+| 0052 | CA4 | Última sincronización en hora local con aviso; sin ninguna, lo dice. | Cumple | 4 pruebas en Node, navegador y huella() con garmin.cargas |
+| 0052 | CA5 | «Qué hacer» con los pasos de la ficha; mañana si está hecho; no sale fuera del plan. | Cumple | Navegador: mismo texto que la ficha; mañana y fuera del plan simulados |
+| 0052 | CA6 | Escritorio, 375 px y oscuro sin errores ni scroll horizontal. | Cumple | Consola sin errores; scrollWidth 375; navegador: OK |
+| 0052 | CA7 | La app nativa recibe y pinta lo mismo; android OK. | Cumple | android: OK y assembleDebug sin errores; pantalla no vista en un dispositivo |
+| 0052 | CA-cierre | Backlog revisado. | Cumple | B1–B3 pendientes |

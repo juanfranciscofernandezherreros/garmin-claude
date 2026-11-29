@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const VERSION = 9; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
+const VERSION = 10; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
 const [entrada, salida] = process.argv.slice(2);
 if (!entrada || !salida) { console.error("Uso: node ui/exportar_app.js <entrada.json> <salida.json>"); process.exit(2); }
 
@@ -19,7 +19,7 @@ const FICHEROS = ["formato.js", "tipos.js", "plan.js", "salud.js", "resumen.js",
 const planJs = FICHEROS.map(f => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n;\n");
 // Esperan PL y D (actividades) globales, como en el dashboard
 const L = vm.runInNewContext(
-  planJs + "\n;({sesionHecha,textoHecha,T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,volBarras,umbralDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
+  planJs + "\n;({sesionHecha,textoHecha,T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,sincronizacionDatos,volBarras,umbralDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
   "filtrarActividades,tiposPeriodo,totalesActividades,volumenSemanalAct,porTipoAct,calendarioAct,opacidadCal,ordenarActividades,kpisActividad,ritmoDetalle," +
   "macro,wkTag,PH,kmAKm,FASES_PLAN,OBJETIVO_PLAN,semanaActualPlan,cumplimientoDatos,carrerasPorDia,agendaDatos,agendaSemana,diaLargo,diaCorto,lineaActividad,saludDia,nutricionVista})",
   { PL: E.PL, D: E.D }, { filename: FICHEROS.join("+") });
@@ -136,7 +136,7 @@ const punto = ([icono, titulo, texto]) => ({ icono, titulo, texto });
 const datos = {
   version: VERSION, generado: E.generado, hoy: E.hoy,
   agenda, hechas,
-  salud: { recuperacion: L.recuperacionDatos(E.hoy), pasos: L.pasosDatos() },
+  salud: { recuperacion: L.recuperacionDatos(E.hoy), pasos: L.pasosDatos(E.hoy), sincronizacion: L.sincronizacionDatos(E.hoy) },
   forma,
   actividad,
   agendaDias,

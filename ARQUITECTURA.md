@@ -42,13 +42,13 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
 | Fichero | Función | Cuándo se ejecuta |
 |---|---|---|
 | `garmin_login.py` | Pide email, contraseña y MFA en la terminal y guarda **solo los tokens** en `.garmin_tokens`. La contraseña no se guarda. | Una vez, o cuando caduquen los tokens. |
-| `garmin_sync.py` | Guarda en Supabase los datos diarios desde el último día guardado hasta hoy, las actividades, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera. | A mano, cuando lo pides. |
-| `garmin_details.py` | Descarga el detalle de cada actividad nueva (vueltas, zonas de FC, series, gráficas, series de gimnasio, clima). | Justo después de `garmin_sync.py`. |
+| `garmin_sync.py` | Guarda en Supabase los datos diarios desde el último día guardado hasta hoy (y rellena huecos), las actividades nuevas y cambiadas, el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones de carrera. | A mano, cuando lo pides. |
+| `garmin_details.py` | Descarga el detalle de las actividades (vueltas, zonas de FC, series, gráficas, series de gimnasio, clima): solo los apartados que falten. | Justo después de `garmin_sync.py`. |
 | `backfill_stats.py` | Rellena histórico de `stats`, `sleep` o `hrv` en Supabase desde una fecha. Salta los días ya guardados, salvo los 3 últimos. | Manual, para rellenar huecos. |
 
 #### `garmin_sync.py` en detalle
 
-- **Modo incremental (spec 0025):** `BD.ultimo_dia()` busca en Supabase el último día con `stats` y `dias_a_sincronizar()` calcula los días desde ese día hasta hoy, con un mínimo de **3** (Garmin completa los datos tarde). Si no hay datos, baja **90 días**. Así no quedan huecos aunque pasen días sin sincronizar. Si son más de 3 días, hace una pausa de 0,3 s entre días. La salida y `sync.log` dicen desde qué fecha sincroniza y cuántos registros ha guardado. `--days N`, `--since FECHA` y `--activities-only` mandan sobre el cálculo automático.
+- **Modo incremental (spec 0025):** `BD.ultimo_dia()` busca en Supabase el último día con `stats` y `dias_a_sincronizar()` calcula los días desde ese día hasta hoy, con un mínimo de **7** (Garmin completa los datos tarde; spec 0051). Si no hay datos, baja **90 días**. Así no quedan huecos aunque pasen días sin sincronizar. Si son más de 3 días, hace una pausa de 0,3 s entre días. La salida y `sync.log` dicen desde qué fecha sincroniza y cuántos registros ha guardado. `--days N`, `--since FECHA` y `--activities-only` mandan sobre el cálculo automático.
 - **Datos diarios** (tabla `garmin.diario`, una fila por fecha y tipo, con la respuesta completa en `jsonb`):
 
   | Tipo | Método de la API |
@@ -65,20 +65,25 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
   | `training_readiness` | `get_training_readiness` |
 
 - **Conexión primero:** si Supabase no responde, se para antes de pedir nada a Garmin. Ningún dato pasa por ficheros.
-- **Actividades:** tabla `garmin.actividades`, una fila por actividad. Las ya guardadas **no se vuelven a bajar**. Cada una lleva un campo `_details` con la respuesta de `get_activity`.
+- **Huecos (spec 0051):** `huecos()` busca los pares día y tipo sin fila en los últimos **90 días**, desde el primer día guardado de cada tipo y antes de los días que ya se repasan, y los vuelve a pedir con una pausa de 0,3 s. Una respuesta vacía ya guardada no es un hueco. `--activities-only` no los busca.
+- **Actividades:** tabla `garmin.actividades`, una fila por actividad. Cada una lleva un campo `_details` con la respuesta de `get_activity`. `sincronizar_actividades()` pide una sola lista de los últimos **30 días** como mínimo (spec 0051):
+  - **Nuevas:** se guardan.
+  - **Cambiadas:** `cambios()` compara nombre, tipo, inicio, distancia (al metro) y duración (al segundo). Se mezcla lo nuevo sobre lo guardado. Si cambia algo más que el nombre, antes se vuelve a bajar el detalle; lo que falle conserva el valor anterior.
+  - **Borradas en Garmin:** solo se avisa, con el número y la fecha. Se borran de Supabase únicamente con `--borrar-eliminadas`. El primer día del periodo no se mira.
+  - Si la lista falla o llega vacía, no se marca ni se borra nada.
 - **Métricas** (tabla `garmin.metricas`, una fila por nombre): `perfil`, `dispositivos`, `composicion` (báscula, último año), `lactato` (dos años en tramos de 364 días; la API no admite más de 366), `vo2max` (semanal, último año) y `predicciones` (mensual + la de hoy).
 - **Pesos** (tabla `garmin.pesos`): salen de `composicion`. En el periodo que cubre la respuesta manda Garmin; lo anterior y lo apuntado a mano se conservan.
 - **Registro:** escribe en `sync.log` (`logging`). Cada fallo se registra como `WARNING` y no detiene el proceso.
 
 #### `garmin_details.py` en detalle
 
-- Pide a Supabase las actividades sin detalle (`BD.sin_detalle()`) y, para cada una, llama a:
+- Pide a Supabase qué apartados tiene cada detalle (`BD.claves_detalle()`) y, de las actividades a las que les falta alguno (`incompletos()`), llama solo a los que faltan (spec 0051):
   - `splits` → vueltas (`lapDTOs`)
   - `hr_zones` → tiempo por zona de FC
   - `exercise_sets` → series de gimnasio (solo si el tipo contiene «strength»)
   - `series` → muestras de ritmo, FC, cadencia, potencia y elevación (`maxchart=300`)
   - `weather` → temperatura, humedad y viento
-- Pausa de 0,3 s entre llamadas. Un fallo no interrumpe: queda registrado en el log y el resto de campos se guarda igualmente.
+- Pausa de 0,3 s entre llamadas (`bajar_detalle()`). Un fallo no interrumpe: queda en el log, el resto se guarda (`BD.guardar_detalle()` conserva lo que ya había) y lo que falta se reintenta en la siguiente ejecución.
 
 ### 2.2 Escritura en Garmin
 
@@ -209,7 +214,7 @@ Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en colum
 | `diario` | fecha y tipo | `stats` (pasos, calorías, estrés, Body Battery, FC en reposo), `sleep` (`dailySleepDTO`), `hrv` (`hrvSummary`) y `heart_rate`, `stress`, `body_battery`, `spo2`, `respiration`, `steps`, `training_readiness` (aún no se usan en el dashboard). |
 | `pesos` | fecha y origen | `garmin` o `manual`; el manual manda sobre Garmin el mismo día. |
 | `metricas` | nombre | `perfil` (peso en gramos, umbral de FC), `dispositivos`, `composicion`, `lactato` (`speed` en décimas de m/s, `heart_rate`, `power`), `vo2max` y `predicciones`. |
-| `cargas` | sincronización | Cuántos registros se guardaron y cuánto tardó. |
+| `cargas` | sincronización | Cuántos registros se guardaron, cuánto tardó y cuándo (`fecha`). La última sale en Hoy (spec 0052); `huella()` de `notas_local.py` también la mira. |
 | `plan` y `plan_historial` | entrada del plan | Ver §6. |
 | `notas` | nota | Las de la pestaña Notas (spec 0042): `fecha` y `texto`. Las lee y escribe `notas_local.py`. |
 
@@ -226,6 +231,16 @@ La pinta `renderNo()` en el navegador; no sale de los datos generados. Pide `api
 ### Primera tarjeta de Hoy (spec 0043)
 
 Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que enseñe la sesión de mañana, y debajo salen todas las actividades de hoy (`hechasDelDia()`, `textoHecha()`) con un enlace al plan de hoy. La regla está en `ui/plan.js`; la app nativa la recibe como `hecho` en cada día de `datos.json` (formato 9).
+
+---
+
+### Hoy: de cuándo son los datos (spec 0052)
+
+- **`PL.sync`:** la última fila de `garmin.cargas`, en hora local (`AAAA-MM-DDTHH:MM`) o nulo. `sincronizacionDatos()` de `ui/salud.js` da el texto y el aviso (no es de hoy, o faltan los datos del día); lo pinta `syncLinea()`.
+- **Recuperación:** solo cuentan las señales con fecha de hoy (sueño, VFC, pulso en reposo y Body Battery al despertar). Sin ninguna, `recuperacionDatos()` devuelve `nivel` −1, estado `neutral` y «Sin datos de hoy». Con parte, `faltan` nombra las que no están. Cada dato lleva `fecha` y `fresca`; si no es de hoy se pinta su fecha.
+- **Pasos y calorías:** `pasosDatos()` da `textoKcal` y `enCurso`, que solo dicen «hoy» si la fila es de hoy.
+- **Qué hacer:** tarjeta de `hero()` con los pasos (`steps()`) de la sesión que enseña la tarjeta Hoy; `pasosSesion()` los pinta igual que en la ficha del día.
+- En la app nativa, «hoy» es el día de la generación (`datos.json`, formato 10).
 
 ---
 
@@ -435,7 +450,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 
 | `data-t` | Título | Función de render | Qué muestra |
 |---|---|---|---|
-| `hoy` | Hoy | `renderHoy` | Tarjetas de hoy, próxima carrera, semana; valoración de recuperación; «Cómo estás» (sueño, VFC, pulso y Body Battery en una franja `.rsg`); pasos y calorías de hoy (spec 0030). |
+| `hoy` | Hoy | `renderHoy` | Última sincronización; tarjetas de hoy, «Qué hacer», próxima carrera, semana; valoración de recuperación; «Cómo estás» (sueño, VFC, pulso y Body Battery en una franja `.rsg`); pasos y calorías de hoy (spec 0030). |
 | `rs` | Resumen | `renderRs` | Veredicto, frases del entrenador en lista (`msg_partes`), KPI, avisos y consejos de `coach.py`. |
 | `ag` | Agenda | `renderAg` | Una tarjeta por día: plan, actividades, recuperación, valoración y resumen. |
 | `rd` | Forma | `renderRd` | VO2, predicciones, umbral de lactato, pesos y, al final, «Recuperación y actividad diaria · 30 días» (`recHist()` con leyenda de sueño y `dailyHist()`; spec 0030). |

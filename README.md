@@ -76,6 +76,12 @@ Necesitas Windows, Python 3.14 (o compatible), Git, una cuenta de Garmin Connect
    .\.venv\Scripts\python.exe garmin_sync.py --since 2026-06-01
    ```
 
+La sincronización también recoge lo que cambia (últimos 30 días de actividades) y los datos diarios que faltaban. Si una actividad ya no está en Garmin, solo avisa. Para borrarla también del dashboard, después de revisar el aviso:
+
+```powershell
+.\.venv\Scripts\python.exe garmin_sync.py --borrar-eliminadas
+```
+
 ### Si algo falla
 
 | Mensaje o síntoma | Qué hacer |

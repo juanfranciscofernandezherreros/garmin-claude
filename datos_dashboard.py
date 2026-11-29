@@ -139,6 +139,8 @@ def construir():
             STATS.append({"fecha": fecha, "pasos": s.get("totalSteps") or 0, "objetivo": s.get("dailyStepGoal") or 10000,
                           "kcal": round(s.get("totalKilocalories") or 0), "kcal_activas": round(s.get("activeKilocalories") or 0)})
     PLAN["stats"] = STATS
+    # Última sincronización con Garmin (spec 0052), en la hora del ordenador: «AAAA-MM-DDTHH:MM» o None
+    PLAN["sync"] = BD["sync"].astimezone().strftime("%Y-%m-%dT%H:%M") if BD.get("sync") else None
 
 
     def hrs(s):

@@ -7,7 +7,7 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 /** Versión del formato de assets/datos.json que entiende esta app. Debe coincidir con VERSION de ui/exportar_app.js. */
-const val VERSION_DATOS = 9
+const val VERSION_DATOS = 10
 
 @Serializable
 data class Datos(
@@ -124,7 +124,10 @@ data class BarraVol(val lunes: String, val real: Double? = null, val plan: Doubl
 // ---- Salud de Hoy (spec 0034): lo calcula ui/salud.js, igual que en el dashboard; aquí solo se pinta
 
 @Serializable
-data class Salud(val recuperacion: Recuperacion? = null, val pasos: Pasos? = null)
+data class Salud(val recuperacion: Recuperacion? = null, val pasos: Pasos? = null, val sincronizacion: Sincronizacion? = null)
+
+@Serializable
+data class Sincronizacion(val texto: String, val aviso: String? = null)
 
 @Serializable
 data class Dif(val d: Double, val bueno: Boolean)
@@ -132,7 +135,7 @@ data class Dif(val d: Double, val bueno: Boolean)
 @Serializable
 data class Recuperacion(
     val nivel: Int, val estado: String, val titulo: String, val texto: String,
-    val motivos: List<String> = emptyList(), val sinNoche: Boolean = false,
+    val motivos: List<String> = emptyList(), val faltan: String? = null,
     val sueno: Sueno? = null, val vfc: Vfc? = null, val pulso: Pulso? = null, val bb: Bb,
 )
 
@@ -145,13 +148,13 @@ data class Vfc(val fecha: String, val fresca: Boolean, val ms: Double, val estad
                val baja: Double? = null, val alta: Double? = null, val media7: Double? = null)
 
 @Serializable
-data class Pulso(val ppm: Double, val media7: Double? = null, val dif: Dif? = null)
+data class Pulso(val fresca: Boolean = false, val fecha: String = "", val ppm: Double, val media7: Double? = null, val dif: Dif? = null)
 
 @Serializable
-data class Bb(val valor: Double? = null, val despertar: Boolean = false, val min: Double? = null, val estresAyer: Double? = null)
+data class Bb(val fresca: Boolean = false, val fecha: String? = null, val valor: Double? = null, val despertar: Boolean = false, val min: Double? = null, val estresAyer: Double? = null)
 
 @Serializable
-data class Pasos(val fecha: String, val pasos: Double, val objetivo: Double, val kcal: Double, val kcal_activas: Double,
+data class Pasos(val fecha: String, val textoKcal: String, val enCurso: String? = null, val pasos: Double, val objetivo: Double, val kcal: Double, val kcal_activas: Double,
                  val pct: Double, val pasos7: Double, val kcal7: Double, val diasObjetivo: Int, val dias: Int)
 
 // ---- Forma (spec 0034): lo calcula ui/forma.js, igual que en el dashboard

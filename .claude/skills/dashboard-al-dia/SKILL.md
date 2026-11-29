@@ -25,7 +25,7 @@ Si `git pull` falla o hay ficheros modificados que lo impiden, **no uses `stash`
 .\.venv\Scripts\python.exe garmin_details.py
 ```
 
-Guarda directamente en Supabase, sin duplicar: desde el último día guardado hasta hoy (mínimo 3 días; la primera vez, 90). Para un rango concreto: `garmin_sync.py --since AAAA-MM-DD`. Revisa los errores al final de `sync.log` (`Get-Content sync.log -Tail 20`). Un `WARNING` suelto es normal. Si faltan los tokens o han caducado, pide al usuario que ejecute `garmin_login.py` él mismo: no pidas su contraseña.
+Guarda directamente en Supabase, sin duplicar: desde el último día guardado hasta hoy (mínimo 7 días; la primera vez, 90). Además rellena los datos diarios que falten en los últimos 90 días, actualiza las actividades de los últimos 30 que hayan cambiado y completa los detalles incompletos (spec 0051). Si avisa de actividades que ya no están en Garmin, díselo al usuario: **no uses `--borrar-eliminadas` sin que lo confirme**. Para un rango concreto: `garmin_sync.py --since AAAA-MM-DD`. Revisa los errores al final de `sync.log` (`Get-Content sync.log -Tail 20`). Un `WARNING` suelto es normal. Si faltan los tokens o han caducado, pide al usuario que ejecute `garmin_login.py` él mismo: no pidas su contraseña.
 
 ## 3. Generar y comprobar
 
@@ -50,7 +50,7 @@ Si ya estaba abierto, basta con recargar la página: lee Supabase de nuevo si al
 ## Qué decir al usuario
 
 - Si se ha traído código nuevo.
-- Desde qué día se ha sincronizado y si hay actividades nuevas.
+- Desde qué día se ha sincronizado y si hay actividades nuevas, actualizadas o que ya no están en Garmin, y huecos rellenados.
 - Si hoy hay alguna actividad registrada.
 - Si el dashboard se ha generado sin avisos y dónde abrirlo.
 - Si algo ha fallado, qué es.

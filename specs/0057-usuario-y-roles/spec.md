@@ -1,6 +1,6 @@
 # 0057 — Los datos pertenecen a un usuario con roles (SDD)
 
-- **Estado:** borrador
+- **Estado:** cerrada
 - **Fecha:** 2026-11-29
 - **Tipo:** datos | refactor
 - **Afecta a:** esquema `garmin` de Supabase, `plan_bd.py`, `datos_bd.py`, `notas_local.py`, `db/`
@@ -67,4 +67,5 @@ Todo lo guardado pertenece a un usuario concreto, que tiene los roles `ROLE_USER
 ## Registro de cambios de la spec
 
 - 2026-11-29 — creada.
+- 2026-11-29 — aprobada por el usuario, incluidos el commit y el paso a la versión principal.
 - 2026-11-29 — cerrada: código en la versión principal, migración aplicada, criterios verificados y backlog revisado.

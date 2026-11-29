@@ -47,5 +47,6 @@
  "0049": "El dashboard se sirve al día desde Supabase al abrirlo, sin regenerar; la generación queda para las apps.",
  "0050": "Descripción OpenAPI de la API local y página Swagger en api/docs, sin nada de internet.",
  "0051": "La sincronización actualiza las actividades cambiadas, avisa de las borradas, rellena huecos diarios y reintenta detalles incompletos.",
- "0052": "Hoy dice de cuándo son sus datos, no recomienda sin señales del día, muestra la última sincronización y los pasos de la sesión."
+ "0052": "Hoy dice de cuándo son sus datos, no recomienda sin señales del día, muestra la última sincronización y los pasos de la sesión.",
+ "0053": "Hoy enseña qué comer, con un menú de ejemplo por tipo de día y uno nuevo para el día medio."
 }

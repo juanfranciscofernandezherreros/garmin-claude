@@ -378,3 +378,11 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0052 | CA6 | Escritorio, 375 px y oscuro sin errores ni scroll horizontal. | Cumple | Consola sin errores; scrollWidth 375; navegador: OK |
 | 0052 | CA7 | La app nativa recibe y pinta lo mismo; android OK. | Cumple | android: OK y assembleDebug sin errores; pantalla no vista en un dispositivo |
 | 0052 | CA-cierre | Backlog revisado. | Cumple | B1–B3 pendientes |
+| 0053 | CA1 | La tarjeta enseña el menú del tipo de día con las cifras de Nutrición. | Cumple | Pruebas en Node con los tres tipos; navegador |
+| 0053 | CA2 | Cada tipo de día tiene su menú. | Cumple | Tres menús distintos; en Nutrición salen los tres |
+| 0053 | CA3 | Sin déficit sale el motivo y qué añadir; con déficit, no. | Cumple | Pruebas: semana de carrera, Navidad y días con déficit |
+| 0053 | CA4 | Con la sesión hecha sigue la comida de hoy; fuera del plan no sale. | Cumple | Simulado en el navegador y en Node |
+| 0053 | CA5 | Lleva el aviso y el enlace abre Nutrición. | Cumple | Navegador |
+| 0053 | CA6 | Escritorio, 375 px y oscuro sin errores ni scroll horizontal. | Cumple | Consola sin errores; scrollWidth 375; navegador: OK |
+| 0053 | CA7 | La app nativa recibe y pinta lo mismo; android OK y compila. | Cumple | android: OK y assembleDebug sin errores; pantalla no vista en un dispositivo |
+| 0053 | CA-cierre | Backlog revisado. | Cumple | 0052/B1 hecho; B1–B3 pendientes |

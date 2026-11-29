@@ -27,6 +27,7 @@ import com.misentrenamientos.nativa.datos.Datos
 import com.misentrenamientos.nativa.datos.Dif
 import com.misentrenamientos.nativa.datos.Pasos
 import com.misentrenamientos.nativa.datos.Recuperacion
+import com.misentrenamientos.nativa.datos.Sincronizacion
 
 /** Hoy: las mismas tarjetas y en el mismo orden que renderHoy() del dashboard (spec 0034). */
 @Composable
@@ -39,8 +40,10 @@ fun HoyPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit, abrirActi
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        d.salud?.sincronizacion?.let { s -> item { UltimaSincronizacion(s) } }
         item { SesionHoy(d, hoy, abrir, abrirActividad) }
         if (r != null) item { Valoracion(r) }
+        item { QueHacer(d, hoy) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 ProximaCarrera(d, hoy, Modifier.weight(1f))
@@ -53,14 +56,46 @@ fun HoyPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit, abrirActi
     }
 }
 
+/** Cuándo se habló con Garmin por última vez (syncLinea() del dashboard, spec 0052). */
+@Composable
+private fun UltimaSincronizacion(s: Sincronizacion) {
+    Column {
+        Secundario(s.texto)
+        s.aviso?.let { Text("⚠️ $it", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colorEstado("warn")) }
+    }
+}
+
+/** La sesión que enseña la tarjeta Hoy: la de mañana si la de hoy está hecha (tarjetaHoy() de ui/plan.js). */
+private fun sesionVisible(d: Datos, hoy: String): Pair<com.misentrenamientos.nativa.datos.Dia?, Boolean> {
+    val deHoy = d.dia(hoy)
+    val manana = if (deHoy?.hecho == true) d.dia(java.time.LocalDate.parse(hoy).plusDays(1).toString()) else null
+    return (manana ?: deHoy) to (manana != null)
+}
+
+/** «Qué hacer»: los pasos de esa sesión, como en la ficha del día (spec 0052). */
+@Composable
+private fun QueHacer(d: Datos, hoy: String) {
+    val (dia, esManana) = sesionVisible(d, hoy)
+    if (dia == null || dia.pasos.isEmpty()) return
+    Tarjeta(borde = dia.colorUi) {
+        Etiqueta("Qué hacer")
+        Secundario("${if (esManana) "Mañana" else "Hoy"} · ${dia.titulo}")
+        dia.pasos.forEachIndexed { i, p ->
+            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+            Column(Modifier.fillMaxWidth()) {
+                Text(p.titulo, color = dia.colorUi, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyLarge)
+                Text(p.texto, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}
+
 @Composable
 private fun SesionHoy(d: Datos, hoy: String, abrir: (String) -> Unit, abrirActividad: (Long) -> Unit) {
     // Como tarjetaHoy() de ui/plan.js (spec 0043): con lo de hoy hecho, se enseña mañana
-    val deHoy = d.dia(hoy)
-    val manana = if (deHoy?.hecho == true) d.dia(java.time.LocalDate.parse(hoy).plusDays(1).toString()) else null
-    val dia = manana ?: deHoy
+    val (dia, esManana) = sesionVisible(d, hoy)
     Tarjeta(borde = dia?.colorUi ?: MaterialTheme.colorScheme.outline) {
-        Etiqueta("${if (manana != null) "Mañana" else "Hoy"} · ${fechaCorta(dia?.fecha ?: hoy)}")
+        Etiqueta("${if (esManana) "Mañana" else "Hoy"} · ${fechaCorta(dia?.fecha ?: hoy)}")
         if (dia == null) {
             Text("Fuera del plan", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             return@Tarjeta
@@ -73,7 +108,7 @@ private fun SesionHoy(d: Datos, hoy: String, abrir: (String) -> Unit, abrirActiv
             }
         }
         Button(onClick = { abrir(dia.fecha) }) { Text("Ver sesión") }
-        if (manana != null) {
+        if (esManana) {
             // Todas las actividades de hoy en orden de realización
             Secundario("✓ Hoy hecho:")
             d.hechasDe(hoy).sortedBy { it.hora }.forEach { h ->
@@ -95,7 +130,7 @@ private fun Valoracion(r: Recuperacion) {
             Text(r.titulo, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
         Secundario(if (r.motivos.isNotEmpty()) "Motivo: " + r.motivos.joinToString(" · ") else r.texto)
-        if (r.sinNoche) Secundario("⚠️ No hay datos de sueño ni VFC de anoche (¿dormiste sin el reloj?). La valoración solo usa el pulso en reposo y el Body Battery.")
+        r.faltan?.let { Secundario("⚠️ $it") }
     }
 }
 
@@ -156,13 +191,13 @@ private fun ComoEstas(r: Recuperacion) {
         }
         r.pulso?.let { p ->
             add {
-                Celda("Pulso en reposo · hoy", fR(p.ppm), "ppm", p.media7?.let { "media 7 días: ${Math.round(it)} ppm" } ?: "", p.dif, " ppm")
+                Celda("Pulso en reposo · " + (if (p.fresca) "hoy" else fdS(p.fecha)), fR(p.ppm), "ppm", p.media7?.let { "media 7 días: ${Math.round(it)} ppm" } ?: "", p.dif, " ppm")
             }
         }
         add {
             val b = r.bb
-            Celda("Body Battery · hoy", fR(b.valor), null,
-                (if (b.despertar) "al despertar" else "máx. de hoy") + " · mín. ${fR(b.min)}", null, "",
+            Celda("Body Battery · " + (if (b.fresca) "hoy" else b.fecha?.let { fdS(it) } ?: "sin datos"), fR(b.valor), null,
+                (if (b.despertar) "al despertar" else if (b.fresca) "máx. de hoy" else "máx. del día") + " · mín. ${fR(b.min)}", null, "",
                 extra = b.estresAyer?.let { "estrés medio ayer: ${fR(it)}" })
         }
     }
@@ -213,8 +248,8 @@ private fun PasosHoy(p: Pasos) {
             color = if (p.pasos >= p.objetivo) colorEstado("ok") else MaterialTheme.colorScheme.primary,
             modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
         )
-        FilaGrande(nf(p.kcal), "kcal quemadas hoy")
-        Secundario("${nf(p.kcal_activas)} activas + ${nf(p.kcal - p.kcal_activas)} en reposo · el día aún no ha terminado")
+        FilaGrande(nf(p.kcal), p.textoKcal)
+        Secundario("${nf(p.kcal_activas)} activas + ${nf(p.kcal - p.kcal_activas)} en reposo" + (p.enCurso?.let { " · $it" } ?: ""))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Kpi(nf(p.pasos7), "pasos/día · 7 días", Modifier.weight(1f))
             Kpi(nf(p.kcal7), "kcal/día · 7 días", Modifier.weight(1f))

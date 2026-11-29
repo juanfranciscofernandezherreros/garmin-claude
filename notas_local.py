@@ -76,6 +76,7 @@ TABLAS = ("plan", "actividades", "diario", "pesos", "metricas")
 def huella():
     """Algo que cambia cuando cambia cualquier dato del dashboard: filas y última modificación de cada tabla, y el día."""
     partes = ", ".join(f"(SELECT count(*)::text || '/' || coalesce(max(actualizado)::text, '') FROM garmin.{t})" for t in TABLAS)
+    partes += ", (SELECT max(fecha)::text FROM garmin.cargas)"
     con = conectar()
     try:
         return (date.today().isoformat(), *con.run(f"SELECT {partes}")[0])

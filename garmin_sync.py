@@ -1,13 +1,17 @@
 """Descarga datos de Garmin Connect y los guarda en Supabase (incremental, idempotente; spec 0041).
-Uso: python garmin_sync.py [--days N | --since AAAA-MM-DD]
-Sin argumentos descarga desde el último día guardado en Supabase hasta hoy (mínimo 3 días,
-porque Garmin completa los datos tarde; 90 días si no hay datos). Spec 0025."""
+Uso: python garmin_sync.py [--days N | --since AAAA-MM-DD] [--borrar-eliminadas]
+Sin argumentos descarga desde el último día guardado en Supabase hasta hoy (mínimo 7 días,
+porque Garmin completa los datos tarde; 90 días si no hay datos). Specs 0025 y 0051.
+Además vuelve a pedir los datos diarios que falten en los últimos 90 días y actualiza las actividades
+de los últimos 30 que hayan cambiado. Las borradas en Garmin solo se avisan; se borran de Supabase
+únicamente con --borrar-eliminadas."""
 import argparse, os, sys, time, logging
 from datetime import date, timedelta
 from pathlib import Path
 from garminconnect import Garmin
 
 import datos_bd
+import garmin_details
 
 ROOT = Path(__file__).parent
 TOKENS = Path(os.environ.get("GARMINTOKENS") or ROOT / ".garmin_tokens")
@@ -29,11 +33,103 @@ DAILY = {
 }
 
 
-def dias_a_sincronizar(today, ultimo, minimo=3, primera=90):
+VENTANA_ACTIVIDADES = 30  # días en los que se buscan cambios y borrados
+VENTANA_HUECOS = 90       # días en los que se buscan datos diarios que falten
+
+
+def dias_a_sincronizar(today, ultimo, minimo=7, primera=90):
     """Días a descargar (hoy incluido) para cubrir desde el último día descargado hasta hoy."""
     if ultimo is None:
         return primera
     return max(minimo, (today - ultimo).days + 1)
+
+
+def huecos(today, dias, guardados):
+    """(fecha, tipo) sin fila en los últimos 90 días, antes de los `dias` que ya se van a descargar.
+    `guardados` es {tipo: fechas guardadas}; de cada tipo solo cuenta desde su primer día."""
+    limite = today - timedelta(days=VENTANA_HUECOS - 1)
+    faltan = []
+    for tipo, fechas in guardados.items():
+        if not fechas:
+            continue
+        d = max(limite, date.fromisoformat(min(fechas)))
+        while d <= today - timedelta(days=dias):
+            if d.isoformat() not in fechas:
+                faltan.append((d.isoformat(), tipo))
+            d += timedelta(days=1)
+    return sorted(faltan)
+
+
+def comparables(a):
+    """Los campos cuyo cambio obliga a actualizar. Lo demás Garmin lo recalcula y daría cambios falsos."""
+    def numero(v):
+        return None if v is None else round(float(v))
+
+    return {"nombre": a.get("activityName"), "tipo": (a.get("activityType") or {}).get("typeKey"),
+            "inicio": a.get("startTimeLocal"), "distancia": numero(a.get("distance")), "duracion": numero(a.get("duration"))}
+
+
+def cambios(guardada, nueva):
+    """Nombres de los campos comparados que son distintos."""
+    a, b = comparables(guardada), comparables(nueva)
+    return {k for k in a if a[k] != b[k]}
+
+
+def sincronizar_actividades(api, bd, today, days, borrar, cuenta):
+    """Nuevas, cambiadas y borradas con una sola lista de Garmin. Si la lista falla, no se toca nada."""
+    start = (today - timedelta(days=max(days, VENTANA_ACTIVIDADES))).isoformat()
+    lista = api.get_activities_by_date(start, today.isoformat())
+    if not lista:
+        return  # una lista vacía puede ser un fallo: no se marca ni se borra nada
+    ids = bd.ids_actividades()
+    periodo = bd.actividades_desde(start)
+
+    for a in lista:
+        i = a["activityId"]
+        nueva = i not in ids
+        if nueva:
+            guardada, distintos = {}, set()
+        elif i in periodo:
+            guardada = periodo[i][1]
+            distintos = cambios(guardada, a)
+            if not distintos:
+                continue
+        else:
+            continue  # guardada con una fecha anterior al periodo: no hay con qué comparar
+        datos = {**guardada, **a}
+        # El resumen completo se pide para las nuevas y para las que cambian en algo más que el nombre
+        rehacer = bool(distintos - {"nombre"})
+        if nueva or rehacer:
+            try:
+                datos["_details"] = api.get_activity(i)
+            except Exception as e:
+                log.warning("activity %s: %s", i, e)
+        if nueva:
+            cuenta["actividades_nuevas"] += intentar(f"activity {i}", lambda: bd.guardar_actividad(datos))
+            continue
+        # Primero el detalle: si se corta aquí, la actividad sigue distinta y se repite la próxima vez
+        if rehacer:
+            tipo = comparables(datos)["tipo"] or ""
+            detalle = garmin_details.bajar_detalle(api, i, garmin_details.apartados(tipo))
+            sobra = None if "strength" in tipo else "exercise_sets"
+            if not intentar(f"detail {i}", lambda: bd.guardar_detalle(i, detalle, quitar=sobra)):
+                continue
+        if intentar(f"activity {i}", lambda: bd.guardar_actividad(datos)):
+            cuenta["actividades_actualizadas"] += 1
+            print(f"Actividad actualizada: {i} ({', '.join(sorted(distintos))})")
+
+    # El primer día del periodo no cuenta: Garmin y la base de datos podrían cortarlo de forma distinta
+    en_garmin = {a["activityId"] for a in lista}
+    for i, (dia, _) in sorted(periodo.items(), key=lambda x: (x[1][0], x[0])):
+        if i in en_garmin or not start < dia <= today.isoformat():
+            continue
+        cuenta["actividades_borradas_en_garmin"] += 1
+        if not borrar:
+            print(f"Actividad {i} del {dia}: ya no está en Garmin; se conserva (--borrar-eliminadas para borrarla)")
+            log.warning("activity %s del %s no está en Garmin; se conserva", i, dia)
+        elif intentar(f"borrar activity {i}", lambda: bd.borrar_actividad(i)):
+            print(f"Actividad {i} del {dia}: ya no está en Garmin; borrada de Supabase")
+            log.info("activity %s del %s borrada de Supabase", i, dia)
 
 
 def main():
@@ -41,6 +137,8 @@ def main():
     ap.add_argument("--days", type=int, default=None)
     ap.add_argument("--since", help="fecha YYYY-MM-DD de inicio")
     ap.add_argument("--activities-only", action="store_true")
+    ap.add_argument("--borrar-eliminadas", action="store_true",
+                    help="borrar de Supabase las actividades del periodo que ya no están en Garmin")
     args = ap.parse_args()
 
     if not TOKENS.exists():
@@ -85,7 +183,8 @@ def sincronizar(bd, args):
     desde = (today - timedelta(days=days - 1)).isoformat()
     print(f"Sincronizando {days} días, desde {desde} hasta hoy", flush=True)
     log.info("Sync desde %s (%d días)", desde, days)
-    cuenta = {"diario": 0, "actividades_nuevas": 0}
+    cuenta = {"diario": 0, "huecos": 0, "actividades_nuevas": 0, "actividades_actualizadas": 0,
+              "actividades_borradas_en_garmin": 0}
     for i in range(0 if args.activities_only else days):
         d = (today - timedelta(days=i)).isoformat()
         if days > 3 and i:
@@ -93,20 +192,19 @@ def sincronizar(bd, args):
         for tipo, method in DAILY.items():
             cuenta["diario"] += intentar(f"{tipo} {d}", lambda: bd.guardar_diario(d, tipo, getattr(api, method)(d)))
 
-    # Actividades: solo las nuevas; el detalle lo baja garmin_details.py
-    def actividades():
-        start = (today - timedelta(days=days)).isoformat()
-        guardadas = bd.ids_actividades()
-        for a in api.get_activities_by_date(start, today.isoformat()):
-            if a["activityId"] in guardadas:
-                continue
-            try:
-                a["_details"] = api.get_activity(a["activityId"])
-            except Exception as e:
-                log.warning("activity %s: %s", a["activityId"], e)
-            cuenta["actividades_nuevas"] += intentar(f"activity {a['activityId']}", lambda: bd.guardar_actividad(a))
+    # Huecos: días y tipos sin guardar, anteriores a los que se acaban de descargar
+    def rellenar():
+        for d, tipo in huecos(today, days, {t: bd.dias_guardados(t) for t in DAILY}):
+            time.sleep(0.3)
+            cuenta["huecos"] += intentar(f"hueco {tipo} {d}",
+                                         lambda: bd.guardar_diario(d, tipo, getattr(api, DAILY[tipo])(d)))
 
-    intentar("activities", actividades, logging.ERROR)
+    if not args.activities_only:
+        intentar("huecos", rellenar, logging.ERROR)
+
+    # Actividades: nuevas, cambiadas y borradas; el detalle de las nuevas lo baja garmin_details.py
+    intentar("activities", lambda: sincronizar_actividades(api, bd, today, days, args.borrar_eliminadas, cuenta),
+             logging.ERROR)
 
     intentar("profile", lambda: bd.guardar_metrica("perfil", api.get_user_profile()))
     intentar("devices", lambda: bd.guardar_metrica("dispositivos", api.get_devices()))
@@ -140,7 +238,9 @@ def sincronizar(bd, args):
     intentar("performance", rendimiento)
 
     intentar("cargas", lambda: bd.registrar_carga(cuenta, time.time() - t0))
-    resumen = f"{cuenta['diario']} registros diarios, {cuenta['actividades_nuevas']} actividades nuevas"
+    resumen = (f"{cuenta['diario']} registros diarios, {cuenta['huecos']} huecos rellenados, "
+               f"{cuenta['actividades_nuevas']} actividades nuevas, {cuenta['actividades_actualizadas']} actualizadas, "
+               f"{cuenta['actividades_borradas_en_garmin']} que ya no están en Garmin")
     log.info("Sync OK (%d días, desde %s; %s)", days, desde, resumen)
     print(f"Sync OK ({days} días, desde {desde}): {resumen}")
 

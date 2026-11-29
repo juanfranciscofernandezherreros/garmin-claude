@@ -13,6 +13,20 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-29 — Hoy dice de cuándo son sus datos y enseña la sesión (spec 0052)
+- **Qué:** «hoy» y «anoche» solo salen con datos del día; sin señales de hoy, la recuperación dice «Sin datos de hoy»; se muestra la última sincronización con Garmin y la tarjeta «Qué hacer». Igual en la app nativa (`datos.json`, formato 10).
+- **Por qué:** se enseñaban datos de otro día como si fueran de hoy y, sin datos, podía recomendar entrenar como estaba previsto.
+- **Ficheros:** `ui/salud.js`, `build_dashboard.py`, `datos_bd.py`, `datos_dashboard.py`, `notas_local.py`, `ui/exportar_app.js`, `Datos.kt`, `HoyPantalla.kt`, `paridad.json` y documentación.
+- **Verificación:** 15 pruebas de `ui/salud.js` con datos inventados; navegador en escritorio, 375 px y oscuro; `dashboard`, `navegador`, `android` y `apk` en OK; la app nativa compila (no instalada ni vista en un móvil).
+- **Commit:** pendiente.
+
+## 2026-11-29 — La sincronización recoge cambios y huecos (spec 0051)
+- **Qué:** actualiza las actividades de los últimos 30 días que hayan cambiado, avisa de las borradas en Garmin (solo las borra con `--borrar-eliminadas`), repasa 7 días, rellena los huecos diarios de los últimos 90 y reintenta los apartados que falten en el detalle.
+- **Por qué:** lo ya guardado no se volvía a leer y un fallo suelto podía quedarse sin reintentar.
+- **Ficheros:** `garmin_sync.py`, `garmin_details.py`, `datos_bd.py`, skill `dashboard-al-dia`, README, ARQUITECTURA y documentación.
+- **Verificación:** 17 pruebas con Garmin y base de datos simulados; SQL nuevo con una fila ficticia en una transacción deshecha; dos sincronizaciones reales seguidas en `Sync OK` sin actividades actualizadas; generación con `dashboard: OK` y `navegador: OK`.
+- **Commit:** pendiente.
+
 ---
 
 ## 2026-11-28 — OpenAPI y Swagger de la API local (spec 0050)

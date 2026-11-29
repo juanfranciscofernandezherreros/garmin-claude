@@ -136,15 +136,15 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 #dr{backdrop-filter:blur(2px)}
 #drc{padding:20px;animation:sl .2s ease-out}#drc .back{position:sticky;top:0;z-index:3;box-shadow:var(--sh)}
 @keyframes sl{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
-.hero{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-areas:"hoy car sem" "rec rec rec";gap:14px;margin-top:16px}
-.h-hoy{grid-area:hoy}.h-car{grid-area:car}.h-sem{grid-area:sem}.h-rec{grid-area:rec}.hero .dias{font-size:30px;font-weight:700;margin-top:auto}
+.hero{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-areas:"hoy car sem" "rec rec rec" "que que que";gap:14px;margin-top:16px}
+.h-hoy{grid-area:hoy}.h-car{grid-area:car}.h-sem{grid-area:sem}.h-rec{grid-area:rec}.h-que{grid-area:que}.hero .dias{font-size:30px;font-weight:700;margin-top:auto}
 .hero .card{display:flex;flex-direction:column;gap:6px}
 .hero .big{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .hero .row{display:flex;align-items:center;gap:12px}
 .btn{align-self:flex-start;border:0;background:var(--ac);color:#fff;border-radius:9px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;margin-top:auto}
 .bar{height:8px;border-radius:99px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--ac)}
 /* móvil: sesión, valoración de recuperación y, debajo, carrera y semana en una fila compacta (spec 0008) */
-@media(max-width:860px){.hero{grid-template-columns:1fr 1fr;grid-template-areas:"hoy hoy" "rec rec" "car sem"}.h-car,.h-sem{padding:12px}.h-car .big,.h-sem .big{font-size:16px}.hero .dias{font-size:22px}.h-car .sm,.h-sem .sm{font-size:12px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr 1fr;grid-template-areas:"hoy hoy" "rec rec" "que que" "car sem"}.h-car,.h-sem{padding:12px}.h-car .big,.h-sem .big{font-size:16px}.hero .dias{font-size:22px}.h-car .sm,.h-sem .sm{font-size:12px}}
 .cv{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cv i{width:14px;height:14px;border-radius:50%;flex:none}.cv b{font-size:19px}
 .cmsg{font-size:15px;line-height:1.6;margin-top:10px}
 .ckp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.ckp div{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.ckp b{display:block;font-size:22px;font-weight:700}.ckp span{color:var(--mut);font-size:12px}
@@ -235,6 +235,7 @@ function line(el,xs,sers,{h=150,xfmt=v=>v,invert=false,W=640,dots=false}={}){
 
 /* ---------- RESUMEN ---------- */
 /* ---------- portada: hoy, próxima carrera, semana ---------- */
+const pasosSesion=(S,col)=>S.map((s,i)=>`<div style="display:flex;gap:12px;padding:9px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:120px;color:${col}">${s[0]}</b><span>${s[1]}</span></div>`).join('');
 function hero(ver=''){
  const today=iso(new Date()),M=dayPlan(),T0=tarjetaHoy(today,M),dia=T0.fecha,p=M[dia];
  const nx=PL.races.find(r=>r.fecha>=today);
@@ -243,8 +244,11 @@ function hero(ver=''){
   D.forEach(r=>{if(RUN(r.type)&&dayKey(r.startTimeLocal)===k)ak+=r.distance/1000})}
  const days=nx?Math.round((new Date(nx.fecha+'T00:00')-new Date(today+'T00:00'))/864e5):0;
  const last=D[0];
+ // pasos de la misma sesión que enseña la tarjeta Hoy, con steps() como la ficha del día (spec 0052)
+ const wk=p&&PL.weeks.find(x=>x.n===p.w),pasos=p?steps(p,wk):[];
+ const que=pasos.length?`<div class="card h-que" style="border-left:4px solid ${COL[p.t]}"><h2>Qué hacer</h2><div class="sm">${T0.hecho?'Mañana':'Hoy'} · ${p.label}</div><div>${pasosSesion(pasos,COL[p.t])}</div></div>`:'';
  return `<div class="hero">`+
-  `<div class="card h-hoy" style="border-left:4px solid ${p?COL[p.t]:'var(--bd)'}"><h2>${T0.hecho?'Mañana':'Hoy'} · ${fD(dia+' 00:00')}</h2>${p?`<div class="row"><div class="ic" style="background:${COL[p.t]}22">${ICO[p.t]||'😴'}</div><div><div class="big">${p.label}</div><div class="sm">${p.km?p.km+' km · ':''}${(nutDay(dia,p)||{}).kcal||''} kcal</div></div></div><button class="btn" onclick="openSession('${dia}')">Ver sesión</button>`:'<div class="big">Fuera del plan</div>'}${T0.hecho?`<div class="sm">✓ Hoy hecho:${hechasDelDia(today).map(r=>`<div style="margin-top:4px"><a href="#" style="color:var(--ac)" onclick="openAct(${r.activityId});return false">${escN(textoHecha(r))}</a></div>`).join('')}<div style="margin-top:8px"><a href="#" style="color:var(--mut)" onclick="openSession('${today}');return false">Ver el plan de hoy</a></div></div>`:''}</div>`+ver+
+  `<div class="card h-hoy" style="border-left:4px solid ${p?COL[p.t]:'var(--bd)'}"><h2>${T0.hecho?'Mañana':'Hoy'} · ${fD(dia+' 00:00')}</h2>${p?`<div class="row"><div class="ic" style="background:${COL[p.t]}22">${ICO[p.t]||'😴'}</div><div><div class="big">${p.label}</div><div class="sm">${p.km?p.km+' km · ':''}${(nutDay(dia,p)||{}).kcal||''} kcal</div></div></div><button class="btn" onclick="openSession('${dia}')">Ver sesión</button>`:'<div class="big">Fuera del plan</div>'}${T0.hecho?`<div class="sm">✓ Hoy hecho:${hechasDelDia(today).map(r=>`<div style="margin-top:4px"><a href="#" style="color:var(--ac)" onclick="openAct(${r.activityId});return false">${escN(textoHecha(r))}</a></div>`).join('')}<div style="margin-top:8px"><a href="#" style="color:var(--mut)" onclick="openSession('${today}');return false">Ver el plan de hoy</a></div></div>`:''}</div>`+ver+que+
   `<div class="card h-car"><h2>Próxima carrera</h2>${nx?`<div class="big">${nx.nombre}</div><div class="sm">${nx.distancia} · ${fD(nx.fecha+' 00:00')}${nx.provisional?' · fecha provisional':''}</div><div class="dias">${days===0?'¡Hoy!':days+' días'}</div>`:'<div class="sm">Sin carreras próximas</div>'}</div>`+
   `<div class="card h-sem"><h2>Esta semana</h2><div class="big">${fN(ak,1)} <span class="sm">de ${Math.round(pk)} km</span></div><div class="bar"><i style="width:${pk?Math.min(100,ak/pk*100):0}%"></i></div><div class="sm" style="margin-top:auto">Última actividad: <a href="#" style="color:var(--ac)" onclick="openAct(${last.activityId});return false">${last.activityName||ti(last.type)[0]}</a> · ${fD(last.startTimeLocal)}</div></div>`+
  `</div>`}
@@ -283,8 +287,8 @@ function daily(){
  return `<div class="grid"><div class="card c12"><h2>Pasos y calorías · ${fD(P.fecha+' 00:00')}</h2>
   <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:28px">${nf(P.pasos)}</b><span class="sm">pasos de ${nf(P.objetivo)}</span></div>
   <div class="bar" style="margin:6px 0 14px"><i style="width:${P.pct}%;background:${P.pasos>=P.objetivo?'var(--ok)':'var(--ac)'}"></i></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:28px">${nf(P.kcal)}</b><span class="sm">kcal quemadas hoy</span></div>
-  <div class="sm">${nf(P.kcal_activas)} activas + ${nf(P.kcal-P.kcal_activas)} en reposo · el día aún no ha terminado</div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:28px">${nf(P.kcal)}</b><span class="sm">${P.textoKcal}</span></div>
+  <div class="sm">${nf(P.kcal_activas)} activas + ${nf(P.kcal-P.kcal_activas)} en reposo${P.enCurso?' · '+P.enCurso:''}</div>
   <div class="kp" style="margin-bottom:0"><div><b>${nf(P.pasos7)}</b><span>pasos/día · 7 días</span></div><div><b>${nf(P.kcal7)}</b><span>kcal/día · 7 días</span></div><div><b>${P.diasObjetivo}/${P.dias}</b><span>días con objetivo (30 d)</span></div></div></div>
 </div>`}
 // pasos y calorías de los últimos 30 días: en Forma (spec 0030)
@@ -333,12 +337,12 @@ function recovery(){
  const S=R.sueno,V=R.vfc,P=R.pulso,B=R.bb;
  const sl=S?tile('Sueño · '+(S.fresca?'anoche':fdS(S.fecha)),fH(S.h),(S.pts!=null?`puntuación ${S.pts}/100 · `:'')+`profundo ${fH(S.profundo_h)} · REM ${fH(S.rem_h)}`,cmp(S.dif,' h')):'';
  const hv=V?tile('VFC nocturna · '+(V.fresca?'anoche':fdS(V.fecha)),V.ms+' <small>ms</small>',`${V.estado}${V.baja?` · tu rango ${V.baja}–${V.alta} ms`:''}`,V.media7?`<small>media 7 días: ${V.media7} ms</small>`:''):'';
- const rh=P?tile('Pulso en reposo · hoy',P.ppm+' <small>ppm</small>',P.media7?`media 7 días: ${Math.round(P.media7)} ppm`:'',cmp(P.dif,' ppm')):'';
- const bb=tile('Body Battery · hoy',(B.valor??'–')+'',B.despertar?`al despertar · mín. ${B.min??'–'}`:`máx. de hoy · mín. ${B.min??'–'}`,B.estresAyer!=null?`<small>estrés medio ayer: ${B.estresAyer}</small>`:'');
+ const rh=P?tile('Pulso en reposo · '+(P.fresca?'hoy':fdS(P.fecha)),P.ppm+' <small>ppm</small>',P.media7?`media 7 días: ${Math.round(P.media7)} ppm`:'',cmp(P.dif,' ppm')):'';
+ const bb=tile('Body Battery · '+(B.fresca?'hoy':B.fecha?fdS(B.fecha):'sin datos'),(B.valor??'–')+'',B.despertar?`al despertar · mín. ${B.min??'–'}`:`${B.fresca?'máx. de hoy':'máx. del día'} · mín. ${B.min??'–'}`,B.estresAyer!=null?`<small>estrés medio ayer: ${B.estresAyer}</small>`:'');
  // Valoración (va en la portada, justo bajo la sesión de hoy: spec 0008) y resto de la recuperación
  const ver=`<div class="card h-rec" style="border-left:4px solid ${col}"><h2>Recuperación · ¿entreno como está previsto?</h2>`+
   `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="width:14px;height:14px;border-radius:50%;background:${col};flex:none"></span><b style="font-size:18px">${R.titulo}</b><span class="sm">${R.motivos.length?'Motivo: '+R.motivos.join(' · '):R.texto}</span></div>`+
-  (R.sinNoche?`<div class="sm" style="margin-top:6px">⚠️ No hay datos de sueño ni VFC de anoche (¿dormiste sin el reloj?). La valoración solo usa el pulso en reposo y el Body Battery.</div>`:'')+
+  (R.faltan?`<div class="sm" style="margin-top:6px">⚠️ ${R.faltan}</div>`:'')+
   `</div>`;
  return {ver,rest:`<div class="grid"><div class="card c12"><h2>Cómo estás</h2><div class="rsg">${sl}${hv}${rh}${bb}</div></div></div>`}}
 // gráficas de 30 días de recuperación: en Forma (spec 0030), con leyenda de colores del sueño
@@ -352,7 +356,10 @@ function recCharts(){
  bars($('#h1'),H.map(r=>[r.fecha,r.sueno_h||0,r.fecha.slice(8)+'/'+r.fecha.slice(5,7),fdS(r.fecha)+(r.sueno_h==null?' · sin datos':` · puntuación ${r.sueno_pts??'–'}`)]),{fmt:v=>fH(v),colors:H.map(r=>sc(r.sueno_pts)),h:170,paso:[1,2,3],tfmt:v=>Math.round(v)+' h'});
  const el=$('#h2');line(el,H.map(r=>+new Date(r.fecha+'T00:00')),[{y:H.map(r=>r.vfc),color:'#0ea5e9',fmt:v=>Math.round(v)+' ms',label:'VFC'},{y:H.map(r=>r.fc_reposo),color:'#ef4444',fmt:v=>Math.round(v)+' ppm',label:'FC reposo'}],
   {W:Math.max(300,el.clientWidth||640),h:170,xfmt:v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'}),dots:true})}
-function renderHoy(){const R=recovery();$('#hoy').innerHTML=hero(R.ver)+R.rest+daily()}
+// cuándo se habló con Garmin por última vez (spec 0052)
+function syncLinea(){const S=sincronizacionDatos();
+ return `<div class="sm" style="margin-top:12px">${S.texto}${S.aviso?` <b style="color:var(--warn)">⚠️ ${S.aviso}</b>`:''}</div>`}
+function renderHoy(){const R=recovery();$('#hoy').innerHTML=syncLinea()+hero(R.ver)+R.rest+daily()}
 
 /* ---------- RENDIMIENTO ---------- */
 const xfY=v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short',year:'2-digit'});
@@ -507,7 +514,7 @@ function openSession(k){
  const a=D.filter(r=>dayKey(r.startTimeLocal)===k);
  const col=COL[p.t],ic=ICO[p.t]||'😴';
  let h=`<button class="back" onclick="closeAct()">← Volver</button><div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="ic" style="background:${col}22">${ic}</div><div><h1 style="font-size:20px">${p.label}</h1><div style="color:var(--mut)">${fD(k+' 00:00')}${p.km?' · '+p.km+' km':''} · Semana ${wk.n} · ${macro(k)}${wkTag(wk)}</div></div></div>`;
- h+=`<div class="card"><h2>Qué hacer</h2>${S.map((s,i)=>`<div style="display:flex;gap:12px;padding:9px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:120px;color:${col}">${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
+ h+=`<div class="card"><h2>Qué hacer</h2>${pasosSesion(S,col)}</div>`;
  if(kmAKm(p))h+=`<div class="card" style="margin-top:12px"><h2>Km a km (objetivo 55:53 · cotas oficiales: salida 718 m, meta 574 m)</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Km</th><th>Ritmo</th><th>Acumulado</th><th style="text-align:left">Tramo</th></tr></thead><tbody>${TX.zara_km.map((z,i)=>`<tr><td>${i+1}</td><td>${z[0]}</td><td>${z[1]}</td><td style="text-align:left;white-space:normal">${z[2]}</td></tr>`).join('')}</tbody></table></div></div>`;
  const nd=nutDay(k,p);if(nd)h+=`<div class="card" style="margin-top:12px;border-left:4px solid ${nd.col}"><h2>Alimentación</h2>Día <b>${nd.name.toLowerCase()}</b> · ${nd.kcal} kcal · carbohidratos ${nd.hc} · proteína ~140 g${nd.why?` <span class="sm">(sin déficit: ${nd.why})</span>`:''}</div>`;
  h+=a.length?`<div class="card" style="margin-top:12px"><h2>Hecho ✓</h2>${a.map(r=>`<div style="cursor:pointer;color:var(--ac);padding:4px 0" onclick="openAct(${r.activityId})">${ti(r.type)[1]} ${r.activityName||ti(r.type)[0]} · ${r.distance>0?fN((r.distance/1000),2)+' km · ':''}${fT(r.duration)} →</div>`).join('')}</div>`:'';

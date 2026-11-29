@@ -1,4 +1,4 @@
-"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016, 0020, 0023, 0032, 0033 y 0058).
+"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016, 0020, 0023, 0032, 0033, 0058 y 0059).
 
 Uso:
   python comprobar.py dashboard [ruta_html]    comprueba dashboard.html (o la ruta dada)
@@ -11,6 +11,7 @@ Uso:
   python comprobar.py apk [ruta_html]          comprueba que apk/www/index.html es el dashboard actual + cordova.js (spec 0032)
   python comprobar.py android [ruta_json]      comprueba datos.json de la app nativa en Kotlin (spec 0033)
   python comprobar.py servidor                 prueba las defensas de api/sincronizar de notas_local.py sin llamar a Garmin (spec 0058)
+  python comprobar.py connectiq [carpeta]      comprueba la app del reloj: estructura, manifiesto y datos fuera de git (spec 0059)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -942,12 +943,108 @@ def _paridad(base, errores, avisos):
     print(f"  igualdad: {len(lista) - len(pend)} de {len(lista)} tarjetas en la app nativa")
 
 
+# ----------------------------------------------------------------------------- connectiq (spec 0059)
+
+RELOJ_MAX_BYTES = 24_000  # tamaño máximo de cada JSON del reloj; build_dashboard.py avisa con el mismo límite
+RELOJ_FUENTES = ("App.mc", "Datos.mc", "Fechas.mc", "Pantallas.mc", "VistaRapida.mc", "VistaTexto.mc")
+RELOJ_CLAVES_PROHIBIDAS = {"peso", "weight", "kg", "actividades", "hechas", "lista", "detalle"}
+
+
+def _claves(o):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield k
+            yield from _claves(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _claves(v)
+
+
+def _hay_nulos(o):
+    if o is None:
+        return True
+    if isinstance(o, dict):
+        return any(_hay_nulos(v) for v in o.values())
+    return isinstance(o, list) and any(_hay_nulos(v) for v in o)
+
+
+def connectiq(carpeta=None):
+    """Comprueba la app del reloj: ficheros, manifiesto (watch-app, fr255, sin permisos), que el código no use red
+    ni escriba nada, y que sus datos tengan el formato esperado, no lleven peso ni actividades y estén fuera de git."""
+    base = Path(carpeta) if carpeta else ROOT / "connectiq"
+    print(f"Comprobando la app del reloj en {base.name}/")
+    errores, avisos = [], []
+    for f in ("manifest.xml", "monkey.jungle", "compilar.ps1", "README.md", "resources/datos.xml",
+              "resources/strings/strings.xml", "resources/drawables/drawables.xml", "resources/drawables/icono.png",
+              *(f"source/{x}" for x in RELOJ_FUENTES)):
+        if not (base / f).exists():
+            errores.append(f"falta connectiq/{f}")
+    man = base / "manifest.xml"
+    if man.exists():
+        m = man.read_text(encoding="utf-8")
+        if 'type="watch-app"' not in m:
+            errores.append("manifest.xml: la app debe ser de tipo watch-app")
+        for p in ("fr255", "fr255m"):
+            if f'<iq:product id="{p}"/>' not in m:
+                errores.append(f"manifest.xml: falta el producto {p}")
+        if "<iq:uses-permission" in m:
+            errores.append("manifest.xml: la app no debe pedir permisos (ni red ni escritura)")
+    for f in sorted((base / "source").glob("*.mc")):
+        codigo = f.read_text(encoding="utf-8")
+        for prohibido in ("Toybox.Communications", "makeWebRequest", "Toybox.ActivityRecording", "Toybox.Fit"):
+            if prohibido in codigo:
+                errores.append(f"{f.name} usa {prohibido}: la app no usa red ni graba ni escribe nada")
+    xml = base / "resources" / "datos.xml"
+    ficheros = re.findall(r'filename="([^"]+)"', xml.read_text(encoding="utf-8")) if xml.exists() else []
+    hechos, total = 0, 0
+    for nombre in ficheros:
+        f = xml.parent / nombre
+        if not f.exists():
+            avisos.append(f"falta {nombre}: genera el dashboard con build_dashboard.py antes de compilar el reloj")
+            continue
+        texto = f.read_text(encoding="utf-8")
+        total += len(texto.encode("utf-8"))
+        if len(texto.encode("utf-8")) > RELOJ_MAX_BYTES:
+            errores.append(f"{nombre} ocupa {len(texto.encode('utf-8'))} bytes (máximo {RELOJ_MAX_BYTES}): puede no caber en el reloj")
+        try:
+            d = json.loads(texto)
+        except json.JSONDecodeError as e:
+            errores.append(f"{nombre} no es JSON válido: {e.msg}")
+            continue
+        malas = sorted(set(_claves(d)) & RELOJ_CLAVES_PROHIBIDAS)
+        if malas:
+            errores.append(f"{nombre} lleva datos que no deben ir al reloj: {', '.join(malas)}")
+        if _hay_nulos(d):
+            errores.append(f"{nombre} tiene valores nulos: la app espera que falte la clave")
+        nombre_base = Path(nombre).stem
+        if nombre_base == "hoy" and not ("l" in d and isinstance(d.get("d"), list)):
+            errores.append("hoy.json sin «l» o «d»")
+        elif nombre_base == "reloj" and [k for k in ("v", "gen", "l", "sem", "car", "forma") if k not in d]:
+            errores.append("reloj.json sin " + ", ".join(k for k in ("v", "gen", "l", "sem", "car", "forma") if k not in d))
+        elif nombre_base.startswith("sem"):
+            for dia in d.get("dias", []):
+                falta = [k for k in ("f", "t", "ti", "km", "w", "h", "c", "p") if k not in dia]
+                if falta:
+                    errores.append(f"{nombre}: día sin {', '.join(falta)}")
+                    break
+            hechos += len(d.get("dias", []))
+    try:
+        r = subprocess.run(["git", "ls-files", "connectiq/resources/jsonData", "connectiq/bin", "*.prg", "*.der", "*.pem", "*.iq"],
+                           cwd=base.parent, capture_output=True, text=True)
+        if r.stdout.strip():
+            errores.append("hay datos, compilados o claves del reloj en git: " + ", ".join(r.stdout.split()))
+    except FileNotFoundError:
+        avisos.append("git no está disponible: no se ha comprobado que los datos del reloj estén fuera del repositorio")
+    print(f"  {len(ficheros)} ficheros de datos, {hechos} días del plan, {round(total / 1024, 1)} KB")
+    return _informe("connectiq", errores, avisos)
+
+
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

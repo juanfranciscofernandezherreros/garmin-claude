@@ -11,7 +11,7 @@
  },
  ".gitignore": {
   "grupo": "Configuración",
-  "que": "Deja fuera de git `.venv/`, `.garmin_tokens`, `data/`, los logs, `dashboard.html`, `.claude/settings.local.json`, `.env` y lo de la APK que lleva datos o se regenera (`apk/www/index.html`, `node_modules`, `platforms`, `dist`). También `datos.json` y los compilados de `android/`.",
+  "que": "Deja fuera de git `.venv/`, `.garmin_tokens`, `data/`, los logs, `dashboard.html`, `.claude/settings.local.json`, `.env` y lo de la APK que lleva datos o se regenera (`apk/www/index.html`, `node_modules`, `platforms`, `dist`). También `datos.json` y los compilados de `android/`. Y lo de `connectiq/` que lleva datos o es privado: `resources/jsonData/`, `bin/`, `*.prg`, `*.iq`, `*.der` y `*.pem` (spec 0059).",
   "cuando": "—"
  },
  "ARQUITECTURA.md": {
@@ -533,5 +533,75 @@
   "grupo": "Configuración",
   "que": "Deja `ui/vendor/` sin cambiar los finales de línea, para que la huella de Swagger UI siga valiendo.",
   "cuando": "—"
+ },
+ "connectiq/README.md": {
+  "grupo": "Reloj",
+  "que": "Qué enseña la app del reloj, requisitos (Java, SDK de Connect IQ, clave fuera del repositorio), cómo compilar e instalar por USB (spec 0059).",
+  "cuando": "Al preparar o instalar el reloj"
+ },
+ "connectiq/compilar.ps1": {
+  "grupo": "Reloj",
+  "que": "Compila la app del reloj «Plan» con `monkeyc` para `fr255` (o `-Producto fr255m`) y deja `connectiq/bin/Plan.prg`; con `-Probar` abre el simulador. Busca el SDK en `current-sdk.cfg` y la clave en `%USERPROFILE%\\.connectiq\\`. Sale con 3 si falta SDK, Java, clave o datos. Solo a mano.",
+  "cuando": "Cuando el usuario lo pide"
+ },
+ "connectiq/manifest.xml": {
+  "grupo": "Reloj",
+  "que": "Manifiesto de Connect IQ: watch-app con vista rápida, productos `fr255` y `fr255m`, sin permisos, en español.",
+  "cuando": "Al compilar el reloj"
+ },
+ "connectiq/monkey.jungle": {
+  "grupo": "Reloj",
+  "que": "Proyecto para `monkeyc`: manifiesto, `source/` y `resources/`.",
+  "cuando": "Al compilar el reloj"
+ },
+ "connectiq/resources/datos.xml": {
+  "grupo": "Reloj",
+  "que": "Declara los JSON de `jsonData/` (`Hoy` con alcance de vista rápida, `Reloj` y `Sem0`…`Sem4`). Los JSON los escribe `datos_reloj()` y no están en git.",
+  "cuando": "Al compilar el reloj"
+ },
+ "connectiq/resources/drawables/drawables.xml": {
+  "grupo": "Reloj",
+  "que": "Icono del lanzador.",
+  "cuando": "Al compilar el reloj"
+ },
+ "connectiq/resources/drawables/icono.png": {
+  "grupo": "Reloj",
+  "que": "Icono de 40 × 40 de la app del reloj.",
+  "cuando": "Al compilar el reloj"
+ },
+ "connectiq/resources/strings/strings.xml": {
+  "grupo": "Reloj",
+  "que": "Nombre de la app («Plan»), también en la vista rápida.",
+  "cuando": "Al compilar el reloj"
+ },
+ "connectiq/source/App.mc": {
+  "grupo": "Reloj",
+  "que": "Entrada de la app del reloj: menú principal y vista rápida.",
+  "cuando": "En el reloj"
+ },
+ "connectiq/source/Datos.mc": {
+  "grupo": "Reloj",
+  "que": "Lee `reloj.json` y la semana que toca (`sem0`…`sem4`); busca un día por su fecha.",
+  "cuando": "En el reloj"
+ },
+ "connectiq/source/Fechas.mc": {
+  "grupo": "Reloj",
+  "que": "Fechas AAAA-MM-DD con la hora local del reloj; también en la vista rápida.",
+  "cuando": "En el reloj"
+ },
+ "connectiq/source/Pantallas.mc": {
+  "grupo": "Reloj",
+  "que": "Menús y contenido de Hoy, Resumen, Semana, Carreras y Forma; delegados de los menús.",
+  "cuando": "En el reloj"
+ },
+ "connectiq/source/VistaRapida.mc": {
+  "grupo": "Reloj",
+  "que": "Vista rápida (glance): la sesión de hoy desde `hoy.json`.",
+  "cuando": "En el reloj"
+ },
+ "connectiq/source/VistaTexto.mc": {
+  "grupo": "Reloj",
+  "que": "Pantalla de texto con desplazamiento para la pantalla redonda.",
+  "cuando": "En el reloj"
  }
 }

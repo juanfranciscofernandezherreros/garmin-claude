@@ -284,7 +284,7 @@
   {
    "seccion": "nu",
    "funcion": "renderNu",
-   "titulo": "Esta semana",
+   "titulo": "Calendario de comidas",
    "estado": "hecha",
    "kotlin": "NutricionPantalla.kt"
   },

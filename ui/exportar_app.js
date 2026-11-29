@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const VERSION = 11; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
+const VERSION = 12; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
 const [entrada, salida] = process.argv.slice(2);
 if (!entrada || !salida) { console.error("Uso: node ui/exportar_app.js <entrada.json> <salida.json>"); process.exit(2); }
 
@@ -21,7 +21,7 @@ const planJs = FICHEROS.map(f => fs.readFileSync(path.join(__dirname, f), "utf8"
 const L = vm.runInNewContext(
   planJs + "\n;({sesionHecha,textoHecha,T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,sincronizacionDatos,volBarras,umbralDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
   "filtrarActividades,tiposPeriodo,totalesActividades,volumenSemanalAct,porTipoAct,calendarioAct,opacidadCal,ordenarActividades,kpisActividad,ritmoDetalle," +
-  "macro,wkTag,PH,kmAKm,FASES_PLAN,OBJETIVO_PLAN,semanaActualPlan,cumplimientoDatos,carrerasPorDia,agendaDatos,agendaSemana,diaLargo,diaCorto,lineaActividad,saludDia,nutricionVista,comidaDeHoy})",
+  "macro,wkTag,PH,kmAKm,FASES_PLAN,OBJETIVO_PLAN,semanaActualPlan,cumplimientoDatos,carrerasPorDia,agendaDatos,agendaSemana,diaLargo,diaCorto,lineaActividad,saludDia,nutricionVista,comidaDeHoy,calendarioNutricion})",
   { PL: E.PL, D: E.D }, { filename: FICHEROS.join("+") });
 
 const PL = E.PL;
@@ -142,6 +142,8 @@ const datos = {
   agendaDias,
   nutricion: L.nutricionVista(E.hoy),
   comidaHoy: L.comidaDeHoy(E.hoy, M),
+  // todos los días de una vez: sin «hoy», porque la app se puede abrir otro día (spec 0054)
+  calendarioComidas: L.calendarioNutricion(E.hoy, M, null),
   planPestana,
   semanas: PL.weeks.map(w => ({ n: w.n, lunes: w.lunes, fase: w.fase, km: w.km, larga: w.larga, clave: w.clave, cuestas: w.cuestas, carrera: w.carrera })),
   carreras: PL.races.map(r => ({ fecha: r.fecha, nombre: r.nombre, distancia: r.distancia, provisional: !!r.provisional })),

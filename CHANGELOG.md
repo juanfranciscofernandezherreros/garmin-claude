@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-29 — Calendario de comidas en Nutrición (spec 0054)
+- **Qué:** calendario por meses con el tipo de cada día; al pulsar un día se ve su comida. Sustituye a «Hoy» y «Esta semana» de Nutrición. Igual en la app nativa (`datos.json`, formato 12). Además, la tabla de «Gasto y pérdida prevista» ya no provoca scroll horizontal en el móvil.
+- **Por qué:** no se podía ver la comida de otro día. El scroll horizontal ya existía.
+- **Ficheros:** `ui/nutricion.js`, `build_dashboard.py`, `ui/exportar_app.js`, `Datos.kt`, `NutricionPantalla.kt`, `paridad.json` y documentación.
+- **Verificación:** 12 pruebas del calendario; navegador con ratón y teclado, 375 px y oscuro, y las 8 pestañas sin scroll horizontal; `dashboard`, `navegador`, `android` y `apk` en OK; la app nativa compila (no instalada ni vista en un móvil).
+- **Commit:** pendiente.
+
 ## 2026-11-29 — Hoy enseña qué comer (spec 0053)
 - **Qué:** tarjeta «Qué comer hoy» con el menú de ejemplo del tipo de día, calorías y macronutrientes y enlace a Nutrición; menú nuevo para el día medio y títulos de los menús sin día de la semana. Igual en la app nativa (`datos.json`, formato 11).
 - **Por qué:** para saber qué comer había que ir a Nutrición, y no había menú para el día medio.

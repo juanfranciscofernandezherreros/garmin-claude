@@ -22,7 +22,7 @@ from pathlib import Path
 
 import build_dashboard
 from datos_dashboard import ErrorDatos, construir
-from plan_bd import PlanError, conectar
+from plan_bd import PlanError, conectar, usuario_actual
 
 ROOT = Path(__file__).parent
 PUERTO = 5182
@@ -75,11 +75,13 @@ TABLAS = ("plan", "actividades", "diario", "pesos", "metricas")
 
 def huella():
     """Algo que cambia cuando cambia cualquier dato del dashboard: filas y última modificación de cada tabla, y el día."""
-    partes = ", ".join(f"(SELECT count(*)::text || '/' || coalesce(max(actualizado)::text, '') FROM garmin.{t})" for t in TABLAS)
-    partes += ", (SELECT max(fecha)::text FROM garmin.cargas)"
+    partes = ", ".join(f"(SELECT count(*)::text || '/' || coalesce(max(actualizado)::text, '') FROM garmin.{t} WHERE user_id = :u)"
+                       for t in TABLAS)
+    partes += ", (SELECT max(fecha)::text FROM garmin.cargas WHERE user_id = :u)"
     con = conectar()
     try:
-        return (date.today().isoformat(), *con.run(f"SELECT {partes}")[0])
+        usuario = usuario_actual(con)
+        return (date.today().isoformat(), usuario, *con.run(f"SELECT {partes}", u=usuario)[0])
     finally:
         con.close()
 
@@ -134,16 +136,18 @@ def operar(metodo, nota_id, datos):
         parametros = {"t": _texto(datos), "i": nota_id}
     con = conectar()
     try:
+        usuario = usuario_actual(con)
         if metodo == "GET":
-            return [_nota(f) for f in con.run(f"SELECT {CAMPOS} FROM garmin.notas ORDER BY fecha DESC, id")]
+            return [_nota(f) for f in con.run(f"SELECT {CAMPOS} FROM garmin.notas WHERE user_id = :u ORDER BY fecha DESC, id",
+                                              u=usuario)]
         if metodo == "POST":
-            filas = con.run("INSERT INTO garmin.notas (fecha, texto) VALUES (CAST(:f AS DATE), :t) "
-                            f"RETURNING {CAMPOS}", **parametros)
+            filas = con.run("INSERT INTO garmin.notas (user_id, fecha, texto) VALUES (:u, CAST(:f AS DATE), :t) "
+                            f"RETURNING {CAMPOS}", u=usuario, **parametros)
         elif metodo == "PATCH":
-            filas = con.run("UPDATE garmin.notas SET texto = :t, modificada = now() WHERE id = :i "
-                            f"RETURNING {CAMPOS}", **parametros)
+            filas = con.run("UPDATE garmin.notas SET texto = :t, modificada = now() WHERE user_id = :u AND id = :i "
+                            f"RETURNING {CAMPOS}", u=usuario, **parametros)
         else:
-            filas = con.run(f"DELETE FROM garmin.notas WHERE id = :i RETURNING {CAMPOS}", i=nota_id)
+            filas = con.run(f"DELETE FROM garmin.notas WHERE user_id = :u AND id = :i RETURNING {CAMPOS}", u=usuario, i=nota_id)
         if not filas:
             raise Mala(404, "Esa nota ya no existe.")
         return [_nota(f) for f in filas]

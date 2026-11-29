@@ -119,7 +119,8 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `build_dashboard.py` | Plantilla y generación (spec 0049): `pagina(datos)` devuelve el HTML completo; al ejecutarlo escribe `dashboard.html`, `apk/www/index.html` y los datos de la app nativa, y lanza las comprobaciones. Los datos salen de `datos_dashboard.py`. |
 | `datos_dashboard.py` | `construir()`: lee Supabase (`datos_bd.leer_todo()` y `plan_bd.leer()`), valida el plan, construye `rows`, `DET` y `PL`, llama a `coach.py` y devuelve `{D, X, PL, leido}`. Los errores se lanzan como `ErrorDatos`. |
 | `plan_bd.py` | **El plan de entrenamiento** en Supabase (spec 0040, ver §6): `leer()` (sin copia local: necesita conexión), `poner()` y `borrar()` (validan el plan entero antes de escribir) y la forma del plan (`SECCIONES`, `TEXTOS`). CLI: `ver`, `poner`, `borrar`. |
-| `db/esquema_supabase.sql` | Esquema `garmin` de Supabase: copia de las tablas de Garmin, `plan`, `plan_historial` y su disparador. RLS sin políticas. |
+| `db/esquema_supabase.sql` | Esquema `garmin` de Supabase para una instalación nueva: usuarios y roles, tablas de Garmin, `plan`, `plan_historial` y su disparador. RLS sin políticas. |
+| `db/0057_usuarios.sql`, `db/0057_deshacer.sql` | Migración de la spec 0057 (usuarios, roles y `user_id`) sobre una base anterior, y vuelta atrás (solo con un usuario). Se aplican una vez, dentro de una transacción. |
 | `coach.py` | Motor del **Resumen**: calcula veredicto, mensajes, KPI, volumen semanal y acciones. Devuelve solo datos ya redactados. |
 | `dashboard.html` | Resultado. Ignorado por git (`.gitignore`). |
 | `ui/mobile.css` | Estilos para móvil. Se incrusta en el HTML. |
@@ -207,6 +208,8 @@ Flujo: `build_dashboard.py` → `exportar_app.js` (Node) → `datos.json` → `g
 ## 3. Datos (Supabase, esquema `garmin`)
 
 Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado en todas las tablas, sin políticas y sin permisos para la clave pública; el esquema no está expuesto en la API. Definición en `db/esquema_supabase.sql`.
+
+**De quién es cada dato (spec 0057).** `users` (`id`, `username`), `roles` (`id`, `name`: `ROLE_USER` y `ROLE_RUNNER`) y `users_roles` (qué roles tiene cada usuario). Las ocho tablas de abajo tienen `user_id`, obligatorio y sin valor por defecto, y las claves de `diario`, `pesos`, `metricas` y `plan` empiezan por él. Todavía no hay inicio de sesión: `usuario_actual()` de `plan_bd.py` dice quién es (`GARMIN_USUARIO` del entorno o de `.env`; si no está, el único usuario que haya; con varios, se para) y `plan_bd.py`, `datos_bd.py` y `notas_local.py` filtran todas sus lecturas y escrituras por él. Una escritura nueva en estas tablas tiene que llevar `user_id`. Los roles se guardan, pero **nada los comprueba**. `python datos_bd.py usuario` los muestra.
 
 | Tabla | Una fila por | Contenido |
 |---|---|---|

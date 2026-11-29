@@ -225,8 +225,9 @@ def _claves_de_textos(codigo, prefijo="TS"):
     return set(re.findall(r"(?<![\w$])" + prefijo + r"\.(\w+)", _texto_codigo(codigo)))
 
 
-HUECOS = {"km", "rutina", "lite", "rectas", "m", "porque", "clase", "cuestas", "label",  # que rellena steps() (spec 0019)
-          "manana", "miercoles", "jueves", "sabado"}  # sesión real de otro día (spec 0056)
+# Los que rellena steps() (spec 0019); manana, miercoles, jueves y sabado son la sesión real de otro día (spec 0056).
+# En una sola línea: docs/generar.py la lee de aquí
+HUECOS = {"km", "rutina", "lite", "rectas", "m", "porque", "clase", "cuestas", "label", "manana", "miercoles", "jueves", "sabado"}
 
 
 def _textos(tx, codigo, errores):

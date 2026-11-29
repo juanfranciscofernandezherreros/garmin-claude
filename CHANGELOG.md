@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-29 — Los datos pertenecen a un usuario con roles (spec 0057)
+- **Qué:** tablas de usuarios, roles y la relación entre ambos; un usuario con `ROLE_USER` y `ROLE_RUNNER`; todo lo guardado es suyo, y el programa lee y escribe solo lo del usuario activo. Sin inicio de sesión; los roles no dan ni quitan permisos.
+- **Por qué:** base para un futuro inicio de sesión.
+- **Ficheros:** `db/0057_usuarios.sql`, `db/0057_deshacer.sql`, `db/esquema_supabase.sql`, `plan_bd.py`, `datos_bd.py`, `notas_local.py`, `.env.example`, regla `privacidad.md` y documentación.
+- **Verificación:** ensayo de la migración y de la vuelta atrás sin guardar; aplicada con las mismas filas y el mismo contenido en las ocho tablas; prueba con un segundo usuario deshecha; instalación nueva igual que la base migrada; sincronización, nota de prueba creada, cambiada y borrada, `plan`, `dashboard` y `navegador` en OK.
+- **Commit:** pendiente.
+
 ## 2026-11-29 — El plan sin contradicciones (spec 0056)
 - **Qué:** ritmos de las carreras coherentes con 2:10; kilómetros reales de dos miércoles de abril y un rodaje opcional que ya no cuenta como día duro; textos y fases corregidos; las frases que anuncian otro día toman la sesión real; el Resumen solo habla de lo que queda.
 - **Por qué:** una revisión de las 22 semanas encontró textos que contradecían el calendario y ritmos incompatibles entre sí.

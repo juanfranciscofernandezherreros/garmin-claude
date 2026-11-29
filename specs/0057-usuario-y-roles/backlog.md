@@ -24,8 +24,8 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 
 Obligatoria antes de cerrar la spec.
 
-- **Fecha:** —
-- **Resultado:** —
+- **Fecha:** 2026-11-29
+- **Resultado:** B1–B4 siguen `pendiente`. La spec no resolvía ítems de otras specs.
 
 ## Reglas
 

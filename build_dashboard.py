@@ -387,10 +387,25 @@ function predCard(){
  return `<div class="card c6" style="border-top:3px solid #6366f1"><h2>Predicción de carrera · Garmin</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Distancia</th><th>Tiempo</th><th>Ritmo</th><th>vs 3 meses</th><th>vs 1 año</th></tr></thead><tbody>`+
   Pd.filas.map(F=>`<tr><td><b>${F.nombre}</b></td><td><b>${F.t?fT(F.t):'–'}</b></td><td>${F.t?fP(F.metros/F.t)+' /km':'–'}</td><td>${ch(F.tresMeses)}</td><td>${ch(F.unAnyo)}</td></tr>`).join('')+
   `</tbody></table></div><div class="sm" style="margin-top:8px">Actualizada el ${fD(Pd.fecha+' 00:00')}. Objetivo del plan para la media: 2:10, que se revisa tras Alcobendas y el test VAM. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.</div><div class="sm" style="margin-top:8px">Evolución de la predicción de la media:</div><div id="pr" style="margin-top:8px"></div></div>`}
+// Zapatillas, estado de entrenamiento y equilibrio de carga (spec 0055). Cálculos en ui/forma.js
+function garminCards(){
+ const hoy=iso(new Date()),esc=t=>String(t).replace(/</g,'&lt;');
+ const dia=f=>f===hoy?'<div class="sm">Dato de hoy</div>':`<div class="sm" style="color:var(--warn)">⚠️ Dato del ${fD(f+' 00:00')}: no es de hoy</div>`;
+ const vacia='<div class="sm">Todavía no hay datos de Garmin. Aparecerán tras sincronizar.</div>';
+ const Z=zapatillasDatos(),E=estadoDatos(),Q=equilibrioDatos();
+ const z=`<div class="card c4"><h2>Zapatillas</h2>`+(!Z?vacia:Z.pares.map(p=>`<div style="margin-bottom:10px"><b>${esc(p.nombre)}</b><div style="font-size:26px;font-weight:700">${fN(p.km,1)} <span class="sm">km${p.limite_km?' de '+p.limite_km:''}</span></div>`+
+   (p.pct==null?'':`<div class="bar" role="img" aria-label="${p.pct} % del límite"><i style="width:${p.pct}%;background:var(--${p.estado})"></i></div>`)+
+   (p.actividades!=null?`<div class="sm">${p.actividades} actividades</div>`:'')+(p.aviso?`<div class="sm" style="color:var(--${p.estado});font-weight:600">⚠️ ${p.aviso}</div>`:'')+`</div>`).join('')+dia(Z.fecha))+`</div>`;
+ const e=`<div class="card c4"><h2>Estado de entrenamiento</h2>`+(!E?vacia:`<div style="font-size:26px;font-weight:700">${esc(E.titulo)}</div>${dia(E.fecha)}<div class="kp" style="margin-bottom:0">${E.filas.map(([b,t])=>`<div><b>${esc(b)}</b><span>${t}</span></div>`).join('')}</div><div class="sm" style="margin-top:6px">Valoración de Garmin; puede no coincidir con la del Resumen.</div>`)+`</div>`;
+ const q=`<div class="card c4"><h2>Equilibrio de carga <small style="text-transform:none;letter-spacing:0">· 4 semanas</small></h2>`+(!Q?vacia:(Q.titulo?`<div style="font-size:18px;font-weight:700">${esc(Q.titulo)}</div>`:'')+dia(Q.fecha)+
+   Q.filas.map(f=>`<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${f.nombre}</b><span>${f.valor??'–'}</span></div>`+
+    `<div style="position:relative;height:10px;border-radius:5px;background:var(--bd);overflow:hidden;margin:4px 0" role="img" aria-label="${f.nombre}: ${f.valor??'sin dato'}${f.situacion?', '+f.situacion+' del objetivo':''}"><i style="position:absolute;left:0;top:0;bottom:0;width:${f.pct}%;background:var(--${f.estado})"></i><i style="position:absolute;top:0;bottom:0;left:${f.desde}%;width:${f.ancho}%;border:2px solid var(--tx);border-radius:3px;opacity:.6"></i></div>`+
+    `<div class="sm">${f.situacion?`${f.situacion[0].toUpperCase()+f.situacion.slice(1)} · objetivo ${f.min}–${f.max}`:'Sin objetivo'}</div></div>`).join(''))+`</div>`;
+ return `<div class="grid">${z}${e}${q}</div>`}
 function renderRd(){
  // Cálculos en ui/forma.js (spec 0034): récords, marcas y series de carrera, los mismos que recibe la app nativa
  const MK=marcasDatos(),{longest,best,me,mc,mv}=MK;
- let h=ltCard()+'<div class="grid">'+vo2Card()+predCard()+
+ let h=garminCards()+ltCard()+'<div class="grid">'+vo2Card()+predCard()+
   `<div class="card c4"><h2>Ritmo en carrera <small style="text-transform:none;letter-spacing:0">· media móvil 5</small></h2><div id="g4"></div></div>`+
   `<div class="card c4"><h2>FC media en carrera</h2><div id="g5"></div></div>`+
   `<div class="card c4"><h2>Eficiencia <small style="text-transform:none;letter-spacing:0">· metros por latido</small></h2><div id="g6"></div><div class="sm">Más metros por latido = vas más rápido con el mismo pulso.</div></div>`+
@@ -462,7 +477,8 @@ function openAct(id){
  const r=D.find(x=>x.activityId==id),d=X[id]||{},run=RUN(r.type),t=ti(r.type);
  // qué datos se enseñan: kpisActividad() de ui/actividad.js (spec 0034)
  const KF={dist:v=>[fN((v/1000),2)+' km','Distancia'],tiempo:v=>[fT(v),'Tiempo'],ritmo:v=>[fP(v)+' /km','Ritmo medio'],fc:v=>[Math.round(v[0])+' / '+Math.round(v[1]),'FC media / máx'],kcal:v=>[Math.round(v),'Kcal'],
-  desnivel:v=>[Math.round(v)+' m','Desnivel +'],efecto:v=>[fN(v,1),'Efecto aeróbico'],carga:v=>[Math.round(v),'Carga'],vo2:v=>[v,'VO2 max']};
+  desnivel:v=>[Math.round(v)+' m','Desnivel +'],efecto:v=>[fN(v,1),'Efecto aeróbico'],carga:v=>[Math.round(v),'Carga'],vo2:v=>[v,'VO2 max'],
+  zancada:v=>[fN(v/100,2)+' m','Longitud de zancada'],contacto:v=>[Math.round(v)+' ms','Contacto con el suelo'],oscilacion:v=>[fN(v,1)+' cm','Oscilación vertical'],relacion:v=>[fN(v,1)+' %','Relación vertical']};
  const kp=kpisActividad(r).map(([k,v])=>KF[k](v));
  let h=`<button class="back" onclick="closeAct()">← Volver</button><div style="display:flex;gap:12px;align-items:center;margin:14px 0 2px"><div class="ic" style="background:${t[2]}22">${t[1]}</div><div><h1 style="font-size:20px">${r.activityName||t[0]}</h1><div style="color:var(--mut)">${fD(r.startTimeLocal)} · ${r.startTimeLocal.slice(11,16)} · ${t[0]}${r.locationName?' · '+r.locationName:''}${d.wx?` · ${d.wx[0]}°C, ${d.wx[1]}% hum., viento ${d.wx[2]}`:''}</div></div></div>`;
  h+=`<div class="kp">${kp.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;

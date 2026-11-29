@@ -213,7 +213,7 @@ Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en colum
 | `actividades` | actividad | `id`, `inicio`, `tipo`, `nombre`, distancia, duración, FC media, calorías, la respuesta de Garmin (`datos`, con `activityType.typeKey`) y `detalle` (`splits`, `hr_zones`, `exercise_sets`, `series`, `weather`). |
 | `diario` | fecha y tipo | `stats` (pasos, calorías, estrés, Body Battery, FC en reposo), `sleep` (`dailySleepDTO`), `hrv` (`hrvSummary`) y `heart_rate`, `stress`, `body_battery`, `spo2`, `respiration`, `steps`, `training_readiness` (aún no se usan en el dashboard). |
 | `pesos` | fecha y origen | `garmin` o `manual`; el manual manda sobre Garmin el mismo día. |
-| `metricas` | nombre | `perfil` (peso en gramos, umbral de FC), `dispositivos`, `composicion`, `lactato` (`speed` en décimas de m/s, `heart_rate`, `power`), `vo2max` y `predicciones`. |
+| `metricas` | nombre | `perfil` (peso en gramos, umbral de FC), `dispositivos`, `composicion`, `lactato` (`speed` en décimas de m/s, `heart_rate`, `power`), `vo2max`, `predicciones`, `material`, `estado_entrenamiento` y `equilibrio_carga` (spec 0055). |
 | `cargas` | sincronización | Cuántos registros se guardaron, cuánto tardó y cuándo (`fecha`). La última sale en Hoy (spec 0052); `huella()` de `notas_local.py` también la mira. |
 | `plan` y `plan_historial` | entrada del plan | Ver §6. |
 | `notas` | nota | Las de la pestaña Notas (spec 0042): `fecha` y `texto`. Las lee y escribe `notas_local.py`. |
@@ -253,6 +253,16 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 ### Nutrición: calendario de comidas (spec 0054)
 
 `calendarioNutricion()` de `ui/nutricion.js` da los meses del plan de lunes a domingo, el detalle de cada día (`comidaDelDia()`, la misma de Hoy), la leyenda y el día elegido al abrir (hoy; si no está en el plan, el siguiente o el último). Lo pinta `pintarCalNu()`; el día y el mes elegidos están en `st.nd` y `st.nm`. Sustituye a las tarjetas «Hoy» y «Esta semana» de Nutrición. En la app nativa llega como `calendarioComidas` (`datos.json`, formato 12), sin textos que digan «hoy».
+
+---
+
+### Zapatillas, estado de entrenamiento y técnica (spec 0055)
+
+- **Sincronización:** `guardar_material_y_estado()` de `garmin_sync.py`, solo con consultas de lectura. `material()` guarda las zapatillas en uso (nombre, km, actividades y límite de Garmin); `entrenamiento()` busca el estado y el equilibrio de carga de hoy y, si faltan, de los 7 días anteriores, con el reloj principal. No se guarda ningún identificador. Lo que falla o llega vacío no sustituye a lo guardado.
+- **Dashboard:** `PL.material`, `PL.estado` y `PL.equilibrio`. `zapatillasDatos()`, `estadoDatos()` y `equilibrioDatos()` de `ui/forma.js` calculan y traducen; `garminCards()` pinta las tres tarjetas al principio de Forma, cada una con su fecha. Aviso de zapatillas desde el 80 % del límite y otro al 100 %.
+- **Traducciones:** un código que no esté en las tablas sale como «Sin traducción (código)». Solo `PRODUCTIVE`, `BALANCED` y `OPTIMAL` se han visto en respuestas reales; el resto de las tablas son los nombres habituales de Garmin, sin verificar. La tendencia de forma llega como número sin documentar y no se interpreta.
+- **Técnica de carrera:** `avgStrideLength` (cm), `avgGroundContactTime` (ms), `avgVerticalOscillation` (cm) y `avgVerticalRatio` (%) de cada actividad, en la ficha (`kpisActividad()`).
+- En la app nativa llegan en `forma` (`datos.json`, formato 13).
 
 ---
 

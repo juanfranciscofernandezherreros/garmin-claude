@@ -31,7 +31,9 @@ function buscarActividades(L,q,nombreTipo){q=q.toLowerCase();return q?L.filter(r
 // Datos de la cabecera del detalle, en orden y solo los que se enseñan: [clave, valor]
 function kpisActividad(r){const run=RUN(r.type);
  return [['dist',r.distance>0,r.distance],['tiempo',true,r.duration],['ritmo',run,r.averageSpeed],['fc',!!r.averageHR,[r.averageHR,r.maxHR]],['kcal',!!Math.round(r.calories||0),r.calories],
-  ['desnivel',r.elevationGain>0,r.elevationGain],['efecto',!!r.aerobicTrainingEffect,r.aerobicTrainingEffect],['carga',!!Math.round(r.activityTrainingLoad||0),r.activityTrainingLoad],['vo2',!!r.vO2MaxValue,r.vO2MaxValue]]
+  ['desnivel',r.elevationGain>0,r.elevationGain],['efecto',!!r.aerobicTrainingEffect,r.aerobicTrainingEffect],['carga',!!Math.round(r.activityTrainingLoad||0),r.activityTrainingLoad],['vo2',!!r.vO2MaxValue,r.vO2MaxValue],
+  // técnica de carrera (spec 0055): cm, ms, cm y %
+  ['zancada',r.avgStrideLength>0,r.avgStrideLength],['contacto',r.avgGroundContactTime>0,r.avgGroundContactTime],['oscilacion',r.avgVerticalOscillation>0,r.avgVerticalOscillation],['relacion',r.avgVerticalRatio>0,r.avgVerticalRatio]]
   .filter(x=>x[1]).map(x=>[x[0],x[2]])}
 // Serie de ritmo del detalle: sin los puntos de casi parado (< 0,8 m/s)
 function ritmoDetalle(sp){return sp.map(v=>v>0.8?v:null)}

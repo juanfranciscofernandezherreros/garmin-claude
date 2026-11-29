@@ -18,7 +18,8 @@ log = logging.getLogger("bd")
 
 DIARIOS = ("stats", "sleep", "hrv", "heart_rate", "stress", "body_battery",
            "spo2", "respiration", "steps", "training_readiness")
-METRICAS = ("lactato", "vo2max", "predicciones", "perfil", "dispositivos", "composicion")
+METRICAS = ("lactato", "vo2max", "predicciones", "perfil", "dispositivos", "composicion",
+            "material", "estado_entrenamiento", "equilibrio_carga")
 
 
 def _j(valor):

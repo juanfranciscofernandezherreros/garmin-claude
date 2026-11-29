@@ -7,7 +7,7 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 /** Versión del formato de assets/datos.json que entiende esta app. Debe coincidir con VERSION de ui/exportar_app.js. */
-const val VERSION_DATOS = 12
+const val VERSION_DATOS = 13
 
 @Serializable
 data class Datos(
@@ -161,8 +161,29 @@ data class Pasos(val fecha: String, val textoKcal: String, val enCurso: String? 
 
 // ---- Forma (spec 0034): lo calcula ui/forma.js, igual que en el dashboard
 
+// ---- Zapatillas, estado y equilibrio de Garmin (spec 0055): ui/forma.js
+
+@Serializable
+data class Zapatillas(val fecha: String, val pares: List<ParZapatillas> = emptyList())
+
+@Serializable
+data class ParZapatillas(val nombre: String, val km: Double, val actividades: Int? = null, val limite_km: Double? = null,
+                         val pct: Double? = null, val estado: String = "neutral", val aviso: String? = null)
+
+@Serializable
+data class EstadoEntreno(val fecha: String, val titulo: String, val filas: List<List<String>> = emptyList())
+
+@Serializable
+data class EquilibrioCarga(val fecha: String, val titulo: String? = null, val filas: List<FilaCarga> = emptyList())
+
+@Serializable
+data class FilaCarga(val nombre: String, val valor: Double? = null, val min: Double? = null, val max: Double? = null,
+                     val pct: Double = 0.0, val desde: Double = 0.0, val ancho: Double = 0.0,
+                     val situacion: String? = null, val estado: String = "neutral")
+
 @Serializable
 data class Forma(
+    val zapatillas: Zapatillas? = null, val estado: EstadoEntreno? = null, val equilibrio: EquilibrioCarga? = null,
     val umbral: Umbral? = null, val vo2: Vo2? = null, val pred: Pred? = null, val series: SeriesCarrera? = null,
     val marcas: List<Marca> = emptyList(), val records: Records = Records(),
     val salud30: List<Salud30> = emptyList(), val pasos30: List<Pasos30> = emptyList(),

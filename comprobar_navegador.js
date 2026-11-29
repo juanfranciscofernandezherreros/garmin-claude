@@ -19,7 +19,9 @@ const EN_PAGINA = async (ancho, oscuro) => {
   const contexto = (t, m) => t.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).replace(/\s+/g, ' ').trim();
   // Luminancia aproximada (0 negro, 1 blanco) de un color rgb()/rgba() calculado
   const lum = (c) => { const v = (c.match(/[\d.]+/g) || [255, 255, 255]).map(Number); return (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255; };
-  const out = {pestanas: [], ficha: null, tema: null};
+  // Spec 0058: «Sincronizar con Garmin» solo existe con el programa local; en el fichero suelto no debe verse
+  const sb = document.getElementById('sincro');
+  const out = {pestanas: [], ficha: null, tema: null, sincro: !!sb && sb.offsetParent !== null && !sb.hidden};
   if (oscuro) {  // spec 0020: tema oscuro
     document.documentElement.setAttribute('data-theme', 'dark'); await espera(60);
     const cs = getComputedStyle(document.body);
@@ -114,6 +116,7 @@ async function principal() {
     }
     if (res.tema && !(res.tema.fondo < 0.3 && res.tema.texto > 0.6))
       errores.push(`[${nombre}] el tema oscuro no se aplica: fondo ${res.tema.fondo.toFixed(2)}, texto ${res.tema.texto.toFixed(2)} (se espera fondo < 0,3 y texto > 0,6)`);
+    if (res.sincro) errores.push(`[${nombre}] el botón «Sincronizar con Garmin» se ve fuera del programa local`);
     if (!res.ficha) avisos.push(`[${nombre}] no se ha podido abrir ninguna ficha del calendario`);
     else {
       if (!res.ficha.abierta) errores.push(`[${nombre}] la ficha del ${res.ficha.dia} no se abre`);

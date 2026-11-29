@@ -3,14 +3,15 @@
  "info": {
   "title": "API local del dashboard",
   "version": "1.0.0",
-  "summary": "Lo que sirve notas_local.py en el ordenador (specs 0042, 0049 y 0050).",
-  "description": "Programa local que sirve el dashboard al día desde Supabase y guarda las notas en `garmin.notas`. Solo escucha en `127.0.0.1`. Rechaza con 403 las peticiones con otro `Host` o con un `Origin` ajeno. Las rutas `/api/datos` y `/api/notas` exigen además la cabecera `X-Notas: 1`, que impide que otra web abierta en el navegador las use.\n\n**Cuidado:** las operaciones de notas trabajan sobre las notas reales. Para probar, crea una nota y bórrala después.",
+  "summary": "Lo que sirve notas_local.py en el ordenador (specs 0042, 0049, 0050 y 0058).",
+  "description": "Programa local que sirve el dashboard al día desde Supabase y guarda las notas en `garmin.notas`. Solo escucha en `127.0.0.1`. Rechaza con 403 las peticiones con otro `Host` o con un `Origin` ajeno. Las rutas `/api/datos`, `/api/notas` y `/api/sincronizar` exigen además la cabecera `X-Notas: 1`, que impide que otra web abierta en el navegador las use.\n\n**Cuidado:** las operaciones de notas trabajan sobre las notas reales. Para probar, crea una nota y bórrala después.",
   "license": {"name": "Uso personal"}
  },
  "servers": [{"url": "http://127.0.0.1:5182", "description": "Programa local (Abrir dashboard.bat)"}],
  "tags": [
   {"name": "Dashboard", "description": "La página y sus datos, leídos de Supabase."},
   {"name": "Notas", "description": "Notas de la pestaña Notas (tabla garmin.notas)."},
+  {"name": "Sincronización", "description": "Traer lo último de Garmin a Supabase (spec 0058)."},
   {"name": "Documentación", "description": "Esta descripción y la página Swagger."}
  ],
  "paths": {
@@ -124,6 +125,24 @@
     }
    }
   },
+  "/api/sincronizar": {
+   "post": {
+    "tags": ["Sincronización"],
+    "summary": "Sincronizar con Garmin",
+    "description": "Ejecuta garmin_sync.py y después garmin_details.py, siempre sin argumentos: no borra actividades. Una sola a la vez y como mucho 10 minutos. Devuelve solo el resumen de recuentos. **Cuidado:** escribe en Supabase y llama a la API de Garmin de verdad.",
+    "operationId": "sincronizar",
+    "parameters": [{"$ref": "#/components/parameters/XNotas"}],
+    "responses": {
+     "200": {"description": "Sincronización terminada.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Sincronizacion"}}}},
+     "403": {"$ref": "#/components/responses/Prohibido"},
+     "405": {"$ref": "#/components/responses/NoPermitida"},
+     "409": {"$ref": "#/components/responses/YaSincronizando"},
+     "500": {"$ref": "#/components/responses/Fallo"},
+     "502": {"$ref": "#/components/responses/FalloSync"},
+     "504": {"$ref": "#/components/responses/SyncLarga"}
+    }
+   }
+  },
   "/api/openapi.json": {
    "get": {
     "tags": ["Documentación"],
@@ -210,6 +229,15 @@
      "leido": {"type": "string", "description": "Hora de la lectura de Supabase, dd/mm/aaaa hh:mm.", "example": "15/01/2026 08:30"}
     }
    },
+   "Sincronizacion": {
+    "type": "object",
+    "required": ["ok", "resumen"],
+    "properties": {
+     "ok": {"type": "boolean"},
+     "resumen": {"type": "string", "description": "La línea de resumen de garmin_sync.py: solo recuentos."}
+    },
+    "example": {"ok": true, "resumen": "Sync OK (7 días, desde 2026-01-08): 70 registros diarios, 0 huecos rellenados, 1 actividades nuevas, 0 actualizadas, 0 que ya no están en Garmin"}
+   },
    "Error": {
     "type": "object",
     "required": ["error"],
@@ -224,6 +252,10 @@
    "NoExiste": {"description": "Esa nota ya no existe.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
    "Fallo": {"description": "Error inesperado; solo se indica su tipo.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
    "SinConexion": {"description": "No se puede leer Supabase.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+   "NoPermitida": {"description": "Método no válido para esta ruta.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+   "YaSincronizando": {"description": "Ya hay una sincronización en marcha; no se lanza otra.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+   "FalloSync": {"description": "La sincronización ha fallado: sin sesión de Garmin, sesión caducada (hay que ejecutar garmin_login.py), sin Supabase o Garmin no responde. Mensaje fijo, sin el detalle del error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+   "SyncLarga": {"description": "Ha tardado más de 10 minutos y se ha cortado.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
    "SinDatosHtml": {"description": "No se pueden leer los datos: página de error con el motivo.", "content": {"text/html": {"schema": {"type": "string"}}}}
   }
  }

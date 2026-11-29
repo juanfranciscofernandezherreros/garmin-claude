@@ -1,8 +1,9 @@
 """Sirve el dashboard al día en el ordenador (spec 0049) y guarda las notas en Supabase (garmin.notas, spec 0042).
 
 Uso: python notas_local.py [--abrir] [--puerto N]
-Solo escucha en 127.0.0.1 y solo sirve el dashboard, api/datos, las notas y la documentación de la API
-(api/docs y api/openapi.json, spec 0050): ningún otro fichero del proyecto.
+Solo escucha en 127.0.0.1 y solo sirve el dashboard, api/datos, las notas, la sincronización con Garmin
+(api/sincronizar, spec 0058) y la documentación de la API (api/docs y api/openapi.json, spec 0050):
+ningún otro fichero del proyecto.
 Cada vez que se abre la página, mira si algo ha cambiado en Supabase; si no, usa lo que ya tiene en memoria.
 Con ?fresco=1 vuelve a leerlo todo.
 La conexión sale de .env, como en el resto del programa; el navegador no recibe ninguna credencial.
@@ -11,7 +12,10 @@ import argparse
 import contextlib
 import html as _html
 import io
+import os
+import subprocess
 import threading
+import time
 import json
 import re
 import sys
@@ -40,7 +44,7 @@ FICHEROS_DOCS = {
 # Lo que atiende el programa; comprobar.py docs exige que docs/openapi.json describa exactamente esto
 RUTAS = {
     "/": {"get"}, "/dashboard.html": {"get"}, "/api/datos": {"get"},
-    "/api/notas": {"get", "post"}, "/api/notas/{id}": {"patch", "delete"},
+    "/api/notas": {"get", "post"}, "/api/notas/{id}": {"patch", "delete"}, "/api/sincronizar": {"post"},
     "/api/docs": {"get"}, **{r: {"get"} for r in FICHEROS_DOCS},
 }
 PAGINA_DOCS = """<!doctype html><html lang="es"><head><meta charset="utf-8">
@@ -95,6 +99,60 @@ def datos_actuales(fresco=False):
                 datos = construir()
             _cache.update(huella=h, datos=datos, html=build_dashboard.pagina(datos).encode("utf-8"))
         return _cache["datos"], _cache["html"]
+
+
+# Sincronización con Garmin (spec 0058): siempre estas dos órdenes, sin nada de la petición y sin --borrar-eliminadas
+SCRIPTS_SYNC = ("garmin_sync.py", "garmin_details.py")
+LIMITE_SYNC = 600  # segundos para las dos juntas
+_sync = threading.Lock()
+
+
+def _ejecutar(script, segundos):
+    """Lanza uno de SCRIPTS_SYNC con el mismo Python, sin ventana. Devuelve (código, salida, errores)."""
+    entorno = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    r = subprocess.run([sys.executable, str(ROOT / script)], cwd=ROOT, env=entorno, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=segundos,
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return r.returncode, r.stdout, r.stderr
+
+
+def _motivo(errores):
+    """Mensaje fijo para un fallo: la salida de error no se envía (puede llevar detalles de la conexión)."""
+    e = errores.lower()
+    if "no hay tokens" in e:
+        return "No hay sesión de Garmin: ejecuta garmin_login.py en la terminal y vuelve a intentarlo."
+    if any(x in e for x in ("401", "403", "unauthorized", "authentication", "oauth", "token")):
+        return "La sesión de Garmin ha caducado: ejecuta garmin_login.py en la terminal y vuelve a intentarlo."
+    if "supabase" in e:
+        return "No se puede guardar en Supabase: comprueba la conexión y vuelve a intentarlo."
+    return "Garmin no ha respondido bien. Vuelve a intentarlo en unos minutos."
+
+
+def sincronizar(ejecutar=None):
+    """garmin_sync.py y después garmin_details.py, una sola vez a la vez. Devuelve solo el resumen de recuentos."""
+    ejecutar = ejecutar or _ejecutar  # las comprobaciones cambian _ejecutar por uno falso, sin Garmin
+    if not _sync.acquire(blocking=False):
+        raise Mala(409, "Ya se está sincronizando.")
+    try:
+        inicio, resumen = time.monotonic(), None
+        for script in SCRIPTS_SYNC:
+            quedan = LIMITE_SYNC - (time.monotonic() - inicio)
+            try:
+                if quedan <= 0:
+                    raise subprocess.TimeoutExpired(script, LIMITE_SYNC)
+                codigo, salida, errores = ejecutar(script, quedan)
+            except subprocess.TimeoutExpired:
+                raise Mala(504, "La sincronización ha tardado más de 10 minutos y se ha cortado. Vuelve a intentarlo.") from None
+            if codigo:
+                raise Mala(502, _motivo(errores))
+            if resumen is None:
+                # La línea «Sync OK (...)» solo lleva recuentos: días, actividades y huecos
+                resumen = next((l.strip() for l in salida.splitlines() if l.startswith("Sync OK")), None)
+        with _cerrojo:
+            _cache["huella"] = None  # la siguiente lectura vuelve a Supabase
+        return {"ok": True, "resumen": resumen or "Sincronización terminada."}
+    finally:
+        _sync.release()
 
 
 def pagina_error(mensaje):
@@ -205,6 +263,12 @@ class Manejador(BaseHTTPRequestHandler):
         if metodo == "GET" and ruta in FICHEROS_DOCS:
             fichero, tipo = FICHEROS_DOCS[ruta]
             return self._responder(200, fichero.read_bytes(), tipo)
+        if ruta == "/api/sincronizar":
+            if self.headers.get("X-Notas") != "1":
+                raise Mala(403, "Petición no permitida.")
+            if metodo != "POST":
+                raise Mala(405, "Operación no válida.")
+            return self._responder(200, sincronizar())
         m = re.fullmatch(r"/api/notas(?:/(\d{1,15}))?", ruta)
         if not m:
             raise Mala(404, "No existe.")

@@ -300,6 +300,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <tr><td><code>reglas</code></td><td>Cada <code>.py</code> y <code>.bat</code> del proyecto está en <code>paths:</code> de su regla; ningún patrón coge ficheros de <code>.venv</code>.</td></tr>
 <tr><td><code>entrenamientos</code></td><td>Los scripts de entrenamientos siguen enviando lo mismo (Garmin falso, red bloqueada).</td></tr>
 <tr><td><code>docs</code></td><td>Este documento sigue al día: menciona cada fichero de git, modo, pestaña, skill, regla, sección del plan, hueco y spec cerrada, y no carga nada externo (spec 0023).</td></tr>
+<tr><td><code>servidor</code></td><td>Las defensas de <code>api/sincronizar</code> del programa local, con una sincronización falsa: 403 sin cabecera o desde otro origen, una sola a la vez, aviso de <code>garmin_login.py</code> sin tokens y respuesta sin la salida de error (spec 0058). No llama a Garmin.</td></tr>
 </tbody></table></div>
 <div class="bien">La generación completa tarda unos 8 s: 1,4 s de generar y el resto de comprobar en el navegador las tres vistas.</div>
 </section>

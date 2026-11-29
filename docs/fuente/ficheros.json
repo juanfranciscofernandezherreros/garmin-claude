@@ -251,7 +251,7 @@
  },
  "comprobar.py": {
   "grupo": "Comprobación",
-  "que": "Comprobaciones automáticas, con nueve modos: `plan`, `dashboard`, `navegador`, `specs`, `reglas`, `entrenamientos`, `docs`, `apk` y `android` (ver la sección 9).",
+  "que": "Comprobaciones automáticas, con diez modos: `plan`, `dashboard`, `navegador`, `specs`, `reglas`, `entrenamientos`, `docs`, `apk`, `android` y `servidor` (ver la sección 9).",
   "cuando": "En la generación, al cerrar una spec o a mano"
  },
  "comprobar_navegador.js": {
@@ -476,7 +476,7 @@
  },
  "notas_local.py": {
   "grupo": "Dashboard",
-  "que": "Sirve el dashboard al día en el ordenador (lo vuelve a calcular si algo cambió en Supabase), `api/datos`, las notas y la documentación de la API (`api/docs`); solo `127.0.0.1`.",
+  "que": "Sirve el dashboard al día en el ordenador (lo vuelve a calcular si algo cambió en Supabase), `api/datos`, las notas, la sincronización con Garmin (`api/sincronizar`, spec 0058) y la documentación de la API (`api/docs`); solo `127.0.0.1`.",
   "cuando": "Al abrir el dashboard"
  },
  "Abrir dashboard.bat": {

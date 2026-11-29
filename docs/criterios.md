@@ -421,3 +421,12 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0057 | CA6 | Funcionan sincronización, plan, pesajes, notas y dashboard. | Cumple | Sincronización y generación reales; nota creada, cambiada y borrada; pesajes leídos en real y escritos en la prueba deshecha, igual que el cambio de plan; plan, dashboard y navegador: OK |
 | 0057 | CA7 | Tablas nuevas con RLS, sin políticas ni permisos para la clave pública. | Cumple | Consulta al catálogo |
 | 0057 | CA-cierre | Backlog revisado. | Cumple | B1–B4 pendientes |
+| 0058 | CA1 | El pie servido muestra «Sincronizar con Garmin», sincroniza, enseña el resumen y relee los datos. | Cumple | Prueba real en el programa local: resumen en el pie y página con ?fresco=1 |
+| 0058 | CA2 | api/sincronizar sin X-Notas, con otro Host o con otro Origin responde 403 y no ejecuta nada. | Cumple | comprobar.py servidor en OK |
+| 0058 | CA3 | Dos pulsaciones seguidas lanzan una sola sincronización; la segunda recibe «Ya se está sincronizando». | Cumple | comprobar.py servidor y prueba real: botón desactivado y 409 |
+| 0058 | CA4 | Sin tokens, el botón dice que hay que ejecutar garmin_login.py y la página no se rompe. | Cumple | Prueba real con GARMINTOKENS en una carpeta vacía y comprobar.py servidor |
+| 0058 | CA5 | Ni la respuesta ni los registros llevan datos de salud, peso o conexión; la orden no lleva nada de la petición ni --borrar-eliminadas. | Cumple | comprobar.py servidor: respuesta con solo ok y resumen, sin la salida de error, y órdenes fijas |
+| 0058 | CA6 | En dashboard.html como fichero y en la APK no aparece el botón. | Cumple | comprobar.py navegador en OK; el botón exige http y puerto |
+| 0058 | CA7 | comprobar.py y el navegador sin ventana dan OK; 375 px sin scroll horizontal y tema oscuro bien. | Cumple | build_dashboard.py con plan, dashboard, navegador y servidor en OK; prueba a 375 px en oscuro |
+| 0058 | CA8 | privacidad.md, skill, README, ARQUITECTURA, CHANGELOG, criterios y docs/fuente al día. | Cumple | Ficheros revisados y docs/generar.py ejecutado |
+| 0058 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente; 0049/B1 hecho |

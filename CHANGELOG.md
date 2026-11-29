@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-29 — Sincronizar con Garmin desde el dashboard (spec 0058)
+- **Qué:** botón «Sincronizar con Garmin» al pie del dashboard servido en el ordenador. Ejecuta `garmin_sync.py` y `garmin_details.py` mediante la ruta nueva `POST api/sincronizar` de `notas_local.py`, enseña el resumen de recuentos y vuelve a leer los datos. Solo una a la vez, con un límite de 10 minutos, sin argumentos de la petición y sin borrar actividades. Comprobación nueva `comprobar.py servidor`.
+- **Por qué:** recargar no traía los datos nuevos de Garmin si antes no se sincronizaba en una terminal (pendiente 0049/B1).
+- **Ficheros:** `notas_local.py`, `build_dashboard.py`, `comprobar.py`, `comprobar_navegador.js`, `docs/openapi.json`, regla `privacidad.md`, skill `dashboard-al-dia`, README, ARQUITECTURA y documentación.
+- **Verificación:** `plan`, `dashboard`, `navegador` y `servidor` en OK; a mano, sin sesión de Garmin (aviso de `garmin_login.py`), dos a la vez (409) y una sincronización real con el resumen y la página releída; a 375 px sin scroll horizontal y con el tema oscuro.
+- **Commit:** pendiente.
+
 ## 2026-11-29 — Los datos pertenecen a un usuario con roles (spec 0057)
 - **Qué:** tablas de usuarios, roles y la relación entre ambos; un usuario con `ROLE_USER` y `ROLE_RUNNER`; todo lo guardado es suyo, y el programa lee y escribe solo lo del usuario activo. Sin inicio de sesión; los roles no dan ni quitan permisos.
 - **Por qué:** base para un futuro inicio de sesión.

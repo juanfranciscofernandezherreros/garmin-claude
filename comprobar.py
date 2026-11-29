@@ -1,4 +1,4 @@
-"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016, 0020, 0023, 0032 y 0033).
+"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016, 0020, 0023, 0032, 0033 y 0058).
 
 Uso:
   python comprobar.py dashboard [ruta_html]    comprueba dashboard.html (o la ruta dada)
@@ -10,6 +10,7 @@ Uso:
   python comprobar.py navegador [ruta_html]    abre dashboard.html en Edge o Chrome sin ventana y pulsa cada pestaña
   python comprobar.py apk [ruta_html]          comprueba que apk/www/index.html es el dashboard actual + cordova.js (spec 0032)
   python comprobar.py android [ruta_json]      comprueba datos.json de la app nativa en Kotlin (spec 0033)
+  python comprobar.py servidor                 prueba las defensas de api/sincronizar de notas_local.py sin llamar a Garmin (spec 0058)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -639,6 +640,95 @@ def rutas_openapi(ruta=None):
     return errores
 
 
+# ----------------------------------------------------------------------------- servidor (spec 0058)
+
+def servidor(_=None):
+    """Arranca notas_local.py en un puerto libre con una sincronización falsa y prueba api/sincronizar.
+
+    No llama a Garmin ni a Supabase: _ejecutar se sustituye por uno que solo anota qué script se pidió.
+    """
+    import http.client, inspect, socket, threading, time
+    import notas_local as nl
+    print("Comprobando api/sincronizar de notas_local.py (sin llamar a Garmin)")
+    errores = []
+    if nl.SCRIPTS_SYNC != ("garmin_sync.py", "garmin_details.py"):
+        errores.append(f"SCRIPTS_SYNC debe ser garmin_sync.py y garmin_details.py, no {nl.SCRIPTS_SYNC}")
+    fuente = inspect.getsource(nl._ejecutar) + inspect.getsource(nl.sincronizar)
+    if "--borrar" in fuente or "--since" in fuente:
+        errores.append("la sincronización del dashboard no puede pasar --borrar-eliminadas ni --since")
+    if "/api/sincronizar" not in nl.RUTAS:
+        errores.append("falta /api/sincronizar en notas_local.RUTAS")
+    pedidos, modo = [], {"fallo": None, "espera": 0}
+    SECRETO = "postgresql://usuario:clave@servidor/bd"
+
+    def falso(script, segundos):
+        pedidos.append(script)
+        time.sleep(modo["espera"])
+        if modo["fallo"]:
+            return 1, "", modo["fallo"] + " " + SECRETO
+        return 0, "Sincronizando 7 días\nSync OK (7 días, desde 2026-01-01): 0 actividades nuevas\n", ""
+
+    original = nl._ejecutar
+    nl._ejecutar = falso
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0)); puerto = s.getsockname()[1]
+    srv = nl.Servidor(("127.0.0.1", puerto), nl.Manejador)
+    hilo = threading.Thread(target=srv.serve_forever, daemon=True); hilo.start()
+
+    def pedir(metodo="POST", cabeceras=None):
+        c = http.client.HTTPConnection("127.0.0.1", puerto, timeout=10)
+        cab = {"Host": f"127.0.0.1:{puerto}", "X-Notas": "1"}
+        cab.update(cabeceras or {})
+        c.request(metodo, "/api/sincronizar", headers={k: v for k, v in cab.items() if v is not None})
+        r = c.getresponse(); cuerpo = r.read().decode("utf-8"); c.close()
+        return r.status, cuerpo
+
+    def espera(que, estado, obtenido, llamadas):
+        if obtenido[0] != estado:
+            errores.append(f"{que}: responde {obtenido[0]}, se esperaba {estado}")
+        if len(pedidos) != llamadas:
+            errores.append(f"{que}: ha lanzado {len(pedidos)} scripts, se esperaban {llamadas}")
+        pedidos.clear()
+        return obtenido[1]
+
+    try:
+        espera("sin la cabecera X-Notas", 403, pedir(cabeceras={"X-Notas": None}), 0)
+        espera("con otro Host", 403, pedir(cabeceras={"Host": "otra.web:80"}), 0)
+        espera("con otro Origin", 403, pedir(cabeceras={"Origin": "http://otra.web"}), 0)
+        espera("con GET", 405, pedir("GET"), 0)
+        cuerpo = espera("petición correcta", 200, pedir(), 2)
+        try:
+            d = json.loads(cuerpo)
+            if not (d.get("ok") is True and str(d.get("resumen", "")).startswith("Sync OK")) or set(d) != {"ok", "resumen"}:
+                errores.append(f"petición correcta: la respuesta debe ser solo ok y el resumen, no {sorted(d)}")
+        except json.JSONDecodeError:
+            errores.append("petición correcta: la respuesta no es JSON")
+        # Dos a la vez: una sincroniza y la otra recibe 409
+        modo["espera"] = 0.5
+        res = []
+        hilos = [threading.Thread(target=lambda: res.append(pedir())) for _ in range(2)]
+        for h in hilos: h.start(); time.sleep(0.1)
+        for h in hilos: h.join()
+        if sorted(e for e, _ in res) != [200, 409]:
+            errores.append(f"dos a la vez: responden {sorted(e for e, _ in res)}, se esperaba 200 y 409")
+        pedidos.clear(); modo["espera"] = 0
+        # Sin tokens: mensaje fijo con garmin_login.py y nada de la salida de error
+        modo["fallo"] = "No hay tokens. Ejecuta primero garmin_login.py"
+        cuerpo = espera("sin tokens", 502, pedir(), 1)
+        if "garmin_login.py" not in cuerpo:
+            errores.append("sin tokens: el mensaje no dice que hay que ejecutar garmin_login.py")
+        if SECRETO in cuerpo or "clave" in cuerpo:
+            errores.append("sin tokens: la respuesta lleva la salida de error del script")
+        modo["fallo"] = "Traceback ConnectionError"
+        cuerpo = espera("fallo de Garmin", 502, pedir(), 1)
+        if SECRETO in cuerpo:
+            errores.append("fallo de Garmin: la respuesta lleva la salida de error del script")
+    finally:
+        srv.shutdown(); srv.server_close(); nl._ejecutar = original
+    print("  defensas, una sola a la vez, sin tokens y respuesta sin datos")
+    return _informe("servidor", errores)
+
+
 def docs(ruta=None):
     """Que docs/ingenieria-inversa.html (escrito a mano) mencione todo lo que hay en el código y las specs cerradas."""
     ruta = Path(ruta) if ruta else ROOT / "docs" / "ingenieria-inversa.html"
@@ -857,7 +947,7 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

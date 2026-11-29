@@ -27,13 +27,13 @@ Hace esto, en orden:
 4. Compila la app de Android y la app nativa. Si tienes el móvil conectado por USB con la depuración activada, las instala. Si falta algo para compilarlas, avisa y sigue.
 5. Abre el dashboard en el navegador, junto con una ventana negra.
 
-**Mientras esa ventana negra esté abierta, el dashboard se lee de Supabase cada vez que recargas la página** (`http://127.0.0.1:5182`). Un cambio del plan, una nota o un pesaje se ven con solo recargar, sin generar nada; los datos nuevos de Garmin sí necesitan sincronizar. Al pie hay un enlace «Volver a leer» por si quieres forzarlo. Cuando termines, cierra la ventana.
+**Mientras esa ventana negra esté abierta, el dashboard se lee de Supabase cada vez que recargas la página** (`http://127.0.0.1:5182`). Un cambio del plan, una nota o un pesaje se ven con solo recargar, sin generar nada; los datos nuevos de Garmin sí necesitan sincronizar: para eso, al pie está el botón **«Sincronizar con Garmin»**, que trae lo último de Garmin y vuelve a pintar la página (tarda un minuto, más o menos). Al lado hay un enlace «Volver a leer» por si quieres forzar la lectura sin sincronizar. Cuando termines, cierra la ventana.
 
 ### Qué usar en cada caso
 
 | Quiero… | Haz esto |
 |---|---|
-| Ver mis datos de hoy (por ejemplo, después de entrenar) | Primero sincroniza el reloj con Garmin Connect y después doble clic en `Actualizar dashboard.bat`. |
+| Ver mis datos de hoy (por ejemplo, después de entrenar) | Primero sincroniza el reloj con Garmin Connect. Después, con el dashboard abierto, pulsa «Sincronizar con Garmin» al pie (o doble clic en `Actualizar dashboard.bat`, que además prepara las apps). |
 | Solo abrir el dashboard, sin descargar nada | Doble clic en `Abrir dashboard.bat`. |
 | Apuntar una nota | Ábrelo como arriba y usa la pestaña **Notas**. |
 | Cambiar el plan | Díselo a Claude y recarga el dashboard. Para llevarlo a las apps, ejecuta `Actualizar dashboard.bat`. |

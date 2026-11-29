@@ -45,7 +45,7 @@ Las notas solo funcionan si lo sirve el programa local, en `http://127.0.0.1:518
 if (-not (Get-NetTCPConnection -LocalPort 5182 -State Listen -ErrorAction SilentlyContinue)) { Start-Process ".\Abrir dashboard.bat" }
 ```
 
-Si ya estaba abierto, basta con recargar la página: lee Supabase de nuevo si algo ha cambiado (o con «Volver a leer» al pie). Si el paso 1 trajo cambios en el código (`notas_local.py`, `datos_dashboard.py`, `build_dashboard.py` o `ui/`), pide al usuario que cierre la ventana negra y vuelve a abrirlo.
+Si ya estaba abierto, basta con recargar la página: lee Supabase de nuevo si algo ha cambiado (o con «Volver a leer» al pie). El usuario también puede sincronizar él mismo con el botón «Sincronizar con Garmin» del pie (spec 0058), que hace el paso 2 y vuelve a leer. Si el paso 1 trajo cambios en el código (`notas_local.py`, `datos_dashboard.py`, `build_dashboard.py` o `ui/`), pide al usuario que cierre la ventana negra y vuelve a abrirlo.
 
 ## Qué decir al usuario
 

@@ -4,7 +4,7 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| B1 | Botón «Sincronizar con Garmin» en el dashboard | Alcance de la spec | media | pendiente |
+| B1 | Botón «Sincronizar con Garmin» en el dashboard | Alcance de la spec | media | hecho (spec 0058, T2) |
 | B2 | Que las apps del móvil lean los datos al día | Alcance de la spec | baja | pendiente |
 
 ## Estados

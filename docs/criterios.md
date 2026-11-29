@@ -404,3 +404,12 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0055 | CA7 | Escritorio, 375 px y oscuro sin errores ni scroll horizontal. | Cumple | scrollWidth 375 en las pestañas y la ficha; navegador: OK |
 | 0055 | CA8 | La app nativa tiene lo mismo; android OK y compila. | Cumple | android: OK y assembleDebug sin errores; pantallas no vistas en un dispositivo |
 | 0055 | CA-cierre | Backlog revisado. | Cumple | B1–B8 pendientes |
+| 0056 | CA1 | Ritmos de las cuatro carreras como en la tabla y la media en 2:10. | Cumple | Comprobación sobre el plan real; los ritmos suman 2:10:01 |
+| 0056 | CA2 | Kilómetros y tipo de día corregidos y semanas que cuadran. | Cumple | Semanas desde el 23/11 igual a la suma de sus días |
+| 0056 | CA3 | Textos fijos corregidos. | Cumple | Comprobación de fases, claves, 29/11 y Nutrición |
+| 0056 | CA4 | Ninguna frase anuncia una sesión distinta de la del calendario. | Cumple | 32 anuncios generados coinciden; sin frases fijas antiguas desde el 29/11. Las notas escritas a mano en un día concreto se revisaron en la auditoría, no con esta comprobación |
+| 0056 | CA5 | Al cambiar una sesión, las frases cambian solas. | Cumple | Cambio de prueba en una copia en memoria |
+| 0056 | CA6 | El Resumen cumple en lunes, miércoles, viernes y domingos con y sin carrera. | Cumple | 10 pruebas con fechas fijas, incluida la tirada en domingo del 27/12 |
+| 0056 | CA7 | Comprobaciones OK y ningún hueco sin rellenar. | Cumple | plan, dashboard, navegador, apk y android: OK |
+| 0056 | CA8 | El plan se cambia con plan_bd.py y se puede deshacer. | Cumple | 7 entradas con valor anterior en plan_historial; la del 7/4 es nueva |
+| 0056 | CA-cierre | Backlog revisado. | Cumple | B1–B5 pendientes |

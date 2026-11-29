@@ -227,7 +227,7 @@ Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en colum
 
 ### Pestaña Notas (`no`, spec 0042)
 
-**Pie de la página.** Servida por `notas_local.py`, muestra «Volver a leer» (`?fresco=1`) y el botón «Sincronizar con Garmin» (`#sincro`, spec 0058): hace `POST api/sincronizar`, se desactiva mientras tanto («Sincronizando…»), guarda el resumen en `sessionStorage` y vuelve a cargar con `?fresco=1`, donde el resumen aparece en `#sincmsg`; si falla, enseña el mensaje y deja la página como estaba. El botón solo se ve con `http:` y puerto: en el fichero suelto y en la APK de Cordova (`https://localhost`, sin puerto) no aparece.
+**Pie y botón de sincronizar.** Servida por `notas_local.py`, el pie muestra «Volver a leer» (`?fresco=1`). Además aparece el botón flotante «Sincronizar con Garmin» (`#sincro`, spec 0058): redondo, azul, abajo a la derecha y en todas las pestañas. Hace `POST api/sincronizar`, se desactiva y gira mientras tanto, guarda el resumen en `sessionStorage` y vuelve a cargar con `?fresco=1`; el resumen sale 12 s en el globo `#sincmsg`, encima del botón (se cierra al pulsarlo). Si falla, el globo enseña el mensaje y la página se queda como estaba. Con el botón visible, `body.con-sincro` da sitio debajo del pie. Solo se ve con `http:` y puerto: en el fichero suelto y en la APK de Cordova (`https://localhost`, sin puerto) no aparece.
 
 La pinta `renderNo()` en el navegador; no sale de los datos generados. Pide `api/notas` a `notas_local.py` (`notasApi`), y cada día lo pinta `notasDia`. Hoy y próximos van primero y después los pasados. Con el fichero suelto o sin ese programa (la APK), muestra un aviso. Para usarla se abre el dashboard con `Abrir dashboard.bat`.
 

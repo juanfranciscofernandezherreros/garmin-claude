@@ -21,7 +21,7 @@ const EN_PAGINA = async (ancho, oscuro) => {
   const lum = (c) => { const v = (c.match(/[\d.]+/g) || [255, 255, 255]).map(Number); return (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255; };
   // Spec 0058: «Sincronizar con Garmin» solo existe con el programa local; en el fichero suelto no debe verse
   const sb = document.getElementById('sincro');
-  const out = {pestanas: [], ficha: null, tema: null, sincro: !!sb && sb.offsetParent !== null && !sb.hidden};
+  const out = {pestanas: [], ficha: null, tema: null, sincro: !!sb && !sb.hidden && getComputedStyle(sb).display !== 'none'};  // es fijo: offsetParent siempre es null
   if (oscuro) {  // spec 0020: tema oscuro
     document.documentElement.setAttribute('data-theme', 'dark'); await espera(60);
     const cs = getComputedStyle(document.body);

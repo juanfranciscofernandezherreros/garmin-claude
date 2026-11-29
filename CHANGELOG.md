@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-29 — El botón de sincronizar pasa a ser flotante (spec 0058)
+- **Qué:** el botón «Sincronizar con Garmin» deja el pie y pasa a ser un botón redondo azul fijo abajo a la derecha, en todas las pestañas, con los mensajes en un globo encima.
+- **Por qué:** al pie, con letra pequeña, no se encontraba.
+- **Ficheros:** `build_dashboard.py`, `comprobar_navegador.js`, spec 0058, README, skill `dashboard-al-dia`, ARQUITECTURA y documentación.
+- **Verificación:** `plan`, `dashboard`, `navegador` y `servidor` en OK; a mano, botón visto en escritorio y a 375 px con el tema oscuro, sin scroll horizontal, y aviso de `garmin_login.py` sin sesión.
+- **Commit:** pendiente.
+
 ## 2026-11-29 — Sincronizar con Garmin desde el dashboard (spec 0058)
 - **Qué:** botón «Sincronizar con Garmin» al pie del dashboard servido en el ordenador. Ejecuta `garmin_sync.py` y `garmin_details.py` mediante la ruta nueva `POST api/sincronizar` de `notas_local.py`, enseña el resumen de recuentos y vuelve a leer los datos. Solo una a la vez, con un límite de 10 minutos, sin argumentos de la petición y sin borrar actividades. Comprobación nueva `comprobar.py servidor`.
 - **Por qué:** recargar no traía los datos nuevos de Garmin si antes no se sincronizaba en una terminal (pendiente 0049/B1).

@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-29 — Zapatillas, estado de entrenamiento y técnica de carrera (spec 0055)
+- **Qué:** tres tarjetas nuevas en Forma (zapatillas, estado de entrenamiento y equilibrio de carga), con la fecha del dato, y cuatro datos de técnica en la ficha de cada actividad. Igual en la app nativa (`datos.json`, formato 13). La sincronización pide zapatillas y estado solo con consultas de lectura.
+- **Por qué:** estaban en la cuenta de Garmin o ya guardados y no se veían.
+- **Ficheros:** `garmin_sync.py`, `datos_bd.py`, `datos_dashboard.py`, `build_dashboard.py`, `ui/forma.js`, `ui/actividad.js`, `ui/exportar_app.js`, `Datos.kt`, `FormaPantalla.kt`, `FichaActividad.kt`, `paridad.json` y documentación.
+- **Verificación:** 10 pruebas de sincronización simulada y 10 de la interfaz; sincronización real; navegador en escritorio, 375 px y oscuro; `dashboard`, `navegador`, `android` y `apk` en OK; la app nativa compila (no instalada ni vista en un móvil).
+- **Commit:** pendiente.
+
 ## 2026-11-29 — Calendario de comidas en Nutrición (spec 0054)
 - **Qué:** calendario por meses con el tipo de cada día; al pulsar un día se ve su comida. Sustituye a «Hoy» y «Esta semana» de Nutrición. Igual en la app nativa (`datos.json`, formato 12). Además, la tabla de «Gasto y pérdida prevista» ya no provoca scroll horizontal en el móvil.
 - **Por qué:** no se podía ver la comida de otro día. El scroll horizontal ya existía.

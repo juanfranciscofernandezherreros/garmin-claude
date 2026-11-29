@@ -33,13 +33,16 @@ def construir():
 
     KEYS = ["activityId", "activityName", "startTimeLocal", "distance", "duration", "calories", "averageHR",
             "maxHR", "elevationGain", "averageSpeed", "aerobicTrainingEffect", "vO2MaxValue",
-            "activityTrainingLoad", "locationName"]
+            "activityTrainingLoad", "locationName",
+            # técnica de carrera (spec 0055): cm, ms, cm y %
+            "avgStrideLength", "avgGroundContactTime", "avgVerticalOscillation", "avgVerticalRatio"]
     rows = []
     for a in acts:
         r = {k: a.get(k) for k in KEYS}
         r["type"] = a["activityType"]["typeKey"]
         r["fs"] = [rnd(a.get("fastestSplit_1000"), 0), rnd(a.get("fastestSplit_1609"), 0), rnd(a.get("fastestSplit_5000"), 0)]
-        for k in ("distance", "duration", "averageSpeed"):
+        for k in ("distance", "duration", "averageSpeed", "avgStrideLength", "avgGroundContactTime",
+                  "avgVerticalOscillation", "avgVerticalRatio"):
             r[k] = rnd(r[k], 2)
         rows.append(r)
     rows.sort(key=lambda r: r["startTimeLocal"], reverse=True)
@@ -175,6 +178,11 @@ def construir():
                         {x["calendarDate"]: [x["calendarDate"], x.get("time5K"), x.get("time10K"), x.get("timeHalfMarathon"),
                                              x.get("timeMarathon")]
                          for x in (METRICAS.get("predicciones") or []) if x and x.get("calendarDate")}.values())]
+
+    # Zapatillas, estado de entrenamiento y equilibrio de carga (spec 0055); None si aún no se han sincronizado
+    PLAN["material"] = METRICAS.get("material")
+    PLAN["estado"] = METRICAS.get("estado_entrenamiento")
+    PLAN["equilibrio"] = METRICAS.get("equilibrio_carga")
 
     # Resumen del entrenador personal (coach.py): se recalcula en cada generación
     from coach import coach as _coach

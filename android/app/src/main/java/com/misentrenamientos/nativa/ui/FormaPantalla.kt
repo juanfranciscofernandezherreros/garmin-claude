@@ -35,6 +35,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.misentrenamientos.nativa.datos.Datos
+import com.misentrenamientos.nativa.datos.EquilibrioCarga
+import com.misentrenamientos.nativa.datos.EstadoEntreno
+import com.misentrenamientos.nativa.datos.Zapatillas
 import com.misentrenamientos.nativa.datos.Forma
 import com.misentrenamientos.nativa.datos.KpiUmbral
 import com.misentrenamientos.nativa.datos.Record
@@ -53,6 +56,9 @@ fun FormaPantalla(d: Datos, modifier: Modifier) {
     ) {
         item { Text("Forma", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
         if (f == null) { item { Tarjeta { Secundario("No hay datos de forma.") } }; return@LazyColumn }
+        item { TarjetaZapatillas(f.zapatillas, d.hoyLocal) }
+        item { TarjetaEstado(f.estado, d.hoyLocal) }
+        item { TarjetaEquilibrio(f.equilibrio, d.hoyLocal) }
         f.umbral?.let { u ->
             item {
                 Tarjeta(borde = Color(0xFFF97316)) {
@@ -300,6 +306,71 @@ private fun Pasos30Tarjeta(d: Datos, f: Forma) {
                 Barra(r.fecha.substring(8) + "/" + r.fecha.substring(5, 7), r.kcal, Color(0xFFF97316),
                     "${fechaCorta(r.fecha)} · ${nf(r.kcal)} kcal · ${nf(r.kcal_activas)} activas")
             }, fmt = { "" }, paso = 5)
+        }
+    }
+}
+
+// ---- Zapatillas, estado de entrenamiento y equilibrio de carga (garminCards() del dashboard, spec 0055)
+
+private const val SIN_GARMIN = "Todavía no hay datos de Garmin. Aparecerán tras sincronizar."
+
+@Composable
+private fun DiaDelDato(fecha: String, hoy: String) {
+    if (fecha == hoy) Secundario("Dato de hoy")
+    else Text("⚠️ Dato del ${fechaCorta(fecha)}: no es de hoy", fontSize = 13.sp, color = colorEstado("warn"))
+}
+
+@Composable
+private fun TarjetaZapatillas(z: Zapatillas?, hoy: String) {
+    Tarjeta {
+        Etiqueta("Zapatillas")
+        if (z == null) { Secundario(SIN_GARMIN); return@Tarjeta }
+        z.pares.forEach { p ->
+            Text(p.nombre, fontWeight = FontWeight.Bold)
+            Text(fN(p.km, 1) + " km" + (p.limite_km?.let { " de ${fR(it)}" } ?: ""), fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            p.pct?.let {
+                LinearProgressIndicator(progress = { (it / 100).toFloat().coerceIn(0f, 1f) }, color = colorEstado(p.estado),
+                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)))
+            }
+            p.actividades?.let { Secundario("$it actividades") }
+            p.aviso?.let { Text("⚠️ $it", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colorEstado(p.estado)) }
+        }
+        DiaDelDato(z.fecha, hoy)
+    }
+}
+
+@Composable
+private fun TarjetaEstado(e: EstadoEntreno?, hoy: String) {
+    Tarjeta {
+        Etiqueta("Estado de entrenamiento")
+        if (e == null) { Secundario(SIN_GARMIN); return@Tarjeta }
+        Text(e.titulo, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        DiaDelDato(e.fecha, hoy)
+        e.filas.chunked(2).forEach { fila ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                fila.forEach { Kpi(it[0], it[1], Modifier.weight(1f)) }
+                if (fila.size == 1) Column(Modifier.weight(1f)) {}
+            }
+        }
+        Secundario("Valoración de Garmin; puede no coincidir con la del Resumen.")
+    }
+}
+
+@Composable
+private fun TarjetaEquilibrio(q: EquilibrioCarga?, hoy: String) {
+    Tarjeta {
+        Etiqueta("Equilibrio de carga · 4 semanas")
+        if (q == null) { Secundario(SIN_GARMIN); return@Tarjeta }
+        q.titulo?.let { Text(it, fontSize = 18.sp, fontWeight = FontWeight.Bold) }
+        DiaDelDato(q.fecha, hoy)
+        q.filas.forEach { f ->
+            Row(Modifier.fillMaxWidth()) {
+                Text(f.nombre, Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                Text(f.valor?.let { fR(it) } ?: "–")
+            }
+            LinearProgressIndicator(progress = { (f.pct / 100).toFloat().coerceIn(0f, 1f) }, color = colorEstado(f.estado),
+                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)))
+            Secundario(f.situacion?.let { s -> s.replaceFirstChar { it.uppercase() } + " · objetivo ${fR(f.min ?: 0.0)}–${fR(f.max ?: 0.0)}" } ?: "Sin objetivo")
         }
     }
 }

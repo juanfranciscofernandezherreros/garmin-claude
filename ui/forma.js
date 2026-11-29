@@ -16,6 +16,40 @@ function umbralDatos(){
   return {nombre:n,clave:k,color:c,i,ultimo:a,anterior:b?{v:dif(a,b),fecha:b.fecha}:null,inicio:P.length>1?{v:dif(a,f),fecha:f.fecha}:null,
    mejor:i===1?'menos':i===3?'mas':null,serie:P.map(r=>({fecha:r.fecha,y:i===1?1000/r.velocidad/60:r[k]}))}}).filter(Boolean);
  return {fecha:L.at(-1).fecha,mediciones:L.length,peso,kpis}}
+// Zapatillas, estado y equilibrio de carga de Garmin (spec 0055). Los códigos de Garmin que no estén aquí se
+// enseñan como «Sin traducción»: no se inventa su significado
+const ESTADOS_ENT={NO_STATUS:'Sin estado',DETRAINING:'Desentrenamiento',RECOVERY:'Recuperación',MAINTAINING:'Mantenimiento',PRODUCTIVE:'Productivo',PEAKING:'Pico de forma',OVERREACHING:'Sobrecarga',UNPRODUCTIVE:'Improductivo',STRAINED:'Forzado'};
+const EQUILIBRIOS={BALANCED:'Carga equilibrada',AEROBIC_LOW_SHORTAGE:'Falta carga aeróbica baja',AEROBIC_HIGH_SHORTAGE:'Falta carga aeróbica alta',ANAEROBIC_SHORTAGE:'Falta carga anaeróbica',ABOVE_TARGETS:'Por encima de los objetivos',BELOW_TARGETS:'Por debajo de los objetivos'};
+const RATIOS_CARGA={LOW:'baja',OPTIMAL:'óptima',HIGH:'alta',VERY_HIGH:'muy alta'};
+const NOMBRES_CARGA={baja:'Aeróbica baja',alta:'Aeróbica alta',anaerobica:'Anaeróbica'};
+// «PRODUCTIVE_3» → «Productivo»: el número final es una variante del mismo estado
+function traducirGarmin(tabla,codigo){if(codigo==null||codigo==='')return null;return tabla[String(codigo).replace(/_\d+$/,'')]||`Sin traducción (${codigo})`}
+// Límite puesto en Garmin: aviso desde el 80 % y otro al llegar al 100 %
+function zapatillasDatos(){
+ const M=PL.material;if(!M||!(M.zapatillas||[]).length)return null;
+ return {fecha:M.fecha,pares:M.zapatillas.map(z=>{const f=z.limite_km?z.km/z.limite_km:null;
+  return {nombre:z.nombre,km:z.km,actividades:z.actividades??null,limite_km:z.limite_km??null,
+   pct:f==null?null:Math.min(100,Math.round(f*100)),estado:f==null?'neutral':f>=1?'bad':f>=.8?'warn':'ok',
+   aviso:f==null||f<.8?null:f>=1?'Han llegado al límite: toca cambiarlas':'Cerca del límite: ve pensando en cambiarlas'}})}}
+function estadoDatos(){
+ const E=PL.estado;if(!E)return null;
+ const filas=[];
+ // Garmin manda la tendencia como un número sin documentar: no se interpreta
+ if(E.tendencia!=null)filas.push([`Sin traducción (código ${E.tendencia})`,'Tendencia de forma']);
+ if(E.carga_aguda!=null)filas.push([String(Math.round(E.carga_aguda)),'Carga reciente (aguda)']);
+ if(E.carga_cronica!=null)filas.push([String(Math.round(E.carga_cronica)),'Carga habitual (crónica)']);
+ const r=traducirGarmin(RATIOS_CARGA,E.ratio_estado);
+ if(E.ratio!=null)filas.push([fN(E.ratio,1),'Reciente / habitual'+(r?' · '+r:'')]);
+ return {fecha:E.fecha,titulo:traducirGarmin(ESTADOS_ENT,E.codigo)||'Sin estado',filas}}
+function equilibrioDatos(){
+ const B=PL.equilibrio;if(!B)return null;
+ // todas las barras con la misma escala
+ const tope=Math.max(1,...B.filas.flatMap(f=>[f.valor||0,f.max||0]))*1.05,p=v=>Math.round((v||0)/tope*1000)/10;
+ return {fecha:B.fecha,titulo:traducirGarmin(EQUILIBRIOS,B.codigo),filas:B.filas.map(f=>{
+  const hay=f.valor!=null&&f.min!=null&&f.max!=null;
+  const sit=!hay?null:f.valor<f.min?'por debajo':f.valor>f.max?'por encima':'dentro';
+  return {nombre:NOMBRES_CARGA[f.clave]||f.clave,valor:f.valor==null?null:Math.round(f.valor),min:f.min??null,max:f.max??null,
+   pct:p(f.valor),desde:p(f.min),ancho:Math.max(0,Math.round((p(f.max)-p(f.min))*10)/10),situacion:sit,estado:!hay?'neutral':sit==='dentro'?'ok':'warn'}})}}
 // VO2 máx.: último valor y cambio en 3 meses y en un año (redondeado a una décima)
 function vo2Datos(){
  const V=PL.vo2||[];if(!V.length)return null;const a=V.at(-1),b=ago(V,90),f=V[0];

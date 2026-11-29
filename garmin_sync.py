@@ -132,6 +132,78 @@ def sincronizar_actividades(api, bd, today, days, borrar, cuenta):
             log.info("activity %s del %s borrada de Supabase", i, dia)
 
 
+def material(api, today):
+    """Zapatillas en uso (spec 0055): solo consultas de lectura. None si no hay ninguna.
+    Si faltan los kilómetros de un par, falla todo para no sustituir lo guardado por datos a medias."""
+    perfil = api.get_device_last_used().get("userProfileNumber")
+    pares = []
+    for g in api.get_gear(perfil) or []:
+        if g.get("gearTypeName") != "Shoes" or g.get("gearStatusName") != "active":
+            continue
+        time.sleep(0.3)
+        uso = api.get_gear_stats(g["uuid"]) or {}
+        if uso.get("totalDistance") is None:
+            raise ValueError("Garmin no ha dado los kilómetros de un par")
+        nombre = g.get("displayName") or g.get("customMakeModel") or " ".join(
+            x for x in (g.get("gearMakeName"), g.get("gearModelName")) if x) or "Zapatillas"
+        limite = g.get("maximumMeters") or 0
+        pares.append({"nombre": nombre, "km": round(uso["totalDistance"] / 1000, 1),
+                      "actividades": uso.get("totalActivities"),
+                      "limite_km": round(limite / 1000) if limite > 0 else None})
+    return {"fecha": today.isoformat(), "zapatillas": pares} if pares else None
+
+
+def _principal(por_dispositivo):
+    """El dato del reloj principal. No se guarda ningún identificador."""
+    valores = list((por_dispositivo or {}).values())
+    return next((v for v in valores if v.get("primaryTrainingDevice")), valores[0] if valores else None)
+
+
+def entrenamiento(api, today, atras=7):
+    """(estado, equilibrio) del último día con datos entre hoy y los 7 anteriores (spec 0055); cada uno puede ser None."""
+    estado = equilibrio = None
+    limite = (today - timedelta(days=atras)).isoformat()
+    for n in range(atras + 1):
+        if n:
+            time.sleep(0.3)
+        dia = (today - timedelta(days=n)).isoformat()
+        r = api.get_training_status(dia) or {}
+        v = _principal((r.get("mostRecentTrainingStatus") or {}).get("latestTrainingStatusData"))
+        if not estado and v and v.get("trainingStatusFeedbackPhrase") and (v.get("calendarDate") or dia) >= limite:
+            carga = v.get("acuteTrainingLoadDTO") or {}
+            estado = {"fecha": v.get("calendarDate") or dia, "codigo": v["trainingStatusFeedbackPhrase"],
+                      "tendencia": v.get("fitnessTrend"), "carga_aguda": carga.get("dailyTrainingLoadAcute"),
+                      "carga_cronica": carga.get("dailyTrainingLoadChronic"),
+                      "ratio": carga.get("dailyAcuteChronicWorkloadRatio"), "ratio_estado": carga.get("acwrStatus")}
+        b = _principal((r.get("mostRecentTrainingLoadBalance") or {}).get("metricsTrainingLoadBalanceDTOMap"))
+        if not equilibrio and b and b.get("monthlyLoadAerobicLow") is not None and (b.get("calendarDate") or dia) >= limite:
+            equilibrio = {"fecha": b.get("calendarDate") or dia, "codigo": b.get("trainingBalanceFeedbackPhrase"), "filas": [
+                {"clave": clave, "valor": b.get(campo), "min": b.get(campo + "TargetMin"), "max": b.get(campo + "TargetMax")}
+                for clave, campo in (("baja", "monthlyLoadAerobicLow"), ("alta", "monthlyLoadAerobicHigh"),
+                                     ("anaerobica", "monthlyLoadAnaerobic"))]}
+        if estado and equilibrio:
+            break
+    return estado, equilibrio
+
+
+def guardar_material_y_estado(api, bd, today):
+    """Zapatillas, estado y equilibrio. Lo que falle o llegue vacío no sustituye a lo guardado."""
+    def zapatillas():
+        m = material(api, today)
+        if m:
+            bd.guardar_metrica("material", m)
+
+    def estado():
+        e, b = entrenamiento(api, today)
+        if e:
+            bd.guardar_metrica("estado_entrenamiento", e)
+        if b:
+            bd.guardar_metrica("equilibrio_carga", b)
+
+    intentar("material", zapatillas)
+    intentar("estado de entrenamiento", estado)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=None)
@@ -236,6 +308,7 @@ def sincronizar(bd, args):
         bd.guardar_metrica("predicciones", preds)
 
     intentar("performance", rendimiento)
+    guardar_material_y_estado(api, bd, today)
 
     intentar("cargas", lambda: bd.registrar_carga(cuenta, time.time() - t0))
     resumen = (f"{cuenta['diario']} registros diarios, {cuenta['huecos']} huecos rellenados, "

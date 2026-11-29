@@ -2,6 +2,27 @@
  "_nota": "Igualdad entre el dashboard (app de Cordova) y la app nativa (spec 0034). Una entrada por tarjeta del dashboard (<h2> de texto fijo, por función). comprobar.py android: error si el dashboard tiene una tarjeta que no está aquí o si una «hecha» no aparece en su fichero Kotlin; aviso por cada «pendiente». La única diferencia querida entre las dos apps es el menú: abajo en la nativa (spec 0035).",
  "tarjetas": [
   {
+   "seccion": "rd",
+   "funcion": "garminCards",
+   "titulo": "Zapatillas",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "garminCards",
+   "titulo": "Estado de entrenamiento",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
+   "seccion": "rd",
+   "funcion": "garminCards",
+   "titulo": "Equilibrio de carga",
+   "estado": "hecha",
+   "kotlin": "FormaPantalla.kt"
+  },
+  {
    "seccion": "hoy",
    "funcion": "hero",
    "titulo": "Hoy",

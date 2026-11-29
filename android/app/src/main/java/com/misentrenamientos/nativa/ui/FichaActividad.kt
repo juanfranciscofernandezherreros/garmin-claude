@@ -179,6 +179,10 @@ private fun textoKpi(k: KpiAct): Pair<String, String> {
         "desnivel" -> "${Math.round(v)} m" to "Desnivel +"
         "efecto" -> fN(v, 1) to "Efecto aeróbico"
         "carga" -> "${Math.round(v)}" to "Carga"
+        "zancada" -> fN(v / 100, 2) + " m" to "Longitud de zancada"
+        "contacto" -> "${Math.round(v)} ms" to "Contacto con el suelo"
+        "oscilacion" -> fN(v, 1) + " cm" to "Oscilación vertical"
+        "relacion" -> fN(v, 1) + " %" to "Relación vertical"
         else -> fR(v) to "VO2 max"
     }
 }

@@ -395,3 +395,12 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0054 | CA7 | Escritorio, 375 px y oscuro sin errores ni scroll horizontal. | Cumple | 8 pestañas con scrollWidth 375; navegador: OK |
 | 0054 | CA8 | La app nativa tiene lo mismo; android OK y compila. | Cumple | android: OK y assembleDebug sin errores; pantalla no vista en un dispositivo |
 | 0054 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |
+| 0055 | CA1 | Guarda zapatillas y estado usando solo lecturas. | Cumple | Simulado: solo llamadas get_*; sincronización real; sin identificadores en lo guardado |
+| 0055 | CA2 | Lo que falla o llega vacío conserva lo anterior. | Cumple | Simulado: fallo, vacío, datos a medias y fallo de una sola parte |
+| 0055 | CA3 | Kilómetros y avisos desde el 80 % y al 100 %; sin límite, sin barra. | Cumple | Pruebas en Node en los bordes 80 y 100 % |
+| 0055 | CA4 | Estado y equilibrio con fecha; atrasado destacado; sin datos lo dice. | Cumple | Node y navegador (sin datos simulado). El aviso de fecha atrasada no se vio en pantalla con datos reales |
+| 0055 | CA5 | Textos en español; código desconocido sin inventar. | Cumple | Node. Solo tres códigos vistos en respuestas reales; la tendencia se muestra sin traducir |
+| 0055 | CA6 | La técnica sale con unidades solo si la actividad la tiene. | Cumple | Navegador con una actividad con datos y otra sin ellos; unidades comprobadas por su rango |
+| 0055 | CA7 | Escritorio, 375 px y oscuro sin errores ni scroll horizontal. | Cumple | scrollWidth 375 en las pestañas y la ficha; navegador: OK |
+| 0055 | CA8 | La app nativa tiene lo mismo; android OK y compila. | Cumple | android: OK y assembleDebug sin errores; pantallas no vistas en un dispositivo |
+| 0055 | CA-cierre | Backlog revisado. | Cumple | B1–B8 pendientes |

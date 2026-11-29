@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const VERSION = 12; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
+const VERSION = 13; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
 const [entrada, salida] = process.argv.slice(2);
 if (!entrada || !salida) { console.error("Uso: node ui/exportar_app.js <entrada.json> <salida.json>"); process.exit(2); }
 
@@ -19,7 +19,7 @@ const FICHEROS = ["formato.js", "tipos.js", "plan.js", "salud.js", "resumen.js",
 const planJs = FICHEROS.map(f => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n;\n");
 // Esperan PL y D (actividades) globales, como en el dashboard
 const L = vm.runInNewContext(
-  planJs + "\n;({sesionHecha,textoHecha,T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,sincronizacionDatos,volBarras,umbralDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
+  planJs + "\n;({sesionHecha,textoHecha,T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,sincronizacionDatos,volBarras,umbralDatos,zapatillasDatos,estadoDatos,equilibrioDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
   "filtrarActividades,tiposPeriodo,totalesActividades,volumenSemanalAct,porTipoAct,calendarioAct,opacidadCal,ordenarActividades,kpisActividad,ritmoDetalle," +
   "macro,wkTag,PH,kmAKm,FASES_PLAN,OBJETIVO_PLAN,semanaActualPlan,cumplimientoDatos,carrerasPorDia,agendaDatos,agendaSemana,diaLargo,diaCorto,lineaActividad,saludDia,nutricionVista,comidaDeHoy,calendarioNutricion})",
   { PL: E.PL, D: E.D }, { filename: FICHEROS.join("+") });
@@ -54,6 +54,9 @@ for (const r of E.D) {
 const act = r => r ? { id: r.activityId, fecha: r.startTimeLocal, nombre: r.activityName || "", km: (r.distance || 0) / 1000 } : null;
 const MK = L.marcasDatos();
 const forma = {
+  zapatillas: L.zapatillasDatos(),
+  estado: L.estadoDatos(),
+  equilibrio: L.equilibrioDatos(),
   umbral: L.umbralDatos(),
   vo2: L.vo2Datos(),
   pred: L.predDatos(),

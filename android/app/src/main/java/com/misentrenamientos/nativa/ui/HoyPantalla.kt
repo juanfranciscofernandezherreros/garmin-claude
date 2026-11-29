@@ -23,6 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.misentrenamientos.nativa.datos.ComidaHoy
+import com.misentrenamientos.nativa.datos.colorDe
 import com.misentrenamientos.nativa.datos.Datos
 import com.misentrenamientos.nativa.datos.Dif
 import com.misentrenamientos.nativa.datos.Pasos
@@ -31,7 +33,7 @@ import com.misentrenamientos.nativa.datos.Sincronizacion
 
 /** Hoy: las mismas tarjetas y en el mismo orden que renderHoy() del dashboard (spec 0034). */
 @Composable
-fun HoyPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit, abrirActividad: (Long) -> Unit) {
+fun HoyPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit, abrirActividad: (Long) -> Unit, verNutricion: () -> Unit) {
     val hoy = d.hoyLocal
     val r = d.salud?.recuperacion
     val p = d.salud?.pasos
@@ -44,6 +46,8 @@ fun HoyPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit, abrirActi
         item { SesionHoy(d, hoy, abrir, abrirActividad) }
         if (r != null) item { Valoracion(r) }
         item { QueHacer(d, hoy) }
+        // La comida es la del día de la generación: en otro día no se enseña como si fuera la de hoy
+        d.comidaHoy?.takeIf { hoy == d.hoy }?.let { c -> item { QueComerHoy(c, verNutricion) } }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 ProximaCarrera(d, hoy, Modifier.weight(1f))
@@ -87,6 +91,31 @@ private fun QueHacer(d: Datos, hoy: String) {
                 Text(p.texto, style = MaterialTheme.typography.bodyMedium)
             }
         }
+    }
+}
+
+/** «Qué comer hoy»: tipo de día, cifras y menú de ejemplo (spec 0053). */
+@Composable
+private fun QueComerHoy(c: ComidaHoy, verNutricion: () -> Unit) {
+    val col = colorDe(c.col)
+    Tarjeta(borde = col) {
+        Etiqueta("Qué comer hoy")
+        Secundario(c.tipo)
+        c.kp.chunked(2).forEach { fila ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                fila.forEach { Kpi(it[0], it[1], Modifier.weight(1f)) }
+            }
+        }
+        c.sinDeficit?.let { Secundario("➕ $it") }
+        c.menu.forEachIndexed { i, m ->
+            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+            Column(Modifier.fillMaxWidth()) {
+                Text(m[0], color = col, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyLarge)
+                Text(m[1], style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        Secundario(c.aviso)
+        androidx.compose.material3.TextButton(onClick = verNutricion) { Text("Ver Nutrición") }
     }
 }
 

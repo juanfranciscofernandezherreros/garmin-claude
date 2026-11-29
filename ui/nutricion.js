@@ -1,4 +1,4 @@
-/* Sección Nutrición (spec 0034): cálculos y textos de la vista, ya formateados. Fuente única para el dashboard y la app nativa.
+/* Sección Nutrición (spec 0034) y comida del día en Hoy (spec 0053): cálculos y textos, ya formateados. Fuente única para el dashboard y la app nativa.
    build_dashboard.py lo incrusta antes de renderNu() y ui/exportar_app.js lo ejecuta con Node.
    Necesita PL, dayPlan(), nutDay(), NUT y ui/formato.js. Sin DOM. */
 const META_NUT=69.5;
@@ -7,8 +7,20 @@ const CUANDO_NUT=[['hard','Mié series · Sáb larga · carrera'],['mid','Lun fu
 const NOTA_GASTO_NUT='Cálculo: (gasto − lo que comes) ÷ 7700 kcal por kg, desde el 23/11. Sin déficit en semanas de carrera ni en Navidad. Al llegar a 69,5 kg pasas a comer para mantener. Es una estimación: el peso real dirá si hay que ajustar.';
 const NOTA_TIPOS_NUT='Sin déficit: hasta el 22/11, semanas de carrera y Navidad (24/12–1/01). Media semanal con déficit: ~2100 kcal frente a un gasto estimado de ~2400.';
 const SIN_PESO_NUT='Aún no hay pesajes en Garmin.<br>Regístralos en Garmin Connect (o con una báscula conectada) y la gráfica aparecerá tras la sincronización diaria.';
-const MENUS_NUT=[['Ejemplo · día duro (miércoles de series)',[['Desayuno','80 g de avena con leche, un plátano y 2 huevos revueltos'],['Comida','120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite'],['Antes','1–2 h antes de las series: una tostada con miel o una fruta'],['Después','Yogur griego o skyr con fruta y un puñado de cereales'],['Cena','250 g de patata o boniato, 150 g de salmón o ternera magra, verduras']]],
- ['Ejemplo · día suave (jueves)',[['Desayuno','2 tostadas integrales con tomate, aceite y jamón, café con leche'],['Comida','Legumbres con verduras y 150 g de pollo o atún'],['Merienda','Skyr o queso fresco batido con frutos rojos'],['Cena','Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño']]]];
+// Un menú de ejemplo por tipo de día (spec 0053). Las cantidades son orientativas: no están calculadas para cuadrar
+const MENUS_NUT={hard:['Ejemplo · día duro',[['Desayuno','80 g de avena con leche, un plátano y 2 huevos revueltos'],['Comida','120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite'],['Antes','1–2 h antes de entrenar: una tostada con miel o una fruta'],['Después','Yogur griego o skyr con fruta y un puñado de cereales'],['Cena','250 g de patata o boniato, 150 g de salmón o ternera magra, verduras']]],
+ mid:['Ejemplo · día medio',[['Desayuno','60 g de avena con leche, una fruta y 2 huevos'],['Comida','90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite'],['Merienda','Skyr o yogur griego con fruta y un puñado pequeño de frutos secos'],['Cena','200 g de patata o boniato, 150 g de pescado o carne magra y verduras']]],
+ easy:['Ejemplo · día suave',[['Desayuno','2 tostadas integrales con tomate, aceite y jamón, café con leche'],['Comida','Legumbres con verduras y 150 g de pollo o atún'],['Merienda','Skyr o queso fresco batido con frutos rojos'],['Cena','Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño']]]};
+const SIN_DEFICIT_NUT='Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).';
+const AVISO_COMIDA_NUT='Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista.';
+// Qué comer hoy (tarjeta de Hoy): null si el día está fuera del plan. M: dayPlan()
+function comidaDeHoy(today,M){
+ const nd=nutDay(today,M[today]);if(!nd)return null;
+ return {tipo:`Día ${nd.name.toLowerCase()}`,col:nd.col,
+  kp:[[`${nd.kcal} kcal`,'Calorías'],[nd.hc,'Carbohidratos'],['~140 g','Proteína'],['~65 g','Grasa']],
+  menu:MENUS_NUT[nd.type][1],
+  sinDeficit:nd.why?`Hoy sin déficit (${nd.why}). ${SIN_DEFICIT_NUT}`:null,
+  aviso:AVISO_COMIDA_NUT}}
 const REGLAS_NUT=[['🏁 Carreras','Semana de carrera sin déficit, y 2 días antes de cada carrera, más carbohidratos'],['🛣️ Tiradas largas','Si pasan de 75 min, gel o bebida con carbohidratos durante la carrera. No cuenta para el déficit'],['🎄 Navidad','Del 24/12 al 1/01, mantener peso, no intentar bajar'],['🎯 Al llegar a menos de 70 kg','Sube a ~2400 kcal para mantener durante la preparación de la media'],['⚠️ Señales de alarma','Si duermes peor, notas las series pesadas o estás muy cansado varios días, sube ~200 kcal'],['⚖️ Pesarse','2–3 veces por semana, en ayunas. Fíjate en la media semanal. Regístralo en Garmin Connect y aparecerá aquí'],['🩺 Aviso','Orientación general, no consejo médico. Si tienes alguna condición de salud, consulta a un profesional']];
 // Todo lo que enseña la sección, con los textos ya formateados como en el dashboard
 function nutricionVista(today){
@@ -41,5 +53,5 @@ function nutricionVista(today){
   tipos:CUANDO_NUT.map(([t,w])=>{const n=NUT[t];return {col:n[1],nombre:n[0],cuando:w,con:r(n[2]),sin:n[2][0]===n[2][1]?'~'+(n[2][0]+300):n[2].map(x=>x+300).join('–'),hc:r(n[3])+' g'}}),
   notaTipos:NOTA_TIPOS_NUT,
   peso:s.map(x=>({fecha:x.fecha,kg:x.kg})),sinPeso:SIN_PESO_NUT,
-  menus:MENUS_NUT.map(([titulo,items])=>({titulo,items})),
+  menus:['hard','mid','easy'].map(t=>({titulo:MENUS_NUT[t][0],items:MENUS_NUT[t][1]})),
   reglas:REGLAS_NUT}}

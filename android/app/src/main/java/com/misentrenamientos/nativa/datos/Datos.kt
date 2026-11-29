@@ -7,7 +7,7 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 /** Versión del formato de assets/datos.json que entiende esta app. Debe coincidir con VERSION de ui/exportar_app.js. */
-const val VERSION_DATOS = 10
+const val VERSION_DATOS = 11
 
 @Serializable
 data class Datos(
@@ -22,6 +22,7 @@ data class Datos(
     val agendaDias: AgendaDias? = null,
     val planPestana: PlanPestana? = null,
     val nutricion: Nutricion? = null,
+    val comidaHoy: ComidaHoy? = null,
     val semanas: List<Semana> = emptyList(),
     val carreras: List<Carrera> = emptyList(),
     val resumen: Resumen? = null,
@@ -391,6 +392,13 @@ data class NutTipo(val col: String, val nombre: String, val cuando: String, val 
 
 @Serializable
 data class PesoPunto(val fecha: String, val kg: Double)
+
+/** Tarjeta «Qué comer hoy» de Hoy (comidaDeHoy() de ui/nutricion.js, spec 0053). */
+@Serializable
+data class ComidaHoy(
+    val tipo: String, val col: String, val kp: List<List<String>> = emptyList(), val menu: List<List<String>> = emptyList(),
+    val sinDeficit: String? = null, val aviso: String = "",
+)
 
 @Serializable
 data class Menu(val titulo: String, val items: List<List<String>> = emptyList())

@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-29 — Hoy enseña qué comer (spec 0053)
+- **Qué:** tarjeta «Qué comer hoy» con el menú de ejemplo del tipo de día, calorías y macronutrientes y enlace a Nutrición; menú nuevo para el día medio y títulos de los menús sin día de la semana. Igual en la app nativa (`datos.json`, formato 11).
+- **Por qué:** para saber qué comer había que ir a Nutrición, y no había menú para el día medio.
+- **Ficheros:** `ui/nutricion.js`, `build_dashboard.py`, `ui/exportar_app.js`, `Datos.kt`, `HoyPantalla.kt`, `App.kt`, `paridad.json` y documentación.
+- **Verificación:** 10 pruebas de `comidaDeHoy()`; navegador en escritorio, 375 px y oscuro; `dashboard`, `navegador`, `android` y `apk` en OK; la app nativa compila (no instalada ni vista en un móvil).
+- **Commit:** pendiente.
+
 ## 2026-11-29 — Hoy dice de cuándo son sus datos y enseña la sesión (spec 0052)
 - **Qué:** «hoy» y «anoche» solo salen con datos del día; sin señales de hoy, la recuperación dice «Sin datos de hoy»; se muestra la última sincronización con Garmin y la tarjeta «Qué hacer». Igual en la app nativa (`datos.json`, formato 10).
 - **Por qué:** se enseñaban datos de otro día como si fueran de hoy y, sin datos, podía recomendar entrenar como estaba previsto.

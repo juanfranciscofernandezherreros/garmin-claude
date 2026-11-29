@@ -136,15 +136,15 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 #dr{backdrop-filter:blur(2px)}
 #drc{padding:20px;animation:sl .2s ease-out}#drc .back{position:sticky;top:0;z-index:3;box-shadow:var(--sh)}
 @keyframes sl{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
-.hero{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-areas:"hoy car sem" "rec rec rec" "que que que";gap:14px;margin-top:16px}
-.h-hoy{grid-area:hoy}.h-car{grid-area:car}.h-sem{grid-area:sem}.h-rec{grid-area:rec}.h-que{grid-area:que}.hero .dias{font-size:30px;font-weight:700;margin-top:auto}
+.hero{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-areas:"hoy car sem" "rec rec rec" "que que que" "com com com";gap:14px;margin-top:16px}
+.h-hoy{grid-area:hoy}.h-car{grid-area:car}.h-sem{grid-area:sem}.h-rec{grid-area:rec}.h-que{grid-area:que}.h-com{grid-area:com}.hero .dias{font-size:30px;font-weight:700;margin-top:auto}
 .hero .card{display:flex;flex-direction:column;gap:6px}
 .hero .big{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .hero .row{display:flex;align-items:center;gap:12px}
 .btn{align-self:flex-start;border:0;background:var(--ac);color:#fff;border-radius:9px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;margin-top:auto}
 .bar{height:8px;border-radius:99px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--ac)}
 /* móvil: sesión, valoración de recuperación y, debajo, carrera y semana en una fila compacta (spec 0008) */
-@media(max-width:860px){.hero{grid-template-columns:1fr 1fr;grid-template-areas:"hoy hoy" "rec rec" "que que" "car sem"}.h-car,.h-sem{padding:12px}.h-car .big,.h-sem .big{font-size:16px}.hero .dias{font-size:22px}.h-car .sm,.h-sem .sm{font-size:12px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr 1fr;grid-template-areas:"hoy hoy" "rec rec" "que que" "com com" "car sem"}.h-car,.h-sem{padding:12px}.h-car .big,.h-sem .big{font-size:16px}.hero .dias{font-size:22px}.h-car .sm,.h-sem .sm{font-size:12px}}
 .cv{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cv i{width:14px;height:14px;border-radius:50%;flex:none}.cv b{font-size:19px}
 .cmsg{font-size:15px;line-height:1.6;margin-top:10px}
 .ckp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.ckp div{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.ckp b{display:block;font-size:22px;font-weight:700}.ckp span{color:var(--mut);font-size:12px}
@@ -247,8 +247,13 @@ function hero(ver=''){
  // pasos de la misma sesión que enseña la tarjeta Hoy, con steps() como la ficha del día (spec 0052)
  const wk=p&&PL.weeks.find(x=>x.n===p.w),pasos=p?steps(p,wk):[];
  const que=pasos.length?`<div class="card h-que" style="border-left:4px solid ${COL[p.t]}"><h2>Qué hacer</h2><div class="sm">${T0.hecho?'Mañana':'Hoy'} · ${p.label}</div><div>${pasosSesion(pasos,COL[p.t])}</div></div>`:'';
+ // comida de hoy (spec 0053): siempre la de hoy, aunque la tarjeta de la sesión ya enseñe mañana. Datos de ui/nutricion.js
+ const C=comidaDeHoy(today,M);
+ const com=C?`<div class="card h-com" style="border-left:4px solid ${C.col}"><h2>Qué comer hoy</h2><div class="sm">${C.tipo}</div><div class="kp" style="margin:0">${C.kp.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>`+
+  (C.sinDeficit?`<div class="sm">➕ ${C.sinDeficit}</div>`:'')+`<div>${pasosSesion(C.menu,C.col)}</div><div class="sm">${C.aviso}</div>`+
+  `<a href="#" style="color:var(--ac)" onclick="irA('nu');return false">Ver Nutrición</a></div>`:'';
  return `<div class="hero">`+
-  `<div class="card h-hoy" style="border-left:4px solid ${p?COL[p.t]:'var(--bd)'}"><h2>${T0.hecho?'Mañana':'Hoy'} · ${fD(dia+' 00:00')}</h2>${p?`<div class="row"><div class="ic" style="background:${COL[p.t]}22">${ICO[p.t]||'😴'}</div><div><div class="big">${p.label}</div><div class="sm">${p.km?p.km+' km · ':''}${(nutDay(dia,p)||{}).kcal||''} kcal</div></div></div><button class="btn" onclick="openSession('${dia}')">Ver sesión</button>`:'<div class="big">Fuera del plan</div>'}${T0.hecho?`<div class="sm">✓ Hoy hecho:${hechasDelDia(today).map(r=>`<div style="margin-top:4px"><a href="#" style="color:var(--ac)" onclick="openAct(${r.activityId});return false">${escN(textoHecha(r))}</a></div>`).join('')}<div style="margin-top:8px"><a href="#" style="color:var(--mut)" onclick="openSession('${today}');return false">Ver el plan de hoy</a></div></div>`:''}</div>`+ver+que+
+  `<div class="card h-hoy" style="border-left:4px solid ${p?COL[p.t]:'var(--bd)'}"><h2>${T0.hecho?'Mañana':'Hoy'} · ${fD(dia+' 00:00')}</h2>${p?`<div class="row"><div class="ic" style="background:${COL[p.t]}22">${ICO[p.t]||'😴'}</div><div><div class="big">${p.label}</div><div class="sm">${p.km?p.km+' km · ':''}${(nutDay(dia,p)||{}).kcal||''} kcal</div></div></div><button class="btn" onclick="openSession('${dia}')">Ver sesión</button>`:'<div class="big">Fuera del plan</div>'}${T0.hecho?`<div class="sm">✓ Hoy hecho:${hechasDelDia(today).map(r=>`<div style="margin-top:4px"><a href="#" style="color:var(--ac)" onclick="openAct(${r.activityId});return false">${escN(textoHecha(r))}</a></div>`).join('')}<div style="margin-top:8px"><a href="#" style="color:var(--mut)" onclick="openSession('${today}');return false">Ver el plan de hoy</a></div></div>`:''}</div>`+ver+que+com+
   `<div class="card h-car"><h2>Próxima carrera</h2>${nx?`<div class="big">${nx.nombre}</div><div class="sm">${nx.distancia} · ${fD(nx.fecha+' 00:00')}${nx.provisional?' · fecha provisional':''}</div><div class="dias">${days===0?'¡Hoy!':days+' días'}</div>`:'<div class="sm">Sin carreras próximas</div>'}</div>`+
   `<div class="card h-sem"><h2>Esta semana</h2><div class="big">${fN(ak,1)} <span class="sm">de ${Math.round(pk)} km</span></div><div class="bar"><i style="width:${pk?Math.min(100,ak/pk*100):0}%"></i></div><div class="sm" style="margin-top:auto">Última actividad: <a href="#" style="color:var(--ac)" onclick="openAct(${last.activityId});return false">${last.activityName||ti(last.type)[0]}</a> · ${fD(last.startTimeLocal)}</div></div>`+
  `</div>`}
@@ -651,6 +656,8 @@ function notasEnlazar(el){
 }
 
 // Los filtros de periodo y tipo solo afectan a Entrenamientos
+// ir a una pestaña desde un enlace de la página
+function irA(t){st.tab=t;setTab();scrollTo({top:0,behavior:'instant'})}
 function setTab(){document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['hoy','rs','ag','rd','ls','pl','nu','no'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,nu:renderNu,no:renderNo})[st.tab]()}
 function renderChips(){const TP=tiposPeriodo(st.range);  // ui/actividad.js (spec 0034)
  $('#chips').innerHTML=`<button class="chip ${st.type==='all'?'on':''}" data-t="all">Todos <em>${TP.total}</em></button>`+TP.tipos.map(([t,n])=>`<button class="chip ${st.type===t?'on':''}" data-t="${t}"><i style="background:${ti(t)[2]}"></i>${ti(t)[0]} <em>${n}</em></button>`).join('');

@@ -244,6 +244,12 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 
 ---
 
+### Hoy: qué comer (spec 0053)
+
+`comidaDeHoy()` de `ui/nutricion.js` da el tipo de día de `nutDay()`, calorías, carbohidratos, proteína, grasa, el menú de ejemplo de ese tipo (`MENUS_NUT`: `hard`, `mid`, `easy`), la línea de los días sin déficit y el aviso. La tarjeta «Qué comer hoy» de `hero()` es siempre la de hoy y enlaza a Nutrición con `irA()`. En la app nativa llega como `comidaHoy` (`datos.json`, formato 11) y solo sale el día de la generación.
+
+---
+
 ### Km previstos de la semana (spec 0045)
 
 En todas las pestañas y en la app nativa son el total semanal del plan (`semanas[].km`), con `kmPlanSemana()` de `ui/plan.js`; el Resumen (`coach.py`) ya usaba ese valor. Los km de cada sesión solo se muestran en su día. Fuera de las semanas del plan se suman los días.
@@ -450,7 +456,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 
 | `data-t` | Título | Función de render | Qué muestra |
 |---|---|---|---|
-| `hoy` | Hoy | `renderHoy` | Última sincronización; tarjetas de hoy, «Qué hacer», próxima carrera, semana; valoración de recuperación; «Cómo estás» (sueño, VFC, pulso y Body Battery en una franja `.rsg`); pasos y calorías de hoy (spec 0030). |
+| `hoy` | Hoy | `renderHoy` | Última sincronización; tarjetas de hoy, «Qué hacer», «Qué comer hoy», próxima carrera, semana; valoración de recuperación; «Cómo estás» (sueño, VFC, pulso y Body Battery en una franja `.rsg`); pasos y calorías de hoy (spec 0030). |
 | `rs` | Resumen | `renderRs` | Veredicto, frases del entrenador en lista (`msg_partes`), KPI, avisos y consejos de `coach.py`. |
 | `ag` | Agenda | `renderAg` | Una tarjeta por día: plan, actividades, recuperación, valoración y resumen. |
 | `rd` | Forma | `renderRd` | VO2, predicciones, umbral de lactato, pesos y, al final, «Recuperación y actividad diaria · 30 días» (`recHist()` con leyenda de sueño y `dailyHist()`; spec 0030). |

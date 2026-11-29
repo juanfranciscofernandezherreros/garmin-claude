@@ -4,7 +4,7 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| B1 | Hoy: mostrar los carbohidratos del día junto a las calorías, con enlace a Nutrición | propuesta en la conversación | baja | pendiente |
+| B1 | Hoy: mostrar los carbohidratos del día junto a las calorías, con enlace a Nutrición | propuesta en la conversación | baja | hecho (spec 0053, T2) |
 | B2 | Hoy: nota rápida sobre cómo ha ido la sesión, con las notas existentes | propuesta en la conversación | baja | pendiente |
 | B3 | Hoy: una línea con la sesión de mañana | propuesta en la conversación | baja | pendiente |
 

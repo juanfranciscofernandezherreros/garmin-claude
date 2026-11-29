@@ -109,7 +109,7 @@ private fun Principal(d: Datos) {
         ) { relleno ->
             val mod = Modifier.padding(relleno)
             when (seccion) {
-                Seccion.HOY -> HoyPantalla(d, mod, { ficha = it }, { act = it })
+                Seccion.HOY -> HoyPantalla(d, mod, { ficha = it }, { act = it }, { seccion = Seccion.NUTRICION })
                 Seccion.RESUMEN -> ResumenPantalla(d, mod)
                 Seccion.AGENDA -> AgendaPantalla(d, mod, { ficha = it }, { act = it })
                 Seccion.FORMA -> FormaPantalla(d, mod)

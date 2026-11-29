@@ -128,6 +128,7 @@ El detalle de cada fallo queda en `sync.log`.
 | `datos_dashboard.py` | Calcula los datos del dashboard desde Supabase. |
 | `datos_bd.py` | Guarda y lee en Supabase los datos de Garmin y los pesajes a mano. |
 | `.env.example`, `db/esquema_supabase.sql` | Ejemplo de la cadena de conexión y tablas de Supabase. |
+| `db/0057_usuarios.sql`, `db/0057_deshacer.sql` | Paso a datos por usuario (spec 0057) y vuelta atrás. |
 | `android/` | App nativa en Kotlin (Compose) con Hoy, Agenda y Plan; `android/compilar.ps1` la compila e instala. |
 | `ui/plan.js`, `ui/exportar_app.js` | Lógica del plan común al dashboard y a la app nativa, y su exportación a `datos.json`. |
 | `apk/` | APK de Android (Cordova) con el mismo dashboard; `apk/compilar.ps1` la compila e instala. |
@@ -153,5 +154,6 @@ Mantén el repositorio privado. Si lo compartes, revisa antes que no se cuele na
 ## Limitaciones
 
 - El plan de entrenamiento está en Supabase (tabla `garmin.plan`). Pon en `.env` la línea `SUPABASE_DB_URL=…` (cadena de conexión del proyecto; nunca en `.env.example`). Se consulta y cambia con `python plan_bd.py ver|poner|borrar`; antes de escribir se valida y, si hay un error, no se guarda nada. Cada valor anterior queda en `garmin.plan_historial`. Sin conexión no se puede consultar el plan ni generar el dashboard. Opcional: guarda el certificado de Supabase en `certs/supabase-ca.crt` para que se verifique el servidor. La semana tipo (qué toca cada día) sigue en el código.
+- Todos los datos son de un usuario (`garmin.users`), con sus roles en `garmin.users_roles`. Todavía no hay inicio de sesión: con un solo usuario no hay que configurar nada; con varios, pon `GARMIN_USUARIO=nombre` en `.env`. En una instalación nueva, tras ejecutar `db/esquema_supabase.sql`, crea tu usuario con las dos órdenes que explica al principio. `python datos_bd.py usuario` dice de quién son los datos.
 - Los scripts de entrenamientos están en [scripts/entrenamientos/](scripts/entrenamientos/README.md) como referencia para crear sesiones nuevas. No tocan Garmin salvo que se ejecuten con `--ejecutar`.
 - Las rutas y el entorno están pensados para Windows.

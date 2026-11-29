@@ -5,6 +5,8 @@ Uso:
   python plan_bd.py poner SECCION CLAVE FICHERO    crea o cambia una entrada con el JSON de FICHERO («-» = entrada estándar)
   python plan_bd.py borrar SECCION CLAVE           borra una entrada
 Secciones: dias (clave AAAA-MM-DD), semanas (n), carreras («fecha nombre»), detalle (n.º de semana), textos (parte).
+Cada fila es de un usuario (spec 0057): se lee y se escribe la del usuario activo, GARMIN_USUARIO (entorno o .env)
+o, si no está, el único que haya.
 Antes de escribir se valida el plan entero; con errores no se escribe nada. El valor anterior queda en
 garmin.plan_historial. La conexión sale de SUPABASE_DB_URL (entorno o .env) y nunca se muestra.
 No hay copia local (spec 0041): sin conexión no hay plan.
@@ -78,6 +80,24 @@ def conectar():
         raise PlanError(f"no se puede conectar con Supabase ({type(e).__name__})") from None
 
 
+def usuario_actual(con):
+    """El id del usuario activo (spec 0057). Todavía no hay inicio de sesión: es GARMIN_USUARIO o, si no está,
+    el único usuario que haya. Cuando haya login, solo cambia esta función."""
+    nombre = _variable("GARMIN_USUARIO")
+    try:
+        if nombre:
+            filas = con.run("SELECT id FROM garmin.users WHERE username = :n", n=nombre)
+        else:
+            filas = con.run("SELECT id FROM garmin.users ORDER BY id LIMIT 2")
+    except Exception as e:
+        raise PlanError(f"no se puede leer el usuario ({type(e).__name__}); ¿falta aplicar db/0057_usuarios.sql?") from None
+    if not filas:
+        raise PlanError("GARMIN_USUARIO no es ningún usuario de Supabase" if nombre else "no hay ningún usuario en Supabase")
+    if len(filas) > 1:
+        raise PlanError("hay varios usuarios: indica cuál con GARMIN_USUARIO en .env")
+    return filas[0][0]
+
+
 def montar(filas):
     """Filas (seccion, clave, datos) → el plan con su forma de siempre."""
     por = {}
@@ -95,15 +115,15 @@ def montar(filas):
     return plan
 
 
-def _leer_remoto(con):
-    return montar(con.run("SELECT seccion, clave, datos FROM garmin.plan"))
+def _leer_remoto(con, usuario):
+    return montar(con.run("SELECT seccion, clave, datos FROM garmin.plan WHERE user_id = :u", u=usuario))
 
 
 def leer():
     """El plan de Supabase."""
     con = conectar()
     try:
-        return _leer_remoto(con)
+        return _leer_remoto(con, usuario_actual(con))
     except PlanError:
         raise
     except Exception as e:
@@ -157,20 +177,22 @@ def _cambiar(seccion, clave, datos=None, borrar=False):
     from comprobar import plan as validar
     con = conectar()
     try:
+        usuario = usuario_actual(con)
         # Bloqueo hasta el COMMIT: dos cambios a la vez no pueden validarse sobre un plan que ya no existe
         con.run("BEGIN")
         con.run("LOCK TABLE garmin.plan IN EXCLUSIVE MODE")
-        nuevo = aplicar(_leer_remoto(con), seccion, clave, datos, borrar)
+        nuevo = aplicar(_leer_remoto(con, usuario), seccion, clave, datos, borrar)
         if validar(datos=nuevo):
             con.run("ROLLBACK")
             raise PlanError("el cambio deja el plan con errores de formato: no se ha escrito nada")
         if borrar:
-            con.run("DELETE FROM garmin.plan WHERE seccion = :s AND clave = :c", s=seccion, c=clave)
+            con.run("DELETE FROM garmin.plan WHERE user_id = :u AND seccion = :s AND clave = :c",
+                    u=usuario, s=seccion, c=clave)
         else:
-            con.run("INSERT INTO garmin.plan (seccion, clave, datos) VALUES (:s, :c, CAST(:d AS jsonb)) "
-                    "ON CONFLICT (seccion, clave) DO UPDATE SET datos = EXCLUDED.datos, actualizado = now() "
+            con.run("INSERT INTO garmin.plan (user_id, seccion, clave, datos) VALUES (:u, :s, :c, CAST(:d AS jsonb)) "
+                    "ON CONFLICT (user_id, seccion, clave) DO UPDATE SET datos = EXCLUDED.datos, actualizado = now() "
                     "WHERE garmin.plan.datos IS DISTINCT FROM EXCLUDED.datos",
-                    s=seccion, c=clave, d=json.dumps(datos, ensure_ascii=False))
+                    u=usuario, s=seccion, c=clave, d=json.dumps(datos, ensure_ascii=False))
         con.run("COMMIT")
     except PlanError:
         raise

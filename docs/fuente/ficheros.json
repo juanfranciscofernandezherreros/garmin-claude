@@ -456,8 +456,18 @@
  },
  "db/esquema_supabase.sql": {
   "grupo": "Base de datos",
-  "que": "Esquema `garmin` de Supabase: tablas de Garmin, `plan` y `plan_historial`, con RLS.",
+  "que": "Esquema `garmin` de Supabase: usuarios y roles, tablas de Garmin, `plan` y `plan_historial`, con RLS.",
   "cuando": "Al crear o cambiar el esquema"
+ },
+ "db/0057_usuarios.sql": {
+  "grupo": "Base de datos",
+  "que": "Migración de la spec 0057: crea usuarios y roles y asigna todos los datos a un usuario.",
+  "cuando": "Una sola vez, a mano"
+ },
+ "db/0057_deshacer.sql": {
+  "grupo": "Base de datos",
+  "que": "Vuelve al esquema anterior a la spec 0057; solo con un único usuario.",
+  "cuando": "Una sola vez, a mano"
  },
  "datos_bd.py": {
   "grupo": "Base de datos",

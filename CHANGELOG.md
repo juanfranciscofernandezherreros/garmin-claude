@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Media mañana en los menús de ejemplo (spec 0067)
+- **Qué:** los tres menús de ejemplo (día duro, medio y suave) tienen una línea «Media mañana» entre el desayuno y la comida, en Nutrición y en «Qué comer hoy». Sin cambios en calorías ni macros.
+- **Por qué:** lo pide el usuario.
+- **Ficheros:** `ui/nutricion.js` (`MENUS_NUT`), spec 0067 y documentación.
+- **Verificación:** `plan`, `coherencia`, `dashboard`, `navegador` y `servidor`: OK; Nutrición y Hoy revisadas en escritorio y a 375 px, sin scroll horizontal; el único 404 es `api/comidas` en el servidor estático.
+- **Commit:** este (spec 0067).
+
 ## 2026-11-30 — Regla de revisión de la media (spec 0066)
 - **Qué:** regla `revision-media.md`: al pedir «haz la revisión de la media», sincronizar sin borrar, leer actividades, parciales, recuperación, notas y plan, preguntar lo que falte, dar las señales y una recomendación sobre el objetivo, sin cambiar el plan.
 - **Por qué:** el usuario quiere poder repetir la revisión siempre igual.

@@ -473,3 +473,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0066 | CA2 | El objetivo y el ritmo se leen del plan. | Cumple | La regla remite a `textos.objetivo` y no copia sus valores |
 | 0066 | CA3 | Regla documentada y comprobaciones en OK. | Cumple | `comprobar.py reglas`, `specs` y `docs`: OK |
 | 0066 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |
+| 0067 | CA1 | Los tres menús de Nutrición muestran «Media mañana» tras el desayuno. | Cumple | Navegador: las tres tarjetas de ejemplo, en orden Desayuno, Media mañana, Comida |
+| 0067 | CA2 | La tarjeta de comida de Hoy la muestra. | Cumple | Navegador: «Qué comer hoy» con la media mañana del día medio |
+| 0067 | CA3 | Comprobaciones en OK y sin scroll horizontal a 375 px. | Cumple | `plan`, `coherencia`, `dashboard`, `navegador` y `servidor`: OK; 375 px sin scroll |
+| 0067 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |

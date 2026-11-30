@@ -18,7 +18,7 @@ TEMPLATE = r"""<!doctype html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%83%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--tx:#14181f;--mut:#667085;--bd:#e6e8ec;--ac:#2563eb;--sh:0 1px 2px rgba(16,24,40,.06);
- --ok:#16a34a;--warn:#d97706;--bad:#dc2626;--neutral:#94a3b8}/* colores de estado (spec 0008): bien, atención, mal, neutro */
+ --ok:#16a34a;--warn:#d97706;--bad:#dc2626;--neutral:#94a3b8;--club:#9333ea;--club-f:#7e22ce}/* colores de estado (spec 0008): bien, atención, mal, neutro */
 @media(prefers-color-scheme:dark){:root{--bg:#0d1014;--card:#161a20;--tx:#e9ecf1;--mut:#97a0ad;--bd:#262c35;--ac:#6ea0ff;--sh:none}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -78,7 +78,9 @@ th{color:var(--mut);font-weight:600;font-size:11px}td:first-child,th:first-child
 .chip2{font-size:10.5px;line-height:1.25;border-radius:5px;padding:2px 4px;overflow:hidden}.chip2 .lb{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip2 b{font-weight:600}
 .done{font-size:10.5px;color:var(--ok);font-weight:600}
 .cc.sm2{cursor:default;align-items:center;justify-content:center;text-align:center;background:var(--bg)}.cc.sm2 b{font-size:14px}.cc.sm2 span{font-size:10px;color:var(--mut)}
-@media(max-width:620px){.cg{grid-template-columns:repeat(7,minmax(0,1fr)) 44px;gap:2px}.cc{min-height:60px;padding:2px}.chip2 .lb{display:none}.cc.sm2 b{font-size:11px}}
+.cg .cc.club[data-k]{border:3px solid var(--club);background:rgba(147,51,234,.18);padding:2px}.cg .cc.club.td[data-k]{box-shadow:0 0 0 3px var(--ac)}.cg .cc.club.sel[data-k]{background:rgba(147,51,234,.36)}
+.club .chip2{background:var(--club-f);color:#fff}.clubt{display:block;font-style:normal;font-weight:800;font-size:10px;letter-spacing:.04em}.clubk{background:var(--club-f);color:#fff;font-weight:800;border-radius:4px;padding:1px 5px}
+@media(max-width:620px){.club .chip2{padding:2px 1px;text-align:center}.clubt{font-size:9px;letter-spacing:0}.cg{grid-template-columns:repeat(7,minmax(0,1fr)) 44px;gap:2px}.cc{min-height:60px;padding:2px}.chip2 .lb{display:none}.cc.sm2 b{font-size:11px}}
 /* ===== capa de diseño ===== */
 [hidden]{display:none!important}
 :root{--bg:#f5f6f8;--card:#fff;--tx:#0f172a;--mut:#4b5563;--bd:#e5e7eb;--ac:#2563eb;--sh:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.05);--r:14px;color-scheme:light}
@@ -396,7 +398,7 @@ function predCard(){
  const ch=d=>{if(d==null)return '–';return `<span style="color:${d<0?'var(--ok)':d>0?'var(--bad)':'var(--mut)'}">${d<0?'−':d>0?'+':''}${fT(Math.abs(d))}</span>`};
  return `<div class="card c6" style="border-top:3px solid #6366f1"><h2>Predicción de carrera · Garmin</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Distancia</th><th>Tiempo</th><th>Ritmo</th><th>vs 3 meses</th><th>vs 1 año</th></tr></thead><tbody>`+
   Pd.filas.map(F=>`<tr><td><b>${F.nombre}</b></td><td><b>${F.t?fT(F.t):'–'}</b></td><td>${F.t?fP(F.metros/F.t)+' /km':'–'}</td><td>${ch(F.tresMeses)}</td><td>${ch(F.unAnyo)}</td></tr>`).join('')+
-  `</tbody></table></div><div class="sm" style="margin-top:8px">Actualizada el ${fD(Pd.fecha+' 00:00')}. Objetivo del plan para la media: 2:10, que se revisa tras Alcobendas y el test VAM. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.</div><div class="sm" style="margin-top:8px">Evolución de la predicción de la media:</div><div id="pr" style="margin-top:8px"></div></div>`}
+  `</tbody></table></div><div class="sm" style="margin-top:8px">Actualizada el ${fD(Pd.fecha+' 00:00')}. Objetivo del plan para la media: 2:15, que se revisa tras la tirada larga del 13/03. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.</div><div class="sm" style="margin-top:8px">Evolución de la predicción de la media:</div><div id="pr" style="margin-top:8px"></div></div>`}
 // Zapatillas, estado de entrenamiento y equilibrio de carga (spec 0055). Cálculos en ui/forma.js
 function garminCards(){
  const hoy=iso(new Date()),esc=t=>String(t).replace(/</g,'&lt;');
@@ -537,13 +539,13 @@ function renderPl(){
   <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${FASES_PLAN.map((p,i)=>`<div style="background:var(--bg);border-radius:10px;padding:10px 12px"><div class="sm">${i+1}. ${p[0]}</div><b>${p[1]}</b><div class="sm" style="margin-top:2px">${p[2]}</div></div>`).join('')}</div>
   ${(()=>{const SA=semanaActualPlan(today);if(!SA)return '';
    return `<div class="sm" style="margin-top:12px">Ahora estás en la <b>semana ${SA.n}</b>, fase <b>${SA.fase}</b>, con <b>${SA.km} km</b> de carrera previstos:<br>${SA.dias.map(x=>`<b>${x.d}</b> ${x.label}${x.km?' ('+x.km+' km)':''}`).join(' · ')}</div>`})()}
-  <div class="sm" style="margin-top:6px">Semana tipo fuera de semanas de carrera: lunes funcional · martes rodaje · miércoles series del club · jueves funcional de fuerza · viernes Pilates · sábado tirada larga · domingo libre. Pulsa cualquier día del calendario para ver qué hacer y qué comer.</div></div>
+  <div class="sm" style="margin-top:6px">Semana tipo desde enero: se corre lunes, miércoles y sábado, y algunas semanas también el viernes; el club es en miércoles alternos; martes y jueves, descanso, movilidad o fuerza suave. Pulsa cualquier día del calendario para ver qué hacer y qué comer.</div></div>
   <div class="card kpi c4"><b>${Math.max(0,dd(half.fecha))} días</b><span>para la Media Maratón de Madrid</span><br><small>${fdd(half.fecha)}</small></div>`+
  `<div class="card c8"><h2>Próximas carreras</h2><div class="kp">${up.map(r=>`<div><b>${r.distancia}${r.provisional?' <small style="font-weight:400">(prov.)</small>':''}</b><span>${r.nombre}<br>${fdd(r.fecha)} · en ${dd(r.fecha)} días</span></div>`).join('')}</div></div>`+
  compliance(today)+
  `<div class="card c12" id="cal"></div>`+
  `<div class="card c12"><h2>Ritmos de referencia <small style="text-transform:none;letter-spacing:0">· ${TX.ritmos_nota}</small></h2><div class="kp">${TX.ritmos.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div></div>`+
- `<div class="card c12"><h2>Cuestas y bajadas: cómo y por qué</h2><div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${TX.claves.map(x=>`<div style="background:var(--bg);border-radius:10px;padding:10px 12px"><b>${x[0]}</b><div class="sm" style="margin-top:4px">${x[1]}</div></div>`).join('')}</div></div>`+
+ `<div class="card c12"><h2>Claves del plan</h2><div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${TX.claves.map(x=>`<div style="background:var(--bg);border-radius:10px;padding:10px 12px"><b>${x[0]}</b><div class="sm" style="margin-top:4px">${x[1]}</div></div>`).join('')}</div></div>`+
  '</div>';$('#pl').innerHTML=h;renderCal()}
 
 /*__PLAN_JS__*/
@@ -568,12 +570,12 @@ function renderCal(){
  for(let w=0;;w++){const ws=new Date(start);ws.setDate(ws.getDate()+7*w);if(ws>last)break;const pk=kmPlanSemana(iso(ws),M);let ak=0;
   for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(d.getDate()+i);const k=iso(d),p=M[k],a=act[k],inM=d.getMonth()===Mo-1;
    if(a)ak+=a.reduce((x,r)=>x+r.distance/1000,0);
-   h+=`<div class="cc${inM?'':' out'}${k===today?' td':''}${k===st.pd?' sel':''}${p&&p.t==='r'?' rc':''}" data-k="${k}"><div class="dn">${d.getDate()}</div>`+
-    (p&&p.t!=='rest'?`<div class="chip2" style="border-left:3px solid ${C[p.t]};background:${C[p.t]}1f"><span class="lb">${p.label}</span><b>${I[p.t]} ${p.km?p.km+' km':''}</b></div>`:'')+
+   h+=`<div class="cc${inM?'':' out'}${k===today?' td':''}${k===st.pd?' sel':''}${p&&p.t==='r'?' rc':''}${esClub(p)?' club':''}" data-k="${k}"><div class="dn">${d.getDate()}</div>`+
+    (p&&p.t!=='rest'?`<div class="chip2"${esClub(p)?'><em class="clubt">CLUB</em>':` style="border-left:3px solid ${C[p.t]};background:${C[p.t]}1f">`}<span class="lb">${p.label}</span><b>${I[p.t]} ${p.km?p.km+' km':''}</b></div>`:'')+
     (a?`<div class="done">✓ ${fN(a.reduce((x,r)=>x+r.distance/1000,0),1)} km</div>`:'')+`</div>`}
   h+=pk?`<div class="cc sm2"><b>${Math.round(pk)} km</b><span>${ak?fN(ak,1)+' hechos':'plan'}</span></div>`:`<div class="cc sm2"><b>${ak?fN(ak,1):'–'}</b><span>${ak?'km hechos':''}</span></div>`}
  h+='</div>';const p=M[st.pd];
- h+=`<div class="sm" style="margin-top:8px">Pulsa un día para ver qué hacer · ⚡ calidad · 🏃 rodaje · 🛣️ larga · 🔥 funcional · 💪 funcional fuerza · 🧘 Pilates · 🚴 cycling · 🥾 libre · 🏋️ fuerza · 🏁 carrera · ✓ hecho</div>`;
+ h+=`<div class="sm" style="margin-top:8px">Pulsa un día para ver qué hacer · ⚡ calidad · 🏃 rodaje · 🛣️ larga · 🔥 funcional · 💪 funcional fuerza · 🧘 Pilates · 🚴 cycling · 🥾 libre · 🏋️ fuerza · 🏁 carrera · ✓ hecho · <span class="clubk">CLUB</span> en lila: entrenamiento con el club</div>`;
  el.innerHTML=h;
  const go=n=>{const x=new Date(Y,Mo-1+n,1),k=x.getFullYear()+'-'+pad(x.getMonth()+1);if(k>='2026-11'&&k<='2027-04'){st.pm=k;renderCal()}};
  $('#pm0').onclick=()=>go(-1);$('#pm1').onclick=()=>go(1);

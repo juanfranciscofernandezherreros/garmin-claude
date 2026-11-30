@@ -13,6 +13,27 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Días de club en lila en el calendario (spec 0062)
+- **Qué:** en el calendario de la pestaña Plan, los días de club llevan borde y fondo lila fuerte, la palabra «CLUB» y una entrada en la leyenda, en la web, la APK y la app nativa (`datos.json` pasa al formato 14). El texto «Semana tipo» refleja que el viernes no se corre todas las semanas.
+- **Por qué:** el usuario quiere tener presentes esos entrenamientos.
+- **Ficheros:** `ui/plan.js`, `build_dashboard.py`, `ui/exportar_app.js`, `Datos.kt`, `PlanPantalla.kt`, `ARQUITECTURA.md`, documentación.
+- **Verificación:** navegador en escritorio (claro) y 375 px (oscuro): los días con «club» del título en lila y ningún otro, sin errores de consola ni scroll horizontal; `plan`, `dashboard`, `navegador`, `servidor` y `android`: OK. La app nativa no se ha compilado.
+- **Commit:** este (spec 0062).
+
+## 2026-11-30 — Menos kilómetros de enero a abril (sin spec)
+- **Qué:** del 04/01 al 04/04 el máximo semanal baja de 35 a 31 km y el afinado descarga antes. Se acortan rodajes, algunas semanas quedan con 3 salidas, se acortan las dos tiradas largas posteriores al pico y en la semana de la media el ritmo de carrera pasa al miércoles con menos volumen. El resto de sesiones de calidad y la tirada clave se mantienen. Diciembre no cambia. Actualizadas las semanas, el detalle de la semana 19 y la clave «Semana tipo».
+- **Por qué:** al usuario le pareció demasiado volumen y pidió cargar la versión corregida.
+- **Ficheros:** ninguno del código; plan de Supabase (`dias`, `semanas`, `detalle`, `textos`) con `plan_bd.py`.
+- **Verificación:** ensayo previo con la suma de cada semana cuadrada; `plan_bd.py` validó cada escritura; generación con plan, dashboard, navegador y servidor en OK.
+- **Commit:** este (sin spec).
+
+## 2026-11-30 — Plan de la media rehecho en 9 ciclos de 14 días (sin spec)
+- **Qué:** del 30/11 al 04/04 el plan se sustituye entero: semanas A (club el miércoles) y B (una sesión dura y otra ligera), tres test VAM, tirada clave el 13/03 y taper. En diciembre mandan las clases, con 3 días de carrera y la 12K como entrenamiento; del 21/12 al 03/01, 3 salidas flexibles. Fuera la MiniTragamillas; la Carrera de la Primavera deja de ser provisional. Se actualizan semanas, detalle de calidad, ritmos, claves y el objetivo de la media (también en el Resumen, la pestaña Plan, Forma y los textos de la app nativa), y el título de la tarjeta pasa a «Claves del plan».
+- **Por qué:** el usuario pidió revisar el plan desde cero y aprobó la propuesta con diciembre adaptado.
+- **Ficheros:** plan de Supabase (con `plan_bd.py`), `coach.py`, `build_dashboard.py`, `ui/plan.js`, `android/paridad.json`, `PlanPantalla.kt`, `FormaPantalla.kt`.
+- **Verificación:** ensayo previo con los 126 días y los km de cada semana cuadrados; `plan`, `dashboard`, `navegador`, `servidor`, `android` y `docs`: OK. La app nativa no se ha compilado.
+- **Commit:** este (sin spec).
+
 ## 2026-11-30 — Ciclos de carrera 2 a 10 hasta la media maratón (sin spec)
 - **Qué:** del 14/12 al 04/04 el plan pasa a los ciclos que dio el usuario, con sus días, sesiones y tiempos. Cambios acordados para los choques: la 12K del 19/12 hace de tirada larga (antes activación corta y después descanso) y el test VAM del 23/12 sustituye a las cuestas, con el rodaje del día anterior recortado. El ciclo 1 se queda recortado. Semanas 4 a 19 recalculadas y detalle de calidad actualizado.
 - **Por qué:** es el plan de carrera del usuario; pidió que se decidiera cómo resolver los choques.
@@ -46,84 +67,84 @@ Formato de cada entrada:
 - **Por qué:** el usuario ha fijado su calendario de diciembre y estará fuera desde el 21.
 - **Ficheros:** ninguno del código; plan de Supabase (`dias`, `semanas`, `carreras`) con `plan_bd.py poner`.
 - **Verificación:** `plan_bd.py` validó cada cambio; generación con plan, dashboard, navegador y servidor en OK.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-30 — Pestaña Peso con la báscula (spec 0060)
 - **Qué:** tabla nueva `bascula` en Supabase (composición corporal por día, RLS sin políticas), comandos `bascula`, `basculas` y `quitar-bascula` en `datos_bd.py` (el peso se copia como pesaje a mano), `PL.bascula` y pestaña nueva **Peso** (`renderPs`, cálculos en `ui/peso.js`): última medición con la diferencia de cada valor respecto a la anterior, próxima revisión de los lunes, gráficas e historial. Primera medición apuntada.
 - **Por qué:** la báscula da mucho más que el peso y el usuario quiere revisarlo cada lunes.
 - **Ficheros:** `db/0060_bascula.sql`, `db/esquema_supabase.sql`, `datos_bd.py`, `datos_dashboard.py`, `build_dashboard.py`, `ui/peso.js`, `android/paridad.json` (tarjetas `pendiente`), spec 0060, README, ARQUITECTURA, `docs/fuente/`, `docs/criterios.md` e `ingenieria-inversa.html`.
 - **Verificación:** tabla con RLS, sin políticas ni permisos públicos; el CLI rechaza campos desconocidos, valores fuera de rango y fechas futuras; dashboard, navegador, apk, android (aviso por las tarjetas pendientes), connectiq, reglas, specs y docs en OK; pestaña vista en escritorio y a 375 px en oscuro sin errores ni scroll horizontal, y con una segunda medición de prueba (solo en el navegador) para las diferencias y las gráficas.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-29 — App del reloj en Connect IQ (spec 0059, en curso)
 - **Qué:** carpeta nueva `connectiq/` con la app «Plan» en Monkey C para el Forerunner 255: vista rápida con la sesión de hoy y, al abrirla, Hoy, Resumen, Semana (con pasos), Carreras y Forma. `build_dashboard.py` escribe sus datos (`datos_reloj()`) recortando `datos.json` de la app nativa; `connectiq/compilar.ps1` la compila a mano; comprobación nueva `comprobar.py connectiq` y regla `connectiq.md`.
 - **Por qué:** ver el plan y el Resumen en el reloj sin sacar el móvil.
 - **Ficheros:** `connectiq/`, `build_dashboard.py`, `comprobar.py`, `.gitignore`, reglas `connectiq.md` y `lanzadores.md`, `CLAUDE.md`, README, ARQUITECTURA, `docs/fuente/` y `docs/generar.py`.
 - **Verificación:** `connectiq`, `reglas`, `specs` y `docs` en OK; datos generados (35 días, 16,6 KB); `compilar.ps1` sin SDK avisa y sale con 3; con el SDK 9.3.0 compila sin errores ni avisos para `fr255` y `fr255m`. Simulador: vista rápida del 255 (6,8 de 59,9 KB) y pantalla Hoy. Instalada en el reloj por el usuario: funciona. Sin comprobar en el reloj los casos sin datos (CA6).
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-29 — El botón de sincronizar pasa a ser flotante (spec 0058)
 - **Qué:** el botón «Sincronizar con Garmin» deja el pie y pasa a ser un botón redondo azul fijo abajo a la derecha, en todas las pestañas, con los mensajes en un globo encima.
 - **Por qué:** al pie, con letra pequeña, no se encontraba.
 - **Ficheros:** `build_dashboard.py`, `comprobar_navegador.js`, spec 0058, README, skill `dashboard-al-dia`, ARQUITECTURA y documentación.
 - **Verificación:** `plan`, `dashboard`, `navegador` y `servidor` en OK; a mano, botón visto en escritorio y a 375 px con el tema oscuro, sin scroll horizontal, y aviso de `garmin_login.py` sin sesión.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-29 — Sincronizar con Garmin desde el dashboard (spec 0058)
 - **Qué:** botón «Sincronizar con Garmin» al pie del dashboard servido en el ordenador. Ejecuta `garmin_sync.py` y `garmin_details.py` mediante la ruta nueva `POST api/sincronizar` de `notas_local.py`, enseña el resumen de recuentos y vuelve a leer los datos. Solo una a la vez, con un límite de 10 minutos, sin argumentos de la petición y sin borrar actividades. Comprobación nueva `comprobar.py servidor`.
 - **Por qué:** recargar no traía los datos nuevos de Garmin si antes no se sincronizaba en una terminal (pendiente 0049/B1).
 - **Ficheros:** `notas_local.py`, `build_dashboard.py`, `comprobar.py`, `comprobar_navegador.js`, `docs/openapi.json`, regla `privacidad.md`, skill `dashboard-al-dia`, README, ARQUITECTURA y documentación.
 - **Verificación:** `plan`, `dashboard`, `navegador` y `servidor` en OK; a mano, sin sesión de Garmin (aviso de `garmin_login.py`), dos a la vez (409) y una sincronización real con el resumen y la página releída; a 375 px sin scroll horizontal y con el tema oscuro.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-29 — Los datos pertenecen a un usuario con roles (spec 0057)
 - **Qué:** tablas de usuarios, roles y la relación entre ambos; un usuario con `ROLE_USER` y `ROLE_RUNNER`; todo lo guardado es suyo, y el programa lee y escribe solo lo del usuario activo. Sin inicio de sesión; los roles no dan ni quitan permisos.
 - **Por qué:** base para un futuro inicio de sesión.
 - **Ficheros:** `db/0057_usuarios.sql`, `db/0057_deshacer.sql`, `db/esquema_supabase.sql`, `plan_bd.py`, `datos_bd.py`, `notas_local.py`, `.env.example`, regla `privacidad.md` y documentación.
 - **Verificación:** ensayo de la migración y de la vuelta atrás sin guardar; aplicada con las mismas filas y el mismo contenido en las ocho tablas; prueba con un segundo usuario deshecha; instalación nueva igual que la base migrada; sincronización, nota de prueba creada, cambiada y borrada, `plan`, `dashboard` y `navegador` en OK.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-29 — El plan sin contradicciones (spec 0056)
 - **Qué:** ritmos de las carreras coherentes con 2:10; kilómetros reales de dos miércoles de abril y un rodaje opcional que ya no cuenta como día duro; textos y fases corregidos; las frases que anuncian otro día toman la sesión real; el Resumen solo habla de lo que queda.
 - **Por qué:** una revisión de las 22 semanas encontró textos que contradecían el calendario y ritmos incompatibles entre sí.
 - **Ficheros:** `ui/plan.js`, `ui/nutricion.js`, `ui/exportar_app.js`, `build_dashboard.py`, `coach.py`, `comprobar.py`, regla `plan.md` y documentación; plan en Supabase (textos, semanas 19 y 21, detalle 21 y los días 29/11 y 7/4).
 - **Verificación:** ensayo con una copia del plan; después, 13 comprobaciones sobre todos los días con el plan real y 10 del Resumen con fechas fijas; `plan`, `dashboard`, `navegador`, `apk` y `android` en OK; la app nativa compila (no instalada ni vista en un móvil). Valores anteriores en `garmin.plan_historial`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-29 — Zapatillas, estado de entrenamiento y técnica de carrera (spec 0055)
 - **Qué:** tres tarjetas nuevas en Forma (zapatillas, estado de entrenamiento y equilibrio de carga), con la fecha del dato, y cuatro datos de técnica en la ficha de cada actividad. Igual en la app nativa (`datos.json`, formato 13). La sincronización pide zapatillas y estado solo con consultas de lectura.
 - **Por qué:** estaban en la cuenta de Garmin o ya guardados y no se veían.
 - **Ficheros:** `garmin_sync.py`, `datos_bd.py`, `datos_dashboard.py`, `build_dashboard.py`, `ui/forma.js`, `ui/actividad.js`, `ui/exportar_app.js`, `Datos.kt`, `FormaPantalla.kt`, `FichaActividad.kt`, `paridad.json` y documentación.
 - **Verificación:** 10 pruebas de sincronización simulada y 10 de la interfaz; sincronización real; navegador en escritorio, 375 px y oscuro; `dashboard`, `navegador`, `android` y `apk` en OK; la app nativa compila (no instalada ni vista en un móvil).
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-29 — Calendario de comidas en Nutrición (spec 0054)
 - **Qué:** calendario por meses con el tipo de cada día; al pulsar un día se ve su comida. Sustituye a «Hoy» y «Esta semana» de Nutrición. Igual en la app nativa (`datos.json`, formato 12). Además, la tabla de «Gasto y pérdida prevista» ya no provoca scroll horizontal en el móvil.
 - **Por qué:** no se podía ver la comida de otro día. El scroll horizontal ya existía.
 - **Ficheros:** `ui/nutricion.js`, `build_dashboard.py`, `ui/exportar_app.js`, `Datos.kt`, `NutricionPantalla.kt`, `paridad.json` y documentación.
 - **Verificación:** 12 pruebas del calendario; navegador con ratón y teclado, 375 px y oscuro, y las 8 pestañas sin scroll horizontal; `dashboard`, `navegador`, `android` y `apk` en OK; la app nativa compila (no instalada ni vista en un móvil).
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-29 — Hoy enseña qué comer (spec 0053)
 - **Qué:** tarjeta «Qué comer hoy» con el menú de ejemplo del tipo de día, calorías y macronutrientes y enlace a Nutrición; menú nuevo para el día medio y títulos de los menús sin día de la semana. Igual en la app nativa (`datos.json`, formato 11).
 - **Por qué:** para saber qué comer había que ir a Nutrición, y no había menú para el día medio.
 - **Ficheros:** `ui/nutricion.js`, `build_dashboard.py`, `ui/exportar_app.js`, `Datos.kt`, `HoyPantalla.kt`, `App.kt`, `paridad.json` y documentación.
 - **Verificación:** 10 pruebas de `comidaDeHoy()`; navegador en escritorio, 375 px y oscuro; `dashboard`, `navegador`, `android` y `apk` en OK; la app nativa compila (no instalada ni vista en un móvil).
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-29 — Hoy dice de cuándo son sus datos y enseña la sesión (spec 0052)
 - **Qué:** «hoy» y «anoche» solo salen con datos del día; sin señales de hoy, la recuperación dice «Sin datos de hoy»; se muestra la última sincronización con Garmin y la tarjeta «Qué hacer». Igual en la app nativa (`datos.json`, formato 10).
 - **Por qué:** se enseñaban datos de otro día como si fueran de hoy y, sin datos, podía recomendar entrenar como estaba previsto.
 - **Ficheros:** `ui/salud.js`, `build_dashboard.py`, `datos_bd.py`, `datos_dashboard.py`, `notas_local.py`, `ui/exportar_app.js`, `Datos.kt`, `HoyPantalla.kt`, `paridad.json` y documentación.
 - **Verificación:** 15 pruebas de `ui/salud.js` con datos inventados; navegador en escritorio, 375 px y oscuro; `dashboard`, `navegador`, `android` y `apk` en OK; la app nativa compila (no instalada ni vista en un móvil).
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-29 — La sincronización recoge cambios y huecos (spec 0051)
 - **Qué:** actualiza las actividades de los últimos 30 días que hayan cambiado, avisa de las borradas en Garmin (solo las borra con `--borrar-eliminadas`), repasa 7 días, rellena los huecos diarios de los últimos 90 y reintenta los apartados que falten en el detalle.
 - **Por qué:** lo ya guardado no se volvía a leer y un fallo suelto podía quedarse sin reintentar.
 - **Ficheros:** `garmin_sync.py`, `garmin_details.py`, `datos_bd.py`, skill `dashboard-al-dia`, README, ARQUITECTURA y documentación.
 - **Verificación:** 17 pruebas con Garmin y base de datos simulados; SQL nuevo con una fila ficticia en una transacción deshecha; dos sincronizaciones reales seguidas en `Sync OK` sin actividades actualizadas; generación con `dashboard: OK` y `navegador: OK`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ---
 
@@ -132,91 +153,91 @@ Formato de cada entrada:
 - **Por qué:** lo pediste: ver y probar la API sin leer el código ni usar `curl`.
 - **Ficheros:** `docs/openapi.json`, `ui/vendor/swagger-ui/`, `.gitattributes`, `notas_local.py`, `comprobar.py`, regla `privacidad.md`, README, ARQUITECTURA e ingeniería inversa.
 - **Verificación:** los criterios de la spec, en `docs/criterios.md`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — README sin la sección «Tener al día el programa» (sin spec)
 - **Qué:** se quita la sección y la fila de «Si algo falla» que la citaba pasa a decir que se vuelva a abrir el dashboard.
 - **Por qué:** lo pediste; ya la habías quitado en tu copia.
 - **Ficheros:** `README.md`, `CHANGELOG.md`.
 - **Verificación:** `comprobar.py specs` OK.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — El dashboard se lee de Supabase al abrirlo (spec 0049)
 - **Qué:** `datos_dashboard.py` calcula los datos; `notas_local.py` sirve la página con los datos del momento (y `api/datos`), recalculando solo si algo cambió; `build_dashboard.py` queda para la copia estática, las apps y las comprobaciones.
 - **Por qué:** lo pediste: con todo en Supabase no debería hacer falta regenerar para ver un cambio.
 - **Ficheros:** `datos_dashboard.py`, `build_dashboard.py`, `notas_local.py`, `docs/generar.py`, reglas, skill, README, ARQUITECTURA, CLAUDE.md e ingeniería inversa.
 - **Verificación:** los criterios de la spec, en `docs/criterios.md`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — Plan rehecho tras el análisis (spec 0048)
 - **Qué:** objetivo único de 2:10 con ritmos coherentes; los miércoles muestran la sesión del plan con sus km; pico de 42 km con 4 días de carrera; lunes de funcional suave para no pasar de 3 días exigentes; textos de la pestaña Plan al día.
 - **Por qué:** el análisis encontró objetivos y ritmos contradictorios, series ocultas y demasiada carga.
 - **Ficheros:** `ui/plan.js`, `build_dashboard.py`, `comprobar.py`, regla `plan.md`, ARQUITECTURA e ingeniería inversa; plan en Supabase.
 - **Verificación:** los criterios de la spec, en `docs/criterios.md`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — Reparto de los km de la semana entre los días (spec 0047)
 - **Qué:** el miércoles recibe los km restantes, hay un cuarto rodaje el viernes de la semana 6 a la 18 y la tirada no se sustituye por bici. Ajustada la semana del 30/11.
 - **Por qué:** los días no sumaban el total semanal.
 - **Ficheros:** `ui/plan.js`, ARQUITECTURA e ingeniería inversa; plan en Supabase.
 - **Verificación:** los criterios de la spec, en `docs/criterios.md`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — Plan reestructurado hasta la media maratón, con test VAM (sin spec)
 - **Qué:** nuevos totales y tiradas de las semanas del 30/11 al 29/03, sin repetir tirada en semanas seguidas y con pico de 37 km. La semana del 21/12 queda con 4 días de carrera y el test VAM el 23. Actualizados dos textos fijos de la pestaña Plan.
 - **Por qué:** cambio de plan aprobado en el chat.
 - **Ficheros:** ninguno del programa; el plan está en Supabase. `CHANGELOG.md`.
 - **Verificación:** validación del plan al guardar; dashboard regenerado con las comprobaciones OK.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — Un solo skill: dashboard-al-dia (spec 0046)
 - **Qué:** nuevo skill que trae el código, sincroniza Garmin, regenera, comprueba y abre el dashboard, sin compilar las apps. Se borran los nueve anteriores y sus referencias.
 - **Por qué:** lo pediste.
 - **Ficheros:** `.claude/skills/`, `.claude/rules/`, `CLAUDE.md`, README, ARQUITECTURA, `scripts/entrenamientos/README.md` e ingeniería inversa.
 - **Verificación:** los criterios de la spec, en `docs/criterios.md`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — Los mismos km previstos en todas las pestañas (spec 0045)
 - **Qué:** Hoy, Agenda, Plan y la app nativa usan el total semanal del plan, como el Resumen. La semana del 23 al 29 pasa a 20 km con tirada de 12.
 - **Por qué:** los km no coincidían entre pestañas.
 - **Ficheros:** `ui/plan.js`, `ui/agenda.js`, `build_dashboard.py`, `android/` (`HoyPantalla.kt`, `PlanPantalla.kt`), ARQUITECTURA e ingeniería inversa; plan en Supabase.
 - **Verificación:** los criterios de la spec, en `docs/criterios.md`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — Guía de arranque en el README (spec 0044)
 - **Qué:** el README explica qué ejecutar cada día, cómo actualizar el programa, la primera puesta en marcha y los fallos habituales. Se descarta 0043/B1.
 - **Por qué:** lo pediste.
 - **Ficheros:** `README.md`, specs, criterios e ingeniería inversa.
 - **Verificación:** nombres de ficheros y comandos revisados contra el código; `comprobar.py specs` OK.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — Hoy pasa a la sesión de mañana (spec 0043)
 - **Qué:** con lo de hoy hecho, la primera tarjeta de Hoy muestra la sesión de mañana y lista las actividades de hoy. También en la app nativa.
 - **Por qué:** el cambio estaba en otra rama y no había llegado a `main`.
 - **Ficheros:** `ui/plan.js`, `build_dashboard.py`, `ui/exportar_app.js`, `android/` (`Datos.kt`, `HoyPantalla.kt`, `App.kt`), ARQUITECTURA e ingeniería inversa.
 - **Verificación:** los criterios de la spec, en `docs/criterios.md`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — Pestaña Notas (spec 0042)
 - **Qué:** pestaña Notas tipo agenda. En el ordenador se crean, editan y borran notas, guardadas en Supabase por `notas_local.py`, sin cuentas. El dashboard se abre con `Abrir dashboard.bat`. En las apps la pestaña lo explica. Se copiaron las anotaciones de «Suplementos y agua» del 24 al 27.
 - **Por qué:** lo pediste; se descartó el inicio de sesión.
 - **Ficheros:** `notas_local.py`, `Abrir dashboard.bat`, `Actualizar dashboard.bat`, `ui/notas.js`, `build_dashboard.py`, `android/`, `comprobar.py`, `db/esquema_supabase.sql`, reglas, skill, README, ARQUITECTURA, CLAUDE.md e ingeniería inversa.
 - **Verificación:** los criterios de la spec, en `docs/criterios.md`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — Todos los datos en Supabase, sin ficheros JSON (spec 0041)
 - **Qué:** la sincronización, los detalles y el relleno histórico guardan directamente en Supabase con `datos_bd.py`, y el generador lee de allí. Se retiran Docker, `cargar_bd.py`, `db/esquema.sql`, el paso 1b de la skill y la copia local del plan: sin conexión no se genera. Los pesajes a mano se apuntan con `datos_bd.py peso`. `data/` deja de usarse y no se ha borrado.
 - **Por qué:** pediste todo en Supabase y nada en JSON; se descartó Kafka Connect.
 - **Ficheros:** `datos_bd.py`, `garmin_sync.py`, `garmin_details.py`, `backfill_stats.py`, `build_dashboard.py`, `plan_bd.py`, lanzadores, `.env.example`, `.gitignore`, reglas, skills, README, ARQUITECTURA, CLAUDE.md e ingeniería inversa.
 - **Verificación:** los criterios de la spec, en `docs/criterios.md`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-28 — El plan vive en Supabase (spec 0040)
 - **Qué:** el plan se lee y se guarda en `garmin.plan` con `plan_bd.py`; `plan.json` se retira. Historial de valores anteriores, validación antes de escribir y copia local para generar sin conexión. El lunes 30/11 pasa a X45 (estiramientos) y 1 h de rodaje suave (cambio dictado en el chat). El esquema `garmin` y la copia de los datos de Garmin se habían creado antes en el chat, sin spec.
 - **Por qué:** pediste que todo esté en Supabase y no en el JSON.
 - **Ficheros:** `plan_bd.py`, `db/esquema_supabase.sql`, `build_dashboard.py`, `comprobar.py`, `docs/generar.py`, `plan.json` (retirado), `.env.example`, `.gitignore`, reglas, skills `cambiar-plan`, `revision-semanal` y `actualizar-dashboard`, `ui/plan.js` (comentarios), README, ARQUITECTURA, ingeniería inversa.
 - **Verificación:** los criterios de la spec, en `docs/criterios.md`.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ---
 
@@ -225,14 +246,14 @@ Formato de cada entrada:
 - **Por qué:** fatiga acumulada, dictada por el usuario en el chat (cambio de plan, sin spec).
 - **Ficheros:** `plan.json`, `CHANGELOG.md`.
 - **Verificación:** `comprobar.py plan` OK. Pendiente de generar el dashboard en la carpeta principal, que tiene los datos.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-27 — Suplementos y agua en la Agenda (sin spec)
 - **Qué:** nota «Suplementos y agua» en las sesiones del 24, 25, 26 y 27 de noviembre: sin coca-cola los cuatro días; creatina el 26 y 27; batido de proteína y agua del 24 al 27. El 25 no tenía entrada propia: se creó con la sesión de la semana tipo («5x1000 m progresivo», 8 km), copiando los pasos de `detalle` "1".
 - **Por qué:** registro pedido por el usuario en el chat (cambio de plan dictado, sin spec).
 - **Ficheros:** `plan.json`, `CHANGELOG.md`.
 - **Verificación:** `comprobar.py plan` OK; generación sin errores de validación. Las comprobaciones de navegador fallan en esta copia de trabajo porque no tiene `data/` (0 actividades), no por este cambio; falta verlo con datos.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Histórico de cambios de git en la ingeniería inversa (spec 0036)
 - **Qué:** `docs/ingenieria-inversa.html` tiene una sección nueva, «14. Histórico de cambios en git»: cifras (commits, con spec, «sin spec», otros), cruce con las specs (cerradas sin commit y commits por spec) y la tabla de commits con hash, fecha, título, specs enlazadas al historial y tamaño. Solo datos de `git log`, sin autor ni correo. Es determinista: `comprobar.py docs` no falla después de cada commit. Además, la auditoría deja de dar falsas alarmas: busca el código también en `ui/*.js` y reconoce «specs NNNN y NNNN» (35/35 specs; antes 26/35).
@@ -240,28 +261,28 @@ Formato de cada entrada:
 - **Ficheros:** `docs/generar.py`, `docs/fuente/cuerpo.html`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `ARQUITECTURA.md`, `specs/0036-historico-git/`.
 - **Verificación:** 47 commits en la tabla; enlaces sin rotos; navegador en escritorio y móvil oscuro; determinismo probado en una copia del repositorio (antes del commit, después y tras otro commit); `comprobar.py specs`, `reglas` y `docs` OK.
 - **Backlog:** B1 (hashes en el CHANGELOG) y B2 (comprobación de commit) pendientes.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Puertos de la vista previa: 5180 y 5181 (sin spec)
 - **Qué:** `serve.py` usa por defecto el puerto 5180 (antes 8765), y `.claude/launch.json` usa 5180 para `dashboard` y 5181 para `apk-www` (antes 8765 y 8766). Skill `verificar-dashboard`, README, ARQUITECTURA e ingeniería inversa al día.
 - **Por qué:** Windows reservó el tramo 8765–8864 tras un reinicio (`netsh int ipv4 show excludedportrange`) y los dos servidores fallaban con `WinError 10013`. Lo pediste en el chat («cámbialo por defecto»).
 - **Ficheros:** `serve.py`, `.claude/launch.json`, `.claude/skills/verificar-dashboard/SKILL.md`, `README.md`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`.
 - **Verificación:** los dos servidores arrancan y el dashboard se ve en el navegador; `comprobar.py specs`, `reglas` y `docs` OK.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — El menú es la única diferencia entre las dos apps (sin spec)
 - **Qué:** queda escrito en la regla `interfaz.md`, en `CLAUDE.md` y en `android/paridad.json` que la única diferencia querida entre la app nativa y la de Cordova es el menú (abajo en la nativa, spec 0035); todo lo demás debe ser igual.
 - **Por qué:** lo dijiste en el chat al aceptar la spec 0035.
 - **Ficheros:** `.claude/rules/interfaz.md`, `CLAUDE.md`, `android/paridad.json`.
 - **Verificación:** `comprobar.py reglas`, `specs`, `docs` y `android` OK.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Menú inferior en la app nativa (spec 0035)
 - **Qué:** la app nativa pasa del menú ☰ de arriba a una barra inferior de Material 3 con Hoy, Agenda, Forma, Actividad y «Más»; «Más» abre una hoja inferior con Resumen, Plan y Nutrición y, con una de ellas abierta, lleva su nombre. La app de Cordova y el dashboard no cambian.
 - **Por qué:** pediste el menú abajo en la app nativa. Siete destinos no caben con nombre legible en una barra inferior (Material recomienda 3–5).
 - **Ficheros:** `android/app/src/main/java/com/misentrenamientos/nativa/ui/App.kt`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`, `specs/0035-menu-inferior-nativa/`.
 - **Verificación:** compilada e instalada en el móvil, abierta con la barra inferior; `comprobar.py android` 42 de 42; probada y aceptada en el móvil.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — App nativa igual que la de Cordova (spec 0034)
 - **Qué:**
@@ -274,7 +295,7 @@ Formato de cada entrada:
 - **Ficheros:** `ui/formato.js`, `ui/tipos.js`, `ui/salud.js`, `ui/resumen.js`, `ui/forma.js`, `ui/actividad.js`, `ui/agenda.js`, `ui/nutricion.js`, `ui/plan.js`, `ui/exportar_app.js`, `build_dashboard.py`, `comprobar.py`, `android/paridad.json`, `android/app/src/main/java/…` (pantallas, gráficas, modelos y navegación), `apk/compilar.ps1`, `android/compilar.ps1`, `.claude/rules/interfaz.md`, `CLAUDE.md`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0034-app-nativa-paridad/`, `specs/0033-app-nativa-kotlin/backlog.md`.
 - **Verificación:** huellas del dashboard iguales en todas las secciones; números de cada sección comparados entre las dos apps (móvil y emulador); `comprobar.py android` 42 de 42; `dashboard`, `navegador`, `reglas`, `specs` y `docs` OK.
 - **Backlog:** 0033/B1–B5 hechos; siguen 0033/B6 (widget) y B7 (retirar Cordova).
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — App nativa en Kotlin y Compose: Hoy, Agenda y Plan (spec 0033)
 - **Qué:**
@@ -287,7 +308,7 @@ Formato de cada entrada:
 - **Ficheros:** `ui/plan.js`, `ui/exportar_app.js`, `android/` (Gradle, código Kotlin, recursos y `compilar.ps1`), `build_dashboard.py`, `comprobar.py`, `Actualizar dashboard.bat`, `run_sync.bat`, `.gitignore`, `.claude/rules/interfaz.md`, `.claude/rules/lanzadores.md`, `.claude/skills/actualizar-dashboard/SKILL.md`, `CLAUDE.md`, `README.md`, `ARQUITECTURA.md`, `docs/generar.py`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0033-app-nativa-kotlin/`.
 - **Verificación:** huella del plan de los 154 días idéntica antes y después del refactor; tres fechas de `datos.json` iguales que en el dashboard; compilación sin avisos; capturas en el emulador (Pixel 7, Android 16) de Hoy, Agenda, ficha y Plan en claro y oscuro, con dos correcciones (hueco en las tarjetas y km de la semana); las dos apps instaladas a la vez; lanzador de siete pasos con código 0 y sin Java avisa y sigue; `comprobar.py android`, `reglas`, `specs` y `docs` OK.
 - **Backlog:** B1–B7 pendientes (Resumen completo, «Cómo estás», Forma, Actividad, Nutrición, widget y decidir sobre Cordova).
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — APK de Android con Cordova dentro del proyecto (spec 0032)
 - **Qué:**
@@ -301,14 +322,14 @@ Formato de cada entrada:
 - **Ficheros:** `apk/config.xml`, `apk/package.json`, `apk/package-lock.json`, `apk/compilar.ps1`, `apk/res/`, `build_dashboard.py`, `comprobar.py`, `Actualizar dashboard.bat`, `run_sync.bat`, `.gitignore`, `.claude/launch.json`, `.claude/rules/interfaz.md`, `.claude/rules/lanzadores.md`, `.claude/skills/actualizar-dashboard/SKILL.md`, `CLAUDE.md`, `README.md`, `ARQUITECTURA.md`, `docs/generar.py`, `docs/fuente/ficheros.json`, `docs/fuente/cuerpo.html`, `docs/ingenieria-inversa.html`, `specs/0032-apk-cordova/`.
 - **Verificación:** `comprobar.py apk` OK; la APK compilada (3,7 MB) lleva un `index.html` idéntico al `www`; `Actualizar dashboard.bat` y `run_sync.bat` hacen los seis pasos con código 0; sin Node, aviso y código 0; `www` en el panel `apk-www` a 375 px sin scroll horizontal en las siete pestañas; `comprobar.py reglas` y `docs` OK. Instalación automática en el emulador del SDK (Android 16) y reinstalación encima, ambas «Success».
 - **Backlog:** 0026/B1 hecho (spec 0032, T3); B1 (borrar la carpeta antigua) y B2 (APK firmada) pendientes.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — 5x1000 progresivo de hoy 10 s más suave, en el plan y en el reloj (sin spec)
 - **Qué:** en `plan.json` → `detalle` de la semana 1, las series pasan a 6:05–6:15 · 5:55–6:05 · 5:45–5:55 · 5:35–5:45 · 5:25–5:35 /km (antes 6:00 a 5:20), con «Por qué así» y «Ojo» ajustados. En Garmin, con confirmación del usuario, se borró el «Club 5x1000 progresivo» anterior y se subió, programó para el 25/11 y envió al reloj el nuevo con los mismos rangos (`scripts/entrenamientos/create_club_5x1000_progresivo_suave.py`).
 - **Por qué:** cambio de plan dictado en el chat: empezar en 6:05–6:15 y seguir bajando desde ahí, también en el reloj.
 - **Ficheros:** `plan.json`, `scripts/entrenamientos/create_club_5x1000_progresivo_suave.py`, `scripts/entrenamientos/huellas.json`, `scripts/entrenamientos/README.md`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`.
 - **Verificación:** `comprobar.py plan` y `entrenamientos` OK (huella guardada); en Garmin solo queda el entrenamiento nuevo, con los cinco rangos comprobados por lectura; dashboard generado sin avisos y la ficha del 25/11 con los ritmos nuevos; `comprobar.py navegador` OK.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Base de datos PostgreSQL en Docker (spec 0031)
 - **Qué:**
@@ -322,7 +343,7 @@ Formato de cada entrada:
 - **Ficheros:** `docker-compose.yml`, `.env.example`, `db/esquema.sql`, `cargar_bd.py`, `.gitignore`, `Actualizar dashboard.bat`, `run_sync.bat`, `.claude/skills/actualizar-dashboard/SKILL.md`, `.claude/rules/python.md`, `.claude/rules/lanzadores.md`, `README.md`, `ARQUITECTURA.md`, `docs/generar.py`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0031-postgresql-docker/`.
 - **Verificación:** contenedor sano y solo en local; recuentos iguales a los ficheros; dos cargas sin duplicados; datos tras `down`/`up`; lanzador con y sin Docker; `run_sync.bat` OK; `comprobar.py reglas`, `specs` y `docs` OK.
 - **Backlog:** B1 (dashboard leyendo de la base de datos) y B2 (`plan.json` en la base de datos) pendientes.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Hoy más enfocado, Resumen en frases y acabados (spec 0030)
 - **Qué:**
@@ -334,7 +355,7 @@ Formato de cada entrada:
 - **Ficheros:** `build_dashboard.py`, `coach.py`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/pestanas.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0030-hoy-resumen-acabados/`, `specs/0029-actividad-agenda-menu/backlog.md`.
 - **Verificación:** Hoy pasa de 3 a 1,7 pantallas en 375 px; gráficas dibujadas en Forma; frases del Resumen idénticas a `msg`; iconos y guardado del tema; contraste 7,56:1 y 8,3:1; sin scroll horizontal; `comprobar.py navegador` OK.
 - **Backlog:** 0029/B1 hecho; la 0030 no deja pendientes.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Actividad y Agenda más cortas, y menú ☰ opaco (spec 0029)
 - **Qué:** la lista de Actividad se muestra de 20 en 20 con «Ver 20 más (quedan N)» y vuelve a 20 al buscar, ordenar o cambiar periodo o tipo. En la Agenda, la semana actual y la anterior quedan abiertas y las más antiguas plegadas con su cabecera (fechas y km). Con el menú ☰ abierto, la barra tiene fondo opaco.
@@ -342,14 +363,14 @@ Formato de cada entrada:
 - **Ficheros:** `build_dashboard.py`, `ARQUITECTURA.md`, `docs/fuente/pestanas.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0029-actividad-agenda-menu/`.
 - **Verificación:** en 375 px Actividad pasa a 4,0 pantallas y la Agenda a 3,4; paginación, reinicios, plegado y «Ver 30 días más» probados; menú opaco en claro y oscuro; fichas desde lista y Agenda; sin scroll horizontal; `comprobar.py navegador` OK.
 - **Backlog:** B1 (mejoras 4 a 6: Hoy, Resumen y acabados) queda pendiente.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Fin de semana: spinning el sábado y rodaje de 10 km el domingo (sin spec)
 - **Qué:** en `plan.json` → `dias`, el sábado 28/11 pasa a spinning suave (tipo `bk`) y los 10 km de rodaje fácil se mueven del sábado al domingo 29/11 (antes, día libre). Ambos con los consejos del entrenador.
 - **Por qué:** cambio de plan dictado en el chat, para llegar al rodaje con la mínima fatiga.
 - **Ficheros:** `plan.json`.
 - **Verificación:** `comprobar.py plan` OK; dashboard generado sin avisos; `dayPlan()` devuelve spinning el sábado y el rodaje de 10 km el domingo; `comprobar.py navegador` OK.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Botón ☰ desplegable en pantallas estrechas (spec 0028)
 - **Qué:** por debajo de 992 px el navbar muestra el botón ☰, que al hacer clic despliega las secciones en vertical (solo texto) y se cierra al elegir, con clic fuera, con Escape o volviendo a pulsarlo. En ordenador los enlaces siguen en línea.
@@ -357,7 +378,7 @@ Formato de cada entrada:
 - **Ficheros:** `build_dashboard.py`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0028-navbar-desplegable/`.
 - **Verificación:** navegador interno en 1280, 1000, 768 y 375 px (☰ solo en pantallas estrechas, 7 secciones al abrir, cierres en los cuatro casos, aria-expanded, barra fija, sin scroll horizontal) y `comprobar.py navegador` OK.
 - **Backlog:** sin ítems; la APK sigue en 0026/B1.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Navbar superior único, solo texto (spec 0027)
 - **Qué:** el navbar de arriba es el único menú, en todos los anchos, con enlaces solo de texto y la activa subrayada. Las pestañas pasan a llamarse Forma y Actividad. Se quitan la barra inferior del móvil y el botón ☰. En el móvil, los 7 enlaces van repartidos bajo la marca.
@@ -365,7 +386,7 @@ Formato de cada entrada:
 - **Ficheros:** `build_dashboard.py`, `ui/mobile.js`, `ui/mobile.css`, `README.md`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/diagramas.svg`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0027-menu-iconos-arriba/`.
 - **Verificación:** navegador interno en 1280, 1000, 768 y 375 px (barra en top 0, 7 enlaces visibles en una línea, sin texto cortado, sin scroll horizontal, sin #bnav ni #navtg), Actividad con periodo y filtros, ficha de un día, tema oscuro y `comprobar.py navegador` OK.
 - **Backlog:** sin ítems; la APK sigue en 0026/B1.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Navbar fijo arriba y desplegable con ☰ (spec 0026)
 - **Qué:** la cabecera es un navbar fijo arriba en todos los anchos, al estilo del `navbar-expand-lg` de Bootstrap 5 pero sin cargar Bootstrap. Desde 992 px, marca, enlaces y tema en una línea, con la activa subrayada. Por debajo, botón ☰ que despliega las secciones en vertical con icono y texto, y se cierra al elegir, al tocar fuera o con Escape. Se mantiene la barra inferior del móvil. El periodo y los filtros van en una fila bajo la barra, solo en Entrenamientos.
@@ -373,7 +394,7 @@ Formato de cada entrada:
 - **Ficheros:** `build_dashboard.py`, `ui/mobile.js`, `ui/mobile.css`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0026-menu-superior-fijo/`.
 - **Verificación:** navegador interno en 1280, 1000, 768 y 375 px (barra en top 0 tras bajar, una línea en ordenador, ☰ con 7 secciones y cierres, barra inferior con 7 botones, sin scroll horizontal), Entrenamientos con periodo y filtros, ficha de un día, tema oscuro y `comprobar.py navegador` OK.
 - **Backlog:** B1 (llevar el navbar a la APK) queda pendiente.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-25 — Sincronizar desde el último día descargado hasta hoy (spec 0025)
 - **Qué:** `garmin_sync.py` calcula por defecto los días a descargar desde el último día de `data/stats/` hasta hoy (mínimo 3; 90 si no hay datos), con pausa entre días en recuperaciones largas y la fecha de inicio en la salida y en `sync.log`. La skill `actualizar-dashboard` lo explica y enseña a forzar un rango con `--since` o `--days`.
@@ -381,7 +402,7 @@ Formato de cada entrada:
 - **Ficheros:** `garmin_sync.py`, `.claude/skills/actualizar-dashboard/SKILL.md`, `ARQUITECTURA.md`, `docs/fuente/cuerpo.html`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0025-sincronizar-hasta-hoy/`.
 - **Verificación:** cálculo probado con fechas simuladas (sin datos, ayer, hoy, hace 10 días); ejecución real con Sync OK y dashboard generado sin avisos; `comprobar.py navegador` OK.
 - **Backlog:** B1 (huecos en medio del histórico) queda pendiente.
-- **Commit:** pendiente.
+- **Commit:** este (sin spec).
 
 ## 2026-11-24 — Auditoría de los criterios y documentación siempre alineada con las specs (spec 0024)
 - **Qué:**

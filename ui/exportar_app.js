@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const VERSION = 13; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
+const VERSION = 14; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
 const [entrada, salida] = process.argv.slice(2);
 if (!entrada || !salida) { console.error("Uso: node ui/exportar_app.js <entrada.json> <salida.json>"); process.exit(2); }
 
@@ -21,7 +21,7 @@ const planJs = FICHEROS.map(f => fs.readFileSync(path.join(__dirname, f), "utf8"
 const L = vm.runInNewContext(
   planJs + "\n;({sesionHecha,textoHecha,T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,sincronizacionDatos,volBarras,umbralDatos,zapatillasDatos,estadoDatos,equilibrioDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
   "filtrarActividades,tiposPeriodo,totalesActividades,volumenSemanalAct,porTipoAct,calendarioAct,opacidadCal,ordenarActividades,kpisActividad,ritmoDetalle," +
-  "macro,wkTag,PH,kmAKm,FASES_PLAN,OBJETIVO_PLAN,semanaActualPlan,cumplimientoDatos,carrerasPorDia,agendaDatos,agendaSemana,diaLargo,diaCorto,lineaActividad,saludDia,nutricionVista,comidaDeHoy,calendarioNutricion})",
+  "macro,wkTag,PH,kmAKm,FASES_PLAN,OBJETIVO_PLAN,semanaActualPlan,cumplimientoDatos,carrerasPorDia,esClub,agendaDatos,agendaSemana,diaLargo,diaCorto,lineaActividad,saludDia,nutricionVista,comidaDeHoy,calendarioNutricion})",
   { PL: E.PL, D: E.D }, { filename: FICHEROS.join("+") });
 
 const PL = E.PL;
@@ -32,6 +32,7 @@ const agenda = Object.keys(M).sort().map(fecha => {
   return {
     fecha, tipo: p.t, titulo: p.label, km: typeof p.km === "number" ? p.km : 0, semana: p.w,
     fase: wk ? wk.fase : "", color: L.COL[p.t] || "#94a3b8", icono: L.ICO[p.t] || "",
+    club: L.esClub(p),
     pendiente: !!p.locked,
     hecho: L.sesionHecha(p, E.D.filter(r => r.startTimeLocal.slice(0, 10) === fecha)),
     // Subtítulo de la ficha (openSession()): macrociclo y etiqueta de la semana; y si lleva la tabla km a km

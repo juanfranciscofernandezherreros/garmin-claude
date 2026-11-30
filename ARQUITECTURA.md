@@ -174,7 +174,7 @@ Segunda app, «Entrenamientos» (`com.misentrenamientos.nativa`), con pantallas 
 |---|---|
 | `ui/plan.js` | Lógica del plan sacada de `build_dashboard.py`: `dayPlan()`, `steps()`, `nutDay()`, `COL`, `ICO`, `TX`/`TS`/`TF`, `FR`, `TPL`, `NUT`, `RACEWK`. `build_dashboard.py` la incrusta donde estaba (marca `/*__PLAN_JS__*/`), así el dashboard no cambia. Necesita `PL` e `iso()` y no usa el DOM. `comprobar.py plan` la lee junto con `build_dashboard.py` (`_texto_codigo()`). |
 | `ui/exportar_app.js` | `node ui/exportar_app.js entrada.json salida.json`: ejecuta `plan.js` en un contexto aislado (`vm`) y escribe `datos.json`. |
-| `android/app/src/main/assets/datos.json` | **No está en git.** `version`, `generado`, `hoy`, `agenda` (cada día: fecha, tipo, título, km, semana, fase, color, icono, pendiente, pasos, comida), `hechas` (actividades por fecha), `semanas`, `carreras` y `resumen` (veredicto, frases y KPI de `coach.py`). |
+| `android/app/src/main/assets/datos.json` | **No está en git.** `version`, `generado`, `hoy`, `agenda` (cada día: fecha, tipo, título, km, semana, fase, color, icono, club, pendiente, pasos, comida), `hechas` (actividades por fecha), `semanas`, `carreras` y `resumen` (veredicto, frases y KPI de `coach.py`). |
 | `android/` (Gradle) | AGP 8.10.1, Kotlin 2.1.21, Gradle 8.14.2 (wrapper), Compose BOM 2025.05.01, `minSdk 26`, `compileSdk`/`targetSdk 36`. |
 | `android/app/src/main/java/.../datos/Datos.kt` | Modelos `@Serializable` y `cargarDatos()`. Si `version` ≠ `VERSION_DATOS`, la app muestra un aviso en vez de fallar. |
 | `.../ui/App.kt` y pantallas | `NavigationBar` con Hoy, Agenda y Plan (estado con `rememberSaveable`, sin librería de navegación); `FichaDia` a pantalla completa; `BackHandler` cierra la ficha y vuelve a Hoy. La fecha de referencia es la del móvil (`LocalDate.now()`), no la de la generación. |
@@ -532,7 +532,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 | `ag` | Agenda | `renderAg` | Una tarjeta por día: plan, actividades, recuperación, valoración y resumen. |
 | `rd` | Forma | `renderRd` | VO2, predicciones, umbral de lactato, pesos y, al final, «Recuperación y actividad diaria · 30 días» (`recHist()` con leyenda de sueño y `dailyHist()`; spec 0030). |
 | `ls` | Actividad | `renderLs` | Lista filtrable por tipo y rango, de 20 en 20 con «Ver 20 más» (`st.lsn`, vuelve a 20 al buscar, ordenar o cambiar periodo, tipo o pestaña; spec 0029). Abre `openAct`. |
-| `pl` | Plan | `renderPl` | Calendario (`renderCal`), semanas y cumplimiento (`compliance`). |
+| `pl` | Plan | `renderPl` | Calendario (`renderCal`; los días cuyo título dice «club», según `esClub` de `ui/plan.js`, van en lila fuerte con la palabra CLUB, también en `CalendarioMes` de la app nativa: spec 0062, `datos.json` formato 14), semanas y cumplimiento (`compliance`). |
 | `nu` | Nutrición | `renderNu` | Calendario de comidas (`pintarCalNu`), calorías y carbohidratos por tipo de día (`nutDay`), menús y reglas. |
 | `ps` | Peso | `renderPs` | Báscula (spec 0060): última medición con diferencias, próxima revisión de los lunes, gráficas e historial. |
 

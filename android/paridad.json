@@ -291,7 +291,7 @@
   {
    "seccion": "pl",
    "funcion": "renderPl",
-   "titulo": "Cuestas y bajadas",
+   "titulo": "Claves del plan",
    "estado": "hecha",
    "kotlin": "PlanPantalla.kt"
   },

@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 RUN_TYPES = ("running", "track_running", "trail_running", "treadmill_running", "street_running")
 STRENGTH_TYPES = ("strength_training", "hiit", "pilates", "yoga", "indoor_cardio")
 # El objetivo del plan y la meta de peso, los mismos que la pestaña Plan y Nutrición (spec 0056)
-OBJETIVO_MEDIA = "2:10"
+OBJETIVO_MEDIA = "2:15"
 META_PESO = 69.5
 
 

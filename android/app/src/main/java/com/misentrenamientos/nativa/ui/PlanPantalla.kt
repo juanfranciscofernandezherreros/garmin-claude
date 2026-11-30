@@ -71,7 +71,7 @@ fun PlanPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit = {}, abr
                     Text(conNegritas(s.dias.joinToString(" · ") { x -> "<b>${x.d}</b> ${x.label}" + (if (x.km > 0) " (${num(x.km)} km)" else "") }),
                         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Secundario("Semana tipo fuera de semanas de carrera: lunes funcional · martes rodaje · miércoles series del club · jueves funcional de fuerza · viernes Pilates · sábado tirada larga · domingo libre. Pulsa cualquier día del calendario para ver qué hacer y qué comer.")
+                Secundario("Semana tipo desde enero: se corre lunes, miércoles y sábado, y algunas semanas también el viernes; el club es en miércoles alternos; martes y jueves, descanso, movilidad o fuerza suave. Pulsa cualquier día del calendario para ver qué hacer y qué comer.")
             }
         }
         p.media?.let { m -> item { Kpi("${m.dias} días", "para la Media Maratón de Madrid · ${fechaCorta(m.fecha)}", Modifier.fillMaxWidth()) } }
@@ -102,7 +102,7 @@ fun PlanPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit = {}, abr
         }
         item {
             Tarjeta {
-                Etiqueta("Cuestas y bajadas: cómo y por qué")
+                Etiqueta("Claves del plan")
                 p.claves.forEach { c ->
                     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.background).padding(10.dp)) {
                         Text(c.titulo, fontWeight = FontWeight.Bold)
@@ -159,6 +159,9 @@ private fun Marca(ancho: Dp, v: Pair<String, Color>?) {
         color = v?.second ?: MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
+private val LILA_CLUB = Color(0xFF9333EA)
+private val LILA_CLUB_OSCURO = Color(0xFF7E22CE)
+
 /** Calendario mensual del plan (renderCal()): noviembre de 2026 a abril de 2027, con la sesión y los km hechos de cada día. */
 @Composable
 private fun CalendarioMes(d: Datos, p: PlanPestana, abrir: (String) -> Unit, abrirActividad: (Long) -> Unit) {
@@ -199,19 +202,27 @@ private fun CalendarioMes(d: Datos, p: PlanPestana, abrir: (String) -> Unit, abr
                     if (hecho != null) ak += hecho
                     val enMes = dia.monthValue == ym.monthValue
                     val borde = when { k == hoy -> MaterialTheme.colorScheme.primary; plan?.tipo == "r" -> Color(0xFFEF4444); else -> MaterialTheme.colorScheme.outline }
+                    val club = plan?.club == true
+                    // El día de club mantiene el lila; si además es hoy, lleva otro borde por fuera (spec 0062)
+                    val marco = when {
+                        !club -> Modifier.clip(RoundedCornerShape(8.dp)).border(if (k == hoy) 2.dp else 1.dp, borde, RoundedCornerShape(8.dp))
+                        else -> (if (k == hoy) Modifier.border(2.dp, borde, RoundedCornerShape(8.dp)).padding(2.dp) else Modifier)
+                            .clip(RoundedCornerShape(8.dp)).background(LILA_CLUB.copy(alpha = 0.18f)).border(3.dp, LILA_CLUB, RoundedCornerShape(8.dp))
+                    }
                     Column(
-                        Modifier.weight(1f).heightIn(min = 60.dp).alpha(if (enMes) 1f else .4f).clip(RoundedCornerShape(8.dp))
-                            .border(if (k == hoy) 2.dp else 1.dp, borde, RoundedCornerShape(8.dp))
+                        Modifier.weight(1f).heightIn(min = 60.dp).alpha(if (enMes) 1f else .4f).then(marco)
                             .clickable {
                                 if (plan != null) abrir(k) else d.actividad?.lista?.firstOrNull { it.inicio.startsWith(k) }?.let { abrirActividad(it.id) }
-                            }.padding(2.dp),
+                            }.padding(if (club) 3.dp else 2.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         Text("${dia.dayOfMonth}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         if (plan != null && plan.tipo != "rest") {
                             // En el móvil el dashboard oculta el texto de la sesión y deja icono y km
-                            Text(plan.icono + if (plan.km > 0) " ${num(plan.km)} km" else "", fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(plan.colorUi.copy(alpha = 0.12f)).padding(2.dp))
+                            Text((if (club) "CLUB
+" else "") + plan.icono + if (plan.km > 0) " ${num(plan.km)} km" else "", fontSize = 10.sp,
+                                fontWeight = if (club) FontWeight.ExtraBold else FontWeight.SemiBold, color = if (club) Color.White else Color.Unspecified,
+                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(if (club) LILA_CLUB_OSCURO else plan.colorUi.copy(alpha = 0.12f)).padding(2.dp))
                         }
                         if (hecho != null) Text("✓ ${fN(hecho, 1)} km", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colorEstado("ok"))
                     }
@@ -224,6 +235,6 @@ private fun CalendarioMes(d: Datos, p: PlanPestana, abrir: (String) -> Unit, abr
             }
             w++
         }
-        Secundario("Pulsa un día para ver qué hacer · ⚡ calidad · 🏃 rodaje · 🛣️ larga · 🔥 funcional · 💪 funcional fuerza · 🧘 Pilates · 🚴 cycling · 🥾 libre · 🏋️ fuerza · 🏁 carrera · ✓ hecho")
+        Secundario("Pulsa un día para ver qué hacer · ⚡ calidad · 🏃 rodaje · 🛣️ larga · 🔥 funcional · 💪 funcional fuerza · 🧘 Pilates · 🚴 cycling · 🥾 libre · 🏋️ fuerza · 🏁 carrera · ✓ hecho · CLUB en lila: entrenamiento con el club")
     }
 }

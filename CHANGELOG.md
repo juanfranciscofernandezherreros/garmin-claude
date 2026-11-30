@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Todas las pestañas coherentes con el plan (spec 0063)
+- **Qué:** las semanas sin déficit salen de las carreras del plan (corrige una semana de carrera con déficit y otra sin carrera tratada como tal); una sola fase por semana y los tramos como «bloques»; el Resumen nombra el día real de la sesión clave; color para todas las fases; objetivos, bloques, semana tipo y periodos sin déficit pasan al plan en Supabase; comprobación `comprobar.py coherencia`, en cada generación y con aviso en el dashboard del ordenador; aviso cuando hay que reiniciar el programa; regla `coherencia.md`. `datos.json` pasa al formato 15.
+- **Por qué:** parte de lo que decían las pestañas estaba escrito en el código y no cambiaba con el plan.
+- **Ficheros:** `ui/` (`plan.js`, `nutricion.js`, `forma.js`, `exportar_app.js`, `comprobar_coherencia.js`), `build_dashboard.py`, `coach.py`, `comprobar.py`, `datos_dashboard.py`, `notas_local.py`, `plan_bd.py`, app nativa, reglas, `CLAUDE.md`, documentación; textos nuevos en el plan de Supabase.
+- **Verificación:** seis contradicciones provocadas y detectadas; nueve pestañas revisadas en el navegador; aviso visto a 375 px; comprobaciones en OK. La app nativa no se ha compilado.
+- **Commit:** este (spec 0063).
+
 ## 2026-11-30 — Días de club en lila en el calendario (spec 0062)
 - **Qué:** en el calendario de la pestaña Plan, los días de club llevan borde y fondo lila fuerte, la palabra «CLUB» y una entrada en la leyenda, en la web, la APK y la app nativa (`datos.json` pasa al formato 14). El texto «Semana tipo» refleja que el viernes no se corre todas las semanas.
 - **Por qué:** el usuario quiere tener presentes esos entrenamientos.

@@ -96,7 +96,7 @@ fun FormaPantalla(d: Datos, modifier: Modifier) {
                             difTiempo(r.tresMeses), difTiempo(r.unAnyo)),
                             colores = listOf(null, null, null, colorDif(r.tresMeses), colorDif(r.unAnyo)))
                     }
-                    Secundario("Actualizada el ${fechaCorta(p.fecha)}. Objetivo del plan para la media: 2:15, que se revisa tras la tirada larga del 13/03. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.")
+                    Secundario(p.nota)
                     if (p.serie.size > 1) {
                         Secundario("Evolución de la predicción de la media:")
                         Lineas(p.serie.map { diaX(it.fecha) }, listOf(Serie(p.serie.map { it.media?.let { m -> m / 60 } }, Color(0xFF6366F1), "Media maratón") { fT(it * 60) }),

@@ -60,18 +60,18 @@ fun PlanPantalla(d: Datos, modifier: Modifier, abrir: (String) -> Unit = {}, abr
                 Text(conNegritas(p.objetivo), fontSize = 16.sp, lineHeight = 24.sp)
                 p.fases.forEachIndexed { i, f ->
                     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.background).padding(10.dp)) {
-                        Secundario("${i + 1}. ${f.fechas}")
+                        Secundario("Bloque ${i + 1} · ${f.fechas}")
                         Text(f.nombre, fontWeight = FontWeight.Bold)
                         Secundario(f.texto)
                     }
                 }
                 p.semanaActual?.let { s ->
-                    Text(conNegritas("Ahora estás en la <b>semana ${s.n}</b>, fase <b>${s.fase}</b>, con <b>${num(s.km)} km</b> de carrera previstos:"),
+                    Text(conNegritas("Ahora estás en la <b>semana ${s.n}</b>, fase <b>${s.fase}</b> (bloque ${s.bloque}), con <b>${num(s.km)} km</b> de carrera previstos:"),
                         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(conNegritas(s.dias.joinToString(" · ") { x -> "<b>${x.d}</b> ${x.label}" + (if (x.km > 0) " (${num(x.km)} km)" else "") }),
                         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Secundario("Semana tipo desde enero: se corre lunes, miércoles y sábado, y algunas semanas también el viernes; el club es en miércoles alternos; martes y jueves, descanso, movilidad o fuerza suave. Pulsa cualquier día del calendario para ver qué hacer y qué comer.")
+                Secundario(p.semanaTipo)
             }
         }
         p.media?.let { m -> item { Kpi("${m.dias} días", "para la Media Maratón de Madrid · ${fechaCorta(m.fecha)}", Modifier.fillMaxWidth()) } }
@@ -162,11 +162,11 @@ private fun Marca(ancho: Dp, v: Pair<String, Color>?) {
 private val LILA_CLUB = Color(0xFF9333EA)
 private val LILA_CLUB_OSCURO = Color(0xFF7E22CE)
 
-/** Calendario mensual del plan (renderCal()): noviembre de 2026 a abril de 2027, con la sesión y los km hechos de cada día. */
+/** Calendario mensual del plan (renderCal()): los meses del plan, con la sesión y los km hechos de cada día. */
 @Composable
 private fun CalendarioMes(d: Datos, p: PlanPestana, abrir: (String) -> Unit, abrirActividad: (Long) -> Unit) {
     val hoy = d.hoyLocal
-    val inicial = hoy.take(7).let { t -> if (t < "2026-11") "2026-11" else if (t > "2027-04") "2027-04" else t }
+    val inicial = hoy.take(7).let { t -> if (t < p.mesDesde) p.mesDesde else if (t > p.mesHasta) p.mesHasta else t }
     var mes by rememberSaveable { mutableStateOf(inicial) }
     val ym = YearMonth.parse(mes)
     val primero = ym.atDay(1)
@@ -178,8 +178,8 @@ private fun CalendarioMes(d: Datos, p: PlanPestana, abrir: (String) -> Unit, abr
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
                 listOf(-1L to "←", 1L to "→").forEach { (n, t) ->
                     val k = ym.plusMonths(n).toString()
-                    Text(t, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable(enabled = k in "2026-11".."2027-04") { mes = k }
-                        .padding(horizontal = 12.dp, vertical = 4.dp).alpha(if (k in "2026-11".."2027-04") 1f else .3f))
+                    Text(t, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable(enabled = k in p.mesDesde..p.mesHasta) { mes = k }
+                        .padding(horizontal = 12.dp, vertical = 4.dp).alpha(if (k in p.mesDesde..p.mesHasta) 1f else .3f))
                 }
             }
         }

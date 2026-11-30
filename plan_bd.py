@@ -24,7 +24,8 @@ CERTIFICADO = ROOT / "certs" / "supabase-ca.crt"
 
 # Forma del plan. comprobar.py docs y docs/generar.py la usan para no depender de la red.
 SECCIONES = ("carreras", "semanas", "detalle", "dias", "textos")
-TEXTOS = ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones", "ritmos", "ritmos_nota", "claves", "frases")
+TEXTOS = ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones", "ritmos", "ritmos_nota", "claves", "frases",
+          "objetivo", "bloques", "semana_tipo", "sin_deficit")
 CAMPOS_SEMANA = ("n", "lunes", "fase", "km", "larga", "clave", "cuestas", "carrera")
 
 
@@ -117,6 +118,33 @@ def montar(filas):
 
 def _leer_remoto(con, usuario):
     return montar(con.run("SELECT seccion, clave, datos FROM garmin.plan WHERE user_id = :u", u=usuario))
+
+
+def huecos_objetivo(objetivo):
+    """Los huecos del objetivo (spec 0063): se pueden escribir en cualquier texto del plan."""
+    h, m = (int(x) for x in objetivo["media"].split(":"))
+    ritmo = round((h * 3600 + m * 60) / 21.0975)
+    meta = float(objetivo["peso_kg"])
+    return {"{objetivo_media}": objetivo["media"], "{ritmo_media}": f"{ritmo // 60}:{ritmo % 60:02d}",
+            "{peso_meta}": f"{meta:g}".replace(".", ","), "{peso_limite}": str(-int(-meta // 1))}
+
+
+def resolver(plan):
+    """El plan con los huecos del objetivo ya rellenados: lo que ven el dashboard, el entrenador y las apps."""
+    huecos = huecos_objetivo(plan["textos"]["objetivo"])
+
+    def rellenar(v):
+        if isinstance(v, str):
+            for k, x in huecos.items():
+                v = v.replace(k, x)
+            return v
+        if isinstance(v, list):
+            return [rellenar(x) for x in v]
+        if isinstance(v, dict):
+            return {k: rellenar(x) for k, x in v.items()}
+        return v
+
+    return rellenar(plan)
 
 
 def leer():

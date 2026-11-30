@@ -7,7 +7,7 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 /** Versión del formato de assets/datos.json que entiende esta app. Debe coincidir con VERSION de ui/exportar_app.js. */
-const val VERSION_DATOS = 14
+const val VERSION_DATOS = 15
 
 @Serializable
 data class Datos(
@@ -219,7 +219,7 @@ data class CambioD(val d: Double, val fecha: String)
 data class Vo2Punto(val fecha: String, val valor: Double)
 
 @Serializable
-data class Pred(val fecha: String, val filas: List<FilaPred> = emptyList(), val serie: List<PredPunto> = emptyList())
+data class Pred(val fecha: String, val nota: String = "", val filas: List<FilaPred> = emptyList(), val serie: List<PredPunto> = emptyList())
 
 @Serializable
 data class FilaPred(val nombre: String, val clave: String, val metros: Double, val t: Double? = null,
@@ -352,7 +352,7 @@ data class Futuro(val fecha: String, val dl: String, val icono: String, val labe
 
 @Serializable
 data class PlanPestana(
-    val objetivo: String = "", val fases: List<FasePlan> = emptyList(), val coloresFase: Map<String, String> = emptyMap(),
+    val objetivo: String = "", val semanaTipo: String = "", val mesDesde: String = "", val mesHasta: String = "", val fases: List<FasePlan> = emptyList(), val coloresFase: Map<String, String> = emptyMap(),
     val semanaActual: SemanaActual? = null, val media: MediaPlan? = null, val proximas: List<Proxima> = emptyList(),
     val cumplimiento: List<FilaCumplimiento> = emptyList(), val ritmos: List<Ritmo> = emptyList(), val ritmosNota: String = "",
     val claves: List<Clave> = emptyList(), val kmDia: Map<String, Double> = emptyMap(), val zaraKm: List<ZaraKm> = emptyList(),
@@ -362,7 +362,7 @@ data class PlanPestana(
 data class FasePlan(val fechas: String, val nombre: String, val texto: String)
 
 @Serializable
-data class SemanaActual(val n: Int, val fase: String, val km: Double, val dias: List<DiaSemanaActual> = emptyList())
+data class SemanaActual(val n: Int, val fase: String, val km: Double, val bloque: String = "", val dias: List<DiaSemanaActual> = emptyList())
 
 @Serializable
 data class DiaSemanaActual(val d: String, val label: String, val km: Double = 0.0)
@@ -399,7 +399,7 @@ data class ZaraKm(val ritmo: String, val acumulado: String, val tramo: String)
 
 @Serializable
 data class Nutricion(
-    val gasto: List<List<String>> = emptyList(), val escenarios: List<List<String>> = emptyList(), val notaGasto: String = "",
+    val gasto: List<List<String>> = emptyList(), val escenarios: List<List<String>> = emptyList(), val notaGasto: String = "", val meta: String = "",
     val kpis: List<List<String>> = emptyList(),
     val tipos: List<NutTipo> = emptyList(), val notaTipos: String = "", val peso: List<PesoPunto> = emptyList(), val sinPeso: String = "",
     val menus: List<Menu> = emptyList(), val reglas: List<List<String>> = emptyList(),

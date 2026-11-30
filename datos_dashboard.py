@@ -94,6 +94,10 @@ def construir():
     # Plan de entrenamiento: vive en Supabase (spec 0040); se cambia con plan_bd.py, sin tocar código.
     # Por dentro se mantienen los nombres de siempre (races, weeks, detail) para no cambiar el resto del programa.
     def cargar_plan(p):
+        falta = [k for k in ("objetivo", "bloques", "semana_tipo", "sin_deficit") if k not in p["textos"]]
+        if falta:
+            raise ErrorDatos(f"Plan: faltan los textos {', '.join(falta)} (spec 0063).")
+        p = plan_bd.resolver(p)
         try:
             detalle = {int(k): v for k, v in p["detalle"].items()}  # coach.py busca la semana por número
         except ValueError:

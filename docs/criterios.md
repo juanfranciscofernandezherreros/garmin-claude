@@ -446,3 +446,13 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0062 | CA4 | Escritorio y 375 px, claro y oscuro, sin errores ni scroll horizontal. | Cumple | Capturas en claro (escritorio) y oscuro (375 px); consola vacía; navegador: OK |
 | 0062 | CA5 | La app nativa marca los mismos días. | Cumple | `datos.json` con los ocho días marcados y `comprobar.py android` en OK; app sin compilar |
 | 0062 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |
+| 0063 | CA1 | Semanas sin déficit según las carreras. | Cumple | La 12K sale sin déficit y la semana sin carrera ya no sale como de carrera; al mover una carrera en una copia en memoria cambian solas |
+| 0063 | CA2 | Misma fase en todas partes, bloques como bloques y todas las fases con color. | Cumple | Navegador: «semana 2, fase Afinado (bloque …)»; `coherencia` exige color; app nativa sin compilar |
+| 0063 | CA3 | La sesión clave nombra su día. | Cumple | Entrenador con cuatro fechas: miércoles, lunes, sábado y miércoles |
+| 0063 | CA4 | Objetivos, bloques, semana tipo y periodos una sola vez, en el plan. | Cumple | Textos en Supabase y huecos; cambiando el objetivo en una copia cambia el texto del plan |
+| 0063 | CA5 | `coherencia` detecta cada contradicción y los datos de hoy dan OK. | Cumple | Seis copias del plan rotas a propósito, todas detectadas; sin falsos avisos con ritmos u otros tiempos; plan real en OK |
+| 0063 | CA6 | La generación la pasa y genera igualmente. | Cumple | `coherencia: OK` en la generación; su resultado no cambia el código de salida |
+| 0063 | CA7 | Avisos de contradicciones y de código cambiado en el dashboard del ordenador. | Cumple | Copia con una semana mal sumada: aviso visible a 375 px; sin errores no aparece. El aviso de código, probado llamando a `con_aviso_de_codigo()` tras tocar un fichero |
+| 0063 | CA8 | Regla `coherencia.md`. | Cumple | `comprobar.py reglas` en OK |
+| 0063 | CA9 | Escritorio y móvil sin errores y comprobaciones en OK. | Cumple | Nueve pestañas con contenido, sin huecos sin rellenar ni scroll horizontal; los únicos 404 son `api/notas` en el servidor estático |
+| 0063 | CA-cierre | Backlog revisado. | Cumple | B1–B4 pendientes |

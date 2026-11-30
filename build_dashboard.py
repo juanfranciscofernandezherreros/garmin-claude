@@ -78,7 +78,8 @@ th{color:var(--mut);font-weight:600;font-size:11px}td:first-child,th:first-child
 .chip2{font-size:10.5px;line-height:1.25;border-radius:5px;padding:2px 4px;overflow:hidden}.chip2 .lb{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip2 b{font-weight:600}
 .done{font-size:10.5px;color:var(--ok);font-weight:600}
 .cc.sm2{cursor:default;align-items:center;justify-content:center;text-align:center;background:var(--bg)}.cc.sm2 b{font-size:14px}.cc.sm2 span{font-size:10px;color:var(--mut)}
-.cg .cc.club[data-k]{border:3px solid var(--club);background:rgba(147,51,234,.18);padding:2px}.cg .cc.club.td[data-k]{box-shadow:0 0 0 3px var(--ac)}.cg .cc.club.sel[data-k]{background:rgba(147,51,234,.36)}
+#coherencia{margin:12px 16px 0;padding:10px 14px;background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--warn);border-radius:10px;font-size:14px;overflow-wrap:anywhere}#coherencia summary{cursor:pointer;font-weight:700}
+.club .chip2{border:3px solid var(--club);background:rgba(147,51,234,.18);padding:2px}.cg .cc.club.td[data-k]{box-shadow:0 0 0 3px var(--ac)}.cg .cc.club.sel[data-k]{background:rgba(147,51,234,.36)}
 .club .chip2{background:var(--club-f);color:#fff}.clubt{display:block;font-style:normal;font-weight:800;font-size:10px;letter-spacing:.04em}.clubk{background:var(--club-f);color:#fff;font-weight:800;border-radius:4px;padding:1px 5px}
 @media(max-width:620px){.club .chip2{padding:2px 1px;text-align:center}.clubt{font-size:9px;letter-spacing:0}.cg{grid-template-columns:repeat(7,minmax(0,1fr)) 44px;gap:2px}.cc{min-height:60px;padding:2px}.chip2 .lb{display:none}.cc.sm2 b{font-size:11px}}
 /* ===== capa de diseño ===== */
@@ -398,7 +399,7 @@ function predCard(){
  const ch=d=>{if(d==null)return '–';return `<span style="color:${d<0?'var(--ok)':d>0?'var(--bad)':'var(--mut)'}">${d<0?'−':d>0?'+':''}${fT(Math.abs(d))}</span>`};
  return `<div class="card c6" style="border-top:3px solid #6366f1"><h2>Predicción de carrera · Garmin</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Distancia</th><th>Tiempo</th><th>Ritmo</th><th>vs 3 meses</th><th>vs 1 año</th></tr></thead><tbody>`+
   Pd.filas.map(F=>`<tr><td><b>${F.nombre}</b></td><td><b>${F.t?fT(F.t):'–'}</b></td><td>${F.t?fP(F.metros/F.t)+' /km':'–'}</td><td>${ch(F.tresMeses)}</td><td>${ch(F.unAnyo)}</td></tr>`).join('')+
-  `</tbody></table></div><div class="sm" style="margin-top:8px">Actualizada el ${fD(Pd.fecha+' 00:00')}. Objetivo del plan para la media: 2:15, que se revisa tras la tirada larga del 13/03. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.</div><div class="sm" style="margin-top:8px">Evolución de la predicción de la media:</div><div id="pr" style="margin-top:8px"></div></div>`}
+  `</tbody></table></div><div class="sm" style="margin-top:8px">${Pd.nota}</div><div class="sm" style="margin-top:8px">Evolución de la predicción de la media:</div><div id="pr" style="margin-top:8px"></div></div>`}
 // Zapatillas, estado de entrenamiento y equilibrio de carga (spec 0055). Cálculos en ui/forma.js
 function garminCards(){
  const hoy=iso(new Date()),esc=t=>String(t).replace(/</g,'&lt;');
@@ -529,17 +530,17 @@ function compliance(today){
  return `<div class="card c12"><h2>Cumplimiento del plan</h2>${rows?`<div class="tw" style="max-height:none"><table><thead><tr><th>Semana</th><th style="text-align:left">Fase</th><th style="text-align:left">Km de carrera (hecho / previsto)</th><th>Sesión clave</th><th>Larga</th><th>Carrera</th><th>Días con entreno</th></tr></thead><tbody>${rows}</tbody></table></div><div class="sm" style="margin-top:8px">Sesión clave = el miércoles se corrió. Larga ✓ si llegaste al 85 % de lo previsto. «Días con entreno» cuenta los días del plan (sin descansos ni libres) en los que hubo actividad.</div>`:'<div class="empty">El plan aún no ha empezado</div>'}</div>`}
 function renderPl(){
  const today=iso(new Date());
- if(!st.pm){const t=today.slice(0,7);st.pm=t<'2026-11'?'2026-11':t>'2027-04'?'2027-04':t}
+ if(!st.pm){const t=today.slice(0,7),[m0,m1]=MESES_PLAN;st.pm=t<m0?m0:t>m1?m1:t}
  const dd=s=>Math.ceil((new Date(s+'T00:00')-new Date(today+'T00:00'))/864e5);
  const fdd=s=>new Date(s+'T00:00').toLocaleDateString('es',{day:'numeric',month:'short',year:'2-digit'});
  const half=PL.races.find(r=>r.nombre.startsWith('Media'));
  const up=PL.races.filter(r=>dd(r.fecha)>=0);
  let h=`<div class="grid"><div class="card c12" style="border-left:4px solid var(--ac)"><h2>Para qué es este plan</h2>
   <div style="font-size:16px;line-height:1.5;margin-bottom:12px">${OBJETIVO_PLAN}</div>
-  <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${FASES_PLAN.map((p,i)=>`<div style="background:var(--bg);border-radius:10px;padding:10px 12px"><div class="sm">${i+1}. ${p[0]}</div><b>${p[1]}</b><div class="sm" style="margin-top:2px">${p[2]}</div></div>`).join('')}</div>
+  <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${FASES_PLAN.map((p,i)=>`<div style="background:var(--bg);border-radius:10px;padding:10px 12px"><div class="sm">Bloque ${i+1} · ${p[0]}</div><b>${p[1]}</b><div class="sm" style="margin-top:2px">${p[2]}</div></div>`).join('')}</div>
   ${(()=>{const SA=semanaActualPlan(today);if(!SA)return '';
-   return `<div class="sm" style="margin-top:12px">Ahora estás en la <b>semana ${SA.n}</b>, fase <b>${SA.fase}</b>, con <b>${SA.km} km</b> de carrera previstos:<br>${SA.dias.map(x=>`<b>${x.d}</b> ${x.label}${x.km?' ('+x.km+' km)':''}`).join(' · ')}</div>`})()}
-  <div class="sm" style="margin-top:6px">Semana tipo desde enero: se corre lunes, miércoles y sábado, y algunas semanas también el viernes; el club es en miércoles alternos; martes y jueves, descanso, movilidad o fuerza suave. Pulsa cualquier día del calendario para ver qué hacer y qué comer.</div></div>
+   return `<div class="sm" style="margin-top:12px">Ahora estás en la <b>semana ${SA.n}</b>, fase <b>${SA.fase}</b> (bloque ${SA.bloque}), con <b>${SA.km} km</b> de carrera previstos:<br>${SA.dias.map(x=>`<b>${x.d}</b> ${x.label}${x.km?' ('+x.km+' km)':''}`).join(' · ')}</div>`})()}
+  <div class="sm" style="margin-top:6px">${SEMANA_TIPO}</div></div>
   <div class="card kpi c4"><b>${Math.max(0,dd(half.fecha))} días</b><span>para la Media Maratón de Madrid</span><br><small>${fdd(half.fecha)}</small></div>`+
  `<div class="card c8"><h2>Próximas carreras</h2><div class="kp">${up.map(r=>`<div><b>${r.distancia}${r.provisional?' <small style="font-weight:400">(prov.)</small>':''}</b><span>${r.nombre}<br>${fdd(r.fecha)} · en ${dd(r.fecha)} días</span></div>`).join('')}</div></div>`+
  compliance(today)+
@@ -553,7 +554,7 @@ function openSession(k){
  const M=dayPlan(),p=M[k];if(!p)return;const wk=PL.weeks.find(x=>x.n===p.w),S=steps(p,wk,k,M);
  const a=D.filter(r=>dayKey(r.startTimeLocal)===k);
  const col=COL[p.t],ic=ICO[p.t]||'😴';
- let h=`<button class="back" onclick="closeAct()">← Volver</button><div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="ic" style="background:${col}22">${ic}</div><div><h1 style="font-size:20px">${p.label}</h1><div style="color:var(--mut)">${fD(k+' 00:00')}${p.km?' · '+p.km+' km':''} · Semana ${wk.n} · ${macro(k)}${wkTag(wk)}</div></div></div>`;
+ let h=`<button class="back" onclick="closeAct()">← Volver</button><div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="ic" style="background:${col}22">${ic}</div><div><h1 style="font-size:20px">${p.label}</h1><div style="color:var(--mut)">${fD(k+' 00:00')}${p.km?' · '+p.km+' km':''} · Semana ${wk.n} · ${subtituloFase(k,wk)}${wkTag(wk)}</div></div></div>`;
  h+=`<div class="card"><h2>Qué hacer</h2>${pasosSesion(S,col)}</div>`;
  if(kmAKm(p))h+=`<div class="card" style="margin-top:12px"><h2>Km a km (objetivo 55:53 · cotas oficiales: salida 718 m, meta 574 m)</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Km</th><th>Ritmo</th><th>Acumulado</th><th style="text-align:left">Tramo</th></tr></thead><tbody>${TX.zara_km.map((z,i)=>`<tr><td>${i+1}</td><td>${z[0]}</td><td>${z[1]}</td><td style="text-align:left;white-space:normal">${z[2]}</td></tr>`).join('')}</tbody></table></div></div>`;
  const nd=nutDay(k,p);if(nd)h+=`<div class="card" style="margin-top:12px;border-left:4px solid ${nd.col}"><h2>Alimentación</h2>Día <b>${nd.name.toLowerCase()}</b> · ${nd.kcal} kcal · carbohidratos ${nd.hc} · proteína ~140 g${nd.why?` <span class="sm">(sin déficit: ${nd.why})</span>`:''}</div>`;
@@ -577,7 +578,7 @@ function renderCal(){
  h+='</div>';const p=M[st.pd];
  h+=`<div class="sm" style="margin-top:8px">Pulsa un día para ver qué hacer · ⚡ calidad · 🏃 rodaje · 🛣️ larga · 🔥 funcional · 💪 funcional fuerza · 🧘 Pilates · 🚴 cycling · 🥾 libre · 🏋️ fuerza · 🏁 carrera · ✓ hecho · <span class="clubk">CLUB</span> en lila: entrenamiento con el club</div>`;
  el.innerHTML=h;
- const go=n=>{const x=new Date(Y,Mo-1+n,1),k=x.getFullYear()+'-'+pad(x.getMonth()+1);if(k>='2026-11'&&k<='2027-04'){st.pm=k;renderCal()}};
+ const go=n=>{const x=new Date(Y,Mo-1+n,1),k=x.getFullYear()+'-'+pad(x.getMonth()+1);if(k>=MESES_PLAN[0]&&k<=MESES_PLAN[1]){st.pm=k;renderCal()}};
  $('#pm0').onclick=()=>go(-1);$('#pm1').onclick=()=>go(1);
  el.querySelectorAll('.cc[data-k]').forEach(c=>c.onclick=()=>{const k=c.dataset.k;if(M[k])openSession(k);else{const a=D.find(r=>dayKey(r.startTimeLocal)===k);a&&openAct(a.activityId)}})}
 
@@ -635,7 +636,7 @@ function renderNu(){
  let h=`<div class="grid">`+
   `<div class="card c12" style="border-left:4px solid var(--ok)"><h2>Gasto y pérdida prevista</h2><div class="kp" style="margin-top:0">`+
    V.gasto.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')+`</div>`+
-   `<div class="tw" style="max-height:none;margin-top:6px"><table><thead><tr><th>Escenario</th><th>Gasto diario</th><th>Perdido a 31/01</th><th>Peso a 31/01</th><th>Llegas a 69,5 kg</th></tr></thead><tbody>`+
+   `<div class="tw" style="max-height:none;margin-top:6px"><table><thead><tr><th>Escenario</th><th>Gasto diario</th><th>Perdido a 31/01</th><th>Peso a 31/01</th><th>Llegas a ${V.meta} kg</th></tr></thead><tbody>`+
    V.escenarios.map(e=>`<tr>${e.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+
    `</tbody></table></div><div class="sm" style="margin-top:8px">${V.notaGasto}</div></div>`+
   V.kpis.map(([b,t,sm])=>`<div class="card kpi c3"><b>${esc(b)}</b><span>${t}</span><br><small>${sm}</small></div>`).join('');
@@ -766,6 +767,12 @@ if(location.protocol.startsWith('http'))$('#recarga').hidden=false;
 (()=>{const b=$('#sincro'),msg=$('#sincmsg'),CLAVE='sincro-resumen';
  if(!(location.protocol==='http:'&&location.port))return;
  b.hidden=false;document.body.classList.add('con-sincro');
+ // Contradicciones del plan (spec 0063): solo en el dashboard del ordenador
+ const errores=coherencia(iso(new Date()));
+ if(errores.length){const a=document.createElement('details');a.id='coherencia';
+  const t=document.createElement('summary');t.textContent=`⚠️ El plan tiene ${errores.length} ${errores.length>1?'contradicciones':'contradicción'}`;
+  const ul=document.createElement('ul');errores.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)});
+  a.append(t,ul);document.querySelector('header').after(a)}
  let quitar;const aviso=(texto,segundos)=>{clearTimeout(quitar);msg.textContent=texto;if(segundos)quitar=setTimeout(()=>msg.textContent='',segundos*1000)};
  msg.onclick=()=>aviso('');
  try{const r=sessionStorage.getItem(CLAVE);if(r){aviso(r,12);sessionStorage.removeItem(CLAVE)}}catch(e){}
@@ -972,6 +979,9 @@ def main():
     # Comprobación automática del HTML generado (spec 0005) y, si pasa, en un navegador sin ventana (spec 0016):
     # si algo falla, sale con error para que «Actualizar dashboard.bat» se pare y lo enseñe.
     from comprobar import dashboard as _comprobar, navegador as _comprobar_navegador, servidor as _comprobar_servidor
+    # Coherencia entre pestañas (spec 0063): se enseña, pero no impide tener el dashboard
+    from comprobar import coherencia as _coherencia
+    _coherencia(datos=PLAN)
     _codigo = _comprobar(ROOT / "dashboard.html")
     _codigo = _codigo or _comprobar_navegador(ROOT / "dashboard.html")
     # Defensas de api/sincronizar del programa local (spec 0058), con una sincronización falsa: no llama a Garmin

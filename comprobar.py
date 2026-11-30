@@ -229,15 +229,72 @@ def _claves_de_textos(codigo, prefijo="TS"):
 
 # Los que rellena steps() (spec 0019); manana, miercoles, jueves y sabado son la sesión real de otro día (spec 0056).
 # En una sola línea: docs/generar.py la lee de aquí
-HUECOS = {"km", "rutina", "lite", "rectas", "m", "porque", "clase", "cuestas", "label", "manana", "miercoles", "jueves", "sabado"}
+HUECOS = {"km", "rutina", "lite", "rectas", "m", "porque", "clase", "cuestas", "label", "manana", "miercoles", "jueves", "sabado", "objetivo_media", "ritmo_media", "peso_meta", "peso_limite"}
+
+
+def _objetivo_y_bloques(tx, errores):
+    """Objetivo, bloques, semana tipo y periodos sin déficit (spec 0063)."""
+    o = tx.get("objetivo")
+    if o is not None:
+        if not isinstance(o, dict):
+            errores.append("textos.objetivo: debe ser un objeto")
+        else:
+            if not re.fullmatch(r"[12]:[0-5]\d", str(o.get("media", ""))):
+                errores.append("textos.objetivo.media: debe ser horas:minutos")
+            if not isinstance(o.get("peso_kg"), (int, float)):
+                errores.append("textos.objetivo.peso_kg: debe ser un número")
+            for k in ("texto", "revision", "peso_plazo", "peso_ritmo"):
+                if not isinstance(o.get(k), str): errores.append(f"textos.objetivo.{k}: debe ser texto")
+            if not isinstance(o.get("retiradas"), list) or not all(isinstance(x, str) for x in o["retiradas"]):
+                errores.append("textos.objetivo.retiradas: debe ser una lista de nombres")
+    if "semana_tipo" in tx and not isinstance(tx["semana_tipo"], str):
+        errores.append("textos.semana_tipo: debe ser texto")
+    for parte, campo in (("bloques", ("nombre", "texto")), ("sin_deficit", ("motivo",))):
+        lista = tx.get(parte)
+        if lista is None: continue
+        if not isinstance(lista, list):
+            errores.append(f"textos.{parte}: debe ser una lista"); continue
+        for i, x in enumerate(lista):
+            if not (isinstance(x, dict) and _fecha(x.get("desde", "")) and _fecha(x.get("hasta", ""))
+                    and all(isinstance(x.get(c), str) for c in campo)):
+                errores.append(f"textos.{parte}[{i}]: debe tener desde, hasta (AAAA-MM-DD) y {', '.join(campo)}")
+
+
+def coherencia(ruta=None, datos=None):
+    """Contradicciones entre pestañas (spec 0063), con coherencia() de ui/plan.js: los mismos días que se ven.
+
+    datos: el PL ya montado por la generación; ruta: un plan en un fichero JSON; sin nada, el de Supabase."""
+    import shutil
+    import subprocess
+    print("Comprobando la coherencia entre pestañas")
+    if datos is None:
+        import plan_bd
+        try:
+            p = json.loads(Path(ruta).read_text(encoding="utf-8")) if ruta else plan_bd.leer()
+            p = plan_bd.resolver(p)
+        except (OSError, ValueError, KeyError, plan_bd.PlanError) as e:
+            return _informe("coherencia", [f"no se puede leer el plan: {e}"])
+        datos = {"races": p["carreras"], "weeks": p["semanas"], "detail": p["detalle"], "dias": p["dias"], "textos": p["textos"]}
+    node = shutil.which("node")
+    if not node:
+        return _informe("coherencia", [], ["sin Node no se puede comprobar"])
+    r = subprocess.run([node, str(ROOT / "ui" / "comprobar_coherencia.js")],
+                       input=json.dumps({"PL": {k: datos[k] for k in ("races", "weeks", "detail", "dias", "textos")}},
+                                        ensure_ascii=False),
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+    if r.returncode:
+        return _informe("coherencia", [f"la comprobación ha fallado: {r.stderr.strip()[-300:]}"])
+    return _informe("coherencia", json.loads(r.stdout))
 
 
 def _textos(tx, codigo, errores):
     """Forma de los textos del plan y claves que necesita el código (spec 0013)."""
     if not isinstance(tx, dict):
         errores.append("textos: debe ser un objeto"); return
-    for k in ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones", "ritmos", "ritmos_nota", "claves", "frases"):
+    for k in ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones", "ritmos", "ritmos_nota", "claves", "frases",
+              "objetivo", "bloques", "semana_tipo", "sin_deficit"):
         if k not in tx: errores.append(f"textos: falta «{k}»")
+    _objetivo_y_bloques(tx, errores)
     # Tarjetas fijas de la pestaña Plan (spec 0018)
     if "ritmos" in tx and not _pasos(tx["ritmos"]):
         errores.append("textos.ritmos: debe ser una lista de [nombre, ritmo]")
@@ -1044,7 +1101,7 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

@@ -56,5 +56,6 @@
  "0058": "Botón «Sincronizar con Garmin» en el dashboard del ordenador: trae lo último de Garmin y vuelve a leer, sin terminal.",
  "0060": "Pestaña Peso con la composición corporal de la báscula (tabla `bascula`), apuntada con `datos_bd.py bascula` y revisada los lunes.",
  "0061": "Regla `peso.md`: el peso y la báscula se apuntan siempre igual, con `datos_bd.py bascula`.",
- "0062": "Los días de club salen en lila fuerte en el calendario del plan."
+ "0062": "Los días de club salen en lila fuerte en el calendario del plan.",
+ "0063": "Todas las pestañas coherentes con el plan: un solo sitio para cada dato, comprobación de contradicciones y avisos."
 }

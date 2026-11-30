@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const VERSION = 14; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
+const VERSION = 15; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
 const [entrada, salida] = process.argv.slice(2);
 if (!entrada || !salida) { console.error("Uso: node ui/exportar_app.js <entrada.json> <salida.json>"); process.exit(2); }
 
@@ -21,7 +21,7 @@ const planJs = FICHEROS.map(f => fs.readFileSync(path.join(__dirname, f), "utf8"
 const L = vm.runInNewContext(
   planJs + "\n;({sesionHecha,textoHecha,T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,sincronizacionDatos,volBarras,umbralDatos,zapatillasDatos,estadoDatos,equilibrioDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
   "filtrarActividades,tiposPeriodo,totalesActividades,volumenSemanalAct,porTipoAct,calendarioAct,opacidadCal,ordenarActividades,kpisActividad,ritmoDetalle," +
-  "macro,wkTag,PH,kmAKm,FASES_PLAN,OBJETIVO_PLAN,semanaActualPlan,cumplimientoDatos,carrerasPorDia,esClub,agendaDatos,agendaSemana,diaLargo,diaCorto,lineaActividad,saludDia,nutricionVista,comidaDeHoy,calendarioNutricion})",
+  "macro,subtituloFase,wkTag,PH,kmAKm,FASES_PLAN,OBJETIVO_PLAN,SEMANA_TIPO,MESES_PLAN,semanaActualPlan,cumplimientoDatos,carrerasPorDia,esClub,agendaDatos,agendaSemana,diaLargo,diaCorto,lineaActividad,saludDia,nutricionVista,comidaDeHoy,calendarioNutricion})",
   { PL: E.PL, D: E.D }, { filename: FICHEROS.join("+") });
 
 const PL = E.PL;
@@ -36,7 +36,7 @@ const agenda = Object.keys(M).sort().map(fecha => {
     pendiente: !!p.locked,
     hecho: L.sesionHecha(p, E.D.filter(r => r.startTimeLocal.slice(0, 10) === fecha)),
     // Subtítulo de la ficha (openSession()): macrociclo y etiqueta de la semana; y si lleva la tabla km a km
-    macro: L.macro(fecha), etiqueta: wk ? L.wkTag(wk) : "", kmAKm: L.kmAKm(p),
+    macro: L.subtituloFase(fecha, wk), etiqueta: wk ? L.wkTag(wk) : "", kmAKm: L.kmAKm(p),
     pasos: (wk ? L.steps(p, wk, fecha, M) : []).map(([a, b]) => ({ titulo: String(a), texto: String(b) })),
     comida: nd ? { nombre: nd.name, color: nd.col, kcal: nd.kcal, hc: nd.hc, motivo: nd.why } : null,
   };
@@ -124,7 +124,7 @@ const dd = s => Math.ceil((new Date(s + "T00:00") - new Date(hoyPlan + "T00:00")
 const kmDia = Object.fromEntries(Object.entries(L.carrerasPorDia()).map(([k, a]) => [k, a.reduce((x, r) => x + r.distance / 1000, 0)]));
 const half = PL.races.find(r => r.nombre.startsWith("Media"));
 const planPestana = {
-  objetivo: L.OBJETIVO_PLAN,
+  objetivo: L.OBJETIVO_PLAN, semanaTipo: L.SEMANA_TIPO, mesDesde: L.MESES_PLAN[0], mesHasta: L.MESES_PLAN[1],
   fases: L.FASES_PLAN.map(([fechas, nombre, texto]) => ({ fechas, nombre, texto })),
   coloresFase: L.PH,
   semanaActual: L.semanaActualPlan(hoyPlan),

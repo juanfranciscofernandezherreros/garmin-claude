@@ -18,6 +18,10 @@ Los **datos** del plan viven en Supabase, tabla `garmin.plan` (spec 0040), y se 
 
 Las claves de `textos.sesiones` las usa `steps()` como `TS.nombre`; no las renombres sin cambiar el código. `comprobar.py plan` avisa si falta alguna. Los textos con datos dentro son **plantillas** (spec 0019): `{km}`, `{rutina}`, `{lite}`, `{rectas}`, `{m}`, `{porque}`, `{clase}`, `{cuestas}` y `{label}` se rellenan desde `steps()`, igual que `{manana}`, `{miercoles}`, `{jueves}` y `{sabado}`, que ponen la sesión real de ese día según el calendario (spec 0056: no escribas a mano lo que toca otro día; usa el hueco), y las frases cortas que se insertan están en `textos.frases` (`TF.nombre`). Puedes cambiar el texto alrededor de un hueco, pero no el nombre del hueco: `comprobar.py plan` rechaza los desconocidos.
 
+## Objetivo, bloques y semana tipo (spec 0063)
+
+`textos.objetivo` (`media`, `peso_kg`, `revision`, `texto`, `peso_plazo`, `peso_ritmo`, `retiradas`), `textos.bloques` y `textos.sin_deficit` (listas con `desde`, `hasta` y `nombre`/`texto` o `motivo`) y `textos.semana_tipo`. En cualquier texto del plan, `{objetivo_media}`, `{ritmo_media}`, `{peso_meta}` y `{peso_limite}` se rellenan solos (`plan_bd.resolver()`). Las semanas sin déficit salen de `carreras`. Tras cambiar el plan, sigue la regla `coherencia.md`.
+
 ## Cuando el usuario cuente una sesión
 
 Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no basta con aconsejarle en el chat**: hay que reflejarlo en el dashboard.

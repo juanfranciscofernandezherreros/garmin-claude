@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Calendario de diciembre con cargas reguladas (sin spec)
+- **Qué:** sesiones del 1 al 20 de diciembre dictadas por el usuario (clases del gimnasio, rodaje de 8 km, 10K Alcobendas y Carrera 12K), cada una con su intensidad y consejos para regular la carga; del 21 al 31, «Fuera (sin plan)». Carrera nueva «Carrera 12K» (19/12) y semanas 2 a 5 con sus km, clave y fase.
+- **Por qué:** el usuario ha fijado su calendario de diciembre y estará fuera desde el 21.
+- **Ficheros:** ninguno del código; plan de Supabase (`dias`, `semanas`, `carreras`) con `plan_bd.py poner`.
+- **Verificación:** `plan_bd.py` validó cada cambio; generación con plan, dashboard, navegador y servidor en OK.
+- **Commit:** pendiente.
+
 ## 2026-11-30 — Pestaña Peso con la báscula (spec 0060)
 - **Qué:** tabla nueva `bascula` en Supabase (composición corporal por día, RLS sin políticas), comandos `bascula`, `basculas` y `quitar-bascula` en `datos_bd.py` (el peso se copia como pesaje a mano), `PL.bascula` y pestaña nueva **Peso** (`renderPs`, cálculos en `ui/peso.js`): última medición con la diferencia de cada valor respecto a la anterior, próxima revisión de los lunes, gráficas e historial. Primera medición apuntada.
 - **Por qué:** la báscula da mucho más que el peso y el usuario quiere revisarlo cada lunes.

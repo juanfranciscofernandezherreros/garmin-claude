@@ -51,7 +51,9 @@ function agVerdict(k,p,a,h,today,M){
  // Consejo para el día siguiente (solo ayer y hoy)
  const nd=new Date(k+'T00:00');nd.setDate(nd.getDate()+1);const nk=iso(nd),N=M[nk];
  const yd=new Date(today+'T00:00');yd.setDate(yd.getDate()-1);
- if(N&&k>=iso(yd)){
+ // Si el día siguiente es hoy y ya hay algo hecho, el consejo sobra: la sesión está en la tarjeta de hoy (spec 0070)
+ const hoyHecho=nk===today&&D.some(r=>r.startTimeLocal.slice(0,10)===today);
+ if(N&&k>=iso(yd)&&!hoyHecho){
   const lb=lc(N.label),pre=nk===today?'Hoy toca':'Mañana toca',loaded=hard.length||maxTE>=3.5||bad;
   T.push(`${pre} ${lb}${N.km?' ('+N.km+' km)':''}`+(loaded?(['q','l','r'].includes(N.t)?': llega con las piernas frescas, el resto del día suave y prioriza dormir.':['hx','gym','end','str'].includes(N.t)?': mantén la clase moderada y sin cargar piernas.':': buen día para recuperar.'):N.t==='rest'?': aprovecha para descansar.':'.'))}
  return {v,c,txt:T.join(' ')}}

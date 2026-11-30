@@ -75,7 +75,10 @@ function nutricionVista(today){
   escenarios:[['Según Garmin',gAll,PG],['Prudente (Garmin suele sobrestimar)',2400,PP]].map(([n,g,P])=>[n,`${g.toLocaleString('es-ES')} kcal`,`${fx(Math.min(P.eneKg||0,(cur||0)-meta))} kg`,`${cur?fx(Math.max(meta,cur-(P.eneKg||0))):'–'} kg`,P.hit?fD(P.hit+' 00:00'):`después del ${fD(finPrevision+' 00:00')}`]),
   meta:META_TXT,
   notaGasto:NOTA_GASTO_NUT,
-  kpis:[[`${fR(cur)} kg`,'Peso actual',src],[`< ${LIMITE_NUT} kg`,'Objetivo',PL.textos.objetivo.peso_plazo],[`${cur?fN(Math.max(0,cur-meta),1):'–'} kg`,`Faltan (hasta ${META_TXT})`,PL.textos.objetivo.peso_ritmo],['~140 g','Proteína diaria','y ~65 g de grasa, todos los días']],
+  // Lo que dice el plan y, al lado, lo que prevé esta misma pestaña con el gasto de Garmin (spec 0070)
+  kpis:[[`${fR(cur)} kg`,'Peso actual',src],
+   [`< ${LIMITE_NUT} kg`,'Objetivo',`Plan: ${PL.textos.objetivo.peso_plazo} · previsión: ${PG.hit?fD(PG.hit+' 00:00'):'después del '+fD(finPrevision+' 00:00')}`],
+   [`${cur?fN(Math.max(0,cur-meta),1):'–'} kg`,`Faltan (hasta ${META_TXT})`,`Plan: ${PL.textos.objetivo.peso_ritmo} · previsto ~${fx(Math.max(0,(gAll-PG.inAvg)*7/7700))} kg por semana`],['~140 g','Proteína diaria','y ~65 g de grasa, todos los días']],
   tipos:CUANDO_NUT.map(([t,w])=>{const n=NUT[t];return {col:n[1],nombre:n[0],cuando:w,con:r(n[2]),sin:n[2][0]===n[2][1]?'~'+(n[2][0]+300):n[2].map(x=>x+300).join('–'),hc:r(n[3])+' g'}}),
   notaTipos:NOTA_TIPOS_NUT,
   peso:s.map(x=>({fecha:x.fecha,kg:x.kg})),sinPeso:SIN_PESO_NUT,

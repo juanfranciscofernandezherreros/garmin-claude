@@ -487,3 +487,10 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0069 | CA3 | Un fallo al repasar no para la sincronización y conserva lo guardado. | Cumple | Lectura del código: mismo camino que una actualizada (`intentar()`, detalle antes que resumen) |
 | 0069 | CA4 | Comprobaciones en OK y tiempo razonable. | Cumple | Generación y comprobaciones en OK; 77 s |
 | 0069 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |
+| 0070 | CA1 | Nutrición: plan y previsión juntos, coherentes con la tabla. | Cumple | «Plan: … · previsión: …» con la misma fecha y pérdida semanal que los escenarios |
+| 0070 | CA2 | Misma mejora de la predicción en Resumen y Forma. | Cumple | Las dos con referencia de 90 días: misma cifra |
+| 0070 | CA3 | «Hoy toca» solo sin actividad hoy. | Cumple | Con sesión hecha, la tarjeta de ayer ya no lo dice; la de hoy mantiene «Mañana toca» |
+| 0070 | CA4 | Sin «Sin traducción» en Forma. | Cumple | Estado de entrenamiento sin la fila de tendencia; el resto igual |
+| 0070 | CA5 | App nativa con los mismos datos. | Cumple | Las tarjetas se pintan desde `datos.json`; `comprobar.py android`: OK |
+| 0070 | CA6 | Comprobaciones y revisión en escritorio y 375 px. | Cumple | Todo en OK, sin scroll horizontal |
+| 0070 | CA-cierre | Backlog revisado. | Cumple | B1–B5 pendientes |

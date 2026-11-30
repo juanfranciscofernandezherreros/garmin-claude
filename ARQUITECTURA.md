@@ -292,6 +292,8 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 
 `comidaDeHoy()` de `ui/nutricion.js` (que usa `comidaDelDia()`) da el tipo de día de `nutDay()`, calorías, carbohidratos, proteína, grasa, el menú de ejemplo de ese tipo (`MENUS_NUT`: `hard`, `mid`, `easy`; cada uno con desayuno, media mañana —spec 0067—, comida y el resto), la línea de los días sin déficit y el aviso. La tarjeta «Qué comer hoy» de `hero()` es siempre la de hoy y enlaza a Nutrición con `irA()`. En la app nativa llega como `comidaHoy` (`datos.json`, formato 11) y solo sale el día de la generación.
 
+**Coherencia de textos (spec 0070):** en Nutrición, el objetivo y el ritmo de peso del plan (`textos.objetivo.peso_plazo` y `peso_ritmo`) salen como «Plan: …» junto a la previsión que calcula `nutricionVista()` (fecha según Garmin y pérdida semanal). En la Agenda, el consejo del día siguiente no dice «Hoy toca» si hoy ya hay actividad (`agVerdict()` de `ui/agenda.js`).
+
 ---
 
 ### Nutrición: calendario de comidas (spec 0054)
@@ -304,7 +306,7 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 
 - **Sincronización:** `guardar_material_y_estado()` de `garmin_sync.py`, solo con consultas de lectura. `material()` guarda las zapatillas en uso (nombre, km, actividades y límite de Garmin); `entrenamiento()` busca el estado y el equilibrio de carga de hoy y, si faltan, de los 7 días anteriores, con el reloj principal. No se guarda ningún identificador. Lo que falla o llega vacío no sustituye a lo guardado.
 - **Dashboard:** `PL.material`, `PL.estado` y `PL.equilibrio`. `zapatillasDatos()`, `estadoDatos()` y `equilibrioDatos()` de `ui/forma.js` calculan y traducen; `garminCards()` pinta las tres tarjetas al principio de Forma, cada una con su fecha. Aviso de zapatillas desde el 80 % del límite y otro al 100 %.
-- **Traducciones:** un código que no esté en las tablas sale como «Sin traducción (código)». Solo `PRODUCTIVE`, `BALANCED` y `OPTIMAL` se han visto en respuestas reales; el resto de las tablas son los nombres habituales de Garmin, sin verificar. La tendencia de forma llega como número sin documentar y no se interpreta.
+- **Traducciones:** un código que no esté en las tablas sale como «Sin traducción (código)». Solo `PRODUCTIVE`, `BALANCED` y `OPTIMAL` se han visto en respuestas reales; el resto de las tablas son los nombres habituales de Garmin, sin verificar. La tendencia de forma llega como número sin documentar: no se interpreta ni se enseña (spec 0070).
 - **Técnica de carrera:** `avgStrideLength` (cm), `avgGroundContactTime` (ms), `avgVerticalOscillation` (cm) y `avgVerticalRatio` (%) de cada actividad, en la ficha (`kpisActividad()`).
 - En la app nativa llegan en `forma` (`datos.json`, formato 13).
 
@@ -410,7 +412,7 @@ El script sigue este orden:
 | **VFC** | Estado del último día con dato. `BALANCED` = bien; cualquier otro = aviso. |
 | **FC en reposo** | Media de 7 días frente a la de los 28 anteriores. Aviso si sube 3 ppm o más. |
 | **VO2 máx** | Cambio en 8 semanas. |
-| **Predicción de media** | Última predicción de Garmin. Compara con la de hace 84 días. |
+| **Predicción de media** | Última predicción de Garmin. Compara con la de hace 90 días o anterior, igual que Forma (spec 0070). |
 | **Última carrera** | Busca una carrera del plan en los últimos 10 días. Compara con la predicción de Garmin y comprueba si es el 10K más rápido. Si la FC media está por debajo del 85 % del umbral, avisa de un posible fallo del sensor. |
 | **Peso** | Objetivo < 70 kg. Tendencia de 21 días. |
 | **Prioridades** | Sesión clave, tirada larga, carrera y dos consejos derivados de los avisos de sueño, intensidad o volumen. |

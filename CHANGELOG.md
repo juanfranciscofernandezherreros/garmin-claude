@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Contradicciones entre pestañas (spec 0070)
+- **Qué:** Nutrición enseña el plazo y el ritmo de peso del plan como «Plan: …» junto a la previsión calculada; el Resumen compara la predicción de la media con la de hace 90 días, como Forma; la tarjeta de ayer de la Agenda no dice «Hoy toca» si hoy ya hay actividad; Forma no enseña la tendencia de forma sin traducción.
+- **Por qué:** revisión de las 10 pestañas a petición del usuario.
+- **Ficheros:** `ui/nutricion.js`, `coach.py`, `ui/agenda.js`, `ui/forma.js`, spec 0070 y documentación.
+- **Verificación:** `plan`, `coherencia`, `dashboard`, `navegador`, `servidor` y `android`: OK; Nutrición, Resumen, Agenda y Forma revisadas en escritorio y a 375 px sin scroll horizontal; el único 404 es `api/comidas` en el servidor estático.
+- **Commit:** este (spec 0070).
+
 ## 2026-11-30 — Repasar siempre las actividades de los últimos 7 días (spec 0069)
 - **Qué:** cada sincronización vuelve a bajar completas (resumen y detalle) las actividades de los últimos 7 días aunque no hayan cambiado, y el resumen dice cuántas ha repasado.
 - **Por qué:** Garmin recalcula después datos de la actividad (VO2, carga, efecto aeróbico) que no llegaban a Supabase.

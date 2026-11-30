@@ -7,7 +7,7 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 /** Versión del formato de assets/datos.json que entiende esta app. Debe coincidir con VERSION de ui/exportar_app.js. */
-const val VERSION_DATOS = 13
+const val VERSION_DATOS = 14
 
 @Serializable
 data class Datos(
@@ -65,6 +65,8 @@ data class Dia(
     val comida: Comida? = null,
     /** El entrenamiento de ese día ya está registrado (sesionHecha() de ui/plan.js, spec 0043). */
     val hecho: Boolean = false,
+    /** Entrenamiento con el club: lila en el calendario (esClub() de ui/plan.js, spec 0062). */
+    val club: Boolean = false,
 ) {
     val colorUi: Color get() = colorDe(color)
     val descanso: Boolean get() = tipo == "rest"

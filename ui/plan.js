@@ -115,9 +115,9 @@ const macro=k=>(MACRO.find(m=>k>=m[0]&&k<=m[1])||['','',''])[2];
 const wkTag=w=>['Descarga','Recuperación'].includes(w.fase)?' · semana de '+w.fase.toLowerCase():w.carrera?' · semana de carrera':'';
 const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf6','Base':'#22c55e','Descarga':'#94a3b8','Específica':'#f97316','Carrera':'#ef4444'};
 // Fases del plan para «Para qué es este plan»: [fechas, nombre, qué se hace]
-const FASES_PLAN=[['16 nov–13 dic','Carreras de 10K','Zara y Alcobendas, dos 10K rápidos en bajada'],['14 dic–17 ene','Base','Volumen, fuerza y tiradas de 11–15 km'],['18 ene–21 mar','Específica','Tiradas de 14–20 km con bloques a ritmo de media · 16K y MiniTragamillas como ensayos'],['22 mar–4 abr','Puesta a punto','Menos volumen para llegar fresco a la media'],['5–18 abr','Recuperación','Descanso tras la media y Marcha contra el Cáncer (10K)']];
+const FASES_PLAN=[['16 nov–13 dic','Carreras de 10K','Zara y Alcobendas, dos 10K rápidos en bajada'],['14 dic–17 ene','Base','12K, test VAM, primer umbral y tiradas de 10–13 km'],['18 ene–21 mar','Específica','Umbral, VO2máx y dos test VAM · 16K como entrenamiento y tirada clave de 17 km'],['22 mar–4 abr','Puesta a punto','Menos volumen para llegar fresco a la media'],['5–18 abr','Recuperación','Descanso tras la media y Marcha contra el Cáncer (10K)']];
 // Objetivo del plan (HTML con <b>): el mismo texto en el dashboard y en la app nativa
-const OBJETIVO_PLAN='Preparar la <b>Media Maratón de Madrid del 4 de abril de 2027</b> con un objetivo de <b>2:10</b> (se revisa tras Alcobendas y el test VAM), pasando antes por 4 carreras (Zara, Alcobendas, 16K Primavera y MiniTragamillas), con la Marcha contra el Cáncer después, y bajando a <b>menos de 70 kg</b>, combinando la carrera con entrenamiento funcional y Pilates.';
+const OBJETIVO_PLAN='Preparar la <b>Media Maratón de Madrid del 4 de abril de 2027</b> con un objetivo inicial de <b>2:15</b> (se revisa tras la tirada larga del 13/03), pasando antes por 4 carreras (Zara, Alcobendas, 12K y 16K Primavera), con la Marcha contra el Cáncer después, y bajando a <b>menos de 70 kg</b>, combinando la carrera con entrenamiento funcional y Pilates.';
 // Km previstos de la semana que empieza el lunes (spec 0045): el total semanal del plan, el mismo que usa el Resumen.
 // Solo fuera de las semanas del plan se suman los días
 function kmPlanSemana(lunes,M){const w=PL.weeks.find(x=>x.lunes===lunes);if(w)return w.km;
@@ -128,6 +128,8 @@ function semanaActualPlan(today){
  const M=dayPlan(),d0=new Date(cw.lunes+'T00:00'),dias=[];
  for(let i=0;i<7;i++){const x=new Date(d0);x.setDate(x.getDate()+i);const p=M[iso(x)];dias.push({d:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][i],label:p.label.replace(/ 🔒/,''),km:p.km||0})}
  return {n:cw.n,fase:macro(today),km:cw.km,dias}}
+// ¿Día de entrenamiento con el club? Se marca en lila en el calendario (spec 0062)
+const esClub=p=>!!p&&/\bclub\b/i.test(p.label||'');
 // Carreras de cada día (para el calendario mensual)
 function carrerasPorDia(){const act={};D.filter(r=>RUN(r.type)).forEach(r=>{const k=dayKey(r.startTimeLocal);(act[k]=act[k]||[]).push(r)});return act}
 // ¿La ficha del día lleva la tabla km a km? (solo la carrera de Zara)

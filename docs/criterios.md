@@ -440,3 +440,9 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0061 | CA1 | Regla `peso.md` siempre activa con comando, fecha, campos, lectura previa, pregunta ante cambios grandes, regeneración y privacidad. | Cumple | Lectura de la regla; `comprobar.py reglas` en OK |
 | 0061 | CA2 | Regla en `CLAUDE.md`, `ARQUITECTURA.md` y `reglas.json`; ingeniería inversa regenerada. | Cumple | `docs/generar.py` y `comprobar.py specs` en OK |
 | 0061 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |
+| 0062 | CA1 | Todo día del plan cuyo título contiene «club» sale en lila; los demás no cambian. | Cumple | Navegador, de noviembre a abril: coinciden las casillas lila con `esClub()` |
+| 0062 | CA2 | Sigue en lila siendo hoy, seleccionado o hecho, y se ven esas marcas. | Cumple | Clases de hoy y seleccionado y marca de hecho añadidas en el navegador: borde lila, anillo azul, fondo más intenso y marca visible |
+| 0062 | CA3 | La leyenda explica el color. | Cumple | Vista en el navegador |
+| 0062 | CA4 | Escritorio y 375 px, claro y oscuro, sin errores ni scroll horizontal. | Cumple | Capturas en claro (escritorio) y oscuro (375 px); consola vacía; navegador: OK |
+| 0062 | CA5 | La app nativa marca los mismos días. | Cumple | `datos.json` con los ocho días marcados y `comprobar.py android` en OK; app sin compilar |
+| 0062 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |

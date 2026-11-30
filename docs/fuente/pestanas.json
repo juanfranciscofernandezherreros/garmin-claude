@@ -23,6 +23,10 @@
   "renderPl",
   "Objetivo y fases, calendario mensual (`renderCal`), próximas carreras, ritmos de referencia y cumplimiento semanal."
  ],
+ "ar": [
+  "renderAr",
+  "Artículos: explicaciones del plan (`textos.articulos`), con las fechas sacadas del calendario."
+ ],
  "nu": [
   "renderNu",
   "Mi agenda de comidas (apuntar lo comido, spec 0064), calendario de comidas día a día, calorías y carbohidratos por tipo de día (`nutDay`), proyección y menús de ejemplo."

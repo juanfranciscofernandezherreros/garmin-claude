@@ -296,6 +296,12 @@
    "kotlin": "PlanPantalla.kt"
   },
   {
+   "seccion": "ar",
+   "funcion": "renderAr",
+   "titulo": "Artículos",
+   "estado": "pendiente"
+  },
+  {
    "seccion": "nu",
    "funcion": "renderNu",
    "titulo": "Mi agenda de comidas",

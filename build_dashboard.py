@@ -116,8 +116,8 @@ header.topbar .sub .chips{padding:0}
 #navtg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #navtg .x{display:none}header.topbar.open #navtg .x{display:block}header.topbar.open #navtg .m{display:none}
 header.topbar.open{box-shadow:0 4px 18px rgba(15,23,42,.08);background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}/* menú ☰ abierto: fondo opaco (spec 0029) */
-/* < 992 px (spec 0028): botón ☰ y menú desplegable en vertical bajo la barra, solo texto */
-@media(max-width:991px){
+/* < 1100 px (specs 0028 y 0065): botón ☰ y menú desplegable en vertical bajo la barra, solo texto */
+@media(max-width:1099px){
  #navtg{display:grid}
  #tabs{display:none;order:3;flex:0 0 100%;flex-direction:column;gap:2px;padding:6px 0 12px;border-top:1px solid var(--bd);max-height:calc(100vh - 80px);overflow-y:auto}
  header.topbar.open #tabs{display:flex;animation:navIn .18s ease-out}
@@ -189,6 +189,10 @@ body.con-sincro footer{padding-bottom:96px}
 #cm input,#cm select,#cm textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;max-width:100%;box-sizing:border-box}
 #cm .cmform{display:grid;gap:8px;max-width:520px;margin-top:12px}#cm .cmform .btn{justify-self:start}#cm .btn.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}
 #cm .nota{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;border-top:1px solid var(--bd);padding:10px 0 2px;margin-top:8px}#cm .cmm{font-weight:700;min-width:104px}#cm .nt{flex:1;min-width:150px;white-space:pre-wrap;overflow-wrap:anywhere}#cm .nota textarea{flex:1 1 100%}#cm .nbs{display:flex;gap:6px;margin-left:auto}
+.artl{display:grid;gap:4px;width:100%;text-align:left;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-top:8px;cursor:pointer}.artl:hover{border-color:var(--ac)}.artl b{font-size:16px}.artl small{color:var(--mut)}
+.art{line-height:1.6;overflow-wrap:anywhere}.art>*{max-width:760px}.art h1{font-size:22px;margin:14px 0 2px;line-height:1.25}.art h3{margin:22px 0 4px;font-size:17px}.art p{margin:8px 0}.art ul{margin:8px 0;padding-left:20px}.art li{margin:4px 0}
+.artf{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}.artf>div{display:grid;gap:4px;align-content:start;background:var(--bg);border-radius:10px;padding:10px 12px}
+.artd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.artd>.sm{flex:1 1 100%}.art .artd button{max-width:100%;text-align:left;white-space:normal}
 #no .nform form{display:grid;gap:8px;max-width:520px}
 #no input,#no textarea{font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;width:100%;min-width:0}
 #no .nota{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--bd);padding:10px 0 2px;margin-top:8px}
@@ -197,13 +201,13 @@ body.con-sincro footer{padding-bottom:96px}
 </style></head><body>
 <header class="topbar"><div class="wrap">
  <div class="hd"><div class="brand"><div class="logo">🏃</div><div><h1>Mis entrenamientos</h1><small>Media de Madrid · 4 abr 2027 · actualizado __BUILT__</small></div></div>
-  <div class="tabs" id="tabs" role="navigation" aria-label="Secciones"><button data-t="hoy" class="on" aria-current="page">Hoy</button><button data-t="rs">Resumen</button><button data-t="ag">Agenda</button><button data-t="rd">Forma</button><button data-t="ls">Actividad</button><button data-t="pl">Plan</button><button data-t="nu">Nutrición</button><button data-t="no">Notas</button><button data-t="ps">Peso</button></div>
+  <div class="tabs" id="tabs" role="navigation" aria-label="Secciones"><button data-t="hoy" class="on" aria-current="page">Hoy</button><button data-t="rs">Resumen</button><button data-t="ag">Agenda</button><button data-t="rd">Forma</button><button data-t="ls">Actividad</button><button data-t="pl">Plan</button><button data-t="ar">Artículos</button><button data-t="nu">Nutrición</button><button data-t="no">Notas</button><button data-t="ps">Peso</button></div>
   <button class="icon-btn" id="theme" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
   <button id="navtg" type="button" aria-controls="tabs" aria-expanded="false" aria-label="Abrir el menú"><svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="sub"><div class="seg" id="rng"><button data-r="30">30 días</button><button data-r="90">90 días</button><button data-r="0" class="on">Todo</button></div>
  <div class="chips" id="chips"></div></div>
 </div></header>
-<div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="nu" hidden></div><div id="no" hidden></div><div id="ps" hidden></div></div>
+<div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="ar" hidden></div><div id="nu" hidden></div><div id="no" hidden></div><div id="ps" hidden></div></div>
 <footer>Datos de Garmin Connect · __NACT__ actividades · leídos de Supabase el __BUILT__<span id="recarga" hidden> · <a href="?fresco=1" style="color:var(--ac)">Volver a leer</a></span></footer>
 <button type="button" id="sincro" hidden title="Sincronizar con Garmin" aria-label="Sincronizar con Garmin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button><div id="sincmsg" role="status" title="Pulsa para cerrar"></div>
 <div id="dr" role="dialog" aria-modal="true"><div id="drc"></div></div><div id="tip"></div>
@@ -633,6 +637,23 @@ function pintarCalNu(foco){
  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.nm=C.meses[i+ +b.dataset.m].mes;repintar(`[data-m="${b.dataset.m}"]:not(:disabled),[data-hoy]`)});
  el.querySelector('[data-hoy]').onclick=()=>{st.nd=C.inicial;st.nm=st.nd.slice(0,7);repintar('[data-hoy]')};
  if(foco)el.querySelector(foco)?.focus()}
+// Artículos (spec 0065). st.art: el que se está leyendo. Todo el texto del plan se pinta escapado
+function bloqueArticulo(b){
+ if(b.tipo==='apartado')return `<h3>${escN(b.texto)}</h3>`;
+ if(b.tipo==='parrafo')return `<p>${escN(b.texto)}</p>`;
+ if(b.tipo==='lista')return `<ul>${b.elementos.map(x=>`<li>${escN(x)}</li>`).join('')}</ul>`;
+ // Cada fila es una ficha: se lee igual de bien en el móvil, sin tablas anchas
+ if(b.tipo==='tabla')return `<div class="artf">${b.filas.map(f=>`<div><b>${escN(f[0])}</b>${f.slice(1).map((c,i)=>`<span><span class="sm">${escN(b.cabecera[i+1])}</span> ${escN(c)}</span>`).join('')}</div>`).join('')}</div>`;
+ if(b.tipo==='fechas')return `<div class="artd"><span class="sm">${escN(b.titulo)}</span>${b.dias.length?b.dias.map(d=>`<button type="button" class="back" data-d="${d.fecha}" title="Ver la sesión">${d.fecha.slice(8)}/${d.fecha.slice(5,7)} · ${escN(d.label)}</button>`).join(''):'<span class="sm">No hay ninguno en el calendario.</span>'}</div>`;
+ return ''}
+function renderAr(){
+ const el=$('#ar'),A=st.art&&articuloVista(st.art);
+ if(A){el.innerHTML=`<div class="grid"><article class="card c12 art"><button type="button" class="back" id="artv">← Todos los artículos</button><h1>${escN(A.titulo)}</h1><div class="sm">${fD(A.fecha+' 00:00')}</div>${A.bloques.map(bloqueArticulo).join('')}</article></div>`;
+  $('#artv').onclick=()=>{st.art=null;renderAr();scrollTo({top:0,behavior:'instant'})};
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>openSession(b.dataset.d));return}
+ st.art=null;const lista=articulos();
+ el.innerHTML=`<div class="grid"><div class="card c12"><h2>Artículos</h2>${lista.length?lista.map(a=>`<button type="button" class="artl" data-a="${escN(a.id)}"><b>${escN(a.titulo)}</b><span>${escN(a.resumen)}</span><small>${fD(a.fecha+' 00:00')} · Leer →</small></button>`).join(''):'<div class="empty">Todavía no hay artículos. Pídele a Claude que escriba uno.</div>'}</div></div>`;
+ el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{st.art=b.dataset.a;renderAr();scrollTo({top:0,behavior:'instant'})})}
 // Agenda de comidas (spec 0064). st.cm: apuntes ya leídos; st.cmDia: día a la vista; st.cmBorrador: lo escrito sin
 // enviar, para no perderlo si la página se vuelve a pintar
 let cmTurno=0;
@@ -739,6 +760,7 @@ function renderPs(){
 /* ---------- NOTAS (spec 0042): agenda de notas guardada en Supabase ---------- */
 /*__NOTAS_JS__*/
 /*__COMIDAS_JS__*/
+/*__ARTICULOS_JS__*/
 const escN=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Las guarda notas_local.py, el programa que sirve el dashboard en el ordenador («Abrir dashboard.bat»)
 let notasTurno=0;
@@ -797,7 +819,7 @@ function notasEnlazar(el){
 // Los filtros de periodo y tipo solo afectan a Entrenamientos
 // ir a una pestaña desde un enlace de la página
 function irA(t){st.tab=t;setTab();scrollTo({top:0,behavior:'instant'})}
-function setTab(){document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['hoy','rs','ag','rd','ls','pl','nu','no','ps'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,nu:renderNu,no:renderNo,ps:renderPs})[st.tab]()}
+function setTab(){document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['hoy','rs','ag','rd','ls','pl','ar','nu','no','ps'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,ar:renderAr,nu:renderNu,no:renderNo,ps:renderPs})[st.tab]()}
 function renderChips(){const TP=tiposPeriodo(st.range);  // ui/actividad.js (spec 0034)
  $('#chips').innerHTML=`<button class="chip ${st.type==='all'?'on':''}" data-t="all">Todos <em>${TP.total}</em></button>`+TP.tipos.map(([t,n])=>`<button class="chip ${st.type===t?'on':''}" data-t="${t}"><i style="background:${ti(t)[2]}"></i>${ti(t)[0]} <em>${n}</em></button>`).join('');
  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{st.type=b.dataset.t;renderChips();setTab()})}
@@ -862,6 +884,7 @@ def pagina(datos):
     html = html.replace("/*__AGENDA_JS__*/", (UI / "agenda.js").read_text(encoding="utf-8").rstrip("\n"), 1)
     html = html.replace("/*__NUTRICION_JS__*/", (UI / "nutricion.js").read_text(encoding="utf-8").rstrip("\n"), 1)
     html = html.replace("/*__NOTAS_JS__*/", (UI / "notas.js").read_text(encoding="utf-8").rstrip("\n"), 1)  # spec 0042
+    html = html.replace("/*__ARTICULOS_JS__*/", (UI / "articulos.js").read_text(encoding="utf-8").rstrip("\n"), 1)  # spec 0065
     html = html.replace("/*__COMIDAS_JS__*/", (UI / "comidas.js").read_text(encoding="utf-8").rstrip("\n"), 1)  # spec 0064
     html = html.replace("/*__TIPOS_JS__*/", (UI / "tipos.js").read_text(encoding="utf-8").rstrip("\n"), 1)
     html = html.replace("/*__ACTIVIDAD_JS__*/", (UI / "actividad.js").read_text(encoding="utf-8").rstrip("\n"), 1)

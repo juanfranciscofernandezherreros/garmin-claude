@@ -10,6 +10,7 @@ Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga
 - **Forma:** zapatillas y su desgaste, estado de entrenamiento y equilibrio de carga de Garmin, VO2 máx., predicciones de carrera, umbral de lactato y peso.
 - **Actividad:** lista filtrable de actividades, con detalle de vueltas, zonas de FC, series y clima.
 - **Plan:** calendario del plan de entrenamiento y cumplimiento semanal.
+- **Artículos:** explicaciones del plan para releer, como «Los cuatro entrenamientos clave». Se piden a Claude.
 - **Nutrición:** calendario para ver qué comer cada día, calorías y carbohidratos según el tipo de día y menús de ejemplo.
 - **Mi agenda de comidas:** en Nutrición, apunta lo que comes cada día, corrígelo y consulta días anteriores (se usa en el ordenador).
 - **Notas:** agenda de notas por fecha (se usa en el ordenador).

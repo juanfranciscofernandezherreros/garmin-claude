@@ -152,6 +152,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `ui/comprobar_coherencia.js` | Spec 0063: ejecuta con Node `coherencia()` de `ui/plan.js` sobre el plan que recibe y escribe la lista de contradicciones. Lo usa `comprobar.py coherencia`. |
 | `ui/notas.js` | `agruparNotas()`: orden de la agenda de notas, sin DOM. |
 | `ui/comidas.js` | Agenda de comidas (spec 0064): `MOMENTOS_COMIDA`, `comidasDelDia()`, `diasConComidas()`, `momentoPropuesto()` y `comidasApi()` (pide `api/comidas`). Sin DOM. |
+| `ui/articulos.js` | Pestaña Artículos (spec 0065): `articulos()`, `diasQueEncajan()` y `articuloVista()`, que pone en cada bloque «fechas» los días del calendario cuyo título encaja. Sin DOM. |
 | `ui/NotasPantalla.kt` | Pestaña Notas de la app nativa: explica que las notas se usan en el ordenador. |
 | `.env.example` | Ejemplo de `SUPABASE_DB_URL`. La cadena real va en `.env`, ignorado por git. |
 
@@ -539,6 +540,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 | `rd` | Forma | `renderRd` | VO2, predicciones, umbral de lactato, pesos y, al final, «Recuperación y actividad diaria · 30 días» (`recHist()` con leyenda de sueño y `dailyHist()`; spec 0030). |
 | `ls` | Actividad | `renderLs` | Lista filtrable por tipo y rango, de 20 en 20 con «Ver 20 más» (`st.lsn`, vuelve a 20 al buscar, ordenar o cambiar periodo, tipo o pestaña; spec 0029). Abre `openAct`. |
 | `pl` | Plan | `renderPl` | Calendario (`renderCal`; los días cuyo título dice «club», según `esClub` de `ui/plan.js`, van en lila fuerte con la palabra CLUB, también en `CalendarioMes` de la app nativa: spec 0062, `datos.json` formato 14), semanas y cumplimiento (`compliance`). |
+| `ar` | Artículos | `renderAr` | Lista y lectura de `textos.articulos` (spec 0065): cada artículo con `id`, `titulo`, `fecha`, `resumen` y `bloques` (`apartado`, `parrafo`, `lista`, `tabla` y `fechas`, que usa `buscar` y `desde`). Los pinta `bloqueArticulo()`, siempre escapados; las tablas, como fichas. La parte `articulos` es opcional, `comprobar.py plan` valida su forma y `coherencia` revisa sus textos. |
 | `nu` | Nutrición | `renderNu` | «Mi agenda de comidas» (spec 0064; solo en el dashboard del ordenador). Calendario de comidas (`pintarCalNu`), calorías y carbohidratos por tipo de día (`nutDay`), menús y reglas. |
 | `ps` | Peso | `renderPs` | Báscula (spec 0060): última medición con diferencias, próxima revisión de los lunes, gráficas e historial. |
 
@@ -620,7 +622,7 @@ Todo color de **estado** usa estas variables (`var(--ok)`…). Para un fondo sua
 
 ## 8. Móvil (`ui/mobile.js` y `ui/mobile.css`)
 
-- **Navbar superior (specs 0026, 0027 y 0028):** único menú del dashboard. `header.topbar` está fijo arriba (`position: sticky; top: 0`) en todos los anchos, con sombra al bajar (clase `sc`). Enlaces de `#tabs` solo con texto: Hoy, Resumen, Agenda, Forma (`rd`), Actividad (`ls`), Plan y Nutrición, con `aria-current="page"` en la activa (lo pone `setTab()`). Desde 992 px, marca, enlaces y tema en una línea, con la activa subrayada (la línea secundaria de la marca se oculta por debajo de 1200 px). Por debajo de 992 px los enlaces se ocultan y aparece el botón ☰ (`#navtg`): `navMenu(abrir)` pone la clase `open` en la cabecera y `aria-expanded`, y el menú se despliega en vertical; se cierra al elegir sección, con clic fuera, con Escape o con ☰ (que pasa a ✕). Sin iconos ni barra inferior. `#rng` y `#chips` van en la fila `.sub` bajo la barra, solo en Actividad. El CSS está en `build_dashboard.py` (bloque «navbar superior fijo»).
+- **Navbar superior (specs 0026, 0027 y 0028):** único menú del dashboard. `header.topbar` está fijo arriba (`position: sticky; top: 0`) en todos los anchos, con sombra al bajar (clase `sc`). Enlaces de `#tabs` solo con texto: Hoy, Resumen, Agenda, Forma (`rd`), Actividad (`ls`), Plan y Nutrición, con `aria-current="page"` en la activa (lo pone `setTab()`). Desde 1100 px (spec 0065), marca, enlaces y tema en una línea, con la activa subrayada (la línea secundaria de la marca se oculta por debajo de 1200 px). Por debajo de 1100 px los enlaces se ocultan y aparece el botón ☰ (`#navtg`): `navMenu(abrir)` pone la clase `open` en la cabecera y `aria-expanded`, y el menú se despliega en vertical; se cierra al elegir sección, con clic fuera, con Escape o con ☰ (que pasa a ✕). Sin iconos ni barra inferior. `#rng` y `#chips` van en la fila `.sub` bajo la barra, solo en Actividad. El CSS está en `build_dashboard.py` (bloque «navbar superior fijo»).
 - **Barra inferior:** retirada en la spec 0027; el único menú es el navbar superior.
 - **Botón de tema (spec 0030):** iconos SVG de medio círculo (automático), sol (claro) y luna (oscuro); guarda la elección en `localStorage`. El gris secundario `--mut` es `#4b5563` en claro y `#a8b3c2` en oscuro (contraste ≥ 4,5:1 sobre las tarjetas).
 - **Tablas:** `wrapTables()` las envuelve para que se desplacen en horizontal.

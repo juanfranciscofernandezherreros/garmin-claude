@@ -260,6 +260,44 @@ def _objetivo_y_bloques(tx, errores):
                 errores.append(f"textos.{parte}[{i}]: debe tener desde, hasta (AAAA-MM-DD) y {', '.join(campo)}")
 
 
+def _articulos(tx, errores):
+    """Forma de textos.articulos (spec 0065). La parte es opcional."""
+    if "articulos" not in tx:
+        return
+    if not isinstance(tx["articulos"], list):
+        errores.append("textos.articulos: debe ser una lista"); return
+    texto = lambda v: isinstance(v, str) and bool(v.strip())
+    textos = lambda v: isinstance(v, list) and bool(v) and all(texto(x) for x in v)
+    vistos = set()
+    for i, a in enumerate(tx["articulos"]):
+        sitio = f"textos.articulos[{i}]"
+        if not (isinstance(a, dict) and all(texto(a.get(c)) for c in ("id", "titulo", "resumen"))
+                and _fecha(a.get("fecha", "")) and isinstance(a.get("bloques"), list) and a["bloques"]):
+            errores.append(f"{sitio}: debe tener id, titulo, resumen, fecha (AAAA-MM-DD) y bloques"); continue
+        if a["id"] in vistos: errores.append(f"{sitio}: «id» repetido «{a['id']}»")
+        vistos.add(a["id"])
+        for j, b in enumerate(a["bloques"]):
+            tipo = b.get("tipo") if isinstance(b, dict) else None
+            if tipo in ("apartado", "parrafo"):
+                bien = texto(b.get("texto"))
+            elif tipo == "lista":
+                bien = textos(b.get("elementos"))
+            elif tipo == "tabla":
+                cab = b.get("cabecera")
+                bien = (textos(cab) and isinstance(b.get("filas"), list) and bool(b["filas"])
+                        and all(textos(f) and len(f) == len(cab) for f in b["filas"]))
+            elif tipo == "fechas":
+                bien = texto(b.get("titulo")) and texto(b.get("buscar")) and ("desde" not in b or bool(_fecha(b["desde"])))
+                if bien:
+                    try:
+                        re.compile(b["buscar"])
+                    except re.error:
+                        bien = False
+            else:
+                bien = False
+            if not bien: errores.append(f"{sitio}.bloques[{j}]: bloque mal formado (tipo «{tipo}»)")
+
+
 def coherencia(ruta=None, datos=None):
     """Contradicciones entre pestañas (spec 0063), con coherencia() de ui/plan.js: los mismos días que se ven.
 
@@ -295,6 +333,7 @@ def _textos(tx, codigo, errores):
               "objetivo", "bloques", "semana_tipo", "sin_deficit"):
         if k not in tx: errores.append(f"textos: falta «{k}»")
     _objetivo_y_bloques(tx, errores)
+    _articulos(tx, errores)
     # Tarjetas fijas de la pestaña Plan (spec 0018)
     if "ritmos" in tx and not _pasos(tx["ritmos"]):
         errores.append("textos.ritmos: debe ser una lista de [nombre, ritmo]")

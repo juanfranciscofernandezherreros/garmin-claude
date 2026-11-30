@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Pestaña Artículos (spec 0065)
+- **Qué:** pestaña nueva con explicaciones del plan; primer artículo, «Los cuatro entrenamientos clave», con las fechas sacadas del calendario. Los artículos viven en el plan (`textos.articulos`), con validación. El menú se pliega por debajo de 1100 px.
+- **Por qué:** el usuario quiere poder releer las explicaciones en el dashboard.
+- **Ficheros:** `ui/articulos.js`, `build_dashboard.py`, `comprobar.py`, `plan_bd.py`, `android/paridad.json`, reglas, README, ARQUITECTURA y documentación; artículo en el plan de Supabase.
+- **Verificación:** validaciones probadas con artículos mal formados; navegador en escritorio y 375 px; comprobaciones en OK. La app nativa no tiene la pestaña.
+- **Commit:** este (spec 0065).
+
 ## 2026-11-30 — Agenda de comidas del día (spec 0064)
 - **Qué:** tarjeta «Mi agenda de comidas» en Nutrición: apuntar por momento del día, corregir, borrar y consultar días anteriores. Tabla `comidas` en Supabase y `api/comidas` en el programa del ordenador.
 - **Por qué:** el usuario quiere anotar lo que come cada día.

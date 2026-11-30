@@ -19,6 +19,8 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 | [peso.md](.claude/rules/peso.md) | siempre | Apuntar el peso o la báscula siempre igual: `datos_bd.py bascula`, lectura antes de guardar, regenerar sin sincronizar. |
 | [coherencia.md](.claude/rules/coherencia.md) | siempre | Todas las pestañas dicen lo mismo: un solo sitio para cada dato, `comprobar.py coherencia` y revisión tras cada cambio. |
 | [revision-media.md](.claude/rules/revision-media.md) | siempre | «Haz la revisión de la media»: sincronizar, preguntar lo que falte, señales y recomendación sobre el objetivo, sin cambiar el plan. |
+| [revision-pestanas.md](.claude/rules/revision-pestanas.md) | siempre | «Revisa todas las pestañas»: las 10, cruces fijos, contradicciones importantes y menores, sin cambiar nada. |
+| [pasar-a-main.md](.claude/rules/pasar-a-main.md) | siempre | «Pásalo»: ficheros uno a uno, PR a main, carpeta principal al día, regenerar y reiniciar el dashboard. |
 
 ## Idioma
 

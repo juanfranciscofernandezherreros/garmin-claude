@@ -494,3 +494,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0070 | CA5 | App nativa con los mismos datos. | Cumple | Las tarjetas se pintan desde `datos.json`; `comprobar.py android`: OK |
 | 0070 | CA6 | Comprobaciones y revisión en escritorio y 375 px. | Cumple | Todo en OK, sin scroll horizontal |
 | 0070 | CA-cierre | Backlog revisado. | Cumple | B1–B5 pendientes |
+| 0071 | CA1 | `revision-pestanas.md` con dónde, qué, cruces, resultado y límites. | Cumple | Lectura de la regla contra el alcance |
+| 0071 | CA2 | `pasar-a-main.md` con los seis pasos, la condición de la sincronización y los límites. | Cumple | Lectura de la regla contra el alcance |
+| 0071 | CA3 | Reglas en CLAUDE.md, ARQUITECTURA, reglas.json y README; comprobaciones en OK. | Cumple | `comprobar.py reglas`, `specs` y `docs`: OK |
+| 0071 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |

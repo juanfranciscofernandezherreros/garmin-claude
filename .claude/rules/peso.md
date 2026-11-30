@@ -1,0 +1,28 @@
+# Peso y báscula
+
+Se aplica siempre. Cuando el usuario diga su peso («hoy 78,4») o pase los datos de la báscula (texto, lista o foto), se apuntan **siempre igual** (spec 0061).
+
+## Cómo se guarda
+
+- Siempre con `datos_bd.py bascula AAAA-MM-DD campo=valor …` (spec 0060). Nunca con SQL directo ni con `datos_bd.py peso`: `bascula` ya guarda el peso también como pesaje a mano, en la misma transacción.
+- Si solo da el peso: `peso=` y nada más. Los campos que no se dan se conservan.
+- **Fecha:** la de hoy, salvo que diga otra («ayer», «el lunes»). Nunca una fecha futura.
+- **Campos**, con estos nombres: `peso` (kg), `puntuacion`, `grasa` (%), `grasa_perder` (kg), `agua` (%), `visceral`, `osea` (kg), `musculo` (kg), `proteina` (%), `basal` (kcal), `edad`. Coma o punto decimal. Un valor que la báscula no da, no se inventa.
+- Con `.venv`: `.\.venv\Scripts\python.exe datos_bd.py bascula …`, desde la carpeta principal del proyecto.
+
+## Antes de guardar
+
+1. Lee la última medición con `datos_bd.py basculas`.
+2. Enseña en una tabla cómo has leído cada valor (sobre todo si viene de una foto).
+3. Si el peso cambia más de 1,5 kg o la grasa más de 2 puntos respecto a la anterior, o algún valor no se lee bien, **pregunta** antes de guardar. Si no, guarda sin pedir confirmación.
+
+## Después
+
+- Regenera con `build_dashboard.py`, **sin sincronizar Garmin**, y comprueba `dashboard: OK` y `navegador: OK`.
+- Di que se ve en la pestaña **Peso** al recargar el dashboard, con la diferencia respecto a la medición anterior en una frase.
+- No es un cambio del proyecto: no necesita spec ni entrada en `CHANGELOG.md`.
+
+## Privacidad
+
+- Los valores no van a commits, specs, backlog, changelog, README ni a ningún servicio externo (regla `privacidad.md`).
+- Para hablar de la evolución, usa diferencias y tendencias, no copies la tabla de mediciones a ningún fichero del proyecto.

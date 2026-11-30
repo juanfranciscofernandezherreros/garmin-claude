@@ -437,3 +437,6 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0060 | CA5 | `comprobar.py` en OK con las tarjetas nuevas `pendiente` en paridad. | Cumple | dashboard, navegador, apk, android (aviso), connectiq, reglas, specs y docs: OK |
 | 0060 | CA6 | Documentación al día y `docs/generar.py` ejecutado. | Cumple | ARQUITECTURA, README, CHANGELOG, criterios y `docs/fuente/` revisados |
 | 0060 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |
+| 0061 | CA1 | Regla `peso.md` siempre activa con comando, fecha, campos, lectura previa, pregunta ante cambios grandes, regeneración y privacidad. | Cumple | Lectura de la regla; `comprobar.py reglas` en OK |
+| 0061 | CA2 | Regla en `CLAUDE.md`, `ARQUITECTURA.md` y `reglas.json`; ingeniería inversa regenerada. | Cumple | `docs/generar.py` y `comprobar.py specs` en OK |
+| 0061 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |

@@ -69,6 +69,7 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
 - **Actividades:** tabla `garmin.actividades`, una fila por actividad. Cada una lleva un campo `_details` con la respuesta de `get_activity`. `sincronizar_actividades()` pide una sola lista de los últimos **30 días** como mínimo (spec 0051):
   - **Nuevas:** se guardan.
   - **Cambiadas:** `cambios()` compara nombre, tipo, inicio, distancia (al metro) y duración (al segundo). Se mezcla lo nuevo sobre lo guardado. Si cambia algo más que el nombre, antes se vuelve a bajar el detalle; lo que falle conserva el valor anterior.
+  - **Repasadas (spec 0069):** las ya guardadas de los últimos **7 días** (`VENTANA_REPASO`) se vuelven a bajar enteras, resumen y detalle, aunque no hayan cambiado, porque Garmin recalcula después VO2, carga o efecto aeróbico. Se cuentan como «repasadas» en el resumen; si una falla, conserva lo guardado.
   - **Borradas en Garmin:** solo se avisa, con el número y la fecha. Se borran de Supabase únicamente con `--borrar-eliminadas`. El primer día del periodo no se mira.
   - Si la lista falla o llega vacía, no se marca ni se borra nada.
 - **Métricas** (tabla `garmin.metricas`, una fila por nombre): `perfil`, `dispositivos`, `composicion` (báscula, último año), `lactato` (dos años en tramos de 364 días; la API no admite más de 366), `vo2max` (diario, último año; spec 0068) y `predicciones` (diarias del último año + la de hoy; spec 0068).

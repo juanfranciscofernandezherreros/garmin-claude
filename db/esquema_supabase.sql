@@ -88,6 +88,18 @@ CREATE TABLE IF NOT EXISTS garmin.notas (
 CREATE INDEX IF NOT EXISTS notas_fecha ON garmin.notas (fecha);
 CREATE INDEX IF NOT EXISTS notas_usuario ON garmin.notas (user_id, fecha);
 
+-- Agenda de comidas (spec 0064): la lee y escribe notas_local.py
+CREATE TABLE IF NOT EXISTS garmin.comidas (
+    user_id BIGINT NOT NULL REFERENCES garmin.users (id),
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    fecha DATE NOT NULL,
+    momento SMALLINT NOT NULL CHECK (momento BETWEEN 1 AND 6),
+    texto TEXT NOT NULL CHECK (length(btrim(texto)) >= 1 AND length(texto) <= 2000),
+    creada TIMESTAMPTZ NOT NULL DEFAULT now(),
+    modificada TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS comidas_usuario ON garmin.comidas (user_id, fecha);
+
 -- El plan de entrenamiento: fuente única (la lee y la escribe plan_bd.py)
 CREATE TABLE IF NOT EXISTS garmin.plan (
     user_id BIGINT NOT NULL REFERENCES garmin.users (id),
@@ -126,6 +138,7 @@ ALTER TABLE garmin.bascula ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.metricas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.cargas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.notas ENABLE ROW LEVEL SECURITY;
+ALTER TABLE garmin.comidas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.plan ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.plan_historial ENABLE ROW LEVEL SECURITY;
 

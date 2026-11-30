@@ -298,6 +298,12 @@
   {
    "seccion": "nu",
    "funcion": "renderNu",
+   "titulo": "Mi agenda de comidas",
+   "estado": "pendiente"
+  },
+  {
+   "seccion": "nu",
+   "funcion": "renderNu",
    "titulo": "Gasto y pérdida prevista",
    "estado": "hecha",
    "kotlin": "NutricionPantalla.kt"

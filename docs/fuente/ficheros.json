@@ -484,6 +484,16 @@
   "que": "Migración de la spec 0060: tabla `bascula` (composición corporal por día) con RLS y sin permisos para la clave pública. Idempotente.",
   "cuando": "Una sola vez, a mano"
  },
+ "db/0064_comidas.sql": {
+  "grupo": "Base de datos",
+  "que": "Migración de la spec 0064: tabla `comidas` (agenda de comidas) con RLS y sin permisos para la clave pública. Idempotente.",
+  "cuando": "Una sola vez, a mano"
+ },
+ "ui/comidas.js": {
+  "grupo": "Dashboard",
+  "que": "Agenda de comidas (spec 0064): orden por momento, últimos días con apuntes y llamadas a `api/comidas`. Sin DOM.",
+  "cuando": "En cada generación"
+ },
  "datos_bd.py": {
   "grupo": "Base de datos",
   "que": "Los datos de Garmin en Supabase: guarda (upsert) y lee actividades, datos diarios, pesos y métricas; pesajes a mano y mediciones de la báscula (`bascula`, `basculas`, `quitar-bascula`; spec 0060).",

@@ -121,6 +121,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `plan_bd.py` | **El plan de entrenamiento** en Supabase (spec 0040, ver §6): `leer()` (sin copia local: necesita conexión), `poner()` y `borrar()` (validan el plan entero antes de escribir) y la forma del plan (`SECCIONES`, `TEXTOS`). CLI: `ver`, `poner`, `borrar`. |
 | `db/esquema_supabase.sql` | Esquema `garmin` de Supabase para una instalación nueva: usuarios y roles, tablas de Garmin, `plan`, `plan_historial` y su disparador. RLS sin políticas. |
 | `db/0060_bascula.sql` | Migración de la spec 0060: tabla `bascula` con RLS y sin permisos para la clave pública. Idempotente; ya aplicada. |
+| `db/0064_comidas.sql` | Migración de la spec 0064: tabla `comidas` (agenda de comidas) con RLS y sin permisos para la clave pública. Idempotente; ya aplicada. |
 | `ui/peso.js` | Pestaña Peso (spec 0060): `basculaDatos()` (última medición, diferencia de cada valor con la anterior y si mejora o empeora según `CAMPOS_PESO`, series, historial) y `proximaRevision()` (el lunes siguiente a la última medición, nunca antes de hoy). Sin DOM. |
 | `db/0057_usuarios.sql`, `db/0057_deshacer.sql` | Migración de la spec 0057 (usuarios, roles y `user_id`) sobre una base anterior, y vuelta atrás (solo con un usuario). Se aplican una vez, dentro de una transacción. |
 | `coach.py` | Motor del **Resumen**: calcula veredicto, mensajes, KPI, volumen semanal y acciones. Devuelve solo datos ya redactados. |
@@ -150,6 +151,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `ui/vendor/swagger-ui/` | Swagger UI 5.17.14 del paquete oficial de npm (`swagger-ui-bundle.js`, `swagger-ui.css`, licencia y `README.md` con su integridad y SHA-256). Solo lo usa `api/docs`; no entra en el dashboard. `.gitattributes` lo deja sin cambiar los finales de línea, para que su SHA-256 siga valiendo. |
 | `ui/comprobar_coherencia.js` | Spec 0063: ejecuta con Node `coherencia()` de `ui/plan.js` sobre el plan que recibe y escribe la lista de contradicciones. Lo usa `comprobar.py coherencia`. |
 | `ui/notas.js` | `agruparNotas()`: orden de la agenda de notas, sin DOM. |
+| `ui/comidas.js` | Agenda de comidas (spec 0064): `MOMENTOS_COMIDA`, `comidasDelDia()`, `diasConComidas()`, `momentoPropuesto()` y `comidasApi()` (pide `api/comidas`). Sin DOM. |
 | `ui/NotasPantalla.kt` | Pestaña Notas de la app nativa: explica que las notas se usan en el ordenador. |
 | `.env.example` | Ejemplo de `SUPABASE_DB_URL`. La cadena real va en `.env`, ignorado por git. |
 
@@ -254,6 +256,7 @@ Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en colum
 | `cargas` | sincronización | Cuántos registros se guardaron, cuánto tardó y cuándo (`fecha`). La última sale en Hoy (spec 0052); `huella()` de `notas_local.py` también la mira. |
 | `plan` y `plan_historial` | entrada del plan | Ver §6. |
 | `notas` | nota | Las de la pestaña Notas (spec 0042): `fecha` y `texto`. Las lee y escribe `notas_local.py`. |
+| `comidas` | apunte | La agenda de comidas de la pestaña Nutrición (spec 0064): `fecha`, `momento` (1 desayuno, 2 media mañana, 3 comida, 4 merienda, 5 cena, 6 otro) y `texto`. La leen y escriben `api/comidas` de `notas_local.py` (`GET`, `POST`, `PATCH`, `DELETE`, con las mismas defensas que las notas y sin fechas futuras al crear). No forma parte de los datos generados. La pintan `cargarComidas()` y `pintarComidas()`. |
 
 > **Nota:** `build_dashboard.py` usa las fechas de `stats` como índice de días para construir `PL.health`.
 
@@ -536,7 +539,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 | `rd` | Forma | `renderRd` | VO2, predicciones, umbral de lactato, pesos y, al final, «Recuperación y actividad diaria · 30 días» (`recHist()` con leyenda de sueño y `dailyHist()`; spec 0030). |
 | `ls` | Actividad | `renderLs` | Lista filtrable por tipo y rango, de 20 en 20 con «Ver 20 más» (`st.lsn`, vuelve a 20 al buscar, ordenar o cambiar periodo, tipo o pestaña; spec 0029). Abre `openAct`. |
 | `pl` | Plan | `renderPl` | Calendario (`renderCal`; los días cuyo título dice «club», según `esClub` de `ui/plan.js`, van en lila fuerte con la palabra CLUB, también en `CalendarioMes` de la app nativa: spec 0062, `datos.json` formato 14), semanas y cumplimiento (`compliance`). |
-| `nu` | Nutrición | `renderNu` | Calendario de comidas (`pintarCalNu`), calorías y carbohidratos por tipo de día (`nutDay`), menús y reglas. |
+| `nu` | Nutrición | `renderNu` | «Mi agenda de comidas» (spec 0064; solo en el dashboard del ordenador). Calendario de comidas (`pintarCalNu`), calorías y carbohidratos por tipo de día (`nutDay`), menús y reglas. |
 | `ps` | Peso | `renderPs` | Báscula (spec 0060): última medición con diferencias, próxima revisión de los lunes, gráficas e historial. |
 
 `setTab()` oculta las demás, muestra la elegida y llama a su render.

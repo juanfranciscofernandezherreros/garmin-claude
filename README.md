@@ -11,6 +11,7 @@ Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga
 - **Actividad:** lista filtrable de actividades, con detalle de vueltas, zonas de FC, series y clima.
 - **Plan:** calendario del plan de entrenamiento y cumplimiento semanal.
 - **Nutrición:** calendario para ver qué comer cada día, calorías y carbohidratos según el tipo de día y menús de ejemplo.
+- **Mi agenda de comidas:** en Nutrición, apunta lo que comes cada día, corrígelo y consulta días anteriores (se usa en el ordenador).
 - **Notas:** agenda de notas por fecha (se usa en el ordenador).
 - **Peso:** lo que marca la báscula (peso, grasa, agua, músculo, grasa visceral y demás), con la diferencia respecto a la medición anterior, gráficas e historial. Se revisa los lunes.
 

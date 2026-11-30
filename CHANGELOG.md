@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Ciclo 1 de carrera (30/11–13/12) con los kilómetros recortados (sin spec)
+- **Qué:** las sesiones del 30/11 al 13/12 pasan al ciclo de 14 días que dio el usuario, con sus mismos días y tipos de sesión y tiempos recortados: unos 23 km la primera semana y 20 km la de Alcobendas. Semanas y detalle de las semanas 2 y 3 actualizados.
+- **Por qué:** el ciclo original subía demasiado el volumen respecto a las semanas anteriores y el usuario pidió adaptarlo sin subir kilómetros.
+- **Ficheros:** ninguno del código; plan de Supabase (`dias`, `semanas`, `detalle`) con `plan_bd.py poner`.
+- **Verificación:** `plan_bd.py` validó los cambios; suma de km por semana comprobada; generación con plan, dashboard, navegador y servidor en OK.
+- **Commit:** este (sin spec).
+
 ## 2026-11-30 — El test VAM vuelve al 23 de diciembre (sin spec)
 - **Qué:** se restaura el test VAM de 6 minutos del miércoles 23/12 y la semana 5 vuelve a indicarlo como sesión clave (5 km). El resto de días del 21 al 31 sigue sin plan.
 - **Por qué:** se quitó al marcar esos días como «Fuera» sin avisar; el usuario pidió mantenerlo.

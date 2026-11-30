@@ -82,7 +82,7 @@ fun FormaPantalla(d: Datos, modifier: Modifier) {
                         }
                     }
                     Lineas(v.serie.map { diaX(it.fecha) }, listOf(Serie(v.serie.map { it.valor }, Color(0xFF0EA5E9), "VO2 max") { fN(it, 1) }),
-                        { ejeFecha(it, true) }, alto = 140, puntos = true)
+                        { ejeFecha(it, true) }, alto = 140, puntos = v.serie.size <= 60) // diario (spec 0068): con muchos valores, solo la línea
                 }
             }
         }
@@ -100,7 +100,7 @@ fun FormaPantalla(d: Datos, modifier: Modifier) {
                     if (p.serie.size > 1) {
                         Secundario("Evolución de la predicción de la media:")
                         Lineas(p.serie.map { diaX(it.fecha) }, listOf(Serie(p.serie.map { it.media?.let { m -> m / 60 } }, Color(0xFF6366F1), "Media maratón") { fT(it * 60) }),
-                            { ejeFecha(it, true) }, alto = 140, invertir = true, puntos = true)
+                            { ejeFecha(it, true) }, alto = 140, invertir = true, puntos = p.serie.size <= 60)
                     }
                 }
             }

@@ -71,7 +71,7 @@ El dashboard **no tiene servidor de datos**: todo se calcula en Python y se incr
   - **Cambiadas:** `cambios()` compara nombre, tipo, inicio, distancia (al metro) y duración (al segundo). Se mezcla lo nuevo sobre lo guardado. Si cambia algo más que el nombre, antes se vuelve a bajar el detalle; lo que falle conserva el valor anterior.
   - **Borradas en Garmin:** solo se avisa, con el número y la fecha. Se borran de Supabase únicamente con `--borrar-eliminadas`. El primer día del periodo no se mira.
   - Si la lista falla o llega vacía, no se marca ni se borra nada.
-- **Métricas** (tabla `garmin.metricas`, una fila por nombre): `perfil`, `dispositivos`, `composicion` (báscula, último año), `lactato` (dos años en tramos de 364 días; la API no admite más de 366), `vo2max` (semanal, último año) y `predicciones` (mensual + la de hoy).
+- **Métricas** (tabla `garmin.metricas`, una fila por nombre): `perfil`, `dispositivos`, `composicion` (báscula, último año), `lactato` (dos años en tramos de 364 días; la API no admite más de 366), `vo2max` (diario, último año; spec 0068) y `predicciones` (diarias del último año + la de hoy; spec 0068).
 - **Pesos** (tabla `garmin.pesos`): salen de `composicion`. En el periodo que cubre la respuesta manda Garmin; lo anterior y lo apuntado a mano se conservan.
 - **Registro:** escribe en `sync.log` (`logging`). Cada fallo se registra como `WARNING` y no detiene el proceso.
 

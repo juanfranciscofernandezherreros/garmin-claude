@@ -299,11 +299,11 @@ def sincronizar(bd, args):
 
     intentar("lactate", lactato)
 
-    # VO2 max (semanal) y predicciones de carrera (mensual + la de hoy): último año
+    # VO2 max y predicciones de carrera por día (spec 0068), más la predicción de hoy: último año
     def rendimiento():
         y0 = (today - timedelta(days=364)).isoformat()
-        bd.guardar_metrica("vo2max", api.get_max_metrics_range(y0, today.isoformat(), aggregation="weekly"))
-        preds = api.get_race_predictions(y0, today.isoformat(), "monthly") or []
+        bd.guardar_metrica("vo2max", api.get_max_metrics_range(y0, today.isoformat(), aggregation="daily"))
+        preds = api.get_race_predictions(y0, today.isoformat(), "daily") or []
         preds.append(api.get_race_predictions())
         bd.guardar_metrica("predicciones", preds)
 

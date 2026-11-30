@@ -183,7 +183,7 @@ def auditoria(lista, reg):
     mob, pymd, sdd = leer("ui/mobile.js"), leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")
     citadas = {n for t in _git("log", "--format=%s").splitlines() for n in specs_citadas(t)}
     prueba = {  # una prueba concreta en el código de lo que entregó cada spec; para las nuevas basta su registro de criterios
-     "0001": ("7 reglas en .claude/rules", lambda: len(list((ROOT / ".claude/rules").glob("*.md"))) == 7),
+     "0001": ("al menos 7 reglas en .claude/rules", lambda: len(list((ROOT / ".claude/rules").glob("*.md"))) >= 7),
      "0002": ("scripts de referencia con --ejecutar", lambda: all("proteger(" in p.read_text(encoding="utf-8") for p in (ROOT / "scripts/entrenamientos").glob("create_*.py"))),
      "0003": ("sustituida por 0004 (sin entregable propio)", lambda: True),
      "0004": ("plantilla de tareas con columna Backlog", lambda: "| Backlog |" in leer("specs/_plantilla/tareas.md")),

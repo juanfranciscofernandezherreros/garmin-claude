@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Regla para apuntar el peso y la báscula (spec 0061)
+- **Qué:** regla nueva `.claude/rules/peso.md`, siempre activa: el peso o la báscula se apuntan con `datos_bd.py bascula` (fecha de hoy por defecto), enseñando antes cómo se ha leído cada valor, preguntando ante cambios grandes y regenerando sin sincronizar; los valores no van a ningún fichero del proyecto.
+- **Por qué:** que cada medición se apunte igual sin tener que explicarlo cada vez.
+- **Ficheros:** `.claude/rules/peso.md`, `CLAUDE.md`, `ARQUITECTURA.md`, `docs/fuente/reglas.json`, `docs/fuente/historial.json`, `docs/generar.py` (la prueba de la spec 0001 cuenta al menos 7 reglas), `docs/criterios.md`, `docs/ingenieria-inversa.html`, spec 0061.
+- **Verificación:** `docs/generar.py` y `comprobar.py reglas`, `docs` y `specs` en OK.
+- **Commit:** este (spec 0061).
+
 ## 2026-11-30 — Calendario de diciembre con cargas reguladas (sin spec)
 - **Qué:** sesiones del 1 al 20 de diciembre dictadas por el usuario (clases del gimnasio, rodaje de 8 km, 10K Alcobendas y Carrera 12K), cada una con su intensidad y consejos para regular la carga; del 21 al 31, «Fuera (sin plan)». Carrera nueva «Carrera 12K» (19/12) y semanas 2 a 5 con sus km, clave y fase.
 - **Por qué:** el usuario ha fijado su calendario de diciembre y estará fuera desde el 21.

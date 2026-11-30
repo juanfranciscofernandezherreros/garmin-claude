@@ -6,5 +6,6 @@
  "interfaz": "Español, sin recursos externos, decimales con coma, colores de estado, tema y móvil.",
  "resumen": "Textos y umbrales del entrenador.",
  "lanzadores": "Rutas relativas, sin pausas en `run_sync.bat`, logs separados.",
- "connectiq": "App del reloj: español, sin red ni permisos, datos solo de `datos_reloj()`, fuera de git y sin pasar de la memoria."
+ "connectiq": "App del reloj: español, sin red ni permisos, datos solo de `datos_reloj()`, fuera de git y sin pasar de la memoria.",
+ "peso": "Peso y báscula siempre igual: `datos_bd.py bascula`, lectura enseñada antes de guardar, pregunta ante cambios grandes, regenerar sin sincronizar y valores fuera de git."
 }

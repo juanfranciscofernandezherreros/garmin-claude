@@ -216,7 +216,8 @@ def coach(rows, det, plan, today=None, lthr=None):
     half = None
     if pred:
         half = pred[-1]["media"]
-        ref = next((p for p in reversed(pred) if _d(p["fecha"]) <= today - timedelta(days=84)), pred[0])
+        # «hace 3 meses» = 90 días, igual que Forma (ago(P, 90) en ui/forma.js; spec 0070)
+        ref = next((p for p in reversed(pred) if _d(p["fecha"]) <= today - timedelta(days=90)), pred[0])
         d = ref["media"] - half
         txt = f"Garmin te da {_fmt_t(half)} en la media ({_pace(21097.5 / half)})"
         if d > 30:

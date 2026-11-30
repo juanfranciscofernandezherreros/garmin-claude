@@ -34,8 +34,7 @@ function zapatillasDatos(){
 function estadoDatos(){
  const E=PL.estado;if(!E)return null;
  const filas=[];
- // Garmin manda la tendencia como un número sin documentar: no se interpreta
- if(E.tendencia!=null)filas.push([`Sin traducción (código ${E.tendencia})`,'Tendencia de forma']);
+ // Garmin manda la tendencia como un número sin documentar: no se interpreta ni se enseña (spec 0070)
  if(E.carga_aguda!=null)filas.push([String(Math.round(E.carga_aguda)),'Carga reciente (aguda)']);
  if(E.carga_cronica!=null)filas.push([String(Math.round(E.carga_cronica)),'Carga habitual (crónica)']);
  const r=traducirGarmin(RATIOS_CARGA,E.ratio_estado);

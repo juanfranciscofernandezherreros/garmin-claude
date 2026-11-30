@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Agenda de comidas del día (spec 0064)
+- **Qué:** tarjeta «Mi agenda de comidas» en Nutrición: apuntar por momento del día, corregir, borrar y consultar días anteriores. Tabla `comidas` en Supabase y `api/comidas` en el programa del ordenador.
+- **Por qué:** el usuario quiere anotar lo que come cada día.
+- **Ficheros:** `db/0064_comidas.sql`, `db/esquema_supabase.sql`, `ui/comidas.js`, `build_dashboard.py`, `notas_local.py`, `docs/openapi.json`, `android/paridad.json`, regla de privacidad, README, ARQUITECTURA y documentación.
+- **Verificación:** permisos de la tabla consultados; API probada con apuntes inventados (y borrados) y con peticiones no válidas o de otro origen; navegador en escritorio y 375 px; comprobaciones en OK. La app nativa no tiene la tarjeta.
+- **Commit:** este (spec 0064).
+
 ## 2026-11-30 — Todas las pestañas coherentes con el plan (spec 0063)
 - **Qué:** las semanas sin déficit salen de las carreras del plan (corrige una semana de carrera con déficit y otra sin carrera tratada como tal); una sola fase por semana y los tramos como «bloques»; el Resumen nombra el día real de la sesión clave; color para todas las fases; objetivos, bloques, semana tipo y periodos sin déficit pasan al plan en Supabase; comprobación `comprobar.py coherencia`, en cada generación y con aviso en el dashboard del ordenador; aviso cuando hay que reiniciar el programa; regla `coherencia.md`. `datos.json` pasa al formato 15.
 - **Por qué:** parte de lo que decían las pestañas estaba escrito en el código y no cambiaba con el plan.

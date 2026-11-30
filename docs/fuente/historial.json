@@ -57,5 +57,6 @@
  "0060": "Pestaña Peso con la composición corporal de la báscula (tabla `bascula`), apuntada con `datos_bd.py bascula` y revisada los lunes.",
  "0061": "Regla `peso.md`: el peso y la báscula se apuntan siempre igual, con `datos_bd.py bascula`.",
  "0062": "Los días de club salen en lila fuerte en el calendario del plan.",
- "0063": "Todas las pestañas coherentes con el plan: un solo sitio para cada dato, comprobación de contradicciones y avisos."
+ "0063": "Todas las pestañas coherentes con el plan: un solo sitio para cada dato, comprobación de contradicciones y avisos.",
+ "0064": "Agenda de comidas del día en Nutrición, guardada en Supabase."
 }

@@ -456,3 +456,10 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0063 | CA8 | Regla `coherencia.md`. | Cumple | `comprobar.py reglas` en OK |
 | 0063 | CA9 | Escritorio y móvil sin errores y comprobaciones en OK. | Cumple | Nueve pestañas con contenido, sin huecos sin rellenar ni scroll horizontal; los únicos 404 son `api/notas` en el servidor estático |
 | 0063 | CA-cierre | Backlog revisado. | Cumple | B1–B4 pendientes |
+| 0064 | CA1 | Tabla `comidas` protegida y filtrada por usuario. | Cumple | Catálogo: RLS activado, cero políticas, sin permisos para la clave pública; todas las consultas filtran por `user_id` |
+| 0064 | CA2 | Añadir, ver, corregir y borrar, y sigue al recargar. | Cumple | Navegador y API con apuntes inventados, borrados al terminar |
+| 0064 | CA3 | Días anteriores, orden por momento, sin fechas futuras. | Cumple | Cambio de día en el navegador; orden comprobado; fecha futura rechazada con 400 y botón siguiente desactivado en hoy |
+| 0064 | CA4 | Mismas defensas que las notas y texto fuera de registros y git. | Cumple | Sin cabecera, otro origen y otro host: 403; momento o texto no válidos: 400; el texto con HTML se muestra como texto |
+| 0064 | CA5 | Sin el programa, la tarjeta lo explica sin errores. | Cumple | `comprobar.py navegador` (fichero suelto) en OK; el aviso sale de `comidasApi` |
+| 0064 | CA6 | Escritorio y 375 px, claro y oscuro, y comprobaciones. | Cumple | 375 px en oscuro sin scroll horizontal, consola vacía y comprobaciones en OK |
+| 0064 | CA-cierre | Backlog revisado. | Cumple | B1–B3 pendientes |

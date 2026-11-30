@@ -32,6 +32,7 @@ ROOT = Path(__file__).parent
 PUERTO = 5182
 MAXIMO = 2000
 CAMPOS = "id, fecha, texto"
+CAMPOS_COMIDA = "id, fecha, momento, texto"
 
 
 # Documentación de la API (spec 0050): rutas fijas, nunca un nombre sacado de la petición
@@ -45,6 +46,7 @@ FICHEROS_DOCS = {
 RUTAS = {
     "/": {"get"}, "/dashboard.html": {"get"}, "/api/datos": {"get"},
     "/api/notas": {"get", "post"}, "/api/notas/{id}": {"patch", "delete"}, "/api/sincronizar": {"post"},
+    "/api/comidas": {"get", "post"}, "/api/comidas/{id}": {"patch", "delete"},
     "/api/docs": {"get"}, **{r: {"get"} for r in FICHEROS_DOCS},
 }
 PAGINA_DOCS = """<!doctype html><html lang="es"><head><meta charset="utf-8">
@@ -233,11 +235,59 @@ def operar(metodo, nota_id, datos):
         con.close()
 
 
+# Agenda de comidas (spec 0064): como las notas, y con el momento del día (1 desayuno … 5 cena, 6 otro)
+def _comida(fila):
+    return {"id": fila[0], "fecha": fila[1].isoformat(), "momento": fila[2], "texto": fila[3]}
+
+
+def _momento(datos):
+    m = datos.get("momento")
+    if type(m) is not int or not 1 <= m <= 6:
+        raise Mala(400, "El momento del día no es válido.")
+    return m
+
+
+def parametros_comida(metodo, comida_id, datos):
+    """Los datos ya validados de una petición, antes de tocar la base de datos."""
+    if metodo == "POST":
+        fecha = _fecha(datos)
+        if fecha > date.today().isoformat():
+            raise Mala(400, "No se apuntan comidas de días que no han llegado.")
+        return {"f": fecha, "m": _momento(datos), "t": _texto(datos)}
+    if metodo == "PATCH":
+        return {"m": _momento(datos), "t": _texto(datos), "i": comida_id}
+    return {"i": comida_id} if metodo == "DELETE" else {}
+
+
+def operar_comidas(metodo, comida_id, datos):
+    parametros = parametros_comida(metodo, comida_id, datos)
+    con = conectar()
+    try:
+        usuario = usuario_actual(con)
+        if metodo == "GET":
+            return [_comida(f) for f in con.run(
+                f"SELECT {CAMPOS_COMIDA} FROM garmin.comidas WHERE user_id = :u ORDER BY fecha DESC, momento, id", u=usuario)]
+        if metodo == "POST":
+            filas = con.run("INSERT INTO garmin.comidas (user_id, fecha, momento, texto) "
+                            f"VALUES (:u, CAST(:f AS DATE), :m, :t) RETURNING {CAMPOS_COMIDA}", u=usuario, **parametros)
+        elif metodo == "PATCH":
+            filas = con.run("UPDATE garmin.comidas SET momento = :m, texto = :t, modificada = now() "
+                            f"WHERE user_id = :u AND id = :i RETURNING {CAMPOS_COMIDA}", u=usuario, **parametros)
+        else:
+            filas = con.run(f"DELETE FROM garmin.comidas WHERE user_id = :u AND id = :i RETURNING {CAMPOS_COMIDA}",
+                            u=usuario, **parametros)
+        if not filas:
+            raise Mala(404, "Ese apunte ya no existe.")
+        return [_comida(f) for f in filas]
+    finally:
+        con.close()
+
+
 class Manejador(BaseHTTPRequestHandler):
     server_version = "NotasLocal"
 
     def log_message(self, *_):
-        pass  # ni las direcciones ni el texto de las notas se escriben en ningún registro
+        pass  # ni las direcciones ni el texto de las notas o las comidas se escriben en ningún registro
 
     def _responder(self, estado, cuerpo, tipo="application/json; charset=utf-8"):
         if not isinstance(cuerpo, bytes):
@@ -289,13 +339,13 @@ class Manejador(BaseHTTPRequestHandler):
             if metodo != "POST":
                 raise Mala(405, "Operación no válida.")
             return self._responder(200, sincronizar())
-        m = re.fullmatch(r"/api/notas(?:/(\d{1,15}))?", ruta)
+        m = re.fullmatch(r"/api/(notas|comidas)(?:/(\d{1,15}))?", ruta)
         if not m:
             raise Mala(404, "No existe.")
         # La cabecera propia obliga al navegador a pedir permiso antes si viene de otra web, y no se le da
         if self.headers.get("X-Notas") != "1":
             raise Mala(403, "Petición no permitida.")
-        nota_id = int(m[1]) if m[1] else None
+        nota_id = int(m[2]) if m[2] else None
         if (metodo in ("PATCH", "DELETE")) != (nota_id is not None):
             raise Mala(405, "Operación no válida.")
         datos = {}
@@ -308,7 +358,7 @@ class Manejador(BaseHTTPRequestHandler):
                 assert isinstance(datos, dict)
             except Exception:
                 raise Mala(400, "Datos no válidos.") from None
-        self._responder(200, operar(metodo, nota_id, datos))
+        self._responder(200, (operar if m[1] == "notas" else operar_comidas)(metodo, nota_id, datos))
 
     def _servir(self):
         try:

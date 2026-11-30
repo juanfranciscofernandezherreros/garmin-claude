@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Reglas de revisión de pestañas y de «pásalo» (spec 0071)
+- **Qué:** regla `revision-pestanas.md` («revisa todas las pestañas»: las 10, cruces fijos, contradicciones importantes y menores, sin cambiar nada) y regla `pasar-a-main.md` («pásalo»: ficheros uno a uno, PR mezclada en main, carpeta principal al día, regenerar y reiniciar el dashboard).
+- **Por qué:** el usuario quiere que las dos cosas salgan siempre igual, en cualquier sesión.
+- **Ficheros:** `.claude/rules/revision-pestanas.md`, `.claude/rules/pasar-a-main.md`, `CLAUDE.md`, `ARQUITECTURA.md`, README, `docs/fuente/reglas.json` y documentación.
+- **Verificación:** `reglas`, `specs` y `docs`: OK.
+- **Commit:** este (spec 0071).
+
 ## 2026-11-30 — Contradicciones entre pestañas (spec 0070)
 - **Qué:** Nutrición enseña el plazo y el ritmo de peso del plan como «Plan: …» junto a la previsión calculada; el Resumen compara la predicción de la media con la de hace 90 días, como Forma; la tarjeta de ayer de la Agenda no dice «Hoy toca» si hoy ya hay actividad; Forma no enseña la tendencia de forma sin traducción.
 - **Por qué:** revisión de las 10 pestañas a petición del usuario.

@@ -64,5 +64,6 @@
  "0067": "Media mañana en los tres menús de ejemplo de Nutrición y Hoy.",
  "0068": "VO2 máx. y predicciones de carrera por día en Forma.",
  "0069": "La sincronización repasa siempre las actividades de los últimos 7 días.",
- "0070": "Corrige cuatro contradicciones entre pestañas (peso, predicción, Agenda y Forma)."
+ "0070": "Corrige cuatro contradicciones entre pestañas (peso, predicción, Agenda y Forma).",
+ "0071": "Reglas `revision-pestanas.md` y `pasar-a-main.md`: revisar las pestañas y pasar un cambio a main siempre igual."
 }

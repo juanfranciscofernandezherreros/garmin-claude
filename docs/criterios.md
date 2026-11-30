@@ -469,3 +469,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0065 | CA4 | Artículos sin tocar código, validados y revisados. | Cumple | Cuatro artículos mal formados rechazados, sin artículos vale y `coherencia` detecta un objetivo antiguo dentro de uno |
 | 0065 | CA5 | Escritorio y móvil sin errores y comprobaciones en OK. | Cumple | 375 px en oscuro sin scroll horizontal; menú revisado a 1099 y 1100 px; los únicos 404 son rutas del programa en el servidor estático; comprobaciones en OK |
 | 0065 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |
+| 0066 | CA1 | La regla recoge cuándo, datos, preguntas, señales, resultado y límites. | Cumple | Lectura de la regla contra el alcance; la primera revisión real queda para su fecha |
+| 0066 | CA2 | El objetivo y el ritmo se leen del plan. | Cumple | La regla remite a `textos.objetivo` y no copia sus valores |
+| 0066 | CA3 | Regla documentada y comprobaciones en OK. | Cumple | `comprobar.py reglas`, `specs` y `docs`: OK |
+| 0066 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |

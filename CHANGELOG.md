@@ -13,6 +13,41 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Regla de revisión de la media (spec 0066)
+- **Qué:** regla `revision-media.md`: al pedir «haz la revisión de la media», sincronizar sin borrar, leer actividades, parciales, recuperación, notas y plan, preguntar lo que falte, dar las señales y una recomendación sobre el objetivo, sin cambiar el plan.
+- **Por qué:** el usuario quiere poder repetir la revisión siempre igual.
+- **Ficheros:** `.claude/rules/revision-media.md`, `CLAUDE.md`, `ARQUITECTURA.md`, README y documentación.
+- **Verificación:** `reglas`, `specs` y `docs`: OK.
+- **Commit:** este (spec 0066).
+
+## 2026-11-30 — Nuevo objetivo para la media (sin spec)
+- **Qué:** cambia el objetivo de la media en `textos.objetivo`; los ritmos y textos que dependen de él se actualizan solos. Ajustada la estrategia del día de la carrera.
+- **Por qué:** decisión del usuario.
+- **Ficheros:** ninguno del código; plan de Supabase (`textos`, `dias`) con `plan_bd.py`.
+- **Verificación:** `plan`, `coherencia`, `dashboard`, `navegador` y `servidor`: OK; sin restos del objetivo anterior en las pestañas revisadas.
+- **Commit:** este (sin spec).
+
+## 2026-11-30 — Vuelta a la versión de máximo 35 km (sin spec)
+- **Qué:** del 04/01 al 28/03 se recupera la versión anterior al recorte (máximo 35 km) y una tirada de marzo sube a 15 km. Se conservan el ritmo de media, el terreno, la preparación de las tiradas y la fuerza. La semana de la media se queda con el afinado corto. Sustituye a «Menos kilómetros de enero a abril» salvo en esa última semana.
+- **Por qué:** al comparar con el historial completo de Garmin, descargado desde enero con `garmin_sync.py --since` a petición del usuario, el recorte se había decidido mirando solo las últimas semanas.
+- **Ficheros:** ninguno del código; plan de Supabase (`dias`, `semanas`) con `plan_bd.py`.
+- **Verificación:** ensayo previo; 36 escrituras validadas; `coherencia`: OK; revisado en el navegador en escritorio y 375 px.
+- **Commit:** este (sin spec).
+
+## 2026-11-30 — Ritmo de media, fuerza fija y preparación de las tiradas (sin spec)
+- **Qué:** tres tiradas acaban a ritmo de media dentro de la misma distancia y otras tres van por terreno ondulado; las tiradas de enero a marzo indican hidratación, geles y ropa; de enero a marzo, fuerza los martes (moderada o ligera según la semana) y jueves ligera y opcional. Actualizados semanas, semana tipo y claves. Los kilómetros no cambian.
+- **Por qué:** ajustes propuestos al analizar el plan y aprobados por el usuario.
+- **Ficheros:** ninguno del código; plan de Supabase (`dias`, `semanas`, `textos`) con `plan_bd.py`.
+- **Verificación:** ensayo previo sin cambios de kilómetros; 50 escrituras validadas; `plan`, `coherencia`, `dashboard`, `navegador` y `servidor`: OK; revisado en el navegador.
+- **Commit:** este (sin spec).
+
+## 2026-11-30 — Un día de diciembre pasa a opcional (sin spec)
+- **Qué:** la clase del 06/12 queda marcada como opcional. El resto de esas semanas se mantiene.
+- **Por qué:** decisión del usuario.
+- **Ficheros:** ninguno del código; plan de Supabase (`dias`) con `plan_bd.py`.
+- **Verificación:** `plan` y `coherencia`: OK.
+- **Commit:** este (sin spec).
+
 ## 2026-11-30 — Pestaña Artículos (spec 0065)
 - **Qué:** pestaña nueva con explicaciones del plan; primer artículo, «Los cuatro entrenamientos clave», con las fechas sacadas del calendario. Los artículos viven en el plan (`textos.articulos`), con validación. El menú se pliega por debajo de 1100 px.
 - **Por qué:** el usuario quiere poder releer las explicaciones en el dashboard.

@@ -38,6 +38,7 @@ Hace esto, en orden:
 |---|---|
 | Ver mis datos de hoy (por ejemplo, después de entrenar) | Primero sincroniza el reloj con Garmin Connect. Después, con el dashboard abierto, pulsa el botón azul de abajo a la derecha, «Sincronizar con Garmin» (o doble clic en `Actualizar dashboard.bat`, que además prepara las apps). |
 | Solo abrir el dashboard, sin descargar nada | Doble clic en `Abrir dashboard.bat`. |
+| Saber si vas bien para tu objetivo de la media | Dile a Claude: «haz la revisión de la media». Sincroniza, te pregunta lo que falte y te da una recomendación. |
 | El dashboard avisa de contradicciones o de que se ha actualizado | El primer aviso dice qué semana o día no cuadra: pídele a Claude que lo corrija. Con el segundo, cierra la ventana y vuelve a abrir `Abrir dashboard.bat`. |
 | Apuntar una nota | Ábrelo como arriba y usa la pestaña **Notas**. |
 | Cambiar el plan | Díselo a Claude y recarga el dashboard. Para llevarlo a las apps, ejecuta `Actualizar dashboard.bat`. |

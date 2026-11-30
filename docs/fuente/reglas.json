@@ -8,5 +8,6 @@
  "lanzadores": "Rutas relativas, sin pausas en `run_sync.bat`, logs separados.",
  "connectiq": "App del reloj: español, sin red ni permisos, datos solo de `datos_reloj()`, fuera de git y sin pasar de la memoria.",
  "peso": "Peso y báscula siempre igual: `datos_bd.py bascula`, lectura enseñada antes de guardar, pregunta ante cambios grandes, regenerar sin sincronizar y valores fuera de git.",
- "coherencia": "Un solo sitio para cada dato del plan, `comprobar.py coherencia` y revisión de las pestañas tras cada cambio."
+ "coherencia": "Un solo sitio para cada dato del plan, `comprobar.py coherencia` y revisión de las pestañas tras cada cambio.",
+ "revision-media": "«Haz la revisión de la media»: datos, preguntas, señales y recomendación sobre el objetivo, sin cambiar el plan."
 }

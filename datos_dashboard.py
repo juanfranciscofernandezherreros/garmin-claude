@@ -123,6 +123,8 @@ def construir():
     # Al dashboard llegan como objetos {fecha, kg} (spec 0015); arriba se ordenan como pares
     WEIGHT["series"] = [{"fecha": d, "kg": w} for d, w in WEIGHT["series"]]
     PLAN["weight"] = WEIGHT
+    # Báscula (spec 0060): composición corporal, de la medición más antigua a la más nueva
+    PLAN["bascula"] = BD.get("bascula") or []
 
     # Umbral de lactato: {fecha, velocidad (m/s), fc, potencia (W)} (spec 0015). Garmin guarda la velocidad en décimas de m/s
     LT = {}

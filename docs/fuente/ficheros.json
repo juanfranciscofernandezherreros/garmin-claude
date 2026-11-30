@@ -429,6 +429,11 @@
   "que": "Sección Nutrición (spec 0034): `nutricionVista()` con el gasto, la proyección de peso, los tipos de día, la semana, los menús y las reglas, con los textos ya formateados. Lo usan el dashboard y la app nativa.",
   "cuando": "En cada generación"
  },
+ "ui/peso.js": {
+  "grupo": "Dashboard",
+  "que": "Pestaña Peso (spec 0060): `basculaDatos()` con la última medición de la báscula, la diferencia de cada valor con la anterior y si mejora o empeora (`CAMPOS_PESO`), las series de las gráficas, el historial y la próxima revisión de los lunes (`proximaRevision()`).",
+  "cuando": "En cada generación"
+ },
  "ui/plan.js": {
   "grupo": "Dashboard",
   "que": "Lógica del plan: `dayPlan()`, `steps()`, `nutDay()` y sus constantes, y desde la spec 0034 el macrociclo (`MACRO`, `macro`, `wkTag`, `PH`), las fases y el objetivo, `semanaActualPlan()`, `cumplimientoDatos()`, `carrerasPorDia()` y `kmAKm()`. Fuente única para el dashboard y la app nativa.",
@@ -469,9 +474,14 @@
   "que": "Vuelve al esquema anterior a la spec 0057; solo con un único usuario.",
   "cuando": "Una sola vez, a mano"
  },
+ "db/0060_bascula.sql": {
+  "grupo": "Base de datos",
+  "que": "Migración de la spec 0060: tabla `bascula` (composición corporal por día) con RLS y sin permisos para la clave pública. Idempotente.",
+  "cuando": "Una sola vez, a mano"
+ },
  "datos_bd.py": {
   "grupo": "Base de datos",
-  "que": "Los datos de Garmin en Supabase: guarda (upsert) y lee actividades, datos diarios, pesos y métricas; pesajes a mano.",
+  "que": "Los datos de Garmin en Supabase: guarda (upsert) y lee actividades, datos diarios, pesos y métricas; pesajes a mano y mediciones de la báscula (`bascula`, `basculas`, `quitar-bascula`; spec 0060).",
   "cuando": "Al sincronizar y al generar"
  },
  "notas_local.py": {

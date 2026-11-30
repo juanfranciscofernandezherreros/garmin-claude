@@ -12,6 +12,7 @@ Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga
 - **Plan:** calendario del plan de entrenamiento y cumplimiento semanal.
 - **Nutrición:** calendario para ver qué comer cada día, calorías y carbohidratos según el tipo de día y menús de ejemplo.
 - **Notas:** agenda de notas por fecha (se usa en el ordenador).
+- **Peso:** lo que marca la báscula (peso, grasa, agua, músculo, grasa visceral y demás), con la diferencia respecto a la medición anterior, gráficas e historial. Se revisa los lunes.
 
 Funciona en escritorio y en móvil, con barra de navegación inferior y tema claro u oscuro.
 
@@ -38,6 +39,7 @@ Hace esto, en orden:
 | Apuntar una nota | Ábrelo como arriba y usa la pestaña **Notas**. |
 | Cambiar el plan | Díselo a Claude y recarga el dashboard. Para llevarlo a las apps, ejecuta `Actualizar dashboard.bat`. |
 | Ver o probar la API del programa local | Con el dashboard abierto, entra en `http://127.0.0.1:5182/api/docs` (Swagger). Las pruebas usan tus notas reales. |
+| Apuntar la báscula (los lunes) | `.\.venv\Scripts\python.exe datos_bd.py bascula AAAA-MM-DD peso=… grasa=… agua=…` (o dictárselo a Claude) y después `Actualizar dashboard.bat`. |
 | Apuntar un pesaje a mano | `.\.venv\Scripts\python.exe datos_bd.py peso AAAA-MM-DD KG` y después `Actualizar dashboard.bat`. |
 
 Abre siempre el dashboard con uno de esos dos ficheros. Si abres `dashboard.html` directamente, verás la copia de la última vez que se generó y la pestaña Notas no funcionará. Las apps del móvil también llevan esa copia.
@@ -98,6 +100,7 @@ El detalle de cada fallo queda en `sync.log`.
 
 ## Otras tareas
 
+- **Báscula (spec 0060):** `python datos_bd.py bascula AAAA-MM-DD campo=valor …` apunta o corrige una medición (campos: `peso`, `puntuacion`, `grasa`, `grasa_perder`, `agua`, `visceral`, `osea`, `musculo`, `proteina`, `basal`, `edad`); el peso se apunta también como pesaje a mano. `basculas` las lista y `quitar-bascula AAAA-MM-DD` borra una.
 - **Pesajes a mano:** `python datos_bd.py peso AAAA-MM-DD KG` los apunta (mandan sobre los de Garmin del mismo día); `pesos` los lista y `quitar-peso AAAA-MM-DD` borra uno.
 - **Notas:** abre el dashboard con `Abrir dashboard.bat` (deja la ventana abierta) y escribe en la pestaña Notas. No hay que crear ninguna cuenta. Con el fichero suelto o en el móvil no se pueden usar.
 - **Solo generar, sin Garmin:** `.\.venv\Scripts\python.exe build_dashboard.py` regenera el dashboard con los datos que ya hay en Supabase (necesita internet). Al terminar lo comprueba solo y avisa si el HTML ha quedado roto.

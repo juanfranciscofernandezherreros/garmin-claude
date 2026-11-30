@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Pestaña Peso con la báscula (spec 0060)
+- **Qué:** tabla nueva `bascula` en Supabase (composición corporal por día, RLS sin políticas), comandos `bascula`, `basculas` y `quitar-bascula` en `datos_bd.py` (el peso se copia como pesaje a mano), `PL.bascula` y pestaña nueva **Peso** (`renderPs`, cálculos en `ui/peso.js`): última medición con la diferencia de cada valor respecto a la anterior, próxima revisión de los lunes, gráficas e historial. Primera medición apuntada.
+- **Por qué:** la báscula da mucho más que el peso y el usuario quiere revisarlo cada lunes.
+- **Ficheros:** `db/0060_bascula.sql`, `db/esquema_supabase.sql`, `datos_bd.py`, `datos_dashboard.py`, `build_dashboard.py`, `ui/peso.js`, `android/paridad.json` (tarjetas `pendiente`), spec 0060, README, ARQUITECTURA, `docs/fuente/`, `docs/criterios.md` e `ingenieria-inversa.html`.
+- **Verificación:** tabla con RLS, sin políticas ni permisos públicos; el CLI rechaza campos desconocidos, valores fuera de rango y fechas futuras; dashboard, navegador, apk, android (aviso por las tarjetas pendientes), connectiq, reglas, specs y docs en OK; pestaña vista en escritorio y a 375 px en oscuro sin errores ni scroll horizontal, y con una segunda medición de prueba (solo en el navegador) para las diferencias y las gráficas.
+- **Commit:** pendiente.
+
 ## 2026-11-29 — App del reloj en Connect IQ (spec 0059, en curso)
 - **Qué:** carpeta nueva `connectiq/` con la app «Plan» en Monkey C para el Forerunner 255: vista rápida con la sesión de hoy y, al abrirla, Hoy, Resumen, Semana (con pasos), Carreras y Forma. `build_dashboard.py` escribe sus datos (`datos_reloj()`) recortando `datos.json` de la app nativa; `connectiq/compilar.ps1` la compila a mano; comprobación nueva `comprobar.py connectiq` y regla `connectiq.md`.
 - **Por qué:** ver el plan y el Resumen en el reloj sin sacar el móvil.

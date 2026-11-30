@@ -430,3 +430,10 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0058 | CA7 | comprobar.py y el navegador sin ventana dan OK; 375 px sin scroll horizontal y tema oscuro bien. | Cumple | build_dashboard.py con plan, dashboard, navegador y servidor en OK; prueba a 375 px en oscuro |
 | 0058 | CA8 | privacidad.md, skill, README, ARQUITECTURA, CHANGELOG, criterios y docs/fuente al día. | Cumple | Ficheros revisados y docs/generar.py ejecutado |
 | 0058 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente; 0049/B1 hecho |
+| 0060 | CA1 | Tabla `bascula` con RLS, sin políticas ni permisos públicos, y en el esquema. | Cumple | Consulta al catálogo tras aplicar `db/0060_bascula.sql` |
+| 0060 | CA2 | `bascula` guarda y corrige, rechaza lo inválido; `basculas` y `quitar-bascula`; el peso queda como pesaje a mano. | Cumple | Campo desconocido, fuera de rango y fecha futura rechazados; medición real guardada y listada; pesaje a mano creado. `quitar-bascula` no se ejecutó sobre datos reales |
+| 0060 | CA3 | La pestaña Peso enseña la última medición con diferencias, gráficas e historial; sin datos, un aviso. | Cumple | Navegador con la medición real y con una segunda de prueba solo en memoria. El aviso sin datos no se vio en pantalla |
+| 0060 | CA4 | Consola sin errores, 375 px sin scroll horizontal y tema claro y oscuro. | Cumple | scrollWidth 375 en oscuro; navegador: OK en escritorio, móvil y oscuro |
+| 0060 | CA5 | `comprobar.py` en OK con las tarjetas nuevas `pendiente` en paridad. | Cumple | dashboard, navegador, apk, android (aviso), connectiq, reglas, specs y docs: OK |
+| 0060 | CA6 | Documentación al día y `docs/generar.py` ejecutado. | Cumple | ARQUITECTURA, README, CHANGELOG, criterios y `docs/fuente/` revisados |
+| 0060 | CA-cierre | Backlog revisado. | Cumple | B1 y B2 pendientes |

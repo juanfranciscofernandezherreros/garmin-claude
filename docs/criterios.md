@@ -477,3 +477,8 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0067 | CA2 | La tarjeta de comida de Hoy la muestra. | Cumple | Navegador: «Qué comer hoy» con la media mañana del día medio |
 | 0067 | CA3 | Comprobaciones en OK y sin scroll horizontal a 375 px. | Cumple | `plan`, `coherencia`, `dashboard`, `navegador` y `servidor`: OK; 375 px sin scroll |
 | 0067 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |
+| 0068 | CA1 | `vo2max` y `predicciones` con valores diarios del último año. | Cumple | Tras sincronizar: 126 días con VO2 y 365 con predicción |
+| 0068 | CA2 | VO2 grande = último diario y gráficas diarias legibles. | Cumple | Navegador: gráficas diarias solo con línea |
+| 0068 | CA3 | App nativa con las mismas gráficas. | Cumple | `FormaPantalla.kt` con la misma regla de puntos; `comprobar.py android`: OK |
+| 0068 | CA4 | Comprobaciones en OK, Forma en escritorio y 375 px, Resumen con el cambio en 8 semanas. | Cumple | Sin scroll horizontal ni errores de consola |
+| 0068 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |

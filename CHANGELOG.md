@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — VO2 máx. y predicciones de carrera por día (spec 0068)
+- **Qué:** la sincronización descarga el VO2 máx. y las predicciones de carrera del último año por día (antes, por semana y por mes). Las gráficas de Forma tienen un punto por día y, con más de 60 valores, solo pintan la línea, en el dashboard y en la app nativa.
+- **Por qué:** el VO2 que sube tras una carrera no se veía hasta que cambiaba el valor de la semana.
+- **Ficheros:** `garmin_sync.py`, `datos_dashboard.py` (comentario), `build_dashboard.py`, `android/.../FormaPantalla.kt`, spec 0068 y documentación.
+- **Verificación:** sincronización con series diarias en Supabase; `plan`, `coherencia`, `dashboard`, `navegador`, `servidor` y `android`: OK; Forma en escritorio y a 375 px sin scroll horizontal ni errores; el Resumen sigue dando el cambio en 8 semanas.
+- **Commit:** este (spec 0068).
+
 ## 2026-11-30 — Media mañana en los menús de ejemplo (spec 0067)
 - **Qué:** los tres menús de ejemplo (día duro, medio y suave) tienen una línea «Media mañana» entre el desayuno y la comida, en Nutrición y en «Qué comer hoy». Sin cambios en calorías ni macros.
 - **Por qué:** lo pide el usuario.

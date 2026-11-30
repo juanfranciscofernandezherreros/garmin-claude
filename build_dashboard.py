@@ -436,8 +436,8 @@ function renderRd(){
    .filter(Boolean).map(x=>`<div style="cursor:pointer" onclick="openAct(${x[2].activityId})"><b>${x[1]}</b><span>${x[0]} · ${fD(x[2].startTimeLocal)}</span></div>`).join('')}</div></div></div>`;
  $('#rd').innerHTML=h+`<div class="secT">Recuperación y actividad diaria · 30 días</div>`+recHist()+dailyHist();ltCharts();recCharts();dailyChart();
  const cw=id=>Math.max(260,$(id)?.clientWidth||320);
- const V=PL.vo2||[];if(V.length&&$('#vo'))line($('#vo'),V.map(r=>+new Date(r.fecha+'T00:00')),[{y:V.map(r=>r.valor),color:'#0ea5e9',fmt:v=>fN(v,1),label:'VO2 max'}],{W:cw('#vo'),h:140,xfmt:xfY,dots:true});
- const P=(predDatos()||{serie:[]}).serie;if(P.length>1&&$('#pr'))line($('#pr'),P.map(r=>+new Date(r.fecha+'T00:00')),[{y:P.map(r=>r.media&&r.media/60),color:'#6366f1',fmt:v=>fT(v*60),label:'Media maratón'}],{W:cw('#pr'),h:140,invert:true,xfmt:xfY,dots:true});
+ const V=PL.vo2||[];if(V.length&&$('#vo'))line($('#vo'),V.map(r=>+new Date(r.fecha+'T00:00')),[{y:V.map(r=>r.valor),color:'#0ea5e9',fmt:v=>fN(v,1),label:'VO2 max'}],{W:cw('#vo'),h:140,xfmt:xfY,dots:V.length<=60});// diario (spec 0068): con muchos valores, solo la línea
+ const P=(predDatos()||{serie:[]}).serie;if(P.length>1&&$('#pr'))line($('#pr'),P.map(r=>+new Date(r.fecha+'T00:00')),[{y:P.map(r=>r.media&&r.media/60),color:'#6366f1',fmt:v=>fT(v*60),label:'Media maratón'}],{W:cw('#pr'),h:140,invert:true,xfmt:xfY,dots:P.length<=60});
  // ritmo, FC y eficiencia
  const CS=carrerasSeries();
  const rx=CS.inicio.map(s=>+new Date(s.replace(' ','T'))),xf=v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'});

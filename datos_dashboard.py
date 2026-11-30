@@ -175,7 +175,7 @@ def construir():
                        "estres": stress if stress is not None and stress >= 0 else None})
     PLAN["health"] = HEALTH
 
-    # VO2 max semanal {fecha, valor} y predicciones de carrera {fecha, t5k, t10k, media, maraton} en segundos (spec 0015)
+    # VO2 max diario {fecha, valor} (spec 0068) y predicciones de carrera {fecha, t5k, t10k, media, maraton} en segundos (spec 0015)
     PLAN["vo2"] = [{"fecha": d, "valor": v} for d, v in sorted(
                        [g["calendarDate"], g.get("vo2MaxPreciseValue") or g.get("vo2MaxValue")]
                        for g in ((x or {}).get("generic") for x in (METRICAS.get("vo2max") or []))

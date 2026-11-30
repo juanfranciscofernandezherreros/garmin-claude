@@ -61,7 +61,7 @@ fun NutricionPantalla(d: Datos, modifier: Modifier) {
                     }
                 }
                 val pesos = listOf(1.4f, 1f, 1f, 1f, 1f)
-                Fila(listOf("Escenario", "Gasto diario", "Perdido a 31/01", "Peso a 31/01", "Llegas a 69,5 kg"), cabecera = true, pesos = pesos)
+                Fila(listOf("Escenario", "Gasto diario", "Perdido a 31/01", "Peso a 31/01", "Llegas a ${v.meta} kg"), cabecera = true, pesos = pesos)
                 v.escenarios.forEach { e -> HorizontalDivider(color = MaterialTheme.colorScheme.outline); Fila(e, pesos = pesos) }
                 Secundario(v.notaGasto)
             }

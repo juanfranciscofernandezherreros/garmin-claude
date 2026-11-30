@@ -17,6 +17,7 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 | [lanzadores.md](.claude/rules/lanzadores.md) | `run_sync.bat`, `Actualizar dashboard.bat`, `apk/compilar.ps1`, `android/compilar.ps1`, `connectiq/compilar.ps1` | Rutas, pausas y logs de los lanzadores. |
 | [connectiq.md](.claude/rules/connectiq.md) | `connectiq/**` | App del reloj: sin red ni permisos, datos de `datos_reloj()`, fuera de git, memoria. |
 | [peso.md](.claude/rules/peso.md) | siempre | Apuntar el peso o la báscula siempre igual: `datos_bd.py bascula`, lectura antes de guardar, regenerar sin sincronizar. |
+| [coherencia.md](.claude/rules/coherencia.md) | siempre | Todas las pestañas dicen lo mismo: un solo sitio para cada dato, `comprobar.py coherencia` y revisión tras cada cambio. |
 
 ## Idioma
 

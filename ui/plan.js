@@ -103,21 +103,33 @@ function tarjetaHoy(today,M){const d=new Date(today+'T00:00');d.setDate(d.getDat
 
 /* ---------- alimentación de cada día ---------- */
 const NUT={hard:['Duro','#f97316',[2400,2500],[300,330]],mid:['Medio','#eab308',[2100,2100],[240,240]],easy:['Suave','#14b8a6',[1800,1900],[180,180]]};
-const RACEWK=[0,3,12,15,19,21];
+// Sin déficit (spec 0063): toda semana con una carrera del plan y los periodos de textos.sin_deficit
+const finSemana=lunes=>{const d=new Date(lunes+'T12:00');d.setDate(d.getDate()+6);return iso(d)};
+const semanaConCarrera=w=>!!w&&PL.races.some(r=>r.fecha>=w.lunes&&r.fecha<=finSemana(w.lunes));
+function motivoSinDeficit(k,p){
+ if(semanaConCarrera(PL.weeks.find(w=>w.n===p.w)))return 'semana de carrera';
+ const x=(TX.sin_deficit||[]).find(s=>k>=s.desde&&k<=s.hasta);return x?x.motivo:''}
 function nutDay(k,p){if(!p)return null;const type=['q','l','r'].includes(p.t)?'hard':['hx','e','str','bk','gym','end'].includes(p.t)?'mid':'easy';
- const why=k<'2026-11-23'?'empiezas el 23/11':RACEWK.includes(p.w)?'semana de carrera':(k>='2026-12-24'&&k<='2027-01-01')?'Navidad: mantener':'';
+ const why=motivoSinDeficit(k,p);
  const n=NUT[type],add=why?300:0,r=a=>a[0]===a[1]?'~'+a[0]:a[0]+'–'+a[1];
  return {type,name:n[0],col:n[1],kcalN:(n[2][0]+n[2][1])/2+add,kcal:r(n[2].map(x=>x+add)),hc:r(n[3].map(x=>x+(add?75:0)))+' g',why}}
 
 /* ---------- macrociclo, fases y pestaña Plan (spec 0034) ---------- */
-const MACRO=[['2026-11-16','2026-12-13','Carreras de 10K'],['2026-12-14','2027-01-17','Base'],['2027-01-18','2027-03-21','Específica'],['2027-03-22','2027-04-04','Puesta a punto'],['2027-04-05','2027-04-18','Recuperación']];
-const macro=k=>(MACRO.find(m=>k>=m[0]&&k<=m[1])||['','',''])[2];
-const wkTag=w=>['Descarga','Recuperación'].includes(w.fase)?' · semana de '+w.fase.toLowerCase():w.carrera?' · semana de carrera':'';
-const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf6','Base':'#22c55e','Descarga':'#94a3b8','Específica':'#f97316','Carrera':'#ef4444'};
+// El objetivo, los bloques y la semana tipo viven en el plan (textos, spec 0063)
+const OBJ=TX.objetivo,BLOQUES=TX.bloques||[];
+const diaMes=k=>new Date(k+'T12:00').toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.','');
+const macro=k=>(BLOQUES.find(b=>k>=b.desde&&k<=b.hasta)||{nombre:''}).nombre;
+// Cómo se nombra el momento de un día: la fase de su semana y, aparte, el bloque
+const subtituloFase=(k,w)=>[w&&w.fase?'fase '+w.fase:'',macro(k)?'bloque '+macro(k):''].filter(Boolean).join(' · ');
+const wkTag=w=>w.carrera?' · semana de carrera':'';
+const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf6','Base':'#22c55e','Descarga':'#94a3b8','Específica':'#f97316','Específico':'#f97316','Competición':'#ef4444','Carrera':'#ef4444'};
 // Fases del plan para «Para qué es este plan»: [fechas, nombre, qué se hace]
-const FASES_PLAN=[['16 nov–13 dic','Carreras de 10K','Zara y Alcobendas, dos 10K rápidos en bajada'],['14 dic–17 ene','Base','12K, test VAM, primer umbral y tiradas de 10–13 km'],['18 ene–21 mar','Específica','Umbral, VO2máx y dos test VAM · 16K como entrenamiento y tirada clave de 17 km'],['22 mar–4 abr','Puesta a punto','Menos volumen para llegar fresco a la media'],['5–18 abr','Recuperación','Descanso tras la media y Marcha contra el Cáncer (10K)']];
+const FASES_PLAN=BLOQUES.map(b=>[diaMes(b.desde)+' – '+diaMes(b.hasta),b.nombre,b.texto]);
 // Objetivo del plan (HTML con <b>): el mismo texto en el dashboard y en la app nativa
-const OBJETIVO_PLAN='Preparar la <b>Media Maratón de Madrid del 4 de abril de 2027</b> con un objetivo inicial de <b>2:15</b> (se revisa tras la tirada larga del 13/03), pasando antes por 4 carreras (Zara, Alcobendas, 12K y 16K Primavera), con la Marcha contra el Cáncer después, y bajando a <b>menos de 70 kg</b>, combinando la carrera con entrenamiento funcional y Pilates.';
+const OBJETIVO_PLAN=OBJ.texto;
+const SEMANA_TIPO=TX.semana_tipo+' Pulsa cualquier día del calendario para ver qué hacer y qué comer.';
+// Meses que recorre el calendario: de la primera a la última semana del plan
+const MESES_PLAN=[PL.weeks[0].lunes.slice(0,7),finSemana(PL.weeks.at(-1).lunes).slice(0,7)];
 // Km previstos de la semana que empieza el lunes (spec 0045): el total semanal del plan, el mismo que usa el Resumen.
 // Solo fuera de las semanas del plan se suman los días
 function kmPlanSemana(lunes,M){const w=PL.weeks.find(x=>x.lunes===lunes);if(w)return w.km;
@@ -127,7 +139,35 @@ function semanaActualPlan(today){
  const cw=PL.weeks.find(w=>{const e=new Date(w.lunes+'T00:00');e.setDate(e.getDate()+7);return today>=w.lunes&&today<iso(e)});if(!cw)return null;
  const M=dayPlan(),d0=new Date(cw.lunes+'T00:00'),dias=[];
  for(let i=0;i<7;i++){const x=new Date(d0);x.setDate(x.getDate()+i);const p=M[iso(x)];dias.push({d:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][i],label:p.label.replace(/ 🔒/,''),km:p.km||0})}
- return {n:cw.n,fase:macro(today),km:cw.km,dias}}
+ return {n:cw.n,fase:cw.fase,bloque:macro(today),km:cw.km,dias}}
+/* ---------- coherencia entre pestañas (spec 0063) ---------- */
+// Devuelve las contradicciones del plan, en frases. Los kilómetros, la larga y los textos de días solo se miran
+// desde la semana en curso: lo ya pasado no se toca
+function coherencia(today){
+ const M=dayPlan(),E=[],mas=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return iso(d)},dm=k=>k.slice(8)+'/'+k.slice(5,7);
+ PL.races.forEach(r=>{const p=M[r.fecha],n=p&&nutDay(r.fecha,p);if(n&&!n.why)E.push(`${dm(r.fecha)}: hay carrera y la comida sale con déficit`)});
+ PL.weeks.forEach(w=>{const ds=[...Array(7)].map((_,i)=>mas(w.lunes,i));
+  if(!PH[w.fase])E.push(`Semana del ${dm(w.lunes)}: la fase «${w.fase}» no tiene color`);
+  ds.forEach(k=>{if(M[k]&&nutDay(k,M[k]).why==='semana de carrera'&&!semanaConCarrera(w))E.push(`${dm(k)}: sale como semana de carrera y no hay ninguna`)});
+  if(finSemana(w.lunes)<today)return;
+  const suma=ds.reduce((s,k)=>s+((M[k]&&M[k].km)||0),0);
+  if(Math.abs(suma-w.km)>0.05)E.push(`Semana del ${dm(w.lunes)}: los días suman ${fN(suma,1)} km y la semana dice ${fN(w.km,1)}`);
+  const larga=Math.max(0,...ds.map(k=>M[k]&&M[k].t==='l'?M[k].km||0:0));
+  if(Math.abs(larga-(w.larga||0))>0.05)E.push(`Semana del ${dm(w.lunes)}: la tirada larga del calendario es de ${fN(larga,1)} km y la semana dice ${fN(w.larga||0,1)}`)});
+ const B=[...BLOQUES].sort((a,b)=>a.desde.localeCompare(b.desde));
+ if(!B.length)E.push('El plan no tiene bloques');
+ B.slice(1).forEach((b,i)=>{if(b.desde!==mas(B[i].hasta,1))E.push(`Bloques «${B[i].nombre}» y «${b.nombre}»: hay un hueco o se solapan`)});
+ if(B.length&&(B[0].desde>PL.weeks[0].lunes||B.at(-1).hasta<finSemana(PL.weeks.at(-1).lunes)))E.push('Los bloques no cubren todas las semanas del plan');
+ // Textos: carreras retiradas y objetivos de media que ya no valen
+ const {objetivo,carreras,zara_km,...resto}=TX;
+ const sitios=[['objetivo',objetivo.texto],['semana tipo y textos',JSON.stringify(resto)]];
+ PL.weeks.filter(w=>finSemana(w.lunes)>=today).forEach(w=>sitios.push([`semana del ${dm(w.lunes)}`,JSON.stringify([w.clave,w.cuestas,w.carrera,PL.detail[w.n]||[]])]));
+ Object.keys(M).filter(k=>k>=today).forEach(k=>sitios.push([`día ${dm(k)}`,JSON.stringify([M[k].label,M[k].st||[]])]));
+ sitios.forEach(([sitio,t])=>{
+  (objetivo.retiradas||[]).forEach(x=>{if(t.toLowerCase().includes(x.toLowerCase()))E.push(`Texto de ${sitio}: nombra «${x}», que ya no está en el plan`)});
+  for(const m of t.matchAll(/objetivo[^.;"\]]{0,40}?(?<![\d:])([12]:[0-5]\d)(?![\d:])/gi))
+   if(m[1]!==objetivo.media)E.push(`Texto de ${sitio}: objetivo ${m[1]} y el vigente es ${objetivo.media}`)});
+ return [...new Set(E)]}
 // ¿Día de entrenamiento con el club? Se marca en lila en el calendario (spec 0062)
 const esClub=p=>!!p&&/\bclub\b/i.test(p.label||'');
 // Carreras de cada día (para el calendario mensual)

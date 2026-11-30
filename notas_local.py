@@ -90,6 +90,26 @@ def huella():
         con.close()
 
 
+def huella_codigo():
+    """Qué versión de los ficheros del programa hay en el disco (spec 0063)."""
+    ficheros = sorted([*ROOT.glob("*.py"), *(p for p in (ROOT / "ui").glob("*") if p.is_file())])
+    return tuple((p.name, p.stat().st_mtime_ns) for p in ficheros)
+
+
+CODIGO_AL_ARRANCAR = huella_codigo()
+AVISO_CODIGO = ('<div role="alert" style="position:fixed;left:12px;right:92px;bottom:12px;z-index:99;padding:10px 14px;'
+                'border-radius:10px;background:#7c2d12;color:#fff;font:600 14px system-ui,sans-serif">'
+                'El programa del dashboard se ha actualizado: cierra su ventana y vuelve a abrir '
+                '«Abrir dashboard.bat».</div>').encode("utf-8")
+
+
+def con_aviso_de_codigo(html):
+    if huella_codigo() == CODIGO_AL_ARRANCAR:
+        return html
+    antes, cierre, despues = html.rpartition(b"</body>")
+    return antes + AVISO_CODIGO + cierre + despues
+
+
 def datos_actuales(fresco=False):
     """Los datos y el HTML del dashboard, recalculados solo si algo ha cambiado (o si se pide)."""
     with _cerrojo:
@@ -242,7 +262,7 @@ class Manejador(BaseHTTPRequestHandler):
         fresco = "fresco=1" in consulta.split("&")
         if metodo == "GET" and ruta in ("/", "/dashboard.html"):
             try:
-                return self._responder(200, datos_actuales(fresco)[1], "text/html; charset=utf-8")
+                return self._responder(200, con_aviso_de_codigo(datos_actuales(fresco)[1]), "text/html; charset=utf-8")
             except (ErrorDatos, PlanError) as e:
                 return self._responder(503, pagina_error(str(e)), "text/html; charset=utf-8")
         if metodo == "GET" and ruta == "/api/datos":

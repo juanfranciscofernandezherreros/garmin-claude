@@ -60,7 +60,9 @@ const DS=[['5K','t5k',5000],['10K','t10k',10000],['Media','media',21097.5],['Mar
 function predDatos(){
  const P=PL.pred||[];if(!P.length)return null;const a=P.at(-1),b=ago(P,90),f=P[0];
  const ch=(x,k)=>(!x||x===a||!x[k])?null:a[k]-x[k];
- return {fecha:a.fecha,filas:DS.map(([n,k,m])=>({nombre:n,clave:k,metros:m,t:a[k]||null,tresMeses:ch(b,k),unAnyo:ch(f,k)})),
+ const O=PL.textos.objetivo;
+ const nota=`Actualizada el ${fD(a.fecha+' 00:00')}. Objetivo del plan para la media: ${O.media}, que se revisa ${O.revision}. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.`;
+ return {fecha:a.fecha,nota,filas:DS.map(([n,k,m])=>({nombre:n,clave:k,metros:m,t:a[k]||null,tresMeses:ch(b,k),unAnyo:ch(f,k)})),
   serie:P.map(r=>({fecha:r.fecha,media:r.media}))}}
 // Carreras con distancia: base de las series y de las marcas
 const carrerasConDistancia=()=>D.filter(r=>RUN(r.type)&&r.distance>0);

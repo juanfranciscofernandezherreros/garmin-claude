@@ -434,6 +434,11 @@
   "que": "Pestaña Peso (spec 0060): `basculaDatos()` con la última medición de la báscula, la diferencia de cada valor con la anterior y si mejora o empeora (`CAMPOS_PESO`), las series de las gráficas, el historial y la próxima revisión de los lunes (`proximaRevision()`).",
   "cuando": "En cada generación"
  },
+ "ui/comprobar_coherencia.js": {
+  "grupo": "Dashboard",
+  "que": "Spec 0063: ejecuta con Node `coherencia()` de `ui/plan.js` sobre el plan y devuelve las contradicciones. Lo usa `comprobar.py coherencia`.",
+  "cuando": "En cada generación"
+ },
  "ui/plan.js": {
   "grupo": "Dashboard",
   "que": "Lógica del plan: `dayPlan()`, `steps()`, `nutDay()` y sus constantes, y desde la spec 0034 el macrociclo (`MACRO`, `macro`, `wkTag`, `PH`), las fases y el objetivo, `semanaActualPlan()`, `cumplimientoDatos()`, `carrerasPorDia()` y `kmAKm()`. Fuente única para el dashboard y la app nativa.",

@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Repasar siempre las actividades de los últimos 7 días (spec 0069)
+- **Qué:** cada sincronización vuelve a bajar completas (resumen y detalle) las actividades de los últimos 7 días aunque no hayan cambiado, y el resumen dice cuántas ha repasado.
+- **Por qué:** Garmin recalcula después datos de la actividad (VO2, carga, efecto aeróbico) que no llegaban a Supabase.
+- **Ficheros:** `garmin_sync.py` (`VENTANA_REPASO`, `sincronizar_actividades()`, resumen), spec 0069 y documentación.
+- **Verificación:** sincronización real: 9 actividades repasadas y guardadas de nuevo con su detalle, en 77 s; `plan`, `coherencia`, `dashboard`, `navegador` y `servidor`: OK.
+- **Commit:** este (spec 0069).
+
 ## 2026-11-30 — VO2 máx. y predicciones de carrera por día (spec 0068)
 - **Qué:** la sincronización descarga el VO2 máx. y las predicciones de carrera del último año por día (antes, por semana y por mes). Las gráficas de Forma tienen un punto por día y, con más de 60 valores, solo pintan la línea, en el dashboard y en la app nativa.
 - **Por qué:** el VO2 que sube tras una carrera no se veía hasta que cambiaba el valor de la semana.

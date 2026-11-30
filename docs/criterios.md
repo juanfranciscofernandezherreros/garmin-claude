@@ -482,3 +482,8 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0068 | CA3 | App nativa con las mismas gráficas. | Cumple | `FormaPantalla.kt` con la misma regla de puntos; `comprobar.py android`: OK |
 | 0068 | CA4 | Comprobaciones en OK, Forma en escritorio y 375 px, Resumen con el cambio en 8 semanas. | Cumple | Sin scroll horizontal ni errores de consola |
 | 0068 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |
+| 0069 | CA1 | Las actividades de los últimos 7 días se guardan de nuevo con resumen y detalle. | Cumple | Supabase: las 9 actividades del periodo con `actualizado` de esa sincronización y con detalle |
+| 0069 | CA2 | El resumen dice cuántas se han repasado. | Cumple | «…0 actualizadas, 9 repasadas…» en consola y `sync.log` |
+| 0069 | CA3 | Un fallo al repasar no para la sincronización y conserva lo guardado. | Cumple | Lectura del código: mismo camino que una actualizada (`intentar()`, detalle antes que resumen) |
+| 0069 | CA4 | Comprobaciones en OK y tiempo razonable. | Cumple | Generación y comprobaciones en OK; 77 s |
+| 0069 | CA-cierre | Backlog revisado. | Cumple | Sin pendientes |

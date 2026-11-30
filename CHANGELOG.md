@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — El test VAM vuelve al 23 de diciembre (sin spec)
+- **Qué:** se restaura el test VAM de 6 minutos del miércoles 23/12 y la semana 5 vuelve a indicarlo como sesión clave (5 km). El resto de días del 21 al 31 sigue sin plan.
+- **Por qué:** se quitó al marcar esos días como «Fuera» sin avisar; el usuario pidió mantenerlo.
+- **Ficheros:** ninguno del código; plan de Supabase (`dias`, `semanas`) con `plan_bd.py poner`.
+- **Verificación:** `plan_bd.py` validó los cambios; generación con plan, dashboard, navegador y servidor en OK.
+- **Commit:** este (sin spec).
+
 ## 2026-11-30 — Regla para apuntar el peso y la báscula (spec 0061)
 - **Qué:** regla nueva `.claude/rules/peso.md`, siempre activa: el peso o la báscula se apuntan con `datos_bd.py bascula` (fecha de hoy por defecto), enseñando antes cómo se ha leído cada valor, preguntando ante cambios grandes y regenerando sin sincronizar; los valores no van a ningún fichero del proyecto.
 - **Por qué:** que cada medición se apunte igual sin tener que explicarlo cada vez.

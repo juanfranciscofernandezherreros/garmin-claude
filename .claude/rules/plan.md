@@ -22,6 +22,8 @@ Las claves de `textos.sesiones` las usa `steps()` como `TS.nombre`; no las renom
 
 `textos.objetivo` (`media`, `peso_kg`, `revision`, `texto`, `peso_plazo`, `peso_ritmo`, `retiradas`), `textos.bloques` y `textos.sin_deficit` (listas con `desde`, `hasta` y `nombre`/`texto` o `motivo`) y `textos.semana_tipo`. En cualquier texto del plan, `{objetivo_media}`, `{ritmo_media}`, `{peso_meta}` y `{peso_limite}` se rellenan solos (`plan_bd.resolver()`). Las semanas sin déficit salen de `carreras`. Tras cambiar el plan, sigue la regla `coherencia.md`.
 
+`textos.articulos` (spec 0065, opcional) son los artículos de la pestaña Artículos: `id`, `titulo`, `fecha`, `resumen` y `bloques` (`apartado`/`parrafo` con `texto`; `lista` con `elementos`; `tabla` con `cabecera` y `filas`; `fechas` con `titulo`, `buscar` y `desde`). Un artículo nuevo se añade ahí con `plan_bd.py`, sin tocar código.
+
 ## Cuando el usuario cuente una sesión
 
 Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no basta con aconsejarle en el chat**: hay que reflejarlo en el dashboard.

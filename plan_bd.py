@@ -25,7 +25,7 @@ CERTIFICADO = ROOT / "certs" / "supabase-ca.crt"
 # Forma del plan. comprobar.py docs y docs/generar.py la usan para no depender de la red.
 SECCIONES = ("carreras", "semanas", "detalle", "dias", "textos")
 TEXTOS = ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones", "ritmos", "ritmos_nota", "claves", "frases",
-          "objetivo", "bloques", "semana_tipo", "sin_deficit")
+          "objetivo", "bloques", "semana_tipo", "sin_deficit", "articulos")
 CAMPOS_SEMANA = ("n", "lunes", "fase", "km", "larga", "clave", "cuestas", "carrera")
 
 

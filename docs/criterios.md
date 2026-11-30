@@ -463,3 +463,9 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0064 | CA5 | Sin el programa, la tarjeta lo explica sin errores. | Cumple | `comprobar.py navegador` (fichero suelto) en OK; el aviso sale de `comidasApi` |
 | 0064 | CA6 | Escritorio y 375 px, claro y oscuro, y comprobaciones. | Cumple | 375 px en oscuro sin scroll horizontal, consola vacía y comprobaciones en OK |
 | 0064 | CA-cierre | Backlog revisado. | Cumple | B1–B3 pendientes |
+| 0065 | CA1 | Lista, lectura y vuelta. | Cumple | Navegador: se abre el artículo, se vuelve a la lista y una fecha abre la ficha del día |
+| 0065 | CA2 | Explica los cuatro entrenamientos, semanas A y B, VAM y regla del club. | Cumple | Artículo cargado y leído en el navegador |
+| 0065 | CA3 | Las fechas coinciden con el calendario. | Cumple | Cada fecha enseña el título de ese día del calendario; salen de `diasQueEncajan()` |
+| 0065 | CA4 | Artículos sin tocar código, validados y revisados. | Cumple | Cuatro artículos mal formados rechazados, sin artículos vale y `coherencia` detecta un objetivo antiguo dentro de uno |
+| 0065 | CA5 | Escritorio y móvil sin errores y comprobaciones en OK. | Cumple | 375 px en oscuro sin scroll horizontal; menú revisado a 1099 y 1100 px; los únicos 404 son rutas del programa en el servidor estático; comprobaciones en OK |
+| 0065 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |

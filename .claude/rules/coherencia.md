@@ -11,11 +11,13 @@ Se aplica siempre (spec 0063). Después de cambiar el **plan, las carreras, el o
 - Al **quitar una carrera**, añade su nombre a `textos.objetivo.retiradas` para que se avise si algún texto la sigue nombrando.
 - Al cambiar la fecha de la tirada que decide el objetivo, cambia `textos.objetivo.revision`.
 
+- **Artículos:** `textos.articulos`. Las fechas van en bloques «fechas», que las sacan del calendario; no las escribas a mano en el texto. Si cambia cómo se entrena (series, ritmos, reparto), revisa los artículos.
+
 ## Al terminar cualquier cambio
 
 1. Pasa `comprobar.py coherencia`. En un cambio de varios pasos, al final.
 2. Regenera con `build_dashboard.py` (**sin sincronizar Garmin**). La generación también la pasa y la enseña.
-3. Revisa en el navegador las pestañas a las que afecte: **Hoy, Resumen, Agenda, Forma, Actividad, Plan, Nutrición, Notas y Peso**. La comprobación no ve todo: lee los textos.
+3. Revisa en el navegador las pestañas a las que afecte: **Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas y Peso**. La comprobación no ve todo: lee los textos.
 4. Si has tocado código, el programa del dashboard del usuario hay que reiniciarlo (enseña un aviso). Comprueba que lo que se ve es lo nuevo.
 
 **No des el cambio por terminado si hay contradicciones.** Si no puedes resolver una, dilo.

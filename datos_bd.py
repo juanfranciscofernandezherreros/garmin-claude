@@ -4,6 +4,12 @@ Pesajes a mano (mandan sobre los de Garmin del mismo día):
   python datos_bd.py pesos                    lista los apuntados a mano
   python datos_bd.py peso AAAA-MM-DD KG       apunta o corrige uno
   python datos_bd.py quitar-peso AAAA-MM-DD   lo borra
+Báscula (composición corporal, spec 0060; el peso se apunta también como pesaje a mano):
+  python datos_bd.py basculas                              lista las mediciones
+  python datos_bd.py bascula AAAA-MM-DD campo=valor ...    apunta o corrige una (los campos que no se dan se conservan)
+  python datos_bd.py quitar-bascula AAAA-MM-DD             la borra (el pesaje a mano se conserva)
+  Campos: peso (kg), puntuacion, grasa (%), grasa_perder (kg), agua (%), visceral, osea (kg),
+          musculo (kg), proteina (%), basal (kcal), edad. Coma o punto decimal.
   python datos_bd.py usuario                  dice de quién son los datos y sus roles
 Todo se lee y se escribe solo para el usuario activo (spec 0057, plan_bd.usuario_actual).
 La conexión es la de plan_bd.py (SUPABASE_DB_URL). No hay copia local: sin conexión no hay datos.
@@ -22,6 +28,11 @@ DIARIOS = ("stats", "sleep", "hrv", "heart_rate", "stress", "body_battery",
            "spo2", "respiration", "steps", "training_readiness")
 METRICAS = ("lactato", "vo2max", "predicciones", "perfil", "dispositivos", "composicion",
             "material", "estado_entrenamiento", "equilibrio_carga")
+
+# Campos de la báscula (spec 0060): (mínimo, máximo, decimales). Los mismos límites que la tabla.
+BASCULA = {"peso": (30, 250, 2), "puntuacion": (0, 100, 0), "grasa": (2, 70, 1), "grasa_perder": (-50, 100, 1),
+           "agua": (20, 80, 1), "visceral": (1, 60, 0), "osea": (0.5, 10, 2), "musculo": (10, 150, 2),
+           "proteina": (5, 40, 1), "basal": (500, 5000, 0), "edad": (10, 120, 0)}
 
 
 def _j(valor):
@@ -138,6 +149,32 @@ class BD:
     def pesos_manuales(self):
         return self.run("SELECT fecha, kg FROM garmin.pesos WHERE user_id = :u AND origen = 'manual' ORDER BY fecha", u=self.usuario)
 
+    def poner_bascula(self, fecha, valores):
+        """Apunta o completa la medición de ese día; los campos que no se pasan se conservan.
+        El peso, si viene, queda también como pesaje a mano (en una sola transacción)."""
+        cols = list(valores)
+        self.run("BEGIN")
+        try:
+            self.con.run(f"INSERT INTO garmin.bascula (user_id, fecha, {', '.join(cols)}) "
+                         f"VALUES (:u, CAST(:f AS DATE), {', '.join(':' + c for c in cols)}) "
+                         f"ON CONFLICT (user_id, fecha) DO UPDATE SET {', '.join(f'{c} = EXCLUDED.{c}' for c in cols)}, actualizado = now()",
+                         u=self.usuario, f=fecha, **valores)
+            if "peso" in valores:
+                self.con.run("INSERT INTO garmin.pesos (user_id, fecha, origen, kg) VALUES (:u, CAST(:f AS DATE), 'manual', :kg) "
+                             "ON CONFLICT (user_id, fecha, origen) DO UPDATE SET kg = EXCLUDED.kg, actualizado = now()",
+                             u=self.usuario, f=fecha, kg=round(valores["peso"], 1))
+            self.con.run("COMMIT")
+        except Exception:
+            self.con.run("ROLLBACK")
+            raise
+
+    def quitar_bascula(self, fecha):
+        return bool(self.run("DELETE FROM garmin.bascula WHERE user_id = :u AND fecha = CAST(:f AS DATE) RETURNING 1",
+                             u=self.usuario, f=fecha))
+
+    def basculas(self):
+        return self.run(f"SELECT fecha, {', '.join(BASCULA)} FROM garmin.bascula WHERE user_id = :u ORDER BY fecha", u=self.usuario)
+
     def registrar_carga(self, filas, segundos):
         self.run("INSERT INTO garmin.cargas (user_id, filas, segundos) VALUES (:u, CAST(:f AS JSONB), :s)",
                  u=self.usuario, f=_j(filas), s=round(segundos, 2))
@@ -173,6 +210,31 @@ def pesos_de(composicion):
             for x in (composicion or {}).get("dateWeightList") or [] if x.get("weight")}
 
 
+def _numero(v):
+    return None if v is None else float(v)
+
+
+def valores_bascula(pares):
+    """{campo: número} de una lista «campo=valor»; ErrorBD si un campo no existe o se sale de rango."""
+    valores = {}
+    for par in pares:
+        campo, _, texto = par.partition("=")
+        campo = campo.strip().lower()
+        if campo not in BASCULA:
+            raise ErrorBD(f"campo desconocido «{campo}». Campos: {', '.join(BASCULA)}")
+        minimo, maximo, decimales = BASCULA[campo]
+        try:
+            numero = round(float(texto.strip().replace(",", ".")), decimales)
+        except ValueError:
+            raise ErrorBD(f"«{campo}» necesita un número") from None
+        if not minimo <= numero <= maximo:
+            raise ErrorBD(f"«{campo}» fuera de rango ({minimo} a {maximo}): no se ha guardado nada")
+        valores[campo] = int(numero) if decimales == 0 else numero
+    if not valores:
+        raise ErrorBD("usa: bascula AAAA-MM-DD campo=valor ... (por ejemplo, bascula 2026-01-15 peso=70,5 grasa=20)")
+    return valores
+
+
 def leer_todo():
     """Todo lo que necesita el generador, pidiendo cada tabla de una vez."""
     con = conectar()
@@ -188,6 +250,9 @@ def leer_todo():
         pesos = {"garmin": {}, "manual": {}}
         for fecha, origen, kg in con.run("SELECT fecha, origen, kg FROM garmin.pesos WHERE user_id = :u ORDER BY fecha", u=usuario):
             pesos[origen][fecha.isoformat()] = float(kg)
+        bascula = [{"fecha": f.isoformat(), **{c: _numero(v) for c, v in zip(BASCULA, resto)}}
+                   for f, *resto in con.run(f"SELECT fecha, {', '.join(BASCULA)} FROM garmin.bascula WHERE user_id = :u "
+                                            "ORDER BY fecha", u=usuario)]
         sync = con.run("SELECT max(fecha) FROM garmin.cargas WHERE user_id = :u", u=usuario)[0][0]
         con.run("COMMIT")
     except ErrorBD:
@@ -197,7 +262,8 @@ def leer_todo():
     finally:
         con.close()
     return {"actividades": [d for d, _ in filas], "detalles": {d["activityId"]: det for d, det in filas if det is not None},
-            "diario": diario, "metricas": metricas, "pesos": pesos, "sync": sync}
+            "diario": diario, "metricas": metricas, "pesos": pesos,
+            "bascula": bascula, "sync": sync}
 
 
 def main(args):
@@ -207,6 +273,27 @@ def main(args):
         for fecha, kg in filas:
             print(fecha, kg)
         print(f"{len(filas)} pesajes a mano")
+    elif args == ["basculas"]:
+        with BD() as bd:
+            filas = bd.basculas()
+        for fecha, *resto in filas:
+            print(fecha, " ".join(f"{c}={str(v).replace('.', ',')}" for c, v in zip(BASCULA, resto) if v is not None))
+        print(f"{len(filas)} mediciones de la báscula")
+    elif args[:1] == ["bascula"] and len(args) >= 3:
+        try:
+            fecha = date.fromisoformat(args[1]).isoformat()
+        except ValueError:
+            raise ErrorBD("la fecha va como AAAA-MM-DD") from None
+        if fecha > date.today().isoformat():
+            raise ErrorBD("fecha futura: no se ha guardado")
+        valores = valores_bascula(args[2:])
+        with BD() as bd:
+            bd.poner_bascula(fecha, valores)
+        print(f"Guardada la medición del {fecha} ({len(valores)} campos)")
+    elif args[:1] == ["quitar-bascula"] and len(args) == 2:
+        with BD() as bd:
+            borrado = bd.quitar_bascula(args[1])
+        print("Borrada" if borrado else "No había ninguna medición ese día")
     elif args == ["usuario"]:
         with BD() as bd:
             filas = bd.run("SELECT u.username, r.name FROM garmin.users u LEFT JOIN garmin.users_roles ur ON ur.user_id = u.id "

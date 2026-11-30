@@ -190,13 +190,13 @@ body.con-sincro footer{padding-bottom:96px}
 </style></head><body>
 <header class="topbar"><div class="wrap">
  <div class="hd"><div class="brand"><div class="logo">🏃</div><div><h1>Mis entrenamientos</h1><small>Media de Madrid · 4 abr 2027 · actualizado __BUILT__</small></div></div>
-  <div class="tabs" id="tabs" role="navigation" aria-label="Secciones"><button data-t="hoy" class="on" aria-current="page">Hoy</button><button data-t="rs">Resumen</button><button data-t="ag">Agenda</button><button data-t="rd">Forma</button><button data-t="ls">Actividad</button><button data-t="pl">Plan</button><button data-t="nu">Nutrición</button><button data-t="no">Notas</button></div>
+  <div class="tabs" id="tabs" role="navigation" aria-label="Secciones"><button data-t="hoy" class="on" aria-current="page">Hoy</button><button data-t="rs">Resumen</button><button data-t="ag">Agenda</button><button data-t="rd">Forma</button><button data-t="ls">Actividad</button><button data-t="pl">Plan</button><button data-t="nu">Nutrición</button><button data-t="no">Notas</button><button data-t="ps">Peso</button></div>
   <button class="icon-btn" id="theme" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
   <button id="navtg" type="button" aria-controls="tabs" aria-expanded="false" aria-label="Abrir el menú"><svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="sub"><div class="seg" id="rng"><button data-r="30">30 días</button><button data-r="90">90 días</button><button data-r="0" class="on">Todo</button></div>
  <div class="chips" id="chips"></div></div>
 </div></header>
-<div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="nu" hidden></div><div id="no" hidden></div></div>
+<div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="nu" hidden></div><div id="no" hidden></div><div id="ps" hidden></div></div>
 <footer>Datos de Garmin Connect · __NACT__ actividades · leídos de Supabase el __BUILT__<span id="recarga" hidden> · <a href="?fresco=1" style="color:var(--ac)">Volver a leer</a></span></footer>
 <button type="button" id="sincro" hidden title="Sincronizar con Garmin" aria-label="Sincronizar con Garmin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button><div id="sincmsg" role="status" title="Pulsa para cerrar"></div>
 <div id="dr" role="dialog" aria-modal="true"><div id="drc"></div></div><div id="tip"></div>
@@ -651,6 +651,33 @@ function renderNu(){
  if(s.length>=2)line($('#wg'),s.map(x=>+new Date(x.fecha+'T00:00')),[{y:s.map(x=>x.kg),color:'#0ea5e9',fmt:v=>fN(v,1)+' kg',label:'Peso'},{y:s.map(()=>70),color:'#22c55e',fmt:v=>fN(v,1)+' kg',label:'Objetivo'}],{xfmt:v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'})});
  else $('#wg').innerHTML=`<div class="empty">${V.sinPeso}</div>`}
 
+/* ---------- PESO (spec 0060): mediciones de la báscula. Cálculos en ui/peso.js; aquí solo se pinta ---------- */
+/*__PESO_JS__*/
+function renderPs(){
+ const B=basculaDatos(iso(new Date()));
+ const fl=d=>new Date(d+'T00:00').toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+ const fc=d=>new Date(d+'T00:00').toLocaleDateString('es',{day:'numeric',month:'short'});
+ const val=(v,dec)=>v==null?'–':fN(v,dec);
+ const rev=`<div class="sm">Revisión de los lunes · próxima: ${fl(B.proxima)}</div>`;
+ if(B.vacio){$('#ps').innerHTML=`<div class="grid"><div class="card c12"><h2>Última medición</h2>${rev}<div class="empty">${B.aviso}</div></div></div>`;return}
+ const col=e=>e==='ok'?'var(--ok)':e==='bad'?'var(--bad)':'var(--mut)';
+ const dif=c=>c.desde==null?'<span class="sm">primera medición</span>':!c.dif?`<span class="sm">= desde el ${fc(c.desde)}</span>`:
+  `<span style="color:${col(c.estado)};font-weight:600">${c.dif>0?'▲ +':'▼ −'}${fN(Math.abs(c.dif),c.dec)}${c.unidad?' '+c.unidad:''}</span> <span class="sm">desde el ${fc(c.desde)}</span>`;
+ let h=`<div class="grid"><div class="card c12" style="border-left:4px solid var(--ac)"><h2>Última medición</h2>`+
+  `<div><b>${fl(B.fecha)}</b> · báscula · ${B.mediciones} ${B.mediciones===1?'medición':'mediciones'}</div>${rev}</div>`+
+  B.campos.map(c=>`<div class="card kpi c3"><b>${val(c.valor,c.dec)}${c.unidad?` <small>${c.unidad}</small>`:''}</b><span>${c.nombre}</span><br><small>${dif(c)}</small></div>`).join('');
+ h+=`<div class="card c6"><h2>Evolución del peso</h2><div id="psg1"></div></div><div class="card c6"><h2>Grasa y agua</h2><div id="psg2"></div></div>`;
+ h+=`<div class="card c12"><h2>Historial de la báscula</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Fecha</th>${B.columnas.map(c=>`<th>${c.nombre}${c.unidad?` (${c.unidad})`:''}</th>`).join('')}</tr></thead><tbody>`+
+  B.historial.map(m=>`<tr><td>${fD(m.fecha+' 00:00')}</td>${B.columnas.map(c=>`<td>${val(m[c.clave],c.dec)}</td>`).join('')}</tr>`).join('')+`</tbody></table></div></div></div>`;
+ $('#ps').innerHTML=h;
+ const xf=v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'}),t=x=>+new Date(x.fecha+'T00:00');
+ const graf=(el,A,Bs,ua,ub,na,nb,ca,cb)=>{if(A.length<2){el.innerHTML=`<div class="empty">Con dos mediciones aparece la gráfica.</div>`;return}
+  const mapa=Object.fromEntries(Bs.map(x=>[x.fecha,x.y]));
+  line(el,A.map(t),[{y:A.map(x=>x.y),color:ca,fmt:v=>fN(v,1)+' '+ua,label:na},{y:A.map(x=>mapa[x.fecha]??null),color:cb,fmt:v=>fN(v,1)+' '+ub,label:nb}],{xfmt:xf,dots:true});
+  el.insertAdjacentHTML('beforeend',`<div class="sm" style="margin-top:4px"><span style="color:${ca}">●</span> ${na} · <span style="color:${cb}">●</span> ${nb} · cada línea con su escala</div>`)};
+ graf($('#psg1'),B.series.peso,B.series.musculo,'kg','kg','Peso','Músculo','#0ea5e9','#8b5cf6');
+ graf($('#psg2'),B.series.grasa,B.series.agua,'%','%','Grasa','Agua','#f97316','#14b8a6')}
+
 /* ---------- NOTAS (spec 0042): agenda de notas guardada en Supabase ---------- */
 /*__NOTAS_JS__*/
 const escN=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -711,7 +738,7 @@ function notasEnlazar(el){
 // Los filtros de periodo y tipo solo afectan a Entrenamientos
 // ir a una pestaña desde un enlace de la página
 function irA(t){st.tab=t;setTab();scrollTo({top:0,behavior:'instant'})}
-function setTab(){document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['hoy','rs','ag','rd','ls','pl','nu','no'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,nu:renderNu,no:renderNo})[st.tab]()}
+function setTab(){document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['hoy','rs','ag','rd','ls','pl','nu','no','ps'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,nu:renderNu,no:renderNo,ps:renderPs})[st.tab]()}
 function renderChips(){const TP=tiposPeriodo(st.range);  // ui/actividad.js (spec 0034)
  $('#chips').innerHTML=`<button class="chip ${st.type==='all'?'on':''}" data-t="all">Todos <em>${TP.total}</em></button>`+TP.tipos.map(([t,n])=>`<button class="chip ${st.type===t?'on':''}" data-t="${t}"><i style="background:${ti(t)[2]}"></i>${ti(t)[0]} <em>${n}</em></button>`).join('');
  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{st.type=b.dataset.t;renderChips();setTab()})}
@@ -775,6 +802,7 @@ def pagina(datos):
     html = html.replace("/*__FORMA_JS__*/", (UI / "forma.js").read_text(encoding="utf-8").rstrip("\n"), 1)
     html = html.replace("/*__RESUMEN_JS__*/", (UI / "resumen.js").read_text(encoding="utf-8").rstrip("\n"), 1)
     html = html.replace("/*__SALUD_JS__*/", (UI / "salud.js").read_text(encoding="utf-8").rstrip("\n"), 1)
+    html = html.replace("/*__PESO_JS__*/", (UI / "peso.js").read_text(encoding="utf-8").rstrip("\n"), 1)  # spec 0060
     html = html.replace("/*__PLAN_JS__*/", (UI / "plan.js").read_text(encoding="utf-8").rstrip("\n"), 1)
     _css = (UI / "mobile.css").read_text(encoding="utf-8")
     _js = (UI / "mobile.js").read_text(encoding="utf-8")

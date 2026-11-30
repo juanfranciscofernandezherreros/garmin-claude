@@ -342,6 +342,30 @@
    "funcion": "renderNo",
    "titulo": "Nueva nota",
    "estado": "pendiente"
+  },
+  {
+   "seccion": "ps",
+   "funcion": "renderPs",
+   "titulo": "Última medición",
+   "estado": "pendiente"
+  },
+  {
+   "seccion": "ps",
+   "funcion": "renderPs",
+   "titulo": "Evolución del peso",
+   "estado": "pendiente"
+  },
+  {
+   "seccion": "ps",
+   "funcion": "renderPs",
+   "titulo": "Grasa y agua",
+   "estado": "pendiente"
+  },
+  {
+   "seccion": "ps",
+   "funcion": "renderPs",
+   "titulo": "Historial de la báscula",
+   "estado": "pendiente"
   }
  ]
 }

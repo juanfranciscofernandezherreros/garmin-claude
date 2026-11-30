@@ -30,5 +30,9 @@
  "no": [
   "renderNo",
   "Agenda de notas: crear, editar y borrar en el ordenador, con `notas_local.py`."
+ ],
+ "ps": [
+  "renderPs",
+  "Mediciones de la báscula (spec 0060): última medición con la diferencia respecto a la anterior en cada valor, próxima revisión de los lunes, gráficas de peso y músculo y de grasa y agua, e historial."
  ]
 }

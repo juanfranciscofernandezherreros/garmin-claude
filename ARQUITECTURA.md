@@ -120,6 +120,8 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `datos_dashboard.py` | `construir()`: lee Supabase (`datos_bd.leer_todo()` y `plan_bd.leer()`), valida el plan, construye `rows`, `DET` y `PL`, llama a `coach.py` y devuelve `{D, X, PL, leido}`. Los errores se lanzan como `ErrorDatos`. |
 | `plan_bd.py` | **El plan de entrenamiento** en Supabase (spec 0040, ver §6): `leer()` (sin copia local: necesita conexión), `poner()` y `borrar()` (validan el plan entero antes de escribir) y la forma del plan (`SECCIONES`, `TEXTOS`). CLI: `ver`, `poner`, `borrar`. |
 | `db/esquema_supabase.sql` | Esquema `garmin` de Supabase para una instalación nueva: usuarios y roles, tablas de Garmin, `plan`, `plan_historial` y su disparador. RLS sin políticas. |
+| `db/0060_bascula.sql` | Migración de la spec 0060: tabla `bascula` con RLS y sin permisos para la clave pública. Idempotente; ya aplicada. |
+| `ui/peso.js` | Pestaña Peso (spec 0060): `basculaDatos()` (última medición, diferencia de cada valor con la anterior y si mejora o empeora según `CAMPOS_PESO`, series, historial) y `proximaRevision()` (el lunes siguiente a la última medición, nunca antes de hoy). Sin DOM. |
 | `db/0057_usuarios.sql`, `db/0057_deshacer.sql` | Migración de la spec 0057 (usuarios, roles y `user_id`) sobre una base anterior, y vuelta atrás (solo con un usuario). Se aplican una vez, dentro de una transacción. |
 | `coach.py` | Motor del **Resumen**: calcula veredicto, mensajes, KPI, volumen semanal y acciones. Devuelve solo datos ya redactados. |
 | `dashboard.html` | Resultado. Ignorado por git (`.gitignore`). |
@@ -141,7 +143,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 
 | Fichero | Descripción |
 |---|---|
-| `datos_bd.py` | **Los datos de Garmin** en Supabase (spec 0041): `BD` (escritura *upsert*; rehace la conexión si se cae), `leer_todo()` (una foto de todas las tablas para el generador) y los pesajes a mano (`peso`, `quitar-peso`, `pesos`). Driver `pg8000`, Python puro. |
+| `datos_bd.py` | **Los datos de Garmin** en Supabase (spec 0041): `BD` (escritura *upsert*; rehace la conexión si se cae), `leer_todo()` (una foto de todas las tablas para el generador) y los pesajes a mano (`peso`, `quitar-peso`, `pesos`) y de la báscula (`bascula AAAA-MM-DD campo=valor …`, `basculas`, `quitar-bascula`; spec 0060). `BASCULA` fija los campos y sus rangos (los mismos que la tabla); `poner_bascula()` copia el peso como pesaje a mano en la misma transacción. Driver `pg8000`, Python puro. |
 | `notas_local.py` | Programa del ordenador (specs 0042 y 0049): en `127.0.0.1:5182` sirve el dashboard **calculado en ese momento** (`/`), `api/datos` (los mismos datos en JSON) y `api/notas` (GET, POST, PATCH, DELETE) sobre `garmin.notas`. Guarda el último cálculo en memoria y solo lo repite si cambia la huella de las tablas (filas y última modificación) o el día; `?fresco=1` lo fuerza. Si Supabase no responde, devuelve una página de error. Comprueba `Host` y `Origin` y exige `X-Notas` en las API. Desde la spec 0050 sirve también `api/openapi.json` (con el servidor de la propia dirección) y `api/docs` (Swagger UI, `PAGINA_DOCS`), y sus dos ficheros desde `FICHEROS_DOCS`, siempre con rutas fijas. Desde la spec 0058, `POST api/sincronizar` (con `X-Notas`): `sincronizar()` ejecuta `SCRIPTS_SYNC` (`garmin_sync.py` y después `garmin_details.py`) con el mismo Python, sin ventana y **sin argumentos** (`_ejecutar()`), una sola vez a la vez (cerrojo `_sync`; la segunda recibe 409) y en `LIMITE_SYNC` (10 min; si se pasa, 504). Solo devuelve `{ok, resumen}` con la línea «Sync OK (…)» de recuentos; un fallo se traduce en `_motivo()` a un mensaje fijo (sin sesión o sesión caducada: ejecutar `garmin_login.py`; sin Supabase; Garmin no responde) y nunca se envía la salida de error. Al terminar vacía la huella para que la siguiente lectura sea fresca. `RUTAS` lista todo lo que atiende. |
 | `Abrir dashboard.bat` | Arranca `notas_local.py --abrir`. |
 | `docs/openapi.json` | Descripción OpenAPI 3.1 de la API local (spec 0050): rutas, cabecera `X-Notas`, esquemas `Nota`, `Datos`, `Sincronizacion` (spec 0058) y `Error`, y respuestas de error. Se escribe a mano; `comprobar.py docs` (`rutas_openapi()`) exige que coincida con `notas_local.RUTAS`. |
@@ -239,7 +241,7 @@ Flujo: `build_dashboard.py` → `exportar_app.js` → `datos.json` → `datos_re
 
 Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado en todas las tablas, sin políticas y sin permisos para la clave pública; el esquema no está expuesto en la API. Definición en `db/esquema_supabase.sql`.
 
-**De quién es cada dato (spec 0057).** `users` (`id`, `username`), `roles` (`id`, `name`: `ROLE_USER` y `ROLE_RUNNER`) y `users_roles` (qué roles tiene cada usuario). Las ocho tablas de abajo tienen `user_id`, obligatorio y sin valor por defecto, y las claves de `diario`, `pesos`, `metricas` y `plan` empiezan por él. Todavía no hay inicio de sesión: `usuario_actual()` de `plan_bd.py` dice quién es (`GARMIN_USUARIO` del entorno o de `.env`; si no está, el único usuario que haya; con varios, se para) y `plan_bd.py`, `datos_bd.py` y `notas_local.py` filtran todas sus lecturas y escrituras por él. Una escritura nueva en estas tablas tiene que llevar `user_id`. Los roles se guardan, pero **nada los comprueba**. `python datos_bd.py usuario` los muestra.
+**De quién es cada dato (spec 0057).** `users` (`id`, `username`), `roles` (`id`, `name`: `ROLE_USER` y `ROLE_RUNNER`) y `users_roles` (qué roles tiene cada usuario). Las ocho tablas de abajo (y `bascula`, spec 0060) tienen `user_id`, obligatorio y sin valor por defecto, y las claves de `diario`, `pesos`, `metricas` y `plan` empiezan por él. Todavía no hay inicio de sesión: `usuario_actual()` de `plan_bd.py` dice quién es (`GARMIN_USUARIO` del entorno o de `.env`; si no está, el único usuario que haya; con varios, se para) y `plan_bd.py`, `datos_bd.py` y `notas_local.py` filtran todas sus lecturas y escrituras por él. Una escritura nueva en estas tablas tiene que llevar `user_id`. Los roles se guardan, pero **nada los comprueba**. `python datos_bd.py usuario` los muestra.
 
 | Tabla | Una fila por | Contenido |
 |---|---|---|
@@ -247,6 +249,7 @@ Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en colum
 | `diario` | fecha y tipo | `stats` (pasos, calorías, estrés, Body Battery, FC en reposo), `sleep` (`dailySleepDTO`), `hrv` (`hrvSummary`) y `heart_rate`, `stress`, `body_battery`, `spo2`, `respiration`, `steps`, `training_readiness` (aún no se usan en el dashboard). |
 | `pesos` | fecha y origen | `garmin` o `manual`; el manual manda sobre Garmin el mismo día. |
 | `metricas` | nombre | `perfil` (peso en gramos, umbral de FC), `dispositivos`, `composicion`, `lactato` (`speed` en décimas de m/s, `heart_rate`, `power`), `vo2max`, `predicciones`, `material`, `estado_entrenamiento` y `equilibrio_carga` (spec 0055). |
+| `bascula` | fecha | Mediciones de la báscula, apuntadas a mano con `datos_bd.py bascula` (spec 0060): `peso` (kg), `puntuacion`, `grasa` (%), `grasa_perder` (kg), `agua` (%), `visceral`, `osea` (kg), `musculo` (kg), `proteina` (%), `basal` (kcal) y `edad`. Un campo sin medir queda nulo. |
 | `cargas` | sincronización | Cuántos registros se guardaron, cuánto tardó y cuándo (`fecha`). La última sale en Hoy (spec 0052); `huella()` de `notas_local.py` también la mira. |
 | `plan` y `plan_historial` | entrada del plan | Ver §6. |
 | `notas` | nota | Las de la pestaña Notas (spec 0042): `fecha` y `texto`. Las lee y escribe `notas_local.py`. |
@@ -298,6 +301,15 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 - **Traducciones:** un código que no esté en las tablas sale como «Sin traducción (código)». Solo `PRODUCTIVE`, `BALANCED` y `OPTIMAL` se han visto en respuestas reales; el resto de las tablas son los nombres habituales de Garmin, sin verificar. La tendencia de forma llega como número sin documentar y no se interpreta.
 - **Técnica de carrera:** `avgStrideLength` (cm), `avgGroundContactTime` (ms), `avgVerticalOscillation` (cm) y `avgVerticalRatio` (%) de cada actividad, en la ficha (`kpisActividad()`).
 - En la app nativa llegan en `forma` (`datos.json`, formato 13).
+
+---
+
+### Peso: báscula y revisión de los lunes (spec 0060)
+
+- **Datos:** el usuario dicta en el chat lo que marca la báscula; se apunta con `python datos_bd.py bascula AAAA-MM-DD peso=… grasa=… …` (coma o punto; los campos que no se dan se conservan) y se regenera. No hay nada programado.
+- **Pestaña Peso (`ps`, `renderPs`):** «Última medición» (fecha, número de mediciones y próxima revisión), una tarjeta por valor con ▲/▼ y la diferencia con la medición anterior que tenga ese valor, en `var(--ok)` si mejora y `var(--bad)` si empeora (metabolismo basal, neutro); «Evolución del peso» (peso y músculo) y «Grasa y agua», cada línea con su escala, desde dos mediciones; «Historial de la báscula», de la más nueva a la más antigua.
+- **Peso en el resto del dashboard:** el peso de la báscula se guarda también en `pesos` como pesaje a mano, así que Nutrición y Forma lo usan.
+- **App nativa:** sus cuatro tarjetas están `pendiente` en `android/paridad.json` (backlog 0060/B2).
 
 ---
 
@@ -364,6 +376,7 @@ El script sigue este orden:
 | `PL.vo2` | `fecha` · `valor` (spec 0015) |
 | `PL.pred` | `fecha` · `t5k` · `t10k` · `media` · `maraton`, en segundos (spec 0015) |
 | `PL.weight.series` | `fecha` · `kg` (spec 0015), de la tabla `pesos`. |
+| `PL.bascula` | `fecha` · `peso` · `puntuacion` · `grasa` · `grasa_perder` · `agua` · `visceral` · `osea` · `musculo` · `proteina` · `basal` · `edad` (spec 0060), de la tabla `bascula`, de la más antigua a la más nueva; `null` si no se midió. No va a la app nativa ni al reloj. |
 
 **Ya no quedan listas por posición** en `PL` (specs 0007, 0014 y 0015). Un dato nuevo se añade como objeto con nombre.
 
@@ -521,6 +534,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 | `ls` | Actividad | `renderLs` | Lista filtrable por tipo y rango, de 20 en 20 con «Ver 20 más» (`st.lsn`, vuelve a 20 al buscar, ordenar o cambiar periodo, tipo o pestaña; spec 0029). Abre `openAct`. |
 | `pl` | Plan | `renderPl` | Calendario (`renderCal`), semanas y cumplimiento (`compliance`). |
 | `nu` | Nutrición | `renderNu` | Calendario de comidas (`pintarCalNu`), calorías y carbohidratos por tipo de día (`nutDay`), menús y reglas. |
+| `ps` | Peso | `renderPs` | Báscula (spec 0060): última medición con diferencias, próxima revisión de los lunes, gráficas e historial. |
 
 `setTab()` oculta las demás, muestra la elegida y llama a su render.
 

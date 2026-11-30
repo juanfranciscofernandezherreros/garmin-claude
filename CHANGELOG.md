@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-11-30 — Ciclos de carrera 2 a 10 hasta la media maratón (sin spec)
+- **Qué:** del 14/12 al 04/04 el plan pasa a los ciclos que dio el usuario, con sus días, sesiones y tiempos. Cambios acordados para los choques: la 12K del 19/12 hace de tirada larga (antes activación corta y después descanso) y el test VAM del 23/12 sustituye a las cuestas, con el rodaje del día anterior recortado. El ciclo 1 se queda recortado. Semanas 4 a 19 recalculadas y detalle de calidad actualizado.
+- **Por qué:** es el plan de carrera del usuario; pidió que se decidiera cómo resolver los choques.
+- **Ficheros:** ninguno del código; plan de Supabase (`dias`, `semanas`, `detalle`) con `plan_bd.py`.
+- **Verificación:** ensayo previo sin huecos entre fechas; `plan_bd.py` validó cada escritura; generación con plan, dashboard, navegador y servidor en OK.
+- **Commit:** este (sin spec).
+
 ## 2026-11-30 — Ciclo 1 de carrera (30/11–13/12) con los kilómetros recortados (sin spec)
 - **Qué:** las sesiones del 30/11 al 13/12 pasan al ciclo de 14 días que dio el usuario, con sus mismos días y tipos de sesión y tiempos recortados: unos 23 km la primera semana y 20 km la de Alcobendas. Semanas y detalle de las semanas 2 y 3 actualizados.
 - **Por qué:** el ciclo original subía demasiado el volumen respecto a las semanas anteriores y el usuario pidió adaptarlo sin subir kilómetros.

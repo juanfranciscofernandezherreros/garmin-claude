@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-01 — Rodajes hasta la media con cuestas, club los miércoles y gym por confirmar (sin spec)
+- **Qué:** en `dias`, del 4/1 al 3/4: lunes de rodaje con cuestas cortas o subidas largas a esfuerzo de media; miércoles reservados al club como «Club: sesión por desbloquear» (en lila); sábados de tirada larga, algunas empezando en subida (la clave del 13/03, con 5 km) o acabando a ritmo de media; martes yoga, jueves Pilates, viernes «Gym: por confirmar» y domingo descanso. Semanas 7 a 19 con km, tirada, sesión clave y calidad recalculados. `textos.semana_tipo`, `textos.bloques`, las tarjetas de Plan (`claves`: fuera los ciclos A/B, nueva «Cuestas») y el artículo de los entrenamientos clave (cuestas y club en lugar de umbral y VO2máx).
+- **Por qué:** la Media de Madrid empieza con unos 5 km de subida y el plan no tenía cuestas; los miércoles los publica el club cada mes y los días de gym aún no se saben.
+- **Ficheros:** plan en Supabase (`dias`, `semanas` 7 a 19, `textos.semana_tipo`, `textos.bloques`, `textos.claves`, `textos.articulos`), `CHANGELOG.md`.
+- **Verificación:** `plan` y `coherencia` OK; dashboard regenerado sin sincronizar con `dashboard`, `navegador` y `servidor` OK; en el navegador, Plan con la semana tipo nueva y Artículos con las fechas de cuestas, sin errores en consola.
+- **Commit:** pendiente (sin spec).
+
 ## 2026-12-01 — Todo pensado para la Media Maratón de Madrid, en CLAUDE.md (sin spec)
 - **Qué:** sección «Objetivo de la temporada» en `CLAUDE.md`: cada sesión, análisis y propuesta se valora por lo que aporta a la Media Maratón de Madrid del 4/4/2027; las carreras intermedias son preparación. El objetivo de tiempo se sigue leyendo de `textos.objetivo`, sin copiarlo.
 - **Por qué:** lo pide el usuario en el chat.

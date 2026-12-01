@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-01 — Sesiones de pista de diciembre en el reloj (sin spec)
+- **Qué:** con confirmación del usuario, se subieron a Garmin, se programaron y se enviaron al reloj cinco sesiones de pista: 2/12 series mixtas (1500, 2×1000, 3×500, 4×400), 9/12 3×(1000+500+200), 16/12 6×1000, 23/12 test VAM y 30/12 8×500. Calentamiento, técnica de carrera y enfriamiento terminan al pulsar LAP; las series llevan ritmo objetivo (±5 s/km; el 200, ±10) y el tiempo de cada repetición en la descripción; el test VAM es un paso abierto sin ritmo, con el protocolo pendiente.
+- **Por qué:** entrenamientos del club dictados en el chat; los ritmos salen de las últimas sesiones de pista (no de la predicción de Garmin) y el usuario los aprobó.
+- **Ficheros:** `scripts/entrenamientos/create_pista_diciembre.py`, `scripts/entrenamientos/huellas.json`, `scripts/entrenamientos/README.md`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`.
+- **Verificación:** `comprobar.py entrenamientos` OK (huella guardada); antes de subir, sin entrenamientos programados en diciembre; después, los cinco leídos de Garmin con sus pasos, ritmos y fechas, y enviados al Forerunner 255.
+- **Commit:** este (sin spec).
+
 ## 2026-11-30 — Reglas de revisión de pestañas y de «pásalo» (spec 0071)
 - **Qué:** regla `revision-pestanas.md` («revisa todas las pestañas»: las 10, cruces fijos, contradicciones importantes y menores, sin cambiar nada) y regla `pasar-a-main.md` («pásalo»: ficheros uno a uno, PR mezclada en main, carpeta principal al día, regenerar y reiniciar el dashboard).
 - **Por qué:** el usuario quiere que las dos cosas salgan siempre igual, en cualquier sesión.

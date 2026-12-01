@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-01 — Cuarto día de carrera: trote después del gym del viernes (sin spec)
+- **Qué:** los viernes del 4/12 al 26/3 pasan a gym/DIF con trote suave después (4 km; 3 en descarga, afinado y antes de carreras o de la tirada clave). Km de las semanas 2 a 18 recalculados (pico de 37). `textos.semana_tipo`, la tarjeta «Semana tipo» de Plan y la tabla «Cómo se reparten» del artículo de entrenamientos dicen que se corre 4 días. El miércoles sigue siendo del club.
+- **Por qué:** el usuario puede correr 4 días y suele trotar después de DIF.
+- **Ficheros:** plan en Supabase (`dias` de los viernes, `semanas` 2 a 18, `textos.semana_tipo`, `textos.claves`, `textos.articulos`), `CHANGELOG.md`.
+- **Verificación:** `plan` y `coherencia` OK; dashboard regenerado sin sincronizar con `dashboard`, `navegador` y `servidor` OK; en el navegador, Plan con la semana tipo de 4 días y sin errores en consola.
+- **Commit:** pendiente (sin spec).
+
 ## 2026-12-01 — Rodajes hasta la media con cuestas, club los miércoles y gym por confirmar (sin spec)
 - **Qué:** en `dias`, del 4/1 al 3/4: lunes de rodaje con cuestas cortas o subidas largas a esfuerzo de media; miércoles reservados al club como «Club: sesión por desbloquear» (en lila); sábados de tirada larga, algunas empezando en subida (la clave del 13/03, con 5 km) o acabando a ritmo de media; martes yoga, jueves Pilates, viernes «Gym: por confirmar» y domingo descanso. Semanas 7 a 19 con km, tirada, sesión clave y calidad recalculados. `textos.semana_tipo`, `textos.bloques`, las tarjetas de Plan (`claves`: fuera los ciclos A/B, nueva «Cuestas») y el artículo de los entrenamientos clave (cuestas y club en lugar de umbral y VO2máx).
 - **Por qué:** la Media de Madrid empieza con unos 5 km de subida y el plan no tenía cuestas; los miércoles los publica el club cada mes y los días de gym aún no se saben.

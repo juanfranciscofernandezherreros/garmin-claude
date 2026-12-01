@@ -31,7 +31,7 @@
  },
  "CLAUDE.md": {
   "grupo": "Claude",
-  "que": "Instrucciones para Claude: idioma, tabla de reglas, rutina manual, ficheros clave y lo que no tocar.",
+  "que": "Instrucciones para Claude: objetivo de la temporada (la Media Maratón de Madrid), idioma, tabla de reglas, rutina manual, ficheros clave y lo que no tocar.",
   "cuando": "Lo lee Claude en cada sesión"
  },
  "README.md": {

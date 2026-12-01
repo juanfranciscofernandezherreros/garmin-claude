@@ -27,6 +27,15 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 - Responde **siempre en español**, también en los resúmenes, los cierres y los textos de las tarjetas de sesión. Aunque las herramientas o el sistema estén en inglés.
 - Los nombres de ficheros, funciones y variables se mantienen como están en el código.
 
+## Objetivo de la temporada
+
+Todo el entrenamiento va pensado para la **Media Maratón de Madrid del 4 de abril de 2027**. El objetivo de tiempo y su ritmo salen de `textos.objetivo` del plan (`plan_bd.resolver()`); no los copies aquí ni en el código.
+
+- Cada sesión, análisis, propuesta o cambio de plan se valora por lo que aporta a la media: ritmo de media, umbral, tiradas largas y volumen.
+- Las series y las carreras intermedias (10K, 12K, 16K) son preparación para la media, no objetivos propios. No propongas trabajo pensado solo para mejorar un 10K.
+- Al explicar una sesión, di qué aporta a la media. Si no aporta, dilo también.
+- Los cambios del plan siguen igual: se proponen y los aprueba el usuario (`plan.md`).
+
 ## Entorno
 
 - Sistema: Windows 11, PowerShell y Git Bash.

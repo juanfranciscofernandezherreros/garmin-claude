@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-01 — Todo pensado para la Media Maratón de Madrid, en CLAUDE.md (sin spec)
+- **Qué:** sección «Objetivo de la temporada» en `CLAUDE.md`: cada sesión, análisis y propuesta se valora por lo que aporta a la Media Maratón de Madrid del 4/4/2027; las carreras intermedias son preparación. El objetivo de tiempo se sigue leyendo de `textos.objetivo`, sin copiarlo.
+- **Por qué:** lo pide el usuario en el chat.
+- **Ficheros:** `CLAUDE.md`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`, `CHANGELOG.md`.
+- **Verificación:** `docs/generar.py` y `comprobar.py specs` OK.
+- **Commit:** pendiente (sin spec).
+
 ## 2026-12-01 — Pista de diciembre sin paso de técnica (sin spec)
 - **Qué:** las cinco sesiones de pista quedan con calentamiento hasta LAP, las series y enfriamiento hasta LAP; la técnica de carrera va dentro del calentamiento y deja de ser un paso propio. Se borran en Garmin las cinco antiguas y se suben, programan y envían al reloj las nuevas. En el plan, los miércoles de pista pierden el paso «Técnica de carrera».
 - **Por qué:** el usuario no quiere pulsar LAP dos veces antes de las series.

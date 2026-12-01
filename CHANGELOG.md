@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-01 — Semana del 14/12 como «Competición» (sin spec)
+- **Qué:** la fase de la semana 4 (14/12, la del 12K y la de más km de diciembre) pasa de «Recuperación» a «Competición».
+- **Por qué:** la etiqueta venía del plan antiguo y no cuadraba con la carga; además, con «Recuperación» el Resumen habría dicho esa semana que tocaba recuperar.
+- **Ficheros:** plan en Supabase (`semanas.4`), `CHANGELOG.md`.
+- **Verificación:** `plan` y `coherencia` OK; dashboard regenerado sin sincronizar con `dashboard`, `navegador` y `servidor` OK.
+- **Commit:** pendiente (sin spec).
+
 ## 2026-12-01 — Martes de DIF suave en vez de yoga (sin spec)
 - **Qué:** los martes del 8/12 al 30/3 pasan a DIF suave. En diciembre, con la clase elegida del calendario de DIF (8 y 22: GAP; 15 y 29: FULLBODY, con poco peso) y las que se evitan; desde enero, «DIF suave: clase por confirmar». Sin trote después (al día siguiente está el club) y yoga opcional en casa. `textos.semana_tipo`, las tarjetas «Semana tipo» y «Fuerza y DIF» de Plan y el campo de fuerza de las semanas, al día.
 - **Ajuste del mismo día:** el usuario elige TRIDIF (sala B) el 8/12 y no puede ir el 22 ni el 29, que pasan a descanso con estiramientos opcionales. El 15/12 se queda con FULLBODY. Después, el 22 (yoga y Pilates por la mañana) y el 29 (Pilates) quedan sin gym porque el usuario está en Granollers; el Pilates del jueves 24 y 31 pasa a esos martes y el 24 y el 31 quedan de descanso.

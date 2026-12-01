@@ -13,6 +13,27 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-01 — Pista de diciembre sin paso de técnica (sin spec)
+- **Qué:** las cinco sesiones de pista quedan con calentamiento hasta LAP, las series y enfriamiento hasta LAP; la técnica de carrera va dentro del calentamiento y deja de ser un paso propio. Se borran en Garmin las cinco antiguas y se suben, programan y envían al reloj las nuevas. En el plan, los miércoles de pista pierden el paso «Técnica de carrera».
+- **Por qué:** el usuario no quiere pulsar LAP dos veces antes de las series.
+- **Ficheros:** `scripts/entrenamientos/create_pista_diciembre.py`, `scripts/entrenamientos/huellas.json`, `scripts/entrenamientos/README.md`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`, plan en Supabase (`dias` de los miércoles 2, 9, 16, 23 y 30/12), `CHANGELOG.md`.
+- **Verificación:** pasos leídos de vuelta en Garmin (calentamiento LAP, series con su ritmo, enfriamiento LAP) y calendario de diciembre sin duplicados; `comprobar.py entrenamientos`, `plan` y `coherencia` OK; dashboard regenerado sin sincronizar.
+- **Commit:** pendiente (sin spec).
+
+## 2026-12-01 — Diciembre del plan igual que Villalba y que la pista cargada en Garmin (sin spec)
+- **Qué:** en `dias`, del 2 al 31/12: miércoles con las cinco sesiones de pista cargadas en Garmin (pasos y tiempos), lunes y sábados de Villalba, martes yoga, jueves Pilates, viernes fuerza suave y domingos de descanso; se conservan el 10K de Alcobendas (13/12) y la Carrera 12K (19/12). Semanas 2 a 6 con sus km, tirada larga y sesión clave recalculados.
+- **Por qué:** el usuario pidió que el dashboard tenga los cambios dictados en el chat y los entrenamientos ya puestos en Garmin.
+- **Ficheros:** plan en Supabase (`dias` de diciembre y `semanas` 2 a 6), `CHANGELOG.md`.
+- **Verificación:** `plan` y `coherencia` OK; dashboard regenerado sin sincronizar con `dashboard`, `navegador` y `servidor` OK; el servidor local sirve las sesiones nuevas.
+- **Commit:** pendiente (sin spec).
+
+## 2026-12-01 — X45 de movilidad del 30/11 y Strong de hoy en el plan (sin spec)
+- **Qué:** en `dias` del plan, el 30/11 pasa a «Rodaje 4 km Z2 + X45 movilidad» (la clase de movilidad que Garmin guardó como «Fuerza») y el 1/12 a «Strong (fuerza) al 70 % por la tarde», con consejos: piernas moderadas por la pista del miércoles, yoga opcional y core o movilidad el viernes en vez de otra Strong.
+- **Por qué:** sesiones contadas por el usuario en el chat.
+- **Ficheros:** plan en Supabase (`dias.2026-11-30` y `dias.2026-12-01`), `CHANGELOG.md`.
+- **Verificación:** `plan` y `coherencia` OK; dashboard regenerado sin sincronizar con `dashboard`, `navegador` y `servidor` OK y los textos nuevos en `dashboard.html`.
+- **Commit:** pendiente (sin spec).
+
 ## 2026-12-01 — Sesiones de pista de diciembre en el reloj (sin spec)
 - **Qué:** con confirmación del usuario, se subieron a Garmin, se programaron y se enviaron al reloj cinco sesiones de pista: 2/12 series mixtas (1500, 2×1000, 3×500, 4×400), 9/12 3×(1000+500+200), 16/12 6×1000, 23/12 test VAM y 30/12 8×500. Calentamiento, técnica de carrera y enfriamiento terminan al pulsar LAP; las series llevan ritmo objetivo (±5 s/km; el 200, ±10) y el tiempo de cada repetición en la descripción; el test VAM es un paso abierto sin ritmo, con el protocolo pendiente.
 - **Por qué:** entrenamientos del club dictados en el chat; los ritmos salen de las últimas sesiones de pista (no de la predicción de Garmin) y el usuario los aprobó.

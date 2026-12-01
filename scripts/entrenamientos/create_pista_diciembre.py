@@ -1,5 +1,5 @@
 """Crea en Garmin las cinco sesiones de pista de diciembre de 2026 (miércoles 2, 9, 16, 23 y 30).
-Calentamiento, técnica de carrera y enfriamiento terminan al pulsar LAP. Las series llevan ritmo objetivo
+Calentamiento (con la técnica de carrera dentro) y enfriamiento terminan al pulsar LAP. Las series llevan ritmo objetivo
 (±5 s/km; el 200, ±10) y el tiempo de cada repetición en su descripción. El 23 es el test VAM:
 paso abierto hasta LAP, sin ritmo, con el protocolo pendiente de confirmar."""
 from garmin_comun import proteger, conectar, rango, subir
@@ -8,8 +8,8 @@ from garminconnect.workout import (ExecutableStep, create_distance_interval_step
 
 LAP = {"conditionTypeId": 1, "conditionTypeKey": "lap.button", "displayOrder": 1, "displayable": True}
 SIN = {"workoutTargetTypeId": 1, "workoutTargetTypeKey": "no.target", "displayOrder": 1}
-TIPOS = {"calentamiento": (1, "warmup"), "enfriamiento": (2, "cooldown"), "serie": (3, "interval"), "otro": (7, "other")}
-CALENT, TECNICA, ENFRI = 900, 600, 600  # estimación para la duración total (los pasos acaban con LAP)
+TIPOS = {"calentamiento": (1, "warmup"), "enfriamiento": (2, "cooldown"), "serie": (3, "interval")}
+CALENT, ENFRI = 1500, 600  # estimación para la duración total (los pasos acaban con LAP)
 
 
 class Pasos:
@@ -43,10 +43,10 @@ class Pasos:
 
 
 def sesion(cuerpo):
-    """Calentamiento y técnica hasta LAP + cuerpo + enfriamiento hasta LAP."""
+    """Calentamiento hasta LAP + cuerpo + enfriamiento hasta LAP. La técnica va dentro del calentamiento:
+    el usuario no quiere un segundo LAP antes de las series."""
     p = Pasos()
-    pasos = [p.lap("calentamiento", "Calentamiento: pulsa LAP al terminar"),
-             p.lap("otro", "Técnica de carrera: pulsa LAP al terminar")]
+    pasos = [p.lap("calentamiento", "Calentamiento (con la técnica de carrera): pulsa LAP al terminar")]
     pasos += cuerpo(p)
     pasos.append(p.lap("enfriamiento", "Enfriamiento: pulsa LAP al terminar"))
     return pasos
@@ -77,7 +77,7 @@ def cortas(p):
     return [p.grupo(8, lambda: [p.serie(500, 5, 0, 5, "2:30 (2:28-2:33)"), p.rec(90)])]
 
 
-BASE = CALENT + TECNICA + ENFRI
+BASE = CALENT + ENFRI
 SESIONES = [
     ("Pista 2/12 Series mixtas", "2026-12-02", mixtas,
      BASE + 488 + 150 + 2 * (315 + 120) + 3 * (150 + 90) + 4 * (116 + 60) - 60),

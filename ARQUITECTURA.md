@@ -107,6 +107,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `create_club_5x1000_progresivo.py` | Pasos en bucle con ritmo que baja serie a serie. | 5x1000 de 6:00 a 5:20 /km (25/11). |
 | `create_zara_race.py` | Un paso por km con descripción y final abierto (`lap.button`). | Zara 10K km a km (22/11). |
 | `create_pista_diciembre.py` | Varias sesiones con calentamiento (la técnica va dentro, sin paso propio) y enfriamiento hasta pulsar LAP; series en grupos de repetición con ritmo ±5 s/km y el tiempo de cada repetición en la descripción; pasos numerados correlativos con la clase `Pasos`. | Pista de diciembre: 2, 9, 16, 23 (test VAM) y 30/12. |
+| `create_pista_9_12_suave.py` | Sustituye una sesión ya enviada (`ANTERIOR`) por su versión suave con los ritmos del plan (`ritmo(lento, rápido)`), con la misma clase `Pasos`, calentamiento y enfriamiento hasta LAP. Ejecutado el 3/12 para la pista del 9/12. |
 
 #### Material: `scripts/material/`
 

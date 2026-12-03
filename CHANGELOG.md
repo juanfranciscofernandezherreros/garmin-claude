@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-03 — Los jueves, día «Suave» de comida (spec 0074)
+- **Qué:** `nutDay()` pone «Suave» todos los jueves salvo que haya series, tirada larga o carrera (siguen «Duro»). Nutrición lo dice en los tipos de día. Cambian el 03/12, el 24/12 y el 31/12 (estos dos, sin déficit por Navidad) y el 26/11, ya pasado.
+- **Por qué:** los jueves son los días con menos movimiento del usuario.
+- **Ficheros:** `ui/plan.js`, `ui/nutricion.js`, `ARQUITECTURA.md`, `specs/0074-jueves-dieta-suave/`, `docs/criterios.md`, `docs/fuente/historial.json`, `docs/ingenieria-inversa.html`, `CHANGELOG.md`.
+- **Verificación:** `nutDay()` con Node para cada tipo de sesión; `datos.json` comparado con el de main (solo cambian esos jueves); `plan`, `coherencia`, `dashboard`, `navegador`, `servidor` y `android` OK.
+- **Commit:** pendiente (spec 0074).
+
 ## 2026-12-03 — Script `dashboard_al_dia.py` (spec 0073)
 - **Qué:** un comando, `.\.venv\Scripts\python.exe dashboard_al_dia.py`, hace los pasos del skill `dashboard-al-dia`: trae el código, sincroniza Garmin, regenera y comprueba, y abre o reinicia el dashboard. Opciones `--solo-regenerar`, `--sin-pull` y `--no-abrir`. El skill pasa a ejecutarlo. Cierra también la spec 0072 (CA3 comprobado en el dashboard).
 - **Por qué:** el usuario quiere los pasos del skill en un script que funcione sin Claude.

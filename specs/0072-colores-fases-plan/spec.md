@@ -1,6 +1,6 @@
 # 0072 — Color para las fases «Transición» y «Pico específico» (SDD)
 
-- **Estado:** aprobada
+- **Estado:** cerrada
 - **Fecha:** 2026-12-03
 - **Tipo:** corrección
 - **Afecta a:** `ui/plan.js` (constante `PH`, comprobación `coherencia()`); pestaña Plan y calendario de Agenda/Hoy que usan los colores de fase
@@ -27,10 +27,10 @@ Que cada fase del plan tenga color en el calendario y que la comprobación de co
 
 ## Criterios de aceptación
 
-- [ ] CA1 — `PH` tiene entrada para «Transición» y para «Pico específico», con colores que no repiten los de las fases existentes (`Específica` naranja, `Competición` rojo, `Descarga` gris).
-- [ ] CA2 — `comprobar.py coherencia` no da ningún error de color de fase.
-- [ ] CA3 — En la pestaña Plan, las semanas del 21/12, 28/12 y 08/03 se pintan con el color nuevo, en escritorio y en móvil (375 px) sin scroll horizontal, con consola sin errores.
-- [ ] CA-cierre — Backlog revisado: el estado de cada ítem de `backlog.md` es correcto y está su «Revisión al cierre». (Fijo en todas las specs.)
+- [x] CA1 — `PH` tiene entrada para «Transición» y para «Pico específico», con colores que no repiten los de las fases existentes (`Específica` naranja, `Competición` rojo, `Descarga` gris).
+- [x] CA2 — `comprobar.py coherencia` no da ningún error de color de fase.
+- [x] CA3 — En la pestaña Plan, las semanas del 21/12, 28/12 y 08/03 se pintan con el color nuevo, en escritorio y en móvil (375 px) sin scroll horizontal, con consola sin errores.
+- [x] CA-cierre — Backlog revisado: el estado de cada ítem de `backlog.md` es correcto y está su «Revisión al cierre». (Fijo en todas las specs.)
 
 ## Diseño
 
@@ -59,3 +59,4 @@ Alternativa descartada: renombrar las fases en el plan para que coincidan con `P
 
 - 2026-12-03 — creada como borrador a partir de la comprobación de coherencia de la generación del dashboard.
 - 2026-12-03 — aprobada por el usuario con los colores propuestos.
+- 2026-12-03 — pasada a main (PR #45); CA3 comprobado en el dashboard del usuario. Cerrada.

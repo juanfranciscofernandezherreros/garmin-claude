@@ -122,7 +122,7 @@ const macro=k=>(BLOQUES.find(b=>k>=b.desde&&k<=b.hasta)||{nombre:''}).nombre;
 // Cómo se nombra el momento de un día: la fase de su semana y, aparte, el bloque
 const subtituloFase=(k,w)=>[w&&w.fase?'fase '+w.fase:'',macro(k)?'bloque '+macro(k):''].filter(Boolean).join(' · ');
 const wkTag=w=>w.carrera?' · semana de carrera':'';
-const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf6','Base':'#22c55e','Descarga':'#94a3b8','Específica':'#f97316','Específico':'#f97316','Competición':'#ef4444','Carrera':'#ef4444'};
+const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf6','Base':'#22c55e','Descarga':'#94a3b8','Específica':'#f97316','Específico':'#f97316','Transición':'#eab308','Pico específico':'#ec4899','Competición':'#ef4444','Carrera':'#ef4444'};
 // Fases del plan para «Para qué es este plan»: [fechas, nombre, qué se hace]
 const FASES_PLAN=BLOQUES.map(b=>[diaMes(b.desde)+' – '+diaMes(b.hasta),b.nombre,b.texto]);
 // Objetivo del plan (HTML con <b>): el mismo texto en el dashboard y en la app nativa

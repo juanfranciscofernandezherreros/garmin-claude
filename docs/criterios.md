@@ -498,3 +498,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0071 | CA2 | `pasar-a-main.md` con los seis pasos, la condición de la sincronización y los límites. | Cumple | Lectura de la regla contra el alcance |
 | 0071 | CA3 | Reglas en CLAUDE.md, ARQUITECTURA, reglas.json y README; comprobaciones en OK. | Cumple | `comprobar.py reglas`, `specs` y `docs`: OK |
 | 0071 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |
+| 0072 | CA1 | `PH` tiene «Transición» y «Pico específico» con colores distintos de las demás fases. | Cumple | Lectura de `ui/plan.js` y `dashboard.html` generado |
+| 0072 | CA2 | `comprobar.py coherencia` sin errores de color de fase. | Cumple | `comprobar.py coherencia`: OK |
+| 0072 | CA3 | Pestaña Plan con las semanas nuevas en su color, escritorio y móvil sin scroll horizontal. | Parcial | El navegador de la sesión no puede abrir el HTML de este worktree; la vista se comprobará tras «pásalo» |
+| 0072 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente, con motivo |

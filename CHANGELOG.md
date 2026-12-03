@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-03 — Colores para las fases «Transición» y «Pico específico» (spec 0072)
+- **Qué:** `PH` de `ui/plan.js` tiene color para «Transición» (amarillo) y «Pico específico» (rosa). Así la comprobación de coherencia deja de dar tres errores de color de fase.
+- **Por qué:** las semanas del 21/12, 28/12 y 08/03 tenían fase sin color y la comprobación no daba el cambio por terminado.
+- **Ficheros:** `ui/plan.js`, `specs/0072-colores-fases-plan/`, `docs/criterios.md`, `docs/fuente/historial.json`, `CHANGELOG.md`.
+- **Verificación:** `comprobar.py coherencia` OK; `build_dashboard.py` regenerado sin sincronizar con `plan`, `dashboard`, `navegador` y `servidor` OK; `comprobar.py android` OK (sin cambios en la app nativa; sus 7 avisos son de antes). Pendiente: vista en la pestaña Plan del dashboard del usuario tras «pásalo».
+- **Commit:** pendiente (spec 0072).
+
 ## 2026-12-01 — Semana del 14/12 como «Competición» (sin spec)
 - **Qué:** la fase de la semana 4 (14/12, la del 12K y la de más km de diciembre) pasa de «Recuperación» a «Competición».
 - **Por qué:** la etiqueta venía del plan antiguo y no cuadraba con la carga; además, con «Recuperación» el Resumen habría dicho esa semana que tocaba recuperar.

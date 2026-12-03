@@ -109,7 +109,10 @@ const semanaConCarrera=w=>!!w&&PL.races.some(r=>r.fecha>=w.lunes&&r.fecha<=finSe
 function motivoSinDeficit(k,p){
  if(semanaConCarrera(PL.weeks.find(w=>w.n===p.w)))return 'semana de carrera';
  const x=(TX.sin_deficit||[]).find(s=>k>=s.desde&&k<=s.hasta);return x?x.motivo:''}
-function nutDay(k,p){if(!p)return null;const type=['q','l','r'].includes(p.t)?'hard':['hx','e','str','bk','gym','end'].includes(p.t)?'mid':'easy';
+// Los jueves son el día con menos movimiento del usuario: comida «Suave» salvo sesión dura (spec 0074). getDay(): 4 = jueves
+const DIA_SUAVE_NUT=4;
+function nutDay(k,p){if(!p)return null;let type=['q','l','r'].includes(p.t)?'hard':['hx','e','str','bk','gym','end'].includes(p.t)?'mid':'easy';
+ if(type!=='hard'&&new Date(k+'T12:00').getDay()===DIA_SUAVE_NUT)type='easy';
  const why=motivoSinDeficit(k,p);
  const n=NUT[type],add=why?300:0,r=a=>a[0]===a[1]?'~'+a[0]:a[0]+'–'+a[1];
  return {type,name:n[0],col:n[1],kcalN:(n[2][0]+n[2][1])/2+add,kcal:r(n[2].map(x=>x+add)),hc:r(n[3].map(x=>x+(add?75:0)))+' g',why}}

@@ -564,7 +564,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 | Función | Qué hace |
 |---|---|
 | `dayPlan()` | Calendario completo `{fecha: {t, label, km, w, st…}}`. |
-| `nutDay(k, p)` | Calorías y carbohidratos de un día según tipo y semana. |
+| `nutDay(k, p)` | Calorías y carbohidratos de un día según tipo y semana. El tipo sale de la sesión (`q`, `l`, `r`: Duro; `hx`, `e`, `str`, `bk`, `gym`, `end`: Medio; el resto, Suave), salvo los jueves (`DIA_SUAVE_NUT`), que son Suave si no hay sesión dura (spec 0074). |
 | `agVerdict(k, p, a, h, today, M)` | Etiqueta, color y resumen escrito de un día de la Agenda. |
 | `renderAg()` | Agrupa por semanas, calcula km de la semana y pinta las tarjetas. |
 | `compliance(today, A)` | Cumplimiento semanal del plan (✓ / ✗). |

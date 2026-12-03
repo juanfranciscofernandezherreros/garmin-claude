@@ -510,3 +510,8 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0073 | CA6 | Funciona lanzado desde cualquier carpeta. | Cumple | Pruebas lanzadas desde `C:\` y desde la carpeta del usuario |
 | 0073 | CA7 | Documentado en `python.md`, ARQUITECTURA, README y el skill. | Cumple | `comprobar.py reglas`, `specs` y `docs`: OK |
 | 0073 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente, con motivo |
+| 0074 | CA1 | Jueves sin sesión dura, Suave; con `q`, `l` o `r`, Duro; los demás días igual. | Cumple | `nutDay()` con Node: jueves `q`/`l`/`r` Duro, `e`/`gym`/`rest` Suave; miércoles `e` Medio |
+| 0074 | CA2 | 03/12 Suave; 24/12 y 31/12 Suave sin déficit. | Cumple | `datos.json` frente al de main: solo cambian 26/11, 03/12, 24/12 y 31/12 (de Medio a Suave; Navidad con +300 kcal) |
+| 0074 | CA3 | Nutrición dice que los jueves son Suave. | Cumple | Texto de `CUANDO_NUT` en `dashboard.html` generado |
+| 0074 | CA4 | Comprobaciones y navegador en OK. | Cumple | `plan`, `coherencia`, `dashboard`, `navegador`, `servidor` y `android`: OK |
+| 0074 | CA-cierre | Backlog revisado. | Cumple | Sin ítems |

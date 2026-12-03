@@ -4,6 +4,7 @@ paths:
   - "build_dashboard.py"
   - "datos_bd.py"
   - "datos_dashboard.py"
+  - "dashboard_al_dia.py"
   - "coach.py"
   - "comprobar.py"
   - "garmin_details.py"

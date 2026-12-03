@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-03 — Script `dashboard_al_dia.py` (spec 0073)
+- **Qué:** un comando, `.\.venv\Scripts\python.exe dashboard_al_dia.py`, hace los pasos del skill `dashboard-al-dia`: trae el código, sincroniza Garmin, regenera y comprueba, y abre o reinicia el dashboard. Opciones `--solo-regenerar`, `--sin-pull` y `--no-abrir`. El skill pasa a ejecutarlo. Cierra también la spec 0072 (CA3 comprobado en el dashboard).
+- **Por qué:** el usuario quiere los pasos del skill en un script que funcione sin Claude.
+- **Ficheros:** `dashboard_al_dia.py`, `.claude/skills/dashboard-al-dia/SKILL.md`, `.claude/rules/python.md`, `ARQUITECTURA.md`, `README.md`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0072-colores-fases-plan/`, `specs/0073-script-dashboard-al-dia/`, `CHANGELOG.md`.
+- **Verificación:** ejecución real con salida 0 y todo en OK; reinicio de `notas_local.py` probado; pull que no avanza y generación que falla probados en una copia temporal (salida 1, sin stash); `comprobar.py reglas`, `specs` y `docs` OK.
+- **Commit:** pendiente (spec 0073).
+
 ## 2026-12-03 — Colores para las fases «Transición» y «Pico específico» (spec 0072)
 - **Qué:** `PH` de `ui/plan.js` tiene color para «Transición» (amarillo) y «Pico específico» (rosa). Así la comprobación de coherencia deja de dar tres errores de color de fase.
 - **Por qué:** las semanas del 21/12, 28/12 y 08/03 tenían fase sin color y la comprobación no daba el cambio por terminado.

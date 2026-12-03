@@ -500,5 +500,13 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0071 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente |
 | 0072 | CA1 | `PH` tiene «Transición» y «Pico específico» con colores distintos de las demás fases. | Cumple | Lectura de `ui/plan.js` y `dashboard.html` generado |
 | 0072 | CA2 | `comprobar.py coherencia` sin errores de color de fase. | Cumple | `comprobar.py coherencia`: OK |
-| 0072 | CA3 | Pestaña Plan con las semanas nuevas en su color, escritorio y móvil sin scroll horizontal. | Parcial | El navegador de la sesión no puede abrir el HTML de este worktree; la vista se comprobará tras «pásalo» |
+| 0072 | CA3 | Pestaña Plan con las semanas nuevas en su color, escritorio y móvil sin scroll horizontal. | Cumple | `127.0.0.1:5182` tras pasarlo a main: colores nuevos pintados, consola sin errores y sin scroll horizontal; `navegador: OK` en escritorio y móvil |
 | 0072 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente, con motivo |
+| 0073 | CA1 | Un comando trae el código, sincroniza, genera y abre el dashboard; sale con 0. | Cumple | Ejecución real desde la carpeta principal: resumen «Todo en OK», salida 0 |
+| 0073 | CA2 | `--solo-regenerar` no sincroniza. | Cumple | Copia temporal: sin paso [2/4] |
+| 0073 | CA3 | Pull que no avanza: lo enseña, sin `stash`/`reset`/`checkout`, y sigue. | Cumple | Copia temporal sin rama de seguimiento y con un fichero cambiado: el cambio sigue, sin stash |
+| 0073 | CA4 | Generación que falla o comprobación no OK: lo enseña y sale con 1. | Cumple | Copia temporal con `build_dashboard.py` que falla: fallos en el resumen, salida 1, no abre |
+| 0073 | CA5 | Nunca `--borrar-eliminadas`; sin datos de salud ni `.env`. | Cumple | Lectura del código: los scripts se llaman sin argumentos y el resumen copia solo recuentos |
+| 0073 | CA6 | Funciona lanzado desde cualquier carpeta. | Cumple | Pruebas lanzadas desde `C:\` y desde la carpeta del usuario |
+| 0073 | CA7 | Documentado en `python.md`, ARQUITECTURA, README y el skill. | Cumple | `comprobar.py reglas`, `specs` y `docs`: OK |
+| 0073 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente, con motivo |

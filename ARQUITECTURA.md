@@ -141,6 +141,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 |---|---|
 | `run_sync.bat` | Levanta la base de datos y ejecuta sync, details, carga en la base de datos, dashboard, APK y app nativa sin ventana ni pausa. Ya no está programado; la salida va a `sync_output.log`. |
 | `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los cinco pasos con mensajes (sync, detalles, dashboard, APK y app nativa), abre el dashboard y se cierra a los 5 s. Si hay un error, se queda abierta. |
+| `dashboard_al_dia.py` | Los pasos del skill `dashboard-al-dia` en un solo comando (spec 0073), ver §9.4. No compila las apps. |
 
 ### 2.5 Base de datos (spec 0031)
 
@@ -201,7 +202,7 @@ Flujo: `build_dashboard.py` → `exportar_app.js` (Node) → `datos.json` → `g
 | `docs/criterios.md` | Registro vivo: el veredicto y la prueba de cada criterio de cada spec cerrada (spec 0024). Cada spec nueva añade los suyos al cerrar. |
 | `docs/ingenieria-inversa.html` | Este documento en versión visual (spec 0022): un único HTML sin recursos externos, con tema claro/oscuro, índice, cinco diagramas (ciclo diario, flujo de datos, plan, comprobaciones y SDD), mapa de todos los ficheros de git y la **auditoría del SDD** (cada spec cruzada con su changelog, commit, documentación y una prueba en el código). Se genera con `python docs/generar.py` (spec 0024): no se edita a mano. Al cerrar cada spec se regenera, y `comprobar.py specs` falla si no coincide con el código. |
 | `CLAUDE.md` | Reglas del proyecto para Claude: objetivo de la temporada (todo pensado para la Media Maratón de Madrid), idioma, privacidad, entorno, cómo cambiar el plan, documentación y lo que no tocar sin preguntar. |
-| `.claude/skills/dashboard-al-dia/` | El único skill (spec 0046): trae el código, sincroniza Garmin, regenera, comprueba y abre el dashboard. |
+| `.claude/skills/dashboard-al-dia/` | El único skill (spec 0046): trae el código, sincroniza Garmin, regenera, comprueba y abre el dashboard. Desde la spec 0073 lo hace ejecutando `dashboard_al_dia.py` y explicando su resumen. |
 | `.claude/rules/` | Reglas por tema del proyecto: `privacidad.md` y `sdd.md` (siempre), `python.md` (los `.py` de la raíz por nombre y `scripts/**/*.py`), `plan.md` (`plan_bd.py`, `build_dashboard.py`), `interfaz.md` (`ui/**`, `build_dashboard.py`), `resumen.md` (`coach.py`), `lanzadores.md` (los `.bat` y los `compilar.ps1` por nombre) `connectiq.md` (`connectiq/**`, spec 0059) `peso.md` (siempre, spec 0061: cómo se apunta el peso o la báscula con `datos_bd.py bascula`) `coherencia.md` (siempre, spec 0063: un solo sitio para cada dato y comprobación tras cada cambio) `revision-media.md` (siempre, spec 0066: cómo se revisa el objetivo de la media cuando se pide), `revision-pestanas.md` (siempre, spec 0071: «revisa todas las pestañas», con cruces fijos y sin cambiar nada) y `pasar-a-main.md` (siempre, spec 0071: «pásalo», del commit a la PR mezclada, la carpeta principal al día y el dashboard reiniciado). Ver spec 0001. |
 | `specs/` | Una carpeta por cambio (`NNNN-nombre/`) con `spec.md` (SDD), `backlog.md` (con el estado de cada ítem) y `tareas.md` (con el ítem de backlog que resuelve cada tarea). No hay backlog global. Plantilla en `specs/_plantilla/` y proceso en `specs/README.md`. |
 | `CHANGELOG.md` | Registro de todos los cambios, con spec, ficheros, verificación y commit. |
@@ -658,6 +659,17 @@ Los scripts escriben su propio registro en `sync.log` con `logging`. La salida d
 
 Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/5] a [5/5]), aviso claro si faltan las herramientas de Android (los pasos 4 y 5 nunca paran el lanzador), pausa si hay error y apertura del dashboard al final. Los `.bat` se guardan con saltos de línea CRLF.
 
+### 9.4 `dashboard_al_dia.py` (spec 0073)
+
+Los pasos del skill `dashboard-al-dia` en un comando: `.\.venv\Scripts\python.exe dashboard_al_dia.py`. Trabaja en la carpeta del propio script y ejecuta los demás con el mismo Python (`ejecutar()`), enseñando la salida en directo. No escribe log propio.
+
+1. `paso_codigo()`: `git status -sb` y `git pull --ff-only`. Si no avanza, enseña el error y los ficheros cambiados y sigue con el código que hay; nunca `stash`, `reset` ni `checkout`. Devuelve los ficheros que ha traído (`git diff --name-only`).
+2. `paso_garmin()`: `garmin_sync.py` y, si va bien, `garmin_details.py`, **sin argumentos** (nunca `--borrar-eliminadas`). Si faltan o caducan los tokens, dice que se ejecute `garmin_login.py`. Avisa si hay actividades que ya no están en Garmin y enseña las líneas `ERROR` del final de `sync.log`. Si falla, sigue con lo guardado.
+3. `paso_generar()`: `build_dashboard.py`. Exige salida 0, `COMPROBACIONES` (`dashboard.html generado`, `dashboard: OK`, `navegador: OK`), ninguna línea `nombre: …` que no sea OK, ningún `ERROR` y ningún aviso del entrenador. Si no, para con 1 y no abre nada.
+4. `paso_abrir()`: si nada escucha en `127.0.0.1:5182` lanza `Abrir dashboard.bat`; si escucha y el pull trajo `CODIGO_DASHBOARD` (`notas_local.py`, `datos_dashboard.py`, `build_dashboard.py`, `coach.py`, `ui/`), cierra `notas_local.py` (`cerrar_notas_local()`) y lo vuelve a abrir. Espera a que responda 200.
+
+Opciones: `--solo-regenerar` (sin el paso 2), `--sin-pull` (sin el 1) y `--no-abrir` (sin el 4). Termina con un resumen (código, recuentos de la sincronización, comprobaciones, avisos y fallos) y sale con 0 si todo está en OK y con 1 si algo ha fallado. No compila la APK ni las apps: eso sigue en `Actualizar dashboard.bat`.
+
 ---
 
 ## 10. Puntos frágiles y deuda técnica
@@ -693,7 +705,7 @@ Igual que `run_sync.bat`, pero con mensajes en pantalla ([1/5] a [5/5]), aviso c
 .\.venv\Scripts\python.exe serve.py 5180 .
 ```
 
-O, en la práctica, doble clic en **Actualizar dashboard.bat**.
+O, en la práctica, doble clic en **Actualizar dashboard.bat** (con las apps) o `.\.venv\Scripts\python.exe dashboard_al_dia.py` (sin las apps, spec 0073).
 
 ---
 

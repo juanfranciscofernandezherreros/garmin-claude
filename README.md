@@ -20,7 +20,7 @@ Funciona en escritorio y en móvil, con barra de navegación inferior y tema cla
 
 ## Cómo arrancarlo y tenerlo al día
 
-**Cada día, una sola cosa: doble clic en `Actualizar dashboard.bat`** (o pídeselo a Claude con `/dashboard-al-dia`, que además trae el código y no compila las apps). Necesitas internet. No hace falta Docker.
+**Cada día, una sola cosa: doble clic en `Actualizar dashboard.bat`** (o pídeselo a Claude con `/dashboard-al-dia`, que además trae el código y no compila las apps). Lo mismo que el skill, sin Claude: `.\.venv\Scripts\python.exe dashboard_al_dia.py` (`--solo-regenerar` para no sincronizar). Necesitas internet. No hace falta Docker.
 
 Hace esto, en orden:
 
@@ -145,6 +145,7 @@ El detalle de cada fallo queda en `sync.log`.
 | `apk/` | APK de Android (Cordova) con el mismo dashboard; `apk/compilar.ps1` la compila e instala. |
 | `run_sync.bat` | Ejecución completa sin interacción ni ventana. No está programado. |
 | `Actualizar dashboard.bat` | Ejecución completa con doble clic. |
+| `dashboard_al_dia.py` | Trae el código, sincroniza, regenera, comprueba y abre el dashboard en un comando (sin compilar las apps). |
 
 La documentación completa está en [ARQUITECTURA.md](ARQUITECTURA.md). Para una visión visual del proyecto (diagramas, mapa de ficheros, flujo de datos y auditoría del proceso SDD), abre con doble clic [docs/ingenieria-inversa.html](docs/ingenieria-inversa.html): un único HTML sin internet. Se regenera con `python docs/generar.py`.
 

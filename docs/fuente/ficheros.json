@@ -259,6 +259,11 @@
   "que": "Maneja Edge o Chrome sin ventana por su protocolo de depuración (WebSocket de Node, sin dependencias) y pulsa cada pestaña en tres vistas.",
   "cuando": "Lo lanza `comprobar.py navegador`"
  },
+ "dashboard_al_dia.py": {
+  "grupo": "Lanzador",
+  "que": "Los pasos del skill `dashboard-al-dia` en un comando (spec 0073): `git pull --ff-only`, `garmin_sync.py` y `garmin_details.py`, `build_dashboard.py` con sus comprobaciones y abrir (o reiniciar) el dashboard en `127.0.0.1:5182`. Opciones `--solo-regenerar`, `--sin-pull` y `--no-abrir`. No compila las apps.",
+  "cuando": "Cuando el usuario quiere el dashboard al día, a mano o desde el skill"
+ },
  "docs/criterios.md": {
   "grupo": "Documentación",
   "que": "Registro vivo: veredicto y prueba de cada criterio de cada spec cerrada (spec 0024). Cada spec nueva añade los suyos al cerrar.",

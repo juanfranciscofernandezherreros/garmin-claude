@@ -14,6 +14,7 @@ Ejemplos reales de cómo crear un entrenamiento en Garmin Connect con la bibliot
 | [create_club_5x1000_progresivo.py](create_club_5x1000_progresivo.py) | Pasos generados en bucle, con ritmo que baja en cada serie y descripción por paso. | Series progresivas o con ritmos distintos en cada repetición. |
 | [create_club_5x1000_progresivo_suave.py](create_club_5x1000_progresivo_suave.py) | La misma sesión 10 s más suave (6:05–6:15 a 5:25–5:35), con el rango de cada serie en su descripción. Sustituyó al anterior el 25/11. | Rehacer un entrenamiento ya enviado con otros ritmos. |
 | [create_pista_diciembre.py](create_pista_diciembre.py) | Cinco sesiones de una vez. Calentamiento (con la técnica dentro) y enfriamiento terminan al pulsar LAP; series en grupos de repetición con ritmo objetivo y el tiempo de cada repetición en la descripción; un paso abierto hasta LAP para un test sin ritmo. Ejecutado el 1/12. | Sesiones de pista con partes manuales (LAP) y tests. |
+| [create_pista_9_12_suave.py](create_pista_9_12_suave.py) | Sustituye la pista del 9/12 por la versión suave del plan: mismos bloques y recuperaciones, ritmos como rango (`ritmo(lento, rápido)`) copiados de `dias` del plan. Ejecutado el 3/12. | Dejar en Garmin una sesión igual que el plan cuando el plan cambia los ritmos. |
 | [create_zara_race.py](create_zara_race.py) | Un paso por km con ritmo y descripción del tramo, y un último paso abierto hasta pulsar vuelta (`lap.button`). | Planes de carrera km a km. |
 
 ## Módulo común: `garmin_comun.py`

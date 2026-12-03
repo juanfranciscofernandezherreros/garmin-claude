@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-03 — Pista del 9/12 suave en Garmin, igual que el plan (sin spec)
+- **Qué:** se borra en Garmin la «Pista 9/12 Bloques 1000+500+200» (5:15, 5:00 y 4:35 /km) y se sube, programa y envía al reloj la versión suave que ya tenía el plan: 1000 a 5:40–5:45, 500 a 5:20–5:30 y 200 a 4:55–5:10 /km, con las mismas recuperaciones (2:00, 1:45 y 2:30 entre bloques) y calentamiento y vuelta a la calma hasta LAP.
+- **Por qué:** el usuario quiere que Garmin tenga lo mismo que el plan, en su versión suave, cuatro días antes del 10K de Alcobendas.
+- **Ficheros:** `scripts/entrenamientos/create_pista_9_12_suave.py`, `scripts/entrenamientos/huellas.json`, `scripts/entrenamientos/README.md`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`, `CHANGELOG.md`. Garmin Connect (9/12). El plan no cambia.
+- **Verificación:** pasos revisados con un Garmin falso y `comprobar.py entrenamientos` OK antes de ejecutar; ejecutado con confirmación del usuario; leído de vuelta en Garmin: un solo entrenamiento el 9/12, con los pasos y ritmos del plan.
+- **Commit:** pendiente (sin spec).
+
 ## 2026-12-03 — Los jueves, día «Suave» de comida (spec 0074)
 - **Qué:** `nutDay()` pone «Suave» todos los jueves salvo que haya series, tirada larga o carrera (siguen «Duro»). Nutrición lo dice en los tipos de día. Cambian el 03/12, el 24/12 y el 31/12 (estos dos, sin déficit por Navidad) y el 26/11, ya pasado.
 - **Por qué:** los jueves son los días con menos movimiento del usuario.

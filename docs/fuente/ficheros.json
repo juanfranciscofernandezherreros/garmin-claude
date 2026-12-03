@@ -349,6 +349,11 @@
   "que": "Plantilla: el 5x1000 progresivo 10 s más suave, con el rango de cada serie en su descripción. Sustituyó al anterior el 25/11.",
   "cuando": "Como referencia; ya ejecutado"
  },
+ "scripts/entrenamientos/create_pista_9_12_suave.py": {
+  "grupo": "Escritura en Garmin",
+  "que": "Sustituye en Garmin la pista del 9/12 por la versión suave del plan (1000 a 5:40–5:45, 500 a 5:20–5:30 y 200 a 4:55–5:10 /km), con la misma estructura y LAP en calentamiento y enfriamiento.",
+  "cuando": "Ejecutado el 3/12/2026; plantilla para rehacer una sesión con los ritmos del plan"
+ },
  "scripts/entrenamientos/create_pista_diciembre.py": {
   "grupo": "Escritura en Garmin",
   "que": "Plantilla: cinco sesiones de pista con calentamiento (técnica dentro) y enfriamiento hasta LAP, series con ritmo y un test VAM abierto. Pista de diciembre de 2026.",

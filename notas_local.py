@@ -115,49 +115,47 @@ def con_aviso_de_codigo(html):
 # Solo se inyecta en la web servida por la API local, nunca en los HTML de las apps.
 ACTUALIZACION_WEB = b"""<script>
 (()=>{
- const clave='garmin-web-estado';
- try{
-  const raw=sessionStorage.getItem(clave);
-  if(raw){sessionStorage.removeItem(clave);const s=JSON.parse(raw);
-   if(['hoy','rs','ag','rd','ls','pl','ar','nu','no','ps'].includes(s.tab)){
-    Object.assign(st,s);renderChips();setTab();requestAnimationFrame(()=>scrollTo(0,s.scroll||0));
-   }
-  }
- }catch(e){}
- let version=document.querySelector('meta[name="garmin-data-version"]')?.content;
- let ocupado=false;
- async function comprobar(){
-  if(ocupado||document.hidden||!version||st.tab==='no'||document.querySelector('#dr')?.style.display==='block'||document.querySelector('#sincro')?.disabled)return;
-  if(document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'))return;
-  ocupado=true;
+ const pintar=setTab;
+ let ultima=st.tab, solicitud=0;
+ const aviso=document.createElement('div');
+ aviso.setAttribute('role','status');
+ aviso.className='sm';
+ aviso.hidden=true;
+ document.querySelector('header').after(aviso);
+ async function leer(){
+  const turno=++solicitud;
+  aviso.hidden=false;aviso.textContent='Consultando datos...';
   try{
-   const r=await fetch('api/datos?version=1',{headers:{'X-Notas':'1'},cache:'no-store'});
-   if(!r.ok)return;
+   const r=await fetch('api/datos',{headers:{'X-Notas':'1'},cache:'no-store'});
+   if(!r.ok)throw Error('HTTP '+r.status);
    const d=await r.json();
-   if(d.version&&d.version!==version){
-    sessionStorage.setItem(clave,JSON.stringify({...st,scroll:scrollY}));
-    location.reload();
-   }
-  }catch(e){}finally{ocupado=false}
+   if(turno!==solicitud)return;
+   if(!Array.isArray(d.D)||!d.PL||!d.X)throw Error('Formato de datos incorrecto');
+   D=d.D;X=d.X;PL=d.PL;
+   actualizarTextosPlan();actualizarTextosNutricion();
+   if(st.tab==='ls')renderChips();
+   pintar();
+   aviso.hidden=true;
+  }catch(e){
+   if(turno!==solicitud)return;
+   aviso.textContent='No se han podido consultar los datos. Se muestran los ultimos disponibles. ';
+   const b=document.createElement('button');b.type='button';b.textContent='Reintentar';b.onclick=leer;aviso.append(b);
+  }
  }
- setInterval(comprobar,15000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)comprobar()});
+ setTab=function(){
+  if(st.tab===ultima){pintar();return}
+  ultima=st.tab;
+  leer();
+ };
+ const recarga=document.querySelector('#recarga');
+ if(recarga)recarga.addEventListener('click',e=>{e.preventDefault();leer()});
+ leer();
 })();
 </script>"""
 
 
-def version_datos():
-    """Huella de Supabase sin descargar ni generar todo el dashboard."""
-    import hashlib
-    return hashlib.sha256(repr(huella()).encode("utf-8")).hexdigest()
-
-
 def con_actualizacion_web(html):
-    import hashlib
-    with _cerrojo:
-        version = hashlib.sha256(repr(_cache["huella"]).encode("utf-8")).hexdigest()
-    meta = ('<meta name="garmin-data-version" content="' + version + '">').encode("ascii")
-    return html.replace(b"</head>", meta + b"</head>", 1).replace(b"</body>", ACTUALIZACION_WEB + b"</body>", 1)
+    return html.replace(b"</body>", ACTUALIZACION_WEB + b"</body>", 1)
 
 
 def datos_actuales(fresco=False):
@@ -367,8 +365,6 @@ class Manejador(BaseHTTPRequestHandler):
             if self.headers.get("X-Notas") != "1":
                 raise Mala(403, "Petición no permitida.")
             try:
-                if "version=1" in consulta.split("&"):
-                    return self._responder(200, {"version": version_datos()})
                 return self._responder(200, datos_actuales(fresco)[0])
             except ErrorDatos as e:
                 raise Mala(503, str(e)) from None

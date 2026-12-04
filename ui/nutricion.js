@@ -21,6 +21,10 @@ const REGLAS_NUT=[['🏁 Carreras','Semana de carrera sin déficit, y 2 días an
 // «Hoy sin déficit» solo si la fecha es la de hoy
 function comidaDelDia(k,M,hoy){
  const nd=nutDay(k,M[k]);if(!nd)return null;
+ const p=nd.personalizado;
+ if(p)return {tipo:`Día ${nd.name.toLowerCase()} · menú personalizado`,col:nd.col,
+  kp:[[`${nd.kcal} kcal`,'Calorías'],[nd.hc,'Carbohidratos'],[`~${p.proteina} g`,'Proteína'],[`~${p.grasa} g`,'Grasa']],
+  menu:p.menu,sinDeficit:null,aviso:'Menú personalizado. Calorías y macronutrientes orientativos; no añadir automáticamente las 300 kcal del menú genérico.'};
  return {tipo:`Día ${nd.name.toLowerCase()}`,col:nd.col,
   kp:[[`${nd.kcal} kcal`,'Calorías'],[nd.hc,'Carbohidratos'],['~140 g','Proteína'],['~65 g','Grasa']],
   menu:MENUS_NUT[nd.type][1],

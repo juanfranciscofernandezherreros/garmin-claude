@@ -112,6 +112,54 @@ def con_aviso_de_codigo(html):
     return antes + AVISO_CODIGO + cierre + despues
 
 
+# Solo se inyecta en la web servida por la API local, nunca en los HTML de las apps.
+ACTUALIZACION_WEB = b"""<script>
+(()=>{
+ const clave='garmin-web-estado';
+ try{
+  const raw=sessionStorage.getItem(clave);
+  if(raw){sessionStorage.removeItem(clave);const s=JSON.parse(raw);
+   if(['hoy','rs','ag','rd','ls','pl','ar','nu','no','ps'].includes(s.tab)){
+    Object.assign(st,s);renderChips();setTab();requestAnimationFrame(()=>scrollTo(0,s.scroll||0));
+   }
+  }
+ }catch(e){}
+ let version=document.querySelector('meta[name="garmin-data-version"]')?.content;
+ let ocupado=false;
+ async function comprobar(){
+  if(ocupado||document.hidden||!version||st.tab==='no'||document.querySelector('#dr')?.style.display==='block'||document.querySelector('#sincro')?.disabled)return;
+  if(document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'))return;
+  ocupado=true;
+  try{
+   const r=await fetch('api/datos?version=1',{headers:{'X-Notas':'1'},cache:'no-store'});
+   if(!r.ok)return;
+   const d=await r.json();
+   if(d.version&&d.version!==version){
+    sessionStorage.setItem(clave,JSON.stringify({...st,scroll:scrollY}));
+    location.reload();
+   }
+  }catch(e){}finally{ocupado=false}
+ }
+ setInterval(comprobar,15000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)comprobar()});
+})();
+</script>"""
+
+
+def version_datos():
+    """Huella de Supabase sin descargar ni generar todo el dashboard."""
+    import hashlib
+    return hashlib.sha256(repr(huella()).encode("utf-8")).hexdigest()
+
+
+def con_actualizacion_web(html):
+    import hashlib
+    with _cerrojo:
+        version = hashlib.sha256(repr(_cache["huella"]).encode("utf-8")).hexdigest()
+    meta = ('<meta name="garmin-data-version" content="' + version + '">').encode("ascii")
+    return html.replace(b"</head>", meta + b"</head>", 1).replace(b"</body>", ACTUALIZACION_WEB + b"</body>", 1)
+
+
 def datos_actuales(fresco=False):
     """Los datos y el HTML del dashboard, recalculados solo si algo ha cambiado (o si se pide)."""
     with _cerrojo:
@@ -312,13 +360,15 @@ class Manejador(BaseHTTPRequestHandler):
         fresco = "fresco=1" in consulta.split("&")
         if metodo == "GET" and ruta in ("/", "/dashboard.html"):
             try:
-                return self._responder(200, con_aviso_de_codigo(datos_actuales(fresco)[1]), "text/html; charset=utf-8")
+                return self._responder(200, con_actualizacion_web(con_aviso_de_codigo(datos_actuales(fresco)[1])), "text/html; charset=utf-8")
             except (ErrorDatos, PlanError) as e:
                 return self._responder(503, pagina_error(str(e)), "text/html; charset=utf-8")
         if metodo == "GET" and ruta == "/api/datos":
             if self.headers.get("X-Notas") != "1":
                 raise Mala(403, "Petición no permitida.")
             try:
+                if "version=1" in consulta.split("&"):
+                    return self._responder(200, {"version": version_datos()})
                 return self._responder(200, datos_actuales(fresco)[0])
             except ErrorDatos as e:
                 raise Mala(503, str(e)) from None

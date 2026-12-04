@@ -115,6 +115,8 @@ function nutDay(k,p){if(!p)return null;let type=['q','l','r'].includes(p.t)?'har
  if(type!=='hard'&&new Date(k+'T12:00').getDay()===DIA_SUAVE_NUT)type='easy';
  const why=motivoSinDeficit(k,p);
  const n=NUT[type],add=why?300:0,r=a=>a[0]===a[1]?'~'+a[0]:a[0]+'–'+a[1];
+ const personalizado=TX.nutricion_diaria?.[k];
+ if(personalizado)return {type,name:n[0],col:n[1],kcalN:personalizado.kcal,kcal:'~'+personalizado.kcal,hc:'~'+personalizado.hc+' g',why,personalizado};
  return {type,name:n[0],col:n[1],kcalN:(n[2][0]+n[2][1])/2+add,kcal:r(n[2].map(x=>x+add)),hc:r(n[3].map(x=>x+(add?75:0)))+' g',why}}
 
 /* ---------- macrociclo, fases y pestaña Plan (spec 0034) ---------- */

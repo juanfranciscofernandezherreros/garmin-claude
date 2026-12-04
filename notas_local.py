@@ -138,6 +138,7 @@ ACTUALIZACION_WEB = b"""<script>
    aviso.hidden=true;
   }catch(e){
    if(turno!==solicitud)return;
+   pintar();
    aviso.textContent='No se han podido consultar los datos. Se muestran los ultimos disponibles. ';
    const b=document.createElement('button');b.type='button';b.textContent='Reintentar';b.onclick=leer;aviso.append(b);
   }
@@ -158,14 +159,16 @@ def con_actualizacion_web(html):
     return html.replace(b"</body>", ACTUALIZACION_WEB + b"</body>", 1)
 
 
-def datos_actuales(fresco=False):
-    """Los datos y el HTML del dashboard, recalculados solo si algo ha cambiado (o si se pide)."""
+def datos_actuales(fresco=False, solo_datos=False):
+    """La API devuelve datos; el HTML solo se prepara al solicitar una pagina."""
     with _cerrojo:
         h = huella()
         if fresco or h != _cache["huella"] or _cache["datos"] is None:
-            with contextlib.redirect_stdout(io.StringIO()):  # las comprobaciones del plan escriben; aquí no interesa
+            with contextlib.redirect_stdout(io.StringIO()):
                 datos = construir()
-            _cache.update(huella=h, datos=datos, html=build_dashboard.pagina(datos).encode("utf-8"))
+            _cache.update(huella=h, datos=datos, html=None)
+        if not solo_datos and _cache["html"] is None:
+            _cache["html"] = build_dashboard.pagina(_cache["datos"]).encode("utf-8")
         return _cache["datos"], _cache["html"]
 
 
@@ -365,7 +368,7 @@ class Manejador(BaseHTTPRequestHandler):
             if self.headers.get("X-Notas") != "1":
                 raise Mala(403, "Petición no permitida.")
             try:
-                return self._responder(200, datos_actuales(fresco)[0])
+                return self._responder(200, datos_actuales(fresco, solo_datos=True)[0])
             except ErrorDatos as e:
                 raise Mala(503, str(e)) from None
         if metodo == "GET" and ruta == "/api/docs":

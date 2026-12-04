@@ -2,13 +2,13 @@
    build_dashboard.py lo incrusta antes de renderNu() y ui/exportar_app.js lo ejecuta con Node.
    Necesita PL, dayPlan(), nutDay(), NUT y ui/formato.js. Sin DOM. */
 // La meta de peso viene del plan (textos.objetivo, spec 0063)
-const META_NUT=PL.textos.objetivo.peso_kg,META_TXT=fR(META_NUT),LIMITE_NUT=Math.ceil(META_NUT);
+let META_NUT=PL.textos.objetivo.peso_kg,META_TXT=fR(META_NUT),LIMITE_NUT=Math.ceil(META_NUT);
 const diaCortoNut=k=>k.slice(8,10)+'/'+k.slice(5,7);
 const periodosNut=()=>(PL.textos.sin_deficit||[]).map(s=>`del ${diaCortoNut(s.desde)} al ${diaCortoNut(s.hasta)}`).join(' y ');
 // Tabla «Calorías por tipo de día»: tipo y cuándo toca
 const CUANDO_NUT=[['hard','Series o umbral, tirada larga y carrera'],['mid','Rodajes, activaciones, funcional, fuerza y cycling'],['easy','Pilates, descanso, días libres y los jueves (salvo series, tirada larga o carrera)']];
-const NOTA_GASTO_NUT=`Cálculo: (gasto − lo que comes) ÷ 7700 kcal por kg, desde el primer día con déficit. Sin déficit en semanas de carrera ni en los periodos marcados en el plan. Al llegar a ${META_TXT} kg pasas a comer para mantener. Es una estimación: el peso real dirá si hay que ajustar.`;
-const NOTA_TIPOS_NUT=`Sin déficit: semanas de carrera y ${periodosNut()||'ningún otro periodo'}. Media semanal con déficit: ~2100 kcal frente a un gasto estimado de ~2400.`;
+let NOTA_GASTO_NUT=`Cálculo: (gasto − lo que comes) ÷ 7700 kcal por kg, desde el primer día con déficit. Sin déficit en semanas de carrera ni en los periodos marcados en el plan. Al llegar a ${META_TXT} kg pasas a comer para mantener. Es una estimación: el peso real dirá si hay que ajustar.`;
+let NOTA_TIPOS_NUT=`Sin déficit: semanas de carrera y ${periodosNut()||'ningún otro periodo'}. Media semanal con déficit: ~2100 kcal frente a un gasto estimado de ~2400.`;
 const SIN_PESO_NUT='Aún no hay pesajes en Garmin.<br>Regístralos en Garmin Connect (o con una báscula conectada) y la gráfica aparecerá tras la sincronización diaria.';
 // Un menú de ejemplo por tipo de día (spec 0053). Las cantidades son orientativas: no están calculadas para cuadrar
 const MENUS_NUT={hard:['Ejemplo · día duro',[['Desayuno','80 g de avena con leche, un plátano y 2 huevos revueltos'],['Media mañana','Una fruta y un yogur natural, o una tostada pequeña con pavo'],['Comida','120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite'],['Antes','1–2 h antes de entrenar: una tostada con miel o una fruta'],['Después','Yogur griego o skyr con fruta y un puñado de cereales'],['Cena','250 g de patata o boniato, 150 g de salmón o ternera magra, verduras']]],
@@ -16,7 +16,7 @@ const MENUS_NUT={hard:['Ejemplo · día duro',[['Desayuno','80 g de avena con le
  easy:['Ejemplo · día suave',[['Desayuno','2 tostadas integrales con tomate, aceite y jamón, café con leche'],['Media mañana','Una fruta o un puñado pequeño de frutos secos'],['Comida','Legumbres con verduras y 150 g de pollo o atún'],['Merienda','Skyr o queso fresco batido con frutos rojos'],['Cena','Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño']]]};
 const SIN_DEFICIT_NUT='Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).';
 const AVISO_COMIDA_NUT='Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista.';
-const REGLAS_NUT=[['🏁 Carreras','Semana de carrera sin déficit, y 2 días antes de cada carrera, más carbohidratos'],['🛣️ Tiradas largas','Si pasan de 75 min, gel o bebida con carbohidratos durante la carrera. No cuenta para el déficit'],['🎄 Navidad','Del 24/12 al 1/01, mantener peso, no intentar bajar'],[`🎯 Al llegar a menos de ${LIMITE_NUT} kg`,'Sube a ~2400 kcal para mantener durante la preparación de la media'],['⚠️ Señales de alarma','Si duermes peor, notas las series pesadas o estás muy cansado varios días, sube ~200 kcal'],['⚖️ Pesarse','2–3 veces por semana, en ayunas. Fíjate en la media semanal. Regístralo en Garmin Connect y aparecerá aquí'],['🩺 Aviso','Orientación general, no consejo médico. Si tienes alguna condición de salud, consulta a un profesional']];
+let REGLAS_NUT=[['🏁 Carreras','Semana de carrera sin déficit, y 2 días antes de cada carrera, más carbohidratos'],['🛣️ Tiradas largas','Si pasan de 75 min, gel o bebida con carbohidratos durante la carrera. No cuenta para el déficit'],['🎄 Navidad','Del 24/12 al 1/01, mantener peso, no intentar bajar'],[`🎯 Al llegar a menos de ${LIMITE_NUT} kg`,'Sube a ~2400 kcal para mantener durante la preparación de la media'],['⚠️ Señales de alarma','Si duermes peor, notas las series pesadas o estás muy cansado varios días, sube ~200 kcal'],['⚖️ Pesarse','2–3 veces por semana, en ayunas. Fíjate en la media semanal. Regístralo en Garmin Connect y aparecerá aquí'],['🩺 Aviso','Orientación general, no consejo médico. Si tienes alguna condición de salud, consulta a un profesional']];
 // Qué comer un día (specs 0053 y 0054): null si está fuera del plan. M: dayPlan().
 // «Hoy sin déficit» solo si la fecha es la de hoy
 function comidaDelDia(k,M,hoy){
@@ -88,3 +88,10 @@ function nutricionVista(today){
   peso:s.map(x=>({fecha:x.fecha,kg:x.kg})),sinPeso:SIN_PESO_NUT,
   menus:['hard','mid','easy'].map(t=>({titulo:MENUS_NUT[t][0],items:MENUS_NUT[t][1]})),
   reglas:REGLAS_NUT}}
+
+function actualizarTextosNutricion(){
+ META_NUT=PL.textos.objetivo.peso_kg;META_TXT=fR(META_NUT);LIMITE_NUT=Math.ceil(META_NUT);
+ NOTA_GASTO_NUT=`Cálculo: (gasto − lo que comes) ÷ 7700 kcal por kg, desde el primer día con déficit. Sin déficit en semanas de carrera ni en los periodos marcados en el plan. Al llegar a ${META_TXT} kg pasas a comer para mantener. Es una estimación: el peso real dirá si hay que ajustar.`;
+ NOTA_TIPOS_NUT=`Sin déficit: semanas de carrera y ${periodosNut()||'ningún otro periodo'}. Media semanal con déficit: ~2100 kcal frente a un gasto estimado de ~2400.`;
+ REGLAS_NUT=[['🏁 Carreras','Semana de carrera sin déficit, y 2 días antes de cada carrera, más carbohidratos'],['🛣️ Tiradas largas','Si pasan de 75 min, gel o bebida con carbohidratos durante la carrera. No cuenta para el déficit'],['🎄 Navidad','Del 24/12 al 1/01, mantener peso, no intentar bajar'],[`🎯 Al llegar a menos de ${LIMITE_NUT} kg`,'Sube a ~2400 kcal para mantener durante la preparación de la media'],['⚠️ Señales de alarma','Si duermes peor, notas las series pesadas o estás muy cansado varios días, sube ~200 kcal'],['⚖️ Pesarse','2–3 veces por semana, en ayunas. Fíjate en la media semanal. Regístralo en Garmin Connect y aparecerá aquí'],['🩺 Aviso','Orientación general, no consejo médico. Si tienes alguna condición de salud, consulta a un profesional']];
+}

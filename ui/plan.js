@@ -3,7 +3,7 @@
    Necesita las variables globales PL e iso(). No uses el DOM aquí: Node no lo tiene. */
 /* ---------- qué hacer cada día ---------- */
 // Textos de las sesiones: plan → textos (spec 0013). Aquí solo se decide cuál toca; comprobar.py valida que existan las claves de TS que se usan
-const TX=PL.textos,TS=TX.sesiones,TF=TX.frases;
+let TX=PL.textos,TS=TX.sesiones,TF=TX.frases;
 // Plantillas (spec 0019): {hueco} se rellena con el valor dado; un hueco sin valor se deja tal cual para que se vea
 const FR=(f,v={})=>f.replace(/\{(\w+)\}/g,(m,k)=>k in v?String(v[k]):m),TPL=(ps,v={})=>ps.map(([a,b])=>[a,FR(b,v)]);
 const COL={end:'#f43f5e',gym:'#a855f7',rest:'#94a3b8',str:'#8b5cf6',hx:'#eab308',q:'#f97316',e:'#14b8a6',l:'#6366f1',r:'#ef4444',px:'#ec4899',bk:'#22c55e',x:'#0ea5e9'};
@@ -121,7 +121,7 @@ function nutDay(k,p){if(!p)return null;let type=['q','l','r'].includes(p.t)?'har
 
 /* ---------- macrociclo, fases y pestaña Plan (spec 0034) ---------- */
 // El objetivo, los bloques y la semana tipo viven en el plan (textos, spec 0063)
-const OBJ=TX.objetivo,BLOQUES=TX.bloques||[];
+let OBJ=TX.objetivo,BLOQUES=TX.bloques||[];
 const diaMes=k=>new Date(k+'T12:00').toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.','');
 const macro=k=>(BLOQUES.find(b=>k>=b.desde&&k<=b.hasta)||{nombre:''}).nombre;
 // Cómo se nombra el momento de un día: la fase de su semana y, aparte, el bloque
@@ -129,12 +129,12 @@ const subtituloFase=(k,w)=>[w&&w.fase?'fase '+w.fase:'',macro(k)?'bloque '+macro
 const wkTag=w=>w.carrera?' · semana de carrera':'';
 const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf6','Base':'#22c55e','Descarga':'#94a3b8','Específica':'#f97316','Específico':'#f97316','Transición':'#eab308','Pico específico':'#ec4899','Competición':'#ef4444','Carrera':'#ef4444'};
 // Fases del plan para «Para qué es este plan»: [fechas, nombre, qué se hace]
-const FASES_PLAN=BLOQUES.map(b=>[diaMes(b.desde)+' – '+diaMes(b.hasta),b.nombre,b.texto]);
+let FASES_PLAN=BLOQUES.map(b=>[diaMes(b.desde)+' – '+diaMes(b.hasta),b.nombre,b.texto]);
 // Objetivo del plan (HTML con <b>): el mismo texto en el dashboard y en la app nativa
-const OBJETIVO_PLAN=OBJ.texto;
-const SEMANA_TIPO=TX.semana_tipo+' Pulsa cualquier día del calendario para ver qué hacer y qué comer.';
+let OBJETIVO_PLAN=OBJ.texto;
+let SEMANA_TIPO=TX.semana_tipo+' Pulsa cualquier día del calendario para ver qué hacer y qué comer.';
 // Meses que recorre el calendario: de la primera a la última semana del plan
-const MESES_PLAN=[PL.weeks[0].lunes.slice(0,7),finSemana(PL.weeks.at(-1).lunes).slice(0,7)];
+let MESES_PLAN=[PL.weeks[0].lunes.slice(0,7),finSemana(PL.weeks.at(-1).lunes).slice(0,7)];
 // Km previstos de la semana que empieza el lunes (spec 0045): el total semanal del plan, el mismo que usa el Resumen.
 // Solo fuera de las semanas del plan se suman los días
 function kmPlanSemana(lunes,M){const w=PL.weeks.find(x=>x.lunes===lunes);if(w)return w.km;
@@ -195,3 +195,12 @@ function cumplimientoDatos(today){
    if(p.t==='r'&&past){const r=runs.sort((a,b)=>b.distance-a.distance)[0];rc=r?{ok:true,dur:r.duration}:{ok:false,dur:0}}});
   const ak=A[w.lunes]||0,pct=pk?Math.round(ak/pk*100):0;
   return {n:w.n,lunes:w.lunes,fase:w.fase,live,ak,pk,pct,col:pct>=90?'ok':pct>=70?'warn':'bad',q,l,rc,plan,done}})}
+
+function actualizarTextosPlan(){
+ TX=PL.textos;TS=TX.sesiones;TF=TX.frases;
+ OBJ=TX.objetivo;BLOQUES=TX.bloques||[];
+ FASES_PLAN=BLOQUES.map(b=>[diaMes(b.desde)+' – '+diaMes(b.hasta),b.nombre,b.texto]);
+ OBJETIVO_PLAN=OBJ.texto;
+ SEMANA_TIPO=TX.semana_tipo+' Pulsa cualquier día del calendario para ver qué hacer y qué comer.';
+ MESES_PLAN=[PL.weeks[0].lunes.slice(0,7),finSemana(PL.weeks.at(-1).lunes).slice(0,7)];
+}

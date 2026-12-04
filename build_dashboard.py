@@ -215,7 +215,7 @@ body.con-sincro footer{padding-bottom:96px}
 <script id="xj" type="application/json">__DET__</script>
 <script id="pj" type="application/json">__PLAN__</script>
 <script>
-const D=JSON.parse(dj.textContent),X=JSON.parse(xj.textContent);
+let D=JSON.parse(dj.textContent),X=JSON.parse(xj.textContent);
 /*__TIPOS_JS__*/
 /*__FORMATO_JS__*/
 const $=s=>document.querySelector(s);
@@ -523,7 +523,7 @@ $('#dr').onclick=e=>{if(e.target.id==='dr')closeAct()};addEventListener('keydown
 
 /* ---------- control ---------- */
 /* ---------- PLAN ---------- */
-const PL=JSON.parse(pj.textContent);
+let PL=JSON.parse(pj.textContent);
 // Cumplimiento semanal: km previstos frente a hechos, sesión clave, larga, carrera y sesiones del plan hechas
 function compliance(today){
  // Cálculo en ui/plan.js (spec 0034), el mismo que recibe la app nativa; aquí solo se pinta

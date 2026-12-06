@@ -251,7 +251,7 @@
  },
  "comprobar.py": {
   "grupo": "Comprobación",
-  "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git.",
+  "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git y `comparar` (spec 0081) prueba la lógica de comparar entrenamientos.",
   "cuando": "En la generación, al cerrar una spec o a mano"
  },
  "comprobar_navegador.js": {
@@ -713,5 +713,15 @@
   "grupo": "Claude",
   "que": "Configuración de la extensión `git` de Spec Kit (spec 0080): commits automáticos con Conventional Commits tras specify, plan, tasks e implement; la rama, con `GIT_BRANCH_NAME`.",
   "cuando": "Con `/speckit-specify` y los demás `/speckit-*`"
+ },
+ "ui/comparar.js": {
+  "grupo": "Dashboard",
+  "que": "Comparar entrenamientos (spec 0081): métricas por deporte, diferencias absolutas y porcentuales respecto a la actividad más antigua, colores solo con condiciones parecidas, avisos de cautela, resumen por reglas y texto para copiar en Claude. Sin DOM y sin red.",
+  "cuando": "En cada generación"
+ },
+ "ui/comparar_pruebas.js": {
+  "grupo": "Comprobación",
+  "que": "Casos de prueba de `ui/comparar.js` con Node (spec 0081): 6:00 → 5:30 min/km, ceros, «Sin datos», deportes distintos, cautela, FC y resumen. Lo lanza `comprobar.py comparar`.",
+  "cuando": "Con `comprobar.py comparar`"
  }
 }

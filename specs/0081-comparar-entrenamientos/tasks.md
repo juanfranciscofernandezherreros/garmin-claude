@@ -42,12 +42,12 @@ description: "Tareas de la spec 0081: comparar entrenamientos y evolución del r
 
 ## Fase N: Registro y cierre (fija)
 
-- [ ] T014 `comprobar.py` `comparar`, `dashboard`, `android`, `coherencia`, `reglas` y `specs` en OK; generación sin sincronizar en OK (SC-009)
-- [ ] T015 Navegador: pestaña Actividad en escritorio y a 375 px, claro y oscuro, consola sin errores; Hoy, Resumen y Forma sin cambios
-- [ ] T016 `ARQUITECTURA.md` y `docs/fuente/` (fichero nuevo, funciones, modo `comparar`) y `python docs/generar.py`
-- [ ] T017 `CHANGELOG.md`, `docs/criterios.md` (SC-001 a SC-009), `docs/fuente/historial.json` y «Estado del producto» de `specs/README.md`
-- [ ] T018 Pendientes revisados (P1, P2 y P4 siguen `pendiente`); `**Estado**: cerrada` y línea de cierre; commit `docs(0081): documentación y cierre de la spec`
-- [ ] T019 Enseñar ficheros, commits y comprobaciones y pedir el «pásalo»
+- [X] T014 `comprobar.py` `comparar`, `dashboard`, `android`, `coherencia`, `reglas` y `specs` en OK; generación sin sincronizar en OK (SC-009)
+- [X] T015 Navegador: pestaña Actividad en escritorio y a 375 px, claro y oscuro, consola sin errores; Hoy, Resumen y Forma sin cambios
+- [X] T016 `ARQUITECTURA.md` y `docs/fuente/` (fichero nuevo, funciones, modo `comparar`) y `python docs/generar.py`
+- [X] T017 `CHANGELOG.md`, `docs/criterios.md` (SC-001 a SC-009), `docs/fuente/historial.json` y «Estado del producto» de `specs/README.md`
+- [X] T018 Pendientes revisados (P1, P2 y P4 siguen `pendiente`); `**Estado**: cerrada` y línea de cierre; commit `docs(0081): documentación y cierre de la spec`
+- [X] T019 Enseñar ficheros, commits y comprobaciones y pedir el «pásalo»
 
 ## Análisis (`/speckit-analyze`, 2026-12-06)
 

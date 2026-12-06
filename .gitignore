@@ -40,3 +40,6 @@ connectiq/bin/
 *.iq
 *.der
 *.pem
+
+# Caché de las extensiones de Spec Kit (spec 0080)
+.specify/extensions/.cache/

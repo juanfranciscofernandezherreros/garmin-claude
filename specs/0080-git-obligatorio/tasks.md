@@ -34,8 +34,8 @@ description: "Tareas de la spec 0080: la política de Git se cumple sola"
 
 ## Fase 6: Historia 4 - Spec Kit crea la rama (P2)
 
-- [ ] T009 [US4] `specify extension add git`; `git-config.yml` (decisión 5); los 5 `speckit-git-*` a `~/.claude/skills/`; `.specify/extensions/.cache/` a `.gitignore`
-- [ ] T010 [US4] Verificar SC-004 (paso 4) y commit `feat(0080): extensión git de Spec Kit`; 0076/B2 → `hecho (spec 0080, T010)`
+- [X] T009 [US4] `specify extension add git`; `git-config.yml` (decisión 5); los 5 `speckit-git-*` a `~/.claude/skills/`; `.specify/extensions/.cache/` a `.gitignore`
+- [X] T010 [US4] Verificar SC-004 (paso 4) y commit `feat(0080): extensión git de Spec Kit`; 0076/B2 → `hecho (spec 0080, T010)`
 
 ## Fase 7: Proceso y textos
 

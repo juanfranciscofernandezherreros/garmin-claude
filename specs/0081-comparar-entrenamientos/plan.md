@@ -4,6 +4,8 @@
 
 **Entrada**: la especificación `specs/0081-comparar-entrenamientos/spec.md` (aprobada)
 
+**Estado del plan**: aprobado por el usuario (2026-12-06)
+
 ## Resumen
 
 Toda la lógica de la comparación va en un fichero nuevo sin DOM, `ui/comparar.js`: qué métricas tiene cada deporte, valores, diferencias absolutas y porcentuales respecto a la actividad más antigua, color de cada fila, avisos, resumen por reglas y texto para copiar. `build_dashboard.py` lo incrusta (como `ui/actividad.js`) y solo pinta: un modo de selección en la lista de la pestaña Actividad y la pantalla de comparación en el panel de detalle que ya existe (`#dr`). La lógica se prueba con Node en un modo nuevo, `comprobar.py comparar`, con los casos de la spec (6:00 → 5:30 = −30 s/km, −8,33 %). Nada se escribe: ni Supabase ni Garmin ni ficheros, y no cambian la sincronización, `datos_dashboard.py` ni `notas_local.py`.

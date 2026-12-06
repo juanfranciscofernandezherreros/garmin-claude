@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-06
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: que el deportista compare dos entrenamientos de Garmin y sepa si mejora sin interpretar decenas de métricas: qué ha mejorado, qué ha empeorado y cómo ha evolucionado entre dos actividades. Botón «Comparar entrenamientos» en la lista de la pestaña Actividad, elegir dos actividades del mismo deporte, pantalla con las métricas principales y sus diferencias absolutas y porcentuales, una representación visual, un resumen generado por Claude en lenguaje sencillo y volver a la lista para comparar otras.
 

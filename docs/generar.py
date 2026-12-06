@@ -132,16 +132,19 @@ def specs():
     out = []
     for d in sorted((ROOT / "specs").glob("0*/")):
         st = (d / "spec.md").read_text(encoding="utf-8") if (d / "spec.md").exists() else ""
-        est = (re.search(r"\*\*Estado:\*\*\s*([^\n(]+)", st) or [None, "?"])[1].strip()
+        # «**Estado:** x» en el SDD antiguo y «**Estado**: x» en la plantilla de Spec Kit (spec 0076)
+        est = (re.search(r"\*\*Estado(?::\*\*|\*\*:)\s*([^\n(]+)", st) or [None, "?"])[1].strip()
         out.append((d.name[:4], d, st, est))
     return out
 
 
 def criterios_de(st):
-    """Criterios de un spec.md: [(id, texto)]. Las líneas siguientes con sangría forman parte del criterio."""
+    """Criterios de un spec.md: [(id, texto)]. Las líneas siguientes con sangría forman parte del criterio.
+
+    SDD antiguo: «- [x] CA1 — …». Spec Kit (spec 0076): los criterios de éxito «- **SC-001**: …»."""
     out, actual = [], None
     for l in st.splitlines():
-        m = re.match(r"- \[[ x]\] (CA[\w-]*) — (.*)", l)
+        m = re.match(r"- \[[ x]\] (CA[\w-]*) — (.*)", l) or re.match(r"- \*\*(SC-\d+)\*\*:\s*(.*)", l)
         if m:
             actual = [m[1], m[2]]; out.append(actual)
         elif actual and re.match(r"\s{2,}\S", l):
@@ -156,7 +159,7 @@ def registro_criterios():
     t = _leer("docs/criterios.md")
     reg = {}
     for l in t.splitlines():
-        m = re.match(r"\|\s*(\d{4})\s*\|\s*(CA[\w-]*)\s*\|[^|]*\|\s*([^|]+?)\s*\|\s*(.*?)\s*\|\s*$", l)
+        m = re.match(r"\|\s*(\d{4})\s*\|\s*(CA[\w-]*|SC-\d+)\s*\|[^|]*\|\s*([^|]+?)\s*\|\s*(.*?)\s*\|\s*$", l)
         if m:
             reg[(m[1], m[2])] = (m[3], m[4])
     return reg
@@ -213,13 +216,15 @@ def auditoria(lista, reg):
     res = []
     for n, d, st, est in terminadas:
         sust = est.startswith("sustituida")
-        tt = (d / "tareas.md").read_text(encoding="utf-8") if (d / "tareas.md").exists() else ""
+        speckit = (d / "tasks.md").exists()  # Spec Kit desde la spec 0077 (spec 0076)
+        nombre_tareas = "tasks.md" if speckit else "tareas.md"
+        tt = (d / nombre_tareas).read_text(encoding="utf-8") if (d / nombre_tareas).exists() else ""
         filas = [l for l in tt.splitlines() if re.match(r"\| T\d", l)]
         f = {
-         "ficheros": all((d / x).exists() for x in ("spec.md", "tareas.md", "backlog.md")),
+         "ficheros": all((d / x).exists() for x in (("spec.md", "plan.md", "tasks.md") if speckit else ("spec.md", "tareas.md", "backlog.md"))),
          "estado": True,
          "criterios": sust or "- [ ] " not in st,
-         "tareas": sust or all(l.rstrip().endswith("| hecha |") for l in filas),
+         "tareas": sust or (not re.search(r"^\s*- \[ \] T\d", tt, re.M) if speckit else all(l.rstrip().endswith("| hecha |") for l in filas)),
          "changelog": sust or f"spec {n}" in chg,
          # la spec que se está cerrando aún no tiene commit: cuenta como bien (va en el commit de cierre)
          "commit": n in citadas or n == ultima,
@@ -250,6 +255,9 @@ def construir(ref=None):
             que[f] = {"grupo": "Claude", "que": f"Regla `{Path(f).stem}` (ver la sección 11).", "cuando": "Automática"}
         if f.startswith(".claude/skills/"):
             que[f] = {"grupo": "Claude", "que": f"Skill `{Path(f).parent.name}` (ver la sección 11).", "cuando": "Cuando encaja la petición"}
+        # Spec Kit (spec 0076): lo que trae de serie se describe solo; lo que cambia el proyecto va en ficheros.json
+        if f.startswith(".specify/") and f not in fich:
+            que[f] = {"grupo": "Claude", "que": "Fichero de Spec Kit tal como lo instala `specify init` (sin cambios del proyecto).", "cuando": "Con los comandos `/speckit-*`"}
     falta = [f for f in proyecto if f not in que]
     if falta:
         raise FaltaDato("falta la descripción de " + ", ".join(falta) + " en docs/fuente/ficheros.json")

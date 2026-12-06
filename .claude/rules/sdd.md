@@ -1,17 +1,29 @@
 # Proceso SDD
 
-Todo cambio del proyecto (código, plan, interfaz, documentación o configuración) sigue [specs/README.md](../../specs/README.md).
+Todo cambio del proyecto (código, plan, interfaz, documentación o configuración) lleva su spec. **Desde la spec 0077 se hace con Spec Kit** (spec 0076); las specs 0001–0076 siguen con el formato antiguo, que se describe en [specs/README.md](../../specs/README.md) y no se convierte.
 
-1. **Carpeta de spec primero:** `specs/NNNN-nombre/` con `spec.md`, `backlog.md` y `tareas.md`, a partir de `specs/_plantilla/`.
-2. **Aprobación del usuario** de `spec.md` y del plan. Sin su sí, no se implementa. Si durante el trabajo aparece algo nuevo, se vuelve a la spec.
-3. **Implementación tarea a tarea** y verificación de cada criterio.
-4. **Backlog al día:** si una tarea resuelve un ítem de backlog (columna «Backlog» de `tareas.md`), ese ítem pasa a `en curso (spec NNNN, Tn)` cuando la tarea empieza y a `hecho (spec NNNN, Tn)` cuando la tarea queda `hecha`. Se cambia **en el backlog de la spec de origen y en ese momento**, no al final.
-5. **Registro:** entrada en `CHANGELOG.md` y actualización de `ARQUITECTURA.md` (y del README si cambia el uso).
-5b. **Ingeniería inversa alineada (spec 0024):** los criterios de la spec, con su veredicto y prueba, en `docs/criterios.md`; su resumen en `docs/fuente/historial.json`; y `python docs/generar.py`. `comprobar.py specs` falla si `docs/ingenieria-inversa.html` no coincide con lo generado, así que specs e ingeniería inversa quedan alineadas en cada cambio.
-6. **Revisión al cierre:** comprobar el estado de cada ítem del backlog y rellenar la sección con la fecha. Sin esto, la spec no se cierra.
+## Con Spec Kit (specs nuevas)
 
-No hay backlog global: cada spec tiene el suyo.
+1. **Spec:** `/speckit-specify` crea `specs/NNNN-nombre/spec.md` (**4 cifras**) con la plantilla en español de `.specify/templates/overrides/`, en estado `borrador`. Si quedan `[NEEDS CLARIFICATION]`, `/speckit-clarify`.
+2. **Aprobación del usuario** de `spec.md`: pasa a `aprobada`. Sin su sí, no se sigue. Si durante el trabajo aparece algo nuevo, se vuelve a la spec.
+3. **Plan y tareas:** `/speckit-plan` (`plan.md`, con la comprobación de la constitución) y `/speckit-tasks` (`tasks.md`). `/speckit-analyze` antes de implementar. El plan también lo aprueba el usuario.
+4. **Implementación:** `/speckit-implement` o a mano, tarea a tarea (`en curso`). Una tarea se marca `[X]` solo después de verificarla.
+5. **Pendientes:** lo que surge fuera de alcance va a la tabla «Pendientes fuera de alcance» de `spec.md` (no hay `backlog.md`). Si una tarea resuelve un pendiente de otra spec, lo cita (`0075/B1` en las antiguas, `0077/P2` en las nuevas) y, al marcarla `[X]`, ese pendiente pasa a `hecho (spec NNNN, Tnnn)` **en ese momento** en su spec de origen.
+6. **Registro y cierre:** la última fase de `tasks.md` es fija: comprobaciones, regenerar sin sincronizar, navegador, `ARQUITECTURA.md` (y README si cambia el uso), `CHANGELOG.md`, `docs/criterios.md` (una fila por cada `SC-`) con `docs/fuente/historial.json` y `python docs/generar.py`. Después, `**Estado**: cerrada` y la línea de cierre en «Registro de cambios de la spec».
 
-Las únicas excepciones al proceso son las erratas de una línea y los cambios de plan dictados en el chat (ver `plan.md`). Aun así se registran con «sin spec».
+La constitución (`.specify/memory/constitution.md`) resume `CLAUDE.md` y estas reglas; si no coinciden, mandan `CLAUDE.md` y las reglas, y se corrige la constitución en el mismo cambio.
 
+## Specs antiguas (0001–0076)
 
+Tienen `spec.md`, `backlog.md` y `tareas.md` (plantilla en `specs/_plantilla/`). No hay backlog global: cada spec tiene el suyo. Si se toca una de ellas, sus ítems siguen su ciclo: `en curso (spec NNNN, Tn)` al empezar la tarea que los resuelve y `hecho (spec NNNN, Tn)` al terminarla, en el backlog de origen; y ninguna se cierra sin su «Revisión al cierre».
+
+## Lo que comprueba `comprobar.py specs`
+
+- Número de 4 cifras en cada carpeta y `create-new-feature.ps1` con `{0:0000}` (una actualización de Spec Kit lo devolvería a 3).
+- Specs antiguas cerradas: criterios marcados, tareas `hecha`, backlog citado en `hecho` y «Revisión al cierre».
+- Specs de Spec Kit cerradas: `spec.md`, `plan.md` y `tasks.md`; ninguna tarea sin `[X]`; ningún `[NEEDS CLARIFICATION]`; línea de cierre en el registro; pendientes citados en `hecho`.
+- `docs/ingenieria-inversa.html` al día (spec 0024) y las reglas (spec 0020).
+
+## Excepciones
+
+Las únicas excepciones al proceso son las erratas de una línea, los cambios de plan dictados en el chat (ver `plan.md`) y los apuntes de peso (ver `peso.md`). Aun así se registran en `CHANGELOG.md` con «sin spec».

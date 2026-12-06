@@ -521,3 +521,12 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0075 | CA4 | `comprobar.py servidor` lo prueba y la generación sigue en OK. | Cumple | `servidor: OK` y `build_dashboard.py` con todo en OK |
 | 0075 | CA5 | Documentación e ingeniería inversa al día. | Cumple | `comprobar.py specs` y `docs`: OK |
 | 0075 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente, fuera del alcance |
+| 0076 | CA1 | `.specify/` en el proyecto, sin skills, y `check-prerequisites.ps1` responde. | Cumple | Listado de `.specify/`; `-Json -PathsOnly` con `SPECIFY_FEATURE_DIRECTORY` devuelve las rutas |
+| 0076 | CA2 | Una spec nueva sale como `0077-…` con la plantilla en español. | Cumple | `create-new-feature.ps1` en una copia temporal: `specs/0077-arreglos-0075/spec.md` en español |
+| 0076 | CA3 | Plantillas en español con `FR-`, `SC-`, `T001`, `[P]`, `[USn]` y las secciones propias. | Cumple | Lectura de `.specify/templates/overrides/`; `resolve-template.ps1` las devuelve |
+| 0076 | CA4 | Constitución en español, sin valores personales ni del plan. | Cumple | Búsqueda de kg, tiempos, ritmos y fechas: ninguno |
+| 0076 | CA5 | `comprobar.py specs` en OK con las antiguas y detecta los casos malos. | Cumple | Carpeta `specs` de prueba: 8 errores esperados; los casos buenos pasan |
+| 0076 | CA6 | `docs/generar.py` y `comprobar.py docs` en OK con `.specify/`. | Cumple | `docs: OK`; `criterios_de()` lee los `SC-` |
+| 0076 | CA7 | `sdd.md`, `specs/README.md`, `CLAUDE.md` y `ARQUITECTURA.md` describen el proceso nuevo. | Cumple | Lectura cruzada; `reglas: OK` |
+| 0076 | CA8 | Generación en OK; el dashboard no cambia. | Cumple | `build_dashboard.py` sin sincronizar: todo en OK |
+| 0076 | CA-cierre | Backlog revisado. | Cumple | B1, B2 y B3 pendientes, fuera del alcance |

@@ -15,10 +15,10 @@ description: "Tareas de la spec 0081: comparar entrenamientos y evolución del r
 
 ## Fase 2: Base (lógica sin DOM)
 
-- [ ] T002 `ui/comparar.js`: familias de métricas por tipo, `compararActividades(a, b)` con filas, diferencias, porcentajes, `sinDatos`, condiciones parecidas, avisos y colores (decisiones 3, 4 y 5 de `research.md`)
-- [ ] T003 `ui/comparar.js`: `resumenComparacion(c)` y `textoParaClaude(c)` (decisión 8), sin nombre, fecha exacta ni lugar
-- [ ] T004 `ui/comparar_pruebas.js` y modo `comparar` de `comprobar.py` (decisión 9), con los casos de la spec: 6:00 → 5:30, ceros, «Sin datos», deportes distintos, cautela, FC, fuerza, ciclismo y resumen sin métricas inventadas
-- [ ] T005 Verificar SC-002 con `comprobar.py comparar` y commit `feat(0081): lógica de la comparación y sus pruebas`
+- [X] T002 `ui/comparar.js`: familias de métricas por tipo, `compararActividades(a, b)` con filas, diferencias, porcentajes, `sinDatos`, condiciones parecidas, avisos y colores (decisiones 3, 4 y 5 de `research.md`)
+- [X] T003 `ui/comparar.js`: `resumenComparacion(c)` y `textoParaClaude(c)` (decisión 8), sin nombre, fecha exacta ni lugar
+- [X] T004 `ui/comparar_pruebas.js` y modo `comparar` de `comprobar.py` (decisión 9), con los casos de la spec: 6:00 → 5:30, ceros, «Sin datos», deportes distintos, cautela, FC, fuerza, ciclismo y resumen sin métricas inventadas
+- [X] T005 Verificar SC-002 con `comprobar.py comparar` y commit `feat(0081): lógica de la comparación y sus pruebas`
 
 ## Fase 3: Historias 1 y 4 - Elegir y comparar (P1/P2) 🎯
 

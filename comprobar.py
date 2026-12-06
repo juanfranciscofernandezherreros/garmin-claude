@@ -1,4 +1,4 @@
-"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016, 0020, 0023, 0032, 0033, 0058 y 0059).
+"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016, 0020, 0023, 0032, 0033, 0058, 0059 y 0081).
 
 Uso:
   python comprobar.py dashboard [ruta_html]    comprueba dashboard.html (o la ruta dada)
@@ -13,6 +13,7 @@ Uso:
   python comprobar.py servidor                 prueba las defensas de api/sincronizar de notas_local.py sin llamar a Garmin (spec 0058)
   python comprobar.py connectiq [carpeta]      comprueba la app del reloj: estructura, manifiesto y datos fuera de git (spec 0059)
   python comprobar.py git [carpeta]            comprueba la política de Git: hooks activos, rama, commits y etiquetas (spec 0080)
+  python comprobar.py comparar                 prueba la lógica de comparar entrenamientos (ui/comparar.js) con Node (spec 0081)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -386,6 +387,21 @@ def coherencia(ruta=None, datos=None):
     if r.returncode:
         return _informe("coherencia", [f"la comprobación ha fallado: {r.stderr.strip()[-300:]}"])
     return _informe("coherencia", json.loads(r.stdout))
+
+
+def comparar(_=None):
+    """Pruebas de ui/comparar.js (spec 0081) con ui/comparar_pruebas.js: diferencias, colores, avisos y resumen."""
+    print("Comprobando la lógica de comparar entrenamientos")
+    node = shutil.which("node")
+    if not node:
+        return _informe("comparar", [], ["sin Node no se puede comprobar"])
+    r = subprocess.run([node, str(ROOT / "ui" / "comparar_pruebas.js")], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=60)
+    if r.returncode:
+        return _informe("comparar", [f"las pruebas han fallado: {r.stderr.strip()[-300:]}"])
+    res = json.loads(r.stdout)
+    print(f"  {res['casos']} casos")
+    return _informe("comparar", res["errores"])
 
 
 def _textos(tx, codigo, errores):
@@ -1318,7 +1334,7 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

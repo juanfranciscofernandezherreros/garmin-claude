@@ -43,3 +43,5 @@ connectiq/bin/
 
 # Caché de las extensiones de Spec Kit (spec 0080)
 .specify/extensions/.cache/
+# Caché del catálogo de integraciones de Spec Kit (spec 0082)
+.specify/integrations/.cache/

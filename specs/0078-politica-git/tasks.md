@@ -55,15 +55,15 @@ description: "Tareas de la spec 0078: política de Git en la constitución"
 
 ## Fase N: Registro y cierre (fija)
 
-- [ ] T009 `docs/fuente/reglas.json` y `ARQUITECTURA.md` con la regla `git.md` (FR-008)
-- [ ] T010 `comprobar.py specs` (con `reglas` y `docs`) en OK (SC-003); `coherencia` no aplica
-- [ ] T011 SC-004: `git diff --stat main` sin `.py`, `.js`, `.bat`, `.kt` ni `.mc`, y `build_dashboard.py` sin sincronizar con todo en OK
-- [ ] T012 Navegador: el cambio no toca la interfaz; basta `navegador: OK` de T011
-- [ ] T013 `CHANGELOG.md`: entrada de la spec 0078
-- [ ] T014 `docs/criterios.md` (SC-001 a SC-005), `docs/fuente/historial.json` y `python docs/generar.py`; `comprobar.py specs` en OK
-- [ ] T015 Pendientes revisados en `spec.md` (P1 sigue `pendiente`); no resuelve pendientes de otras specs
-- [ ] T016 `**Estado**: cerrada` y línea de cierre en el registro; commit `docs(0078): cierre de la spec`
-- [ ] T017 SC-005: enseñar ficheros, commits y comprobaciones y pedir autorización; con el «pásalo», `pasar-a-main.md` con la etiqueta
+- [X] T009 `docs/fuente/reglas.json` y `ARQUITECTURA.md` con la regla `git.md` (FR-008)
+- [X] T010 `comprobar.py specs` (con `reglas` y `docs`) en OK (SC-003); `coherencia` no aplica
+- [X] T011 SC-004: `git diff --stat main` sin `.py`, `.js`, `.bat`, `.kt` ni `.mc`, y `build_dashboard.py` sin sincronizar con todo en OK
+- [X] T012 Navegador: el cambio no toca la interfaz; basta `navegador: OK` de T011
+- [X] T013 `CHANGELOG.md`: entrada de la spec 0078
+- [X] T014 `docs/criterios.md` (SC-001 a SC-005), `docs/fuente/historial.json` y `python docs/generar.py`; `comprobar.py specs` en OK
+- [X] T015 Pendientes revisados en `spec.md` (P1 sigue `pendiente`); no resuelve pendientes de otras specs
+- [X] T016 `**Estado**: cerrada` y línea de cierre en el registro; commit `docs(0078): cierre de la spec`
+- [X] T017 SC-005: enseñar ficheros, commits y comprobaciones y pedir autorización (la integración y la etiqueta, con el «pásalo», según `pasar-a-main.md`; no son tareas de la spec)
 
 ---
 

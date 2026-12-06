@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-06
 
-**Estado**: aprobada
+**Estado**: cerrada
 
 **Petición**: el usuario pide incorporar a la constitución una política obligatoria de control de versiones con Git: conservar el historial; no desarrollar sobre `main`; comprobar estado y rama antes de modificar; una rama por cambio, creada antes de tocar ficheros, con prefijo (`feature/`, `fix/`, `hotfix/`, `refactor/`, `docs/`, `chore/`) y sin mezclar cambios; commits pequeños con Conventional Commits; pruebas antes de integrar; enseñar ficheros, commits y pruebas; su autorización para fusionar, hacer push o desplegar; nada de comandos destructivos sin autorización; etiquetas para las versiones publicadas; no sobrescribir cambios suyos; usar la gestión de ramas de Spec Kit si está disponible; avisar de cambios pendientes ajenos. Y un flujo fijo para cada petición (estado → rama base → rama → spec → plan → tareas → análisis → implementación con commits → pruebas → resumen → autorización → integración). Sin quitar los principios anteriores, conservando el historial y sin cambiar el comportamiento de la aplicación.
 
@@ -120,3 +120,4 @@ El historial de Git y los cambios del usuario no se sobrescriben ni se borran: n
 - 2026-12-06 — creada con `/speckit-specify`, en la rama `docs/0078-politica-git`, con las cuatro decisiones del usuario sobre los choques con `CLAUDE.md`.
 - 2026-12-06 — aprobada por el usuario.
 - 2026-12-06 — plan aprobado por el usuario.
+- 2026-12-06 — implementada en `docs/0078-politica-git` con commits por fase, verificada y cerrada. P1 sigue `pendiente`; no resuelve pendientes de otras specs. T017: resumen enseñado y autorización pedida; la integración y la etiqueta, con el «pásalo».

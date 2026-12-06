@@ -536,3 +536,8 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0077 | SC-004 | Generación sin sincronizar con todo en OK. | Cumple | `build_dashboard.py`: plan, coherencia, dashboard, navegador y servidor en OK |
 | 0077 | SC-005 | Spec de Spec Kit en curso sin `tasks.md`: 0 errores; cerrada: 1. | Cumple | Carpeta `specs` temporal: 0 en curso, 1 («cerrada sin tasks.md») cerrada |
 | 0077 | SC-006 | `docs` cuenta las mismas specs cerradas que `specs`; una de Spec Kit que falte en el historial da error. | Cumple | `comprobar.py specs`: 72 cerradas en `specs` y en `docs`; copia del HTML sin `<b>0077</b>` en el historial: 1 error («la spec 0077 no está en el historial») |
+| 0078 | SC-001 | Constitución 1.1.0 con los 7 principios anteriores y el VIII, sin huecos. | Cumple | Lectura: I–VII con el mismo sentido (el III remite al VIII), VIII con las 18 reglas y el flujo; sin `[…]` de plantilla |
+| 0078 | SC-002 | Constitución, `CLAUDE.md`, `git.md`, `sdd.md` y `pasar-a-main.md` no se contradicen. | Cumple | `git grep` de commit, push, rama y etiqueta en el proceso: 0 frases antiguas, 0 contradicciones |
+| 0078 | SC-003 | `comprobar.py specs` en OK con la regla nueva. | Cumple | `specs`, `reglas` y `docs` en OK |
+| 0078 | SC-004 | Sin código y generación en OK. | Cumple | `git diff --stat main` sin `.py`, `.js`, `.bat`, `.kt` ni `.mc`; `build_dashboard.py`: plan, coherencia, dashboard, navegador y servidor en OK |
+| 0078 | SC-005 | El propio cambio sigue la política. | Cumple | Rama `docs/0078-politica-git`, commits `docs(0078): …` durante la implementación y resumen antes de pedir autorización; la etiqueta, con el «pásalo» |

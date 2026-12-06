@@ -46,7 +46,7 @@ description: "Tareas de la spec 0080: la política de Git se cumple sola"
 ## Fase N: Registro y cierre (fija)
 
 - [X] T014 `ARQUITECTURA.md` y `docs/fuente/` (ficheros nuevos, modo `git`, regla) y `python docs/generar.py`
-- [ ] T015 `comprobar.py specs` en OK (con `git` en la copia de trabajo, con los hooks activados solo para la prueba si hace falta); generación sin sincronizar en OK; navegador: basta `navegador: OK`
-- [ ] T016 `CHANGELOG.md`, `docs/criterios.md` (SC-001 a SC-005) y `docs/fuente/historial.json`
-- [ ] T017 Pendientes revisados (P1 sigue `pendiente`); `**Estado**: cerrada` y línea de cierre; commit `docs(0080): documentación y cierre de la spec`
-- [ ] T018 Enseñar ficheros, commits y comprobaciones y pedir autorización (la integración, `core.hooksPath` en la carpeta principal y la etiqueta, con el «pásalo»; SC-005 en la carpeta principal tras activar)
+- [X] T015 `comprobar.py specs` en OK (con `git` en la copia de trabajo, con los hooks activados solo para la prueba si hace falta); generación sin sincronizar en OK; navegador: basta `navegador: OK`
+- [X] T016 `CHANGELOG.md`, `docs/criterios.md` (SC-001 a SC-005) y `docs/fuente/historial.json`
+- [X] T017 Pendientes revisados (P1 sigue `pendiente`); `**Estado**: cerrada` y línea de cierre; commit `docs(0080): documentación y cierre de la spec`
+- [X] T018 Enseñar ficheros, commits y comprobaciones y pedir autorización (la integración, `core.hooksPath` en la carpeta principal y la etiqueta, con el «pásalo»; SC-005 en la carpeta principal tras activar)

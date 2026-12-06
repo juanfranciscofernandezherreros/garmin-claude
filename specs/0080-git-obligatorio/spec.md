@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-06
 
-**Estado**: aprobada
+**Estado**: cerrada
 
 **Petición**: «Quiero que lo hagas posible para no tener que estar pendiente ya que eso es obligatorio siempre»: que la política de Git (regla `git.md`, spec 0078) no dependa de que Claude o el usuario se acuerden, sino que se compruebe y se bloquee sola.
 
@@ -105,3 +105,4 @@ Al ejecutar `/speckit-specify`, la extensión `git` de Spec Kit crea la rama del
 - 2026-12-06 — creada en la rama `feature/0080-git-obligatorio` con las decisiones del usuario (los cuatro mecanismos; Claude activa los hooks al integrar).
 - 2026-12-06 — aprobada por el usuario.
 - 2026-12-06 — plan aprobado por el usuario.
+- 2026-12-06 — implementada en `feature/0080-git-obligatorio` con commits por fase, verificada (SC-001 a SC-005) y cerrada. Resuelve 0078/P1 (T008) y 0076/B2 (T010); P1 sigue `pendiente`. Los hooks quedan activos (`core.hooksPath`, autorizado por el usuario). T018: resumen enseñado y autorización pedida; la integración y la etiqueta, con el «pásalo».

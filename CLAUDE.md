@@ -20,6 +20,7 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 | [coherencia.md](.claude/rules/coherencia.md) | siempre | Todas las pestañas dicen lo mismo: un solo sitio para cada dato, `comprobar.py coherencia` y revisión tras cada cambio. |
 | [revision-media.md](.claude/rules/revision-media.md) | siempre | «Haz la revisión de la media»: sincronizar, preguntar lo que falte, señales y recomendación sobre el objetivo, sin cambiar el plan. |
 | [revision-pestanas.md](.claude/rules/revision-pestanas.md) | siempre | «Revisa todas las pestañas»: las 10, cruces fijos, contradicciones importantes y menores, sin cambiar nada. |
+| [git.md](.claude/rules/git.md) | siempre | Rama por cambio antes de tocar nada, commits con Conventional Commits, autorización para integrar, etiquetas y sin comandos destructivos. |
 | [pasar-a-main.md](.claude/rules/pasar-a-main.md) | siempre | «Pásalo»: ficheros uno a uno, PR a main, carpeta principal al día, regenerar y reiniciar el dashboard. |
 
 ## Idioma
@@ -50,10 +51,15 @@ Todo el entrenamiento va pensado para la **Media Maratón de Madrid del 4 de abr
 
 ## Commits y GitHub
 
-- No hagas commit ni push sin que el usuario lo pida.
-- Mensajes de commit en español, describiendo el cambio.
-- Termina el mensaje con la línea `Co-Authored-By` que indique el sistema.
-- Antes de subir, revisa `git status` y añade los ficheros uno a uno. Nunca `git add .` sin mirar la lista.
+La política completa está en la regla [git.md](.claude/rules/git.md) (spec 0078).
+
+- Antes de tocar nada, `git status` y la rama activa; avisa si hay cambios pendientes ajenos a la tarea.
+- Cada cambio, en su propia rama desde `main`, creada **antes** del primer fichero: `<prefijo>/<NNNN>-<nombre>` (`feature/`, `fix/`, `hotfix/`, `refactor/`, `docs/`, `chore/`). Nunca sobre `main`.
+- Commits pequeños durante el trabajo, en esa rama, sin pedirlos. Push, PR, merge, etiquetas y despliegues, **solo** con la autorización del usuario para ese cambio («pásalo»).
+- Mensajes con Conventional Commits: tipo en inglés y descripción en español (`fix(0079): …`). Termina el mensaje con la línea `Co-Authored-By` que indique el sistema.
+- Añade los ficheros uno a uno. Nunca `git add .` sin mirar la lista.
+- Antes de pedir autorización, enseña ficheros modificados, commits y resultado de las comprobaciones.
+- Nada de comandos destructivos de Git ni de reescribir el historial sin autorización expresa.
 
 ## Rutina manual
 

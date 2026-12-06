@@ -4,12 +4,14 @@ Se aplica siempre (spec 0071). Cuando el usuario diga **«pásalo»** (o algo eq
 
 ## Pasos
 
-1. `git status` y añadir los ficheros **uno a uno** (nunca `git add .`). Nunca `.env`, `.garmin_tokens`, `dashboard.html`, logs ni datos (regla `privacidad.md`).
-2. Commit en español que describa el cambio, con la línea `Co-Authored-By` que indique el sistema, y subida de la rama.
+0. Antes del «pásalo», ya enseñados al usuario: ficheros modificados, commits de la rama y resultado de las comprobaciones (regla `git.md`).
+1. `git status` y añadir lo que quede **uno a uno** (nunca `git add .`). Nunca `.env`, `.garmin_tokens`, `dashboard.html`, logs ni datos (regla `privacidad.md`).
+2. Commit de lo que quede con Conventional Commits (`tipo(NNNN): descripción en español`), con la línea `Co-Authored-By` que indique el sistema, y subida de la rama del cambio (`git push -u origin <rama>`).
 3. PR contra `main` y mezclarla.
 4. En la carpeta principal, `C:\Develop\garmin-claude`: `git pull --ff-only` y `.\.venv\Scripts\python.exe build_dashboard.py`, **sin sincronizar**, con todo en OK.
+4b. Etiqueta anotada `vAAAA.MM.DD-N` sobre el merge y su subida (`git push origin <etiqueta>`), según `git.md`.
 5. Si el cambio toca código (`notas_local.py`, `datos_dashboard.py`, `build_dashboard.py`, `coach.py`, `ui/` o los scripts de sincronización), reiniciar el programa del dashboard: cerrar `notas_local.py` y abrir `Abrir dashboard.bat`. Comprobar que `http://127.0.0.1:5182` sirve lo nuevo.
-6. Decir en una frase que **ya está en su dashboard**, con el enlace a la PR y si hay que recargar la página. Sin hablar de «worktree».
+6. Decir en una frase que **ya está en su dashboard**, con el enlace a la PR, la etiqueta y si hay que recargar la página. Sin hablar de «worktree».
 
 ## Antes de pasarlo
 
@@ -20,4 +22,4 @@ Se aplica siempre (spec 0071). Cuando el usuario diga **«pásalo»** (o algo eq
 
 - Solo con el «pásalo» del usuario **para ese cambio**: no hay permiso general para subir (CLAUDE.md).
 - No compila ni instala las apps del móvil; eso se pide aparte.
-- Si algo falla (conflicto, `git pull` que no avanza, una comprobación en rojo), **se para** y se dice qué ha pasado. Sin `stash`, `reset` ni `checkout` por cuenta propia.
+- Si algo falla (conflicto, `git pull` que no avanza, una comprobación en rojo), **se para** y se dice qué ha pasado. Sin `stash`, `reset`, `checkout` ni ningún otro comando destructivo de la lista de `git.md` por cuenta propia.

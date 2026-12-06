@@ -30,7 +30,7 @@ description: "Tareas de la spec 0078: política de Git en la constitución"
 
 **Objetivo**: la política escrita en un solo sitio (principio V).
 
-- [ ] T002 Crear `.claude/rules/git.md` (sin `paths:`, se aplica siempre) con: comprobación previa y cambios ajenos, rama por cambio y su nombre, creación en una copia de trabajo, commits y Conventional Commits, resumen y autorización, etiquetas, comandos destructivos, extensión `git` de Spec Kit y el flujo de 13 pasos (decisiones 3–7 de `research.md`)
+- [X] T002 Crear `.claude/rules/git.md` (sin `paths:`, se aplica siempre) con: comprobación previa y cambios ajenos, rama por cambio y su nombre, creación en una copia de trabajo, commits y Conventional Commits, resumen y autorización, etiquetas, comandos destructivos, extensión `git` de Spec Kit y el flujo de 13 pasos (decisiones 3–7 de `research.md`)
 
 **Punto de control**: `git.md` cubre las 18 reglas y el flujo de la petición
 
@@ -42,12 +42,12 @@ description: "Tareas de la spec 0078: política de Git en la constitución"
 
 **Prueba independiente**: lectura cruzada del paso 2 de `quickstart.md`.
 
-- [ ] T003 [US1] [US2] [US3] `.specify/memory/constitution.md` a 1.1.0: principio VIII (resumen de `git.md` con las 18 reglas y el flujo), III remite al VIII, «Flujo de trabajo» con la rama como paso 0, gobierno con `git.md`, informe de sincronización y fecha
-- [ ] T004 [P] [US2] `CLAUDE.md`: «Commits y GitHub» con la política (commits en la rama sí; push, PR, merge y etiquetas con autorización; Conventional Commits en español) y `git.md` en la tabla de reglas
-- [ ] T005 [P] [US2] [US3] `.claude/rules/pasar-a-main.md`: resumen antes del «pásalo», commit con Conventional Commits, etiqueta tras el merge y comandos destructivos según `git.md`
-- [ ] T006 [P] [US1] `.claude/rules/sdd.md`: paso 0, la rama del cambio antes de `/speckit-specify`
-- [ ] T007 [P] [US2] `.claude/skills/dashboard-al-dia/SKILL.md` y `.specify/templates/overrides/tasks-template.md`: la frase de los commits, según `git.md`
-- [ ] T008 Verificar SC-001 y SC-002 (pasos 1 y 2 de `quickstart.md`) y commit `docs(0078): política de Git en la constitución y las reglas`
+- [X] T003 [US1] [US2] [US3] `.specify/memory/constitution.md` a 1.1.0: principio VIII (resumen de `git.md` con las 18 reglas y el flujo), III remite al VIII, «Flujo de trabajo» con la rama como paso 0, gobierno con `git.md`, informe de sincronización y fecha
+- [X] T004 [P] [US2] `CLAUDE.md`: «Commits y GitHub» con la política (commits en la rama sí; push, PR, merge y etiquetas con autorización; Conventional Commits en español) y `git.md` en la tabla de reglas
+- [X] T005 [P] [US2] [US3] `.claude/rules/pasar-a-main.md`: resumen antes del «pásalo», commit con Conventional Commits, etiqueta tras el merge y comandos destructivos según `git.md`
+- [X] T006 [P] [US1] `.claude/rules/sdd.md`: paso 0, la rama del cambio antes de `/speckit-specify`
+- [X] T007 [P] [US2] `.claude/skills/dashboard-al-dia/SKILL.md` y `.specify/templates/overrides/tasks-template.md`: la frase de los commits, según `git.md`
+- [X] T008 Verificar SC-001 y SC-002 (pasos 1 y 2 de `quickstart.md`) y commit `docs(0078): política de Git en la constitución y las reglas`
 
 **Punto de control**: 0 contradicciones en la lectura cruzada
 

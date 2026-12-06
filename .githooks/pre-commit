@@ -1,0 +1,13 @@
+#!/bin/sh
+# Rechaza commits fuera de una rama de cambio (spec 0080, regla git.md).
+. "$(dirname "$0")/comun.sh"
+rama=$(git symbolic-ref --short -q HEAD)
+if [ -z "$rama" ]; then
+    echo "Commit rechazado: no estás en ninguna rama (HEAD suelto)." >&2
+    como_crear_rama; exit 1
+fi
+if ! es_rama_de_cambio "$rama"; then
+    echo "Commit rechazado: «$rama» no es una rama de cambio. Nunca se trabaja sobre main ni sobre claude/…" >&2
+    como_crear_rama; exit 1
+fi
+exit 0

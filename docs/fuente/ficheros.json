@@ -251,7 +251,7 @@
  },
  "comprobar.py": {
   "grupo": "Comprobación",
-  "que": "Comprobaciones automáticas, con diez modos: `plan`, `dashboard`, `navegador`, `specs`, `reglas`, `entrenamientos`, `docs`, `apk`, `android` y `servidor` (ver la sección 9).",
+  "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git.",
   "cuando": "En la generación, al cerrar una spec o a mano"
  },
  "comprobar_navegador.js": {
@@ -576,7 +576,7 @@
  },
  ".gitattributes": {
   "grupo": "Configuración",
-  "que": "Deja `ui/vendor/` sin cambiar los finales de línea, para que la huella de Swagger UI siga valiendo.",
+  "que": "Deja `ui/vendor/` sin cambiar los finales de línea, para que la huella de Swagger UI siga valiendo, y los hooks de `.githooks/` y `.claude/hooks/` con LF para que `sh` los ejecute (spec 0080).",
   "cuando": "—"
  },
  "connectiq/README.md": {
@@ -651,7 +651,7 @@
  },
  ".specify/memory/constitution.md": {
   "grupo": "Claude",
-  "que": "Constitución de Spec Kit en español (spec 0076): las reglas de producto (la media manda, privacidad, decide el usuario, español, un solo sitio para cada dato, una interfaz para todas las salidas, verificado y documentado y control de versiones con Git), sin valores del plan ni personales. Desde la spec 0079 (versión 2.0.0) manda sobre `CLAUDE.md` y `.claude/rules/`, que la desarrollan.",
+  "que": "Constitución de Spec Kit en español (spec 0076): las reglas de producto (la media manda, privacidad, decide el usuario, español, un solo sitio para cada dato, una interfaz para todas las salidas, verificado y documentado y control de versiones con Git), sin valores del plan ni personales. Desde la spec 0079 (versión 2.0.0; 2.1.0 con la spec 0080) manda sobre `CLAUDE.md` y `.claude/rules/`, que la desarrollan.",
   "cuando": "Con `/speckit-plan` y `/speckit-analyze`"
  },
  ".specify/scripts/powershell/create-new-feature.ps1": {
@@ -678,5 +678,40 @@
   "grupo": "Claude",
   "que": "Plantilla en español de `tasks.md` (spec 0076): tareas por historia y una fase final fija de registro y cierre (comprobaciones, regenerar, navegador, ARQUITECTURA, CHANGELOG, criterios e ingeniería inversa).",
   "cuando": "Con `/speckit-tasks`"
+ },
+ ".githooks/comun.sh": {
+  "grupo": "Comprobación",
+  "que": "Expresiones de rama y de mensaje de la regla `git.md` y los avisos comunes de los hooks (spec 0080). `comprobar.py git` avisa si dejan de ser las suyas.",
+  "cuando": "La cargan los hooks"
+ },
+ ".githooks/pre-commit": {
+  "grupo": "Comprobación",
+  "que": "Hook de Git (spec 0080): rechaza el commit si la rama no es de cambio (`<prefijo>/<NNNN>-<nombre>` o `fix/errata-…`), en `main` o con HEAD suelto.",
+  "cuando": "En cada commit, con `core.hooksPath` = `.githooks`"
+ },
+ ".githooks/commit-msg": {
+  "grupo": "Comprobación",
+  "que": "Hook de Git (spec 0080): exige `tipo(NNNN): descripción` con el número de la rama (sin ámbito en las erratas); deja pasar los `Merge …`.",
+  "cuando": "En cada commit"
+ },
+ ".githooks/pre-push": {
+  "grupo": "Comprobación",
+  "que": "Hook de Git (spec 0080): rechaza cualquier subida a `main` o `master`; ramas y etiquetas pasan.",
+  "cuando": "En cada push"
+ },
+ ".claude/hooks/rama-del-cambio.sh": {
+  "grupo": "Claude",
+  "que": "Bloqueo de Claude Code (spec 0080): antes de Edit, Write o NotebookEdit, un fichero del repositorio no ignorado por git solo se edita en una rama de cambio; si no, sale con 2 y el motivo.",
+  "cuando": "Antes de cada edición de Claude"
+ },
+ ".claude/settings.json": {
+  "grupo": "Claude",
+  "que": "Configuración de Claude Code del proyecto: registra el bloqueo `rama-del-cambio.sh` como hook `PreToolUse` (spec 0080).",
+  "cuando": "Al abrir una sesión de Claude Code"
+ },
+ ".specify/extensions/git/git-config.yml": {
+  "grupo": "Claude",
+  "que": "Configuración de la extensión `git` de Spec Kit (spec 0080): commits automáticos con Conventional Commits tras specify, plan, tasks e implement; la rama, con `GIT_BRANCH_NAME`.",
+  "cuando": "Con `/speckit-specify` y los demás `/speckit-*`"
  }
 }

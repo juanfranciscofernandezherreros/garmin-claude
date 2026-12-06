@@ -1,0 +1,11 @@
+#!/bin/sh
+# Rechaza subir directamente a main o master (spec 0080, regla git.md): a main se llega con una PR y el «pásalo».
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$remote_ref" in
+        refs/heads/main|refs/heads/master)
+            echo "Push rechazado: no se sube directamente a ${remote_ref#refs/heads/}." >&2
+            echo "  Sube la rama del cambio (git push -u origin <rama>) y abre una PR; se mezcla con el «pásalo» del usuario." >&2
+            exit 1 ;;
+    esac
+done
+exit 0

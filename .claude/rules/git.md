@@ -25,7 +25,15 @@ Se aplica siempre (spec 0078), a **todo** cambio de ficheros del proyecto, sea d
   Sin seguimiento de `main`, un `git push` sin argumentos nunca apunta a `main`. La primera subida, con `git push -u origin <rama>`.
 - Un cambio por rama: si aparece otro, va en otra rama (y en otra spec).
 - Los apuntes de peso y los cambios del plan dictados en el chat se guardan en Supabase, no en ficheros: no necesitan rama. Si tocan ficheros, sí.
-- Si algún día se instala la extensión `git` de Spec Kit, la rama la crea ella: no se crea otra.
+- Con spec, la rama la crea la extensión `git` de Spec Kit al empezar `/speckit-specify` (spec 0080): no se crea otra. Antes, desde `origin/main` y con el nombre exacto:
+
+  ```powershell
+  git fetch origin
+  git switch --detach origin/main
+  $env:GIT_BRANCH_NAME = "docs/0081-nombre"   # después, /speckit-specify
+  ```
+
+  Tras crearla, `git branch --unset-upstream` si sigue a `main`. Las erratas sin spec, a mano como arriba.
 
 ## Commits
 
@@ -33,6 +41,26 @@ Se aplica siempre (spec 0078), a **todo** cambio de ficheros del proyecto, sea d
 - Formato **Conventional Commits**, con el tipo en inglés y la descripción en español: `tipo(NNNN): descripción`. Tipos: `feat`, `fix`, `docs`, `refactor`, `chore`, `test`, `style`, `perf`. El ámbito es el número de la spec (sin spec, se omite). Cuerpo opcional en español y la línea `Co-Authored-By` que indique el sistema.
 - Ficheros **uno a uno**, nunca `git add .`. Nunca `.env`, `.garmin_tokens`, `dashboard.html`, logs ni datos; nada de datos de salud en los mensajes (regla `privacidad.md`).
 - El historial no se reescribe: los commits antiguos se quedan como están.
+
+## Expresiones
+
+Las usan, tal cual, los hooks de `.githooks/`, el bloqueo de Claude Code (`.claude/hooks/rama-del-cambio.sh`) y `comprobar.py git`, que avisa si dejan de coincidir (spec 0080):
+
+- Rama de cambio: `^(feature|fix|hotfix|refactor|docs|chore)/[0-9]{4}-[a-z0-9][a-z0-9-]*$` o, para una errata, `^fix/errata-[a-z0-9][a-z0-9-]*$`.
+- Primera línea del mensaje: `^(feat|fix|docs|refactor|chore|test|style|perf)(\([0-9]{4}\))?!?: .+`. Con número en la rama, el ámbito `(NNNN)` es obligatorio y es el mismo; en una errata, sin ámbito. Se admiten los `Merge …` que genera Git.
+
+**Nunca** `--no-verify` (ni otra forma de saltarse los hooks) sin autorización expresa del usuario para ese caso.
+
+## Cómo se hace cumplir (spec 0080)
+
+Cuatro capas, de la más temprana a la más tardía:
+
+1. **Spec Kit** (`.specify/extensions/git/`): crea la rama al empezar la spec y hace commits automáticos tras specify, plan, tasks e implement (`git-config.yml`).
+2. **Claude Code** (`.claude/hooks/rama-del-cambio.sh`, registrado en `.claude/settings.json`): no deja editar un fichero del proyecto no ignorado por git fuera de una rama de cambio.
+3. **Git** (`.githooks/`, activo con `git config core.hooksPath .githooks`): `pre-commit` rechaza commits fuera de una rama de cambio, `commit-msg` los mensajes mal escritos y `pre-push` cualquier subida a `main`.
+4. **`comprobar.py git`** (también dentro de `comprobar.py specs`): avisa si los hooks no están activos o no usan las mismas expresiones, si la rama o sus commits incumplen y si un paso a `main` no tiene etiqueta.
+
+Si un hook rechaza algo, se corrige lo que dice (crear la rama, reescribir el mensaje); no se salta.
 
 ## Antes de integrar
 

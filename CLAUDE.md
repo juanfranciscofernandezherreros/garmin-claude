@@ -13,6 +13,8 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en Supabase y g
   `connectiq/` (Monkey C, Forerunner 255).
 - Plan de entrenamiento en Supabase, no en el código; el objetivo sale de `textos.objetivo`.
 - Proceso con Spec Kit 1.4.6 (desde la 0077) y política de Git en `.claude/rules/git.md` (0078).
+- La política de Git se cumple sola (0080): extensión `git` de Spec Kit, bloqueo en `.claude/settings.json`,
+  hooks en `.githooks/` (`core.hooksPath`) y `comprobar.py git`. Nunca `--no-verify` sin permiso.
 
 ## Arrancar y probar
 - Abrir: `Abrir dashboard.bat`. Sincronizar y regenerar todo: `Actualizar dashboard.bat`.

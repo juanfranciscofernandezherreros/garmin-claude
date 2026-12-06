@@ -1,8 +1,7 @@
 <!--
 Informe de sincronización
-- Versión: 1.1.0 → 2.0.0 (mayor: cambia el gobierno, spec 0079)
-- Gobierno: las reglas de producto viven aquí y mandan sobre CLAUDE.md, que pasa a ser la memoria técnica de una pantalla; .claude/rules/ desarrolla estos principios.
-- Principios ampliados con lo que salió de CLAUDE.md: I (decir qué aporta cada sesión), III (rutina manual y lo que no se toca sin preguntar), VII (la ingeniería inversa nunca a mano); «Restricciones técnicas» (rutas).
+- Versión: 2.0.0 → 2.1.0 (menor: principio VIII ampliado, spec 0080)
+- Principio VIII: la política de Git se hace cumplir sola, con cuatro capas (extensión git de Spec Kit, bloqueo de Claude Code, hooks de Git y comprobar.py git); prohibido saltarse los hooks sin autorización.
 - Quitado: nada.
 - Plantillas: no cambian.
 - Pendiente: nada.
@@ -66,12 +65,13 @@ Todo cambio de ficheros, del tamaño que sea, sigue la regla `git.md` (spec 0078
 
 - Se conserva todo el historial: NUNCA se reescribe ni se borra, y NUNCA se sobrescriben ni se borran cambios del usuario.
 - NUNCA se desarrolla sobre `main`. Antes de modificar nada se comprueban el estado de Git y la rama activa; si hay cambios pendientes ajenos a la tarea, se dice antes de seguir.
-- Cada cambio va en su propia rama, creada desde `main` **antes** de tocar ningún fichero, con prefijo y número de spec (`feature/`, `fix/`, `hotfix/`, `refactor/`, `docs/`, `chore/` + `NNNN-nombre`), y sin mezclar cambios de otras funcionalidades. Si la extensión `git` de Spec Kit está instalada, la rama la crea ella, sin duplicarla.
+- Cada cambio va en su propia rama, creada desde `main` **antes** de tocar ningún fichero, con prefijo y número de spec (`feature/`, `fix/`, `hotfix/`, `refactor/`, `docs/`, `chore/` + `NNNN-nombre`), y sin mezclar cambios de otras funcionalidades. Con spec, la rama la crea la extensión `git` de Spec Kit con `GIT_BRANCH_NAME`, sin duplicarla.
 - Durante la implementación, commits pequeños, coherentes y descriptivos en esa rama, con Conventional Commits: tipo en inglés y descripción en español (`docs(0078): …`).
 - Antes de integrar: pruebas y comprobaciones en OK, y se enseñan los ficheros modificados, los commits y el resultado.
 - Push, PR, merge en `main`, etiquetas y despliegues, SOLO con la autorización del usuario para ese cambio («pásalo»).
 - Cada paso a `main` es una versión publicada y lleva su etiqueta anotada `vAAAA.MM.DD-N`.
 - NINGÚN comando destructivo de Git (`reset --hard`, `push --force`, `rebase` o `--amend` de lo subido, `clean`, borrar ramas o etiquetas…) sin autorización expresa.
+- La política se hace cumplir sola (spec 0080): la extensión `git` de Spec Kit crea la rama, Claude Code no edita fuera de una rama de cambio, los hooks de `.githooks/` (activos con `core.hooksPath`) rechazan commits y pushes que incumplen, y `comprobar.py git` avisa de lo que se escape. NUNCA se saltan los hooks (`--no-verify`) sin autorización expresa para ese caso.
 
 Flujo obligatorio de cada petición: estado del repositorio → rama base → rama del cambio → spec → plan → tareas → análisis → implementación → commits → pruebas → resumen → autorización → integración.
 
@@ -103,4 +103,4 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 2.0.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-06
+**Versión**: 2.1.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-06

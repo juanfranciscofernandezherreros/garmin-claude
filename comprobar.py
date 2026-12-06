@@ -12,6 +12,7 @@ Uso:
   python comprobar.py android [ruta_json]      comprueba datos.json de la app nativa en Kotlin (spec 0033)
   python comprobar.py servidor                 prueba las defensas de api/sincronizar de notas_local.py sin llamar a Garmin (spec 0058)
   python comprobar.py connectiq [carpeta]      comprueba la app del reloj: estructura, manifiesto y datos fuera de git (spec 0059)
+  python comprobar.py git [carpeta]            comprueba la política de Git: hooks activos, rama, commits y etiquetas (spec 0080)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -239,8 +240,8 @@ def specs(carpeta=None):
     # Al cerrar una spec se revisan también las reglas (spec 0020): un .py o .bat nuevo debe estar en la suya
     if not (carpeta.parent / ".claude" / "rules").exists():
         return codigo
-    # …y que el HTML de ingeniería inversa siga al día (spec 0023)
-    return max(codigo, reglas(carpeta.parent), docs(carpeta.parent / "docs" / "ingenieria-inversa.html"))
+    # …que el HTML de ingeniería inversa siga al día (spec 0023) y que se cumpla la política de Git (spec 0080)
+    return max(codigo, reglas(carpeta.parent), docs(carpeta.parent / "docs" / "ingenieria-inversa.html"), git(carpeta.parent))
 
 
 # ----------------------------------------------------------------------------- plan (specs 0010 y 0040)
@@ -740,6 +741,90 @@ def reglas(raiz=None):
     return _informe("reglas", errores, avisos)
 
 
+# ----------------------------------------------------------------------------- git (spec 0080)
+
+# Las mismas expresiones que .claude/rules/git.md y .githooks/comun.sh: si dejan de coincidir, error
+RAMA_CAMBIO = r"^(feature|fix|hotfix|refactor|docs|chore)/[0-9]{4}-[a-z0-9][a-z0-9-]*$"
+RAMA_ERRATA = r"^fix/errata-[a-z0-9][a-z0-9-]*$"
+MENSAJE = r"^(feat|fix|docs|refactor|chore|test|style|perf)(\([0-9]{4}\))?!?: .+"
+HOOKS_GIT = ("pre-commit", "commit-msg", "pre-push")
+PRIMERA_VERSION = "v2026.12.06-1"   # desde este paso a main, cada merge lleva su etiqueta (spec 0078)
+ETIQUETA = r"^v\d{4}\.\d{2}\.\d{2}-\d+$"
+
+
+def _git(raiz, *args):
+    r = subprocess.run(["git", *args], cwd=raiz, capture_output=True, text=True, encoding="utf-8")
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def git(raiz=None):
+    """Lo que los hooks no pueden ver o se ha saltado: hooks activos, ramas, mensajes y etiquetas (spec 0080)."""
+    raiz = Path(raiz) if raiz else ROOT
+    print("Comprobando la política de Git")
+    errores, avisos = [], []
+    if _git(raiz, "rev-parse", "--git-dir") is None:
+        return _informe("git", [], ["no es un repositorio de git: se omite la comprobación"])
+
+    # 1. Hooks activos y presentes
+    ruta_hooks = _git(raiz, "config", "core.hooksPath")
+    if ruta_hooks != ".githooks":
+        errores.append(f"core.hooksPath es «{ruta_hooks or 'sin poner'}»: actívalo con git config core.hooksPath .githooks")
+    for h in HOOKS_GIT + ("comun.sh",):
+        if not (raiz / ".githooks" / h).exists():
+            errores.append(f"falta .githooks/{h}")
+    # 2. Las expresiones de los hooks (las de Git y el bloqueo de Claude Code las leen de comun.sh) son estas
+    comun = raiz / ".githooks" / "comun.sh"
+    if comun.exists():
+        t = comun.read_text(encoding="utf-8")
+        for nombre, valor in (("RAMA_CAMBIO", RAMA_CAMBIO), ("RAMA_ERRATA", RAMA_ERRATA), ("MENSAJE", MENSAJE)):
+            if f"{nombre}='{valor}'" not in t:
+                errores.append(f".githooks/comun.sh: {nombre} no es la expresión de git.md y de comprobar.py")
+    bloqueo = raiz / ".claude" / "hooks" / "rama-del-cambio.sh"
+    ajustes = raiz / ".claude" / "settings.json"
+    if not bloqueo.exists():
+        errores.append("falta .claude/hooks/rama-del-cambio.sh (bloqueo de Claude Code)")
+    elif "comun.sh" not in bloqueo.read_text(encoding="utf-8"):
+        errores.append(".claude/hooks/rama-del-cambio.sh no usa las expresiones de .githooks/comun.sh")
+    if not ajustes.exists() or "rama-del-cambio.sh" not in ajustes.read_text(encoding="utf-8"):
+        errores.append(".claude/settings.json no registra el bloqueo rama-del-cambio.sh")
+
+    # 3 y 4. Rama activa y sus commits
+    base = "origin/main" if _git(raiz, "rev-parse", "--verify", "-q", "origin/main") else "main"
+    rama = _git(raiz, "symbolic-ref", "--short", "-q", "HEAD") or ""
+    commits = [c.split("\t", 1) for c in (_git(raiz, "log", "--no-merges", "--format=%h%x09%s", f"{base}..HEAD") or "").splitlines() if c]
+    de_cambio = bool(re.match(RAMA_CAMBIO, rama) or re.match(RAMA_ERRATA, rama))
+    if commits and not de_cambio:
+        errores.append(f"la rama «{rama or 'HEAD suelto'}» tiene {len(commits)} commit(s) sobre {base} y no es una rama de cambio")
+    numero = re.match(r"^[a-z]+/(\d{4})-", rama)
+    for h, asunto in commits:
+        m = re.match(MENSAJE, asunto)
+        if not m:
+            errores.append(f"commit {h}: «{asunto}» no sigue el formato tipo(NNNN): descripción")
+        elif de_cambio and numero and m[2] != f"({numero[1]})":
+            errores.append(f"commit {h}: el ámbito debe ser ({numero[1]}), el número de la rama")
+        elif de_cambio and not numero and m[2]:
+            errores.append(f"commit {h}: en una errata el mensaje va sin ámbito")
+
+    # 5. Cada paso a main (merge de primer nivel) desde la primera versión tiene su etiqueta
+    desde = _git(raiz, "rev-list", "-n1", PRIMERA_VERSION)
+    if desde is None:
+        avisos.append(f"no está la etiqueta {PRIMERA_VERSION}: se omite la comprobación de etiquetas")
+    else:
+        etiquetados = set()
+        for linea in (_git(raiz, "for-each-ref", "--format=%(refname:short) %(objectname) %(*objectname)", "refs/tags") or "").splitlines():
+            nombre, *objetos = linea.split()
+            if re.match(ETIQUETA, nombre):
+                etiquetados.update(objetos)
+        for linea in (_git(raiz, "log", "--first-parent", "--merges", "--format=%H %h %s", base) or "").splitlines():
+            completo, corto, asunto = linea.split(" ", 2)
+            if completo not in etiquetados:
+                errores.append(f"el paso a main {corto} («{asunto}») no tiene etiqueta vAAAA.MM.DD-N")
+            if completo == desde:
+                break
+    print(f"  rama «{rama or 'HEAD suelto'}», {len(commits)} commit(s) sobre {base}")
+    return _informe("git", errores, avisos)
+
+
 # ----------------------------------------------------------------------------- entrenamientos (spec 0020)
 
 def entrenamientos(accion=None):
@@ -1233,7 +1318,7 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

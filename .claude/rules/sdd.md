@@ -4,7 +4,7 @@ Todo cambio del proyecto (código, plan, interfaz, documentación o configuraci�
 
 ## Con Spec Kit (specs nuevas)
 
-0. **Rama:** antes de nada, estado de Git y rama del cambio desde `main`, con prefijo y el número que tendrá la spec (regla `git.md`). Todo lo que sigue se hace en ella, con commits por el camino.
+0. **Rama:** antes de nada, estado de Git, `HEAD` en `origin/main` y `GIT_BRANCH_NAME=<prefijo>/<NNNN>-<nombre>`, con el número que tendrá la spec: la extensión `git` de Spec Kit crea la rama al lanzar `/speckit-specify` (regla `git.md`, spec 0080). Todo lo que sigue se hace en ella, con commits por el camino; los hooks rechazan lo que se salga de la política.
 1. **Spec:** `/speckit-specify` crea `specs/NNNN-nombre/spec.md` (**4 cifras**) con la plantilla en español de `.specify/templates/overrides/`, en estado `borrador`. Si quedan `[NEEDS CLARIFICATION]`, `/speckit-clarify`.
 2. **Aprobación del usuario** de `spec.md`: pasa a `aprobada`. Sin su sí, no se sigue. Si durante el trabajo aparece algo nuevo, se vuelve a la spec.
 3. **Plan y tareas:** `/speckit-plan` (`plan.md`, con la comprobación de la constitución) y `/speckit-tasks` (`tasks.md`). `/speckit-analyze` antes de implementar. El plan también lo aprueba el usuario.

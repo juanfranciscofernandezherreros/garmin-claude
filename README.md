@@ -101,6 +101,7 @@ La sincronización también recoge lo que cambia (últimos 30 días de actividad
 | La pestaña Notas dice que no puede guardar | Abre el dashboard con `Abrir dashboard.bat` y deja su ventana abierta. |
 | El dashboard se ve como antes de un cambio del programa | Cierra la ventana negra y vuelve a abrir el dashboard. |
 | `El puerto 5182 ya está en uso` | Normalmente el dashboard ya está abierto. Si acabas de actualizar el programa, cierra la ventana anterior y vuelve a abrirlo. |
+| Git rechaza un commit o un push («Commit rechazado», «Push rechazado») | Es la política de Git (spec 0080): crea la rama del cambio desde `main` o escribe el mensaje como `tipo(NNNN): descripción`, según diga el aviso. Nunca `--no-verify`. |
 
 El detalle de cada fallo queda en `sync.log`.
 

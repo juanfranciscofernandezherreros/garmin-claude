@@ -39,9 +39,9 @@ description: "Tareas de la spec 0080: la política de Git se cumple sola"
 
 ## Fase 7: Proceso y textos
 
-- [ ] T011 [P] `git.md` (las cuatro capas, el paso `git switch --detach origin/main` y `GIT_BRANCH_NAME` antes de `/speckit-specify`), `sdd.md` (paso 0), `pasar-a-main.md` (`comprobar.py git` y `core.hooksPath`)
-- [ ] T012 [P] Constitución 2.1.0 (VIII con los mecanismos), `CLAUDE.md` (≤ 40 líneas), `README.md` («Si algo falla»: commit rechazado) y `specs/README.md` (estado del producto)
-- [ ] T013 Commit `docs(0080): proceso y textos de la política automática`
+- [X] T011 [P] `git.md` (las cuatro capas, el paso `git switch --detach origin/main` y `GIT_BRANCH_NAME` antes de `/speckit-specify`), `sdd.md` (paso 0), `pasar-a-main.md` (`comprobar.py git` y `core.hooksPath`)
+- [X] T012 [P] Constitución 2.1.0 (VIII con los mecanismos), `CLAUDE.md` (≤ 40 líneas), `README.md` («Si algo falla»: commit rechazado) y `specs/README.md` (estado del producto)
+- [X] T013 Commit `docs(0080): proceso y textos de la política automática`
 
 ## Fase N: Registro y cierre (fija)
 

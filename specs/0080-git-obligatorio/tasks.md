@@ -15,12 +15,12 @@ description: "Tareas de la spec 0080: la política de Git se cumple sola"
 
 ## Fase 2: Base
 
-- [ ] T002 Expresiones de rama y mensaje en `.claude/rules/git.md` (decisión 2 de `research.md`), con la prohibición de `--no-verify` sin autorización
+- [X] T002 Expresiones de rama y mensaje en `.claude/rules/git.md` (decisión 2 de `research.md`), con la prohibición de `--no-verify` sin autorización
 
 ## Fase 3: Historia 1 - Git rechaza lo que incumple (P1) 🎯
 
-- [ ] T003 [US1] `.githooks/pre-commit`, `.githooks/commit-msg` y `.githooks/pre-push` (`sh`, mensajes en español), según la decisión 1
-- [ ] T004 [US1] Verificar SC-001 (paso 1 de `quickstart.md`) y commit `feat(0080): hooks de Git de la política`
+- [X] T003 [US1] `.githooks/pre-commit`, `.githooks/commit-msg` y `.githooks/pre-push` (`sh`, mensajes en español), según la decisión 1
+- [X] T004 [US1] Verificar SC-001 (paso 1 de `quickstart.md`) y commit `feat(0080): hooks de Git de la política`
 
 ## Fase 4: Historia 2 - Claude no edita fuera de una rama de cambio (P1)
 

@@ -34,6 +34,15 @@ Se aplica siempre (spec 0078), a **todo** cambio de ficheros del proyecto, sea d
 - Ficheros **uno a uno**, nunca `git add .`. Nunca `.env`, `.garmin_tokens`, `dashboard.html`, logs ni datos; nada de datos de salud en los mensajes (regla `privacidad.md`).
 - El historial no se reescribe: los commits antiguos se quedan como están.
 
+## Expresiones
+
+Las usan, tal cual, los hooks de `.githooks/`, el bloqueo de Claude Code (`.claude/hooks/rama-del-cambio.sh`) y `comprobar.py git`, que avisa si dejan de coincidir (spec 0080):
+
+- Rama de cambio: `^(feature|fix|hotfix|refactor|docs|chore)/[0-9]{4}-[a-z0-9][a-z0-9-]*$` o, para una errata, `^fix/errata-[a-z0-9][a-z0-9-]*$`.
+- Primera línea del mensaje: `^(feat|fix|docs|refactor|chore|test|style|perf)(\([0-9]{4}\))?!?: .+`. Con número en la rama, el ámbito `(NNNN)` es obligatorio y es el mismo; en una errata, sin ámbito. Se admiten los `Merge …` que genera Git.
+
+**Nunca** `--no-verify` (ni otra forma de saltarse los hooks) sin autorización expresa del usuario para ese caso.
+
 ## Antes de integrar
 
 1. Las comprobaciones y pruebas que toquen, en OK (`comprobar.py`, generación sin sincronizar).

@@ -1,0 +1,25 @@
+#!/bin/sh
+# Exige Conventional Commits con el número de la spec de la rama (spec 0080, regla git.md).
+. "$(dirname "$0")/comun.sh"
+linea=$(grep -v '^#' "$1" | head -n 1 | tr -d '\r')
+case "$linea" in
+    "Merge "*) exit 0 ;;
+esac
+if ! printf '%s\n' "$linea" | grep -Eq "$MENSAJE"; then
+    echo "Commit rechazado: el mensaje no sigue Conventional Commits." >&2
+    echo "  Escribe «tipo(NNNN): descripción en español», con tipo feat, fix, docs, refactor, chore, test, style o perf." >&2
+    echo "  Ejemplo: docs(0080): política de Git automática" >&2
+    exit 1
+fi
+rama=$(git symbolic-ref --short -q HEAD)
+numero=$(numero_de_rama "$rama")
+ambito=$(printf '%s\n' "$linea" | sed -n 's/^[a-z]*(\([0-9][0-9][0-9][0-9]\)).*/\1/p')
+if [ -n "$numero" ] && [ "$ambito" != "$numero" ]; then
+    echo "Commit rechazado: la rama «$rama» es de la spec $numero; el mensaje debe empezar por «tipo($numero): …»." >&2
+    exit 1
+fi
+if [ -z "$numero" ] && [ -n "$ambito" ]; then
+    echo "Commit rechazado: en una errata (sin spec) el mensaje va sin número: «fix: …»." >&2
+    exit 1
+fi
+exit 0

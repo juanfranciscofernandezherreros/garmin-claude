@@ -530,3 +530,9 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0076 | CA7 | `sdd.md`, `specs/README.md`, `CLAUDE.md` y `ARQUITECTURA.md` describen el proceso nuevo. | Cumple | Lectura cruzada; `reglas: OK` |
 | 0076 | CA8 | Generación en OK; el dashboard no cambia. | Cumple | `build_dashboard.py` sin sincronizar: todo en OK |
 | 0076 | CA-cierre | Backlog revisado. | Cumple | B1, B2 y B3 pendientes, fuera del alcance |
+| 0077 | SC-001 | Desde la carpeta principal, con copias de trabajo, `reglas` en OK con los mismos ficheros que desde una copia. | Cumple | Carpeta principal real con 25 copias: 2424 errores con el código anterior, 0 con el nuevo; 28 ficheros, igual que desde la copia |
+| 0077 | SC-002 | Un `.py` sin regla da exactamente 1 error; al quitarlo, 0. | Cumple | Carpeta temporal: `.py` y `.bat` sin regla, 1 error cada uno; sin ellos, 0 |
+| 0077 | SC-003 | `specs` y `docs` en OK desde la carpeta principal. | Cumple | `comprobar.specs()` sobre la carpeta principal con el código nuevo: `specs`, `reglas` y `docs` en OK |
+| 0077 | SC-004 | Generación sin sincronizar con todo en OK. | Cumple | `build_dashboard.py`: plan, coherencia, dashboard, navegador y servidor en OK |
+| 0077 | SC-005 | Spec de Spec Kit en curso sin `tasks.md`: 0 errores; cerrada: 1. | Cumple | Carpeta `specs` temporal: 0 en curso, 1 («cerrada sin tasks.md») cerrada |
+| 0077 | SC-006 | `docs` cuenta las mismas specs cerradas que `specs`; una de Spec Kit que falte en el historial da error. | Cumple | `comprobar.py specs`: 72 cerradas en `specs` y en `docs`; copia del HTML sin `<b>0077</b>` en el historial: 1 error («la spec 0077 no está en el historial») |

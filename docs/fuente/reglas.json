@@ -11,6 +11,6 @@
  "coherencia": "Un solo sitio para cada dato del plan, `comprobar.py coherencia` y revisión de las pestañas tras cada cambio.",
  "revision-media": "«Haz la revisión de la media»: datos, preguntas, señales y recomendación sobre el objetivo, sin cambiar el plan.",
  "revision-pestanas": "«Revisa todas las pestañas»: las 10, con cruces fijos, contradicciones importantes y menores, sin cambiar nada.",
- "git": "Rama por cambio desde `main` antes de tocar nada, commits con Conventional Commits en español, autorización para push y merge, etiqueta `vAAAA.MM.DD-N` en cada paso a `main` y sin comandos destructivos.",
+ "git": "Rama por cambio desde `main` antes de tocar nada, commits con Conventional Commits en español, autorización para push y merge, etiqueta `vAAAA.MM.DD-N` en cada paso a `main` y sin comandos destructivos; se cumple sola con la extensión de Spec Kit, el bloqueo de Claude Code, los hooks de Git y `comprobar.py git` (spec 0080).",
  "pasar-a-main": "«Pásalo»: ficheros uno a uno, PR mezclada en main, carpeta principal al día, dashboard regenerado y reiniciado."
 }

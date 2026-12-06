@@ -744,7 +744,7 @@ def servidor(_=None):
 
     No llama a Garmin ni a Supabase: _ejecutar se sustituye por uno que solo anota qué script se pidió.
     """
-    import http.client, inspect, socket, threading, time
+    import contextlib, http.client, inspect, io, socket, struct, threading, time
     import notas_local as nl
     print("Comprobando api/sincronizar de notas_local.py (sin llamar a Garmin)")
     errores = []
@@ -820,9 +820,32 @@ def servidor(_=None):
         cuerpo = espera("fallo de Garmin", 502, pedir(), 1)
         if SECRETO in cuerpo:
             errores.append("fallo de Garmin: la respuesta lleva la salida de error del script")
+        modo["fallo"] = None
+        # Navegador que corta mientras se le envía el dashboard (spec 0075): ni traza ni servidor parado.
+        # La página es falsa y tarda medio segundo en «generarse», como la real; el navegador corta antes
+        # de que se envíe. No se toca Supabase.
+        def pagina_lenta(fresco=False, solo_datos=False):
+            time.sleep(0.5)
+            return {}, b"<html><body>" + b"x" * 1_000_000 + b"</body></html>"
+        datos_originales = nl.datos_actuales
+        nl.datos_actuales = pagina_lenta
+        salida_errores = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(salida_errores):
+                for _ in range(3):
+                    with socket.create_connection(("127.0.0.1", puerto), timeout=10) as s:
+                        s.sendall(f"GET / HTTP/1.1\r\nHost: 127.0.0.1:{puerto}\r\n\r\n".encode())
+                        time.sleep(0.1)
+                        s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))  # corte inmediato
+                time.sleep(1.5)
+        finally:
+            nl.datos_actuales = datos_originales
+        if "Traceback" in salida_errores.getvalue() or "Exception occurred" in salida_errores.getvalue():
+            errores.append("conexión cortada por el navegador: el servidor escribe una traza")
+        espera("petición después de un corte", 200, pedir(), 2)
     finally:
         srv.shutdown(); srv.server_close(); nl._ejecutar = original
-    print("  defensas, una sola a la vez, sin tokens y respuesta sin datos")
+    print("  defensas, una sola a la vez, sin tokens, respuesta sin datos y cortes del navegador sin traza")
     return _informe("servidor", errores)
 
 

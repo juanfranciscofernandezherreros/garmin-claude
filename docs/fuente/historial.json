@@ -74,5 +74,6 @@
  "0077": "La comprobación de reglas no mira las copias de trabajo, las specs de Spec Kit a medio hacer no dan error y las cerradas se comprueban en la documentación.",
  "0078": "Política de Git: rama por cambio, Conventional Commits, autorización para integrar y etiquetas, en la regla git.md y la constitución 1.1.0.",
  "0079": "CLAUDE.md corto como memoria técnica; las reglas de producto en la constitución 2.0.0, que manda, y el estado del producto en specs/README.md.",
- "0080": "La política de Git se cumple sola: extensión git de Spec Kit, bloqueo de Claude Code, hooks de Git (`.githooks/`) y `comprobar.py git`; constitución 2.1.0."
+ "0080": "La política de Git se cumple sola: extensión git de Spec Kit, bloqueo de Claude Code, hooks de Git (`.githooks/`) y `comprobar.py git`; constitución 2.1.0.",
+ "0081": "Comparar entrenamientos en la pestaña Actividad: dos actividades del mismo deporte, diferencias respecto a la más antigua, colores solo con condiciones parecidas, resumen local y «Copiar para Claude» (`ui/comparar.js`, `comprobar.py comparar`)."
 }

@@ -378,6 +378,18 @@
    "funcion": "renderPs",
    "titulo": "Historial de la báscula",
    "estado": "pendiente"
+  },
+  {
+   "seccion": "ls",
+   "funcion": "openCmp",
+   "titulo": "Diferencias",
+   "estado": "pendiente"
+  },
+  {
+   "seccion": "ls",
+   "funcion": "openCmp",
+   "titulo": "Resumen",
+   "estado": "pendiente"
   }
  ]
 }

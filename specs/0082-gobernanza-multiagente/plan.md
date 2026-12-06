@@ -2,7 +2,7 @@
 
 **Carpeta**: `specs/0082-gobernanza-multiagente/` | **Fecha**: 2026-12-07 | **Spec**: [spec.md](spec.md)
 
-**Estado del plan**: aprobado por el propietario el 2026-12-07 en el chat; pendiente de materialización local.
+**Estado del plan**: aprobado por el propietario el 2026-12-07 en el chat; materializado en la rama `feature/0082-gobernanza-multiagente` (commit `5eb03a3`).
 
 ## Resumen
 

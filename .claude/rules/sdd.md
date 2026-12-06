@@ -12,7 +12,17 @@ Todo cambio del proyecto (código, plan, interfaz, documentación o configuraci�
 5. **Pendientes:** lo que surge fuera de alcance va a la tabla «Pendientes fuera de alcance» de `spec.md` (no hay `backlog.md`). Si una tarea resuelve un pendiente de otra spec, lo cita (`0075/B1` en las antiguas, `0077/P2` en las nuevas) y, al marcarla `[X]`, ese pendiente pasa a `hecho (spec NNNN, Tnnn)` **en ese momento** en su spec de origen.
 6. **Registro y cierre:** la última fase de `tasks.md` es fija: comprobaciones, regenerar sin sincronizar, navegador, `ARQUITECTURA.md` (y README si cambia el uso), `CHANGELOG.md`, `docs/criterios.md` (una fila por cada `SC-`) con `docs/fuente/historial.json` y `python docs/generar.py`, y la sección «Estado del producto» de `specs/README.md` si cambia lo que hace el producto o lo que está en curso. Después, `**Estado**: cerrada` y la línea de cierre en «Registro de cambios de la spec».
 
-Las reglas de producto viven en la constitución (`.specify/memory/constitution.md`); estas reglas las desarrollan y `CLAUDE.md` es la memoria técnica. Si no coinciden, manda la constitución y se corrige el otro fichero en el mismo cambio (spec 0079).
+## Reparto entre agentes (spec 0082)
+
+El proceso es el mismo con Codex y con Claude Code; quién hace cada paso lo fija `AGENTS.md` (principio IX de la constitución):
+
+- **Codex**: pasos 1 a 3 (`$speckit-specify`, `$speckit-clarify`, `$speckit-plan`, `$speckit-tasks` y `$speckit-analyze`). No implementa.
+- **Claude Code**: pasos 4 a 6. Antes de implementar comprueba que `spec.md` está `aprobada` y que el plan consta como aprobado; si no, no toca código de producción y lo dice. No cambia requisitos aprobados: si hace falta, vuelve a la spec y pide la aprobación.
+- **El usuario**: las aprobaciones de los pasos 2 y 3 y el «pásalo».
+- Los estados de la spec no cambian (`borrador`, `aprobada`, `en curso`, `cerrada`, `descartada`, `sustituida`) y cada aprobación se apunta en su «Registro de cambios de la spec».
+- Al pasar de un agente a otro, la transferencia de `AGENTS.md`: rama y artefactos commiteados, nunca la conversación. Si Codex no está, Claude hace todos los pasos.
+
+Las reglas de producto viven en la constitución (`.specify/memory/constitution.md`); estas reglas las desarrollan, `AGENTS.md` es el contrato común de los agentes (spec 0082) y `CLAUDE.md` es la memoria técnica. Si no coinciden, manda la constitución y se corrige el otro fichero en el mismo cambio (spec 0079).
 
 ## Specs antiguas (0001–0076)
 

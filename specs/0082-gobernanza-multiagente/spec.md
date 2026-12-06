@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Entrada**: Integrar Codex como analista y Claude Code como implementador, utilizando ambos Spec-Driven Development y las reglas existentes del proyecto.
 
@@ -197,5 +197,6 @@ Orquestación automática entre agentes; auditoría independiente automática; c
 | 2026-12-07 | Borrador inicial de la integración básica Codex y Claude bajo SDD. |
 | 2026-12-07 | El propietario aprueba el alcance A y posteriormente la especificación detallada 0082 en el chat. |
 | 2026-12-07 | El propietario aprueba el plan técnico y solicita tasks.md y análisis de coherencia. |
+| 2026-12-07 | Claude Code recupera la rama y ejecuta el análisis de coherencia con el procedimiento oficial de `speckit-analyze` 1.4.6 (solo lectura). Hallazgos: colisión del número 0082 con la rama `docs/0082-indice-specs`, sin integrar (el propietario decide seguir con 0082); el principio III choca con versionar los skills de Codex (el propietario elige versionarlos en `.agents/skills/` y precisar el principio en la 2.2.0); y la sesión no tiene Codex, Windows ni Supabase (el propietario autoriza implementar lo verificable y dejar pendientes las pruebas reales). Estado: `en curso`. |
 
 **Nota de materialización**: aprobaciones registradas a partir de las manifestaciones explícitas del propietario en la conversación; no equivalen a autorización de publicación. Número y rama pendientes de confirmar localmente. Sin implementación ni pruebas ejecutadas.

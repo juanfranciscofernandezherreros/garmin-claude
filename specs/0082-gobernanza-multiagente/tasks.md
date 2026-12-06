@@ -12,19 +12,19 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 
 ## Fase 1: Preparación
 
-- [ ] T001 Comprobar estado Git, rama activa, cambios pendientes, `origin/main` y disponibilidad del número 0082. Aplicar `.claude/rules/git.md`.
-- [ ] T002 Materializar los documentos aprobados de `specs/0082-gobernanza-multiagente/` siguiendo el mecanismo de creación de rama de Spec Kit, registrar aprobaciones humanas y guardar artefactos SDD mediante commits locales.
+- [X] T001 Comprobar estado Git, rama activa, cambios pendientes, `origin/main` y disponibilidad del número 0082. Aplicar `.claude/rules/git.md`.
+- [X] T002 Materializar los documentos aprobados de `specs/0082-gobernanza-multiagente/` siguiendo el mecanismo de creación de rama de Spec Kit, registrar aprobaciones humanas y guardar artefactos SDD mediante commits locales.
 - [ ] T003 Verificar versiones instaladas de Spec Kit, Codex CLI y Claude Code, hooks y extensión Git. Registrar resultados en `specs/0082-gobernanza-multiagente/research.md`.
 
 **Punto de control**: rama correcta, documentos aprobados y entorno identificado. Si hay bloqueo, no iniciar implementación.
 
 ## Fase 2: Base de gobernanza compartida
 
-- [ ] T004 Actualizar `.specify/memory/constitution.md` a 2.2.0 incorporando el principio de colaboración multiagente y manteniendo restricciones existentes.
-- [ ] T005 Crear `AGENTS.md` en raíz con jerarquía documental, roles, restricciones, flujo SDD, reglas Git, privacidad y transferencia.
-- [ ] T006 Adaptar `.claude/rules/sdd.md` al reparto de responsabilidades conservando estados y aprobaciones humanas.
-- [ ] T007 Actualizar `CLAUDE.md` para referenciar contrato común, conservar memoria técnica y reconocer rol de implementación.
-- [ ] T008 Verificar coherencia entre `AGENTS.md`, `CLAUDE.md`, constitución y reglas SDD y Git.
+- [X] T004 Actualizar `.specify/memory/constitution.md` a 2.2.0 incorporando el principio de colaboración multiagente y manteniendo restricciones existentes.
+- [X] T005 Crear `AGENTS.md` en raíz con jerarquía documental, roles, restricciones, flujo SDD, reglas Git, privacidad y transferencia.
+- [X] T006 Adaptar `.claude/rules/sdd.md` al reparto de responsabilidades conservando estados y aprobaciones humanas.
+- [X] T007 Actualizar `CLAUDE.md` para referenciar contrato común, conservar memoria técnica y reconocer rol de implementación.
+- [X] T008 Verificar coherencia entre `AGENTS.md`, `CLAUDE.md`, constitución y reglas SDD y Git.
 
 **Punto de control**: autoridad única sin contradicciones. Commit propuesto: `feat(0082): gobernanza compartida entre agentes`.
 
@@ -38,9 +38,9 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 
 ## Fase 4: Historia 2 — Codex como analista (P1)
 
-- [ ] T012 [US2] Verificar mecanismo oficial de instalación de integración Codex compatible con Spec Kit 1.4.6. Documentar comando y rutas reales en `research.md`.
-- [ ] T013 [US2] Instalar integración Codex únicamente en rama del cambio, inspeccionando archivos generados, previsiblemente en `.agents/skills/`.
-- [ ] T014 [US2] Comparar cambios con personalizaciones de `.specify/templates/overrides/`, `.specify/scripts/`, `.specify/extensions/git/` y configuración Claude.
+- [X] T012 [US2] Verificar mecanismo oficial de instalación de integración Codex compatible con Spec Kit 1.4.6. Documentar comando y rutas reales en `research.md`.
+- [X] T013 [US2] Instalar integración Codex únicamente en rama del cambio, inspeccionando archivos generados, previsiblemente en `.agents/skills/`.
+- [X] T014 [US2] Comparar cambios con personalizaciones de `.specify/templates/overrides/`, `.specify/scripts/`, `.specify/extensions/git/` y configuración Claude.
 - [ ] T015 [US2] Verificar Specify, Clarify, Plan, Tasks y Analyze con especificaciones existentes y numeración de cuatro cifras.
 - [ ] T016 [US2] Ejecutar escenario ficticio de análisis en entorno aislado: artefactos SDD y aprobaciones sin modificar producción.
 

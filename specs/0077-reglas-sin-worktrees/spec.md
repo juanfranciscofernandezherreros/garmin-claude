@@ -86,7 +86,7 @@ Un `.py` o `.bat` nuevo del proyecto sin su regla sigue haciendo fallar la compr
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| P1 | Valorar si otras comprobaciones que recorren carpetas (`docs/generar.py` usa git y no le afecta) necesitan la misma exclusión | Análisis de la spec 0077 | baja | pendiente |
+| P1 | Valorar si otras comprobaciones que recorren carpetas (`docs/generar.py` usa git y no le afecta) necesitan la misma exclusión | Análisis de la spec 0077 | baja | descartado (2026-12-06): no es urgente; el usuario decide no seguir con él |
 
 ## Registro de cambios de la spec
 
@@ -98,3 +98,4 @@ Un `.py` o `.bat` nuevo del proyecto sin su regla sigue haciendo fallar la compr
 - 2026-12-06 — implementada con `/speckit-implement`, verificada y cerrada. P1 sigue `pendiente`; no resuelve pendientes de otras specs.
 - 2026-12-06 — al cerrar, `docs` contaba 71 specs cerradas y `specs` 72: `docs()` solo reconocía `**Estado:** cerrada` (otro fallo de la spec 0076). El usuario aprueba añadirlo como FR-007 y SC-006; la spec vuelve a `en curso`.
 - 2026-12-06 — FR-007 implementado y verificado (T016–T017); cerrada de nuevo. P1 sigue `pendiente`.
+- 2026-12-06 — P1 → `descartado` por decisión del usuario (no es urgente).

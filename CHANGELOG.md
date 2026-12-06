@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-06 — Pendientes de las specs 0075, 0076 y 0077 descartados (sin spec)
+- **Qué:** 0075/B1, 0076/B1, B2 y B3 y 0077/P1 pasan a `descartado`, con su motivo, en el backlog o en la tabla de pendientes de su spec.
+- **Por qué:** el usuario decide no seguir con ellos porque no son urgentes.
+- **Ficheros:** `specs/0075-conexion-cortada-sin-traza/backlog.md`, `specs/0076-incorporar-spec-kit/backlog.md`, `specs/0077-reglas-sin-worktrees/spec.md`, `docs/ingenieria-inversa.html`, `CHANGELOG.md`.
+- **Verificación:** `comprobar.py specs` con `reglas` y `docs` en OK.
+- **Commit:** pendiente.
+
 ## 2026-12-06 — La comprobación de reglas no mira las copias de trabajo (spec 0077)
 - **Qué:** `_ficheros()` de `comprobar.py` deja fuera `.claude/worktrees/`, así que `comprobar.py reglas` (y `specs`) sale en OK desde la carpeta principal aunque haya copias de trabajo. Además, `specs()` ya no exige `plan.md` ni `tasks.md` a una spec de Spec Kit a medio hacer; solo al cerrarla (fallo de la spec 0076). Y `docs()` reconoce como cerradas las specs de Spec Kit (`**Estado**: cerrada`), no solo las antiguas, para exigir que el historial y la auditoría las mencionen (FR-007, otro fallo de la 0076). Primera spec hecha con Spec Kit.
 - **Por qué:** desde la carpeta principal salían más de 2000 errores por los `.py` de las copias de trabajo, cualquier spec nueva fallaba entre `/speckit-plan` y `/speckit-tasks`, y `docs` no comprobaba en el HTML ninguna spec de Spec Kit cerrada.

@@ -4,9 +4,9 @@ Ideas y pendientes que surgen durante este cambio pero **no entran en su alcance
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| B1 | Arreglos del análisis de la spec 0075 (prueba de CA3, esperas fijas en la prueba del corte y textos): candidata a primera spec con Spec Kit | `/speckit-analyze` (2026-12-06) | media | pendiente |
-| B2 | Valorar la extensión `git` de Spec Kit (una rama por spec) frente a la regla `pasar-a-main.md` | Diseño de la spec 0076 | baja | pendiente |
-| B3 | La auditoría de `docs/generar.py` marca «arquitectura» en rojo en las specs 0006, 0044, 0047 y 0072: `ARQUITECTURA.md` no las cita. Ya pasaba antes de esta spec | Verificación de la spec 0076 | baja | pendiente |
+| B1 | Arreglos del análisis de la spec 0075 (prueba de CA3, esperas fijas en la prueba del corte y textos): candidata a primera spec con Spec Kit | `/speckit-analyze` (2026-12-06) | media | descartado (2026-12-06): no es urgente; el usuario decide no seguir con él |
+| B2 | Valorar la extensión `git` de Spec Kit (una rama por spec) frente a la regla `pasar-a-main.md` | Diseño de la spec 0076 | baja | descartado (2026-12-06): no es urgente; el usuario decide no seguir con él |
+| B3 | La auditoría de `docs/generar.py` marca «arquitectura» en rojo en las specs 0006, 0044, 0047 y 0072: `ARQUITECTURA.md` no las cita. Ya pasaba antes de esta spec | Verificación de la spec 0076 | baja | descartado (2026-12-06): no es urgente; el usuario decide no seguir con él |
 
 ## Estados
 
@@ -28,3 +28,5 @@ Obligatoria antes de cerrar la spec.
 ## Reglas
 
 - Si algo aparece durante la implementación y es necesario para el objetivo, **no va aquí**: se añade a la spec y se pide aprobación.
+
+- **Actualización 2026-12-06:** B1, B2 y B3 → `descartado` por decisión del usuario (no son urgentes). No quedan ítems pendientes en esta spec.

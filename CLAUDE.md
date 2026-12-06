@@ -9,7 +9,7 @@ Las reglas específicas están en `.claude/rules/`. Algunas se aplican siempre; 
 | Regla | Se aplica a | Qué cubre |
 |---|---|---|
 | [privacidad.md](.claude/rules/privacidad.md) | siempre | Datos de salud, credenciales, repositorio privado. |
-| [sdd.md](.claude/rules/sdd.md) | siempre | Proceso de spec, aprobación, backlog, tareas y registro. |
+| [sdd.md](.claude/rules/sdd.md) | siempre | Proceso de spec con Spec Kit (`/speckit-*`, desde la 0077), aprobación, pendientes, tareas y registro; formato antiguo de las 0001–0076. |
 | [python.md](.claude/rules/python.md) | los `.py` de la raíz (por nombre) y `scripts/**/*.py` | `.venv`, UTF-8, escrituras en Garmin, pausas de la API. |
 | [plan.md](.claude/rules/plan.md) | `plan_bd.py`, `build_dashboard.py` | Formato del plan (semanas y carreras con nombre), cambios del plan, fechas, índices posicionales. |
 | [interfaz.md](.claude/rules/interfaz.md) | `ui/**`, `build_dashboard.py`, `android/**` | Español, sin recursos externos, móvil y tema; web, APK y app nativa. |
@@ -57,7 +57,7 @@ Todo el entrenamiento va pensado para la **Media Maratón de Madrid del 4 de abr
 
 ## Rutina manual
 
-Todo se ejecuta a mano, cuando el usuario lo pide. No hay nada programado que dependa de Claude. Hay **un solo skill**, `dashboard-al-dia`: trae el código, sincroniza Garmin, regenera, comprueba y abre el dashboard.
+Todo se ejecuta a mano, cuando el usuario lo pide. No hay nada programado que dependa de Claude. El proyecto tiene **un solo skill propio**, `dashboard-al-dia`: trae el código, sincroniza Garmin, regenera, comprueba y abre el dashboard. Los comandos `/speckit-*` de las specs son del usuario, no del proyecto (spec 0076).
 
 - Si el usuario pide solo ver o regenerar el dashboard, no sincronices con Garmin.
 - Para el resto de tareas se siguen las reglas: el plan, `plan.md`; el proceso de cambios, `sdd.md`; el Resumen, `resumen.md`; escrituras en Garmin, `python.md` y `scripts/entrenamientos/README.md`.
@@ -77,6 +77,7 @@ Todo se ejecuta a mano, cuando el usuario lo pide. No hay nada programado que de
 - `android/`: app nativa en Kotlin y Compose (spec 0033). Sus datos los exporta `ui/exportar_app.js` desde `build_dashboard.py`; la lógica del plan está en `ui/plan.js` (común con el dashboard). Las pantallas se mantienen a mano: un cambio de tarjeta en el dashboard se lleva también a Kotlin en el mismo cambio y a `android/paridad.json` (spec 0034); `comprobar.py android` lo exige. La única diferencia querida entre la app nativa y la de Cordova es el menú (abajo en la nativa, spec 0035).
 - `connectiq/`: app del reloj en Monkey C para el Forerunner 255 (spec 0059). Sus datos los escribe `datos_reloj()` de `build_dashboard.py` a partir de `datos.json` de la app nativa, en `connectiq/resources/jsonData/` (fuera de git). Se compila solo cuando el usuario lo pide, con `connectiq/compilar.ps1`; no escribe nada en Garmin Connect.
 - `scripts/material/`: scripts de zapatillas y material en Garmin (`assign_novablast.py`). Misma protección `--ejecutar` y misma regla.
+- `.specify/`: Spec Kit (spec 0076). Plantillas en español en `templates/overrides/`, constitución en `memory/constitution.md` (resume este fichero y las reglas: si cambian, se revisa) y numeración de 4 cifras en `scripts/powershell/create-new-feature.ps1`. Los comandos `/speckit-*` son los skills del usuario; no se copian al proyecto.
 
 ## Lo que no hay que tocar sin preguntar
 

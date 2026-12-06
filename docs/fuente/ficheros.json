@@ -648,5 +648,35 @@
   "grupo": "Reloj",
   "que": "Pantalla de texto con desplazamiento para la pantalla redonda.",
   "cuando": "En el reloj"
+ },
+ ".specify/memory/constitution.md": {
+  "grupo": "Claude",
+  "que": "Constitución de Spec Kit en español (spec 0076): resume los principios de `CLAUDE.md` y `.claude/rules/` (la media manda, privacidad, decide el usuario, español, un solo sitio para cada dato, una interfaz para todas las salidas, verificado y documentado), sin valores del plan ni personales. Si no coinciden, mandan `CLAUDE.md` y las reglas.",
+  "cuando": "Con `/speckit-plan` y `/speckit-analyze`"
+ },
+ ".specify/scripts/powershell/create-new-feature.ps1": {
+  "grupo": "Claude",
+  "que": "Script de Spec Kit que crea `specs/NNNN-nombre/spec.md`. El proyecto lo cambia para numerar con 4 cifras (`{0:0000}`, spec 0076); `comprobar.py specs` avisa si una actualización lo deshace.",
+  "cuando": "Con `/speckit-specify`"
+ },
+ ".specify/templates/overrides/checklist-template.md": {
+  "grupo": "Claude",
+  "que": "Plantilla en español de las listas de comprobación de requisitos (spec 0076).",
+  "cuando": "Con `/speckit-checklist`"
+ },
+ ".specify/templates/overrides/plan-template.md": {
+  "grupo": "Claude",
+  "que": "Plantilla en español de `plan.md` (spec 0076), con el contexto técnico del proyecto y la comprobación de la constitución.",
+  "cuando": "Con `/speckit-plan`"
+ },
+ ".specify/templates/overrides/spec-template.md": {
+  "grupo": "Claude",
+  "que": "Plantilla en español de `spec.md` (spec 0076): historias, requisitos `FR-`, criterios `SC-`, **Estado**, datos sensibles, pendientes fuera de alcance (sustituye a `backlog.md`) y registro de cambios.",
+  "cuando": "Con `/speckit-specify`"
+ },
+ ".specify/templates/overrides/tasks-template.md": {
+  "grupo": "Claude",
+  "que": "Plantilla en español de `tasks.md` (spec 0076): tareas por historia y una fase final fija de registro y cierre (comprobaciones, regenerar, navegador, ARQUITECTURA, CHANGELOG, criterios e ingeniería inversa).",
+  "cuando": "Con `/speckit-tasks`"
  }
 }

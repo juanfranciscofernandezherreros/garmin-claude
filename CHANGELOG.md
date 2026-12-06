@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-06 — Spec Kit como proceso de specs (spec 0076)
+- **Qué:** se instala Spec Kit 1.4.6 en `.specify/` (sin copiar sus skills: se usan los `/speckit-*` del usuario), con plantillas en español en `.specify/templates/overrides/`, constitución en español (`.specify/memory/constitution.md`, resumen de `CLAUDE.md` y las reglas) y numeración de 4 cifras en `create-new-feature.ps1`. Desde la spec 0077, cada cambio lleva `spec.md`, `plan.md` y `tasks.md`, sin `backlog.md` ni `tareas.md`: los pendientes van en `spec.md`. `comprobar.py specs` reconoce los dos formatos, exige 4 cifras y avisa si se pierde la numeración; `docs/generar.py` también los reconoce. Las specs 0001–0076 no cambian.
+- **Por qué:** el usuario quiere usar Spec Kit (`/speckit-specify`, `/speckit-plan`, `/speckit-analyze`…) en vez del SDD propio.
+- **Ficheros:** `.specify/`, `.claude/rules/sdd.md`, `CLAUDE.md`, `specs/README.md`, `specs/_plantilla/spec.md`, `comprobar.py`, `docs/generar.py`, `docs/fuente/` (cuerpo, diagramas, ficheros y reglas), `docs/criterios.md`, `docs/fuente/historial.json`, `docs/ingenieria-inversa.html`, `ARQUITECTURA.md`, `specs/0076-incorporar-spec-kit/`, `CHANGELOG.md`.
+- **Verificación:** `check-prerequisites.ps1` y `resolve-template.ps1` usan las plantillas del proyecto; spec de prueba `0077-…` creada en una copia temporal; `comprobar.py specs` con specs falsas detecta tareas sin `[X]`, `[NEEDS CLARIFICATION]`, 3 cifras, cierre sin registro, pendientes citados sin `hecho` o inexistentes y el script con `{0:000}`; `specs`, `reglas` y `docs` en OK; generación con todo en OK.
+- **Commit:** pendiente (spec 0076).
+
 ## 2026-12-06 — Conexión cortada por el navegador, sin traza en la ventana (spec 0075)
 - **Qué:** si el navegador corta mientras `notas_local.py` le envía la página, el programa cierra la conexión sin intentar un 500 y sin imprimir trazas (`CORTADA` en `_responder` y `Servidor.handle_error`). Los demás errores siguen igual. `comprobar.py servidor` lo prueba con una página falsa y lenta y un cliente que corta.
 - **Por qué:** al recargar el dashboard, la ventana de `Abrir dashboard.bat` se llenaba de trazas `ConnectionAbortedError` (WinError 10053) que parecían una avería.

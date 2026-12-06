@@ -69,5 +69,6 @@
   "0072": "Colores de las fases «Transición» y «Pico específico» en el plan, para que la coherencia pase sin errores de color.",
   "0073": "`dashboard_al_dia.py`: los pasos del skill dashboard-al-dia en un solo comando, y el skill lo usa.",
   "0074": "Los jueves, día Suave de comida salvo series, tirada larga o carrera.",
-  "0075": "Si el navegador corta la conexión, el programa del dashboard no intenta contestar ni imprime trazas."
+  "0075": "Si el navegador corta la conexión, el programa del dashboard no intenta contestar ni imprime trazas.",
+  "0076": "Spec Kit como proceso de specs: plantillas y constitución en español, 4 cifras y comprobación de los dos formatos."
 }

@@ -1,5 +1,7 @@
 # NNNN — Título corto del cambio (SDD)
 
+> **Plantilla antigua (specs 0001–0076).** Las specs nuevas se crean con `/speckit-specify` y la plantilla en español de `.specify/templates/overrides/` (spec 0076).
+
 - **Estado:** borrador
 - **Fecha:** AAAA-MM-DD
 - **Tipo:** funcionalidad | corrección | refactor | documentación | datos

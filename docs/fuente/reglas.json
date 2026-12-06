@@ -1,6 +1,6 @@
 {
  "privacidad": "Datos de salud, credenciales, repositorio privado.",
- "sdd": "Proceso spec → aprobación → tareas → backlog → registro.",
+ "sdd": "Proceso con Spec Kit (desde la 0077): spec → aprobación → plan y tareas → implementación → registro y cierre; formato antiguo de las 0001–0076.",
  "python": "`.venv`, UTF-8, nada contra Garmin sin confirmación, pausas de la API.",
  "plan": "Formato del plan, plantillas, fechas, objetos con nombre.",
  "interfaz": "Español, sin recursos externos, decimales con coma, colores de estado, tema y móvil.",

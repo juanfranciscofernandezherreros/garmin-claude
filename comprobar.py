@@ -132,46 +132,105 @@ def _cabecera(texto):
     return []
 
 
+FORMATO_SDD = ("spec.md", "tareas.md", "backlog.md")          # specs 0001-0076
+FORMATO_SPECKIT = ("spec.md", "plan.md", "tasks.md")          # Spec Kit, desde la spec 0077 (spec 0076)
+
+
+def _estado_spec(texto):
+    """Estado de una spec: «**Estado:** x» (SDD antiguo) o «**Estado**: x» (plantilla de Spec Kit)."""
+    m = re.search(r"\*\*Estado(?::\*\*|\*\*:)\s*(.+)", texto)
+    return m.group(1).strip() if m else ""
+
+
+def _pendiente_citado(ref, specs_por_num):
+    """Estado del pendiente `NNNN/Bn` (backlog.md de una spec antigua) o `NNNN/Pn` (tabla de spec.md de Spec Kit)."""
+    d = specs_por_num.get(ref.group(1))
+    if d is None:
+        return None
+    fichero = d / ("backlog.md" if ref.group(2).startswith("B") else "spec.md")
+    if not fichero.exists():
+        return None
+    return {f[0]: f[-1] for f in _filas(fichero.read_text(encoding="utf-8"), ref.group(2)[0])}.get(ref.group(2))
+
+
+def _spec_sdd(d, s, specs_por_num, errores):
+    """Spec cerrada con el SDD antiguo: criterios, tareas, backlog y «Revisión al cierre»."""
+    sin_marcar = re.findall(r"^- \[ \] (CA[\w-]*)", s, re.M)
+    if sin_marcar:
+        errores.append(f"{d.name}: cerrada con criterios sin marcar: {', '.join(sin_marcar)}")
+    t = (d / "tareas.md").read_text(encoding="utf-8")
+    cab = _cabecera(t)
+    i_bl = cab.index("Backlog") if "Backlog" in cab else None
+    for fila in _filas(t, "T"):
+        if fila[-1] != "hecha":
+            errores.append(f"{d.name}: cerrada con la tarea {fila[0]} en «{fila[-1]}»")
+        if i_bl is not None and fila[-1] == "hecha":
+            ref = re.match(r"(\d{4})/(B\d+)", fila[i_bl])
+            if ref:
+                est = _pendiente_citado(ref, specs_por_num)
+                if est is None:
+                    errores.append(f"{d.name}: la tarea {fila[0]} resuelve {fila[i_bl]}, que no existe")
+                elif not est.startswith("hecho"):
+                    errores.append(f"{d.name}: la tarea {fila[0]} está hecha pero {fila[i_bl]} sigue en «{est}»")
+    if "## Revisión al cierre" not in (d / "backlog.md").read_text(encoding="utf-8"):
+        errores.append(f"{d.name}: cerrada sin «Revisión al cierre» en backlog.md")
+
+
+def _spec_speckit(d, s, specs_por_num, errores):
+    """Spec cerrada con Spec Kit (spec 0076): tareas marcadas, nada sin aclarar, cierre registrado y pendientes citados en hecho."""
+    t = (d / "tasks.md").read_text(encoding="utf-8")
+    sin_hacer = re.findall(r"^\s*- \[ \] (T\d+)", t, re.M)
+    if sin_hacer:
+        errores.append(f"{d.name}: cerrada con tareas sin [X]: {', '.join(sin_hacer)}")
+    for nombre in ("spec.md", "plan.md"):
+        if "[NEEDS CLARIFICATION" in (d / nombre).read_text(encoding="utf-8"):
+            errores.append(f"{d.name}: cerrada con [NEEDS CLARIFICATION] en {nombre}")
+    registro = s.split("## Registro de cambios", 1)
+    if len(registro) < 2 or not re.search(r"^- .*cerrada", registro[1], re.M):
+        errores.append(f"{d.name}: cerrada sin la línea de cierre en «Registro de cambios de la spec»")
+    for linea in re.findall(r"^\s*- \[[xX]\] (T\d+.*)$", t, re.M):
+        for ref in re.finditer(r"\b(\d{4})/([BP]\d+)\b", linea):
+            est = _pendiente_citado(ref, specs_por_num)
+            if est is None:
+                errores.append(f"{d.name}: la tarea {linea.split()[0]} resuelve {ref.group(0)}, que no existe")
+            elif not est.startswith("hecho"):
+                errores.append(f"{d.name}: la tarea {linea.split()[0]} está hecha pero {ref.group(0)} sigue en «{est}»")
+
+
 def specs(carpeta=None):
     carpeta = Path(carpeta) if carpeta else ROOT / "specs"
     print(f"Comprobando specs en {carpeta.name}/")
     errores, avisos = [], []
+    for d in sorted(carpeta.iterdir()):
+        if d.is_dir() and re.match(r"\d+-", d.name) and not re.match(r"\d{4}-", d.name):
+            errores.append(f"{d.name}: el número de una spec lleva 4 cifras (spec 0076)")
+    # Spec Kit numera con 3 cifras de serie: el proyecto lo cambia a 4 (spec 0076) y una actualización podría deshacerlo
+    script = carpeta.parent / ".specify" / "scripts" / "powershell" / "create-new-feature.ps1"
+    if script.exists() and re.search(r"'\{0:0{1,3}\}'", script.read_text(encoding="utf-8")):
+        errores.append("create-new-feature.ps1 numera con menos de 4 cifras: vuelve a poner '{0:0000}' (spec 0076)")
     dirs = sorted(d for d in carpeta.iterdir() if d.is_dir() and re.match(r"\d{4}-", d.name))
-    backlogs = {d.name[:4]: d / "backlog.md" for d in dirs}
+    specs_por_num = {d.name[:4]: d for d in dirs}
     cerradas = 0
     for d in dirs:
-        spec, tareas, backlog = d / "spec.md", d / "tareas.md", d / "backlog.md"
-        faltan = [f.name for f in (spec, tareas, backlog) if not f.exists()]
+        if (d / "tasks.md").exists() or (d / "plan.md").exists():
+            formato, comprobar_cierre = FORMATO_SPECKIT, _spec_speckit
+        else:
+            formato, comprobar_cierre = FORMATO_SDD, _spec_sdd
+        faltan = [f for f in formato if not (d / f).exists()]
         if faltan:
-            errores.append(f"{d.name}: faltan {', '.join(faltan)}")
+            # Una spec de Spec Kit sin plan ni tareas todavía es un borrador: solo hace falta spec.md
+            if formato == FORMATO_SPECKIT or not (d / "spec.md").exists() or (d / "tareas.md").exists() or (d / "backlog.md").exists():
+                errores.append(f"{d.name}: faltan {', '.join(faltan)}")
+                continue
+            formato, comprobar_cierre = FORMATO_SPECKIT, _spec_speckit
+        s = (d / "spec.md").read_text(encoding="utf-8")
+        if not _estado_spec(s).startswith("cerrada"):
             continue
-        s = spec.read_text(encoding="utf-8")
-        m = re.search(r"\*\*Estado:\*\*\s*(.+)", s)
-        estado = m.group(1).strip() if m else ""
-        if not estado.startswith("cerrada"):
+        if any(not (d / f).exists() for f in formato):
+            errores.append(f"{d.name}: cerrada sin {', '.join(f for f in formato if not (d / f).exists())}")
             continue
         cerradas += 1
-        sin_marcar = re.findall(r"^- \[ \] (CA[\w-]*)", s, re.M)
-        if sin_marcar:
-            errores.append(f"{d.name}: cerrada con criterios sin marcar: {', '.join(sin_marcar)}")
-        t = tareas.read_text(encoding="utf-8")
-        cab = _cabecera(t)
-        i_bl = cab.index("Backlog") if "Backlog" in cab else None
-        for fila in _filas(t, "T"):
-            if fila[-1] != "hecha":
-                errores.append(f"{d.name}: cerrada con la tarea {fila[0]} en «{fila[-1]}»")
-            if i_bl is not None and fila[-1] == "hecha":
-                ref = re.match(r"(\d{4})/(B\d+)", fila[i_bl])
-                if ref:
-                    origen = backlogs.get(ref.group(1))
-                    filas_b = {f[0]: f[-1] for f in _filas(origen.read_text(encoding="utf-8"), "B")} if origen and origen.exists() else {}
-                    est = filas_b.get(ref.group(2))
-                    if est is None:
-                        errores.append(f"{d.name}: la tarea {fila[0]} resuelve {fila[i_bl]}, que no existe")
-                    elif not est.startswith("hecho"):
-                        errores.append(f"{d.name}: la tarea {fila[0]} está hecha pero {fila[i_bl]} sigue en «{est}»")
-        if "## Revisión al cierre" not in backlog.read_text(encoding="utf-8"):
-            errores.append(f"{d.name}: cerrada sin «Revisión al cierre» en backlog.md")
+        comprobar_cierre(d, s, specs_por_num, errores)
     print(f"  {len(dirs)} specs, {cerradas} cerradas comprobadas")
     codigo = _informe("specs", errores, avisos)
     # Al cerrar una spec se revisan también las reglas (spec 0020): un .py o .bat nuevo debe estar en la suya
@@ -629,6 +688,9 @@ def _ficheros(raiz, dentro_de_venv=False):
     for p in base.rglob("*"):
         rel = p.relative_to(raiz)
         if not dentro_de_venv and rel.parts and rel.parts[0] in EXCLUIR:
+            continue
+        # Spec Kit (spec 0076): sus scripts son de terceros y los cubre su propia instalación, no las reglas
+        if rel.parts[:1] == (".specify",):
             continue
         # Dependencias y compilados de la APK (spec 0032): son de terceros y se regeneran
         if rel.parts[:1] == ("apk",) and len(rel.parts) > 1 and rel.parts[1] in ("node_modules", "platforms", "plugins", "dist"):

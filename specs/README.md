@@ -2,6 +2,29 @@
 
 Cada cambio del proyecto es una carpeta en `specs/NNNN-nombre-corto/`, con **4 cifras**. Desde la spec 0077 se hacen con **Spec Kit** (spec 0076). Las 0001–0076 siguen con el formato antiguo (más abajo) y no se convierten.
 
+## Estado del producto
+
+*Al día a 2026-12-06 (spec 0079). Se actualiza al cerrar una spec que cambie lo que hace el producto o lo que está en curso.*
+
+**Qué hace hoy:** descarga Garmin Connect a Supabase (`garmin_sync.py`, `garmin_details.py`; también desde el botón «Sincronizar con Garmin»), guarda el plan de entrenamiento hacia la Media Maratón de Madrid en Supabase y genera un dashboard de 10 pestañas (Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas y Peso) que sirve `notas_local.py` en `http://127.0.0.1:5182`, con notas, agenda de comidas, báscula y API documentada. La misma interfaz llega a la APK de Cordova y a la app nativa de Android; el reloj (Forerunner 255) tiene su app de Connect IQ. Las comprobaciones de `comprobar.py` vigilan plan, coherencia entre pestañas, interfaz, specs, reglas y documentación.
+
+**Proceso:** Spec Kit desde la 0077, con la política de Git de la 0078 (rama por cambio, Conventional Commits, etiqueta en cada paso a `main`).
+
+**Specs sin cerrar:**
+
+| Spec | Estado |
+|---|---|
+| 0037-base-datos-supabase | borrador |
+| 0059-app-del-reloj-connectiq | en curso |
+
+**Pendientes abiertos:** unos 80, repartidos en las specs 0025–0079 (en `backlog.md` las antiguas y en la tabla de `spec.md` las nuevas). Para verlos:
+
+```powershell
+git grep -n -E "\| pendiente \|\s*$" -- "specs/*/backlog.md" "specs/*/spec.md"
+```
+
+La historia completa, spec a spec, está en `docs/ingenieria-inversa.html` (historial y auditoría) y en `CHANGELOG.md`.
+
 ## Con Spec Kit (desde la 0077)
 
 ```
@@ -19,7 +42,7 @@ specs/NNNN-nombre-corto/
 4. `/speckit-implement` (`en curso`): tarea a tarea, `[X]` solo lo verificado.
 5. Fase de **registro y cierre** de `tasks.md` y `**Estado**: cerrada`, con su línea en el registro de cambios.
 
-- **Plantillas** en español: `.specify/templates/overrides/`. **Constitución**: `.specify/memory/constitution.md`, que resume `CLAUDE.md` y `.claude/rules/`.
+- **Plantillas** en español: `.specify/templates/overrides/`. **Constitución**: `.specify/memory/constitution.md`, donde viven las reglas de producto; manda sobre `CLAUDE.md` y `.claude/rules/` (spec 0079).
 - **Numeración:** Spec Kit numera con 3 cifras de serie; el proyecto lo cambia a 4 en `.specify/scripts/powershell/create-new-feature.ps1`, y `comprobar.py specs` avisa si una actualización lo deshace.
 - **Pendientes:** en la tabla de `spec.md` (`P1`, `P2`…), con los mismos estados que los ítems de backlog. Una tarea que resuelve uno lo cita (`0077/P2`, o `0075/B1` si es de una spec antigua). Al marcarla `[X]`, el pendiente pasa a `hecho (spec NNNN, Tnnn)` en su spec de origen; `comprobar.py specs` lo exige.
 - **Estados de la spec:** los mismos de la tabla de abajo.

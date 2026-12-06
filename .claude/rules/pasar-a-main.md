@@ -20,6 +20,6 @@ Se aplica siempre (spec 0071). Cuando el usuario diga **«pásalo»** (o algo eq
 
 ## Límites
 
-- Solo con el «pásalo» del usuario **para ese cambio**: no hay permiso general para subir (CLAUDE.md).
+- Solo con el «pásalo» del usuario **para ese cambio**: no hay permiso general para subir (regla `git.md`).
 - No compila ni instala las apps del móvil; eso se pide aparte.
 - Si algo falla (conflicto, `git pull` que no avanza, una comprobación en rojo), **se para** y se dice qué ha pasado. Sin `stash`, `reset`, `checkout` ni ningún otro comando destructivo de la lista de `git.md` por cuenta propia.

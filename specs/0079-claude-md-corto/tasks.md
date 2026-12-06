@@ -15,14 +15,14 @@ description: "Tareas de la spec 0079: CLAUDE.md corto como memoria técnica"
 
 ## Fase 2: Historias 2 y 3 - No se pierde nada y un solo sitio que manda (P1)
 
-- [ ] T002 [US2] [US3] `.specify/memory/constitution.md` a 2.0.0: gobierno (manda la constitución), I, III, VII y restricciones con lo que sale de `CLAUDE.md` (tabla del plan), e informe
-- [ ] T003 [P] [US3] `.claude/rules/sdd.md` y `.claude/rules/pasar-a-main.md`: quién manda y la cita de `CLAUDE.md`
-- [ ] T004 [P] [US3] `specs/README.md`: quién manda y sección «Estado del producto» (FR-005)
+- [X] T002 [US2] [US3] `.specify/memory/constitution.md` a 2.0.0: gobierno (manda la constitución), I, III, VII y restricciones con lo que sale de `CLAUDE.md` (tabla del plan), e informe
+- [X] T003 [P] [US3] `.claude/rules/sdd.md` y `.claude/rules/pasar-a-main.md`: quién manda y la cita de `CLAUDE.md`
+- [X] T004 [P] [US3] `specs/README.md`: quién manda y sección «Estado del producto» (FR-005)
 
 ## Fase 3: Historia 1 - Memoria técnica de una pantalla (P1) 🎯
 
-- [ ] T005 [US1] `CLAUDE.md`: el borrador aprobado, con la última línea literal
-- [ ] T006 [US1] [US2] Verificar SC-001 (≤ 40 líneas) y SC-002 (cada fila de la tabla del plan, en su sitio) y SC-003 (`git grep` de «mandan `CLAUDE.md`»); commit `docs(0079): CLAUDE.md corto y constitución 2.0.0`
+- [X] T005 [US1] `CLAUDE.md`: el borrador aprobado, con la última línea literal
+- [X] T006 [US1] [US2] Verificar SC-001 (≤ 40 líneas) y SC-002 (cada fila de la tabla del plan, en su sitio) y SC-003 (`git grep` de «mandan `CLAUDE.md`»); commit `docs(0079): CLAUDE.md corto y constitución 2.0.0`
 
 ## Fase N: Registro y cierre (fija)
 

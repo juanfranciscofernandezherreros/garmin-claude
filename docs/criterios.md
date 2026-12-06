@@ -515,3 +515,9 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0074 | CA3 | Nutrición dice que los jueves son Suave. | Cumple | Texto de `CUANDO_NUT` en `dashboard.html` generado |
 | 0074 | CA4 | Comprobaciones y navegador en OK. | Cumple | `plan`, `coherencia`, `dashboard`, `navegador`, `servidor` y `android`: OK |
 | 0074 | CA-cierre | Backlog revisado. | Cumple | Sin ítems |
+| 0075 | CA1 | Cliente que corta durante el envío: sin traza en la salida de errores. | Cumple | `comprobar.py servidor`: sin traza con el código nuevo; con el antiguo, «Exception occurred» y error |
+| 0075 | CA2 | Tras el corte, el servidor sigue respondiendo. | Cumple | `comprobar.py servidor`: petición siguiente con 200 |
+| 0075 | CA3 | Otro error sigue dando el 500 de siempre, sin detalles. | Cumple | Prueba con `datos_actuales` que falla: 500 «No se ha podido completar (RuntimeError).» |
+| 0075 | CA4 | `comprobar.py servidor` lo prueba y la generación sigue en OK. | Cumple | `servidor: OK` y `build_dashboard.py` con todo en OK |
+| 0075 | CA5 | Documentación e ingeniería inversa al día. | Cumple | `comprobar.py specs` y `docs`: OK |
+| 0075 | CA-cierre | Backlog revisado. | Cumple | B1 pendiente, fuera del alcance |

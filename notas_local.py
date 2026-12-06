@@ -31,6 +31,8 @@ from plan_bd import PlanError, conectar, usuario_actual
 ROOT = Path(__file__).parent
 PUERTO = 5182
 MAXIMO = 2000
+# El navegador ha cortado mientras se le contestaba (recargar, cambiar de página): no hay a quién responder (spec 0075)
+CORTADA = (ConnectionAbortedError, ConnectionResetError, BrokenPipeError)
 CAMPOS = "id, fecha, texto"
 CAMPOS_COMIDA = "id, fecha, momento, texto"
 
@@ -341,13 +343,16 @@ class Manejador(BaseHTTPRequestHandler):
     def _responder(self, estado, cuerpo, tipo="application/json; charset=utf-8"):
         if not isinstance(cuerpo, bytes):
             cuerpo = json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
-        self.send_response(estado)
-        self.send_header("Content-Type", tipo)
-        self.send_header("Content-Length", str(len(cuerpo)))
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.end_headers()
-        self.wfile.write(cuerpo)
+        try:
+            self.send_response(estado)
+            self.send_header("Content-Type", tipo)
+            self.send_header("Content-Length", str(len(cuerpo)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(cuerpo)
+        except CORTADA:
+            self.close_connection = True  # sin 500 ni traza: la conexión ya no existe
 
     def _atender(self):
         metodo = self.command
@@ -424,6 +429,12 @@ class Manejador(BaseHTTPRequestHandler):
 
 class Servidor(ThreadingHTTPServer):
     allow_reuse_address = False  # en Windows, True dejaría abrir dos programas en el mismo puerto
+
+    def handle_error(self, request, client_address):
+        # Un corte del navegador al leer la petición no es una avería: sin traza en la ventana (spec 0075)
+        if isinstance(sys.exc_info()[1], CORTADA):
+            return
+        super().handle_error(request, client_address)
 
 
 def main():

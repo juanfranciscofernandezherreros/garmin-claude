@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-06 — Conexión cortada por el navegador, sin traza en la ventana (spec 0075)
+- **Qué:** si el navegador corta mientras `notas_local.py` le envía la página, el programa cierra la conexión sin intentar un 500 y sin imprimir trazas (`CORTADA` en `_responder` y `Servidor.handle_error`). Los demás errores siguen igual. `comprobar.py servidor` lo prueba con una página falsa y lenta y un cliente que corta.
+- **Por qué:** al recargar el dashboard, la ventana de `Abrir dashboard.bat` se llenaba de trazas `ConnectionAbortedError` (WinError 10053) que parecían una avería.
+- **Ficheros:** `notas_local.py`, `comprobar.py`, `ARQUITECTURA.md`, `specs/0075-conexion-cortada-sin-traza/`, `docs/criterios.md`, `docs/fuente/historial.json`, `docs/ingenieria-inversa.html`, `CHANGELOG.md`.
+- **Verificación:** `comprobar.py servidor` OK con el código nuevo y en error con el antiguo (traza reproducida); un error que no es de conexión sigue dando 500 sin detalles; generación con todo en OK.
+- **Commit:** pendiente (spec 0075).
+
 ## 2026-12-03 — Pista del 9/12 suave en Garmin, igual que el plan (sin spec)
 - **Qué:** se borra en Garmin la «Pista 9/12 Bloques 1000+500+200» (5:15, 5:00 y 4:35 /km) y se sube, programa y envía al reloj la versión suave que ya tenía el plan: 1000 a 5:40–5:45, 500 a 5:20–5:30 y 200 a 4:55–5:10 /km, con las mismas recuperaciones (2:00, 1:45 y 2:30 entre bloques) y calentamiento y vuelta a la calma hasta LAP.
 - **Por qué:** el usuario quiere que Garmin tenga lo mismo que el plan, en su versión suave, cuatro días antes del 10K de Alcobendas.

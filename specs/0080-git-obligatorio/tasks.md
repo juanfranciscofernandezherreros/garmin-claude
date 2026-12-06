@@ -29,8 +29,8 @@ description: "Tareas de la spec 0080: la política de Git se cumple sola"
 
 ## Fase 5: Historia 3 - La comprobación avisa (P1)
 
-- [ ] T007 [US3] `comprobar.py`: `git()`, modo `git` y llamada desde `specs()`, según la decisión 4 (resuelve 0078/P1)
-- [ ] T008 [US3] Verificar SC-003 (paso 3) y commit `feat(0080): comprobar.py git`; 0078/P1 → `hecho (spec 0080, T008)`
+- [X] T007 [US3] `comprobar.py`: `git()`, modo `git` y llamada desde `specs()`, según la decisión 4 (resuelve 0078/P1)
+- [X] T008 [US3] Verificar SC-003 (paso 3) y commit `feat(0080): comprobar.py git`; 0078/P1 → `hecho (spec 0080, T008)`
 
 ## Fase 6: Historia 4 - Spec Kit crea la rama (P2)
 

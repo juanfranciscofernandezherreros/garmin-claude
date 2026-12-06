@@ -113,7 +113,7 @@ El historial de Git y los cambios del usuario no se sobrescriben ni se borran: n
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| P1 | Que `comprobar.py` avise si un commit nuevo no sigue Conventional Commits o si se trabaja sobre `main` | Diseño de la spec 0078 | baja | pendiente |
+| P1 | Que `comprobar.py` avise si un commit nuevo no sigue Conventional Commits o si se trabaja sobre `main` | Diseño de la spec 0078 | baja | hecho (spec 0080, T008) |
 
 ## Registro de cambios de la spec
 

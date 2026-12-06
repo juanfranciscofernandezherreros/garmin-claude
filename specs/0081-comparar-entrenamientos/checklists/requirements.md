@@ -13,7 +13,7 @@
 
 ## Requisitos
 
-- [ ] No quedan [NEEDS CLARIFICATION] (quedan 2: opción del resumen y app nativa; las decide el usuario)
+- [X] No quedan [NEEDS CLARIFICATION] (resueltas por el usuario el 2026-12-06)
 - [X] Requisitos comprobables y sin ambigüedad
 - [X] Criterios de éxito medibles
 - [X] Criterios de éxito sin tecnología
@@ -31,4 +31,4 @@
 
 ## Notas
 
-- Pendiente de la decisión del usuario sobre las dos aclaraciones antes de `/speckit-plan`.
+- Aclaraciones resueltas; falta la aprobación del usuario de la spec antes de `/speckit-plan`.

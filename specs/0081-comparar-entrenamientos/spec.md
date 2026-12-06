@@ -8,6 +8,8 @@
 
 **Petición**: que el deportista compare dos entrenamientos de Garmin y sepa si mejora sin interpretar decenas de métricas: qué ha mejorado, qué ha empeorado y cómo ha evolucionado entre dos actividades. Botón «Comparar entrenamientos» en la lista de la pestaña Actividad, elegir dos actividades del mismo deporte, pantalla con las métricas principales y sus diferencias absolutas y porcentuales, una representación visual, un resumen generado por Claude en lenguaje sencillo y volver a la lista para comparar otras.
 
+**Decisiones del usuario** (2026-12-06): resumen generado en local con reglas fijas, sin red, más un botón «Copiar para Claude» (opción C); la app nativa no se replica en este cambio.
+
 **Usuario**: deportista aficionado con reloj Garmin, sin conocimientos avanzados de fisiología ni de datos.
 
 **Qué aporta a la media**: ver la evolución entre sesiones parecidas (tiradas largas, rodajes y finales a ritmo de media de semanas distintas): si el mismo recorrido sale a mejor ritmo o con menos pulso. No cambia el plan ni los objetivos; es una herramienta de lectura.
@@ -62,7 +64,9 @@ Debajo de las métricas, un resumen breve (3–5 frases) cuenta los cambios más
 2. **Dado** un fallo al generar el resumen, **cuando** ocurre, **entonces** las métricas siguen visibles, se explica el fallo en una frase y hay un botón «Reintentar».
 3. **Dado** un resumen, **cuando** se lee, **entonces** solo nombra métricas presentes en la comparación y no da consejos médicos.
 
-Cómo se genera el resumen: [NEEDS CLARIFICATION: ¿con qué opción se genera el «resumen de Claude»? Ver «Datos sensibles»: A) resumen local por reglas, sin red; B) llamada a la API de Claude desde `notas_local.py`, que exige cambiar el principio II de la constitución; C) local + botón «Copiar para Claude»]
+Cómo se genera el resumen (decisión del usuario, opción C de «Datos sensibles»): en el propio dashboard, con reglas fijas y sin red, y con un botón «Copiar para Claude» que copia al portapapeles un texto con las métricas para que el usuario lo pegue él mismo en Claude si quiere. Nada se envía solo.
+
+4. **Dado** una comparación, **cuando** se pulsa «Copiar para Claude», **entonces** el texto (solo deporte y métricas, sin nombre de la actividad, fecha exacta ni lugar) queda en el portapapeles y se confirma con un aviso; si el navegador no deja copiar, se enseña el texto para copiarlo a mano.
 
 ---
 
@@ -112,7 +116,8 @@ En el modo de comparación, la lista se puede filtrar por **deporte** y por **fe
 - **FR-015**: En el modo de comparación, la lista DEBE poder filtrarse por deporte y fecha.
 - **FR-016**: Los avisos de «sin actividades» y «una sola actividad del deporte» DEBEN ser claros y en español.
 - **FR-017**: La comparación DEBE verse bien en escritorio y a 375 px, en tema claro y oscuro, sin recursos externos.
-- **FR-018**: La app nativa [NEEDS CLARIFICATION: ¿se replica la comparación en la app nativa (Kotlin) en este cambio, o se anota como «pendiente» en `android/paridad.json` y queda para otra spec?]
+- **FR-018**: La comparación DEBE funcionar en la web y en la APK de Cordova (mismo HTML). En la app nativa no se replica en este cambio: se anota como «pendiente» en `android/paridad.json` (decisión del usuario; pendiente P4).
+- **FR-019**: El usuario DEBE poder copiar al portapapeles un texto con las métricas de la comparación para pegarlo en Claude por su cuenta; nada se envía automáticamente a ningún servicio.
 
 ### Datos implicados
 
@@ -166,8 +171,10 @@ En el modo de comparación, la lista se puede filtrar por **deporte** y por **fe
 |---|---|---|---|---|
 | P1 | Comparar más de dos actividades o una actividad con la media de un periodo | Petición (evolución del rendimiento) | baja | pendiente |
 | P2 | Comparar parciales (km a km) de dos actividades del mismo recorrido | Spec 0081 | media | pendiente |
+| P4 | Comparación en la app nativa (Kotlin) | Decisión del usuario en la spec 0081 | media | pendiente |
 | P3 | Planes automáticos, predicción de marcas, comparación con otros deportistas, modificar Garmin, diagnósticos médicos, comparaciones programadas y exportar a PDF | Petición (fuera de alcance) | — | descartado (fuera de alcance por petición) |
 
 ## Registro de cambios de la spec
 
 - 2026-12-06 — creada.
+- 2026-12-06 — aclaraciones del usuario: resumen local con reglas fijas + «Copiar para Claude» (opción C, sin cambiar la constitución); la app nativa queda pendiente en `android/paridad.json`.

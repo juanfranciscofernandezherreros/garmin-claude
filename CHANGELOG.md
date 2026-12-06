@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-06 — La comprobación de reglas no mira las copias de trabajo (spec 0077)
+- **Qué:** `_ficheros()` de `comprobar.py` deja fuera `.claude/worktrees/`, así que `comprobar.py reglas` (y `specs`) sale en OK desde la carpeta principal aunque haya copias de trabajo. Además, `specs()` ya no exige `plan.md` ni `tasks.md` a una spec de Spec Kit a medio hacer; solo al cerrarla (fallo de la spec 0076). Y `docs()` reconoce como cerradas las specs de Spec Kit (`**Estado**: cerrada`), no solo las antiguas, para exigir que el historial y la auditoría las mencionen (FR-007, otro fallo de la 0076). Primera spec hecha con Spec Kit.
+- **Por qué:** desde la carpeta principal salían más de 2000 errores por los `.py` de las copias de trabajo, cualquier spec nueva fallaba entre `/speckit-plan` y `/speckit-tasks`, y `docs` no comprobaba en el HTML ninguna spec de Spec Kit cerrada.
+- **Ficheros:** `comprobar.py`, `ARQUITECTURA.md`, `specs/0077-reglas-sin-worktrees/`, `docs/criterios.md`, `docs/fuente/historial.json`, `docs/ingenieria-inversa.html`, `CHANGELOG.md`.
+- **Verificación:** carpeta de proyecto temporal con una copia falsa: 3 errores con el código anterior y 0 con el nuevo, con los mismos 28 ficheros; carpeta principal real con 25 copias: de 2424 errores a 0, y `specs`, `reglas` y `docs` en OK (solo lectura); un `.py` o `.bat` sin regla sigue dando 1 error; spec de Spec Kit en curso sin `tasks.md`: 0 errores, cerrada: 1; `docs` cuenta las mismas specs cerradas que `specs` (72) y una copia del HTML sin la 0077 en el historial da 1 error; generación con todo en OK.
+- **Commit:** pendiente (spec 0077).
+
 ## 2026-12-06 — Spec Kit como proceso de specs (spec 0076)
 - **Qué:** se instala Spec Kit 1.4.6 en `.specify/` (sin copiar sus skills: se usan los `/speckit-*` del usuario), con plantillas en español en `.specify/templates/overrides/`, constitución en español (`.specify/memory/constitution.md`, resumen de `CLAUDE.md` y las reglas) y numeración de 4 cifras en `create-new-feature.ps1`. Desde la spec 0077, cada cambio lleva `spec.md`, `plan.md` y `tasks.md`, sin `backlog.md` ni `tareas.md`: los pendientes van en `spec.md`. `comprobar.py specs` reconoce los dos formatos, exige 4 cifras y avisa si se pierde la numeración; `docs/generar.py` también los reconoce. Las specs 0001–0076 no cambian.
 - **Por qué:** el usuario quiere usar Spec Kit (`/speckit-specify`, `/speckit-plan`, `/speckit-analyze`…) en vez del SDD propio.

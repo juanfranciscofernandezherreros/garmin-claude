@@ -218,8 +218,11 @@ def specs(carpeta=None):
             formato, comprobar_cierre = FORMATO_SDD, _spec_sdd
         faltan = [f for f in formato if not (d / f).exists()]
         if faltan:
-            # Una spec de Spec Kit sin plan ni tareas todavía es un borrador: solo hace falta spec.md
-            if formato == FORMATO_SPECKIT or not (d / "spec.md").exists() or (d / "tareas.md").exists() or (d / "backlog.md").exists():
+            # Spec Kit crea los ficheros por fases (spec.md, plan.md, tasks.md): a medio hacer solo hace falta
+            # spec.md, y el resto se exige al cerrarla, más abajo (spec 0077, FR-006). Una carpeta con tareas.md o
+            # backlog.md es del SDD antiguo y lleva sus tres ficheros siempre.
+            antigua = (d / "tareas.md").exists() or (d / "backlog.md").exists()
+            if antigua or not (d / "spec.md").exists():
                 errores.append(f"{d.name}: faltan {', '.join(faltan)}")
                 continue
             formato, comprobar_cierre = FORMATO_SPECKIT, _spec_speckit
@@ -692,6 +695,10 @@ def _ficheros(raiz, dentro_de_venv=False):
         # Spec Kit (spec 0076): sus scripts son de terceros y los cubre su propia instalación, no las reglas
         if rel.parts[:1] == (".specify",):
             continue
+        # Copias de trabajo de las sesiones de Claude (spec 0077): son otros checkouts del repositorio, no ficheros
+        # de este. Dentro de una copia, su raíz es la propia copia y no tiene .claude/worktrees/.
+        if rel.parts[:2] == (".claude", "worktrees"):
+            continue
         # Dependencias y compilados de la APK (spec 0032): son de terceros y se regeneran
         if rel.parts[:1] == ("apk",) and len(rel.parts) > 1 and rel.parts[1] in ("node_modules", "platforms", "plugins", "dist"):
             continue
@@ -957,7 +964,8 @@ def docs(ruta=None):
     hist = re.search(r'<ol class="hist">(.*?)</ol>', h, re.S)
     aud = re.search(r'<table class="aud">(.*?)</table>', h, re.S)
     cerradas = sorted(d.name[:4] for d in (ROOT / "specs").glob("0*/")
-                      if re.search(r"\*\*Estado:\*\*\s*cerrada", (d / "spec.md").read_text(encoding="utf-8")))
+                      # Los dos formatos de estado, el antiguo y el de Spec Kit (spec 0077, FR-007)
+                      if _estado_spec((d / "spec.md").read_text(encoding="utf-8")).startswith("cerrada"))
     for n in cerradas:
         if not hist or f"<b>{n}</b>" not in hist[1]: errores.append(f"la spec {n} no está en el historial")
         if not aud or f"<b>{n}</b>" not in aud[1]: errores.append(f"la spec {n} no está en la auditoría del SDD")

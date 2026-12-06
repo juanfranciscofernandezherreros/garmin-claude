@@ -24,8 +24,8 @@ description: "Tareas de la spec 0080: la política de Git se cumple sola"
 
 ## Fase 4: Historia 2 - Claude no edita fuera de una rama de cambio (P1)
 
-- [ ] T005 [US2] `.claude/hooks/rama-del-cambio.sh` y `.claude/settings.json` (`PreToolUse`, `Edit|Write|NotebookEdit`), según la decisión 3, con el skill `update-config`
-- [ ] T006 [US2] Verificar SC-002 (paso 2) y commit `feat(0080): bloqueo de ediciones fuera de una rama de cambio`
+- [X] T005 [US2] `.claude/hooks/rama-del-cambio.sh` y `.claude/settings.json` (`PreToolUse`, `Edit|Write|NotebookEdit`), según la decisión 3, con el skill `update-config`
+- [X] T006 [US2] Verificar SC-002 (paso 2) y commit `feat(0080): bloqueo de ediciones fuera de una rama de cambio`
 
 ## Fase 5: Historia 3 - La comprobación avisa (P1)
 

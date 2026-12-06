@@ -26,8 +26,8 @@ description: "Tareas de la spec 0079: CLAUDE.md corto como memoria técnica"
 
 ## Fase N: Registro y cierre (fija)
 
-- [ ] T007 `docs/fuente/ficheros.json`, `docs/fuente/cuerpo.html` y `ARQUITECTURA.md`: qué es ahora `CLAUDE.md` y la constitución
-- [ ] T008 `comprobar.py specs` en OK; `git diff --stat main` sin código; `build_dashboard.py` sin sincronizar en OK (SC-004); navegador: basta `navegador: OK`
-- [ ] T009 `CHANGELOG.md`, `docs/criterios.md` (SC-001 a SC-004), `docs/fuente/historial.json` y `python docs/generar.py`
-- [ ] T010 Pendientes revisados (P1 sigue `pendiente`); `**Estado**: cerrada` y línea de cierre; commit `docs(0079): documentación y cierre de la spec`
-- [ ] T011 Enseñar ficheros, commits y comprobaciones y pedir autorización (la integración y la etiqueta, con el «pásalo»)
+- [X] T007 `docs/fuente/ficheros.json`, `docs/fuente/cuerpo.html` y `ARQUITECTURA.md`: qué es ahora `CLAUDE.md` y la constitución
+- [X] T008 `comprobar.py specs` en OK; `git diff --stat main` sin código; `build_dashboard.py` sin sincronizar en OK (SC-004); navegador: basta `navegador: OK`
+- [X] T009 `CHANGELOG.md`, `docs/criterios.md` (SC-001 a SC-004), `docs/fuente/historial.json` y `python docs/generar.py`
+- [X] T010 Pendientes revisados (P1 sigue `pendiente`); `**Estado**: cerrada` y línea de cierre; commit `docs(0079): documentación y cierre de la spec`
+- [X] T011 Enseñar ficheros, commits y comprobaciones y pedir autorización (la integración y la etiqueta, con el «pásalo»)

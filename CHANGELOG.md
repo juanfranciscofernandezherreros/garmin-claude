@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-06 — CLAUDE.md corto como memoria técnica (spec 0079)
+- **Qué:** `CLAUDE.md` pasa a 31 líneas: qué es la app, stack, cómo se arranca y se prueba, convenciones y la línea «Las reglas de producto viven en .specify/memory/constitution.md y el estado del producto en specs/README.md». La constitución sube a 2.0.0: manda sobre `CLAUDE.md` y las reglas y recoge lo que salió de `CLAUDE.md` (decir qué aporta cada sesión, rutina manual, lo que no se toca sin preguntar, ingeniería inversa nunca a mano, rutas). `specs/README.md` gana «Estado del producto»; `sdd.md` y `pasar-a-main.md`, alineados.
+- **Por qué:** el usuario quiere un `CLAUDE.md` que quepa en una pantalla como memoria técnica, con las reglas de producto en la constitución.
+- **Ficheros:** `CLAUDE.md`, `.specify/memory/constitution.md`, `.claude/rules/sdd.md`, `.claude/rules/pasar-a-main.md`, `specs/README.md`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/fuente/cuerpo.html`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0079-claude-md-corto/`, `CHANGELOG.md`.
+- **Verificación:** `CLAUDE.md` de 31 líneas con la última línea literal; cada punto del antiguo, en su sitio nuevo (tabla del plan); ninguna frase que diga que `CLAUDE.md` manda; `comprobar.py specs` en OK; sin código; generación sin sincronizar en OK.
+- **Commit:** rama `docs/0079-claude-md-corto`.
+
 ## 2026-12-06 — Política de Git en la constitución (spec 0078)
 - **Qué:** regla nueva `.claude/rules/git.md`, que se aplica siempre: rama por cambio desde `main` antes de tocar nada (`<prefijo>/<NNNN>-<nombre>`), commits durante el trabajo con Conventional Commits (tipo en inglés, descripción en español), resumen de ficheros, commits y pruebas antes de pedir autorización, push, PR, merge y etiquetas solo con el «pásalo», etiqueta `vAAAA.MM.DD-N` en cada paso a `main` y ningún comando destructivo sin autorización. La constitución pasa a la 1.1.0 con el principio VIII; `CLAUDE.md`, `sdd.md` (paso 0: la rama), `pasar-a-main.md` (resumen previo y etiqueta), el skill `dashboard-al-dia` y la plantilla de tareas, alineados. Ningún fichero de código cambia y el historial no se reescribe.
 - **Por qué:** el usuario pide una política obligatoria de control de versiones. Decidió que los commits en la rama no necesitan permiso, ramas con prefijo y número de spec, Conventional Commits con descripción en español y una etiqueta por cada paso a `main`.

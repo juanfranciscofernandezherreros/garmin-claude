@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-06
 
-**Estado**: aprobada
+**Estado**: cerrada
 
 **Petición**: el usuario pide que `CLAUDE.md` sea la memoria técnica de Claude en todas las sesiones, que **quepa en una pantalla** e incluya: (1) qué es la app en una frase; (2) el stack: tecnologías activas y decisiones técnicas vigentes (de los `plan.md` de `specs/`); (3) cómo se arranca y se prueba en local; (4) las convenciones; (5) una última línea: «Las reglas de producto viven en .specify/memory/constitution.md y el estado del producto en specs/README.md». Visto el borrador y los tres choques (contenido que sale, quién manda, estado del producto), dice: «si, quiero lo de ese prompt así que cámbialo».
 
@@ -87,3 +87,4 @@ Constitución, `CLAUDE.md`, `sdd.md` y `specs/README.md` dicen lo mismo sobre qu
 
 - 2026-12-06 — creada con `/speckit-specify` en la rama `docs/0079-claude-md-corto`, después de enseñar al usuario el borrador de `CLAUDE.md` y los tres choques.
 - 2026-12-06 — aprobada por el usuario con el borrador («si, quiero lo de ese prompt así que cámbialo»); el plan es aplicar ese borrador y reubicar lo que sale.
+- 2026-12-06 — implementada en `docs/0079-claude-md-corto` con commits por fase, verificada y cerrada. P1 sigue `pendiente`; no resuelve pendientes de otras specs. T011: resumen enseñado y autorización pedida.

@@ -22,23 +22,23 @@ description: "Tareas de la spec 0081: comparar entrenamientos y evolución del r
 
 ## Fase 3: Historias 1 y 4 - Elegir y comparar (P1/P2) 🎯
 
-- [ ] T006 [US1][US4] `build_dashboard.py`: incrustar `ui/comparar.js`; botón «Comparar entrenamientos», modo de selección (`st.cmp`), actividades de otro deporte atenuadas con aviso, barra «N de 2 · Comparar · Cancelar» y avisos de sin actividades y una sola (decisión 7)
-- [ ] T007 [US1] Pantalla de comparación en el panel `#dr`: cabecera con las dos actividades y la referencia, tabla de métricas, «Sin datos», «—» y «← Volver» al modo de selección
-- [ ] T008 [US1] Verificar SC-001, SC-003, SC-005, SC-006 y SC-007 en el navegador y commit `feat(0081): elegir y comparar dos entrenamientos`
+- [X] T006 [US1][US4] `build_dashboard.py`: incrustar `ui/comparar.js`; botón «Comparar entrenamientos», modo de selección (`st.cmp`), actividades de otro deporte atenuadas con aviso, barra «N de 2 · Comparar · Cancelar» y avisos de sin actividades y una sola (decisión 7)
+- [X] T007 [US1] Pantalla de comparación en el panel `#dr`: cabecera con las dos actividades y la referencia, tabla de métricas, «Sin datos», «—» y «← Volver» al modo de selección
+- [X] T008 [US1] Verificar SC-001, SC-003, SC-005, SC-006 y SC-007 en el navegador y commit `feat(0081): elegir y comparar dos entrenamientos`
 
 ## Fase 4: Historia 2 - Mejoras y empeoramientos de un vistazo (P1)
 
-- [ ] T009 [US2] Barras divergentes y colores `var(--ok|--bad|--neutral)` por fila; aviso de cautela arriba (decisión 6); estilos claros y oscuros y a 375 px
-- [ ] T010 [US2] Verificar en el navegador y commit `feat(0081): colores y barras de la comparación`
+- [X] T009 [US2] Barras divergentes y colores `var(--ok|--bad|--neutral)` por fila; aviso de cautela arriba (decisión 6); estilos claros y oscuros y a 375 px
+- [X] T010 [US2] Verificar en el navegador y commit `feat(0081): colores y barras de la comparación`
 
 ## Fase 5: Historia 3 - Resumen en lenguaje sencillo (P2)
 
-- [ ] T011 [US3] Resumen con «Preparando el resumen…», mensaje de error y «Reintentar»; botón «Copiar para Claude» con aviso y alternativa de texto para copiar a mano
-- [ ] T012 [US3] Verificar SC-004 (5 comparaciones reales) y SC-008 (fallo forzado) y commit `feat(0081): resumen y copiar para Claude`
+- [X] T011 [US3] Resumen con «Preparando el resumen…», mensaje de error y «Reintentar»; botón «Copiar para Claude» con aviso y alternativa de texto para copiar a mano
+- [X] T012 [US3] Verificar SC-004 (5 comparaciones reales) y SC-008 (fallo forzado) y commit `feat(0081): resumen y copiar para Claude`
 
 ## Fase 6: App nativa
 
-- [ ] T013 `android/paridad.json`: tarjetas de la comparación con `estado: "pendiente"` (FR-018, P4); `comprobar.py android` sin errores
+- [X] T013 `android/paridad.json`: tarjetas de la comparación con `estado: "pendiente"` (FR-018, P4); `comprobar.py android` sin errores
 
 ## Fase N: Registro y cierre (fija)
 

@@ -47,4 +47,4 @@ No pegues en el chat datos de salud ni de peso.
 - No ejecutes `scripts/entrenamientos/` ni `scripts/material/`: escriben en Garmin.
 - No borres `data/` ni `.garmin_tokens`.
 - No muestres el contenido de `.env`.
-- No hagas commit ni push sin que el usuario lo pida.
+- Este skill no hace commits ni cambia de rama. Push y merge, solo con la autorización del usuario (regla `git.md`).

@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-06 — Política de Git en la constitución (spec 0078)
+- **Qué:** regla nueva `.claude/rules/git.md`, que se aplica siempre: rama por cambio desde `main` antes de tocar nada (`<prefijo>/<NNNN>-<nombre>`), commits durante el trabajo con Conventional Commits (tipo en inglés, descripción en español), resumen de ficheros, commits y pruebas antes de pedir autorización, push, PR, merge y etiquetas solo con el «pásalo», etiqueta `vAAAA.MM.DD-N` en cada paso a `main` y ningún comando destructivo sin autorización. La constitución pasa a la 1.1.0 con el principio VIII; `CLAUDE.md`, `sdd.md` (paso 0: la rama), `pasar-a-main.md` (resumen previo y etiqueta), el skill `dashboard-al-dia` y la plantilla de tareas, alineados. Ningún fichero de código cambia y el historial no se reescribe.
+- **Por qué:** el usuario pide una política obligatoria de control de versiones. Decidió que los commits en la rama no necesitan permiso, ramas con prefijo y número de spec, Conventional Commits con descripción en español y una etiqueta por cada paso a `main`.
+- **Ficheros:** `.claude/rules/git.md`, `.specify/memory/constitution.md`, `CLAUDE.md`, `.claude/rules/sdd.md`, `.claude/rules/pasar-a-main.md`, `.claude/skills/dashboard-al-dia/SKILL.md`, `.specify/templates/overrides/tasks-template.md`, `ARQUITECTURA.md`, `docs/fuente/reglas.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/0078-politica-git/`, `CHANGELOG.md`.
+- **Verificación:** lectura cruzada sin frases que sigan prohibiendo los commits ni permitan integrar sin autorización; `comprobar.py specs` con `specs`, `reglas` y `docs` en OK; `git diff --stat main` sin código; generación sin sincronizar con todo en OK; el propio cambio en `docs/0078-politica-git` con commits `docs(0078): …`.
+- **Commit:** rama `docs/0078-politica-git`.
+
 ## 2026-12-06 — Pendientes de las specs 0075, 0076 y 0077 descartados (sin spec)
 - **Qué:** 0075/B1, 0076/B1, B2 y B3 y 0077/P1 pasan a `descartado`, con su motivo, en el backlog o en la tabla de pendientes de su spec.
 - **Por qué:** el usuario decide no seguir con ellos porque no son urgentes.

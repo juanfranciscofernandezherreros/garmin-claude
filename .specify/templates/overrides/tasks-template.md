@@ -103,6 +103,6 @@ description: "Plantilla de tareas de garmin-claude (spec 0076)"
 
 - [P] = otros ficheros, sin dependencias
 - La etiqueta de historia sirve para seguir cada tarea hasta su historia
-- Nada de commit ni push sin que lo pida el usuario; para pasarlo a main, regla `pasar-a-main.md`
+- Commits en la rama del cambio al terminar cada fase, con Conventional Commits (regla `git.md`); push, PR y merge solo con el «pásalo» (regla `pasar-a-main.md`)
 - Nada en Garmin Connect sin confirmación (`--ejecutar`)
 - Evitar: tareas vagas, dos tareas en el mismo fichero marcadas [P], dependencias entre historias que rompan su independencia

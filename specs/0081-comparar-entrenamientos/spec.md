@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-06
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: que el deportista compare dos entrenamientos de Garmin y sepa si mejora sin interpretar decenas de métricas: qué ha mejorado, qué ha empeorado y cómo ha evolucionado entre dos actividades. Botón «Comparar entrenamientos» en la lista de la pestaña Actividad, elegir dos actividades del mismo deporte, pantalla con las métricas principales y sus diferencias absolutas y porcentuales, una representación visual, un resumen generado por Claude en lenguaje sencillo y volver a la lista para comparar otras.
 
@@ -178,3 +178,4 @@ En el modo de comparación, la lista se puede filtrar por **deporte** y por **fe
 
 - 2026-12-06 — creada.
 - 2026-12-06 — aclaraciones del usuario: resumen local con reglas fijas + «Copiar para Claude» (opción C, sin cambiar la constitución); la app nativa queda pendiente en `android/paridad.json`.
+- 2026-12-06 — aprobada por el usuario.

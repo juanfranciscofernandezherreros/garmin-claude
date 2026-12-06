@@ -541,3 +541,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0078 | SC-003 | `comprobar.py specs` en OK con la regla nueva. | Cumple | `specs`, `reglas` y `docs` en OK |
 | 0078 | SC-004 | Sin código y generación en OK. | Cumple | `git diff --stat main` sin `.py`, `.js`, `.bat`, `.kt` ni `.mc`; `build_dashboard.py`: plan, coherencia, dashboard, navegador y servidor en OK |
 | 0078 | SC-005 | El propio cambio sigue la política. | Cumple | Rama `docs/0078-politica-git`, commits `docs(0078): …` durante la implementación y resumen antes de pedir autorización; la etiqueta, con el «pásalo» |
+| 0079 | SC-001 | `CLAUDE.md` de una pantalla con las 5 partes y la última línea literal. | Cumple | 31 líneas; qué es, stack, arranque y pruebas, convenciones y la línea pedida |
+| 0079 | SC-002 | Ningún punto del `CLAUDE.md` antiguo sin sitio. | Cumple | Tabla de reubicación del plan: 9 puntos, cada uno en la constitución, `git.md`, `ARQUITECTURA.md` o el nuevo `CLAUDE.md` |
+| 0079 | SC-003 | Nada dice que `CLAUDE.md` mande sobre la constitución; constitución 2.0.0. | Cumple | `git grep` sin frases antiguas fuera del historial; versión 2.0.0 |
+| 0079 | SC-004 | Comprobaciones en OK, sin código y generación en OK. | Cumple | `comprobar.py specs` en OK; `git diff --stat main` sin código; `build_dashboard.py` en OK |

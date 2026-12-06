@@ -10,9 +10,9 @@ Todo cambio del proyecto (código, plan, interfaz, documentación o configuraci�
 3. **Plan y tareas:** `/speckit-plan` (`plan.md`, con la comprobación de la constitución) y `/speckit-tasks` (`tasks.md`). `/speckit-analyze` antes de implementar. El plan también lo aprueba el usuario.
 4. **Implementación:** `/speckit-implement` o a mano, tarea a tarea (`en curso`). Una tarea se marca `[X]` solo después de verificarla.
 5. **Pendientes:** lo que surge fuera de alcance va a la tabla «Pendientes fuera de alcance» de `spec.md` (no hay `backlog.md`). Si una tarea resuelve un pendiente de otra spec, lo cita (`0075/B1` en las antiguas, `0077/P2` en las nuevas) y, al marcarla `[X]`, ese pendiente pasa a `hecho (spec NNNN, Tnnn)` **en ese momento** en su spec de origen.
-6. **Registro y cierre:** la última fase de `tasks.md` es fija: comprobaciones, regenerar sin sincronizar, navegador, `ARQUITECTURA.md` (y README si cambia el uso), `CHANGELOG.md`, `docs/criterios.md` (una fila por cada `SC-`) con `docs/fuente/historial.json` y `python docs/generar.py`. Después, `**Estado**: cerrada` y la línea de cierre en «Registro de cambios de la spec».
+6. **Registro y cierre:** la última fase de `tasks.md` es fija: comprobaciones, regenerar sin sincronizar, navegador, `ARQUITECTURA.md` (y README si cambia el uso), `CHANGELOG.md`, `docs/criterios.md` (una fila por cada `SC-`) con `docs/fuente/historial.json` y `python docs/generar.py`, y la sección «Estado del producto» de `specs/README.md` si cambia lo que hace el producto o lo que está en curso. Después, `**Estado**: cerrada` y la línea de cierre en «Registro de cambios de la spec».
 
-La constitución (`.specify/memory/constitution.md`) resume `CLAUDE.md` y estas reglas; si no coinciden, mandan `CLAUDE.md` y las reglas, y se corrige la constitución en el mismo cambio.
+Las reglas de producto viven en la constitución (`.specify/memory/constitution.md`); estas reglas las desarrollan y `CLAUDE.md` es la memoria técnica. Si no coinciden, manda la constitución y se corrige el otro fichero en el mismo cambio (spec 0079).
 
 ## Specs antiguas (0001–0076)
 

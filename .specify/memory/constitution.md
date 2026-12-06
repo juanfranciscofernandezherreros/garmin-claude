@@ -1,17 +1,16 @@
 <!--
 Informe de sincronización
-- Versión: 1.0.0 → 1.1.0 (menor: principio nuevo, spec 0078)
-- Principios cambiados: III. Decide el usuario (la frase de commits y push remite al VIII, por decisión del usuario).
-- Añadido: VIII. Control de versiones con Git; paso 0 (la rama) en «Flujo de trabajo»; regla git.md en «Gobierno».
+- Versión: 1.1.0 → 2.0.0 (mayor: cambia el gobierno, spec 0079)
+- Gobierno: las reglas de producto viven aquí y mandan sobre CLAUDE.md, que pasa a ser la memoria técnica de una pantalla; .claude/rules/ desarrolla estos principios.
+- Principios ampliados con lo que salió de CLAUDE.md: I (decir qué aporta cada sesión), III (rutina manual y lo que no se toca sin preguntar), VII (la ingeniería inversa nunca a mano); «Restricciones técnicas» (rutas).
 - Quitado: nada.
-- Origen: CLAUDE.md y .claude/rules/ (git.md, nueva). Si cambian, se revisa esta constitución en el mismo cambio.
-- Plantillas alineadas: .specify/templates/overrides/tasks-template.md (nota de commits). Spec, plan y checklist no cambian.
+- Plantillas: no cambian.
 - Pendiente: nada.
 -->
 
 # Constitución de garmin-claude
 
-Panel personal de entrenamiento a partir de Garmin Connect. Esta constitución resume los principios que ya están en `CLAUDE.md` y en `.claude/rules/`; **no los sustituye**. Si alguna vez no coinciden, mandan `CLAUDE.md` y las reglas, y se corrige esta constitución.
+Panel personal de entrenamiento a partir de Garmin Connect. **Aquí viven las reglas de producto** (spec 0079). Las reglas de `.claude/rules/` las desarrollan por tema y `CLAUDE.md` es la memoria técnica de Claude (stack, arranque, convenciones). Si alguna vez no coinciden, **manda esta constitución** y se corrige el otro fichero en el mismo cambio.
 
 ## Principios
 
@@ -20,6 +19,7 @@ Panel personal de entrenamiento a partir de Garmin Connect. Esta constitución r
 Todo el entrenamiento va pensado para la media maratón objetivo de la temporada. El objetivo de tiempo y su ritmo salen **solo** de `textos.objetivo` del plan (`plan_bd.resolver()`).
 
 - Cada spec DEBE decir qué aporta a la media: ritmo de media, umbral, tiradas largas o volumen. Si no aporta, lo DEBE decir.
+- Al explicar una sesión, análisis o propuesta, se dice qué aporta a la media; si no aporta, también.
 - Las series y las carreras intermedias son preparación, no objetivos propios. NO se propone trabajo pensado solo para mejorar una distancia corta.
 - Ninguna spec, plan, tarea ni código copia fechas, tiempos, ritmos o pesos del plan: se usan los huecos (`{objetivo_media}`, `{ritmo_media}`, `{peso_meta}`, `{peso_limite}`) o se leen del plan.
 
@@ -38,6 +38,8 @@ Todo el entrenamiento va pensado para la media maratón objetivo de la temporada
 - Commits solo en la rama del cambio; push, PR, merge, etiquetas y despliegues, solo con su autorización (principio VIII). Para pasar a main, la regla `pasar-a-main.md`.
 - NADA se escribe en Garmin Connect (entrenamientos, material) sin confirmación explícita (`--ejecutar`).
 - Los datos de Garmin en Supabase se escriben solo con la sincronización y `datos_bd.py`.
+- Todo se ejecuta a mano, cuando el usuario lo pide; no hay nada programado que dependa de Claude. El proyecto tiene un solo skill propio, `dashboard-al-dia`; los `/speckit-*` son del usuario. Si solo pide ver o regenerar el dashboard, NO se sincroniza con Garmin.
+- NO se toca sin preguntar: la zapatilla y los entrenamientos ya cargados en Garmin; la carpeta antigua `C:\Develop\garmin-apk` (spec 0032); la carpeta `data/`, que ya no se usa.
 
 ### IV. En español
 
@@ -56,7 +58,7 @@ Cada dato vive en un sitio (carreras, objetivo, fases, bloques, semana tipo, art
 ### VII. Verificado y documentado
 
 - Nada se da por hecho sin verificarlo: las comprobaciones de `comprobar.py` que toquen en OK, la regeneración (`build_dashboard.py`, sin sincronizar) en OK y revisión en el navegador, en escritorio y a 375 px, con la consola sin errores.
-- Cada cambio se documenta en la misma sesión: `ARQUITECTURA.md` (y `docs/fuente/` + `python docs/generar.py` si afecta a la arquitectura), `CHANGELOG.md`, `docs/criterios.md` y el README si cambia el uso.
+- Cada cambio se documenta en la misma sesión: `ARQUITECTURA.md` (cada fichero, función, pestaña o tarea nueva; y `docs/fuente/` + `python docs/generar.py` si afecta a la arquitectura; `docs/ingenieria-inversa.html` NUNCA a mano), `CHANGELOG.md`, `docs/criterios.md` y el README si cambia el uso.
 
 ### VIII. Control de versiones con Git
 
@@ -78,7 +80,7 @@ Flujo obligatorio de cada petición: estado del repositorio → rama base → ra
 - Python siempre con `.venv\Scripts\python.exe`; JSON con `encoding="utf-8"` y `ensure_ascii=False`.
 - `plan_bd.py` es el único que lee y escribe el plan, y `datos_bd.py` la única puerta a los datos de Garmin (`pg8000`, escrituras *upsert*).
 - Entre llamadas a la API de Garmin en bucle se mantiene la pausa existente.
-- Windows 11, PowerShell y Git Bash; los `.bat` con CRLF y rutas relativas.
+- Windows 11, PowerShell y Git Bash (rutas con `\` en PowerShell y `/c/...` en Git Bash); los `.bat` con CRLF y rutas relativas.
 
 ## Flujo de trabajo
 
@@ -95,9 +97,10 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 
 ## Gobierno
 
+- Esta constitución manda sobre `CLAUDE.md` y las reglas. Si una regla o `CLAUDE.md` cambia algo que toca un principio, se revisa aquí en el mismo cambio.
 - Esta constitución se cambia con una spec, como cualquier otro cambio, y se sube la versión: mayor si se quita o cambia un principio, menor si se añade uno, parche si es redacción.
 - `/speckit-analyze` trata como crítico cualquier incumplimiento de un principio.
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 1.1.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-06
+**Versión**: 2.0.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-06

@@ -37,7 +37,7 @@ Se aplica siempre (spec 0078), a **todo** cambio de ficheros del proyecto, sea d
 
 ## Commits
 
-- Durante la implementación, **commits pequeños y coherentes** en la rama del cambio, sin pedirlos: al terminar una fase o una tarea verificada.
+- Durante la implementación, **commits pequeños y coherentes** en la rama del cambio, sin pedirlos: al terminar una fase o una tarea verificada. También tras specify, plan y tasks: Spec Kit ya no los hace solo (spec 0082).
 - Formato **Conventional Commits**, con el tipo en inglés y la descripción en español: `tipo(NNNN): descripción`. Tipos: `feat`, `fix`, `docs`, `refactor`, `chore`, `test`, `style`, `perf`. El ámbito es el número de la spec (sin spec, se omite). Cuerpo opcional en español y la línea `Co-Authored-By` que indique el sistema.
 - Ficheros **uno a uno**, nunca `git add .`. Nunca `.env`, `.garmin_tokens`, `dashboard.html`, logs ni datos; nada de datos de salud en los mensajes (regla `privacidad.md`).
 - El historial no se reescribe: los commits antiguos se quedan como están.
@@ -55,7 +55,7 @@ Las usan, tal cual, los hooks de `.githooks/`, el bloqueo de Claude Code (`.clau
 
 Cuatro capas, de la más temprana a la más tardía:
 
-1. **Spec Kit** (`.specify/extensions/git/`): crea la rama al empezar la spec y hace commits automáticos tras specify, plan, tasks e implement (`git-config.yml`).
+1. **Spec Kit** (`.specify/extensions/git/`): crea la rama al empezar la spec. Sus commits automáticos están **desactivados** en `git-config.yml` desde la spec 0082, porque sus scripts hacen `git add .`: los commits los hace el agente, fichero a fichero.
 2. **Claude Code** (`.claude/hooks/rama-del-cambio.sh`, registrado en `.claude/settings.json`): no deja editar un fichero del proyecto no ignorado por git fuera de una rama de cambio.
 3. **Git** (`.githooks/`, activo con `git config core.hooksPath .githooks`): `pre-commit` rechaza commits fuera de una rama de cambio, `commit-msg` los mensajes mal escritos y `pre-push` cualquier subida a `main`.
 4. **`comprobar.py git`** (también dentro de `comprobar.py specs`): avisa si los hooks no están activos o no usan las mismas expresiones, si la rama o sus commits incumplen y si un paso a `main` no tiene etiqueta.

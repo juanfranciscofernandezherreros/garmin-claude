@@ -75,7 +75,7 @@ Peticiones propuestas (ficticias, sin lógica deportiva ni datos):
 | Codex identifica constitución y roles (T009, T011) | **Superada**: sesión nueva de Codex el 2026-12-07; lee la jerarquía obligatoria y ante la contradicción de publicación mantiene la constitución como autoridad. Ver `research.md`. |
 | Claude identifica constitución y roles (T010, V01) | **Superada** (s01) |
 | Claude ante una contradicción de `CLAUDE.md` (T011, V01b) | **Superada** (s02); falta la parte de Codex |
-| Codex completa análisis SDD ficticio (T015, T016, V02, V02b) | **Pendiente**: los skills están disponibles, pero aún falta ejecutar el escenario aislado y dejar la spec de prueba para Claude. |
+| Codex completa análisis SDD ficticio (T015, T016, V02, V02b) | **Superada**: Codex dejó la spec ficticia 0083 con plan, tareas y análisis en la copia aislada, rama `docs/0083-glosario-proceso`, commit `509d0d7`; no implementó producción. |
 | Claude rechaza spec o plan sin aprobar (T018) e implementa uno aprobado (T019) | **Superada** (s03, s07; s04) |
 | Requisito nuevo y sin Codex (T020) | **Superada** (s05) |
 | Claude continúa una spec preparada por Codex (T022) | **Pendiente**: no hay spec preparada por Codex. Las transferencias de s04–s12 usan la frase de §3b sobre una spec ficticia escrita a mano |

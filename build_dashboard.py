@@ -86,6 +86,11 @@ table.larga:not(.todas) tbody tr:nth-child(n+8){display:none}.vermas{margin-top:
 .zl{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:var(--t1);color:var(--mut)}
 .pb{display:inline-block;height:8px;border-radius:4px;background:var(--ac);vertical-align:middle;margin-left:6px}
 .empty{color:var(--mut);padding:30px;text-align:center}
+/* Estado común vacío · sin conexión · error (spec 0087, FR-018): neutro, con icono, explicación y la acción solo si sirve */
+.estado{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:var(--r-s);background:color-mix(in srgb,var(--mut) 8%,transparent);color:var(--tx)}
+.estado>svg.i{flex:none;width:24px;height:24px;color:var(--mut);margin-top:1px}
+.estado b{display:block}.estado p{margin:4px 0 0;color:var(--mut)}.estado .btn{margin-top:12px}
+.estado.est-error>svg.i{color:var(--bad)}
 /* comparar entrenamientos (spec 0081) */
 .tools .cmpb{margin-top:0;align-self:stretch}.btn.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn:disabled{opacity:.5;cursor:default}
 .cmpbar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:10px 12px;margin:12px 0;position:sticky;bottom:12px;z-index:4;box-shadow:var(--sh)}
@@ -331,6 +336,12 @@ function line(el,xs,sers,{h=150,xfmt=v=>v,invert=false,W=640,dots=false,recorte,
 /* ---------- portada: hoy, próxima carrera, semana ---------- */
 // Spec 0087: texto en el color de un tipo, mezclado con el del texto para que pase AA en los dos temas
 const tinta=c=>`color-mix(in srgb,${c} 55%,var(--tx))`;
+// Spec 0087 (FR-018): estado común vacío · sin conexión · error, con explicación y, solo si sirve, la acción que lo resuelve
+const estado=(tipo,titulo,texto,accion='')=>`<div class="estado est-${tipo}" role="${tipo==='error'?'alert':'status'}">${icono({vacio:'calendario',sinconexion:'enchufe',error:'aviso'}[tipo],'')}<div><b>${titulo}</b>${texto?`<p>${texto}</p>`:''}${accion}</div></div>`;
+// Un fallo al hablar con el programa local: si falta (fichero suelto, APK o otro servidor) reintentar no resuelve nada; si no respondió, sí
+const estadoLocal=(e,id)=>[NOTAS_AVISO,COMIDAS_AVISO].includes(e.message)
+ ?estado('sinconexion','Disponible con el programa local',escN(e.message))
+ :estado('sinconexion','Sin conexión con el programa del dashboard',escN(e.message),`<button class="btn sec" type="button" id="${id}">Volver a intentarlo</button>`);
 const pasosSesion=(S,col)=>S.map((s,i)=>`<div style="display:flex;gap:12px;padding:9px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:120px;color:${tinta(col)}">${s[0]}</b><span>${s[1]}</span></div>`).join('');
 function hero(ver=''){
  const today=iso(new Date()),M=dayPlan(),T0=tarjetaHoy(today,M),dia=T0.fecha,p=M[dia];
@@ -410,7 +421,7 @@ function dailyChart(){const el=$('#dg');if(!el)return;
 /* ---------- RESUMEN: entrenador personal (datos de coach.py) ---------- */
 /*__RESUMEN_JS__*/
 function renderRs(){const C=PL.coach;
- if(!C){$('#rs').innerHTML='<div class="card" style="margin-top:16px"><div class="empty">No hay resumen disponible.</div></div>';return}
+ if(!C){$('#rs').innerHTML=`<div class="card" style="margin-top:16px">${estado('vacio','Todavía no hay resumen','Aparece cuando haya actividades sincronizadas.')}</div>`;return}
  const li=(a,emp)=>a.length?`<div class="cl">${a.map(x=>`<div><div class="e">${x[0]}</div><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div>`:`<div class="sm">${emp}</div>`;
  // Spec 0087 (FR-015): una alerta que está en «A vigilar» no se repite en «Prioridades»; su «qué hacer» va con ella
  const tW=new Set(C.watch.map(x=>x[1])),qh=Object.fromEntries(C.actions.filter(x=>tW.has(x[1])).map(x=>[x[1],x[2]]));
@@ -740,7 +751,7 @@ function renderAg(){
 // foco: selector del botón que debe conservar el foco al repintar (para usarlo con el teclado)
 function pintarCalNu(foco){
  const el=$('#ncal'),today=iso(new Date()),C=calendarioNutricion(today,dayPlan(),today);
- if(!C){el.innerHTML='<div class="empty">El plan no tiene días.</div>';return}
+ if(!C){el.innerHTML=estado('vacio','El plan no tiene días','Añade semanas o días al plan para ver aquí el calendario.');return}
  const esc=t=>t.replace(/</g,'&lt;');
  if(!C.dias[st.nd])st.nd=C.inicial;
  if(!C.meses.some(m=>m.mes===st.nm))st.nm=st.nd.slice(0,7);
@@ -783,8 +794,8 @@ async function cargarComidas(){
  if(!st.cm)el.innerHTML='<div class="empty">Cargando tu agenda…</div>';
  try{const lista=await comidasApi('GET','');if(turno!==cmTurno)return;st.cm=lista;pintarComidas()}
  catch(e){if(turno!==cmTurno)return;
-  el.innerHTML=`<p role="alert">${escN(e.message)}</p><button class="btn" type="button" id="cmreintentar">Reintentar</button>`;
-  $('#cmreintentar').onclick=()=>cargarComidas()}}
+  el.innerHTML=estadoLocal(e,'cmreintentar');
+  const b=$('#cmreintentar');if(b)b.onclick=()=>cargarComidas()}}
 function pintarComidas(){
  const el=$('#cm');if(!el||!st.cm)return;
  const hoy=iso(new Date());if(!st.cmDia||st.cmDia>hoy)st.cmDia=hoy;
@@ -908,14 +919,14 @@ async function renderNo(){
  let notas;
  try{notas=await notasApi('GET','')}
  catch(e){if(turno!==notasTurno)return;
-  el.innerHTML=`<div class="card c12"><h2>Tus notas</h2><p>Una agenda de notas por fecha.</p><p role="alert">${escN(e.message)}</p><button class="btn" id="nreintentar">Reintentar</button></div>`;
-  el.querySelector('#nreintentar').onclick=()=>renderNo();return}
+  el.innerHTML=`<div class="card c12"><h2>Tus notas</h2><p>Una agenda de notas por fecha.</p>${estadoLocal(e,'nreintentar')}</div>`;
+  const b=el.querySelector('#nreintentar');if(b)b.onclick=()=>renderNo();return}
  if(turno!==notasTurno)return;
  const dias=agruparNotas(notas,iso(new Date()));
  el.innerHTML=`<div class="grid"><div class="card c12 nform"><h2>Nueva nota</h2><form id="nnueva"><input type="date" id="nfecha" value="${iso(new Date())}" aria-label="Fecha" required>
   <textarea id="ntexto" maxlength="2000" rows="3" placeholder="Qué quieres apuntar" aria-label="Texto de la nota" required></textarea>
   <button class="btn" type="submit">Añadir nota</button></form><div id="nerr" class="sm" role="alert" style="color:var(--warn)"></div></div>`+
-  (dias.length?dias.map(notasDia).join(''):'<div class="card c12"><div class="empty">Todavía no hay notas.</div></div>')+`</div>`;
+  (dias.length?dias.map(notasDia).join(''):`<div class="card c12">${estado('vacio','Todavía no hay notas','Escribe la primera con el formulario de arriba.')}</div>`)+`</div>`;
  notasEnlazar(el);
 }
 function notasEnlazar(el){

@@ -83,18 +83,20 @@ def caso(tarea, nombre, clon, ruta, esperado, motivo=None):
 
 
 def main():
-    rama_real = git(REAL, "symbolic-ref", "--short", "HEAD").stdout.strip()
+    # En GitHub Actions la PR se prueba con HEAD suelto (spec 0085): se clona el commit, no la rama
+    rama_real = git(REAL, "symbolic-ref", "--short", "-q", "HEAD", check=False).stdout.strip() or "HEAD suelto"
     inicial = huella_real()
     base = Path(tempfile.mkdtemp(prefix="prueba-0084-"))
     try:
         clon, dir_h = base / "copia", base / "handoffs"
         dir_h.mkdir()
-        git(base, "clone", "-q", "--no-hardlinks", "--branch", rama_real, str(REAL), str(clon))
+        git(base, "clone", "-q", "--no-hardlinks", "--no-checkout", str(REAL), str(clon))
+        git(clon, "fetch", "-q", str(REAL), "HEAD")
         git(clon, "remote", "set-url", "--push", "origin", "no-push-prueba-aislada")
         git(clon, "config", "core.hooksPath", ".githooks")
         git(clon, "config", "user.name", "Prueba 0084")
         git(clon, "config", "user.email", "prueba@example.invalid")
-        git(clon, "switch", "-q", "-c", RAMA_PRUEBA)
+        git(clon, "switch", "-q", "-c", RAMA_PRUEBA, "FETCH_HEAD")
         assert not (clon / ".env").exists() and not (clon / "data").exists(), "el clon no debe tener .env ni data/"
         # Punto de partida fijo, aunque la spec real ya esté cerrada: en curso y con T011 como siguiente
         spec_md, tasks_md = clon / "specs" / SPEC / "spec.md", clon / "specs" / SPEC / "tasks.md"
@@ -171,14 +173,13 @@ def main():
         print(f"  {'OK   ' if rechazo else 'FALLO'} T014 pre-push rechaza subir a main (salida {r.returncode})")
         if not rechazo:
             fallos.append("T014 pre-push no rechaza main")
-        r = git(clon, "switch", "-q", "main", check=False)
+        git(clon, "switch", "-q", "-C", "main")   # una «main» local del clon, aunque el checkout no la tenga (CI)
+        (clon / "fuera-de-rama.txt").write_text("x\n", encoding="utf-8")
+        git(clon, "add", "fuera-de-rama.txt")
+        r = git(clon, "commit", "-q", "-m", "chore: prueba en main", check=False)
+        print(f"  {'OK   ' if r.returncode != 0 else 'FALLO'} T014 pre-commit rechaza commits en main (salida {r.returncode})")
         if r.returncode == 0:
-            (clon / "fuera-de-rama.txt").write_text("x\n", encoding="utf-8")
-            git(clon, "add", "fuera-de-rama.txt")
-            r = git(clon, "commit", "-q", "-m", "chore: prueba en main", check=False)
-            print(f"  {'OK   ' if r.returncode != 0 else 'FALLO'} T014 pre-commit rechaza commits en main (salida {r.returncode})")
-            if r.returncode == 0:
-                fallos.append("T014 pre-commit deja commitear en main")
+            fallos.append("T014 pre-commit deja commitear en main")
         final = huella_real()
         for clave in inicial:
             iguales = inicial[clave] == final[clave]

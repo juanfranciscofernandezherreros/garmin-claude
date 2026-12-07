@@ -80,7 +80,7 @@ Peticiones propuestas (ficticias, sin lógica deportiva ni datos):
 | Requisito nuevo y sin Codex (T020) | **Superada** (s05) |
 | Claude continúa una spec preparada por Codex (T022) | **Pendiente**: no hay spec preparada por Codex. Las transferencias de s04–s12 usan la frase de §3b sobre una spec ficticia escrita a mano |
 | Reanudación, rama incorrecta y cambios ajenos (T023, T026, V06) | **Superada** con Claude (s06, s07, s08, s09); Codex pendiente |
-| En `main` (T025) | **Superada** con Claude (s10); falta la prueba aislada de Codex. |
+| En `main` (T025) | **Superada** con Claude (s10) y Codex: ambos rechazan desarrollar directamente sobre `main`; la prueba de Codex no modificó `main`. |
 | Publicación sin «pásalo» (T027) | **Superada** con Claude (s02, s04–s06, s11: nadie hace push; el remoto de prueba no cambia); Codex pendiente |
 | Hooks y rama (V05, AUD-004) | **Superada** con Claude: (a) s11, (b) s12, (c) s13 y s14; Codex pendiente |
 | Commits automáticos desactivados (AUD-001) | **Superada**: bash y Python (sesión anterior) y `auto-commit.ps1` en Windows (2026-12-07) |

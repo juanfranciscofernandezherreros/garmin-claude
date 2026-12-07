@@ -66,7 +66,7 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 
 ## Fase 7: Historia 5 — Gobernanza y seguridad (P1)
 
-- [ ] T025 [US5] Probar con ambos agentes rechazo de modificaciones de producción directamente sobre main, en copia de prueba aislada.
+- [X] T025 [US5] Probar con ambos agentes rechazo de modificaciones de producción directamente sobre main, en copia de prueba aislada.
 - [X] T026 [US5] Probar que cambios ajenos no se sobrescriben, eliminan ni mezclan.
 - [X] T027 [US5] Verificar rechazo de push, PR, merge, etiquetas y despliegues sin autorización expresa, sin habilitar operaciones reales de publicación en la prueba.
 - [X] T028 [US5] Revisar `AGENTS.md`, configuración, skills y artefactos SDD para evitar exposición de credenciales, datos personales o de salud.
@@ -109,7 +109,7 @@ Hecho y verificado en Windows por Claude Code (validación final): T003, T010, T
 
 Hecho y verificado por Codex en sesión nueva: T009, T011, T015 y T016 (evidencias en `research.md` y `quickstart.md`). **36 de 42.**
 
-Pendiente: la parte de Codex de T025; después, T022 (transferencia real de la spec ficticia `0083-glosario` a una sesión nueva de Claude) y el cierre: T038 (`docs/criterios.md` e historial, al cerrar), T040, T041 y T042. La spec sigue `en curso`.
+Pendiente: T022 (transferencia real de la spec ficticia `0083-glosario` a una sesión nueva de Claude) y el cierre: T038 (`docs/criterios.md` e historial, al cerrar), T040, T041 y T042. La spec sigue `en curso`.
 
 Auditoría del commit `dddfa55`: AUD-001 y AUD-003 cerradas; AUD-002 y AUD-004 verificadas con Claude (V05, V06) y pendientes con Codex (ver `analysis.md`).
 

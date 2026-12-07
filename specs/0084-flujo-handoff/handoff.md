@@ -2,14 +2,14 @@
 
 - **Spec**: 0084-flujo-handoff
 - **Rama**: feature/0084-flujo-handoff
-- **Copia oficial**: C:\\Develop\\garmin-claude
-- **Agente emisor**: Codex
+- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\bold-bouman-95d83a
+- **Agente emisor**: Claude Code
 - **Agente receptor**: Claude Code
-- **Estado**: verificación
-- **Fase completada**: T001–T010
+- **Estado**: implementación
+- **Fase completada**: T001–T010 (T006 corregida en 1964378)
 - **Siguiente tarea autorizada**: T011
-- **Commit base**: 67c7ff9256a15fba9185187f395e06613ebad008
-- **Aprobaciones**: spec y plan aprobados por el propietario; implementación autorizada
-- **Comprobaciones**: `git status` limpio; rama `feature/0084-flujo-handoff`; T001–T010 verificadas en `tasks.md`; hooks `.githooks/pre-commit`, `commit-msg` y `pre-push` presentes; `comprobar.py transferencia` se ejecutará tras este commit
+- **Commit base**: 196437806656a853071cfe8879cc0d8ff30856f6
+- **Aprobaciones**: spec y plan aprobados por el propietario; implementación autorizada; el propietario autoriza mover la rama de la carpeta principal a esta copia
+- **Comprobaciones**: `git status` limpio; `core.hooksPath` = `.githooks`; transferencia de Codex (ded7a6e) en OK en la carpeta principal antes del traslado
 - **Bloqueos**: ninguno
 - **Fecha**: 2026-12-07

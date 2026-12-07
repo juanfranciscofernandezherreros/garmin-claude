@@ -12,7 +12,7 @@ Báscula (composición corporal, spec 0060; el peso se apunta también como pesa
           musculo (kg), proteina (%), basal (kcal), edad. Coma o punto decimal.
   python datos_bd.py usuario                  dice de quién son los datos y sus roles
 Todo se lee y se escribe solo para el usuario activo (spec 0057, plan_bd.usuario_actual).
-La conexión es la de plan_bd.py (SUPABASE_DB_URL). No hay copia local: sin conexión no hay datos.
+La conexión es la de plan_bd.py (GARMIN_DB_URL o SUPABASE_DB_URL, spec 0088). Sin conexión no hay datos.
 """
 import json
 import logging

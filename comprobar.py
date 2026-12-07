@@ -1158,6 +1158,7 @@ CHECK_CI = "CI / calidad obligatoria"   # workflow «CI», job «calidad obligat
 PLAN_FICTICIO = ROOT / "ci" / "plan_ficticio.json"
 PRUEBAS_TRANSFERENCIA = ROOT / "specs" / "0084-flujo-handoff" / "pruebas_transferencia.py"
 PRUEBAS_AUDITORIA = ROOT / "specs" / "0086-auditoria-independiente" / "pruebas_auditoria.py"
+PRUEBAS_CONEXION = ROOT / "specs" / "0088-base-datos-local" / "pruebas_conexion.py"
 
 
 def _ficheros_git(*patrones):
@@ -1189,6 +1190,11 @@ def _ci_sintaxis_js(_=None):
             errores.append(f"{f.relative_to(ROOT).as_posix()}: {motivo.strip()}")
     print(f"  {len(ficheros)} ficheros")
     return _informe("sintaxis-js", errores)
+
+
+def _ci_conexion(_=None):
+    print("Pruebas aisladas de la selección de base (spec 0088: .env ficticio, sin red)")
+    return _ci_pruebas(PRUEBAS_CONEXION)
 
 
 def _ci_auditoria(_=None):
@@ -1232,8 +1238,10 @@ def _matriz_ci():
         ("contrato-ci", "contrato de resultados de la matriz", True, [], _ci_contrato),
         ("auditoria", "pruebas aisladas de la auditoría", True, [("programa", "git"), ("fichero", PRUEBAS_AUDITORIA)],
          _ci_auditoria),
-        ("dashboard", "dashboard.html", False, [], "necesita dashboard.html, que se genera con el plan de Supabase"),
-        ("plan", "plan de Supabase", False, [], "lee el plan de Supabase: CI no tiene credenciales"),
+        ("conexion", "selección de base, TLS y errores sin la cadena", True, [("fichero", PRUEBAS_CONEXION)],
+         _ci_conexion),
+        ("dashboard", "dashboard.html", False, [], "necesita dashboard.html, que se genera con el plan de la base"),
+        ("plan", "plan de la base", False, [], "lee el plan de la base: CI no tiene credenciales"),
         ("navegador", "pestañas en Edge o Chrome", False, [], "necesita dashboard.html y Edge o Chrome"),
         ("apk", "APK de Cordova", False, [], "necesita apk/www/index.html, generado con los datos del usuario"),
         ("android", "app nativa", False, [], "necesita datos.json, generado con los datos del usuario"),

@@ -22,7 +22,7 @@ def construir():
     except plan_bd.PlanError as e:
         raise ErrorDatos(f"No se puede generar el dashboard: {e}.")
     if not BD["actividades"]:
-        raise ErrorDatos("No hay actividades en Supabase: ejecuta antes garmin_sync.py.")
+        raise ErrorDatos("No hay actividades en la base: ejecuta antes garmin_sync.py.")
     acts = BD["actividades"]
     METRICAS = BD["metricas"]
 

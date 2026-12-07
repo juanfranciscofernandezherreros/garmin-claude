@@ -16,23 +16,23 @@
 
 ## Fase 3: Workflow GitHub Actions
 
-- [ ] T007 Crear `.github/workflows/ci.yml` para `pull_request` contra `main` y `workflow_dispatch`.
-- [ ] T008 Configurar Python/Node controlados, instalación reproducible, `permissions: contents: read` y `concurrency` con cancelación.
-- [ ] T009 Ejecutar `comprobar.py ci` desde el workflow y publicar el resumen en `$GITHUB_STEP_SUMMARY`.
-- [ ] T010 Hacer que el job falle ante pruebas obligatorias fallidas u omitidas y exponga el check estable.
+- [X] T007 Crear `.github/workflows/ci.yml` para `pull_request` contra `main` y `workflow_dispatch`.
+- [X] T008 Configurar Python/Node controlados, instalación reproducible, `permissions: contents: read` y `concurrency` con cancelación.
+- [X] T009 Ejecutar `comprobar.py ci` desde el workflow y publicar el resumen en `$GITHUB_STEP_SUMMARY`.
+- [X] T010 Hacer que el job falle ante pruebas obligatorias fallidas u omitidas y exponga el check estable.
 
 ## Fase 4: Seguridad y pruebas aisladas
 
 - [X] T011 Ejecutar las pruebas Git y transferencia en repositorios temporales sin remoto con escritura.
 - [X] T012 Verificar ausencia de acceso a `.env`, `.garmin_tokens`, `data/`, Garmin y Supabase.
-- [ ] T013 Probar una PR válida, una prueba fallida y una omisión obligatoria, registrando resultados sin marcar lo no ejecutado.
-- [ ] T014 Confirmar cancelación de ejecuciones obsoletas y ausencia de modificaciones en `main`, ramas y etiquetas reales.
+- [X] T013 Probar una PR válida, una prueba fallida y una omisión obligatoria, registrando resultados sin marcar lo no ejecutado.
+- [X] T014 Confirmar cancelación de ejecuciones obsoletas y ausencia de modificaciones en `main`, ramas y etiquetas reales.
 
 ## Fase 5: Documentación y cierre
 
-- [ ] T015 Actualizar `README.md`, `ARQUITECTURA.md`, `docs/fuente/` y `docs/criterios.md` con el flujo CI y el check.
-- [ ] T016 Ejecutar comprobaciones finales (`coherencia`, `docs`, `specs`, `git`) y regenerar documentación aplicable.
-- [ ] T017 Validar los criterios de éxito, dejar el ruleset sin cambios, cerrar la spec y crear el commit final.
+- [X] T015 Actualizar `README.md`, `ARQUITECTURA.md`, `docs/fuente/` y `docs/criterios.md` con el flujo CI y el check.
+- [X] T016 Ejecutar comprobaciones finales (`coherencia`, `docs`, `specs`, `git`) y regenerar documentación aplicable.
+- [X] T017 Validar los criterios de éxito, dejar el ruleset sin cambios, cerrar la spec y crear el commit final.
 
 ## Dependencias
 

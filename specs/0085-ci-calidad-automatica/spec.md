@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: implantar una validación CI reproducible para comprobar automáticamente la calidad antes de integrar cambios en `main`.
 
@@ -138,3 +138,4 @@ Como propietario, quiero un check estable que pueda seleccionarse posteriormente
 - 2026-12-07 — el propietario aprueba la spec y autoriza preparar el plan.
 - 2026-12-07 — el propietario aprueba el plan y autoriza generar las tareas.
 - 2026-12-07 — el propietario aprueba las tareas y autoriza implementar.
+- 2026-12-07 — Claude Code recibe el handoff de Codex (2cd7ea3, transferencia en OK) y pasa a `en curso`. En la implementación, dos decisiones nuevas dentro del plan, registradas en `research.md`: D007 (se instala la biblioteca `garminconnect`, con `pydantic`, sin red ni cuenta, porque `entrenamientos` la necesita para ser obligatoria) y D008 (`coherencia` con un plan ficticio versionado, `ci/plan_ficticio.json`, en vez de omitirla). T001–T006, T011 y T012 verificadas en local, también con una simulación de GitHub Actions (clon sin `.env` ni datos, HEAD suelto, entorno de Python vacío): `comprobar.py ci` en OK con 12/12 obligatorias.

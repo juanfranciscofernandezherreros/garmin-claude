@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: hacer que el dashboard y la sincronización usen PostgreSQL 19 local o Supabase exclusivamente según `.env`, sin cambiar código.
 

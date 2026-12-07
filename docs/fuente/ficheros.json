@@ -251,8 +251,23 @@
  },
  "comprobar.py": {
   "grupo": "Comprobación",
-  "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git `comparar` (spec 0081) prueba la lógica de comparar entrenamientos y `transferencia` (spec 0084) valida el `handoff.md` entre agentes antes de editar.",
+  "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git, `comparar` (spec 0081) prueba la lógica de comparar entrenamientos, `transferencia` (spec 0084) valida el `handoff.md` entre agentes antes de editar y `ci` (spec 0085) ejecuta la matriz de CI, la misma en local y en GitHub Actions.",
   "cuando": "En la generación, al cerrar una spec o a mano"
+ },
+ ".github/workflows/ci.yml": {
+  "grupo": "Comprobación",
+  "que": "Workflow de GitHub Actions (spec 0085): en cada PR contra `main` y a mano ejecuta `comprobar.py ci` en Ubuntu con Python 3.14 y Node 22, solo con permiso de lectura y cancelando las ejecuciones antiguas de la misma PR. Su check estable es «CI / calidad obligatoria».",
+  "cuando": "Lo lanza GitHub en cada PR contra main o con «Run workflow»"
+ },
+ "ci/requirements.txt": {
+  "grupo": "Comprobación",
+  "que": "Dependencias de la matriz de CI con versiones exactas (spec 0085): `garminconnect` y las suyas, para `comprobar.py entrenamientos` sin red ni cuenta. Sin `pg8000`: CI no abre Supabase.",
+  "cuando": "Las instala el workflow de CI"
+ },
+ "ci/plan_ficticio.json": {
+  "grupo": "Comprobación",
+  "que": "Plan inventado (spec 0085): dos semanas de 2099 con una tirada larga y una carrera ficticia, que cuadran con la semana tipo de `ui/plan.js`. Con él, `coherencia` es obligatoria en CI sin el plan de Supabase.",
+  "cuando": "Lo lee `comprobar.py ci` (entrada `coherencia`)"
  },
  "comprobar_navegador.js": {
   "grupo": "Comprobación",

@@ -53,6 +53,10 @@
     if (!n) { el.innerHTML = '<div class="empty">Sin datos</div>'; return; }
     var W = chartW(el), h = Math.max(150, Math.min(o.h || 190, 200));
     var mx = Math.max.apply(null, [1e-9].concat(data.map(function (d) { return d[1]; }))), nt = 3, tf = o.tfmt || fmt;
+    // Spec 0087 (FR-005): una barra atípica (más del doble del percentil 90) no fija la escala; se corta arriba y se señala
+    var orden = data.map(function (d) { return d[1]; }).sort(function (a, b) { return a - b; }), q90 = orden[Math.floor((n - 1) * 0.9)];
+    var corte = n >= 12 && q90 > 0 && mx > 2 * q90 ? q90 * 1.3 : null;
+    if (corte) mx = corte;
     // o.paso: pasos posibles del eje (p. ej. [1, 2, 3] horas); sube al múltiplo siguiente con ≤ 4 intervalos (spec 0017)
     if (o.paso) {
       var st = o.paso.filter(function (s) { return Math.ceil(mx / s) <= 4; })[0] || o.paso[o.paso.length - 1];
@@ -71,10 +75,11 @@
     }
     var every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - p) / 44))));
     data.forEach(function (d, i) {
-      var bh = ch * d[1] / mx, x = p + i * bw, gap = Math.min(bw * 0.22, 6), r = Math.min(4, (bw - gap) / 2);
+      var bh = ch * Math.min(d[1], mx) / mx, x = p + i * bw, gap = Math.min(bw * 0.22, 6), r = Math.min(4, (bw - gap) / 2);
       s += '<rect class="bx" data-i="' + i + '" x="' + (x + gap / 2).toFixed(1) + '" y="' + (top + ch - bh).toFixed(1) +
         '" width="' + Math.max(1, bw - gap).toFixed(1) + '" height="' + Math.max(bh, 0).toFixed(1) + '" rx="' + r.toFixed(1) +
         '" fill="' + (colors ? colors[i] : color) + '"/>';
+      if (d[1] > mx) s += '<path d="M' + (x + bw / 2 - 5).toFixed(1) + " " + (top + 6) + "l5 -6l5 6" + '" fill="none" stroke="var(--card)" stroke-width="2"/>';
       // Etiquetas X espaciadas según el ancho; siempre se muestra la última
       if ((n - 1 - i) % every === 0) {
         var lab = String(d[2] || d[0]), half = lab.length * 3.2, cx = x + bw / 2, anc = "middle";
@@ -86,8 +91,12 @@
     data.forEach(function (d, i) {
       s += '<rect class="hit" data-i="' + i + '" x="' + (p + i * bw).toFixed(1) + '" y="0" width="' + bw.toFixed(1) + '" height="' + (h - bottom) + '" fill="transparent"/>';
     });
+    var nf = data.filter(function (d) { return d[1] > mx; }).length;
+    if (nf) s += '<text x="' + W + '" y="9" text-anchor="end">' + nf + (nf > 1 ? " barras cortadas" : " barra cortada") + " (∧): valor en el detalle</text>";
     el.innerHTML = s + "</svg>";
     var svg = el.firstChild, rs = svg.querySelectorAll("rect.bx");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", o.desc || ("Gráfico de barras con " + n + " valores, de " + (data[0][3] || data[0][0]) + " a " + (data[n - 1][3] || data[n - 1][0])));
     function sel(i) { Array.prototype.forEach.call(rs, function (r) { r.style.opacity = i == null || +r.dataset.i === i ? 1 : 0.45; }); }
     Array.prototype.forEach.call(svg.querySelectorAll("rect.hit"), function (r) {
       var d = data[+r.dataset.i];
@@ -105,16 +114,7 @@
     var svg = el.querySelector("svg");
     if (!svg) return;
     svg.classList.add("chx");
-    // Etiqueta central en el eje X para orientarse (el original solo pone extremos)
-    var o2 = o, p = 38, x0 = xs[0], x1 = xs[xs.length - 1];
-    if (xs.length > 2 && o2.W >= 260 && o2.xfmt) {
-      var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      t.setAttribute("x", (p + (o2.W - p - 6) / 2).toFixed(1));
-      t.setAttribute("y", o2.h - 4);
-      t.setAttribute("text-anchor", "middle");
-      t.textContent = o2.xfmt(x0 + (x1 - x0) / 2);
-      svg.insertBefore(t, svg.querySelector("#cx"));
-    }
+    // La etiqueta central del eje X ya la pone line() (spec 0087)
     // Último punto destacado
     var dots = svg.querySelectorAll("circle");
     if (dots.length) { var last = dots[dots.length - 1]; last.setAttribute("r", 4.5); last.setAttribute("stroke", "var(--card)"); last.setAttribute("stroke-width", 2); }

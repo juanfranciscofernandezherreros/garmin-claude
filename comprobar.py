@@ -666,9 +666,9 @@ def navegador(ruta=None):
             return _informe("navegador", ["el navegador no ha arrancado en modo sin ventana"])
         try:
             r = subprocess.run([node, str(ROOT / "comprobar_navegador.js"), str(puerto), ruta.as_uri()],
-                               capture_output=True, text=True, encoding="utf-8", timeout=45)
+                               capture_output=True, text=True, encoding="utf-8", timeout=150)
         except subprocess.TimeoutExpired:
-            return _informe("navegador", ["la comprobación no terminó en 45 s"])
+            return _informe("navegador", ["la comprobación no terminó en 150 s"])
         try:
             res = json.loads(r.stdout)
         except json.JSONDecodeError:

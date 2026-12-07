@@ -8,7 +8,7 @@
 - **Estado**: verificación
 - **Fase completada**: T001–T006, corrección 1 (P1–P2) y corrección 2 (P3, rama sin commits 0087)
 - **Siguiente tarea autorizada**: reauditoría independiente (ciclo 2) del commit base
-- **Commit base**: 4caa7547f3ac9b470283138b680f56dbfe57eeb6
+- **Commit base**: 7848cdeee2f10280cc4477f77200190a13d89bfe
 - **Aprobaciones**: spec y plan aprobados por el propietario el 2026-12-07; el propietario autoriza rehacer la rama sin los commits 0087 y etiquetar dddbed9
 - **Comprobaciones**: ver «Corrección 2»
 - **Bloqueos**: ninguno
@@ -22,6 +22,6 @@
 
 ## Corrección 2 (P3)
 
-- **Commits (0087)**: la rama nueva `feature/0088-base-datos-local-v2` sale de `origin/main` (dddbed9). Un commit, `9b1ef11 docs(0088): incorporar la spec 0087 sustituida`, trae `specs/0087-base-datos-local/` tal como quedó en 2d0215c; encima, los 22 commits de la 0088 copiados en orden con sus mensajes. El árbol final es idéntico al de `feature/0088-base-datos-local` (`git diff` vacío), que se conserva sin tocar. El commit base es el equivalente de c7f1c6d.
+- **Commits (0087)**: la rama nueva `feature/0088-base-datos-local-v2` sale de `origin/main` (dddbed9). Un commit, `9b1ef11 docs(0088): incorporar la spec 0087 sustituida`, trae `specs/0087-base-datos-local/` tal como quedó en 2d0215c; encima, los 22 commits de la 0088 copiados en orden con sus mensajes. El árbol final es idéntico al de `feature/0088-base-datos-local` (`git diff` vacío), que se conserva sin tocar. El commit base añade sobre el equivalente de c7f1c6d (4caa754) solo `docs/ingenieria-inversa.html` regenerado, porque incluye los identificadores de los commits.
 - **`core.hooksPath`**: en la copia oficial es `.githooks` (`.git/config`). La ruta absoluta solo existía en el `config.worktree` de la copia de trabajo de Claude Code; no era un problema de la rama.
 - **dddbed9**: etiqueta anotada `v2026.12.07-4` creada y subida con permiso del propietario.

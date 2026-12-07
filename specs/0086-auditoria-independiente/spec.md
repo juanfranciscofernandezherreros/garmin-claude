@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: incorporar un proceso de revisión independiente de las implementaciones realizadas por Claude Code, utilizando Codex como auditor técnico, sin implementar todavía la orquestación automática.
 
@@ -146,3 +146,4 @@ Cada cambio se clasifica como menor, funcional o crítico según su impacto. Los
 - 2026-12-07 — el propietario aprueba la spec.
 - 2026-12-07 — el propietario aprueba el plan.
 - 2026-12-07 — el propietario aprueba las tareas y autoriza implementar.
+- 2026-12-07 — Claude Code recibe el handoff de Codex (210c72a, transferencia en OK) y pasa a `en curso`. Con autorización del propietario, la rama pasa de la carpeta principal a la copia de trabajo de Claude Code y `handoff.md` cambia su copia oficial.

@@ -15,10 +15,12 @@ Uso:
   python comprobar.py git [carpeta]            comprueba la política de Git: hooks activos, rama, commits y etiquetas (spec 0080)
   python comprobar.py comparar                 prueba la lógica de comparar entrenamientos (ui/comparar.js) con Node (spec 0081)
   python comprobar.py transferencia [handoff]  valida un handoff.md entre agentes contra la copia y la rama activas (spec 0084)
+  python comprobar.py ci                       la matriz de CI: obligatorias en OK, ERROR u OMITIDA y resumen (spec 0085)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -200,7 +202,8 @@ def _spec_speckit(d, s, specs_por_num, errores):
                 errores.append(f"{d.name}: la tarea {linea.split()[0]} está hecha pero {ref.group(0)} sigue en «{est}»")
 
 
-def specs(carpeta=None):
+def specs(carpeta=None, encadenar=True):
+    """encadenar=False (matriz de CI, spec 0085): sin reglas, docs ni git, que la matriz ejecuta aparte."""
     carpeta = Path(carpeta) if carpeta else ROOT / "specs"
     print(f"Comprobando specs en {carpeta.name}/")
     errores, avisos = [], []
@@ -240,7 +243,7 @@ def specs(carpeta=None):
     print(f"  {len(dirs)} specs, {cerradas} cerradas comprobadas")
     codigo = _informe("specs", errores, avisos)
     # Al cerrar una spec se revisan también las reglas (spec 0020): un .py o .bat nuevo debe estar en la suya
-    if not (carpeta.parent / ".claude" / "rules").exists():
+    if not encadenar or not (carpeta.parent / ".claude" / "rules").exists():
         return codigo
     # …que el HTML de ingeniería inversa siga al día (spec 0023) y que se cumpla la política de Git (spec 0080)
     return max(codigo, reglas(carpeta.parent), docs(carpeta.parent / "docs" / "ingenieria-inversa.html"), git(carpeta.parent))
@@ -807,7 +810,8 @@ def git(raiz=None):
 
     # 3 y 4. Rama activa y sus commits
     base = "origin/main" if _git(raiz, "rev-parse", "--verify", "-q", "origin/main") else "main"
-    rama = _git(raiz, "symbolic-ref", "--short", "-q", "HEAD") or ""
+    # El checkout de una PR en GitHub Actions deja HEAD suelto: la rama es la de la PR (spec 0085)
+    rama = _git(raiz, "symbolic-ref", "--short", "-q", "HEAD") or os.environ.get("GITHUB_HEAD_REF", "")
     commits = [c.split("\t", 1) for c in (_git(raiz, "log", "--no-merges", "--format=%h%x09%s", f"{base}..HEAD") or "").splitlines() if c]
     de_cambio = bool(re.match(RAMA_CAMBIO, rama) or re.match(RAMA_ERRATA, rama))
     if commits and not de_cambio:
@@ -951,6 +955,185 @@ def transferencia(ruta=None):
         errores.append("la rama puede estar usada por otros worktrees: " + ", ".join(usos))
     print(f"  rama «{rama or 'HEAD suelto'}», estado «{campos.get('estado', '')}»")
     return _informe("transferencia", errores, avisos)
+
+
+# ----------------------------------------------------------------------------- ci (spec 0085)
+
+CHECK_CI = "CI / calidad obligatoria"   # workflow «CI», job «calidad obligatoria»: el nombre que verá el ruleset de main
+PLAN_FICTICIO = ROOT / "ci" / "plan_ficticio.json"
+PRUEBAS_TRANSFERENCIA = ROOT / "specs" / "0084-flujo-handoff" / "pruebas_transferencia.py"
+
+
+def _ficheros_git(*patrones):
+    salida = _git(ROOT, "ls-files", "--", *patrones)
+    return [ROOT / f for f in (salida or "").splitlines() if f]
+
+
+def _ci_sintaxis_python(_=None):
+    print("Comprobando la sintaxis de los .py de git")
+    errores, ficheros = [], _ficheros_git("*.py")
+    for f in ficheros:
+        try:
+            compile(f.read_text(encoding="utf-8"), str(f), "exec")   # sin escribir .pyc
+        except SyntaxError as e:
+            errores.append(f"{f.relative_to(ROOT).as_posix()}, línea {e.lineno}: {e.msg}")
+    print(f"  {len(ficheros)} ficheros")
+    return _informe("sintaxis-python", errores)
+
+
+def _ci_sintaxis_js(_=None):
+    print("Comprobando la sintaxis de los .js de git")
+    errores, ficheros = [], _ficheros_git("*.js")
+    for f in ficheros:
+        r = subprocess.run([shutil.which("node"), "--check", str(f)], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        if r.returncode:
+            errores.append(f"{f.relative_to(ROOT).as_posix()}: {(r.stderr.strip().splitlines() or ['error'])[-1]}")
+    print(f"  {len(ficheros)} ficheros")
+    return _informe("sintaxis-js", errores)
+
+
+def _ci_transferencia(_=None):
+    print("Pruebas aisladas de la transferencia (clon temporal, sin subida)")
+    r = subprocess.run([sys.executable, str(PRUEBAS_TRANSFERENCIA)], capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"}, timeout=600)
+    print(r.stdout.rstrip())
+    if r.returncode and r.stderr.strip():
+        print(r.stderr.strip()[-1500:])
+    return r.returncode
+
+
+def _matriz_ci():
+    """La matriz de CI: (id, qué comprueba, obligatoria, requisitos, función o motivo de la omisión).
+
+    Requisitos: ("programa", nombre), ("modulo", nombre) o ("fichero", ruta). Se miran antes de ejecutar: algunos
+    modos salen con 0 y un aviso si no tienen Node, y eso no puede contar como superado."""
+    return [
+        ("sintaxis-python", "sintaxis de los .py", True, [("programa", "git")], _ci_sintaxis_python),
+        ("sintaxis-js", "sintaxis de los .js", True, [("programa", "git"), ("programa", "node")], _ci_sintaxis_js),
+        ("specs", "specs cerradas", True, [], lambda: specs(encadenar=False)),
+        ("reglas", "reglas de .claude/rules/", True, [], reglas),
+        ("docs", "ingeniería inversa al día", True, [("programa", "git")], docs),
+        ("git", "política de Git", True, [("programa", "git")], git),
+        ("comparar", "lógica de comparar entrenamientos", True, [("programa", "node")], comparar),
+        ("entrenamientos", "scripts de entrenamientos con Garmin falso", True, [("modulo", "garminconnect")], entrenamientos),
+        ("servidor", "defensas de api/sincronizar", True, [], servidor),
+        ("coherencia", "coherencia con el plan ficticio", True, [("programa", "node"), ("fichero", PLAN_FICTICIO)],
+         lambda: coherencia(PLAN_FICTICIO)),
+        ("transferencia", "pruebas aisladas de la transferencia", True,
+         [("programa", "git"), ("fichero", PRUEBAS_TRANSFERENCIA)], _ci_transferencia),
+        ("contrato-ci", "contrato de resultados de la matriz", True, [], _ci_contrato),
+        ("dashboard", "dashboard.html", False, [], "necesita dashboard.html, que se genera con el plan de Supabase"),
+        ("plan", "plan de Supabase", False, [], "lee el plan de Supabase: CI no tiene credenciales"),
+        ("navegador", "pestañas en Edge o Chrome", False, [], "necesita dashboard.html y Edge o Chrome"),
+        ("apk", "APK de Cordova", False, [], "necesita apk/www/index.html, generado con los datos del usuario"),
+        ("android", "app nativa", False, [], "necesita datos.json, generado con los datos del usuario"),
+        ("connectiq", "app del reloj", False, [], "necesita los datos del reloj, generados con los datos del usuario"),
+    ]
+
+
+def _falta(requisito):
+    tipo, que = requisito
+    if tipo == "programa":
+        return None if shutil.which(que) else f"falta {que}"
+    if tipo == "modulo":
+        import importlib.util
+        return None if importlib.util.find_spec(que) else f"falta el módulo {que}"
+    return None if Path(que).exists() else f"falta {Path(que).relative_to(ROOT).as_posix() if Path(que).is_relative_to(ROOT) else que}"
+
+
+def _ejecutar_matriz(matriz, simular=""):
+    """Ejecuta la matriz y devuelve (resultados, código): 0 solo si todas las obligatorias están en OK."""
+    import time
+    forzar = dict(x.split(":", 1)[::-1] for x in simular.split(",") if ":" in x)   # {id: "fallo" | "omision"}
+    resultados = []
+    for ident, que, obligatoria, requisitos, accion in matriz:
+        r = {"id": ident, "que": que, "obligatoria": obligatoria, "estado": "OK", "motivo": "", "segundos": 0.0}
+        faltan = [m for m in map(_falta, requisitos) if m]
+        if not callable(accion):
+            r.update(estado="OMITIDA", motivo=accion)
+        elif forzar.get(ident) == "omision":
+            r.update(estado="OMITIDA", motivo="omisión simulada (COMPROBAR_CI_SIMULAR)")
+        elif faltan:
+            r.update(estado="OMITIDA", motivo="; ".join(faltan))
+        elif forzar.get(ident) == "fallo":
+            r.update(estado="ERROR", motivo="fallo simulado (COMPROBAR_CI_SIMULAR)")
+        else:
+            print(f"\n== {ident} ==")
+            t = time.monotonic()
+            try:
+                codigo = accion()
+                if codigo:
+                    r.update(estado="ERROR", motivo=f"salida {codigo}")
+            except Exception as e:  # noqa: BLE001 — una comprobación que se rompe es un ERROR, no para la matriz
+                r.update(estado="ERROR", motivo=f"excepción {type(e).__name__}")
+            r["segundos"] = round(time.monotonic() - t, 1)
+        resultados.append(r)
+    codigo = 1 if any(r["obligatoria"] and r["estado"] != "OK" for r in resultados) else 0
+    return resultados, codigo
+
+
+def _ci_contrato(_=None):
+    """El contrato de la matriz con entradas sintéticas: lo que tiene que dar OK, ERROR u OMITIDA y el código."""
+    print("Comprobando el contrato de resultados de la matriz")
+    bien, mal = (lambda: 0), (lambda: 1)
+
+    def rota():
+        raise RuntimeError("rota")
+
+    no_hay = [("programa", "programa-que-no-existe-0085")]
+    casos = [  # (nombre, matriz, simular, estados esperados, código esperado)
+        ("todo en OK y una opcional omitida", [("a", "", True, [], bien), ("b", "", False, [], "opcional")], "",
+         ["OK", "OMITIDA"], 0),
+        ("obligatoria con fallo", [("a", "", True, [], bien), ("b", "", True, [], mal)], "", ["OK", "ERROR"], 1),
+        ("obligatoria que lanza una excepción", [("a", "", True, [], rota)], "", ["ERROR"], 1),
+        ("obligatoria sin su requisito", [("a", "", True, no_hay, bien)], "", ["OMITIDA"], 1),
+        ("opcional sin su requisito", [("a", "", True, [], bien), ("b", "", False, no_hay, bien)], "", ["OK", "OMITIDA"], 0),
+        ("fallo simulado", [("a", "", True, [], bien)], "fallo:a", ["ERROR"], 1),
+        ("omisión simulada", [("a", "", True, [], bien)], "omision:a", ["OMITIDA"], 1),
+    ]
+    errores = []
+    import contextlib
+    with open(os.devnull, "w", encoding="utf-8") as nulo, contextlib.redirect_stdout(nulo):
+        obtenidos = [(n, *_ejecutar_matriz(m, s), e, c) for n, m, s, e, c in casos]
+    for nombre, res, codigo, esperados, esperado in obtenidos:
+        estados = [r["estado"] for r in res]
+        if estados != esperados or codigo != esperado:
+            errores.append(f"{nombre}: {estados} y salida {codigo}; se esperaba {esperados} y salida {esperado}")
+    print(f"  {len(casos)} casos")
+    return _informe("contrato-ci", errores)
+
+
+def _resumen_ci(resultados, codigo):
+    """Tabla en Markdown para $GITHUB_STEP_SUMMARY (y la misma información en la consola)."""
+    cuenta = {e: sum(r["estado"] == e for r in resultados) for e in ("OK", "ERROR", "OMITIDA")}
+    icono = {"OK": "✅", "ERROR": "❌", "OMITIDA": "⏭️"}
+    lineas = [f"## {CHECK_CI}: {'superado' if codigo == 0 else 'fallido'}", "",
+              f"Superadas: **{cuenta['OK']}** · fallidas: **{cuenta['ERROR']}** · omitidas: **{cuenta['OMITIDA']}**", "",
+              "| Comprobación | Obligatoria | Resultado | Motivo | Segundos |", "|---|---|---|---|---:|"]
+    for r in resultados:
+        lineas.append(f"| `{r['id']}` — {r['que']} | {'sí' if r['obligatoria'] else 'no'} | {icono[r['estado']]} {r['estado']} "
+                      f"| {r['motivo'] or '—'} | {r['segundos']:g} |")
+    if codigo:
+        lineas += ["", "Una obligatoria en ERROR u OMITIDA hace fallar el check: una prueba no ejecutada no cuenta como superada."]
+    return "\n".join(lineas) + "\n"
+
+
+def ci(_=None):
+    """La matriz de CI (spec 0085): la misma en local y en GitHub Actions. Sale con 0 solo si todas las
+    obligatorias están en OK. Sin credenciales ni datos: las que los necesitan son opcionales y se omiten."""
+    print(f"Matriz de CI ({CHECK_CI})")
+    resultados, codigo = _ejecutar_matriz(_matriz_ci(), os.environ.get("COMPROBAR_CI_SIMULAR", ""))
+    print("\nResultado de la matriz:")
+    for r in resultados:
+        print(f"  {r['estado']:<8} {r['id']:<16} {'obligatoria' if r['obligatoria'] else 'opcional':<12} {r['motivo']}")
+    resumen = os.environ.get("GITHUB_STEP_SUMMARY")
+    if resumen:
+        with open(resumen, "a", encoding="utf-8") as f:
+            f.write(_resumen_ci(resultados, codigo))
+    obligatorias = [r for r in resultados if r["obligatoria"]]
+    print(f"ci: {'OK' if codigo == 0 else 'ERROR'} ({sum(r['estado'] == 'OK' for r in obligatorias)}/{len(obligatorias)} obligatorias en OK)")
+    return codigo
 
 
 # ----------------------------------------------------------------------------- entrenamientos (spec 0020)
@@ -1446,7 +1629,7 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

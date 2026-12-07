@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: aprobada
+**Estado**: cerrada
 
 **Petición**: hacer que el dashboard y la sincronización usen PostgreSQL 19 local o Supabase exclusivamente según `.env`, sin cambiar código.
 
@@ -77,3 +77,13 @@ La cadena de conexión y los datos reales permanecen en configuración local no 
 - 2026-12-07 — creada como sustituta de 0087 tras aclarar alcance, motor, TLS y sincronización.
 - 2026-12-07 — el propietario aprueba la spec.
 - 2026-12-07 — el propietario aprueba el plan.
+- 2026-12-07 — implementación, comprobaciones y auditoría independiente terminadas; se cierra la spec.
+- 2026-12-07 — cerrada.
+
+## Revisión al cierre
+
+- Tareas T001–T006: verificadas y marcadas en `tasks.md`.
+- Criterios SC-001–SC-004: cubiertos por la prueba aislada de conexión, la CI obligatoria y la auditoría independiente aprobada.
+- Privacidad: no se leyeron `.env`, `.garmin_tokens` ni `data/`; no se sincronizó Garmin durante la validación.
+- Integración: rama integrada en `main` con la etiqueta `v2026.12.07-5`.
+- Pendientes: P1 queda abierto como trabajo futuro y no bloquea este cierre.

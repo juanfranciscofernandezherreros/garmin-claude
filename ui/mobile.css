@@ -4,14 +4,14 @@
 
 /* ---------- Gráficos ---------- */
 /* Se dibujan al ancho real (app.js), así que 1 unidad = 1 px y el texto es legible */
-svg text{font-size:11px;font-weight:500}
+svg text{font-size:var(--t1);font-weight:var(--w-m)}
 svg.chx{touch-action:pan-y;-webkit-user-select:none;user-select:none}
 svg.chx path[stroke]{stroke-width:2.2}
 svg.chx rect.bx{transition:opacity .12s}
 #g3.hs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px;padding:0 16px}
 #g3.hs::-webkit-scrollbar{display:none}
 /* Tooltip encima del dedo, más grande y con sombra */
-#tip{font-size:13px;line-height:1.45;padding:8px 11px;border-radius:10px;max-width:calc(100vw - 16px);white-space:normal;
+#tip{font-size:var(--t2);line-height:1.45;padding:8px 11px;border-radius:10px;max-width:calc(100vw - 16px);white-space:normal;
   box-shadow:0 6px 20px rgba(0,0,0,.25);background:var(--tip-bg);color:var(--tip-tx);border:1px solid var(--bd)}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -19,15 +19,15 @@ svg.chx rect.bx{transition:opacity .12s}
 @media(max-width:860px){
   :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
   html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
-  body{font-size:15px;padding-bottom:var(--safe-b);user-select:none;-webkit-user-select:none}
+  body{font-size:var(--t3);padding-bottom:var(--safe-b);user-select:none;-webkit-user-select:none}
   input,textarea{user-select:text;-webkit-user-select:text}
 
   /* ---------- Barra superior compacta y fija ---------- */
   /* Navbar fijo con ☰ (spec 0026): la estructura está en build_dashboard.py; aquí solo los tamaños del móvil */
   header.topbar{position:sticky!important;top:0;z-index:10;padding-top:var(--safe-t)}
   .brand{gap:10px}
-  .logo{width:34px;height:34px;border-radius:10px;font-size:17px}
-  .brand h1{font-size:18px}
+  .logo{width:34px;height:34px;border-radius:10px;font-size:var(--t3)}
+  .brand h1{font-size:var(--t4)}
   .brand small{display:none!important}
   .icon-btn{width:40px;height:40px;border-radius:12px}
   /* Selector de periodo (solo en Actividad): ancho completo, botones iguales */
@@ -41,20 +41,20 @@ svg.chx rect.bx{transition:opacity .12s}
   .wrap{padding-left:14px!important;padding-right:14px!important}
   .grid,.hero{gap:12px!important;margin-top:12px!important}
   .card{border-radius:18px!important;padding:16px!important}
-  .hero .big{font-size:21px}
+  .hero .big{font-size:var(--t4)}
   /* Portada: carrera y semana compactas, una al lado de la otra (spec 0008) */
   .h-car,.h-sem{padding:12px!important}
-  .h-car .big,.h-sem .big{font-size:16px}
-  .hero .dias{font-size:22px}
+  .h-car .big,.h-sem .big{font-size:var(--t3)}
+  .hero .dias{font-size:var(--t4)}
   /* Agenda más densa en móvil (spec 0008) */
   .card.ag{padding:12px 14px!important}
-  .ag .sm{font-size:13px}
-  .aga{font-size:13px;padding:2px 0}
-  .agn{font-size:13px;line-height:1.4}
-  .agr{font-size:11.5px}
-  .btn{min-height:44px;padding:10px 18px;border-radius:12px;font-size:15px}
-  .kpi b{font-size:30px}
-  h2{font-size:12px!important}
+  .ag .sm{font-size:var(--t2)}
+  .aga{font-size:var(--t2);padding:2px 0}
+  .agn{font-size:var(--t2);line-height:1.4}
+  .agr{font-size:var(--t1)}
+  .btn{min-height:44px;padding:10px 18px;border-radius:12px;font-size:var(--t3)}
+  .kpi b{font-size:var(--t6)}
+  h2{font-size:var(--t1)!important}
 
   /* Tablas: desplazamiento horizontal dentro de la tarjeta en lugar de salirse */
   .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px;scrollbar-width:none;
@@ -73,7 +73,7 @@ svg.chx rect.bx{transition:opacity .12s}
   #dr{background:var(--bg)!important;backdrop-filter:none!important}
   #drc{width:100%!important;box-shadow:none!important;padding:0 14px calc(24px + var(--safe-b))!important;animation:apIn .22s ease-out!important}
   #drc .back[onclick]{position:sticky;top:0;z-index:4;margin:0 -14px 12px;width:calc(100% + 28px);border:0;border-bottom:1px solid var(--bd);
-    border-radius:0;padding:calc(14px + var(--safe-t)) 16px 14px;text-align:left;font-weight:600;font-size:16px;color:var(--ac);
+    border-radius:0;padding:calc(14px + var(--safe-t)) 16px 14px;text-align:left;font-weight:var(--w-m);font-size:var(--t3);color:var(--ac);
     background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:none!important}
   @keyframes apIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 

@@ -4,11 +4,11 @@ Cada cambio del proyecto es una carpeta en `specs/NNNN-nombre-corto/`, con **4 c
 
 ## Estado del producto
 
-*Al día a 2026-12-07 (spec 0084). Se actualiza al cerrar una spec que cambie lo que hace el producto o lo que está en curso.*
+*Al día a 2026-12-07 (spec 0085). Se actualiza al cerrar una spec que cambie lo que hace el producto o lo que está en curso.*
 
 **Qué hace hoy:** descarga Garmin Connect a Supabase (`garmin_sync.py`, `garmin_details.py`; también desde el botón «Sincronizar con Garmin»), guarda el plan de entrenamiento hacia la Media Maratón de Madrid en Supabase y genera un dashboard de 10 pestañas (Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas y Peso) que sirve `notas_local.py` en `http://127.0.0.1:5182`, con notas, agenda de comidas, báscula, comparación de dos entrenamientos (pestaña Actividad, spec 0081) y API documentada. La misma interfaz llega a la APK de Cordova y a la app nativa de Android; el reloj (Forerunner 255) tiene su app de Connect IQ. Las comprobaciones de `comprobar.py` vigilan plan, coherencia entre pestañas, interfaz, specs, reglas, documentación y la política de Git.
 
-**Proceso:** Spec Kit desde la 0077, con la política de Git de la 0078 (rama por cambio, Conventional Commits, etiqueta en cada paso a `main`), que desde la 0080 se cumple sola: la extensión `git` de Spec Kit crea la rama, Claude Code no edita fuera de ella, los hooks de `.githooks/` rechazan lo que incumple y `comprobar.py git` avisa del resto. Desde la 0082, dos agentes con el mismo proceso: Codex analiza y planifica, Claude Code implementa y verifica, con el contrato común de `AGENTS.md` y la constitución 2.2.0; desde la 0084, cada transferencia deja `handoff.md` y se valida con `comprobar.py transferencia` antes de editar.
+**Proceso:** Spec Kit desde la 0077, con la política de Git de la 0078 (rama por cambio, Conventional Commits, etiqueta en cada paso a `main`), que desde la 0080 se cumple sola: la extensión `git` de Spec Kit crea la rama, Claude Code no edita fuera de ella, los hooks de `.githooks/` rechazan lo que incumple y `comprobar.py git` avisa del resto. Desde la 0082, dos agentes con el mismo proceso: Codex analiza y planifica, Claude Code implementa y verifica, con el contrato común de `AGENTS.md` y la constitución 2.2.0; desde la 0084, cada transferencia deja `handoff.md` y se valida con `comprobar.py transferencia` antes de editar. Desde la 0085, cada PR contra `main` pasa en GitHub Actions la matriz de `comprobar.py ci` (check «CI / calidad obligatoria»), la misma que en local; el ruleset de `main` aún no la exige (0085/P1).
 
 **Specs sin cerrar:**
 
@@ -17,7 +17,7 @@ Cada cambio del proyecto es una carpeta en `specs/NNNN-nombre-corto/`, con **4 c
 | 0037-base-datos-supabase | borrador |
 | 0059-app-del-reloj-connectiq | en curso |
 
-**Pendientes abiertos:** unos 80, repartidos en las specs 0025–0084 (en `backlog.md` las antiguas y en la tabla de `spec.md` las nuevas). Para verlos:
+**Pendientes abiertos:** unos 80, repartidos en las specs 0025–0085 (en `backlog.md` las antiguas y en la tabla de `spec.md` las nuevas). Para verlos:
 
 ```powershell
 git grep -n -E "\| pendiente \|\s*$" -- "specs/*/backlog.md" "specs/*/spec.md"

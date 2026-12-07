@@ -5,11 +5,11 @@
 - **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\bold-bouman-95d83a
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Claude Code
-- **Estado**: implementación
-- **Fase completada**: spec, plan, tareas y análisis
-- **Siguiente tarea autorizada**: T001
-- **Commit base**: 573ffdbb347e14fe64a9d9b76aa86a6287f8ad36
+- **Estado**: verificación
+- **Fase completada**: T001–T023
+- **Siguiente tarea autorizada**: T024
+- **Commit base**: 64ce3b254a99fdab0d601bb9eb7753c2ff4adbe4
 - **Aprobaciones**: spec, plan y tareas aprobados por el propietario; implementación autorizada
-- **Comprobaciones**: rama `feature/0086-auditoria-independiente`; `git status` limpio; análisis de coherencia completado sin problemas críticos; cobertura funcional y de criterios de éxito revisada al 100 %; no se ha hecho push
+- **Comprobaciones**: `pruebas_auditoria.py` y `pruebas_ci.py` en OK; `comprobar.py ci` 13/13 obligatorias en OK, 6 opcionales omitidas; `docs`, `reglas` y `specs` en OK; sin push
 - **Bloqueos**: ninguno
 - **Fecha**: 2026-12-07

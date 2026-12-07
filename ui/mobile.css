@@ -19,22 +19,46 @@ svg.chx rect.bx{transition:opacity .12s}
 @media(max-width:860px){
   :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
   html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
-  body{font-size:var(--t3);padding-bottom:var(--safe-b);user-select:none;-webkit-user-select:none}
+  body{font-size:var(--t3);padding-bottom:calc(64px + var(--safe-b));user-select:none;-webkit-user-select:none}
   input,textarea{user-select:text;-webkit-user-select:text}
 
   /* ---------- Barra superior compacta y fija ---------- */
-  /* Navbar fijo con ☰ (spec 0026): la estructura está en build_dashboard.py; aquí solo los tamaños del móvil */
-  header.topbar{position:sticky!important;top:0;z-index:10;padding-top:var(--safe-t)}
+  /* Cabecera fija y opaca (spec 0087, FR-009): marca, nombre de la pestaña abierta, sincronizar y tema.
+     Las pestañas van en la barra inferior; el ☰ solo queda entre 861 y 1099 px */
+  header.topbar{position:sticky!important;top:0;z-index:10;padding-top:var(--safe-t);background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  header.topbar .hd{min-height:60px}
+  #navtg,#tabs,header.topbar.open #tabs{display:none!important}
+  .brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #pest{display:block;font-size:var(--t4);font-weight:var(--w-b);line-height:1.2}
+  #sincmsg{top:calc(68px + var(--safe-t));right:12px;left:12px;max-width:none}
+
+  /* ---------- Barra inferior (spec 0087, FR-008): Hoy, Agenda, Plan, Resumen y Más ---------- */
+  nav.barra{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;
+    background:var(--card);border-top:1px solid var(--bd);padding-bottom:var(--safe-b)}
+  nav.barra>button{min-height:56px;border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;font:inherit;font-size:var(--t1);font-weight:var(--w-m);cursor:pointer;padding:6px 0}
+  nav.barra svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  nav.barra>button.on{color:var(--ac)}
+  nav.barra>button:focus-visible,#mas button:focus-visible{outline:2px solid var(--ac);outline-offset:-4px;border-radius:var(--r-s)}
+  #mas{position:absolute;left:8px;right:8px;bottom:calc(100% + 8px);display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px;
+    background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh-2)}
+  #mas[hidden]{display:none}
+  #mas button{min-height:48px;border:0;background:none;color:var(--tx);text-align:left;padding:0 14px;border-radius:var(--r-s);font:inherit;font-size:var(--t3);cursor:pointer}
+  #mas button.on{background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac)}
+  .cmpbar{bottom:calc(72px + var(--safe-b))!important}
   .brand{gap:10px}
   .logo{width:34px;height:34px;border-radius:10px;font-size:var(--t3)}
   .brand h1{font-size:var(--t4)}
   .brand small{display:none!important}
-  .icon-btn{width:40px;height:40px;border-radius:12px}
+  .icon-btn{width:44px;height:44px;border-radius:12px}
   /* Selector de periodo (solo en Actividad): ancho completo, botones iguales */
-  #rng{order:3;width:100%;margin-top:2px}
-  #rng button{flex:1;padding:8px 0}
-  #chips{padding:2px 0 10px!important}
-  .chip{min-height:34px}
+  /* Filtros de Actividad: encima de la lista, no fijos (los coloca build_dashboard.py) */
+  .wrap>.sub{display:flex;flex-direction:column;gap:10px;padding-top:12px}
+  .wrap>.sub:not(:has(>:not([hidden]))){display:none}
+  #rng{width:100%}
+  #rng button{flex:1;min-height:44px;padding:0}
+  #chips{padding:0!important}
+  .chip{min-height:44px;padding:0 14px}
 
 
   /* ---------- Contenido ---------- */
@@ -52,7 +76,7 @@ svg.chx rect.bx{transition:opacity .12s}
   .aga{font-size:var(--t2);padding:2px 0}
   .agn{font-size:var(--t2);line-height:1.4}
   .agr{font-size:var(--t1)}
-  .btn{min-height:44px;padding:10px 18px;border-radius:12px;font-size:var(--t3)}
+  .btn{min-height:44px;min-width:44px;padding:10px 18px;border-radius:12px;font-size:var(--t3)}
   .kpi b{font-size:var(--t6)}
   h2{font-size:var(--t1)!important}
 
@@ -78,9 +102,25 @@ svg.chx rect.bx{transition:opacity .12s}
   @keyframes apIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 
   footer{padding-bottom:20px}
+
+  /* ---------- Zonas táctiles de 44 px (spec 0087, FR-020) ---------- */
+  #hoy a[onclick]{display:inline-flex;align-items:center;min-height:44px}
+  .aga{padding:12px 0}
+  .agh .pl,summary.agw,.agfl{min-height:44px}
+  summary.agw,.agfl{align-items:center}
+  #rd tr[onclick] td{padding-top:13px;padding-bottom:13px}
+  #met button{min-width:44px;min-height:44px}
+  #q,#so{min-height:44px}
+  #pm0,#pm1{min-width:44px;min-height:44px}
 }
 /* Filas "etiqueta + texto" (Nutrición): apiladas en pantallas estrechas */
 @media(max-width:620px){
+  /* Calendarios de 7 columnas: menos margen en la tarjeta para que cada día mida 44 px; el resumen de la semana, en su propia fila */
+  .card:has(.cg),.card:has(.ncal){padding-left:12px!important;padding-right:12px!important}
+  .ncal{gap:2px}
+  .cg{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:2px!important}
+  .cg>.ch:nth-child(8){display:none}
+  .cg>.cc.sm2{grid-column:1/-1;min-height:44px!important;flex-direction:row;gap:8px}
   .card>div[style*="display:flex"]>b[style*="min-width"]{min-width:0!important}
   .card>div[style*="display:flex"]:has(>b[style*="min-width"]){flex-direction:column;gap:2px!important}
 }

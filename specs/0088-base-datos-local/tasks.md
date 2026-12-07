@@ -14,3 +14,8 @@ T001 → T002 → T003/T004 → T005 → T006.
 ## Cierre
 
 Antes de marcar tareas: ejecutar comprobaciones aplicables, documentar las omitidas y no tocar Garmin Connect sin `--ejecutar` confirmado.
+
+### Registro y cierre
+
+- 2026-12-07 — T001–T006 verificadas; `comprobar.py ci` dejó 14/14 comprobaciones obligatorias en OK y las seis opcionales omitidas con motivo.
+- 2026-12-07 — auditoría independiente aprobada para el commit integrado; la spec queda cerrada. P1 continúa pendiente fuera de alcance.

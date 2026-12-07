@@ -1,4 +1,4 @@
-# Matriz de CI (spec 0085, prueba de cancelación, A): ejecuta `comprobar.py ci`, la misma matriz que en local. Sin credenciales ni datos:
+# Matriz de CI (spec 0085, prueba de cancelación, B): ejecuta `comprobar.py ci`, la misma matriz que en local. Sin credenciales ni datos:
 # .env, .garmin_tokens y data/ están fuera de git y aquí no se piden secretos.
 # Check estable para el ruleset de main (sin activar todavía, 0085/P1): «CI / calidad obligatoria».
 name: CI

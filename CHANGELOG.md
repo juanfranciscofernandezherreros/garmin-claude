@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-07 — Auditoría independiente de las implementaciones (spec 0086, en curso)
+- **Qué:** Codex puede auditar en solo lectura lo que implementa Claude Code y deja `audit.md` con hallazgos, comprobaciones, riesgo y veredicto. `comprobar.py auditoria` valida el informe y decide si se puede integrar: bloquea con P0/P1 sin corregir, rechaza informes obsoletos y limita a dos correcciones más una verificación final. Pruebas en un repositorio temporal (`pruebas_auditoria.py`, 41 casos), incluidas en `comprobar.py ci`. Aclaración aprobada por el propietario: los commits que solo tocan `audit.md` y `handoff.md` de la spec auditada no invalidan el informe. Sin orquestador ni cambios en el ruleset.
+- **Por qué:** detectar errores antes de integrar sin depender de que el propietario revise el código.
+- **Ficheros:** `comprobar.py`, `AGENTS.md`, `ARQUITECTURA.md`, `docs/criterios.md`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/ingenieria-inversa.html`, `specs/0085-ci-calidad-automatica/pruebas_ci.py`, `specs/0086-auditoria-independiente/`, `CHANGELOG.md`.
+- **Verificación:** `comprobar.py ci` 13/13 obligatorias en OK (6 opcionales omitidas); `pruebas_auditoria.py` y `pruebas_ci.py`, `transferencia`, `git`, `specs`, `docs` y `coherencia` en OK. Sin probar: CI en GitHub (sin push) y una auditoría real de Codex (0086/P4).
+- **Commit:** rama `feature/0086-auditoria-independiente`.
+
 ## 2026-12-07 — Integración continua y calidad automática (spec 0085)
 - **Qué:** `comprobar.py ci` es la matriz de CI, la misma en local y en GitHub Actions: 12 comprobaciones obligatorias (sintaxis de Python y JavaScript, `specs`, `reglas`, `docs`, `git`, `comparar`, `entrenamientos`, `servidor`, `coherencia` con un plan ficticio, las pruebas de transferencia de la 0084 y el contrato de la propia matriz) y 6 opcionales que se omiten con su motivo (necesitan Supabase, el dashboard generado o los datos del usuario). Cada una sale `OK`, `ERROR` u `OMITIDA`; los requisitos se miran antes de ejecutar y una obligatoria omitida hace fallar el resultado. `.github/workflows/ci.yml` la ejecuta en cada PR contra `main` y a mano, en Ubuntu con Python 3.14 y Node 22, `contents: read`, sin credenciales guardadas y cancelando las ejecuciones antiguas de la misma PR, y publica la tabla en el resumen. Check estable: «CI / calidad obligatoria», sin activarlo todavía en el ruleset de `main` (0085/P1). Dependencias fijadas en `ci/requirements.txt` (`garminconnect` y `pydantic`, sin red ni cuenta) y plan inventado en `ci/plan_ficticio.json`.
 - **Por qué:** integrar en `main` solo con pruebas reproducibles, iguales para Codex, Claude Code y GitHub, y sin credenciales ni datos personales en CI.

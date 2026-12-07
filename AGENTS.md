@@ -48,6 +48,16 @@ Manual y solo con lo versionado, sin copiar conversaciones. Desde la spec 0084, 
 
 Un solo agente escribe en un cambio y copia de trabajo a la vez.
 
+### Auditoría independiente (spec 0086)
+
+1. **Claude Code implementa**, comprueba, commitea y deja el handoff con `Agente receptor: Codex` y estado `verificación`.
+2. **Codex audita** en una sesión nueva y en solo lectura y escribe `audit.md` (plantilla y artefactos a revisar en `specs/0086-auditoria-independiente/audit.md`).
+3. `comprobar.py auditoria specs/NNNN-nombre/audit.md` decide: salida 0, se puede seguir; si no, no se integra.
+4. Con `BLOQUEADA`, **Claude Code corrige** y prepara un nuevo handoff; **Codex reaudita** el commit nuevo. Como mucho dos correcciones y una verificación final; si sigue bloqueada, decide el usuario.
+5. El informe solo vale para el commit auditado: después solo pueden cambiar su `audit.md` y su `handoff.md`.
+
+Cuándo se exige, según el riesgo: `data-model.md` de esa spec. Una auditoría aprobada **no** autoriza publicar la rama, abrir la PR ni mezclar: son permisos distintos del usuario, y el merge sigue pidiendo su «pásalo».
+
 ## 5. Git y privacidad
 
 - Política completa en `git.md`: nunca en `main`, una rama por cambio, Conventional Commits `tipo(NNNN): descripción`, ficheros uno a uno (nunca `git add .`), sin comandos destructivos y **nunca** `--no-verify`.

@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 h1{font-size:var(--t4);margin:0;margin-right:auto}
 .tabs,.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:2px}
 .tabs button,.seg button{border:0;background:none;color:var(--mut);padding:6px 12px;border-radius:7px;font:inherit;cursor:pointer}
-.tabs button.on,.seg button.on{background:var(--ac);color:#fff}
+.tabs button.on,.seg button.on{background:var(--ac);color:var(--ac-tx)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 10px}
 .chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:4px 10px;font:inherit;font-size:var(--t1);cursor:pointer;display:flex;gap:6px;align-items:center}
 .chip.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}.chip i{width:8px;height:8px;border-radius:50%}
@@ -74,7 +74,7 @@ input{flex:1;min-width:160px}
 .ncal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.ncal i{font-style:normal;font-size:var(--t1);color:var(--mut);text-align:center}
 .ncal button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 0;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-top:4px solid var(--bd);border-radius:8px;font:inherit;cursor:pointer;overflow:hidden}
 .ncal button small{font-size:var(--t1);color:var(--mut)}.ncal button:disabled{opacity:.4;cursor:default}
-.ncal button.hoy b{text-decoration:underline;color:var(--ac)}.ncal button.sel{background:color-mix(in srgb,var(--ac) 16%,var(--card));box-shadow:0 0 0 2px var(--ac)}
+.ncal button.hoy b{text-decoration:underline;color:color-mix(in srgb,var(--ac) 70%,var(--tx))}.ncal button.sel{background:color-mix(in srgb,var(--ac) 16%,var(--card));box-shadow:0 0 0 2px var(--ac)}
 .ncal button:focus-visible{outline:2px solid var(--tx);outline-offset:2px}.ncd{padding-left:12px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}
 .kp div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}.kp b{display:block;font-size:var(--t3)}.kp span{font-size:var(--t1);color:var(--mut)}
@@ -173,7 +173,7 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 .hero .card{display:flex;flex-direction:column;gap:6px}
 .hero .big{font-size:var(--t4);font-weight:var(--w-b);letter-spacing:-.01em;line-height:1.25}
 .hero .row{display:flex;align-items:center;gap:12px}
-.btn{align-self:flex-start;border:0;background:var(--ac);color:#fff;border-radius:9px;padding:8px 14px;font:inherit;font-weight:var(--w-m);cursor:pointer;margin-top:auto}
+.btn{align-self:flex-start;border:0;background:var(--ac);color:var(--ac-tx);border-radius:9px;padding:8px 14px;font:inherit;font-weight:var(--w-m);cursor:pointer;margin-top:auto}
 .bar{height:8px;border-radius:99px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--ac)}
 /* móvil: sesión, valoración de recuperación y, debajo, carrera y semana en una fila compacta (spec 0008) */
 @media(max-width:860px){.hero{grid-template-columns:1fr 1fr;grid-template-areas:"hoy hoy" "rec rec" "que que" "com com" "car sem"}.h-car,.h-sem{padding:12px}.h-car .big,.h-sem .big{font-size:var(--t3)}.hero .dias{font-size:var(--t4)}.h-car .sm,.h-sem .sm{font-size:var(--t1)}}
@@ -196,10 +196,10 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 .cg2 h2 b{color:var(--ok)}.cw2 h2 b{color:var(--warn)}
 footer{color:var(--mut);font-size:var(--t1);text-align:center;padding:28px 16px 36px}
 /* Botón flotante «Sincronizar con Garmin» (spec 0058): redondo, azul, abajo a la derecha */
-#sincro{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border:0;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.45),0 2px 4px rgba(0,0,0,.2);transition:transform .15s,background .15s}
-#sincro[hidden]{display:none}#sincro:hover{background:#1d4ed8;transform:scale(1.06)}#sincro:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+#sincro{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border:0;border-radius:50%;background:var(--ac);color:var(--ac-tx);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.45),0 2px 4px rgba(0,0,0,.2);transition:transform .15s,background .15s}
+#sincro[hidden]{display:none}#sincro:hover{background:color-mix(in srgb,var(--ac) 85%,var(--tx));transform:scale(1.06)}#sincro:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
 #sincro svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#sincro:disabled{cursor:progress;background:#3b82f6}#sincro:disabled svg{animation:gira 1s linear infinite}
+#sincro:disabled{cursor:progress;background:color-mix(in srgb,var(--ac) 80%,var(--card))}#sincro:disabled svg{animation:gira 1s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 #sincmsg{position:fixed;right:20px;bottom:88px;z-index:40;max-width:min(360px,calc(100vw - 40px));box-sizing:border-box;padding:10px 14px;border-radius:12px;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:var(--t2);overflow-wrap:anywhere;cursor:pointer}
 #sincmsg:empty{display:none}
@@ -285,7 +285,9 @@ function line(el,xs,sers,{h=150,xfmt=v=>v,invert=false,W=640,dots=false}={}){
 
 /* ---------- RESUMEN ---------- */
 /* ---------- portada: hoy, próxima carrera, semana ---------- */
-const pasosSesion=(S,col)=>S.map((s,i)=>`<div style="display:flex;gap:12px;padding:9px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:120px;color:${col}">${s[0]}</b><span>${s[1]}</span></div>`).join('');
+// Spec 0087: texto en el color de un tipo, mezclado con el del texto para que pase AA en los dos temas
+const tinta=c=>`color-mix(in srgb,${c} 55%,var(--tx))`;
+const pasosSesion=(S,col)=>S.map((s,i)=>`<div style="display:flex;gap:12px;padding:9px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:120px;color:${tinta(col)}">${s[0]}</b><span>${s[1]}</span></div>`).join('');
 function hero(ver=''){
  const today=iso(new Date()),M=dayPlan(),T0=tarjetaHoy(today,M),dia=T0.fecha,p=M[dia];
  const nx=PL.races.find(r=>r.fecha>=today);
@@ -369,7 +371,7 @@ function renderRs(){const C=PL.coach;
    return `<ul class="cmsg">${F.slice(0,3).map(li).join('')}</ul>`+(F.length>3?`<details class="cmas"><summary>Ver análisis completo</summary><ul class="cmsg">${F.slice(3).map(li).join('')}</ul></details>`:'')})()}</div>`+
   `<div class="card c12"><h2>Números clave</h2><div class="ckp">${C.kpi.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div></div>`+
   `<div class="card c7"><h2>Prioridades de esta semana</h2>${li(C.actions,'Sin plan para esta semana.')}</div>`+
-  `<div class="card c5"><h2>Volumen semanal · real vs plan</h2><div id="cvol"></div><div class="sm" style="margin-top:6px"><span style="color:var(--ac)">■</span> real · <span style="color:#94a3b8">■</span> plan · <span style="color:#cbd5e1">■</span> semana en curso (plan)</div></div>`+
+  `<div class="card c5"><h2>Volumen semanal · real vs plan</h2><div id="cvol"></div><div class="sm" style="margin-top:6px"><span aria-hidden="true" style="color:var(--ac)">■</span> real · <span aria-hidden="true" style="color:#94a3b8">■</span> plan · <span aria-hidden="true" style="color:#cbd5e1">■</span> semana en curso (plan)</div></div>`+
   `<div class="card c6 cg2"><h2><span><b>✓</b> Lo que va bien</span></h2>${li(C.good,'Aún no hay suficientes datos.')}</div>`+
   `<div class="card c6 cw2"><h2><span><b>!</b> A vigilar</span></h2>${li(C.watch,'Nada importante que corregir. ¡Sigue así!')}</div>`+
   (C.info.length?`<div class="card c12"><h2>Notas</h2>${li(C.info,'')}</div>`:'')+
@@ -530,7 +532,7 @@ function openAct(id){
  let h=`<button class="back" onclick="closeAct()">← Volver</button><div style="display:flex;gap:12px;align-items:center;margin:14px 0 2px"><div class="ic" style="background:${t[2]}22">${t[1]}</div><div><h1 style="font-size:var(--t4)">${r.activityName||t[0]}</h1><div style="color:var(--mut)">${fD(r.startTimeLocal)} · ${r.startTimeLocal.slice(11,16)} · ${t[0]}${r.locationName?' · '+r.locationName:''}${d.wx?` · ${d.wx[0]}°C, ${d.wx[1]}% hum., viento ${d.wx[2]}`:''}</div></div></div>`;
  h+=`<div class="kp">${kp.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
  if(d.zones?.length){const tot=d.zones.reduce((a,z)=>a+z[1],0)||1,cs=['#94a3b8','#3b82f6','#22c55e','#f59e0b','#ef4444'];
-  h+=`<div class="card" style="margin-bottom:12px"><h2>Zonas de frecuencia cardíaca</h2><div class="zb">${d.zones.map(z=>`<i style="width:${z[1]/tot*100}%;background:${cs[z[0]-1]}"></i>`).join('')}</div><div class="zl">${d.zones.map(z=>`<span><span style="color:${cs[z[0]-1]}">●</span> Z${z[0]} · ${fT(z[1])} (${Math.round(z[1]/tot*100)}%)</span>`).join('')}</div></div>`}
+  h+=`<div class="card" style="margin-bottom:12px"><h2>Zonas de frecuencia cardíaca</h2><div class="zb">${d.zones.map(z=>`<i style="width:${z[1]/tot*100}%;background:${cs[z[0]-1]}"></i>`).join('')}</div><div class="zl">${d.zones.map(z=>`<span><span aria-hidden="true" style="color:${cs[z[0]-1]}">●</span> Z${z[0]} · ${fT(z[1])} (${Math.round(z[1]/tot*100)}%)</span>`).join('')}</div></div>`}
  const s=d.s;if(s?.t){h+='<div class="card" style="margin-bottom:12px"><h2>Evolución</h2>';const ids=[];
   const add=(k,title)=>{ids.push([k,title]);h+=`<div style="color:var(--mut);font-size:var(--t1);margin-top:6px">${title}</div><div id="dg_${k}"></div>`};
   if(s.hr)add('hr','Frecuencia cardíaca');if(s.sp&&run)add('sp','Ritmo (min/km)');if(s.el)add('el','Altitud (m)');if(s.cad&&run)add('cad','Cadencia');if(s.pw&&run)add('pw','Potencia (W)');
@@ -667,9 +669,9 @@ function renderAg(){
    h+=(wi?'</details>':'')+`<details class="agwk"${wi<2?' open':''}><summary class="agw"><span>Semana del ${fD(w+' 00:00')} al ${fD(iso(e)+' 00:00')}</span><span>🏃 ${fN(ak,1)}${pk?' de '+Math.round(pk):''} km</span></summary>`;wi++}
   const dl=diaLargo(k);
   h+=`<div class="card ag" style="border-left:4px solid ${R.c}${k>today?';opacity:.75':''}"><div class="agh"><div>`+
-   `<b>${dl}</b>${k===today?' <span class="agv" style="background:var(--ac);color:#fff;padding:1px 8px">Hoy</span>':''}`+
+   `<b>${dl}</b>${k===today?' <span class="agv" style="background:var(--ac);color:var(--ac-tx);padding:1px 8px">Hoy</span>':''}`+
    `<div class="sm${p?' pl':''}"${p?` onclick="openSession('${k}')"`:''}>${p?`${ICO[p.t]||'😴'} Plan: ${p.label}${p.km?' · '+p.km+' km':''}`:'Fuera del plan'}</div></div>`+
-   `<span class="agv" style="color:${R.c};background:color-mix(in srgb,${R.c} 12%,transparent)">${R.v}</span></div>`+
+   `<span class="agv" style="color:${tinta(R.c)};background:color-mix(in srgb,${R.c} 12%,transparent)">${R.v}</span></div>`+
    a.map(r=>`<div class="aga" onclick="openAct(${r.activityId})">${lineaActividad(r)} →</div>`).join('')+
    ((hh||s)&&k<=today?`<div class="agr">`+saludDia(hh,s).map(([x,b,y])=>`<span>${x}<b>${b}</b>${y}</span>`).join('')+`</div>`:'')+
    (R.txt?`<p class="agn">${R.txt}</p>`:'')+`</div>`+(k===today?franja:'')});
@@ -781,7 +783,7 @@ function renderNu(){
  // calendario de comidas (spec 0054): lo pinta pintarCalNu() dentro de la tarjeta
  h+=`<div class="card c12"><h2>Calendario de comidas</h2><div id="ncal"></div></div>`;
  // tabla
- h+=`<div class="card c6"><h2>Calorías por tipo de día</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Tipo</th><th>Cuándo</th><th>Con déficit</th><th>Sin déficit</th><th>Carbohidratos</th></tr></thead><tbody>${V.tipos.map(t=>`<tr><td><span style="color:${t.col}">●</span> ${t.nombre}</td><td style="text-align:left;white-space:normal">${t.cuando}</td><td>${t.con}</td><td>${t.sin}</td><td>${t.hc}</td></tr>`).join('')}</tbody></table></div><div class="sm" style="margin-top:8px">${V.notaTipos}</div></div>`;
+ h+=`<div class="card c6"><h2>Calorías por tipo de día</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Tipo</th><th>Cuándo</th><th>Con déficit</th><th>Sin déficit</th><th>Carbohidratos</th></tr></thead><tbody>${V.tipos.map(t=>`<tr><td><span aria-hidden="true" style="color:${t.col}">●</span> ${t.nombre}</td><td style="text-align:left;white-space:normal">${t.cuando}</td><td>${t.con}</td><td>${t.sin}</td><td>${t.hc}</td></tr>`).join('')}</tbody></table></div><div class="sm" style="margin-top:8px">${V.notaTipos}</div></div>`;
  h+=`<div class="card c6"><h2>Peso</h2><div id="wg"></div></div>`;
  // menús
  const menu=(t,items)=>`<div class="card c6"><h2>${t}</h2>${items.map((x,i)=>`<div style="display:flex;gap:12px;padding:7px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:110px">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
@@ -816,7 +818,7 @@ function renderPs(){
  const graf=(el,A,Bs,ua,ub,na,nb,ca,cb)=>{if(A.length<2){el.innerHTML=`<div class="empty">Con dos mediciones aparece la gráfica.</div>`;return}
   const mapa=Object.fromEntries(Bs.map(x=>[x.fecha,x.y]));
   line(el,A.map(t),[{y:A.map(x=>x.y),color:ca,fmt:v=>fN(v,1)+' '+ua,label:na},{y:A.map(x=>mapa[x.fecha]??null),color:cb,fmt:v=>fN(v,1)+' '+ub,label:nb}],{xfmt:xf,dots:true});
-  el.insertAdjacentHTML('beforeend',`<div class="sm" style="margin-top:4px"><span style="color:${ca}">●</span> ${na} · <span style="color:${cb}">●</span> ${nb} · cada línea con su escala</div>`)};
+  el.insertAdjacentHTML('beforeend',`<div class="sm" style="margin-top:4px"><span aria-hidden="true" style="color:${ca}">●</span> ${na} · <span aria-hidden="true" style="color:${cb}">●</span> ${nb} · cada línea con su escala</div>`)};
  graf($('#psg1'),B.series.peso,B.series.musculo,'kg','kg','Peso','Músculo','#0ea5e9','#8b5cf6');
  graf($('#psg2'),B.series.grasa,B.series.agua,'%','%','Grasa','Agua','#f97316','#14b8a6')}
 

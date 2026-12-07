@@ -255,8 +255,11 @@ Los detalles menores (H-M1 a H-M9) quedan resueltos: la cabecera no salta, las r
 | P1 | Llevar el mismo juego de tokens, iconos y colores de estado a la app nativa (Kotlin + Compose) | Supuestos (principio VI) | media | pendiente |
 | P2 | Añadir la comprobación de diseño (contraste, tamaños, objetivos táctiles) a la integración continua de la spec 0085 | SC-001 | media | pendiente |
 | P3 | Revisar Notas y Nutrición con el programa local abierto (estado con datos), que en esta revisión solo se vieron en estado de error | Cómo se hizo la revisión | alta | pendiente |
-| P4 | Descripción accesible del «Calendario de actividad» de Actividad (mapa de calor sin texto alternativo por día) | Revisión de Actividad | baja | pendiente |
+| P4 | Descripción accesible del «Calendario de actividad» de Actividad (mapa de calor sin texto alternativo por día) | Revisión de Actividad | baja | hecho (spec 0087, T014) |
 | P5 | Revisar los textos del plan que se leen como titular (ritmos de referencia, claves del plan) con su autor, por si conviene acortarlos en Supabase | H-M6 | baja | pendiente |
+| P6 | Alinear la barra inferior de la app nativa con la de la web (Hoy, Agenda, Plan, Resumen y «Más»); hoy la nativa lleva Forma y Actividad en lugar de Plan y Resumen | T016 | media | pendiente |
+| P7 | El gráfico de peso de Nutrición dibuja la meta con un valor fijo en el código en lugar de sacarlo de `textos.objetivo` (regla de coherencia) | Revisión de T014 | media | pendiente |
+| P8 | Decimales con punto en lugar de coma en el calendario del Plan (km de cada día) y en «Números clave» de Resumen (km del plan de la semana) | Revisión de T016 | baja | pendiente |
 
 ## Registro de cambios de la spec
 

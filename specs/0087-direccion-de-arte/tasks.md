@@ -65,10 +65,10 @@
 
 **Prueba independiente**: a 375 px cambiar a Hoy, Agenda, Plan y Resumen con un toque y comprobar cabecera, filtros y elementos fijos.
 
-- [ ] T016 [US3] Sustituir la hamburguesa móvil por barra inferior con Hoy, Agenda, Plan, Resumen y Más en `ui/mobile.css`, `ui/mobile.js` y `build_dashboard.py` (FR-008, SC-005).
-- [ ] T017 [US3] Mostrar el nombre de la pestaña activa y conservar la barra superior en escritorio sin cambiar rutas ni datos (FR-008, FR-020).
-- [ ] T018 [US3] Hacer opacas y contenidas las cabeceras y filtros fijos de Actividad, limitándolos al 15 % de la altura de 375 px (FR-009, SC-006).
-- [ ] T019 [US3] Verificar que la barra inferior y el botón de sincronización no tapan contenido y que las zonas táctiles alcanzan 44 × 44 px (FR-020, SC-009).
+- [X] T016 [US3] Sustituir la hamburguesa móvil por barra inferior con Hoy, Agenda, Plan, Resumen y Más en `ui/mobile.css`, `ui/mobile.js` y `build_dashboard.py` (FR-008, SC-005).
+- [X] T017 [US3] Mostrar el nombre de la pestaña activa y conservar la barra superior en escritorio sin cambiar rutas ni datos (FR-008, FR-020).
+- [X] T018 [US3] Hacer opacas y contenidas las cabeceras y filtros fijos de Actividad, limitándolos al 15 % de la altura de 375 px (FR-009, SC-006).
+- [X] T019 [US3] Verificar que la barra inferior y el botón de sincronización no tapan contenido y que las zonas táctiles alcanzan 44 × 44 px (FR-020, SC-009).
 
 **Punto de control**: navegación P1 completa sin scroll horizontal ni pérdida de contexto.
 

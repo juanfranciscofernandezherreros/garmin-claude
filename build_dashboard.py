@@ -12,14 +12,28 @@ from datos_dashboard import ErrorDatos, construir
 ROOT = Path(__file__).parent
 UI = ROOT / "ui"
 
+# Tokens de diseño (spec 0087). Comunes: escala de letra (6 tamaños), pesos, espacios (base 4 px), radios y sombras.
+# Color: superficie, texto, acento y estado (bien, aviso, mal, neutro), con texto ≥ 4,5:1 sobre --card y --bg en cada tema.
+TOKENS_COMUNES = ("--t1:12px;--t2:14px;--t3:16px;--t4:20px;--t5:24px;--t6:32px;--w-n:400;--w-m:600;--w-b:700;"
+                  "--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r-s:6px;--r:12px;--r-full:999px;"
+                  "--font:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif")
+TOKENS_CLARO = (TOKENS_COMUNES + ";--bg:#f5f6f8;--card:#fff;--tx:#0f172a;--mut:#4b5563;--bd:#e5e7eb;--ac:#2563eb;--ac-tx:#fff;"
+                "--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--neutral:#64748b;--club:#7e22ce;--club-tx:#fff;"
+                "--tip-bg:#0f172a;--tip-tx:#fff;--sh:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.05);"
+                "--sh-2:0 4px 18px rgba(15,23,42,.10)")
+TOKENS_OSCURO = ("--bg:#0b0e13;--card:#141922;--tx:#e8ecf2;--mut:#a8b3c2;--bd:#2a3240;--ac:#6ea0ff;--ac-tx:#0b1220;"
+                 "--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--neutral:#94a3b8;--club:#c084fc;--club-tx:#1a0b2e;"
+                 "--tip-bg:#1e293b;--tip-tx:#f1f5f9;--sh:none;--sh-2:0 4px 18px rgba(0,0,0,.45)")
+
 TEMPLATE = r"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis entrenamientos</title><meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%83%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--tx:#14181f;--mut:#667085;--bd:#e6e8ec;--ac:#2563eb;--sh:0 1px 2px rgba(16,24,40,.06);
- --ok:#16a34a;--warn:#d97706;--bad:#dc2626;--neutral:#94a3b8;--club:#9333ea;--club-f:#7e22ce}/* colores de estado (spec 0008): bien, atención, mal, neutro */
-@media(prefers-color-scheme:dark){:root{--bg:#0d1014;--card:#161a20;--tx:#e9ecf1;--mut:#97a0ad;--bd:#262c35;--ac:#6ea0ff;--sh:none}}
+/* ===== Tokens (spec 0087): un solo juego por tema. Todo color, tamaño, espacio, radio y sombra sale de aquí ===== */
+:root{color-scheme:light;__CLARO__}
+:root[data-theme="dark"]{color-scheme:dark;__OSCURO__}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;__OSCURO__}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
 .wrap{max-width:1180px;margin:auto;padding:0 16px 40px}
@@ -40,7 +54,7 @@ h1{font-size:18px;margin:0;margin-right:auto}
 h2{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px;color:var(--mut);font-weight:600;display:flex;justify-content:space-between;align-items:center}
 .kpi b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.1}.kpi span{color:var(--mut);font-size:12px}.kpi small{color:var(--mut)}
 svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--mut);font-size:10px}
-#tip{position:fixed;pointer-events:none;background:#111827;color:#fff;font-size:12px;padding:5px 8px;border-radius:6px;display:none;z-index:50;white-space:nowrap}
+#tip{position:fixed;pointer-events:none;background:var(--tip-bg);color:var(--tip-tx);font-size:12px;padding:5px 8px;border-radius:6px;display:none;z-index:50;white-space:nowrap}
 .list{display:grid;gap:8px;margin-top:14px}
 .tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 input,select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;font:inherit}
@@ -89,14 +103,11 @@ th{color:var(--mut);font-weight:600;font-size:11px}td:first-child,th:first-child
 .done{font-size:10.5px;color:var(--ok);font-weight:600}
 .cc.sm2{cursor:default;align-items:center;justify-content:center;text-align:center;background:var(--bg)}.cc.sm2 b{font-size:14px}.cc.sm2 span{font-size:10px;color:var(--mut)}
 #coherencia{margin:12px 16px 0;padding:10px 14px;background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--warn);border-radius:10px;font-size:14px;overflow-wrap:anywhere}#coherencia summary{cursor:pointer;font-weight:700}
-.club .chip2{border:3px solid var(--club);background:rgba(147,51,234,.18);padding:2px}.cg .cc.club.td[data-k]{box-shadow:0 0 0 3px var(--ac)}.cg .cc.club.sel[data-k]{background:rgba(147,51,234,.36)}
-.club .chip2{background:var(--club-f);color:#fff}.clubt{display:block;font-style:normal;font-weight:800;font-size:10px;letter-spacing:.04em}.clubk{background:var(--club-f);color:#fff;font-weight:800;border-radius:4px;padding:1px 5px}
+.club .chip2{border:3px solid var(--club);background:color-mix(in srgb,var(--club) 18%,transparent);padding:2px}.cg .cc.club.td[data-k]{box-shadow:0 0 0 3px var(--ac)}.cg .cc.club.sel[data-k]{background:color-mix(in srgb,var(--club) 36%,transparent)}
+.club .chip2{background:var(--club);color:var(--club-tx)}.clubt{display:block;font-style:normal;font-weight:700;font-size:10px;letter-spacing:.04em}.clubk{background:var(--club);color:var(--club-tx);font-weight:700;border-radius:4px;padding:1px 5px}
 @media(max-width:620px){.club .chip2{padding:2px 1px;text-align:center}.clubt{font-size:9px;letter-spacing:0}.cg{grid-template-columns:repeat(7,minmax(0,1fr)) 44px;gap:2px}.cc{min-height:60px;padding:2px}.chip2 .lb{display:none}.cc.sm2 b{font-size:11px}}
 /* ===== capa de diseño ===== */
 [hidden]{display:none!important}
-:root{--bg:#f5f6f8;--card:#fff;--tx:#0f172a;--mut:#4b5563;--bd:#e5e7eb;--ac:#2563eb;--sh:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.05);--r:14px;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e13;--card:#141922;--tx:#e8ecf2;--mut:#a8b3c2;--bd:#232a35;--ac:#6ea0ff;--sh:none;color-scheme:dark;--ok:#22c55e;--warn:#eab308;--bad:#ef4444}}
-:root[data-theme="dark"]{--bg:#0b0e13;--card:#141922;--tx:#e8ecf2;--mut:#a8b3c2;--bd:#232a35;--ac:#6ea0ff;--sh:none;color-scheme:dark;--ok:#22c55e;--warn:#eab308;--bad:#ef4444}
 body{font:14px/1.5 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 header{background:color-mix(in srgb,var(--bg) 85%,transparent)}
 .hd{padding:12px 0}
@@ -925,7 +936,7 @@ def js(o, **kw):
 
 def pagina(datos):
     """El HTML completo del dashboard con estos datos (los de construir())."""
-    html = TEMPLATE.replace("__BUILT__", datos["leido"]).replace("__NACT__", str(len(datos["D"]))) \
+    html = TEMPLATE.replace("__CLARO__", TOKENS_CLARO).replace("__OSCURO__", TOKENS_OSCURO).replace("__BUILT__", datos["leido"]).replace("__NACT__", str(len(datos["D"]))) \
         .replace("__DATA__", js(datos["D"], ensure_ascii=False)).replace("__DET__", js(datos["X"])).replace("__PLAN__", js(datos["PL"], ensure_ascii=False))
     # Diseño móvil (el mismo en la web y en la APK): ui/mobile.css y ui/mobile.js se incrustan en el HTML
     # Lógica del plan (spec 0033): ui/plan.js, la misma que usa la app nativa

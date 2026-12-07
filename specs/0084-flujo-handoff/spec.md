@@ -105,3 +105,4 @@ Como propietario, quiero conocer la fase exacta de cada cambio y sus comprobacio
 
 - 2026-12-07 — creada como borrador a partir de la revisión del flujo de la spec 0082.
 - 2026-12-07 — el propietario aprueba la spec y autoriza preparar el plan.
+- 2026-12-07 — el propietario aprueba el plan y autoriza generar las tareas.

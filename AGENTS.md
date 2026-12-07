@@ -31,6 +31,9 @@ Un solo proceso: el de la regla `sdd.md`, con Spec Kit 1.4.6 y la misma carpeta 
 - En Codex, los comandos son skills de `.agents/skills/`: `$speckit-specify`, `$speckit-clarify`, `$speckit-plan`, `$speckit-tasks` y `$speckit-analyze` (y los `$speckit-git-*` que lanzan sus *hooks*). Los genera Spec Kit: no se editan a mano.
 - En Claude Code, los `/speckit-*` del usuario.
 - Sin el sí del usuario a la spec, no hay plan; sin el sí al plan, no hay implementación. Las aprobaciones se registran en la propia spec («Registro de cambios de la spec») y en el estado del plan.
+- **Se puede implementar o reanudar** si `spec.md` está `aprobada` o `en curso` **y** su registro recoge la aprobación de la spec y la del plan (el plan, además, como aprobado en `plan.md`). `en curso` es una spec aprobada con la implementación empezada: se sigue por la primera tarea sin `[X]`, sin pedir otra vez las aprobaciones. Con `borrador`, `cerrada`, `descartada` o `sustituida`, o si falta alguna de las dos aprobaciones, no se toca código de producción.
+- **Rama al empezar una spec:** `$speckit-specify` (o `/speckit-specify`) solo con `GIT_BRANCH_NAME` definido con el nombre exacto de la política. Después del *hook* obligatorio `speckit-git-feature`, `git branch --show-current` debe ser exactamente ese nombre. Si el *hook* no se ejecuta, falla, no se puede leer `.specify/extensions.yml` o la rama es otra (sin `GIT_BRANCH_NAME` el script crea algo como `083-nombre`, que incumple la política), el agente **se para antes de escribir la spec** y lo dice, aunque Spec Kit sugiera seguir.
+- **Commits:** los automáticos de Spec Kit están desactivados (`git-config.yml`, spec 0082) porque sus scripts hacen `git add .`. Al terminar cada fase (spec, plan, tareas, análisis, cada tarea verificada), el agente hace el commit él mismo, fichero a fichero, con `tipo(NNNN): descripción`.
 - Pendientes fuera de alcance: en la tabla de su `spec.md`.
 
 ## 4. Transferencia entre agentes
@@ -39,7 +42,7 @@ Manual y solo con lo versionado, sin copiar conversaciones:
 
 1. Quien termina deja la fase **commiteada** en la rama del cambio (sin push) y cierra su sesión.
 2. El usuario abre al otro agente en la **misma copia de trabajo** y le dice: número de spec, rama, fase terminada y siguiente fase autorizada. Por ejemplo: «Implementa la spec 0083, rama `feature/0083-nombre`; spec y plan aprobados; análisis hecho».
-3. Quien recibe, antes de tocar nada: `git status`, `git branch --show-current`, `git log --oneline origin/main..`; lee `spec.md`, `plan.md` y `tasks.md`; comprueba los estados (`aprobada`, plan aprobado) y qué tareas tienen `[X]`.
+3. Quien recibe, antes de tocar nada: `git status`, `git branch --show-current`, `git log --oneline origin/main..`; lee `spec.md`, `plan.md` y `tasks.md`; comprueba el estado (`aprobada` o `en curso`), las dos aprobaciones en el registro y qué tareas tienen `[X]` (§3).
 4. Se para y lo dice si: la rama no es la indicada, hay cambios sin commitear que no son de la tarea, falta una aprobación, el plan contradice la spec o la fase pedida no es la siguiente.
 
 Un solo agente escribe en un cambio y copia de trabajo a la vez.
@@ -50,6 +53,8 @@ Un solo agente escribe en un cambio y copia de trabajo a la vez.
 - Push, PR, merge, etiquetas y despliegues, **solo** con el «pásalo» del usuario para ese cambio (`pasar-a-main.md`).
 - Los cambios del usuario no se sobrescriben, ni se guardan aparte ni se descartan.
 - `privacidad.md`: ningún dato personal, de salud ni credencial en specs, commits, documentación o servicios externos. No abras `.env`, `.garmin_tokens` ni `data/`, y no leas datos de Supabase si la tarea no lo necesita. Nada se escribe en Garmin Connect sin `--ejecutar` confirmado.
+
+**Antes de modificar ningún fichero**, cada agente comprueba que los hooks están activos: `git config --get core.hooksPath` da `.githooks` y existen `.githooks/pre-commit`, `commit-msg` y `pre-push`. Si `core.hooksPath` no está puesto, lo activa con `git config core.hooksPath .githooks` (como dice `pasar-a-main.md`) y lo vuelve a comprobar. Si aun así no lo puede verificar (no puede ejecutar `git`, faltan los hooks o el valor es otro), **no modifica nada** y lo dice.
 
 **Controles reales:** los hooks de `.githooks/` (activos con `git config core.hooksPath .githooks`) y `comprobar.py git` valen para los dos agentes. El bloqueo de `.claude/hooks/rama-del-cambio.sh` es solo de Claude Code: Codex no lo tiene y debe comprobar la rama por sí mismo. Estas instrucciones no son una barrera técnica.
 

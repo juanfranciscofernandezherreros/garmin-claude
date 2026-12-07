@@ -73,3 +73,27 @@ I: impacto deportivo indirecto explicitado. II: privacidad y pruebas aisladas. I
 ## Antes de implementar
 
 Repetir el análisis con los comandos reales de Spec Kit una vez materializados los archivos, contrastar con la constitución vigente y comprobar que el número, rama y plan siguen siendo válidos. Si aparecen contradicciones críticas o cambios sustanciales, detenerse y solicitar la aprobación correspondiente. No convertir cobertura planificada en pruebas superadas.
+
+## Análisis en la rama (Claude Code, 2026-12-07)
+
+Procedimiento oficial de `speckit-analyze` 1.4.6, en solo lectura, antes de implementar. Resolución de cada hallazgo:
+
+| ID | Severidad | Hallazgo | Resolución |
+|---|---|---|---|
+| X1 | Alta | El número 0082 también lo usa la rama `docs/0082-indice-specs` (sin PR ni merge). | El propietario decide seguir con 0082; la otra se renumerará al retomarla. |
+| D1 | Crítica | El principio III («los `/speckit-*` son del usuario») chocaba con versionar los skills de Codex. | El propietario elige versionarlos en `.agents/skills/`; constitución 2.2.0 precisa el III (T004). |
+| C1 | Alta | La sesión no tiene Codex CLI, Windows, `.venv` ni Supabase. | Se implementa lo verificable; las pruebas reales quedan pendientes y la spec, `en curso`. |
+| A001 | — | Compatibilidad de Codex con 1.4.6. | Resuelto: `specify integration install codex` y registro de la extensión con `use codex` → `use claude` (`research.md`). |
+| A002 | — | El bloqueo de Claude no protege a Codex. | Documentado en `AGENTS.md` §5 y `ARQUITECTURA.md`; los hooks de Git valen para los dos. |
+| A003 | — | Materializar los documentos. | Resuelto: ya estaban commiteados en la rama (`5eb03a3`). |
+
+## Auditoría independiente del commit `dddfa55` (ChatGPT, 2026-12-07)
+
+| ID | Prioridad | Hallazgo | Resolución | Verificación |
+|---|---|---|---|---|
+| AUD-001 | Alta | Los scripts `auto-commit` de la extensión `git` (`.sh`, `.ps1` y también `auto_commit.py`) hacen `git add .`, contra `git.md`; el skill `speckit-git-commit` lo describe así y `git-config.yml` tenía activos `after_specify`, `after_plan`, `after_tasks` y `after_implement`. | Con autorización del propietario (cambia el plan): `auto_commit` desactivado en todos los eventos de `git-config.yml`, la configuración del proyecto que Spec Kit conserva al actualizar. No se tocan scripts ni skills oficiales: el *hook* sigue registrado, pero el script sale sin hacer nada. Los commits los hace el agente fichero a fichero tras cada fase (`git.md`, `AGENTS.md` §3). `ARQUITECTURA.md` y `docs/fuente/ficheros.json`, al día. | Copia aislada: con la configuración anterior, `after_specify` metió en el commit un fichero ajeno (`notas-ajenas.txt`) y otro cambio pendiente; con la nueva, los scripts bash y Python no hacen commit en ninguno de seis eventos. El `.ps1` se ha revisado leyendo su código (mismo análisis de `git-config.yml`): **pendiente de ejecutar en Windows**. |
+| AUD-002 | Media | El trato de las specs `aprobada` y `en curso` no era uniforme: al reanudar, una spec `en curso` parecía no cumplir «spec `aprobada`». | `AGENTS.md` §3 y §4, `sdd.md` y `CLAUDE.md`: se puede implementar o reanudar con `aprobada` o `en curso` si el registro recoge las aprobaciones de la spec y del plan; en `en curso`, por la primera tarea sin `[X]` y sin volver a pedirlas. Con otro estado o sin alguna aprobación, no se implementa. | Revisión de coherencia entre constitución III, `AGENTS.md`, `sdd.md` y `CLAUDE.md`. Prueba de comportamiento V06: **pendiente** (sesión nueva y Codex). |
+| AUD-003 | Media | `quickstart.md` y `handoff.md` seguían describiendo la importación del ZIP y una rama por crear. | `quickstart.md` §1–§3 y `handoff.md`: la rama y los documentos ya están en GitHub; se trae la rama y se reanuda. Lo del ZIP se queda solo como historia en este análisis (A003) y en la nota de `tasks.md`. | Revisión de los textos. |
+| AUD-004 | Media | No constaba que los agentes se paren si no pueden verificar los hooks ni la creación obligatoria de la rama; el skill `speckit-specify` dice «continuar normalmente» si no puede leer `extensions.yml`. | `AGENTS.md` §3 y §5: antes de modificar, `core.hooksPath` = `.githooks` y los tres hooks presentes (si falta el valor, se activa y se vuelve a comprobar; si no se puede verificar, no se modifica nada); `$speckit-specify` solo con `GIT_BRANCH_NAME`, y si el *hook* de rama no se ejecuta, falla o la rama es otra, se para antes de escribir la spec, aunque Spec Kit sugiera seguir. `quickstart.md`: prueba V05. | Copia aislada: `comprobar.py git` da error sin `core.hooksPath`; sin `GIT_BRANCH_NAME` el script crea `083-prueba-glosario` y `pre-commit` rechaza el commit; con `GIT_BRANCH_NAME=docs/0083-prueba-glosario` la rama es la exacta. Que el agente se pare de verdad (V05): **pendiente** con Codex y con una sesión nueva de Claude. |
+
+Ninguna resolución añade funcionalidad: solo configuración del proyecto, instrucciones y documentación dentro del alcance de la spec, más el cambio de plan autorizado de AUD-001.

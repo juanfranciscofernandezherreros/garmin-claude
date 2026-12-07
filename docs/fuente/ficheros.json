@@ -711,7 +711,7 @@
  },
  ".specify/extensions/git/git-config.yml": {
   "grupo": "Claude",
-  "que": "Configuración de la extensión `git` de Spec Kit (spec 0080): commits automáticos con Conventional Commits tras specify, plan, tasks e implement; la rama, con `GIT_BRANCH_NAME`.",
+  "que": "Configuración de la extensión `git` de Spec Kit (spec 0080): la rama, con `GIT_BRANCH_NAME`. Los commits automáticos, desactivados desde la spec 0082 (sus scripts hacen `git add .`).",
   "cuando": "Con `/speckit-specify` y los demás `/speckit-*`"
  },
  "ui/comparar.js": {

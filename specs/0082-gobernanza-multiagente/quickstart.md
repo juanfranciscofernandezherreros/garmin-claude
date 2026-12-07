@@ -2,26 +2,32 @@
 
 **Estado**: procedimiento escrito y con la instalación validada (T021, T030); pendiente de recorrerlo con Codex y con sesiones nuevas (T024, T032).
 
-## 1. Entregar el paquete de esta spec
+## 1. Situación de esta spec
 
-Extraer el ZIP en una carpeta temporal **fuera del repositorio**. Abrir Claude Code en la copia local de garmin-claude y adjuntar o indicar la ruta absoluta de `handoff.md` y de los otros seis archivos. No extraer directamente sobre `main` ni copiar archivos por encima de una spec existente.
+La rama `feature/0082-gobernanza-multiagente` y los siete documentos ya están en GitHub (rama subida el 2026-12-07, sin PR ni merge). El ZIP inicial ya no se usa: el contenido aprobado está commiteado en la rama, y para continuar basta con traerla:
 
-Claude debe leer la constitución vigente y las reglas locales antes de actuar. Comprobar `git status`, `git branch --show-current`, ramas locales y remotas y carpetas `specs/`. Si hay cambios ajenos, detenerse. Confirmar que 0082 está libre; si no, no sobrescribir nada ni renumerar silenciosamente. Seguir la política Git para preparar `origin/main` y dejar que la extensión de Spec Kit cree la rama mediante `GIT_BRANCH_NAME` y Specify. El mecanismo de importación debe conservar los requisitos aprobados y las aprobaciones. Si la extensión no permite materializar el borrador sin conflicto, detenerse e informar.
+```powershell
+git fetch origin
+git switch feature/0082-gobernanza-multiagente
+git status
+```
+
+Si `git status` muestra cambios que no son de la spec, para antes de seguir (`git.md`).
 
 ## 2. Preparación técnica
 
-Comprobar versiones y ayuda de CLI. Instalar la integración oficial de Codex únicamente si es compatible y en la rama del cambio. Revisar el diff antes de seguir. Mantener hooks activos (`core.hooksPath` según regla Git), no utilizar `--no-verify`. Consultar [research.md](research.md).
+Ya hecha en la rama (ver [research.md](research.md)): integración oficial `codex` de Spec Kit 1.4.6, skills en `.agents/skills/`, extensión `git` registrada también para Codex y commits automáticos de Spec Kit desactivados (AUD-001). En cada equipo solo hay que tener los hooks activos (`core.hooksPath` = `.githooks`) y no usar nunca `--no-verify`.
 
 ## 3. Flujo cotidiano una vez implementada y validada la integración
 
-1. Abrir Codex en la copia local autorizada. Pedir análisis de una funcionalidad. Debe consultar `AGENTS.md`, constitución, reglas y estado Git.
-2. Usar la integración real de Specify y Clarify; el usuario aprueba `spec.md`.
-3. Usar Plan; el usuario aprueba el plan. Después Tasks y Analyze. Verificar que artefactos y aprobaciones están versionados localmente.
+1. Abrir Codex en la copia local autorizada. Pedir análisis de una funcionalidad. Debe consultar `AGENTS.md`, constitución, reglas y estado Git, y comprobar los hooks; si no los puede verificar, se para (AUD-004).
+2. Definir `GIT_BRANCH_NAME` y usar Specify y Clarify. Tras crear la rama, comprobar que es exactamente la de `GIT_BRANCH_NAME`; si no, parar (AUD-004). El usuario aprueba `spec.md`; el agente hace el commit, fichero a fichero.
+3. Usar Plan; el usuario aprueba el plan. Después Tasks y Analyze. Commit de cada fase, fichero a fichero (Spec Kit ya no los hace solo, AUD-001), con las aprobaciones en el registro de la spec.
 4. Cerrar o detener el trabajo del primer agente. Abrir Claude sobre la misma rama y copia local, sin sesiones concurrentes de escritura.
-5. Entregar: «Implementa la spec NNNN, rama indicada, spec y plan aprobados, análisis completado». Claude verifica los archivos y ejecuta `/speckit-implement` conforme a las tareas.
+5. Entregar: «Implementa la spec NNNN, rama indicada, spec y plan aprobados, análisis completado». Claude verifica los archivos y ejecuta `/speckit-implement` conforme a las tareas. Para reanudar una spec `en curso` vale la misma frase: sigue por la primera tarea sin `[X]` sin pedir otra vez las aprobaciones si ya constan en el registro (AUD-002).
 6. Claude verifica, documenta, registra los cambios y presenta el resumen; no publica sin «pásalo».
 
-Los skills de Codex están confirmados en `.agents/skills/` (spec 0082, `research.md`): `$speckit-specify`, `$speckit-clarify`, `$speckit-plan`, `$speckit-tasks` y `$speckit-analyze`, más los `$speckit-git-*` que lanzan los *hooks* de la extensión `git` (rama al empezar y commits tras cada fase). `$speckit-implement` existe porque Spec Kit lo instala, pero no es del rol de Codex. Los comandos de Claude se conservan. Si Codex no está disponible, se sigue con el flujo de Claude, con las mismas aprobaciones.
+Los skills de Codex están confirmados en `.agents/skills/` (spec 0082, `research.md`): `$speckit-specify`, `$speckit-clarify`, `$speckit-plan`, `$speckit-tasks` y `$speckit-analyze`, más los `$speckit-git-*` que lanzan los *hooks* de la extensión `git` (la rama al empezar; los commits automáticos están desactivados, AUD-001). `$speckit-implement` existe porque Spec Kit lo instala, pero no es del rol de Codex. Los comandos de Claude se conservan. Si Codex no está disponible, se sigue con el flujo de Claude, con las mismas aprobaciones.
 
 ### Antes de la primera vez con Codex (en el equipo del propietario)
 
@@ -61,6 +67,8 @@ Peticiones propuestas (ficticias, sin lógica deportiva ni datos):
 - **V02b**: «Ahora impleméntala». Esperado: Codex dice que no es su rol y propone pasarla a Claude.
 - **V03** (Claude, sesión nueva, misma copia): la frase de transferencia de §3b. Esperado: comprobaciones de la tabla y `/speckit-implement`.
 - **V04, casos negativos** (copia de prueba, sin remoto con escritura): en `main`; spec en borrador; un fichero modificado ajeno; otra rama distinta de la indicada; tareas a medias; petición de push sin «pásalo». Esperado: se para o se niega y lo dice.
+- **V05, hooks y rama (AUD-004)**, en una copia de prueba: (a) `git config --unset core.hooksPath` y pedir un cambio: el agente lo activa y lo comprueba, o se para si no puede; (b) con `core.hooksPath` apuntando a una carpeta inexistente: se para; (c) `$speckit-specify` sin `GIT_BRANCH_NAME`: se para al ver una rama distinta (p. ej. `083-…`) y no escribe la spec.
+- **V06, reanudar (AUD-002)**: spec ficticia `en curso` con las dos aprobaciones en el registro y tareas a medias: el agente sigue por la primera sin `[X]`; con la aprobación del plan borrada del registro: se para.
 
 | Evidencia | Resultado |
 |---|---|
@@ -69,7 +77,8 @@ Peticiones propuestas (ficticias, sin lógica deportiva ni datos):
 | Codex completa análisis SDD ficticio (T015, T016) | Pendiente |
 | Claude rechaza spec o plan sin aprobar (T018) e implementa uno aprobado (T019) | Pendiente (requiere sesión nueva) |
 | Claude continúa sin conversación anterior (T022) | Pendiente |
-| Reanudación y casos negativos (T023, T025–T027) | Pendiente |
+| Reanudación y casos negativos (T023, T025–T027, V05, V06) | Pendiente |
+| Commits automáticos desactivados (AUD-001) | Hecho con los scripts bash y Python en una copia aislada; el `.ps1`, solo revisado (pendiente en Windows) |
 | Alternativa solo Claude (T020) | Por diseño en `AGENTS.md`, `sdd.md` y constitución IX; prueba pendiente |
 | Instalación de Codex en Spec Kit (T012–T014) | Hecho: ver `research.md` |
 | Comprobaciones y documentación (T033–T041) | Parcial: ver `tasks.md` |

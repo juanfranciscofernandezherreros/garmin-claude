@@ -17,7 +17,7 @@ Todo cambio del proyecto (código, plan, interfaz, documentación o configuraci�
 El proceso es el mismo con Codex y con Claude Code; quién hace cada paso lo fija `AGENTS.md` (principio IX de la constitución):
 
 - **Codex**: pasos 1 a 3 (`$speckit-specify`, `$speckit-clarify`, `$speckit-plan`, `$speckit-tasks` y `$speckit-analyze`). No implementa.
-- **Claude Code**: pasos 4 a 6. Antes de implementar comprueba que `spec.md` está `aprobada` y que el plan consta como aprobado; si no, no toca código de producción y lo dice. No cambia requisitos aprobados: si hace falta, vuelve a la spec y pide la aprobación.
+- **Claude Code**: pasos 4 a 6. Antes de implementar o de reanudar comprueba que `spec.md` está `aprobada` o `en curso` y que su registro recoge la aprobación de la spec y la del plan (en `en curso`, sigue por la primera tarea sin `[X]`); si no, no toca código de producción y lo dice. No cambia requisitos aprobados: si hace falta, vuelve a la spec y pide la aprobación.
 - **El usuario**: las aprobaciones de los pasos 2 y 3 y el «pásalo».
 - Los estados de la spec no cambian (`borrador`, `aprobada`, `en curso`, `cerrada`, `descartada`, `sustituida`) y cada aprobación se apunta en su «Registro de cambios de la spec».
 - Al pasar de un agente a otro, la transferencia de `AGENTS.md`: rama y artefactos commiteados, nunca la conversación. Si Codex no está, Claude hace todos los pasos.

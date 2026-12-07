@@ -4,6 +4,8 @@
 
 **Estado del plan**: aprobado por el propietario el 2026-12-07 en el chat; materializado en la rama `feature/0082-gobernanza-multiagente` (commit `5eb03a3`).
 
+**Modificación autorizada (2026-12-07, auditoría AUD-001)**: el propietario autoriza desactivar los commits automáticos de la extensión `git` en `.specify/extensions/git/git-config.yml` y ajustar `.claude/rules/git.md` en consecuencia, porque los scripts oficiales hacen `git add .`. No se editan scripts ni skills oficiales. Detalle en [analysis.md](analysis.md).
+
 ## Resumen
 
 Integrar Codex como agente de análisis y planificación y Claude Code como agente de implementación, mediante un único proceso Spec-Driven Development. Reutilizar la constitución, plantillas, reglas, especificaciones versionadas y mecanismos de Git existentes. Integración manual, sin orquestadores, servicios adicionales ni nuevas dependencias de ejecución de la aplicación.

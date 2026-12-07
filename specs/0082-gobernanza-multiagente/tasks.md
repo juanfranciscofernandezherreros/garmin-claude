@@ -107,6 +107,8 @@ Hecho y verificado en la sesión de Claude Code en la nube: T001, T002, T004–T
 
 Pendiente, por necesitar Codex, sesiones nuevas o el equipo Windows con `.venv` y Supabase: T003 (versión de Codex CLI), T009–T011, T015, T016, T018–T020, T022–T027, T032, T034 y T035. El resto del cierre (T033, T037, T038 y T040–T042) espera a esas pruebas. La spec sigue `en curso`.
 
+Auditoría del commit `dddfa55` (AUD-001 a AUD-004): resuelta en configuración, instrucciones y documentación (ver `analysis.md`); sus pruebas de comportamiento son V05 y V06 de `quickstart.md`, dentro de T023, T025 y T026, y el `auto-commit.ps1` se ejecuta en Windows dentro de T033.
+
 ## Notas
 
 Todo en español; cuatro cifras; sin datos personales; sin dependencias de ejecución nuevas; sin modificar Garmin o Supabase; sin `git add .` ni `--no-verify`; sin publicación no autorizada; sin cerrar con verificaciones pendientes. Las pruebas reales de Codex se ejecutan con Codex, no con simulaciones de Claude. Usar Python de `.venv` para todas las comprobaciones. No marcar ninguna tarea como hecha por el mero hecho de recibir este ZIP.

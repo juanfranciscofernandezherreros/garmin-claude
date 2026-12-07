@@ -14,6 +14,7 @@ Uso:
   python comprobar.py connectiq [carpeta]      comprueba la app del reloj: estructura, manifiesto y datos fuera de git (spec 0059)
   python comprobar.py git [carpeta]            comprueba la política de Git: hooks activos, rama, commits y etiquetas (spec 0080)
   python comprobar.py comparar                 prueba la lógica de comparar entrenamientos (ui/comparar.js) con Node (spec 0081)
+  python comprobar.py transferencia [handoff]  valida un handoff.md entre agentes contra la copia y la rama activas (spec 0084)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -902,13 +903,38 @@ def transferencia(ruta=None):
             errores.append(f"falta .githooks/{hook}")
     if campos.get("estado", "") not in ESTADOS_HANDOFF:
         errores.append(f"estado no reconocido: «{campos.get('estado', '')}»")
+    avisos = []
     commit = campos.get("commit base", "")
     if commit and not _git(raiz, "rev-parse", "--verify", "-q", f"{commit}^{{commit}}"):
         errores.append(f"no existe el commit base «{commit}»")
+    elif commit:
+        if subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=raiz, capture_output=True).returncode != 0:
+            errores.append(f"el commit base «{commit[:7]}» no es antecesor de HEAD: el handoff es de otra rama o de otro historial")
+        else:
+            ruta_rel = ruta.resolve().relative_to(raiz).as_posix() if ruta.resolve().is_relative_to(raiz) else ""
+            despues = [f for f in (_git(raiz, "diff", "--name-only", commit, "HEAD") or "").splitlines() if f and f != ruta_rel]
+            if despues:
+                avisos.append(f"después del commit base cambian {len(despues)} fichero(s) además del handoff: ¿está al día?")
     spec = campos.get("spec", "")
     spec_dir = raiz / "specs" / spec if spec and not spec.startswith("<") else None
     if spec_dir and not (spec_dir / "spec.md").exists():
         errores.append(f"no existe la spec indicada: {spec_dir / 'spec.md'}")
+    elif spec_dir:
+        # Estado y aprobaciones de la spec (regla sdd.md): sin ellas no se implementa.
+        texto_spec = (spec_dir / "spec.md").read_text(encoding="utf-8")
+        estado_spec = re.search(r"^\*\*Estado\*\*\s*:\s*(.+?)\s*$", texto_spec, re.M)
+        estado_spec = estado_spec.group(1).strip().lower() if estado_spec else ""
+        registro = texto_spec.split("## Registro de cambios", 1)[1] if "## Registro de cambios" in texto_spec else ""
+        aprobada_spec = re.search(r"aprueba\w*[^\n|]*?\b(?:spec|especificaci)", registro, re.I)
+        aprobado_plan = re.search(r"aprueba\w*\s+(?:la\s+|el\s+)?plan", registro, re.I)
+        fase = campos.get("estado", "")
+        if fase not in {"análisis", "bloqueada"} and not aprobada_spec:
+            errores.append("el registro de la spec no recoge la aprobación de la spec")
+        if fase in {"tareas preparadas", "implementación", "verificación", "cierre"}:
+            if not aprobado_plan:
+                errores.append("el registro de la spec no recoge la aprobación del plan")
+            if estado_spec not in {"aprobada", "en curso"}:
+                errores.append(f"la spec está «{estado_spec or 'sin estado'}»: debe estar «aprobada» o «en curso»")
     if spec_dir and (spec_dir / "tasks.md").exists():
         pendientes = re.findall(r"^- \[ \] (T\d+)", (spec_dir / "tasks.md").read_text(encoding="utf-8"), re.M)
         siguiente = campos.get("siguiente tarea autorizada", "")
@@ -924,7 +950,7 @@ def transferencia(ruta=None):
     if usos:
         errores.append("la rama puede estar usada por otros worktrees: " + ", ".join(usos))
     print(f"  rama «{rama or 'HEAD suelto'}», estado «{campos.get('estado', '')}»")
-    return _informe("transferencia", errores)
+    return _informe("transferencia", errores, avisos)
 
 
 # ----------------------------------------------------------------------------- entrenamientos (spec 0020)

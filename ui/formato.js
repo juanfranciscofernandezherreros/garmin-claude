@@ -15,4 +15,3 @@ const wkOf=s=>{const x=new Date(s.slice(0,10)+'T00:00');x.setDate(x.getDate()-((
 const fH=h=>h==null?'–':Math.floor(h)+' h '+pad(Math.round(h%1*60)%60);
 const fdS=d=>new Date(d+'T00:00').toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'});
 const lc=s=>/^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(s)?s[0].toLowerCase()+s.slice(1):s;
-const roto = ;  // error de sintaxis a propósito (prueba de CI, spec 0085)

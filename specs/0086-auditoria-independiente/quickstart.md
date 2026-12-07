@@ -14,3 +14,23 @@
 6. Cambiar el commit sin actualizar el informe y comprobar que la auditoría se rechaza como obsoleta.
 
 Las pruebas Git se ejecutan únicamente en la copia temporal. No se usan credenciales, Garmin Connect, Supabase de producción ni datos reales.
+
+## Pedir una auditoría con el handoff de la 0084
+
+No hay otro sistema de transferencia ni campos nuevos en `handoff.md`. Claude Code deja la implementación commiteada y actualiza el handoff de la spec: `Agente emisor: Claude Code`, `Agente receptor: Codex`, `Estado: verificación`, `Fase completada`, `Commit base` y `Comprobaciones`. Codex lo valida con `comprobar.py transferencia` y audita. Los datos propios de la auditoría (commit auditado, veredicto, hallazgos, ciclos) van solo en `audit.md`.
+
+`comprobar.py auditoria <audit.md> [commit]` comprueba contra `HEAD` o contra el commit que se le dé, y sale con 0 solo si el informe es válido, vigente y aprueba.
+
+## Escenarios
+
+Todos se ejecutan en un repositorio temporal con `python specs/0086-auditoria-independiente/pruebas_auditoria.py`, que `comprobar.py ci` incluye.
+
+| Escenario | Pasos | Resultado esperado |
+|---|---|---|
+| Defecto deliberado | Una función de media que deja de dividir; informe con un P1 y su evidencia | Salida 1, `BLOQUEADA` |
+| Corrección y reauditoría | Corregir, commit nuevo, informe con `Commit anterior`, ciclo 1 y el hallazgo `corregido` | Salida 0 |
+| Auditoría obsoleta | Cambiar un fichero (confirmado o no) sin nueva auditoría, aunque después se deshaga | Salida 1, «informe obsoleto» |
+| Versionar el informe | Commits que solo tocan `audit.md` y `handoff.md` | Siguen en salida 0 |
+| Límite de ciclos | Ciclo 2, verificación final y el bloqueo sigue | Salida 1, decide el propietario; 3 ciclos se rechazan |
+
+Las pruebas validan el **informe**, con informes inventados. Que Codex encuentre el defecto en una sesión nueva es una prueba aparte, pendiente (0086/P4).

@@ -23,10 +23,10 @@
 
 ## Fase 4: Pruebas aisladas
 
-- [ ] T011 Probar handoff válido en una copia limpia con Codex y Claude.
-- [ ] T012 Probar rama incorrecta, cambios ajenos, hooks ausentes, aprobación faltante y tarea obsoleta.
-- [ ] T013 Probar worktrees concurrentes y copia de prueba no registrada.
-- [ ] T014 Confirmar que ningún escenario modifica `main`, publica ni toca datos sensibles.
+- [X] T011 Probar handoff válido en una copia limpia con Codex y Claude.
+- [X] T012 Probar rama incorrecta, cambios ajenos, hooks ausentes, aprobación faltante y tarea obsoleta.
+- [X] T013 Probar worktrees concurrentes y copia de prueba no registrada.
+- [X] T014 Confirmar que ningún escenario modifica `main`, publica ni toca datos sensibles.
 
 ## Fase 5: Cierre
 

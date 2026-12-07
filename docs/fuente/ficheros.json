@@ -489,6 +489,11 @@
   "que": "Tabla de tipos de actividad de Garmin (`T`: nombre, icono y color) y `ti()`. Fuente única para el dashboard y la app nativa (spec 0034).",
   "cuando": "En cada generación"
  },
+ "ui/iconos.js": {
+  "grupo": "Dashboard",
+  "que": "Juego único de iconos SVG monocromos (`ICONOS`, `icono()`) y la tabla que cambia los emojis de los datos por esos iconos al pintar (`EMOJI_ICONO`); los datos y la app nativa siguen con emojis (spec 0087).",
+  "cuando": "En cada generación"
+ },
  "plan_bd.py": {
   "grupo": "Plan",
   "que": "El plan de entrenamiento en Supabase: lee (con copia local sin conexión) y guarda validando antes.",

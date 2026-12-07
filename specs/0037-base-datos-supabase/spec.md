@@ -1,6 +1,7 @@
 # 0037 — Base de datos en Supabase (SDD)
 
-- **Estado:** borrador
+- **Estado:** descartada
+- **Motivo del descarte:** el alcance de esta spec ya no aplica; la selección de Supabase y PostgreSQL local queda resuelta por la spec 0088.
 - **Fecha:** 2026-11-28
 - **Tipo:** funcionalidad
 - **Afecta a:** esquema nuevo `garmin` en el proyecto Supabase existente; `cargar_bd.py`; `.env.example`; `.gitignore` (sin cambios si `.env` ya está); `ARQUITECTURA.md`, README
@@ -74,3 +75,4 @@ Tener, en el proyecto Supabase que ya existe en la cuenta del usuario, un esquem
 ## Registro de cambios de la spec
 
 - 2026-11-28 — creada en borrador.
+- 2026-12-07 — descartada por el propietario; sustituida funcionalmente por la spec 0088.

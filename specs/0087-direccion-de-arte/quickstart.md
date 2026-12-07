@@ -38,3 +38,12 @@ C:\Develop\garmin-claude\.venv\Scripts\python.exe comprobar.py navegador
 ```
 
 La generación, el navegador y la consola deben quedar en OK. Las pruebas que no puedan ejecutarse por falta de datos o herramientas se registran como omitidas con motivo, nunca como superadas. No se deben guardar textos, valores de salud, peso, fechas ni ritmos concretos en los artefactos.
+
+## Resultados registrados (solo recuentos agregados, sin textos ni valores)
+
+`comprobar.py navegador` mide la matriz de 4 vistas (escritorio y 375 px, claro y oscuro) × 10 pestañas. Dashboard generado sin sincronizar con los datos del día.
+
+| Momento | Errores | Contraste AA | Texto < 12 px | Tamaños de letra | Pendiente |
+|---|---|---|---|---|---|
+| Línea base (antes de T004) | 91 | fallos en 8 pestañas (peor 1,9:1) | en las 10 pestañas (mínimo 9 px) | 25 | — |
+| Historia 1 cerrada (T008–T010) | 26 | 0 | 0 | 6 | zonas táctiles, lo fijo en Actividad, tablas y scroll interior (historias 3, 5 y 6) |

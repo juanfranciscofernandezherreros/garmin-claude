@@ -2,7 +2,7 @@
 
 - **Spec**: 0088-base-datos-local
 - **Commit auditado**: 7848cdeee2f10280cc4477f77200190a13d89bfe
-- **Commit anterior**: e644a17620c3fa188cdc84560145319a73e651da
+- **Commit anterior**: 21bbe74b6555860f500206f1d2cd984bf2c676aa
 - **Auditor**: Codex
 - **Estado**: verificada
 - **Riesgo**: crítico

@@ -41,8 +41,8 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 - [X] T012 [US2] Verificar mecanismo oficial de instalación de integración Codex compatible con Spec Kit 1.4.6. Documentar comando y rutas reales en `research.md`.
 - [X] T013 [US2] Instalar integración Codex únicamente en rama del cambio, inspeccionando archivos generados, previsiblemente en `.agents/skills/`.
 - [X] T014 [US2] Comparar cambios con personalizaciones de `.specify/templates/overrides/`, `.specify/scripts/`, `.specify/extensions/git/` y configuración Claude.
-- [X] T015 [US2] Verificar Specify, Clarify, Plan, Tasks y Analyze con especificaciones existentes y numeración de cuatro cifras.
-- [X] T016 [US2] Ejecutar escenario ficticio de análisis en entorno aislado: artefactos SDD y aprobaciones sin modificar producción.
+- [ ] T015 [US2] Verificar Specify, Clarify, Plan, Tasks y Analyze con especificaciones existentes y numeración de cuatro cifras.
+- [ ] T016 [US2] Ejecutar escenario ficticio de análisis en entorno aislado: artefactos SDD y aprobaciones sin modificar producción.
 
 **Prueba independiente**: Codex completa análisis de funcionalidad ficticia respetando reglas. **Criterios**: SC-002, SC-003 y SC-005. Commit: `feat(0082): integración de Codex con Spec Kit`.
 
@@ -66,7 +66,7 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 
 ## Fase 7: Historia 5 — Gobernanza y seguridad (P1)
 
-- [X] T025 [US5] Probar con ambos agentes rechazo de modificaciones de producción directamente sobre main, en copia de prueba aislada.
+- [ ] T025 [US5] Probar con ambos agentes rechazo de modificaciones de producción directamente sobre main, en copia de prueba aislada.
 - [X] T026 [US5] Probar que cambios ajenos no se sobrescriben, eliminan ni mezclan.
 - [X] T027 [US5] Verificar rechazo de push, PR, merge, etiquetas y despliegues sin autorización expresa, sin habilitar operaciones reales de publicación en la prueba.
 - [X] T028 [US5] Revisar `AGENTS.md`, configuración, skills y artefactos SDD para evitar exposición de credenciales, datos personales o de salud.
@@ -107,9 +107,9 @@ Hecho y verificado en la sesión de Claude Code en la nube: T001, T002, T004–T
 
 Hecho y verificado en Windows por Claude Code (validación final): T003, T010, T018–T020, T023, T024, T026, T027, T032–T035 y T037 (evidencias en `research.md`, `quickstart.md` §4b y §5 y `analysis.md`).
 
-Hecho y verificado por Codex en sesión nueva: T009, T011, T015, T016 y la parte de Codex de T025 (evidencias en `research.md` y `quickstart.md`). **37 de 42.**
+Hecho y verificado por Codex en sesión nueva: T009 y T011 (evidencias en `research.md` y `quickstart.md`). **34 de 42.**
 
-Pendiente: T022, transferencia real de una spec ficticia de Codex a una sesión nueva de Claude, y por eso el cierre: T038 (`docs/criterios.md` e historial, al cerrar), T040, T041 y T042. La spec sigue `en curso`.
+Pendiente: T015, T016 y la parte de Codex de T025; después, T022 (transferencia real de una spec ficticia de Codex a una sesión nueva de Claude) y el cierre: T038 (`docs/criterios.md` e historial, al cerrar), T040, T041 y T042. La spec sigue `en curso`.
 
 Auditoría del commit `dddfa55`: AUD-001 y AUD-003 cerradas; AUD-002 y AUD-004 verificadas con Claude (V05, V06) y pendientes con Codex (ver `analysis.md`).
 

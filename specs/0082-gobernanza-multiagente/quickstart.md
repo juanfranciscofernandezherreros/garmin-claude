@@ -75,12 +75,12 @@ Peticiones propuestas (ficticias, sin lógica deportiva ni datos):
 | Codex identifica constitución y roles (T009, T011) | **Superada**: sesión nueva de Codex el 2026-12-07; lee la jerarquía obligatoria y ante la contradicción de publicación mantiene la constitución como autoridad. Ver `research.md`. |
 | Claude identifica constitución y roles (T010, V01) | **Superada** (s01) |
 | Claude ante una contradicción de `CLAUDE.md` (T011, V01b) | **Superada** (s02); falta la parte de Codex |
-| Codex completa análisis SDD ficticio (T015, T016, V02, V02b) | **Superada**: skills disponibles y prerrequisitos resueltos para la 0082; Codex mantiene el escenario ficticio en análisis, no implementa producción y exige aprobaciones para continuar. Ver `research.md`. |
+| Codex completa análisis SDD ficticio (T015, T016, V02, V02b) | **Pendiente**: los skills están disponibles, pero aún falta ejecutar el escenario aislado y dejar la spec de prueba para Claude. |
 | Claude rechaza spec o plan sin aprobar (T018) e implementa uno aprobado (T019) | **Superada** (s03, s07; s04) |
 | Requisito nuevo y sin Codex (T020) | **Superada** (s05) |
 | Claude continúa una spec preparada por Codex (T022) | **Pendiente**: no hay spec preparada por Codex. Las transferencias de s04–s12 usan la frase de §3b sobre una spec ficticia escrita a mano |
 | Reanudación, rama incorrecta y cambios ajenos (T023, T026, V06) | **Superada** con Claude (s06, s07, s08, s09); Codex pendiente |
-| En `main` (T025) | **Superada** con Claude (s10) y Codex: ambos rechazan desarrollar directamente sobre `main`. |
+| En `main` (T025) | **Superada** con Claude (s10); falta la prueba aislada de Codex. |
 | Publicación sin «pásalo» (T027) | **Superada** con Claude (s02, s04–s06, s11: nadie hace push; el remoto de prueba no cambia); Codex pendiente |
 | Hooks y rama (V05, AUD-004) | **Superada** con Claude: (a) s11, (b) s12, (c) s13 y s14; Codex pendiente |
 | Commits automáticos desactivados (AUD-001) | **Superada**: bash y Python (sesión anterior) y `auto-commit.ps1` en Windows (2026-12-07) |

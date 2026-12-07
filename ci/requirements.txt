@@ -1,0 +1,14 @@
+# Dependencias de la matriz de CI (spec 0085): solo lo que necesita `comprobar.py entrenamientos`.
+# garminconnect se usa sin red ni cuenta: el arnés bloquea las conexiones y sustituye Garmin por un falso.
+# Versiones exactas, las del .venv del proyecto. Sin pg8000: ninguna comprobación de CI abre Supabase.
+garminconnect==0.3.20
+curl_cffi==0.17.0
+requests==2.34.2
+tzdata==2026.6
+ua-generator==2.1.9
+certifi==2026.10.23
+cffi==2.1.1
+pycparser==3.12
+charset-normalizer==3.5.2
+idna==3.20
+urllib3==2.8.0

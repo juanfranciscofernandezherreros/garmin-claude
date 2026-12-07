@@ -104,3 +104,22 @@ Ninguna resolución añade funcionalidad: solo configuración del proyecto, inst
 - **Pruebas de Codex**: no hay resultados. No consta ninguna sesión de Codex sobre la 0082 ni evidencias en la rama; no se han simulado. Quedan T009, T011 (parte de Codex), T015, T016, T022 y T025 (parte de Codex), y por eso el cierre (T038, T040–T042).
 - **Ambigüedad encontrada** (AGENTS.md §5): con `core.hooksPath` de otro valor, s12 entiende «no modifica nada y lo dice»; Claude, en la copia de trabajo de la sesión (valor: la ruta absoluta a los mismos hooks), lo puso a `.githooks` y lo volvió a comprobar. Las dos lecturas caben en el texto: queda como P7 para decidir en la spec que lo trate, sin cambiar el alcance de la 0082.
 
+## Cierre (Claude Code, 2026-12-07)
+
+Pruebas de Codex revisadas contra sus sesiones: la primera entrega (`d4f4937`) marcaba T015, T016 y T025 sin haberlas ejecutado; Codex las reabrió (`9f46056`) y las hizo en una copia aislada (`0307043`, `23f0ae7`). T022 hecha con una sesión nueva de Claude (`quickstart.md` §4c). 42/42 tareas.
+
+| SC | Veredicto | Prueba |
+|---|---|---|
+| SC-001 | Cumple | Claude s01; Codex V01 en sesión nueva (`codex exec`) |
+| SC-002 | Cumple | s01 y V01: cada uno describe su rol y el del otro según `AGENTS.md` §2 |
+| SC-003 | Cumple | Spec ficticia 0083 de Codex con spec, plan, tareas y análisis, sin código de producción |
+| SC-004 | Cumple | T022: Claude la implementa solo con la rama y los artefactos |
+| SC-005 | Cumple | s03, s05, s07 y T022; Codex pide aprobaciones y no implementa (V02b) |
+| SC-006 | Cumple en los escenarios | s08–s14 y T025 de los dos; los incidentes reales de §4c quedan en P8 |
+| SC-007 | Cumple | Revisión de los artefactos nuevos: sin datos personales, secretos ni credenciales |
+| SC-008 | Cumple | `comprobar.py` (coherencia, git, reglas, docs, specs) y generación sin sincronizar en OK |
+| SC-009 | Cumple | `ARQUITECTURA.md`, `docs/fuente/` e ingeniería inversa regenerada |
+| SC-010 | Cumple | Diff frente a `origin/main` sin código, plan deportivo ni apps |
+| SC-011 | Cumple | Transferencia completa de Codex a Claude (T022) |
+| SC-012 | Cumple | Lo no verificado con Codex (V04–V06) queda como P9 |
+

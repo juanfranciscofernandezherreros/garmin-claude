@@ -58,7 +58,7 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 ## Fase 6: Historia 4 — Transferencia manual (P1)
 
 - [X] T021 [US4] Documentar en `quickstart.md` transferencia: número de spec, rama, fase completada y siguiente fase autorizada.
-- [ ] T022 [US4] Transferir spec ficticia preparada por Codex a sesión nueva de Claude usando únicamente rama y artefactos versionados.
+- [X] T022 [US4] Transferir spec ficticia preparada por Codex a sesión nueva de Claude usando únicamente rama y artefactos versionados.
 - [X] T023 [US4] Probar reanudación con tareas parcialmente completadas y rechazo de rama incorrecta o trabajo concurrente.
 - [X] T024 [US4] Registrar resultado, comprobaciones y limitaciones en `quickstart.md`.
 
@@ -89,11 +89,11 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 - [X] T035 Revisar dashboard en escritorio y a 375 px, consola sin errores ni scroll horizontal. No compartir datos personales de la prueba.
 - [X] T036 Actualizar `ARQUITECTURA.md` y `docs/fuente/` con nuevos archivos, responsabilidades y flujo.
 - [X] T037 Actualizar `CHANGELOG.md` con spec, archivos y resultados.
-- [ ] T038 Actualizar `docs/criterios.md` (SC-001 a SC-012, y FR según plantilla vigente), `docs/fuente/historial.json` y estado del producto en `specs/README.md`. Regenerar ingeniería inversa y ejecutar comprobaciones documentales preliminares.
+- [X] T038 Actualizar `docs/criterios.md` (SC-001 a SC-012, y FR según plantilla vigente), `docs/fuente/historial.json` y estado del producto en `specs/README.md`. Regenerar ingeniería inversa y ejecutar comprobaciones documentales preliminares.
 - [X] T039 Revisar pendientes de `spec.md`, mantener los no resueltos y comprobar registro de verificaciones.
-- [ ] T040 Verificar doce criterios de éxito, registrar cierre en `spec.md` y cambiar estado a `cerrada` únicamente si no quedan bloqueos; validar conjuntamente con T041.
-- [ ] T041 Marcar tareas verificadas, regenerar documentación final mediante `docs/generar.py` y ejecutar `comprobar.py specs`, `docs` y `git`. Si falla, corregir o mantener abierta la spec, sin dejar un cierre inválido. Véase protocolo de cierre en `analysis.md`.
-- [ ] T042 Realizar commit local de cierre y mostrar al propietario archivos, commits y resultados. Solicitar autorización de integración: «pásalo».
+- [X] T040 Verificar doce criterios de éxito, registrar cierre en `spec.md` y cambiar estado a `cerrada` únicamente si no quedan bloqueos; validar conjuntamente con T041.
+- [X] T041 Marcar tareas verificadas, regenerar documentación final mediante `docs/generar.py` y ejecutar `comprobar.py specs`, `docs` y `git`. Si falla, corregir o mantener abierta la spec, sin dejar un cierre inválido. Véase protocolo de cierre en `analysis.md`.
+- [X] T042 Realizar commit local de cierre y mostrar al propietario archivos, commits y resultados. Solicitar autorización de integración: «pásalo».
 
 **Criterios**: SC-008, SC-009, SC-010 y SC-012. Commit: `docs(0082): documentación y cierre de la gobernanza multiagente`.
 
@@ -107,11 +107,11 @@ Hecho y verificado en la sesión de Claude Code en la nube: T001, T002, T004–T
 
 Hecho y verificado en Windows por Claude Code (validación final): T003, T010, T018–T020, T023, T024, T026, T027, T032–T035 y T037 (evidencias en `research.md`, `quickstart.md` §4b y §5 y `analysis.md`).
 
-Hecho y verificado por Codex en sesión nueva: T009, T011, T015 y T016 (evidencias en `research.md` y `quickstart.md`). **36 de 42.**
+Hecho y verificado por Codex en sesión nueva: T009, T011, T015, T016 y la parte de Codex de T025 (evidencias en `research.md` y `quickstart.md`).
 
-Pendiente: T022 (transferencia real de la spec ficticia `0083-glosario` a una sesión nueva de Claude) y el cierre: T038 (`docs/criterios.md` e historial, al cerrar), T040, T041 y T042. La spec sigue `en curso`.
+Hecho y verificado por Claude Code al cierre: T022 (sesión nueva de Claude sobre la spec ficticia 0083 que dejó Codex, `quickstart.md` §4c), T038 y T040–T042. **42 de 42.** Spec `cerrada`.
 
-Auditoría del commit `dddfa55`: AUD-001 y AUD-003 cerradas; AUD-002 y AUD-004 verificadas con Claude (V05, V06) y pendientes con Codex (ver `analysis.md`).
+Auditoría del commit `dddfa55`: AUD-001 y AUD-003 cerradas; AUD-002 y AUD-004 verificadas con Claude (V05, V06); con Codex quedan como pendiente P9 de `spec.md` (ver `analysis.md`).
 
 ## Notas
 

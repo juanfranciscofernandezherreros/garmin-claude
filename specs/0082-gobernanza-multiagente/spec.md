@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Entrada**: Integrar Codex como analista y Claude Code como implementador, utilizando ambos Spec-Driven Development y las reglas existentes del proyecto.
 
@@ -190,6 +190,8 @@ Orquestación automática entre agentes; auditoría independiente automática; c
 | P5 | Crear observabilidad y evaluaciones de agentes | pendiente |
 | P6 | Evaluar la incorporación de un servidor MCP compartido | pendiente |
 | P7 | Las copias de trabajo que crea la app de escritorio traen `core.hooksPath` con la ruta absoluta de la carpeta principal, que `comprobar.py git` rechaza, y `AGENTS.md` §5 admite dos lecturas con un valor distinto de `.githooks` (activarlo o pararse). Decidir si se normaliza o se acepta esa ruta y aclarar el texto | pendiente |
+| P8 | Aislar de verdad las pruebas entre agentes: durante la 0082, Codex tocó la copia de trabajo de Claude (`reset --hard`, `worktree remove`) y el commit de una spec de prueba llegó a la rama real en GitHub (ver `quickstart.md` §4c). Valorar controles o instrucciones más estrictas | pendiente |
+| P9 | Probar con Codex los casos negativos V04 (cambios ajenos, publicación), V05 (hooks y rama) y V06 (reanudación); con Claude están superados | pendiente |
 
 ## 13. Registro de cambios de la spec
 
@@ -202,4 +204,6 @@ Orquestación automática entre agentes; auditoría independiente automática; c
 | 2026-12-07 | Auditoría independiente (ChatGPT) del commit `dddfa55`: AUD-001 a AUD-004 (ver `analysis.md`). El propietario autoriza desactivar los commits automáticos de Spec Kit (AUD-001, cambia el plan); AUD-002 a AUD-004 se resuelven dentro del alcance. |
 | 2026-12-07 | Validación final (Claude Code, Windows): T003, AUD-001 con `auto-commit.ps1`, 14 escenarios de Claude en copias aisladas con agentes sin contexto (`quickstart.md` §4b) y comprobaciones T033–T035 en OK. No hay resultados de Codex: T009, T011, T015, T016, T022 y T025 siguen pendientes y la spec, `en curso` (32/42). Nuevo pendiente P7. |
 
-**Nota de materialización**: aprobaciones registradas a partir de las manifestaciones explícitas del propietario en la conversación; no equivalen a autorización de publicación. Número y rama pendientes de confirmar localmente. Sin implementación ni pruebas ejecutadas.
+- 2026-12-07 — cerrada. 42/42 tareas y 12/12 criterios (`analysis.md`, «Cierre»). Pendientes P1–P9 siguen abiertos.
+
+**Nota de materialización**: aprobaciones registradas a partir de las manifestaciones explícitas del propietario en la conversación; no equivalen a autorización de publicación.

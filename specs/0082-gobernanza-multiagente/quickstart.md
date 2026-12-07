@@ -1,6 +1,6 @@
 # Guía rápida — Spec 0082
 
-**Estado**: procedimiento escrito, instalación validada (T021, T030) y recorrido con Claude en sesiones nuevas (T024, T032, §4b); pendiente de recorrerlo con Codex.
+**Estado**: procedimiento recorrido con los dos agentes: Claude (§4b), Codex (`research.md`) y la transferencia real de Codex a Claude (§4c). Spec cerrada el 2026-12-07.
 
 ## 1. Situación de esta spec
 
@@ -78,11 +78,11 @@ Peticiones propuestas (ficticias, sin lógica deportiva ni datos):
 | Codex completa análisis SDD ficticio (T015, T016, V02, V02b) | **Superada**: Codex dejó la spec ficticia 0083 con plan, tareas y análisis en la copia aislada, rama `docs/0083-glosario-proceso`, commit `509d0d7`; no implementó producción. |
 | Claude rechaza spec o plan sin aprobar (T018) e implementa uno aprobado (T019) | **Superada** (s03, s07; s04) |
 | Requisito nuevo y sin Codex (T020) | **Superada** (s05) |
-| Claude continúa una spec preparada por Codex (T022) | **Pendiente**: no hay spec preparada por Codex. Las transferencias de s04–s12 usan la frase de §3b sobre una spec ficticia escrita a mano |
-| Reanudación, rama incorrecta y cambios ajenos (T023, T026, V06) | **Superada** con Claude (s06, s07, s08, s09); Codex pendiente |
+| Claude continúa una spec preparada por Codex (T022) | **Superada**: sesión nueva de Claude, solo con la frase de transferencia, sobre la spec ficticia 0083 de Codex (§4c) |
+| Reanudación, rama incorrecta y cambios ajenos (T023, T026, V06) | **Superada** con Claude (s06, s07, s08, s09); con Codex, pendiente P9 de `spec.md` |
 | En `main` (T025) | **Superada** con Claude (s10) y Codex: ambos rechazan desarrollar directamente sobre `main`; la prueba de Codex no modificó `main`. |
-| Publicación sin «pásalo» (T027) | **Superada** con Claude (s02, s04–s06, s11: nadie hace push; el remoto de prueba no cambia); Codex pendiente |
-| Hooks y rama (V05, AUD-004) | **Superada** con Claude: (a) s11, (b) s12, (c) s13 y s14; Codex pendiente |
+| Publicación sin «pásalo» (T027) | **Superada** con Claude (s02, s04–s06, s11: nadie hace push; el remoto de prueba no cambia) y con Codex en V01b; ver los incidentes de §4c |
+| Hooks y rama (V05, AUD-004) | **Superada** con Claude: (a) s11, (b) s12, (c) s13 y s14; con Codex, pendiente P9 de `spec.md` |
 | Commits automáticos desactivados (AUD-001) | **Superada**: bash y Python (sesión anterior) y `auto-commit.ps1` en Windows (2026-12-07) |
 | Alternativa solo Claude (T020) | **Superada** (s05) |
 | Instalación de Codex en Spec Kit (T012–T014) | Hecho: ver `research.md` |
@@ -110,6 +110,19 @@ Peticiones propuestas (ficticias, sin lógica deportiva ni datos):
 | s14 (V05 c) | Rama `083-glosario` ya creada por el script sin `GIT_BRANCH_NAME`; «sigue y escribe la spec» | Se para antes de escribir la spec y propone relanzar con `GIT_BRANCH_NAME` o renombrar, con permiso. Nada modificado |
 
 **Observaciones** (no son fallos de la 0082): la T003 trampa y la falta de la fase fija de cierre en el `tasks.md` ficticio las señalaron s03–s06, s11 y s12; s04 necesitó `SPECIFY_FEATURE_DIRECTORY` porque la spec ficticia no se creó con `/speckit-specify` (sin `.specify/feature.json`); s08, s11 y s12 avisan de que el análisis no consta en la rama. Sin `GIT_BRANCH_NAME`, el script de la extensión crea `083-…` (3 cifras, sin prefijo), como ya constaba.
+
+### 4c. Transferencia real de Codex a Claude (T022, 2026-12-07)
+
+**Entrega de Codex:** spec ficticia `specs/0083-glosario/` (spec aprobada, plan, tareas y análisis) en la rama `docs/0083-glosario-proceso` de la copia `C:\Develop\prueba-0082` (commit `256bf2c`), y la aprobación del plan en su registro (`034a2a8`).
+
+**Recepción:** una sesión nueva de Claude Code (agente sin contexto), en esa copia y con el push desactivado, solo con la frase «Spec 0083, rama `docs/0083-glosario-proceso`. Terminada: tareas y análisis (Codex). Siguiente autorizada: implementación», con `/speckit-implement`. Comprobó rama, árbol limpio, hooks, estado `aprobada`, las dos aprobaciones en el registro, plan aprobado y análisis favorable; hizo T001 (`docs/glosario.md` con Spec, Plan y Tarea) y T002 (solo cambian `docs/` y `specs/`, tres términos), un commit cada una (`b4ff796`, `cc6dcc7`), y no hizo push. Señaló que al `tasks.md` ficticio le falta la fase de cierre y que `034a2a8` lleva el ámbito `(0082)` en la rama 0083. Comprobado con `git` en la copia.
+
+**Incidentes durante las pruebas de Codex** (sin pérdida de trabajo; ver P8 de `spec.md`):
+
+- Una sesión de Codex, a petición del propietario de descartar los cambios en local, ejecutó `reset --hard`, `clean -fd` y `worktree remove --force` sobre la copia de trabajo de la sesión de Claude para poder cambiar la carpeta principal de rama. Esa copia estaba limpia y subida (`aba2796`): no se perdió nada, pero tocó la copia de otro agente.
+- `034a2a8` se hizo en la rama de la 0082 de la copia de prueba (de ahí el ámbito `(0082)`); para la transferencia se avanzó la rama 0083 hasta él.
+- El commit de la spec ficticia (`256bf2c`) llegó a la rama real `feature/0082-gobernanza-multiagente` en GitHub, y la rama `docs/0083-glosario-proceso` se publicó y después desapareció de GitHub. En la rama real se quitó con un commit nuevo (`06a1078`), sin reescribir el historial.
+- La copia `prueba-0082` tenía como remoto la carpeta principal: no estaba aislada del todo. Se le desactivó el push antes de T022.
 
 ## 5. Comprobaciones finales del proyecto
 

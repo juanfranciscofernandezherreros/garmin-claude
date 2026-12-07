@@ -80,7 +80,8 @@ input{flex:1;min-width:160px}
 .kp div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}.kp b{display:block;font-size:var(--t3)}.kp span{font-size:var(--t1);color:var(--mut)}
 table{width:100%;border-collapse:collapse;font-size:var(--t2)}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
 th{color:var(--mut);font-weight:var(--w-m);font-size:var(--t1)}td:first-child,th:first-child{text-align:left}
-.tw{overflow:auto;max-height:340px}
+.tw{overflow-x:auto}/* sin scroll vertical interior (spec 0087, FR-017): las tablas largas se pliegan con «Ver las N filas» */
+table.larga:not(.todas) tbody tr:nth-child(n+8){display:none}.vermas{margin-top:10px}
 .zb{display:flex;height:26px;border-radius:7px;overflow:hidden;gap:2px}.zb i{display:block;min-width:2px}
 .zl{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:var(--t1);color:var(--mut)}
 .pb{display:inline-block;height:8px;border-radius:4px;background:var(--ac);vertical-align:middle;margin-left:6px}
@@ -386,7 +387,7 @@ function dailyHist(){if(!(PL.stats||[]).length)return '';
 function dailyTable(el){
  const S=(PL.stats||[]).slice(-30).reverse(),nf=v=>v.toLocaleString('es-ES'),A={};
  D.forEach(r=>{const k=dayKey(r.startTimeLocal);(A[k]=A[k]||[]).push(ti(r.type)[1])});
- el.innerHTML=`<div class="tw" style="max-height:420px"><table><thead><tr><th>Fecha</th><th>Pasos</th><th>Objetivo</th><th style="text-align:left;min-width:90px">%</th><th>Kcal totales</th><th>Activas</th><th>Reposo</th><th style="text-align:left">Actividad</th></tr></thead><tbody>${S.map(r=>{const p=Math.round(r.pasos/r.objetivo*100),ok=r.pasos>=r.objetivo;
+ el.innerHTML=`<div class="tw"><table><thead><tr><th>Fecha</th><th>Pasos</th><th>Objetivo</th><th style="text-align:left;min-width:90px">%</th><th>Kcal totales</th><th>Activas</th><th>Reposo</th><th style="text-align:left">Actividad</th></tr></thead><tbody>${S.map(r=>{const p=Math.round(r.pasos/r.objetivo*100),ok=r.pasos>=r.objetivo;
   return `<tr><td>${new Date(r.fecha+'T00:00').toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'})}</td><td><b>${nf(r.pasos)}</b></td><td>${nf(r.objetivo)}</td><td style="text-align:left"><span style="display:inline-block;width:50px;height:6px;border-radius:3px;background:var(--bd);vertical-align:middle;margin-right:6px"><i style="display:block;height:6px;border-radius:3px;width:${Math.min(100,p)}%;background:${ok?'var(--ok)':'var(--neutral)'}"></i></span>${p}%</td><td><b>${nf(r.kcal)}</b></td><td>${nf(r.kcal_activas)}</td><td>${nf(r.kcal-r.kcal_activas)}</td><td style="text-align:left">${(A[r.fecha]||[]).join(' ')}</td></tr>`}).join('')}</tbody></table></div>`}
 function dailyChart(){const el=$('#dg');if(!el)return;
  document.querySelectorAll('#dm button').forEach(b=>b.onclick=()=>{st.dm=+b.dataset.m;document.querySelectorAll('#dm button').forEach(x=>x.classList.toggle('on',x===b));dailyChart()});
@@ -952,8 +953,15 @@ function conIconos(raiz){const w=document.createTreeWalker(raiz,NodeFilter.SHOW_
  L.forEach(n=>{const f=document.createDocumentFragment(),t=n.nodeValue,M=[...t.matchAll(new RegExp(EMOJI_RE.source,'gu'))];let u=0;if(!M.length)return;
   for(const m of M){if(m.index>u)f.append(t.slice(u,m.index));const tp=document.createElement('template');tp.innerHTML=icono(EMOJI_ICONO[m[1]]);f.append(tp.content);u=m.index+m[0].length}
   if(u<t.length)f.append(t.slice(u));n.replaceWith(f)})}
-new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1)conIconos(x);else if(x.nodeType===3&&x.parentElement)conIconos(x.parentElement)}))).observe(document.body,{childList:true,subtree:true});
-conIconos(document.body);
+// Spec 0087 (FR-017): tablas sin scroll interior. Cada celda lleva el nombre de su columna, para que en el móvil
+// la fila se lea como tarjeta (ui/mobile.css); con más de 8 filas se ven 7 y un botón «Ver las N filas»
+function tablas(raiz){(raiz.matches('table')?[raiz]:[...raiz.querySelectorAll('table')]).forEach(tb=>{if(tb.dataset.tm)return;tb.dataset.tm=1;
+ const H=[...tb.querySelectorAll('thead th')].map(x=>x.textContent.trim());if(!H.length)return;tb.classList.add('tm');
+ const F=tb.querySelectorAll('tbody tr');F.forEach(tr=>[...tr.children].forEach((td,i)=>{if(H[i])td.dataset.l=H[i]}));
+ if(F.length>8){tb.classList.add('larga');const b=document.createElement('button'),n=F.length;b.type='button';b.className='btn sec vermas';b.textContent=`Ver las ${n} filas`;
+  b.onclick=()=>{b.textContent=tb.classList.toggle('todas')?'Ver menos':`Ver las ${n} filas`};(tb.closest('.tw')||tb).after(b)}})}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1){conIconos(x);tablas(x)}else if(x.nodeType===3&&x.parentElement)conIconos(x.parentElement)}))).observe(document.body,{childList:true,subtree:true});
+conIconos(document.body);tablas(document.body);
 renderChips();setTab();
 // Servido por notas_local.py (spec 0049): enlace para volver a leer Supabase
 if(location.protocol.startsWith('http'))$('#recarga').hidden=false;

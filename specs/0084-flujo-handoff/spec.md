@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: mejorar y optimizar el flujo de trabajo cuando Codex y Claude colaboran sobre una misma rama.
 
@@ -106,3 +106,4 @@ Como propietario, quiero conocer la fase exacta de cada cambio y sus comprobacio
 - 2026-12-07 — creada como borrador a partir de la revisión del flujo de la spec 0082.
 - 2026-12-07 — el propietario aprueba la spec y autoriza preparar el plan.
 - 2026-12-07 — el propietario aprueba el plan y autoriza generar las tareas.
+- 2026-12-07 — Claude Code recibe el handoff de Codex (ded7a6e, transferencia en OK). Al contrastar T001–T010, T006 no validaba el estado ni las aprobaciones de la spec: corregida en `comprobar.py` (1964378). Con autorización del propietario, la rama pasa de la carpeta principal a la copia de trabajo de Claude Code y `handoff.md` cambia su copia oficial.

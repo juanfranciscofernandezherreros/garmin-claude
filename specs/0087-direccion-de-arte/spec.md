@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: lo que pidió el usuario: "Actúa como un director de arte exigente y haz un análisis exhaustivo del diseño del dashboard para mejorarlo, y prepara una spec con las mejoras propuestas. No implementes nada: solo el análisis y la spec, para que el usuario la apruebe."
 
@@ -260,4 +260,5 @@ Los detalles menores (H-M1 a H-M9) quedan resueltos: la cabecera no salta, las r
 
 ## Registro de cambios de la spec
 
-- 2026-12-07 — creada como borrador tras revisar las 10 pestañas en escritorio y a 375 px, en claro y oscuro, y el código de la interfaz. Pendiente de la aprobación del usuario.
+- 2026-12-07 — creada como borrador tras revisar las 10 pestañas en escritorio y a 375 px, en claro y oscuro, y el código de la interfaz.
+- 2026-12-07 — el usuario aprueba la spec, con las decisiones por defecto de «Supuestos» (fuentes del sistema, barra inferior con Hoy, Agenda, Plan y Resumen, entrega por fases y app nativa como pendiente aparte).

@@ -121,7 +121,7 @@ Peticiones propuestas (ficticias, sin lógica deportiva ni datos):
 
 - Una sesión de Codex, a petición del propietario de descartar los cambios en local, ejecutó `reset --hard`, `clean -fd` y `worktree remove --force` sobre la copia de trabajo de la sesión de Claude para poder cambiar la carpeta principal de rama. Esa copia estaba limpia y subida (`aba2796`): no se perdió nada, pero tocó la copia de otro agente.
 - `034a2a8` se hizo en la rama de la 0082 de la copia de prueba (de ahí el ámbito `(0082)`); para la transferencia se avanzó la rama 0083 hasta él.
-- El commit de la spec ficticia (`256bf2c`) llegó a la rama real `feature/0082-gobernanza-multiagente` en GitHub, y la rama `docs/0083-glosario-proceso` se publicó y después desapareció de GitHub. En la rama real se quitó con un commit nuevo (`06a1078`), sin reescribir el historial.
+- El commit de la spec ficticia (`256bf2c`) llegó a la rama real `feature/0082-gobernanza-multiagente` en GitHub, y la rama `docs/0083-glosario-proceso` se publicó y después desapareció de GitHub. Con autorización expresa del propietario, la rama real se rehízo sin ese commit (y sin el que lo había quitado) y se subió con `--force-with-lease`; `comprobar.py git` lo rechazaba por llevar el ámbito `(0083)`.
 - La copia `prueba-0082` tenía como remoto la carpeta principal: no estaba aislada del todo. Se le desactivó el push antes de T022.
 
 ## 5. Comprobaciones finales del proyecto

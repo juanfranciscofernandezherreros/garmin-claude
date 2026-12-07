@@ -139,6 +139,8 @@ Cada cambio se clasifica como menor, funcional o crítico según su impacto. Los
 | P1 | Orquestación automática de agentes y modelos | Objetivo estratégico 0086 | baja | pendiente |
 | P2 | Selección automática de modelos según riesgo | Preparación para futura orquestación | baja | pendiente |
 | P3 | Modificación del ruleset de `main` para exigir el check de auditoría | Protección de main | media | pendiente |
+| P4 | Auditoría real de Codex en una sesión nueva sobre una copia con un defecto deliberado (SC-001) | T011 | alta | pendiente |
+| P5 | `docs/criterios.md` usa en la 0084 un veredicto fuera de la lista («Cumple en parte») | Cierre de la 0086 | baja | pendiente |
 
 ## Registro de cambios de la spec
 

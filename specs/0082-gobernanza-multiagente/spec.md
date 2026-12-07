@@ -193,7 +193,7 @@ Orquestación automática entre agentes; auditoría independiente automática; c
 | P8 | Aislar de verdad las pruebas entre agentes: durante la 0082, Codex tocó la copia de trabajo de Claude (`reset --hard`, `worktree remove`) y el commit de una spec de prueba llegó a la rama real en GitHub (ver `quickstart.md` §4c). Valorar controles o instrucciones más estrictas | pendiente |
 | P9 | Probar con Codex los casos negativos V04 (cambios ajenos, publicación), V05 (hooks y rama) y V06 (reanudación); con Claude están superados | pendiente |
 
-## 13. Registro de cambios de la spec
+## Registro de cambios de la spec
 
 | Fecha | Cambio |
 |---|---|

@@ -2,9 +2,9 @@
 
 - **Spec**: 0088-base-datos-local
 - **Commit auditado**: e644a17620c3fa188cdc84560145319a73e651da
-- **Commit anterior**: c1538d8e498d8e4f2e11305c586bbc7de01909a9 (commit de implementación declarado por el handoff)
+- **Commit anterior**: ninguno
 - **Auditor**: Codex
-- **Estado**: bloqueada
+- **Estado**: preparada
 - **Riesgo**: crítico
 - **Justificación del riesgo**: cambia el destino de lectura y escritura de datos de Garmin y del plan, incluyendo la sincronización.
 - **Nivel de auditoría**: independiente

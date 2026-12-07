@@ -14,11 +14,11 @@ Cada cambio del proyecto es una carpeta en `specs/NNNN-nombre-corto/`, con **4 c
 
 | Spec | Estado |
 |---|---|
-| 0037-base-datos-supabase | borrador |
 | 0059-app-del-reloj-connectiq | en curso |
-| 0086-auditoria-independiente | en curso |
 
 La spec 0088 (PostgreSQL local seleccionable por entorno) está cerrada e integrada; sus tareas, comprobaciones y auditoría independiente constan en su carpeta.
+
+Las specs 0037 y 0086 están descartadas por decisión del propietario y se conservan solo como histórico.
 
 **Pendientes abiertos:** unos 80, repartidos en las specs 0025–0085 (en `backlog.md` las antiguas y en la tabla de `spec.md` las nuevas). Para verlos:
 

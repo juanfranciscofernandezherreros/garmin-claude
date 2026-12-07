@@ -6,8 +6,8 @@ function agVerdict(k,p,a,h,today,M){
  const runs=a.filter(r=>RUN(r.type)),other=a.filter(r=>!RUN(r.type)),km=runs.reduce((x,r)=>x+r.distance/1000,0);
  const runPlan=p&&['q','e','l','r'].includes(p.t),restPlan=!p||['rest','x'].includes(p.t);
  let v,c;
- if(k>today){v='Próximo';c='#94a3b8'}
- else if(k===today&&!a.length){v='Pendiente';c='#94a3b8'}
+ if(k>today){v='Próximo';c='var(--neutral)'}
+ else if(k===today&&!a.length){v='Pendiente';c='var(--neutral)'}
  else if(runPlan){
   if(runs.length){const q=p.km?km/p.km:1;
    [v,c]=!p.km||(q>=.85&&q<=1.2)?['Cumplido','var(--ok)']:q<.85?[`Más corto (${fN(km,1)} de ${p.km} km)`,'var(--warn)']:[`Más largo (${fN(km,1)} de ${p.km} km)`,'var(--warn)']}
@@ -16,7 +16,7 @@ function agVerdict(k,p,a,h,today,M){
  else if(!p){v=a.length?'Hecho':'Sin plan';c=a.length?'var(--ok)':'var(--neutral)'}
  else if(restPlan){
   if(a.length){v=p.t==='x'?'Actividad libre hecha':'Extra en día de descanso';c=p.t==='x'?'var(--ok)':'var(--warn)'}
-  else{v='Descanso';c='#94a3b8'}}
+  else{v='Descanso';c='var(--neutral)'}}
  else{if(other.length){v='Cumplido';c='var(--ok)'}else if(runs.length){v='Cambiado por carrera';c='var(--warn)'}else{v='No hecho';c='var(--bad)'}}
  if(k>today)return {v,c,txt:''};
  // Intensidad frente a lo que pide la sesión: límites de FC escritos en el plan («< 130», «por debajo de ~150»)

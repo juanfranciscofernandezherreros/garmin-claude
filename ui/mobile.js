@@ -211,6 +211,8 @@
       if (drawerOpen() && typeof window.closeAct === "function") { window.closeAct(); return; }
       var mas = $("#mas");  // menú «Más» de la barra inferior (spec 0087)
       if (mas && !mas.hidden && typeof window.masMenu === "function") { window.masMenu(false); return; }
+      var temas = $("#temas");  // menú del tema (spec 0087, FR-010)
+      if (temas && !temas.hidden && typeof window.temaMenu === "function") { window.temaMenu(false); return; }
       var cur = tabs.querySelector("button.on");
       if (cur && cur.dataset.t !== "hoy") { tabs.querySelector('[data-t="hoy"]').click(); window.scrollTo(0, 0); return; }
       if (navigator.app && navigator.app.exitApp) navigator.app.exitApp();

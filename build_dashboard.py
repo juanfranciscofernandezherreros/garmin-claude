@@ -128,7 +128,14 @@ header.topbar.sc{box-shadow:0 4px 18px rgba(15,23,42,.08)}
 header.topbar .wrap{padding-bottom:0}
 header.topbar .hd{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding:0;min-height:64px}
 header.topbar .brand{margin-right:auto;flex:0 1 auto;padding:10px 0}
-header.topbar #theme{flex:none}
+header.topbar .temasel{flex:none;position:relative}
+#temas{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:180px;display:grid;gap:2px;padding:6px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh-2)}
+#temas[hidden]{display:none}
+#temas button{min-height:44px;display:flex;align-items:center;gap:10px;padding:0 12px;border:0;background:none;color:var(--tx);font:inherit;font-size:var(--t3);text-align:left;border-radius:var(--r-s);cursor:pointer}
+#temas button:hover{background:color-mix(in srgb,var(--tx) 6%,transparent)}
+#temas button[aria-checked="true"]{color:var(--ac);font-weight:var(--w-m);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+#temas button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+#temas svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tabs{display:flex;gap:2px;align-self:stretch;background:none;border:0;border-radius:0;padding:0}
 #tabs button{position:relative;display:flex;align-items:center;padding:0 12px;border-radius:0;background:none;color:var(--mut);font-size:var(--t2);font-weight:var(--w-m);white-space:nowrap;cursor:pointer;transition:color .15s}
 #tabs button::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--ac);transform:scaleX(0);transition:transform .2s}
@@ -246,7 +253,8 @@ nav.barra,#pest{display:none}
  <div class="hd"><div class="brand"><div class="logo">🏃</div><div><h1>Mis entrenamientos</h1><b id="pest" aria-hidden="true"></b><small>Media de Madrid · 4 abr 2027 · actualizado __BUILT__</small></div></div>
   <div class="tabs" id="tabs" role="navigation" aria-label="Secciones"><button data-t="hoy" class="on" aria-current="page">Hoy</button><button data-t="rs">Resumen</button><button data-t="ag">Agenda</button><button data-t="rd">Forma</button><button data-t="ls">Actividad</button><button data-t="pl">Plan</button><button data-t="ar">Artículos</button><button data-t="nu">Nutrición</button><button data-t="no">Notas</button><button data-t="ps">Peso</button></div>
   <button type="button" id="sincro" class="icon-btn" hidden title="Sincronizar con Garmin" aria-label="Sincronizar con Garmin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button>
-  <button class="icon-btn" id="theme" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+  <div class="temasel"><button type="button" class="icon-btn" id="theme" aria-haspopup="true" aria-expanded="false" aria-controls="temas" aria-label="Tema">◐</button>
+   <div id="temas" role="menu" aria-label="Tema" hidden><button type="button" role="menuitemradio" data-v="">Automático</button><button type="button" role="menuitemradio" data-v="light">Claro</button><button type="button" role="menuitemradio" data-v="dark">Oscuro</button></div></div>
   <button id="navtg" type="button" aria-controls="tabs" aria-expanded="false" aria-label="Abrir el menú"><svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="sub"><div class="seg" id="rng"><button data-r="30">30 días</button><button data-r="90">90 días</button><button data-r="0" class="on">Todo</button></div>
  <div class="chips" id="chips"></div></div>
@@ -976,12 +984,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mas').hidden){
  const colocar=()=>{if(mq.matches){if(sub.parentElement===hd)$('#ls').before(sub)}else if(sub.parentElement!==hd)hd.append(sub)};
  colocar();mq.addEventListener?.('change',colocar)})();// al cambiar de pestaña, arriba de golpe (spec 0008)
 document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.range=+b.dataset.r;document.querySelectorAll('#rng button').forEach(x=>x.classList.toggle('on',x===b));st.type='all';renderChips();setTab()});
-/* tema claro / oscuro / automático (preferencia local del navegador) */
+/* tema claro / oscuro / automático (preferencia local del navegador). Spec 0087 (FR-010): un menú con las tres opciones
+   con nombre; el botón anuncia la activa («Tema: claro») y el menú la marca (aria-checked) */
 (()=>{const r=document.documentElement,b=$('#theme'),seq=['','light','dark'],sv=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,
  lab={'':sv('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'),'light':sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),'dark':sv('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>')};// iconos del tema (spec 0030)
  let t='';try{t=localStorage.getItem('theme')||''}catch(e){}
- const ap=()=>{if(t)r.dataset.theme=t;else delete r.dataset.theme;b.innerHTML=lab[t];b.title='Tema: '+(t||'automático')};ap();
- b.onclick=()=>{t=seq[(seq.indexOf(t)+1)%3];try{localStorage.setItem('theme',t)}catch(e){}ap();setTab()}})();
+ const nom={'':'automático',light:'claro',dark:'oscuro'},M=$('#temas'),op=[...M.querySelectorAll('button')];
+ op.forEach(o=>o.insertAdjacentHTML('afterbegin',lab[o.dataset.v]));
+ const ap=()=>{if(t)r.dataset.theme=t;else delete r.dataset.theme;b.innerHTML=lab[t];b.title=b.ariaLabel='Tema: '+nom[t];op.forEach(o=>o.setAttribute('aria-checked',o.dataset.v===t))};ap();
+ const abre=v=>{M.hidden=!v;b.setAttribute('aria-expanded',v);if(v)(op.find(o=>o.dataset.v===t)||op[0]).focus()};
+ window.temaMenu=abre;
+ b.onclick=e=>{e.stopPropagation();abre(M.hidden)};
+ op.forEach(o=>o.onclick=()=>{t=o.dataset.v;try{localStorage.setItem('theme',t)}catch(e){}ap();abre(false);b.focus();setTab()});
+ M.addEventListener('keydown',e=>{const i=op.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();op[(i+(e.key==='ArrowDown'?1:2))%3].focus()}else if(e.key==='Escape'){abre(false);b.focus()}else if(e.key==='Tab')abre(false)});
+ document.addEventListener('click',e=>{if(!M.hidden&&!M.contains(e.target))abre(false)})})();
 // Spec 0087 (FR-013): los emojis de los datos se pintan como iconos SVG; las notas del usuario y los campos de texto no se tocan
 function conIconos(raiz){const w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
   return EMOJI_HAY.test(n.nodeValue)&&!n.parentElement?.closest('textarea,input,select,option,svg,script,style,title,.nt')?1:3}});

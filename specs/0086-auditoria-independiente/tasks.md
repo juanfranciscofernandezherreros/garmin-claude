@@ -9,8 +9,8 @@
 **Objetivo**: fijar el formato y los estados del proceso.
 
 - [X] T001 Revisar `spec.md`, `plan.md`, `research.md`, `data-model.md` y `quickstart.md` y confirmar el alcance de implementación en `specs/0086-auditoria-independiente/`.
-- [ ] T002 [P] Documentar en `AGENTS.md` el rol de Codex como auditor independiente y el modo de solo lectura, manteniendo la separación de responsabilidades.
-- [ ] T003 [P] Definir en `specs/0086-auditoria-independiente/audit.md` la plantilla versionada de informe, sus estados y los tres veredictos.
+- [X] T002 [P] Documentar en `AGENTS.md` el rol de Codex como auditor independiente y el modo de solo lectura, manteniendo la separación de responsabilidades.
+- [X] T003 [P] Definir en `specs/0086-auditoria-independiente/audit.md` la plantilla versionada de informe, sus estados y los tres veredictos.
 
 ---
 

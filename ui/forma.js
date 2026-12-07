@@ -1,7 +1,7 @@
 /* Cálculos de la sección Forma (spec 0034). Fuente única para el dashboard y la app nativa: devuelven datos, no HTML.
    build_dashboard.py lo incrusta antes de ltCard() y ui/exportar_app.js lo ejecuta con Node.
    Necesita PL, D (actividades), RUN() e iso() globales. Sin DOM. */
-const LTS=[['Ritmo','velocidad','#f97316',1],['FC','fc','#ef4444',2],['Potencia','potencia','#8b5cf6',3]];
+const LTS=[['Ritmo','velocidad',PALETA.naranja,1],['FC','fc',PALETA.rojo,2],['Potencia','potencia',PALETA.violeta,3]];
 function ltPts(k){return (PL.lt||[]).filter(r=>r[k]!=null)}
 // El registro más reciente con fecha de hace n días o antes (o el primero)
 const ago=(A,n)=>{const k=iso(new Date(Date.now()-n*864e5));return [...A].reverse().find(r=>r.fecha<=k)||A[0]};

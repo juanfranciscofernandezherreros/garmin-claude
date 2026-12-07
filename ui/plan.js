@@ -6,7 +6,7 @@
 let TX=PL.textos,TS=TX.sesiones,TF=TX.frases;
 // Plantillas (spec 0019): {hueco} se rellena con el valor dado; un hueco sin valor se deja tal cual para que se vea
 const FR=(f,v={})=>f.replace(/\{(\w+)\}/g,(m,k)=>k in v?String(v[k]):m),TPL=(ps,v={})=>ps.map(([a,b])=>[a,FR(b,v)]);
-const COL={end:'#f43f5e',gym:'#a855f7',rest:'#94a3b8',str:'#8b5cf6',hx:'#eab308',q:'#f97316',e:'#14b8a6',l:'#6366f1',r:'#ef4444',px:'#ec4899',bk:'#22c55e',x:'#0ea5e9'};
+const COL={end:PALETA.carmin,gym:PALETA.purpura,rest:PALETA.gris,str:PALETA.violeta,hx:PALETA.amarillo,q:PALETA.naranja,e:PALETA.turquesa,l:PALETA.indigo,r:PALETA.rojo,px:PALETA.rosa,bk:PALETA.verde,x:PALETA.azul};
 const ICO={end:'🫀',gym:'💪',rest:'',str:'🏋️',hx:'🔥',q:'⚡',e:'🏃',l:'🛣️',r:'🏁',px:'🧘',bk:'🚴',x:'🥾'};
 // Huecos que anuncian otro día (spec 0056): se rellenan con la sesión real del calendario, así una frase no puede
 // anunciar algo distinto de lo que toca. {manana}: el día siguiente; {miercoles}, {jueves}, {sabado}: el próximo
@@ -102,7 +102,7 @@ function tarjetaHoy(today,M){const d=new Date(today+'T00:00');d.setDate(d.getDat
  return {fecha:hecho?sig:today,hecho}}
 
 /* ---------- alimentación de cada día ---------- */
-const NUT={hard:['Duro','#f97316',[2400,2500],[300,330]],mid:['Medio','#eab308',[2100,2100],[240,240]],easy:['Suave','#14b8a6',[1800,1900],[180,180]]};
+const NUT={hard:['Duro',PALETA.naranja,[2400,2500],[300,330]],mid:['Medio',PALETA.amarillo,[2100,2100],[240,240]],easy:['Suave',PALETA.turquesa,[1800,1900],[180,180]]};
 // Sin déficit (spec 0063): toda semana con una carrera del plan y los periodos de textos.sin_deficit
 const finSemana=lunes=>{const d=new Date(lunes+'T12:00');d.setDate(d.getDate()+6);return iso(d)};
 const semanaConCarrera=w=>!!w&&PL.races.some(r=>r.fecha>=w.lunes&&r.fecha<=finSemana(w.lunes));
@@ -127,7 +127,7 @@ const macro=k=>(BLOQUES.find(b=>k>=b.desde&&k<=b.hasta)||{nombre:''}).nombre;
 // Cómo se nombra el momento de un día: la fase de su semana y, aparte, el bloque
 const subtituloFase=(k,w)=>[w&&w.fase?'fase '+w.fase:'',macro(k)?'bloque '+macro(k):''].filter(Boolean).join(' · ');
 const wkTag=w=>w.carrera?' · semana de carrera':'';
-const PH={'Puesta a punto':'#0ea5e9','Recuperación':'#14b8a6','Afinado':'#8b5cf6','Base':'#22c55e','Descarga':'#94a3b8','Específica':'#f97316','Específico':'#f97316','Transición':'#eab308','Pico específico':'#ec4899','Competición':'#ef4444','Carrera':'#ef4444'};
+const PH={'Puesta a punto':PALETA.azul,'Recuperación':PALETA.turquesa,'Afinado':PALETA.violeta,'Base':PALETA.verde,'Descarga':PALETA.gris,'Específica':PALETA.naranja,'Específico':PALETA.naranja,'Transición':PALETA.amarillo,'Pico específico':PALETA.rosa,'Competición':PALETA.rojo,'Carrera':PALETA.rojo};
 // Fases del plan para «Para qué es este plan»: [fechas, nombre, qué se hace]
 let FASES_PLAN=BLOQUES.map(b=>[diaMes(b.desde)+' – '+diaMes(b.hasta),b.nombre,b.texto]);
 // Objetivo del plan (HTML con <b>): el mismo texto en el dashboard y en la app nativa

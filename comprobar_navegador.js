@@ -40,7 +40,7 @@ const EN_PAGINA = async (ancho, oscuro, movil, alto) => {
   const quien = (e) => (e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : '') + (e.id ? '#' + e.id : '')).slice(0, 40);
   const visibleEn = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
   const diseno = (raiz) => {
-    const d = {aa: 0, peor: null, peorEn: '', pequenos: 0, menorTam: null, menorEn: '', tamanos: [], tactiles: 0, tactilEn: '', scrollInterior: 0, scrollEn: '', tablasX: 0, graficos: 0, graficoEn: '', emojis: 0, emojiEn: ''};
+    const d = {aa: 0, peor: null, peorEn: '', pequenos: 0, menorTam: null, menorEn: '', tamanos: [], tactiles: 0, tactilEn: '', scrollInterior: 0, scrollEn: '', tablasX: 0, graficos: 0, graficoEn: '', emojis: 0, emojiEn: '', ingles: 0, inglesEn: ''};
     const tam = new Set();
     const zonas = [raiz, document.querySelector('header.topbar'), document.querySelector('nav.barra')].filter(Boolean);
     for (const z of zonas) for (const e of z.querySelectorAll('*')) {
@@ -84,6 +84,9 @@ const EN_PAGINA = async (ancho, oscuro, movil, alto) => {
       if (!pe || pe.closest('script,style,textarea,.nt') || !visibleEn(pe)) continue;
       const m = n.nodeValue.match(/\p{Extended_Pictographic}/gu);
       if (m) { d.emojis += m.length; if (!d.emojiEn) d.emojiEn = `${m[0]} en ${quien(pe)}`; }
+      // Tipos de actividad en inglés (FR-014): las claves de Garmin no deben verse; todo pasa por ti() de ui/tipos.js
+      const en = n.nodeValue.match(/\b(running|treadmill|strength|cycling|walking|hiking|swimming|rowing|breathwork|elliptical|indoor|stair)\b/i);
+      if (en) { d.ingles++; if (!d.inglesEn) d.inglesEn = `«${en[0]}» en ${quien(pe)}`; }
     }
     // Gráficos (spec 0087, FR-004 a FR-007): descripción accesible, leyenda con varias series y eje derecho rotulado
     for (const g of raiz.querySelectorAll('svg')) {
@@ -223,6 +226,7 @@ async function principal() {
       const coma = (v) => String(v).replace('.', ',');
       if (d.aa) errores.push(`${q}: ${d.aa} texto(s) por debajo de WCAG AA (peor ${coma(d.peor)}:1 en ${d.peorEn})`);
       if (d.pequenos) errores.push(`${q}: ${d.pequenos} texto(s) de menos de 12 px (el menor, ${coma(d.menorTam)} px en ${d.menorEn})`);
+      if (d.ingles) errores.push(`${q}: ${d.ingles} texto(s) con tipos de actividad en inglés (${d.inglesEn})`);
       if (d.emojis) errores.push(`${q}: ${d.emojis} emoji(s) usados como icono (${d.emojiEn})`);
       if (d.graficos) errores.push(`${q}: ${d.graficos} gráfico(s) mal rotulados (${d.graficoEn})`);
       if (d.scrollInterior) errores.push(`${q}: ${d.scrollInterior} elemento(s) con scroll vertical interior (${d.scrollEn})`);

@@ -182,6 +182,7 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 .cv{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cv i{width:14px;height:14px;border-radius:50%;flex:none}.cv b{font-size:var(--t4)}
 .cmsg{font-size:var(--t3);line-height:1.6;margin-top:10px}
 .ckp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.ckp div{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.ckp b{display:block;font-size:var(--t4);font-weight:var(--w-b)}.ckp span{color:var(--mut);font-size:var(--t1)}
+.ckp .prota{grid-column:1/-1;border-color:var(--ac)}.ckp .prota b{font-size:var(--t6)}/* métrica protagonista de Resumen (spec 0087, FR-019) */
 .ag{margin-top:10px}.agh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.agh .pl{cursor:pointer}
 .agv{font-size:var(--t1);font-weight:var(--w-m);padding:3px 10px;border-radius:999px;max-width:55%;text-align:right;flex:none}
 .aga{padding:3px 0;cursor:pointer;color:var(--ac)}
@@ -331,7 +332,9 @@ function hero(ver=''){
  const last=D[0];
  // pasos de la misma sesión que enseña la tarjeta Hoy, con steps() como la ficha del día (spec 0052)
  const wk=p&&PL.weeks.find(x=>x.n===p.w),pasos=p?steps(p,wk,dia,M):[];
- const que=pasos.length?`<div class="card h-que" style="border-left:4px solid ${COL[p.t]}"><h2>Qué hacer</h2><div class="sm">${T0.hecho?'Mañana':'Hoy'} · ${p.label}</div><div>${pasosSesion(pasos,COL[p.t])}</div></div>`:'';
+ // Spec 0087 (FR-015): el título de la sesión ya está en la tarjeta principal; aquí solo las indicaciones
+ const pasosQ=pasos.filter(([t,x])=>!(t==='Sesión'&&String(x).trim()===String(p?.label||'').trim()));
+ const que=pasosQ.length?`<div class="card h-que" style="border-left:4px solid ${COL[p.t]}"><h2>Qué hacer</h2><div>${pasosSesion(pasosQ,COL[p.t])}</div></div>`:'';
  // comida de hoy (spec 0053): siempre la de hoy, aunque la tarjeta de la sesión ya enseñe mañana. Datos de ui/nutricion.js
  const C=comidaDeHoy(today,M);
  const com=C?`<div class="card h-com" style="border-left:4px solid ${C.col}"><h2>Qué comer hoy</h2><div class="sm">${C.tipo}</div><div class="kp" style="margin:0">${C.kp.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>`+
@@ -399,14 +402,19 @@ function dailyChart(){const el=$('#dg');if(!el)return;
 function renderRs(){const C=PL.coach;
  if(!C){$('#rs').innerHTML='<div class="card" style="margin-top:16px"><div class="empty">No hay resumen disponible.</div></div>';return}
  const li=(a,emp)=>a.length?`<div class="cl">${a.map(x=>`<div><div class="e">${x[0]}</div><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div>`:`<div class="sm">${emp}</div>`;
+ // Spec 0087 (FR-015): una alerta que está en «A vigilar» no se repite en «Prioridades»; su «qué hacer» va con ella
+ const tW=new Set(C.watch.map(x=>x[1])),qh=Object.fromEntries(C.actions.filter(x=>tW.has(x[1])).map(x=>[x[1],x[2]]));
+ const acciones=C.actions.filter(x=>!tW.has(x[1])),vigilar=C.watch.map(x=>qh[x[1]]?[x[0],x[1],`${x[2]}<br><b>Qué hacer:</b> ${qh[x[1]]}`]:x);
+ // Spec 0087 (FR-019): una métrica protagonista (la predicción de la media, si la hay) y las demás, secundarias
+ const kp=C.kpi.findIndex(k=>/predicci/i.test(k[1])),K=kp>0?[C.kpi[kp],...C.kpi.filter((_,i)=>i!==kp)]:C.kpi;
  $('#rs').innerHTML=`<div class="grid">`+
   `<div class="card c12" style="border-left:4px solid ${C.verdict[0]}"><h2>Tu entrenador · análisis del ${fD(C.date+' 00:00')}</h2><div class="cv"><i style="background:${C.verdict[0]}"></i><b>${C.verdict[1]}</b></div>${(()=>{const F=C.msg_partes||[C.msg],li=x=>`<li>${x}</li>`;// frases del entrenador en lista (spec 0030)
    return `<ul class="cmsg">${F.slice(0,3).map(li).join('')}</ul>`+(F.length>3?`<details class="cmas"><summary>Ver análisis completo</summary><ul class="cmsg">${F.slice(3).map(li).join('')}</ul></details>`:'')})()}</div>`+
-  `<div class="card c12"><h2>Números clave</h2><div class="ckp">${C.kpi.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div></div>`+
-  `<div class="card c7"><h2>Prioridades de esta semana</h2>${li(C.actions,'Sin plan para esta semana.')}</div>`+
+  `<div class="card c12"><h2>Números clave</h2><div class="ckp">${K.map((k,i)=>`<div${i?'':' class="prota"'}><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div></div>`+
+  `<div class="card c7"><h2>Prioridades de esta semana</h2>${li(acciones,'Sin plan para esta semana.')}</div>`+
   `<div class="card c5"><h2>Volumen semanal · real vs plan</h2><div id="cvol"></div><div class="sm" style="margin-top:6px"><span aria-hidden="true" style="color:var(--ac)">■</span> real · <span aria-hidden="true" style="color:${PALETA.gris}">■</span> plan · <span aria-hidden="true" style="color:${PALETA.gris_claro}">■</span> semana en curso (plan)</div></div>`+
   `<div class="card c6 cg2"><h2><span><b>✓</b> Lo que va bien</span></h2>${li(C.good,'Aún no hay suficientes datos.')}</div>`+
-  `<div class="card c6 cw2"><h2><span><b>!</b> A vigilar</span></h2>${li(C.watch,'Nada importante que corregir. ¡Sigue así!')}</div>`+
+  `<div class="card c6 cw2"><h2><span><b>!</b> A vigilar</span></h2>${li(vigilar,'Nada importante que corregir. ¡Sigue así!')}</div>`+
   (C.info.length?`<div class="card c12"><h2>Notas</h2>${li(C.info,'')}</div>`:'')+
   `</div><div class="sm" style="margin-top:12px">Orientación automática a partir de tus datos de Garmin y del plan. No sustituye a un entrenador ni a un médico.</div>`;
  // semana en curso: barra del plan en gris claro hasta que lo hecho la supere (volBarras() en ui/resumen.js, spec 0034)

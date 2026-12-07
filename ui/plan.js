@@ -81,7 +81,7 @@ function dayPlan(){
   // Jueves: funcional de fuerza (rutina A/B si no hay clase). Ligero en semanas de carrera y descarga; nada tras la media
   set(3,[0,3,12,15,19].includes(n)?{t:'rest',label:'Descanso (semana de carrera)'}:[1,4,8,13,20,21].includes(n)?{t:'rest',label:'Descanso (semana de recuperación)'}:[17,18].includes(n)?{t:'gym',label:'Funcional: solo tren superior y core',km:0,v:'L'}:{t:'gym',label:'Funcional de fuerza',km:0,v:n%2?'A':'B',lite:n===16});
   set(4,f?{t:'e',label:'Rodaje suave',km:f}:{t:'px',label:'Pilates',km:0});
-  set(5,rc?{t:'e',label:'Activación: rodaje corto + rectas',km:3}:lg?{t:'l',label:'Tirada larga',km:lg}:bike?{t:'bk',label:'DIF, Pilates o cycling suave',km:0}:{t:'rest',label:'Descanso'});
+  set(5,rc?{t:'e',label:'Activación: rodaje corto + rectas',km:3}:lg?{t:'l',label:'Tirada larga',km:lg}:bike?{t:'bk',label:'DIF, Pilates o spinning suave',km:0}:{t:'rest',label:'Descanso'});
   // Domingo: carrera, descanso total en semanas de más carga, o actividad libre suave
   set(6,rc?{t:'r',label:rc.nombre,km:rkm}:[9,10,11,14,16,17].includes(n)?{t:'rest',label:'Descanso total (semana de carga)'}:{t:'x',label:'Libre: senderismo, bici o descanso',km:0});
  });

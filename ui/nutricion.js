@@ -6,7 +6,7 @@ let META_NUT=PL.textos.objetivo.peso_kg,META_TXT=fR(META_NUT),LIMITE_NUT=Math.ce
 const diaCortoNut=k=>k.slice(8,10)+'/'+k.slice(5,7);
 const periodosNut=()=>(PL.textos.sin_deficit||[]).map(s=>`del ${diaCortoNut(s.desde)} al ${diaCortoNut(s.hasta)}`).join(' y ');
 // Tabla «Calorías por tipo de día»: tipo y cuándo toca
-const CUANDO_NUT=[['hard','Series o umbral, tirada larga y carrera'],['mid','Rodajes, activaciones, funcional, fuerza y cycling'],['easy','Pilates, descanso, días libres y los jueves (salvo series, tirada larga o carrera)']];
+const CUANDO_NUT=[['hard','Series o umbral, tirada larga y carrera'],['mid','Rodajes, activaciones, funcional, fuerza y spinning'],['easy','Pilates, descanso, días libres y los jueves (salvo series, tirada larga o carrera)']];
 let NOTA_GASTO_NUT=`Cálculo: (gasto − lo que comes) ÷ 7700 kcal por kg, desde el primer día con déficit. Sin déficit en semanas de carrera ni en los periodos marcados en el plan. Al llegar a ${META_TXT} kg pasas a comer para mantener. Es una estimación: el peso real dirá si hay que ajustar.`;
 let NOTA_TIPOS_NUT=`Sin déficit: semanas de carrera y ${periodosNut()||'ningún otro periodo'}. Media semanal con déficit: ~2100 kcal frente a un gasto estimado de ~2400.`;
 const SIN_PESO_NUT='Aún no hay pesajes en Garmin.<br>Regístralos en Garmin Connect (o con una báscula conectada) y la gráfica aparecerá tras la sincronización diaria.';

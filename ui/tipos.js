@@ -2,11 +2,15 @@
    build_dashboard.py lo incrusta donde estaba; ui/exportar_app.js lo exporta a datos.json. Sin DOM.
    Spec 0087: todos los nombres en español y con mayúscula inicial; un tipo que Garmin añada y no esté aquí sale como
    «Otra actividad», nunca con la clave en inglés. */
-const T={running:['Carrera','🏃','#f97316'],treadmill_running:['Cinta','🏃','#fb923c'],trail_running:['Trail','🏃','#c2410c'],
- track_running:['Pista','🏃','#ea580c'],strength_training:['Fuerza','🏋️','#8b5cf6'],indoor_cardio:['Cardio en sala','⏱️','#64748b'],
- hiit:['HIIT','⏱️','#475569'],pilates:['Pilates','🧘','#ec4899'],yoga:['Yoga','🧘‍♂️','#14b8a6'],cycling:['Ciclismo','🚴','#22c55e'],
- indoor_cycling:['Spinning','🚴','#16a34a'],paddelball:['Pádel','🎾','#eab308'],walking:['Caminata','🚶','#0ea5e9'],
- hiking:['Senderismo','🥾','#0284c7'],lap_swimming:['Natación','🏊','#06b6d4'],open_water_swimming:['Aguas abiertas','🏊','#0891b2'],
- elliptical:['Elíptica','⏱️','#94a3b8'],stair_climbing:['Escaleras','⏱️','#94a3b8'],rowing:['Remo','🚣','#0d9488'],
- indoor_rowing:['Remo en sala','🚣','#0f766e'],breathwork:['Respiración','🧘','#a78bfa'],other:['Otra actividad','⏱️','#64748b']};
-const ti=t=>T[t]||['Otra actividad','⏱️','#64748b'];
+/* Paleta de categorías (spec 0087, FR-011 y FR-012): el único sitio con los colores de tipos de actividad, días del plan,
+   fases, zonas y series. Va en hexadecimal porque ui/exportar_app.js la pasa a datos.json para la app nativa.
+   Los colores de estado (bien, aviso, mal, neutro) y el acento son tokens CSS de build_dashboard.py, no de aquí. */
+const PALETA={naranja:'#f97316',violeta:'#8b5cf6',purpura:'#a855f7',rosa:'#ec4899',carmin:'#f43f5e',rojo:'#ef4444',amarillo:'#eab308',verde:'#22c55e',turquesa:'#14b8a6',cian:'#06b6d4',azul:'#0ea5e9',indigo:'#6366f1',pizarra:'#64748b',gris:'#94a3b8',gris_claro:'#cbd5e1'};
+const T={running:['Carrera','🏃',PALETA.naranja],treadmill_running:['Cinta','🏃',PALETA.naranja],trail_running:['Trail','🏃',PALETA.naranja],
+ track_running:['Pista','🏃',PALETA.naranja],strength_training:['Fuerza','🏋️',PALETA.violeta],indoor_cardio:['Cardio en sala','⏱️',PALETA.pizarra],
+ hiit:['HIIT','⏱️',PALETA.pizarra],pilates:['Pilates','🧘',PALETA.rosa],yoga:['Yoga','🧘‍♂️',PALETA.turquesa],cycling:['Ciclismo','🚴',PALETA.verde],
+ indoor_cycling:['Spinning','🚴',PALETA.verde],paddelball:['Pádel','🎾',PALETA.amarillo],walking:['Caminata','🚶',PALETA.azul],
+ hiking:['Senderismo','🥾',PALETA.azul],lap_swimming:['Natación','🏊',PALETA.cian],open_water_swimming:['Aguas abiertas','🏊',PALETA.cian],
+ elliptical:['Elíptica','⏱️',PALETA.gris],stair_climbing:['Escaleras','⏱️',PALETA.gris],rowing:['Remo','🚣',PALETA.cian],
+ indoor_rowing:['Remo en sala','🚣',PALETA.cian],breathwork:['Respiración','🧘',PALETA.rosa],other:['Otra actividad','⏱️',PALETA.pizarra]};
+const ti=t=>T[t]||['Otra actividad','⏱️',PALETA.pizarra];

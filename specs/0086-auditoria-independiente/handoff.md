@@ -2,7 +2,7 @@
 
 - **Spec**: 0086-auditoria-independiente
 - **Rama**: feature/0086-auditoria-independiente
-- **Copia oficial**: C:Developgarmin-claude.claudeworktreesbold-bouman-95d83a
+- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\bold-bouman-95d83a
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Claude Code
 - **Estado**: implementación

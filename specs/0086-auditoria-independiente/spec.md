@@ -4,7 +4,9 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: en curso
+**Estado**: descartada
+
+**Motivo del descarte**: el propietario decide no mantener el flujo de auditoría independiente como parte del proceso del proyecto.
 
 **Petición**: incorporar un proceso de revisión independiente de las implementaciones realizadas por Claude Code, utilizando Codex como auditor técnico, sin implementar todavía la orquestación automática.
 
@@ -150,3 +152,4 @@ Cada cambio se clasifica como menor, funcional o crítico según su impacto. Los
 - 2026-12-07 — el propietario aprueba las tareas y autoriza implementar.
 - 2026-12-07 — Claude Code recibe el handoff de Codex (210c72a, transferencia en OK) y pasa a `en curso`. Con autorización del propietario, la rama pasa de la carpeta principal a la copia de trabajo de Claude Code y `handoff.md` cambia su copia oficial.
 - 2026-12-07 — en T001 aparece que el informe versionado quedaría obsoleto por su propio commit; el propietario aprueba la excepción acotada de FR-007 (solo `audit.md` y `handoff.md` de la spec auditada).
+- 2026-12-07 — descartada por el propietario; no se continuará el cierre ni la prueba pendiente P4.

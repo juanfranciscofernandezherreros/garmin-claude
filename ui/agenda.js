@@ -40,14 +40,14 @@ function agVerdict(k,p,a,h,today,M){
   else if(p&&p.t==='q'&&runs.length)T.push(maxTE>=3?'Buena sesión de calidad: le diste el estímulo que buscaba.':'Sesión de calidad algo floja de estímulo (TE por debajo de 3).');
   else if(c==='var(--ok)'&&p)T.push('La intensidad encaja con lo que pedía el plan.');
   else if(c==='var(--warn)'&&p&&!restPlan&&v!=='Cumplido')T.push(`El plan era «${p.label}».`);
- }else if(k===today)T.push(p?`Hoy toca ${lc(p.label)}${p.km?' ('+p.km+' km)':''}.`:'Hoy no hay nada planificado.');
+ }else if(k===today){if(!p)T.push('Hoy no hay nada planificado.')}  // con plan, ya lo dice la línea «Plan:» (spec 0087, FR-015)
  else if(p&&!restPlan)T.push(`No registraste la sesión prevista («${p.label}»). No hace falta recuperarla: sigue el plan.`);
  // Cómo llegaste de recuperación
  const bad=h&&((h.sueno_pts!=null&&h.sueno_pts<60)||(h.bb_despertar!=null&&h.bb_despertar<35)||h.vfc_estado==='LOW'||h.vfc_estado==='POOR');
  if(h&&(h.sueno_h!=null||h.bb_despertar!=null)){
-  const parts=[h.sueno_h!=null?`dormiste ${fH(h.sueno_h)}${h.sueno_pts!=null?' ('+h.sueno_pts+' pts)':''}`:'',h.vfc_estado?'VFC '+(HRVS[h.vfc_estado]||h.vfc_estado.toLowerCase()):'',h.bb_despertar!=null?`Body Battery ${h.bb_despertar} al despertar`:''].filter(Boolean).join(', ');
+  // Las cifras (sueño, VFC, Body Battery) ya están en la línea de métricas del día: aquí solo la conclusión (spec 0087, FR-015)
   const good=h.sueno_pts>=75&&h.bb_despertar>=70&&!bad;
-  T.push(parts.charAt(0).toUpperCase()+parts.slice(1)+(bad?': recuperación justa'+(k===today?', baja un punto la intensidad hoy.':'.'):good?': llegaste bien recuperado.':'.'))}
+  if(bad)T.push('Recuperación justa'+(k===today?': baja un punto la intensidad hoy.':'.'));else if(good)T.push('Llegaste bien recuperado.')}
  // Consejo para el día siguiente (solo ayer y hoy)
  const nd=new Date(k+'T00:00');nd.setDate(nd.getDate()+1);const nk=iso(nd),N=M[nk];
  const yd=new Date(today+'T00:00');yd.setDate(yd.getDate()-1);

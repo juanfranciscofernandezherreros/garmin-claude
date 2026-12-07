@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: lo que pidió el usuario: "Actúa como un director de arte exigente y haz un análisis exhaustivo del diseño del dashboard para mejorarlo, y prepara una spec con las mejoras propuestas. No implementes nada: solo el análisis y la spec, para que el usuario la apruebe."
 
@@ -254,7 +254,7 @@ Los detalles menores (H-M1 a H-M9) quedan resueltos: la cabecera no salta, las r
 |---|---|---|---|---|
 | P1 | Llevar el mismo juego de tokens, iconos y colores de estado a la app nativa (Kotlin + Compose) | Supuestos (principio VI) | media | pendiente |
 | P2 | Añadir la comprobación de diseño (contraste, tamaños, objetivos táctiles) a la integración continua de la spec 0085 | SC-001 | media | pendiente |
-| P3 | Revisar Notas y Nutrición con el programa local abierto (estado con datos), que en esta revisión solo se vieron en estado de error | Cómo se hizo la revisión | alta | pendiente |
+| P3 | Revisar Notas y Nutrición con el programa local abierto (estado con datos), que en esta revisión solo se vieron en estado de error | Cómo se hizo la revisión | alta | hecho (spec 0087, T037) |
 | P4 | Descripción accesible del «Calendario de actividad» de Actividad (mapa de calor sin texto alternativo por día) | Revisión de Actividad | baja | hecho (spec 0087, T014) |
 | P5 | Revisar los textos del plan que se leen como titular (ritmos de referencia, claves del plan) con su autor, por si conviene acortarlos en Supabase | H-M6 | baja | pendiente |
 | P6 | Alinear la barra inferior de la app nativa con la de la web (Hoy, Agenda, Plan, Resumen y «Más»); hoy la nativa lleva Forma y Actividad en lugar de Plan y Resumen | T016 | media | pendiente |
@@ -268,3 +268,5 @@ Los detalles menores (H-M1 a H-M9) quedan resueltos: la cabecera no salta, las r
 - 2026-12-07 — el usuario aprueba la spec, con las decisiones por defecto de «Supuestos» (fuentes del sistema, barra inferior con Hoy, Agenda, Plan y Resumen, entrega por fases y app nativa como pendiente aparte).
 - 2026-12-07 — el propietario aprueba el plan y autoriza generar las tareas.
 - 2026-12-07 — Claude Code recibe la transferencia de Codex (`comprobar.py transferencia` en OK) y empieza la implementación por T001.
+- 2026-12-07 — implementación de T001–T032 verificada tarea a tarea. Fuera de las tareas: radios y sombras migrados a los tokens (SC-003 no se cumplía al cierre) y, al revisar Notas y Nutrición con datos (P3), controles de la agenda de comidas a 44 px y el tipo de día con contraste AA. Resueltos P3, P4 y P8; quedan pendientes P1 (tokens en la app nativa), P2 (comprobación de diseño en CI), P5, P6, P7 y P9.
+- 2026-12-07 — cerrada.

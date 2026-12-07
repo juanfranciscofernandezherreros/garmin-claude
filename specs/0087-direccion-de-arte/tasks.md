@@ -118,12 +118,12 @@
 
 **Objetivo**: verificación completa, documentación y cierre SDD.
 
-- [ ] T033 Ejecutar `comprobar.py coherencia`, `comprobar.py specs` y las comprobaciones aplicables; registrar resultados reales.
-- [ ] T034 Regenerar el dashboard con `build_dashboard.py`, sin sincronizar Garmin, y revisar consola y navegador en escritorio y 375 px.
-- [ ] T035 Actualizar `ARQUITECTURA.md`, `CHANGELOG.md` y `docs/criterios.md` con los FR/SC 0087 y ficheros realmente modificados.
-- [ ] T036 Ejecutar `python docs/generar.py` y actualizar `docs/fuente/historial.json` si la documentación del cambio lo requiere.
-- [ ] T037 Revisar pendientes P1–P3 de `spec.md`, cerrar solo los resueltos y dejar la app nativa y la integración CI como pendientes explícitos.
-- [ ] T038 Cambiar el estado de `spec.md` a `cerrada` y registrar el cierre tras verificar todas las tareas.
+- [X] T033 Ejecutar `comprobar.py coherencia`, `comprobar.py specs` y las comprobaciones aplicables; registrar resultados reales.
+- [X] T034 Regenerar el dashboard con `build_dashboard.py`, sin sincronizar Garmin, y revisar consola y navegador en escritorio y 375 px.
+- [X] T035 Actualizar `ARQUITECTURA.md`, `CHANGELOG.md` y `docs/criterios.md` con los FR/SC 0087 y ficheros realmente modificados.
+- [X] T036 Ejecutar `python docs/generar.py` y actualizar `docs/fuente/historial.json` si la documentación del cambio lo requiere.
+- [X] T037 Revisar pendientes P1–P3 de `spec.md`, cerrar solo los resueltos y dejar la app nativa y la integración CI como pendientes explícitos.
+- [X] T038 Cambiar el estado de `spec.md` a `cerrada` y registrar el cierre tras verificar todas las tareas.
 
 ---
 

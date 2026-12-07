@@ -1,7 +1,8 @@
 <!--
 Informe de sincronización
-- Versión: 2.1.0 → 2.2.0 (menor: principio IX nuevo, spec 0082)
-- Principio IX: colaboración entre agentes. Codex analiza y planifica, Claude Code implementa y verifica, el usuario aprueba; contrato común en AGENTS.md; transferencia manual por la rama y los artefactos de la spec; un solo agente escribiendo por cambio; si no hay Codex, Claude hace el flujo completo como hasta ahora.
+- Versión: 2.2.0 → 2.3.0 (menor: la base la elige `.env`, spec 0088)
+- Principios II y III: los datos viven en la base que elige `.env` (Supabase o PostgreSQL local en loopback); sin TLS solo en loopback; la cadena nunca se muestra.
+- Anterior, 2.1.0 → 2.2.0 (spec 0082). Principio IX: colaboración entre agentes. Codex analiza y planifica, Claude Code implementa y verifica, el usuario aprueba; contrato común en AGENTS.md; transferencia manual por la rama y los artefactos de la spec; un solo agente escribiendo por cambio; si no hay Codex, Claude hace el flujo completo como hasta ahora.
 - Principio III: los skills de Spec Kit para Codex (.agents/skills/) los genera Spec Kit y no cuentan como skills propios; «nada programado» vale para cualquier agente.
 - Gobierno: la constitución manda también sobre AGENTS.md.
 - Quitado: nada.
@@ -29,7 +30,7 @@ Todo el entrenamiento va pensado para la media maratón objetivo de la temporada
 - NUNCA van datos personales concretos (peso, salud, resultados con nombre) a commits, specs, backlog, changelog, README ni servicios externos. Se habla de lógica y de números agregados.
 - NUNCA se suben a git `data/`, `.garmin_tokens`, `.env`, `dashboard.html`, logs, `connectiq/resources/jsonData/` ni ficheros con credenciales.
 - La contraseña de Garmin no se pide, no se lee y no se guarda.
-- Supabase, esquema `garmin`: RLS sin políticas, sin exponerlo en la API; toda lectura o escritura nueva filtra por `usuario_actual()`.
+- Los datos viven en la base que elige `.env` (spec 0088): Supabase o PostgreSQL local, solo en loopback; siempre esquema `garmin`. Sin TLS solo en `localhost`, `127.0.0.1` y `::1`; la cadena de conexión nunca se muestra. En Supabase, RLS sin políticas y sin exponerlo en la API. Toda lectura o escritura nueva filtra por `usuario_actual()`.
 - `notas_local.py` solo escucha en `127.0.0.1`, con rutas fijas, y no registra el texto de las notas ni de las comidas.
 
 ### III. Decide el usuario
@@ -38,7 +39,7 @@ Todo el entrenamiento va pensado para la media maratón objetivo de la temporada
 - Los cambios del plan de entrenamiento (kilómetros, series, descansos, objetivos) se proponen; NO se cambian por cuenta propia.
 - Commits solo en la rama del cambio; push, PR, merge, etiquetas y despliegues, solo con su autorización (principio VIII). Para pasar a main, la regla `pasar-a-main.md`.
 - NADA se escribe en Garmin Connect (entrenamientos, material) sin confirmación explícita (`--ejecutar`).
-- Los datos de Garmin en Supabase se escriben solo con la sincronización y `datos_bd.py`.
+- Los datos de Garmin de la base elegida se escriben solo con la sincronización y `datos_bd.py`.
 - Todo se ejecuta a mano, cuando el usuario lo pide; no hay nada programado que dependa de un agente. El proyecto tiene un solo skill propio, `dashboard-al-dia`; los `/speckit-*` de Claude son del usuario y los `$speckit-*` de Codex (`.agents/skills/`) los genera Spec Kit y no se editan a mano. Si solo pide ver o regenerar el dashboard, NO se sincroniza con Garmin.
 - NO se toca sin preguntar: la zapatilla y los entrenamientos ya cargados en Garmin; la carpeta antigua `C:\Develop\garmin-apk` (spec 0032); la carpeta `data/`, que ya no se usa.
 
@@ -116,4 +117,4 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 2.2.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-07
+**Versión**: 2.3.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-07

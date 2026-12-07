@@ -113,6 +113,7 @@ svg.chx rect.bx{transition:opacity .12s}
   #met button{min-width:44px;min-height:44px}
   #q,#so{min-height:44px}
   #pm0,#pm1{min-width:44px;min-height:44px}
+  #cm .back,#cm select,#no .back,#no select{min-width:44px;min-height:44px}  /* agenda de comidas y notas con datos (0087/P3) */
 }
 /* Filas "etiqueta + texto" (Nutrición): apiladas en pantallas estrechas */
 @media(max-width:620px){

@@ -821,7 +821,7 @@ function pintarComidas(){
  el.innerHTML=`<div class="cmdia"><button type="button" class="back" data-dia="${mover(-1)}" aria-label="Día anterior">←</button>
   <input type="date" id="cmfecha" value="${dia}" max="${hoy}" aria-label="Día">
   <button type="button" class="back" data-dia="${mover(1)}" aria-label="Día siguiente"${dia>=hoy?' disabled':''}>→</button>${dia!==hoy?`<button type="button" class="back" data-dia="${hoy}">Hoy</button>`:''}</div>
-  <div style="margin-top:10px"><b>${diaLargo(dia)}</b>${dia===hoy?' <span class="sm">· hoy</span>':''}${nd?` <span class="sm">· el plan recomienda un día <b style="color:${nd.col}">${nd.name.toLowerCase()}</b> (${nd.kcal} kcal)</span>`:''}</div>
+  <div style="margin-top:10px"><b>${diaLargo(dia)}</b>${dia===hoy?' <span class="sm">· hoy</span>':''}${nd?` <span class="sm">· el plan recomienda un día <b style="color:${tinta(nd.col)}">${nd.name.toLowerCase()}</b> (${nd.kcal} kcal)</span>`:''}</div>
   ${lista.length?lista.map(c=>`<div class="nota" data-id="${Number(c.id)}" data-momento="${Number(c.momento)}"><span class="cmm">${nombreMomento(c.momento)}</span><span class="nt">${escN(c.texto)}</span><span class="nbs"><button type="button" class="btn sec" data-ed>Editar</button><button type="button" class="btn sec" data-del>Borrar</button></span></div>`).join(''):'<div class="empty">Sin apuntes este día.</div>'}
   <form id="cmnueva" class="cmform"><select id="cmmomento" aria-label="Momento del día">${opciones(b.momento)}</select>
   <textarea id="cmtexto" maxlength="2000" rows="2" placeholder="Qué has comido" aria-label="Qué has comido" required>${escN(b.texto)}</textarea>

@@ -107,10 +107,10 @@
 
 **Prueba independiente**: revisión visual completa en las diez pestañas, escritorio y 375 px, con consola limpia.
 
-- [ ] T029 [US6] Reservar el espacio de la barra de desplazamiento y corregir saltos de cabecera en `ui/mobile.css` (FR-020).
-- [ ] T030 [US6] Ajustar rejillas y tarjetas para eliminar huecos sin introducir radios, sombras o tamaños fuera de tokens en `build_dashboard.py` (FR-011, SC-003).
-- [ ] T031 [US6] Hacer accesible el selector de tema con sus tres nombres y estado anunciado en `build_dashboard.py` y `ui/mobile.js` (FR-010).
-- [ ] T032 [US6] Revisar calendarios, leyendas, textos largos, pie y descargos en `ui/plan.js`, `ui/nutricion.js` y `build_dashboard.py` (SC-009, SC-012).
+- [X] T029 [US6] Reservar el espacio de la barra de desplazamiento y corregir saltos de cabecera en `ui/mobile.css` (FR-020).
+- [X] T030 [US6] Ajustar rejillas y tarjetas para eliminar huecos sin introducir radios, sombras o tamaños fuera de tokens en `build_dashboard.py` (FR-011, SC-003).
+- [X] T031 [US6] Hacer accesible el selector de tema con sus tres nombres y estado anunciado en `build_dashboard.py` y `ui/mobile.js` (FR-010).
+- [X] T032 [US6] Revisar calendarios, leyendas, textos largos, pie y descargos en `ui/plan.js`, `ui/nutricion.js` y `build_dashboard.py` (SC-009, SC-012). Resuelve 0087/P8 (decimales con coma en los km del plan).
 
 ---
 

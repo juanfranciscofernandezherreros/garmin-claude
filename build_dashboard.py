@@ -682,7 +682,7 @@ function renderCal(){
     (a?`<div class="done">✓ ${fN(a.reduce((x,r)=>x+r.distance/1000,0),1)} km</div>`:'')+`</div>`}
   h+=pk?`<div class="cc sm2"><b>${Math.round(pk)} km</b><span>${ak?fN(ak,1)+' hechos':'plan'}</span></div>`:`<div class="cc sm2"><b>${ak?fN(ak,1):'–'}</b><span>${ak?'km hechos':''}</span></div>`}
  h+='</div>';const p=M[st.pd];
- h+=`<div class="sm" style="margin-top:8px">Pulsa un día para ver qué hacer · ⚡ calidad · 🏃 rodaje · 🛣️ larga · 🔥 funcional · 💪 funcional fuerza · 🧘 Pilates · 🚴 cycling · 🥾 libre · 🏋️ fuerza · 🏁 carrera · ✓ hecho · <span class="clubk">CLUB</span> en lila: entrenamiento con el club</div>`;
+ h+=`<div class="sm" style="margin-top:8px">Pulsa un día para ver qué hacer · ⚡ calidad · 🏃 rodaje · 🛣️ larga · 🔥 funcional · 💪 funcional fuerza · 🧘 Pilates · 🚴 spinning · 🥾 libre · 🏋️ fuerza · 🏁 carrera · ✓ hecho · <span class="clubk">CLUB</span> en lila: entrenamiento con el club</div>`;
  el.innerHTML=h;
  const go=n=>{const x=new Date(Y,Mo-1+n,1),k=x.getFullYear()+'-'+pad(x.getMonth()+1);if(k>=MESES_PLAN[0]&&k<=MESES_PLAN[1]){st.pm=k;renderCal()}};
  $('#pm0').onclick=()=>go(-1);$('#pm1').onclick=()=>go(1);

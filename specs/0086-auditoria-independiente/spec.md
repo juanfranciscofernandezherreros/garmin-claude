@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: incorporar un proceso de revisión independiente de las implementaciones realizadas por Claude Code, utilizando Codex como auditor técnico, sin implementar todavía la orquestación automática.
 
@@ -143,3 +143,6 @@ Cada cambio se clasifica como menor, funcional o crítico según su impacto. Los
 ## Registro de cambios de la spec
 
 - 2026-12-07 — creada a partir del diagnóstico y propuesta aprobados por el propietario.
+- 2026-12-07 — el propietario aprueba la spec.
+- 2026-12-07 — el propietario aprueba el plan.
+- 2026-12-07 — el propietario aprueba las tareas y autoriza implementar.

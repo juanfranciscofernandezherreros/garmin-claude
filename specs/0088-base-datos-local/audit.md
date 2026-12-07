@@ -1,43 +1,43 @@
 # Informe de auditoría 0088
 
 - **Spec**: 0088-base-datos-local
-- **Commit auditado**: c7f1c6d4afa91bdd6b8b4232dae80e68397433e3
+- **Commit auditado**: 7848cdeee2f10280cc4477f77200190a13d89bfe
 - **Commit anterior**: e644a17620c3fa188cdc84560145319a73e651da
 - **Auditor**: Codex
-- **Estado**: corregir
+- **Estado**: verificada
 - **Riesgo**: crítico
 - **Justificación del riesgo**: cambia el destino de lectura y escritura de datos de Garmin y del plan, incluyendo la sincronización.
 - **Nivel de auditoría**: independiente
-- **Veredicto**: BLOQUEADA
-- **Ciclos de corrección**: 1
-- **Verificación final**: no
-- **CI**: `comprobar.py ci`: 13/14 comprobaciones obligatorias superadas; `git` sigue fallando por los 9 commits con ámbito 0087, `core.hooksPath` absoluto y merge `dddbed9` sin etiqueta. `conexion` pasa.
+- **Veredicto**: APROBADA
+- **Ciclos de corrección**: 2
+- **Verificación final**: sí
+- **CI**: `comprobar.py ci` ejecutado localmente: 14/14 comprobaciones obligatorias superadas; las seis opcionales quedan omitidas con motivo. La comprobación `conexion` pasa.
 - **Fecha**: 2026-12-07
 
 ## Qué revisa el auditor
 
-En solo lectura se revisó el diff entre `e644a17620c3fa188cdc84560145319a73e651da` y `c7f1c6d4afa91bdd6b8b4232dae80e68397433e3`, el handoff, la spec, el plan, las tareas, la conexión y sus consumidores, las pruebas aisladas, CI, constitución 2.3.0, privacidad, arquitectura y criterios. No se leyeron `.env`, `.garmin_tokens` ni `data/`; no se ejecutó `--local` ni se sincronizó Garmin.
+En solo lectura se revisó el diff entre `feature/0088-base-datos-local` y `feature/0088-base-datos-local-v2`, el commit `7848cdeee2f10280cc4477f77200190a13d89bfe`, el handoff y su sección «Corrección 2 (P3)», la spec, el plan, las tareas, la conexión y sus consumidores, CI, constitución 2.3.0, privacidad, arquitectura y criterios. No se leyeron `.env`, `.garmin_tokens` ni `data/`; no se ejecutó `--local` ni se sincronizó Garmin.
 
 ## Comprobaciones
 
 | Comprobación | Obligatoria | Resultado | Motivo |
 |---|---|---|---|
-| transferencia | sí | superada | `comprobar.py transferencia`: OK |
-| pruebas_conexion.py | sí | superada | pruebas aisladas sin red ni `.env` real |
-| conexion en CI | sí | superada | la matriz ejecuta las pruebas aisladas |
-| ci | sí | fallida | 13/14 obligatorias; falla `git` por bloqueos documentados |
-| corrección P1 | sí | superada | handoff y auditoría apuntan a `c7f1c6d` |
-| corrección P2 | sí | superada | `ARQUITECTURA.md` documenta Supabase o PostgreSQL local seleccionables por `.env` |
+| transferencia | sí | superada | `comprobar.py transferencia specs/0088-base-datos-local/handoff.md`: OK |
+| diferencia entre ramas | sí | superada | solo difieren `handoff.md` y `docs/ingenieria-inversa.html` |
+| corrección P1 | sí | superada | el commit base del handoff es `7848cde`; el anterior declarado es `e644a17` |
+| corrección P2 | sí | superada | arquitectura documenta Supabase y PostgreSQL local seleccionables por `.env` |
+| corrección P3 | sí | superada | rama v2 sin los commits 0087, hooks válidos y merge etiquetado |
+| ci | sí | superada | 14/14 comprobaciones obligatorias en OK |
 | TLS y errores | sí | superada | loopback sin TLS, otros hosts con TLS y errores sin cadena |
 
 ## Hallazgos
 
 | ID | Gravedad | Fichero y líneas | Descripción | Evidencia | Impacto | Resolución | Estado |
 |---|---|---|---|---|---|---|---|
-| P1 | P1 | `handoff.md` | Corregido: el handoff y la auditoría usan el mismo commit `c7f1c6d`. | Revisión del handoff y del diff. | La auditoría queda asociada al commit corregido. | Mantener la asociación. | corregido |
-| P2 | P1 | `ARQUITECTURA.md` | Corregido: se documentan ambos destinos y la selección por `.env`. | Cambios entre `e644a17` y `c7f1c6d`. | Se elimina la contradicción documental. | Mantener la documentación al día. | corregido |
-| P3 | P1 | `comprobar.py ci` / historial Git | La matriz obligatoria sigue fallando en `git` por bloqueos históricos. | 9 ámbitos 0087, `core.hooksPath` absoluto y merge sin etiqueta; no se reescribió historial. | No permite declarar el cambio integrable según la política Git. | Resolver o aceptar explícitamente el bloqueo y repetir CI. | abierto |
+| P1 | P1 | `handoff.md` | La discrepancia de commit base queda corregida. | `handoff.md` declara `7848cde` y `audit.md` audita el mismo hash. | La auditoría queda asociada al commit correcto. | Mantener el hash estable durante la integración. | corregido |
+| P2 | P1 | `ARQUITECTURA.md` | La documentación de ambos destinos queda corregida. | Revisión del commit auditado y `docs` en OK. | El comportamiento y la documentación coinciden. | Mantener documentación y criterios sincronizados. | corregido |
+| P3 | P1 | historial Git y configuración | Los bloqueos de Git quedan resueltos en la rama v2. | `comprobar.py ci`: `git` en OK; 14/14 obligatorias superadas. | La rama cumple la puerta Git para integración. | No reescribir la rama v2. | corregido |
 
 ## Veredicto
 
-`BLOQUEADA`: P1 y P2 están corregidos, pero P3 mantiene una comprobación obligatoria de CI fallida. No se autoriza la integración hasta resolver o aceptar explícitamente el bloqueo Git y repetir la matriz.
+`APROBADA`: la verificación final del segundo ciclo confirma que P1–P3 están corregidos, las ramas solo difieren en los dos ficheros permitidos y las 14 comprobaciones obligatorias de CI están en OK. No se detectan hallazgos abiertos.

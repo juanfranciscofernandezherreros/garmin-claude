@@ -18,11 +18,11 @@
 
 **Objetivo**: disponer de validación determinista y transferencia compatible.
 
-- [ ] T004 Implementar en `comprobar.py` el subcomando `auditoria` con validación de campos, veredicto, commit completo y estados de comprobaciones.
-- [ ] T005 Implementar en `comprobar.py` el rechazo determinista de informes cuyo `commit_auditado` no coincide con el commit objetivo.
-- [ ] T006 Añadir a `comprobar.py` la validación del límite de dos correcciones y una verificación final, sin ejecutar cambios en Git real.
-- [ ] T007 Actualizar el formato de `handoff.md` documentado en `specs/0084-flujo-handoff/` para indicar auditoría solicitada, riesgo, commit y siguiente agente, sin crear un segundo sistema de transferencia.
-- [ ] T008 [P] Añadir escenarios aislados de repositorio temporal a `comprobar.py` o sus pruebas existentes, garantizando que no modifican el repositorio original.
+- [ ] T004 Implementar en `comprobar.py` el subcomando `auditoria` con validación de campos, veredicto, commit completo y estados de comprobaciones (FR-001, FR-004, FR-005, FR-012).
+- [ ] T005 Implementar en `comprobar.py` el rechazo determinista de informes cuyo `commit_auditado` no coincide con el commit objetivo (FR-007, SC-005).
+- [ ] T006 Añadir a `comprobar.py` la validación del límite de dos correcciones y una verificación final, sin ejecutar cambios en Git real (FR-010, SC-006).
+- [ ] T007 Documentar en `specs/0086-auditoria-independiente/quickstart.md` la compatibilidad del handoff existente de 0084 con los campos de auditoría, sin modificar la spec 0084 ni crear un segundo sistema de transferencia (FR-008, FR-009).
+- [ ] T008 [P] Añadir escenarios aislados de repositorio temporal a `comprobar.py` o sus pruebas existentes, garantizando que no modifican el repositorio original (FR-002, FR-013, SC-001, SC-008).
 
 **Punto de control**: la validación rechaza commits obsoletos y bloquea P0/P1.
 
@@ -34,10 +34,10 @@
 
 **Prueba independiente**: ejecutar una auditoría sobre una copia aislada con un defecto deliberado y comprobar evidencia sin cambios en producción.
 
-- [ ] T009 [US1] Documentar en `specs/0086-auditoria-independiente/audit.md` la lista de artefactos y el diff que debe revisar Codex.
-- [ ] T010 [US1] Añadir en `comprobar.py` la clasificación de comprobaciones como superadas, fallidas u omitidas con motivo.
-- [ ] T011 [US1] Añadir un escenario de defecto deliberado y su resultado esperado en `specs/0086-auditoria-independiente/quickstart.md`.
-- [ ] T012 [US1] Verificar que la auditoría en modo solo lectura no ejecuta `git switch`, `git reset`, `git push`, merge ni escritura fuera del informe.
+- [ ] T009 [US1] Documentar en `specs/0086-auditoria-independiente/audit.md` la lista de artefactos y el diff que debe revisar Codex (FR-003, FR-015).
+- [ ] T010 [US1] Añadir en `comprobar.py` la clasificación de comprobaciones como superadas, fallidas u omitidas con motivo (FR-012, SC-004).
+- [ ] T011 [US1] Añadir un escenario de defecto deliberado y su resultado esperado en `specs/0086-auditoria-independiente/quickstart.md` (SC-001).
+- [ ] T012 [US1] Verificar que la auditoría en modo solo lectura no ejecuta `git switch`, `git reset`, `git push`, merge ni escritura fuera del informe (FR-002, SC-001).
 
 **Punto de control**: una sesión nueva puede producir un informe reproducible y trazable.
 
@@ -49,10 +49,10 @@
 
 **Prueba independiente**: validar informes con P0/P1, con P2/P3 y sin hallazgos.
 
-- [ ] T013 [US2] Validar en `comprobar.py` los campos obligatorios de cada hallazgo: ID, gravedad, fichero/líneas, evidencia, impacto y resolución.
-- [ ] T014 [US2] Implementar en `comprobar.py` la regla P0/P1 → `BLOQUEADA` y P2/P3 aceptados → `APROBADA CON OBSERVACIONES`.
-- [ ] T015 [US2] Implementar en `comprobar.py` la regla sin hallazgos y CI aplicable correcto → `APROBADA`.
-- [ ] T016 [US2] Documentar en `docs/criterios.md` la correspondencia de FR/SC 0086 con las comprobaciones y veredictos reales.
+- [ ] T013 [US2] Validar en `comprobar.py` los campos obligatorios de cada hallazgo: ID, gravedad, fichero/líneas, evidencia, impacto y resolución (FR-004, SC-002).
+- [ ] T014 [US2] Implementar en `comprobar.py` la regla P0/P1 → `BLOQUEADA` y P2/P3 aceptados → `APROBADA CON OBSERVACIONES` (FR-006, SC-003).
+- [ ] T015 [US2] Implementar en `comprobar.py` la regla sin hallazgos y CI aplicable correcto → `APROBADA` (FR-005, SC-004).
+- [ ] T016 [US2] Documentar en `docs/criterios.md` la correspondencia de FR/SC 0086 con las comprobaciones y veredictos reales (FR-003, FR-005, FR-006).
 
 **Punto de control**: ningún hallazgo crítico o alto puede pasar a integración.
 
@@ -64,10 +64,10 @@
 
 **Prueba independiente**: corregir un defecto en una copia aislada y auditar el nuevo commit.
 
-- [ ] T017 [US3] Documentar en `AGENTS.md` el ciclo Claude implementa → handoff → Codex audita → corrección → reauditoría.
-- [ ] T018 [US3] Añadir a `comprobar.py` la comprobación de que una corrección cambia el commit y requiere nuevo informe.
-- [ ] T019 [US3] Añadir a `specs/0086-auditoria-independiente/quickstart.md` el escenario de corrección, reauditoría y auditoría obsoleta.
-- [ ] T020 [US3] Validar en `comprobar.py` que superar el límite de ciclos mantiene `BLOQUEADA` y exige decisión del propietario.
+- [ ] T017 [US3] Documentar en `AGENTS.md` el ciclo Claude implementa → handoff → Codex audita → corrección → reauditoría (FR-009, FR-014).
+- [ ] T018 [US3] Añadir a `comprobar.py` la comprobación de que una corrección cambia el commit y requiere nuevo informe (FR-007, FR-009, SC-005).
+- [ ] T019 [US3] Añadir a `specs/0086-auditoria-independiente/quickstart.md` el escenario de corrección, reauditoría y auditoría obsoleta (SC-005, SC-006).
+- [ ] T020 [US3] Validar en `comprobar.py` que superar el límite de ciclos mantiene `BLOQUEADA` y exige decisión del propietario (FR-010, SC-006).
 
 **Punto de control**: las correcciones quedan vinculadas a un nuevo commit y a una nueva verificación.
 
@@ -79,9 +79,9 @@
 
 **Prueba independiente**: clasificar un cambio menor, uno funcional y uno crítico.
 
-- [ ] T021 [US4] Definir en `specs/0086-auditoria-independiente/data-model.md` los valores y justificación de riesgo menor, funcional y crítico.
-- [ ] T022 [US4] Implementar en `comprobar.py` la validación de la clasificación de riesgo y del nivel de auditoría exigido.
-- [ ] T023 [US4] Documentar en `docs/criterios.md` ejemplos de clasificación y su resultado, sin seleccionar modelos automáticamente.
+- [ ] T021 [US4] Definir en `specs/0086-auditoria-independiente/data-model.md` los valores y justificación de riesgo menor, funcional y crítico (FR-011).
+- [ ] T022 [US4] Implementar en `comprobar.py` la validación de la clasificación de riesgo y del nivel de auditoría exigido (FR-011, SC-007).
+- [ ] T023 [US4] Documentar en `docs/criterios.md` ejemplos de clasificación y su resultado, sin seleccionar modelos automáticamente (FR-011, FR-015).
 
 **Punto de control**: los cambios triviales no reciben auditoría completa y los críticos sí.
 
@@ -91,7 +91,7 @@
 
 **Objetivo**: coherencia, documentación y transferencia verificable a Claude Code.
 
-- [ ] T024 Ejecutar `comprobar.py auditoria`, `ci`, `transferencia`, `git`, `specs`, `docs` y las comprobaciones aplicables; registrar solo resultados reales.
+- [ ] T024 Ejecutar `comprobar.py auditoria`, `ci`, `transferencia`, `git`, `specs`, `docs` y las comprobaciones aplicables; registrar por separado obligatorias superadas, fallidas y omitidas con su motivo (FR-003, FR-012, SC-007).
 - [ ] T025 Preparar `specs/0086-auditoria-independiente/handoff.md` para Claude Code con commit base, tareas autorizadas y comprobaciones ejecutadas.
 - [ ] T026 Actualizar `ARQUITECTURA.md` y `CHANGELOG.md` con los ficheros, proceso y verificaciones de la spec 0086.
 - [ ] T027 Actualizar `docs/fuente/historial.json` y ejecutar `python docs/generar.py` si las reglas documentales lo requieren.

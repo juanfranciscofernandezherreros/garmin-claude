@@ -146,7 +146,7 @@ def coach(rows, det, plan, today=None, lthr=None):
         L = next_long["larga"]
         if long21 < L - 3:
             watch.append(["🛣️", "Tirada larga corta",
-                          f"Lo más largo en 3 semanas: {_km(long21)} km. La próxima larga del plan es de {L} km "
+                          f"Lo más largo en 3 semanas: {_km(long21)} km. La próxima larga del plan es de {str(L).replace('.', ',')} km "
                           f"(semana del {_d(next_long["lunes"]).strftime('%d/%m')}). Haz ese salto a ritmo muy cómodo."])
         else:
             good.append(["🛣️", "Tiradas largas", f"Has hecho {_km(long21)} km seguidos; la próxima larga del plan es de {L} km."])
@@ -356,7 +356,7 @@ def coach(rows, det, plan, today=None, lthr=None):
         "msg_partes": msg,  # las mismas frases por separado: el Resumen las pinta como lista (spec 0030)
         "good": good, "watch": watch, "info": info, "actions": actions,
         "kpi": [
-            [f"{_km(km_week)} km", "Esta semana" + (f" · plan {cur['km']} km" if cur else "")],
+            [f"{_km(km_week)} km", "Esta semana" + (f" · plan {str(cur['km']).replace('.', ',')} km" if cur else "")],
             [f"{_km(avg4)} km", "Media semanal (4 sem.)"],
             [f"{n14}", "Salidas a correr (14 días)"],
             [f"{_km(long21)} km", "Más larga (21 días)"],

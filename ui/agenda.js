@@ -10,7 +10,7 @@ function agVerdict(k,p,a,h,today,M){
  else if(k===today&&!a.length){v='Pendiente';c='var(--neutral)'}
  else if(runPlan){
   if(runs.length){const q=p.km?km/p.km:1;
-   [v,c]=!p.km||(q>=.85&&q<=1.2)?['Cumplido','var(--ok)']:q<.85?[`Más corto (${fN(km,1)} de ${p.km} km)`,'var(--warn)']:[`Más largo (${fN(km,1)} de ${p.km} km)`,'var(--warn)']}
+   [v,c]=!p.km||(q>=.85&&q<=1.2)?['Cumplido','var(--ok)']:q<.85?[`Más corto (${fN(km,1)} de ${fR(p.km)} km)`,'var(--warn)']:[`Más largo (${fN(km,1)} de ${fR(p.km)} km)`,'var(--warn)']}
   else if(a.length){v='Cambiado por '+ti(other[0].type)[0].toLowerCase();c='var(--warn)'}
   else{v='No hecho';c='var(--bad)'}}
  else if(!p){v=a.length?'Hecho':'Sin plan';c=a.length?'var(--ok)':'var(--neutral)'}
@@ -55,7 +55,7 @@ function agVerdict(k,p,a,h,today,M){
  const hoyHecho=nk===today&&D.some(r=>r.startTimeLocal.slice(0,10)===today);
  if(N&&k>=iso(yd)&&!hoyHecho){
   const lb=lc(N.label),pre=nk===today?'Hoy toca':'Mañana toca',loaded=hard.length||maxTE>=3.5||bad;
-  T.push(`${pre} ${lb}${N.km?' ('+N.km+' km)':''}`+(loaded?(['q','l','r'].includes(N.t)?': llega con las piernas frescas, el resto del día suave y prioriza dormir.':['hx','gym','end','str'].includes(N.t)?': mantén la clase moderada y sin cargar piernas.':': buen día para recuperar.'):N.t==='rest'?': aprovecha para descansar.':'.'))}
+  T.push(`${pre} ${lb}${N.km?' ('+fR(N.km)+' km)':''}`+(loaded?(['q','l','r'].includes(N.t)?': llega con las piernas frescas, el resto del día suave y prioriza dormir.':['hx','gym','end','str'].includes(N.t)?': mantén la clase moderada y sin cargar piernas.':': buen día para recuperar.'):N.t==='rest'?': aprovecha para descansar.':'.'))}
  return {v,c,txt:T.join(' ')}}
 // Datos de la Agenda: los días desde hoy hacia atrás (n como máximo) con su plan, actividades, salud y valoración
 function agendaDatos(n,hoy){

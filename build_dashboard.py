@@ -183,6 +183,16 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 .cmsg{font-size:var(--t3);line-height:1.6;margin-top:10px}
 .ckp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.ckp div{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.ckp b{display:block;font-size:var(--t4);font-weight:var(--w-b)}.ckp span{color:var(--mut);font-size:var(--t1)}
 .ckp .prota{grid-column:1/-1;border-color:var(--ac)}.ckp .prota b{font-size:var(--t6)}/* métrica protagonista de Resumen (spec 0087, FR-019) */
+/* Secciones de consulta plegadas (spec 0087, FR-016): título pulsable, contenido al desplegar */
+.card.plg>h2{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:-8px 0}
+.card.plg>h2::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .15s}
+.card.plg.abierta>h2::after{transform:rotate(-135deg);margin-bottom:-4px}.card.plg.abierta>h2{margin-bottom:var(--s2)}
+.card.plg:not(.abierta)>:not(h2){display:none!important}.card.plg>h2:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:var(--r-s)}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.enlace{background:none;border:0;color:var(--ac);font:inherit;font-weight:var(--w-m);padding:0;min-height:44px;cursor:pointer}
+.bloq{background:var(--bg);border-radius:var(--r);padding:10px 12px}.bloq.ya{box-shadow:inset 0 0 0 2px var(--ac)}
+.bloqs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:8px}
+details.plgd{margin-top:8px}details.plgd>summary{cursor:pointer;color:var(--ac);font-weight:var(--w-m);min-height:44px;display:flex;align-items:center}
 .ag{margin-top:10px}.agh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.agh .pl{cursor:pointer}
 .agv{font-size:var(--t1);font-weight:var(--w-m);padding:3px 10px;border-radius:999px;max-width:55%;text-align:right;flex:none}
 .aga{padding:3px 0;cursor:pointer;color:var(--ac)}
@@ -651,10 +661,14 @@ function renderPl(){
  const half=PL.races.find(r=>r.nombre.startsWith('Media'));
  const up=PL.races.filter(r=>dd(r.fecha)>=0);
  let h=`<div class="grid"><div class="card c12" style="border-left:4px solid var(--ac)"><h2>Para qué es este plan</h2>
-  <div style="font-size:var(--t3);line-height:1.5;margin-bottom:12px">${OBJETIVO_PLAN}</div>
-  <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${FASES_PLAN.map((p,i)=>`<div style="background:var(--bg);border-radius:10px;padding:10px 12px"><div class="sm">Bloque ${i+1} · ${p[0]}</div><b>${p[1]}</b><div class="sm" style="margin-top:2px">${p[2]}</div></div>`).join('')}</div>
+  <div class="clamp3" style="font-size:var(--t3);line-height:1.5">${OBJETIVO_PLAN}</div><button type="button" class="enlace" onclick="this.textContent=this.previousElementSibling.classList.toggle('clamp3')?'Ver más':'Ver menos'">Ver más</button>
   ${(()=>{const SA=semanaActualPlan(today);if(!SA)return '';
    return `<div class="sm" style="margin-top:12px">Ahora estás en la <b>semana ${SA.n}</b>, fase <b>${SA.fase}</b> (bloque ${SA.bloque}), con <b>${SA.km} km</b> de carrera previstos:<br>${SA.dias.map(x=>`<b>${x.d}</b> ${x.label}${x.km?' ('+x.km+' km)':''}`).join(' · ')}</div>`})()}
+  ${(()=>{// Spec 0087 (FR-016, FR-019): el bloque actual destacado; los demás, plegados
+   const bq=(p,i,ya)=>`<div class="bloq${ya?' ya':''}"><div class="sm">Bloque ${i+1} · ${p[0]}${ya?' · <b>ahora</b>':''}</div><b>${p[1]}</b><div class="sm" style="margin-top:2px">${p[2]}</div></div>`;
+   const ia=BLOQUES.findIndex(b=>today>=b.desde&&today<=b.hasta);
+   return (ia>=0?`<div style="margin-top:12px">${bq(FASES_PLAN[ia],ia,true)}</div>`:'')+
+    `<details class="plgd"><summary>Ver los ${FASES_PLAN.length} bloques del plan</summary><div class="bloqs">${FASES_PLAN.map((p,i)=>bq(p,i,i===ia)).join('')}</div></details>`})()}
   <div class="sm" style="margin-top:6px">${SEMANA_TIPO}</div></div>
   <div class="card kpi c4"><b>${Math.max(0,dd(half.fecha))} días</b><span>para la Media Maratón de Madrid</span><br><small>${fdd(half.fecha)}</small></div>`+
  `<div class="card c8"><h2>Próximas carreras</h2><div class="kp">${up.map(r=>`<div><b>${r.distancia}${r.provisional?' <small style="font-weight:var(--w-n)">(prov.)</small>':''}</b><span>${r.nombre}<br>${fdd(r.fecha)} · en ${dd(r.fecha)} días</span></div>`).join('')}</div></div>`+
@@ -968,8 +982,16 @@ function tablas(raiz){(raiz.matches('table')?[raiz]:[...raiz.querySelectorAll('t
  const F=tb.querySelectorAll('tbody tr');F.forEach(tr=>[...tr.children].forEach((td,i)=>{if(H[i])td.dataset.l=H[i]}));
  if(F.length>8){tb.classList.add('larga');const b=document.createElement('button'),n=F.length;b.type='button';b.className='btn sec vermas';b.textContent=`Ver las ${n} filas`;
   b.onclick=()=>{b.textContent=tb.classList.toggle('todas')?'Ver menos':`Ver las ${n} filas`};(tb.closest('.tw')||tb).after(b)}})}
-new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1){conIconos(x);tablas(x)}else if(x.nodeType===3&&x.parentElement)conIconos(x.parentElement)}))).observe(document.body,{childList:true,subtree:true});
-conIconos(document.body);tablas(document.body);
+// Spec 0087 (FR-016): las secciones de consulta salen plegadas; se abren al pulsar el título y siguen abiertas al volver
+const PLEGABLES=/^(Ejemplo ·|Reglas|Calorías por tipo de día|Gasto y pérdida prevista|Mejores marcas|Pasos y calorías · 30|Ritmo en umbral|FC en umbral|Potencia en umbral|Claves del plan|Ritmos de referencia|Cumplimiento del plan|Predicción de carrera · Garmin)/,abiertas=new Set();
+function plegables(raiz){[raiz,...raiz.querySelectorAll('.card')].filter(c=>c.matches('.card')).forEach(c=>{const h=c.querySelector(':scope>h2');if(!h||c.dataset.plg)return;
+ const t=h.textContent.trim();if(!PLEGABLES.test(t))return;c.dataset.plg=1;c.classList.add('plg');
+ const k=t.slice(0,24),ab=()=>{const o=abiertas.has(k);c.classList.toggle('abierta',o);h.setAttribute('aria-expanded',o)};
+ h.tabIndex=0;h.setAttribute('role','button');ab();
+ const tg=e=>{if(e.target.closest('button,a,input,select'))return;abiertas.has(k)?abiertas.delete(k):abiertas.add(k);ab()};
+ h.onclick=tg;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg(e)}}})}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1){conIconos(x);tablas(x);plegables(x)}else if(x.nodeType===3&&x.parentElement)conIconos(x.parentElement)}))).observe(document.body,{childList:true,subtree:true});
+conIconos(document.body);tablas(document.body);plegables(document.body);
 renderChips();setTab();
 // Servido por notas_local.py (spec 0049): enlace para volver a leer Supabase
 if(location.protocol.startsWith('http'))$('#recarga').hidden=false;

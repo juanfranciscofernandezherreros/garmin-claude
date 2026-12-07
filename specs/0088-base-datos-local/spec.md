@@ -75,3 +75,5 @@ La cadena de conexión y los datos reales permanecen en configuración local no 
 ## Registro de cambios de la spec
 
 - 2026-12-07 — creada como sustituta de 0087 tras aclarar alcance, motor, TLS y sincronización.
+- 2026-12-07 — el propietario aprueba la spec.
+- 2026-12-07 — el propietario aprueba el plan.

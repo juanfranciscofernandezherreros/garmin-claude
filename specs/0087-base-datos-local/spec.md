@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: aprobada
+**Estado**: sustituida por 0088
 
 **Petición**: conectar la aplicación a una base de datos local mediante una cadena de conexión configurable y segura.
 
@@ -97,3 +97,4 @@ Como persona usuaria del entorno local, quiero que una conexión inválida no ex
 - 2026-12-07 — creada.
 - 2026-12-07 — el propietario aprueba la spec.
 - 2026-12-07 — el propietario aprueba el plan.
+- 2026-12-07 — sustituida por la spec 0088-base-datos-local al ampliarse el alcance al dashboard y la sincronización.

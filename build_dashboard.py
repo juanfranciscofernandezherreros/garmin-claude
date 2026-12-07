@@ -87,7 +87,7 @@ th{color:var(--mut);font-weight:var(--w-m);font-size:var(--t1)}td:first-child,th
 .empty{color:var(--mut);padding:30px;text-align:center}
 /* comparar entrenamientos (spec 0081) */
 .tools .cmpb{margin-top:0;align-self:stretch}.btn.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn:disabled{opacity:.5;cursor:default}
-.cmpbar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:10px 12px;margin:12px 0;position:sticky;bottom:12px;margin-right:72px;z-index:4;box-shadow:var(--sh)}
+.cmpbar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:10px 12px;margin:12px 0;position:sticky;bottom:12px;z-index:4;box-shadow:var(--sh)}
 .cmpbtn{display:flex;gap:8px;flex-wrap:wrap}.cmpbtn .btn{margin-top:0}
 .cmpav{margin:8px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--warn);color:var(--tx);background:var(--bg);font-size:var(--t2)}
 .act.cmp{grid-template-columns:44px 1fr auto}.act.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.act.off{opacity:.45}
@@ -134,6 +134,7 @@ header.topbar .sub{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 header.topbar .sub:has(>:not([hidden])){padding:10px 0}
 header.topbar .sub .chips{padding:0}
 @media(max-width:1199px){header.topbar .brand small{display:none}}
+@media(max-width:1399px){body.con-sincro header.topbar .brand small{display:none}}/* con sincronizar en la cabecera no cabe (spec 0087); la fecha sigue en el pie y en Hoy */
 #navtg{display:none;flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;width:40px;height:36px;cursor:pointer;place-items:center;padding:0}
 #navtg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #navtg .x{display:none}header.topbar.open #navtg .x{display:block}header.topbar.open #navtg .m{display:none}
@@ -195,15 +196,15 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 .cl{display:grid;gap:10px}.cl>div{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}.cl .e{font-size:var(--t4);line-height:1.2}.cl b{display:block}.cl span{color:var(--mut)}
 .cg2 h2 b{color:var(--ok)}.cw2 h2 b{color:var(--warn)}
 footer{color:var(--mut);font-size:var(--t1);text-align:center;padding:28px 16px 36px}
-/* Botón flotante «Sincronizar con Garmin» (spec 0058): redondo, azul, abajo a la derecha */
-#sincro{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border:0;border-radius:50%;background:var(--ac);color:var(--ac-tx);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.45),0 2px 4px rgba(0,0,0,.2);transition:transform .15s,background .15s}
-#sincro[hidden]{display:none}#sincro:hover{background:color-mix(in srgb,var(--ac) 85%,var(--tx));transform:scale(1.06)}#sincro:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
-#sincro svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#sincro:disabled{cursor:progress;background:color-mix(in srgb,var(--ac) 80%,var(--card))}#sincro:disabled svg{animation:gira 1s linear infinite}
+/* «Sincronizar con Garmin» (spec 0058): en la cabecera, junto al tema, para no tapar contenido (spec 0087, FR-020) */
+#sincro{flex:none;display:grid;place-items:center;padding:0;color:var(--ac)}
+#sincro[hidden]{display:none}#sincro:hover{background:color-mix(in srgb,var(--ac) 10%,var(--card))}#sincro:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#sincro svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#sincro:disabled{cursor:progress;color:var(--mut)}#sincro:disabled svg{animation:gira 1s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
-#sincmsg{position:fixed;right:20px;bottom:88px;z-index:40;max-width:min(360px,calc(100vw - 40px));box-sizing:border-box;padding:10px 14px;border-radius:12px;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:var(--t2);overflow-wrap:anywhere;cursor:pointer}
+#sincmsg{position:fixed;right:20px;top:76px;z-index:40;max-width:min(360px,calc(100vw - 40px));box-sizing:border-box;padding:10px 14px;border-radius:12px;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:var(--t2);overflow-wrap:anywhere;cursor:pointer}
 #sincmsg:empty{display:none}
-body.con-sincro footer{padding-bottom:96px}
+nav.barra,#pest{display:none}
 @media(max-width:620px){.brand small{display:none}.tabs button,.seg button{padding:6px 9px}
  .hd{gap:8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
 /* Notas (spec 0042) */
@@ -222,8 +223,9 @@ body.con-sincro footer{padding-bottom:96px}
 #no .nbs{display:flex;gap:6px}
 </style></head><body>
 <header class="topbar"><div class="wrap">
- <div class="hd"><div class="brand"><div class="logo">🏃</div><div><h1>Mis entrenamientos</h1><small>Media de Madrid · 4 abr 2027 · actualizado __BUILT__</small></div></div>
+ <div class="hd"><div class="brand"><div class="logo">🏃</div><div><h1>Mis entrenamientos</h1><b id="pest" aria-hidden="true"></b><small>Media de Madrid · 4 abr 2027 · actualizado __BUILT__</small></div></div>
   <div class="tabs" id="tabs" role="navigation" aria-label="Secciones"><button data-t="hoy" class="on" aria-current="page">Hoy</button><button data-t="rs">Resumen</button><button data-t="ag">Agenda</button><button data-t="rd">Forma</button><button data-t="ls">Actividad</button><button data-t="pl">Plan</button><button data-t="ar">Artículos</button><button data-t="nu">Nutrición</button><button data-t="no">Notas</button><button data-t="ps">Peso</button></div>
+  <button type="button" id="sincro" class="icon-btn" hidden title="Sincronizar con Garmin" aria-label="Sincronizar con Garmin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button>
   <button class="icon-btn" id="theme" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
   <button id="navtg" type="button" aria-controls="tabs" aria-expanded="false" aria-label="Abrir el menú"><svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="sub"><div class="seg" id="rng"><button data-r="30">30 días</button><button data-r="90">90 días</button><button data-r="0" class="on">Todo</button></div>
@@ -231,7 +233,13 @@ body.con-sincro footer{padding-bottom:96px}
 </div></header>
 <div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="ar" hidden></div><div id="nu" hidden></div><div id="no" hidden></div><div id="ps" hidden></div></div>
 <footer>Datos de Garmin Connect · __NACT__ actividades · leídos de Supabase el __BUILT__<span id="recarga" hidden> · <a href="?fresco=1" style="color:var(--ac)">Volver a leer</a></span></footer>
-<button type="button" id="sincro" hidden title="Sincronizar con Garmin" aria-label="Sincronizar con Garmin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button><div id="sincmsg" role="status" title="Pulsa para cerrar"></div>
+<div id="sincmsg" role="status" title="Pulsa para cerrar"></div>
+<nav class="barra" aria-label="Secciones principales"><div id="mas" hidden><button data-t="rd">Forma</button><button data-t="ls">Actividad</button><button data-t="ar">Artículos</button><button data-t="nu">Nutrición</button><button data-t="no">Notas</button><button data-t="ps">Peso</button></div>
+ <button data-t="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Hoy</span></button>
+ <button data-t="ag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Agenda</span></button>
+ <button data-t="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Plan</span></button>
+ <button data-t="rs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Resumen</span></button>
+ <button id="masb" type="button" aria-controls="mas" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Más</span></button></nav>
 <div id="dr" role="dialog" aria-modal="true"><div id="drc"></div></div><div id="tip"></div>
 <script id="dj" type="application/json">__DATA__</script>
 <script id="xj" type="application/json">__DET__</script>
@@ -906,7 +914,8 @@ function notasEnlazar(el){
 // Los filtros de periodo y tipo solo afectan a Entrenamientos
 // ir a una pestaña desde un enlace de la página
 function irA(t){st.tab=t;setTab();scrollTo({top:0,behavior:'instant'})}
-function setTab(){document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['hoy','rs','ag','rd','ls','pl','ar','nu','no','ps'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,ar:renderAr,nu:renderNu,no:renderNo,ps:renderPs})[st.tab]()}
+function setTab(){document.querySelectorAll('#tabs button,nav.barra [data-t]').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('#masb').classList.toggle('on',!!$('#mas [data-t="'+st.tab+'"]'));$('#pest').textContent=$('#tabs [data-t="'+st.tab+'"]').textContent;['hoy','rs','ag','rd','ls','pl','ar','nu','no','ps'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,ar:renderAr,nu:renderNu,no:renderNo,ps:renderPs})[st.tab]()}
 function renderChips(){const TP=tiposPeriodo(st.range);  // ui/actividad.js (spec 0034)
  $('#chips').innerHTML=`<button class="chip ${st.type==='all'?'on':''}" data-t="all">Todos <em>${TP.total}</em></button>`+TP.tipos.map(([t,n])=>`<button class="chip ${st.type===t?'on':''}" data-t="${t}"><i style="background:${ti(t)[2]}"></i>${ti(t)[0]} <em>${n}</em></button>`).join('');
  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{st.type=b.dataset.t;renderChips();setTab()})}
@@ -916,7 +925,16 @@ function navMenu(abrir){const hd=$('header.topbar'),tg=$('#navtg');hd.classList.
 $('#navtg').onclick=e=>{e.stopPropagation();navMenu(!$('header.topbar').classList.contains('open'))};
 document.addEventListener('click',e=>{if($('header.topbar').classList.contains('open')&&!e.target.closest('header.topbar'))navMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('header.topbar').classList.contains('open')){navMenu(false);$('#navtg').focus()}});
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{navMenu(false);st.tab=b.dataset.t;setTab();scrollTo({top:0,behavior:'instant'})});// al cambiar de pestaña, arriba de golpe (spec 0008)
+document.querySelectorAll('#tabs button,nav.barra [data-t]').forEach(b=>b.onclick=()=>{navMenu(false);masMenu(false);st.tab=b.dataset.t;setTab();scrollTo({top:0,behavior:'instant'})});
+// barra inferior del móvil (spec 0087, FR-008): «Más» abre las otras seis pestañas; se cierra al elegir, con clic fuera y con Escape
+function masMenu(abrir){$('#mas').hidden=!abrir;$('#masb').setAttribute('aria-expanded',abrir)}
+$('#masb').onclick=e=>{e.stopPropagation();masMenu($('#mas').hidden)};
+document.addEventListener('click',e=>{if(!$('#mas').hidden&&!e.target.closest('nav.barra'))masMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mas').hidden){masMenu(false);$('#masb').focus()}});
+// En el móvil, los filtros de Actividad salen de la cabecera fija y van encima de la lista (spec 0087, FR-009)
+(()=>{const sub=$('header.topbar .sub'),hd=$('header.topbar .wrap'),mq=matchMedia('(max-width:860px)');
+ const colocar=()=>{if(mq.matches){if(sub.parentElement===hd)$('#ls').before(sub)}else if(sub.parentElement!==hd)hd.append(sub)};
+ colocar();mq.addEventListener?.('change',colocar)})();// al cambiar de pestaña, arriba de golpe (spec 0008)
 document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.range=+b.dataset.r;document.querySelectorAll('#rng button').forEach(x=>x.classList.toggle('on',x===b));st.type='all';renderChips();setTab()});
 /* tema claro / oscuro / automático (preferencia local del navegador) */
 (()=>{const r=document.documentElement,b=$('#theme'),seq=['','light','dark'],sv=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,

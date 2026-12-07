@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-07 — Base de datos elegida en .env: Supabase o PostgreSQL local (spec 0088)
+- **Qué:** `GARMIN_DB_URL` (entorno o `.env`) elige la base y manda sobre `SUPABASE_DB_URL`: dashboard, plan, notas, comidas y sincronización usan la misma, sin tocar código. Vale el PostgreSQL 19 local (`127.0.0.1:5432`, base `garmin`, esquema `garmin`). Sin TLS solo en `localhost`, `127.0.0.1` y `::1`; si la base falla no se prueba otra, y los errores dicen «la base local» o «Supabase» sin la cadena. El pie del dashboard dice de qué base se leyó. Pruebas en `pruebas_conexion.py` (aisladas, nueva entrada `conexion` en `comprobar.py ci`; con `--local`, contra la base local sin cambiar datos). Constitución 2.3.0.
+- **Por qué:** trabajar con la base local, la misma que consulta el MCP `garmin-local`, y volver a Supabase cambiando solo `.env`.
+- **Ficheros:** `plan_bd.py`, `datos_bd.py`, `datos_dashboard.py`, `build_dashboard.py`, `notas_local.py`, `garmin_sync.py`, `garmin_details.py`, `comprobar.py`, `.env.example`, `.specify/memory/constitution.md`, `.claude/rules/privacidad.md`, `CLAUDE.md`, `AGENTS.md`, `ARQUITECTURA.md`, `docs/criterios.md`, `docs/fuente/historial.json`, `docs/ingenieria-inversa.html`, `specs/README.md`, `specs/0088-base-datos-local/`, `CHANGELOG.md`.
+- **Verificación:** `pruebas_conexion.py` en OK (aisladas y `--local`: 13 tablas, escritura en transacción deshecha); `build_dashboard.py` contra la base local sin sincronizar, con plan, coherencia, dashboard, navegador y servidor en OK. Sin probar: una sincronización real contra la base local (necesita tu confirmación) y CI en GitHub.
+- **Commit:** rama `feature/0088-base-datos-local`.
+
 ## 2026-12-07 — Auditoría independiente de las implementaciones (spec 0086, en curso)
 - **Qué:** Codex puede auditar en solo lectura lo que implementa Claude Code y deja `audit.md` con hallazgos, comprobaciones, riesgo y veredicto. `comprobar.py auditoria` valida el informe y decide si se puede integrar: bloquea con P0/P1 sin corregir, rechaza informes obsoletos y limita a dos correcciones más una verificación final. Pruebas en un repositorio temporal (`pruebas_auditoria.py`, 41 casos), incluidas en `comprobar.py ci`. Aclaración aprobada por el propietario: los commits que solo tocan `audit.md` y `handoff.md` de la spec auditada no invalidan el informe. Sin orquestador ni cambios en el ruleset.
 - **Por qué:** detectar errores antes de integrar sin depender de que el propietario revise el código.

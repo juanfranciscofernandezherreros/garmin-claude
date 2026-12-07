@@ -163,9 +163,11 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `ui/comidas.js` | Agenda de comidas (spec 0064): `MOMENTOS_COMIDA`, `comidasDelDia()`, `diasConComidas()`, `momentoPropuesto()` y `comidasApi()` (pide `api/comidas`). Sin DOM. |
 | `ui/articulos.js` | Pestaña Artículos (spec 0065): `articulos()`, `diasQueEncajan()` y `articuloVista()`, que pone en cada bloque «fechas» los días del calendario cuyo título encaja. Sin DOM. |
 | `ui/NotasPantalla.kt` | Pestaña Notas de la app nativa: explica que las notas se usan en el ordenador. |
-| `.env.example` | Ejemplo de `SUPABASE_DB_URL`. La cadena real va en `.env`, ignorado por git. |
+| `.env.example` | Ejemplo de `SUPABASE_DB_URL` y, opcional, de `GARMIN_DB_URL` (spec 0088). Las cadenas reales van en `.env`, ignorado por git. |
 
-Hasta la spec 0041 los datos pasaban por ficheros en `data/` y una PostgreSQL local en Docker (spec 0031); las dos cosas se retiraron.
+**Qué base se usa (spec 0088).** `plan_bd.url_base()` toma `GARMIN_DB_URL` (entorno o `.env`) y, si no está, `SUPABASE_DB_URL`; todo (`plan_bd.py`, `datos_bd.py`, `notas_local.py`, `build_dashboard.py`, `garmin_sync.py`, `garmin_details.py`) pasa por `conectar()`, así que cambiar `.env` cambia la base sin tocar código. Puede ser Supabase o el PostgreSQL 19 local (`127.0.0.1:5432`, base `garmin`, mismo esquema `garmin` y las mismas 13 tablas). `parametros_conexion()` quita el TLS solo si el host es `localhost`, `127.0.0.1` o `::1` (`es_loopback()`); con cualquier otro, TLS como siempre. Si falla, no prueba otra base. `destino()` dice «local» o «Supabase» para el pie del dashboard («leídos de la base local» o «de Supabase») y los errores, que nunca llevan la cadena. Pruebas: `specs/0088-base-datos-local/pruebas_conexion.py` (aisladas, en la matriz de CI como `conexion`; con `--local`, lectura de las 13 tablas y escritura en una transacción que se deshace).
+
+Hasta la spec 0041 los datos pasaban por ficheros en `data/` y una PostgreSQL local en Docker (spec 0031); las dos cosas se retiraron. Desde la spec 0088 se puede volver a usar una PostgreSQL local (instalada, no en Docker) eligiéndola en `.env`; no hay copia automática entre las dos bases.
 
 ### 2.6 APK de Android (spec 0032)
 
@@ -255,7 +257,7 @@ Flujo: `build_dashboard.py` → `exportar_app.js` → `datos.json` → `datos_re
 
 ---
 
-## 3. Datos (Supabase, esquema `garmin`)
+## 3. Datos (esquema `garmin`, en Supabase o en la base local que elija `.env`)
 
 Proyecto `garmin-claude`. Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado en todas las tablas, sin políticas y sin permisos para la clave pública; el esquema no está expuesto en la API. Definición en `db/esquema_supabase.sql`.
 

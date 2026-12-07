@@ -587,6 +587,14 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0085 | SC-008 | Las comprobaciones existentes aplicables continúan en OK. | Cumple | `comprobar.py coherencia`, `docs`, `specs` y `git` en OK al cierre |
 | 0085 | SC-009 | El check estable queda disponible para seleccionarse posteriormente en la protección de `main`. | Cumple | Check «CI / calidad obligatoria» en las PR #59 y #60; ruleset «Protección de main» sin cambios (0085/P1) |
 | 0085 | SC-010 | El workflow es compatible con Spec Kit, Codex y Claude Code. | Cumple | Un solo comando, `comprobar.py ci`, para los dos agentes y GitHub; sin cambios en Spec Kit ni en los hooks |
+| 0087 | SC-001 | Un entorno local configurado conecta y lee datos de prueba sin modificar servicios remotos. | Histórico | Spec sustituida por la 0088 antes de implementarse; lo cubre 0088/SC-001 a SC-004 |
+| 0087 | SC-002 | La ausencia, invalidez o inaccesibilidad de la base da un diagnóstico claro y un fallo controlado. | Histórico | Spec sustituida por la 0088 antes de implementarse; lo cubre 0088/SC-001 a SC-004 |
+| 0087 | SC-003 | No hay cadenas reales, credenciales ni datos personales en ficheros versionados, errores o registros. | Histórico | Spec sustituida por la 0088 antes de implementarse; lo cubre 0088/SC-001 a SC-004 |
+| 0087 | SC-004 | La configuración local se cambia sin editar código y sin respaldo remoto implícito. | Histórico | Spec sustituida por la 0088 antes de implementarse; lo cubre 0088/SC-001 a SC-004 |
+| 0088 | SC-001 | Cambiar `.env` cambia la base usada por dashboard, plan, datos y sincronización sin editar código. | Cumple | `pruebas_conexion.py`: `GARMIN_DB_URL` manda sobre `SUPABASE_DB_URL` y el entorno sobre `.env`; todo pasa por `plan_bd.conectar()` |
+| 0088 | SC-002 | Las operaciones locales de lectura y escritura funcionan contra las 13 tablas del esquema `garmin`. | Cumple | `pruebas_conexion.py --local`: 13 tablas leídas, permiso de escritura y escritura en transacción deshecha; dashboard generado desde la base local |
+| 0088 | SC-003 | TLS solo se desactiva para loopback y permanece activo para otros hosts. | Cumple | `pruebas_conexion.py`: sin TLS en `localhost`, `127.0.0.1` y `::1`; con TLS en hosts remotos, `127.0.0.2` y `localhost.example.com` |
+| 0088 | SC-004 | Ningún error ni registro contiene la cadena completa o credenciales. | Cumple | `pruebas_conexion.py`: cadena ausente, inválida e inaccesible (local y remota) y el aviso de TLS, sin contraseña ni host |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

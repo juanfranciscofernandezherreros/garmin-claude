@@ -136,3 +136,4 @@ Como propietario, quiero un check estable que pueda seleccionarse posteriormente
 - 2026-12-07 — creada como borrador tras revisar `main`, las specs 0082 y 0084 y la protección actual del repositorio.
 - 2026-12-07 — el propietario aprueba crear la rama y la spec, y acepta `comprobar.py ci` como comando local unificado.
 - 2026-12-07 — el propietario aprueba la spec y autoriza preparar el plan.
+- 2026-12-07 — el propietario aprueba el plan y autoriza generar las tareas.

@@ -2,7 +2,7 @@
 
 **Carpeta**: `specs/0085-ci-calidad-automatica/` | **Spec**: [spec.md](spec.md)
 
-**Estado del plan**: pendiente de aprobación del propietario.
+**Estado del plan**: aprobado por el propietario el 2026-12-07.
 
 ## Resumen
 

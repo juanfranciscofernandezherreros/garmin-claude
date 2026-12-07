@@ -1,6 +1,6 @@
 # Investigación técnica — Spec 0082
 
-**Fecha**: 2026-12-07 | **Estado**: investigación documental y validación de la instalación hecha (ver «Evidencias»); pruebas con Codex pendientes.
+**Fecha**: 2026-12-07 | **Estado**: investigación documental, validación de la instalación y versiones en Windows hechas (ver «Evidencias»); pruebas con Codex pendientes.
 
 ## Evidencia del repositorio
 
@@ -45,5 +45,15 @@ Comando candidato, NO validado en 1.4.6: `specify integration install codex`. Ru
 | Hooks Git activos y extensión funcional | La copia nueva no traía `core.hooksPath`; se activó con `git config core.hooksPath .githooks` y `comprobar.py git` da OK. Los commits de la spec pasan por `pre-commit` y `commit-msg`. |
 | Hooks de Git independientes del agente | Copia aislada con `core.hooksPath=.githooks`: commit en `main`, mensaje sin formato y mensaje con otro número, rechazados; commit válido en `feature/0082-prueba`, aceptado; `pre-push` a `main`, rechazado. Valen igual para cualquier agente que haga commits. El bloqueo de edición de `.claude/settings.json` sigue siendo solo de Claude (sin cambios). |
 | Sesiones nuevas y transferencia real | **Pendiente**: requiere Codex y sesiones nuevas en el equipo del propietario (ver `quickstart.md`). |
+
+### Evidencias en Windows (2026-12-07, Claude Code, T003)
+
+| Comprobación | Resultado |
+|---|---|
+| Versiones | Spec Kit CLI 1.4.6 (Python 3.14.6, Windows AMD64), **Codex CLI 0.173.0**, Claude Code 2.1.337, Git 2.55.0.windows.3; extensión `git` 1.0.9 registrada para `claude` y `codex` (`.specify/extensions/.registry`); `integration.json` con `claude` (por defecto) y `codex`, los dos con `script: ps` |
+| Hooks | `.githooks/pre-commit`, `commit-msg`, `pre-push` y `comun.sh` presentes. La copia de trabajo que crea la app de escritorio trae `core.hooksPath` con la ruta absoluta de la carpeta principal (en `config.worktree`), que `comprobar.py git` rechaza; con `.githooks` a nivel de esa copia, OK (P7 de `spec.md`) |
+| `auto-commit.ps1` (AUD-001) | Copia aislada con un fichero ajeno sin seguimiento y otro modificado: con la configuración nueva, seis eventos (`after_specify`, `after_clarify`, `after_plan`, `after_tasks`, `after_implement`, `before_implement`) salen con 0, sin commit y sin añadir nada al índice. Con `after_specify` reactivado, el script hace `git add .` y el commit mete `notas-ajenas.txt` y el otro cambio. Ejecutado con Windows PowerShell 5.1 (no hay `pwsh` 7 en el equipo) |
+| Sesiones de Codex | Ninguna sobre la 0082: la última en `~/.codex/sessions` es del 2026-12-05 y no la cita. No hay evidencias de Codex en la rama ni en las notas compartidas |
+| `claude -p` | «Credit balance is too low»: las sesiones nuevas de Claude se hicieron con agentes arrancados sin contexto (ver `quickstart.md` §4b) |
 
 No incluir salidas con secretos, datos de salud o conversaciones completas. Registrar solo resultados necesarios y reproducibles.

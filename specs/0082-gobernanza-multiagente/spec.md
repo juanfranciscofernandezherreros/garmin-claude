@@ -189,6 +189,7 @@ Orquestación automática entre agentes; auditoría independiente automática; c
 | P4 | Incorporar un orquestador y una máquina de estados | pendiente |
 | P5 | Crear observabilidad y evaluaciones de agentes | pendiente |
 | P6 | Evaluar la incorporación de un servidor MCP compartido | pendiente |
+| P7 | Las copias de trabajo que crea la app de escritorio traen `core.hooksPath` con la ruta absoluta de la carpeta principal, que `comprobar.py git` rechaza, y `AGENTS.md` §5 admite dos lecturas con un valor distinto de `.githooks` (activarlo o pararse). Decidir si se normaliza o se acepta esa ruta y aclarar el texto | pendiente |
 
 ## 13. Registro de cambios de la spec
 
@@ -199,5 +200,6 @@ Orquestación automática entre agentes; auditoría independiente automática; c
 | 2026-12-07 | El propietario aprueba el plan técnico y solicita tasks.md y análisis de coherencia. |
 | 2026-12-07 | Claude Code recupera la rama y ejecuta el análisis de coherencia con el procedimiento oficial de `speckit-analyze` 1.4.6 (solo lectura). Hallazgos: colisión del número 0082 con la rama `docs/0082-indice-specs`, sin integrar (el propietario decide seguir con 0082); el principio III choca con versionar los skills de Codex (el propietario elige versionarlos en `.agents/skills/` y precisar el principio en la 2.2.0); y la sesión no tiene Codex, Windows ni Supabase (el propietario autoriza implementar lo verificable y dejar pendientes las pruebas reales). Estado: `en curso`. |
 | 2026-12-07 | Auditoría independiente (ChatGPT) del commit `dddfa55`: AUD-001 a AUD-004 (ver `analysis.md`). El propietario autoriza desactivar los commits automáticos de Spec Kit (AUD-001, cambia el plan); AUD-002 a AUD-004 se resuelven dentro del alcance. |
+| 2026-12-07 | Validación final (Claude Code, Windows): T003, AUD-001 con `auto-commit.ps1`, 14 escenarios de Claude en copias aisladas con agentes sin contexto (`quickstart.md` §4b) y comprobaciones T033–T035 en OK. No hay resultados de Codex: T009, T011, T015, T016, T022 y T025 siguen pendientes y la spec, `en curso` (32/42). Nuevo pendiente P7. |
 
 **Nota de materialización**: aprobaciones registradas a partir de las manifestaciones explícitas del propietario en la conversación; no equivalen a autorización de publicación. Número y rama pendientes de confirmar localmente. Sin implementación ni pruebas ejecutadas.

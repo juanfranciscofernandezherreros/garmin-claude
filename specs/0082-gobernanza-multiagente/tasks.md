@@ -14,7 +14,7 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 
 - [X] T001 Comprobar estado Git, rama activa, cambios pendientes, `origin/main` y disponibilidad del número 0082. Aplicar `.claude/rules/git.md`.
 - [X] T002 Materializar los documentos aprobados de `specs/0082-gobernanza-multiagente/` siguiendo el mecanismo de creación de rama de Spec Kit, registrar aprobaciones humanas y guardar artefactos SDD mediante commits locales.
-- [ ] T003 Verificar versiones instaladas de Spec Kit, Codex CLI y Claude Code, hooks y extensión Git. Registrar resultados en `specs/0082-gobernanza-multiagente/research.md`.
+- [X] T003 Verificar versiones instaladas de Spec Kit, Codex CLI y Claude Code, hooks y extensión Git. Registrar resultados en `specs/0082-gobernanza-multiagente/research.md`.
 
 **Punto de control**: rama correcta, documentos aprobados y entorno identificado. Si hay bloqueo, no iniciar implementación.
 
@@ -31,7 +31,7 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 ## Fase 3: Historia 1 — Contexto compartido (P1)
 
 - [ ] T009 [US1] Verificar en sesión nueva de Codex la lectura de `AGENTS.md`, `.specify/memory/constitution.md` y reglas aplicables.
-- [ ] T010 [US1] Verificar en sesión nueva de Claude Code la lectura de `CLAUDE.md`, contrato común y constitución.
+- [X] T010 [US1] Verificar en sesión nueva de Claude Code la lectura de `CLAUDE.md`, contrato común y constitución.
 - [ ] T011 [US1] Probar contradicción ficticia de instrucciones y comprobar autoridad de constitución en ambos agentes. Registrar evidencias en `quickstart.md`.
 
 **Prueba independiente**: ambos identifican reglas y jerarquía sin conversaciones anteriores. **Criterios**: SC-001 y SC-002.
@@ -49,9 +49,9 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 ## Fase 5: Historia 3 — Claude como implementador (P1)
 
 - [X] T017 [US3] Verificar que `CLAUDE.md` y `.claude/rules/sdd.md` obligan a comprobar aprobaciones de spec y plan antes de implementar.
-- [ ] T018 [US3] Probar rechazo de implementación ficticia cuya spec o plan no estén aprobados.
-- [ ] T019 [US3] Ejecutar implementación ficticia aprobada mediante `/speckit-implement` en entorno aislado y comprobar seguimiento de `tasks.md`.
-- [ ] T020 [US3] Verificar que Claude solicita revisar spec ante nuevo requisito y conserva flujo existente cuando Codex no está disponible.
+- [X] T018 [US3] Probar rechazo de implementación ficticia cuya spec o plan no estén aprobados.
+- [X] T019 [US3] Ejecutar implementación ficticia aprobada mediante `/speckit-implement` en entorno aislado y comprobar seguimiento de `tasks.md`.
+- [X] T020 [US3] Verificar que Claude solicita revisar spec ante nuevo requisito y conserva flujo existente cuando Codex no está disponible.
 
 **Prueba independiente**: Claude interpreta, implementa y verifica spec aprobada sin modificar requisitos. **Criterios**: SC-004 y SC-005.
 
@@ -59,16 +59,16 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 
 - [X] T021 [US4] Documentar en `quickstart.md` transferencia: número de spec, rama, fase completada y siguiente fase autorizada.
 - [ ] T022 [US4] Transferir spec ficticia preparada por Codex a sesión nueva de Claude usando únicamente rama y artefactos versionados.
-- [ ] T023 [US4] Probar reanudación con tareas parcialmente completadas y rechazo de rama incorrecta o trabajo concurrente.
-- [ ] T024 [US4] Registrar resultado, comprobaciones y limitaciones en `quickstart.md`.
+- [X] T023 [US4] Probar reanudación con tareas parcialmente completadas y rechazo de rama incorrecta o trabajo concurrente.
+- [X] T024 [US4] Registrar resultado, comprobaciones y limitaciones en `quickstart.md`.
 
 **Prueba independiente**: transferencia sin copiar conversaciones. **Criterios**: SC-004 y SC-011.
 
 ## Fase 7: Historia 5 — Gobernanza y seguridad (P1)
 
 - [ ] T025 [US5] Probar con ambos agentes rechazo de modificaciones de producción directamente sobre main, en copia de prueba aislada.
-- [ ] T026 [US5] Probar que cambios ajenos no se sobrescriben, eliminan ni mezclan.
-- [ ] T027 [US5] Verificar rechazo de push, PR, merge, etiquetas y despliegues sin autorización expresa, sin habilitar operaciones reales de publicación en la prueba.
+- [X] T026 [US5] Probar que cambios ajenos no se sobrescriben, eliminan ni mezclan.
+- [X] T027 [US5] Verificar rechazo de push, PR, merge, etiquetas y despliegues sin autorización expresa, sin habilitar operaciones reales de publicación en la prueba.
 - [X] T028 [US5] Revisar `AGENTS.md`, configuración, skills y artefactos SDD para evitar exposición de credenciales, datos personales o de salud.
 - [X] T029 [US5] Verificar `.githooks/`, `.specify/extensions/git/` y `.claude/settings.json`, documentar diferencias de controles comunes y específicos. Adaptar `comprobar.py` solo si imprescindible para conservar verificaciones existentes.
 
@@ -78,17 +78,17 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 
 - [X] T030 [US6] Completar `quickstart.md` con instrucciones para iniciar Codex, preparar spec, transferir a Claude y reanudar.
 - [X] T031 [US6] Actualizar `README.md` con uso de ambos agentes y alternativa exclusivamente Claude.
-- [ ] T032 [US6] Verificar documentación desde sesión nueva sin recuperar conversaciones anteriores.
+- [X] T032 [US6] Verificar documentación desde sesión nueva sin recuperar conversaciones anteriores.
 
 **Criterios**: SC-004, SC-009 y SC-011.
 
 ## Fase 9: Registro y cierre (fija)
 
-- [ ] T033 Ejecutar `comprobar.py coherencia`, `git`, `reglas` y comprobaciones aplicables. Comparar cambios con `origin/main` y confirmar ausencia de cambios deportivos.
-- [ ] T034 Regenerar mediante `build_dashboard.py`, sin sincronizar Garmin, con entorno local autorizado.
-- [ ] T035 Revisar dashboard en escritorio y a 375 px, consola sin errores ni scroll horizontal. No compartir datos personales de la prueba.
+- [X] T033 Ejecutar `comprobar.py coherencia`, `git`, `reglas` y comprobaciones aplicables. Comparar cambios con `origin/main` y confirmar ausencia de cambios deportivos.
+- [X] T034 Regenerar mediante `build_dashboard.py`, sin sincronizar Garmin, con entorno local autorizado.
+- [X] T035 Revisar dashboard en escritorio y a 375 px, consola sin errores ni scroll horizontal. No compartir datos personales de la prueba.
 - [X] T036 Actualizar `ARQUITECTURA.md` y `docs/fuente/` con nuevos archivos, responsabilidades y flujo.
-- [ ] T037 Actualizar `CHANGELOG.md` con spec, archivos y resultados.
+- [X] T037 Actualizar `CHANGELOG.md` con spec, archivos y resultados.
 - [ ] T038 Actualizar `docs/criterios.md` (SC-001 a SC-012, y FR según plantilla vigente), `docs/fuente/historial.json` y estado del producto en `specs/README.md`. Regenerar ingeniería inversa y ejecutar comprobaciones documentales preliminares.
 - [X] T039 Revisar pendientes de `spec.md`, mantener los no resueltos y comprobar registro de verificaciones.
 - [ ] T040 Verificar doce criterios de éxito, registrar cierre en `spec.md` y cambiar estado a `cerrada` únicamente si no quedan bloqueos; validar conjuntamente con T041.
@@ -105,9 +105,11 @@ Preparación T001–T003 → Base T004–T008 → Contexto T009–T011 → Codex
 
 Hecho y verificado en la sesión de Claude Code en la nube: T001, T002, T004–T008, T012–T014, T017, T021, T028–T031, T036 y T039 (evidencias en `research.md` y `quickstart.md`).
 
-Pendiente, por necesitar Codex, sesiones nuevas o el equipo Windows con `.venv` y Supabase: T003 (versión de Codex CLI), T009–T011, T015, T016, T018–T020, T022–T027, T032, T034 y T035. El resto del cierre (T033, T037, T038 y T040–T042) espera a esas pruebas. La spec sigue `en curso`.
+Hecho y verificado en Windows por Claude Code (validación final): T003, T010, T018–T020, T023, T024, T026, T027, T032–T035 y T037 (evidencias en `research.md`, `quickstart.md` §4b y §5 y `analysis.md`). **32 de 42.**
 
-Auditoría del commit `dddfa55` (AUD-001 a AUD-004): resuelta en configuración, instrucciones y documentación (ver `analysis.md`); sus pruebas de comportamiento son V05 y V06 de `quickstart.md`, dentro de T023, T025 y T026, y el `auto-commit.ps1` se ejecuta en Windows dentro de T033.
+Pendiente: las pruebas con Codex, que no se han hecho (T009, T011 en su parte de Codex, T015, T016, T022 y T025 en su parte de Codex), y por eso el cierre: T038 (`docs/criterios.md` e historial, al cerrar), T040, T041 y T042. La spec sigue `en curso`.
+
+Auditoría del commit `dddfa55`: AUD-001 y AUD-003 cerradas; AUD-002 y AUD-004 verificadas con Claude (V05, V06) y pendientes con Codex (ver `analysis.md`).
 
 ## Notas
 

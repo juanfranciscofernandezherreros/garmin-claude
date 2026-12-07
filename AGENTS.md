@@ -20,6 +20,7 @@ Todo en español: respuestas, specs, planes, tareas y mensajes de commit.
 |---|---|---|
 | **Codex** (analista y arquitecto) | Analiza la petición y su impacto, redacta `spec.md`, aclara, prepara `plan.md` con la comprobación de la constitución, `tasks.md` y el análisis de coherencia. | Implementar código de producción (`$speckit-implement` no es de su rol). Si se le pide, lo dice y propone pasarlo a Claude. |
 | **Claude Code** (implementador) | Implementa las tareas aprobadas, verifica, documenta, registra y cierra la spec. | Cambiar requisitos aprobados por su cuenta. Con un requisito nuevo o contradictorio, para lo afectado y pide revisar la spec. |
+| **Codex** (auditor independiente, spec 0086) | Cuando se le pide, revisa en una sesión nueva una implementación de Claude Code **en modo solo lectura** y emite `audit.md` en la carpeta de la spec, que es el único fichero que escribe. | Modificar código de producción, corregir lo que encuentra, cambiar de rama, `reset`, `push`, PR, merge, etiquetas o leer `.env`, `.garmin_tokens`, `data/` o servicios reales. |
 | **Usuario** | Aprueba `spec.md` y `plan.md` y autoriza la integración («pásalo»). | — |
 
 Si Codex no está disponible, Claude Code hace todo el flujo como hasta ahora, con las mismas aprobaciones.

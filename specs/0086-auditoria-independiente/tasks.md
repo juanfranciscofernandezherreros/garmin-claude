@@ -91,10 +91,10 @@
 
 **Objetivo**: coherencia, documentación y transferencia verificable a Claude Code.
 
-- [ ] T024 Ejecutar `comprobar.py auditoria`, `ci`, `transferencia`, `git`, `specs`, `docs` y las comprobaciones aplicables; registrar por separado obligatorias superadas, fallidas y omitidas con su motivo (FR-003, FR-012, SC-007).
-- [ ] T025 Preparar `specs/0086-auditoria-independiente/handoff.md` para Claude Code con commit base, tareas autorizadas y comprobaciones ejecutadas.
-- [ ] T026 Actualizar `ARQUITECTURA.md` y `CHANGELOG.md` con los ficheros, proceso y verificaciones de la spec 0086.
-- [ ] T027 Actualizar `docs/fuente/historial.json` y ejecutar `python docs/generar.py` si las reglas documentales lo requieren.
+- [X] T024 Ejecutar `comprobar.py auditoria`, `ci`, `transferencia`, `git`, `specs`, `docs` y las comprobaciones aplicables; registrar por separado obligatorias superadas, fallidas y omitidas con su motivo (FR-003, FR-012, SC-007).
+- [X] T025 Preparar `specs/0086-auditoria-independiente/handoff.md` para Claude Code con commit base, tareas autorizadas y comprobaciones ejecutadas.
+- [X] T026 Actualizar `ARQUITECTURA.md` y `CHANGELOG.md` con los ficheros, proceso y verificaciones de la spec 0086.
+- [X] T027 Actualizar `docs/fuente/historial.json` y ejecutar `python docs/generar.py` si las reglas documentales lo requieren.
 - [ ] T028 Revisar pendientes fuera de alcance en `spec.md`, cerrar la spec y registrar el cierre solo después de verificar todas las tareas.
 
 ---

@@ -30,9 +30,9 @@
 
 ## Fase 5: Cierre
 
-- [ ] T015 Actualizar `docs/criterios.md`, `docs/fuente/historial.json` y `specs/README.md` si corresponde.
-- [ ] T016 Ejecutar comprobaciones `coherencia`, `docs`, `specs` y `git`, y regenerar documentación.
-- [ ] T017 Validar todos los criterios de éxito, cerrar la spec y crear el commit final.
+- [X] T015 Actualizar `docs/criterios.md`, `docs/fuente/historial.json` y `specs/README.md` si corresponde.
+- [X] T016 Ejecutar comprobaciones `coherencia`, `docs`, `specs` y `git`, y regenerar documentación.
+- [X] T017 Validar todos los criterios de éxito, cerrar la spec y crear el commit final.
 
 ## Dependencias
 

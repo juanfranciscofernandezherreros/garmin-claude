@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: mejorar y optimizar el flujo de trabajo cuando Codex y Claude colaboran sobre una misma rama.
 
@@ -109,3 +109,5 @@ Como propietario, quiero conocer la fase exacta de cada cambio y sus comprobacio
 - 2026-12-07 — el propietario aprueba la spec y autoriza preparar el plan.
 - 2026-12-07 — el propietario aprueba el plan y autoriza generar las tareas.
 - 2026-12-07 — Claude Code recibe el handoff de Codex (ded7a6e, transferencia en OK). Al contrastar T001–T010, T006 no validaba el estado ni las aprobaciones de la spec: corregida en `comprobar.py` (1964378). Con autorización del propietario, la rama pasa de la carpeta principal a la copia de trabajo de Claude Code y `handoff.md` cambia su copia oficial.
+- 2026-12-07 — T011–T014 verificadas con `pruebas_transferencia.py` (26 escenarios en OK) y T015–T016 con `comprobar.py coherencia`, `reglas`, `docs`, `specs` y `git` en OK. SC-001 se cumple en parte (0084/P4) y SC-002 se cumple tras corregir T006.
+- 2026-12-07 — cerrada.

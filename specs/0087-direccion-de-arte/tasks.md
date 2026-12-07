@@ -50,10 +50,10 @@
 
 **Prueba independiente**: revisar Peso y Forma con datos ficticios y comprobar que las escalas y fechas son honestas.
 
-- [ ] T012 [US2] Separar o rotular las escalas de los gráficos de peso y composición en `ui/peso.js` sin cambiar magnitudes ni cálculos (FR-004, SC-004).
-- [ ] T013 [US2] Corregir en `ui/forma.js` los dominios plausibles, atípicos señalados y fechas proporcionales del ritmo, FC y eficiencia (FR-005, FR-006, SC-004).
-- [ ] T014 [US2] Aplicar reglas comunes de ejes, series, leyendas y descripciones accesibles en `ui/forma.js`, `ui/peso.js`, `ui/actividad.js` y `ui/nutricion.js` (FR-007, SC-004).
-- [ ] T015 [US2] Verificar con `comprobar_navegador.js` que ningún gráfico tiene doble escala sin rotular, eje engañoso o texto menor de 12 px (FR-004–FR-007).
+- [X] T012 [US2] Separar o rotular las escalas de los gráficos de peso y composición en `ui/peso.js` sin cambiar magnitudes ni cálculos (FR-004, SC-004).
+- [X] T013 [US2] Corregir en `ui/forma.js` los dominios plausibles, atípicos señalados y fechas proporcionales del ritmo, FC y eficiencia (FR-005, FR-006, SC-004).
+- [X] T014 [US2] Aplicar reglas comunes de ejes, series, leyendas y descripciones accesibles en `ui/forma.js`, `ui/peso.js`, `ui/actividad.js` y `ui/nutricion.js` (FR-007, SC-004).
+- [X] T015 [US2] Verificar con `comprobar_navegador.js` que ningún gráfico tiene doble escala sin rotular, eje engañoso o texto menor de 12 px (FR-004–FR-007).
 
 **Punto de control**: los gráficos no exageran ni ocultan tendencias.
 

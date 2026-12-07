@@ -4,15 +4,15 @@
 
 ## Fase 1: Preparación e inventario
 
-- [ ] T001 Revisar todas las entradas actuales de `comprobar.py` y clasificarlas como obligatorias, opcionales u omitidas para CI.
-- [ ] T002 Fijar versiones de Python/Node y dependencias mínimas reproducibles para el runner en `research.md` y los ficheros de soporte.
-- [ ] T003 Definir el contrato de resultados `OK`, `ERROR` y `OMITIDA`, la obligatoriedad y el nombre estable `CI / calidad obligatoria`.
+- [X] T001 Revisar todas las entradas actuales de `comprobar.py` y clasificarlas como obligatorias, opcionales u omitidas para CI.
+- [X] T002 Fijar versiones de Python/Node y dependencias mínimas reproducibles para el runner en `research.md` y los ficheros de soporte.
+- [X] T003 Definir el contrato de resultados `OK`, `ERROR` y `OMITIDA`, la obligatoriedad y el nombre estable `CI / calidad obligatoria`.
 
 ## Fase 2: Matriz local unificada
 
-- [ ] T004 Implementar `comprobar.py ci` reutilizando las funciones existentes sin duplicar pruebas.
-- [ ] T005 Añadir clasificación de pruebas, motivos de omisión y código de salida global.
-- [ ] T006 Añadir pruebas sintéticas de fallo y omisión obligatoria sin modificar el entorno real.
+- [X] T004 Implementar `comprobar.py ci` reutilizando las funciones existentes sin duplicar pruebas.
+- [X] T005 Añadir clasificación de pruebas, motivos de omisión y código de salida global.
+- [X] T006 Añadir pruebas sintéticas de fallo y omisión obligatoria sin modificar el entorno real.
 
 ## Fase 3: Workflow GitHub Actions
 
@@ -23,8 +23,8 @@
 
 ## Fase 4: Seguridad y pruebas aisladas
 
-- [ ] T011 Ejecutar las pruebas Git y transferencia en repositorios temporales sin remoto con escritura.
-- [ ] T012 Verificar ausencia de acceso a `.env`, `.garmin_tokens`, `data/`, Garmin y Supabase.
+- [X] T011 Ejecutar las pruebas Git y transferencia en repositorios temporales sin remoto con escritura.
+- [X] T012 Verificar ausencia de acceso a `.env`, `.garmin_tokens`, `data/`, Garmin y Supabase.
 - [ ] T013 Probar una PR válida, una prueba fallida y una omisión obligatoria, registrando resultados sin marcar lo no ejecutado.
 - [ ] T014 Confirmar cancelación de ejecuciones obsoletas y ausencia de modificaciones en `main`, ramas y etiquetas reales.
 

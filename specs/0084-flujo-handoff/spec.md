@@ -100,6 +100,8 @@ Como propietario, quiero conocer la fase exacta de cada cambio y sus comprobacio
 | P1 | Orquestación automática entre agentes | Diseño inicial | baja | pendiente |
 | P2 | Servidor MCP compartido | Diseño inicial | baja | pendiente |
 | P3 | Observabilidad de costes y ejecuciones | Diseño inicial | baja | pendiente |
+| P4 | Probar la transferencia con una sesión nueva sin contexto y con Codex como receptor real (SC-001) | T011 | media | pendiente |
+| P5 | Las copias de trabajo de Claude Code nacen con `core.hooksPath` absoluto (hacia los hooks de la carpeta principal) en `config.worktree`; `transferencia` y `git` exigen `.githooks` | Traslado de la rama | baja | pendiente |
 
 ## Registro de cambios de la spec
 

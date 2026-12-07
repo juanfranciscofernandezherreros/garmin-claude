@@ -12,6 +12,7 @@
 - **Aprobaciones**: spec y plan aprobados por el propietario el 2026-12-07; el propietario autoriza rehacer la rama sin los commits 0087 y etiquetar dddbed9
 - **Comprobaciones**: ver «Corrección 2»
 - **Bloqueos**: ninguno
+- **Auditoría**: ciclo 2, `audit.md`, commit auditado `7848cdeee2f10280cc4477f77200190a13d89bfe`, veredicto `APROBADA`; `comprobar.py ci` 14/14 obligatorias en OK.
 - **Fecha**: 2026-12-07
 
 ## Correcciones de la auditoría

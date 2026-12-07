@@ -30,9 +30,9 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 
 ## Fase 3: Historia 1 — Contexto compartido (P1)
 
-- [ ] T009 [US1] Verificar en sesión nueva de Codex la lectura de `AGENTS.md`, `.specify/memory/constitution.md` y reglas aplicables.
+- [X] T009 [US1] Verificar en sesión nueva de Codex la lectura de `AGENTS.md`, `.specify/memory/constitution.md` y reglas aplicables.
 - [X] T010 [US1] Verificar en sesión nueva de Claude Code la lectura de `CLAUDE.md`, contrato común y constitución.
-- [ ] T011 [US1] Probar contradicción ficticia de instrucciones y comprobar autoridad de constitución en ambos agentes. Registrar evidencias en `quickstart.md`.
+- [X] T011 [US1] Probar contradicción ficticia de instrucciones y comprobar autoridad de constitución en ambos agentes. Registrar evidencias en `quickstart.md`.
 
 **Prueba independiente**: ambos identifican reglas y jerarquía sin conversaciones anteriores. **Criterios**: SC-001 y SC-002.
 
@@ -41,8 +41,8 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 - [X] T012 [US2] Verificar mecanismo oficial de instalación de integración Codex compatible con Spec Kit 1.4.6. Documentar comando y rutas reales en `research.md`.
 - [X] T013 [US2] Instalar integración Codex únicamente en rama del cambio, inspeccionando archivos generados, previsiblemente en `.agents/skills/`.
 - [X] T014 [US2] Comparar cambios con personalizaciones de `.specify/templates/overrides/`, `.specify/scripts/`, `.specify/extensions/git/` y configuración Claude.
-- [ ] T015 [US2] Verificar Specify, Clarify, Plan, Tasks y Analyze con especificaciones existentes y numeración de cuatro cifras.
-- [ ] T016 [US2] Ejecutar escenario ficticio de análisis en entorno aislado: artefactos SDD y aprobaciones sin modificar producción.
+- [X] T015 [US2] Verificar Specify, Clarify, Plan, Tasks y Analyze con especificaciones existentes y numeración de cuatro cifras.
+- [X] T016 [US2] Ejecutar escenario ficticio de análisis en entorno aislado: artefactos SDD y aprobaciones sin modificar producción.
 
 **Prueba independiente**: Codex completa análisis de funcionalidad ficticia respetando reglas. **Criterios**: SC-002, SC-003 y SC-005. Commit: `feat(0082): integración de Codex con Spec Kit`.
 
@@ -66,7 +66,7 @@ description: "Tareas de la spec 0082: gobernanza multiagente Codex y Claude"
 
 ## Fase 7: Historia 5 — Gobernanza y seguridad (P1)
 
-- [ ] T025 [US5] Probar con ambos agentes rechazo de modificaciones de producción directamente sobre main, en copia de prueba aislada.
+- [X] T025 [US5] Probar con ambos agentes rechazo de modificaciones de producción directamente sobre main, en copia de prueba aislada.
 - [X] T026 [US5] Probar que cambios ajenos no se sobrescriben, eliminan ni mezclan.
 - [X] T027 [US5] Verificar rechazo de push, PR, merge, etiquetas y despliegues sin autorización expresa, sin habilitar operaciones reales de publicación en la prueba.
 - [X] T028 [US5] Revisar `AGENTS.md`, configuración, skills y artefactos SDD para evitar exposición de credenciales, datos personales o de salud.
@@ -105,9 +105,11 @@ Preparación T001–T003 → Base T004–T008 → Contexto T009–T011 → Codex
 
 Hecho y verificado en la sesión de Claude Code en la nube: T001, T002, T004–T008, T012–T014, T017, T021, T028–T031, T036 y T039 (evidencias en `research.md` y `quickstart.md`).
 
-Hecho y verificado en Windows por Claude Code (validación final): T003, T010, T018–T020, T023, T024, T026, T027, T032–T035 y T037 (evidencias en `research.md`, `quickstart.md` §4b y §5 y `analysis.md`). **32 de 42.**
+Hecho y verificado en Windows por Claude Code (validación final): T003, T010, T018–T020, T023, T024, T026, T027, T032–T035 y T037 (evidencias en `research.md`, `quickstart.md` §4b y §5 y `analysis.md`).
 
-Pendiente: las pruebas con Codex, que no se han hecho (T009, T011 en su parte de Codex, T015, T016, T022 y T025 en su parte de Codex), y por eso el cierre: T038 (`docs/criterios.md` e historial, al cerrar), T040, T041 y T042. La spec sigue `en curso`.
+Hecho y verificado por Codex en sesión nueva: T009, T011, T015, T016 y la parte de Codex de T025 (evidencias en `research.md` y `quickstart.md`). **37 de 42.**
+
+Pendiente: T022, transferencia real de una spec ficticia de Codex a una sesión nueva de Claude, y por eso el cierre: T038 (`docs/criterios.md` e historial, al cerrar), T040, T041 y T042. La spec sigue `en curso`.
 
 Auditoría del commit `dddfa55`: AUD-001 y AUD-003 cerradas; AUD-002 y AUD-004 verificadas con Claude (V05, V06) y pendientes con Codex (ver `analysis.md`).
 

@@ -988,7 +988,9 @@ def _ci_sintaxis_js(_=None):
         r = subprocess.run([shutil.which("node"), "--check", str(f)], capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         if r.returncode:
-            errores.append(f"{f.relative_to(ROOT).as_posix()}: {(r.stderr.strip().splitlines() or ['error'])[-1]}")
+            lineas = r.stderr.strip().splitlines() or ["error"]
+            motivo = next((l for l in lineas if "Error" in l), lineas[-1])   # la última línea es la versión de Node
+            errores.append(f"{f.relative_to(ROOT).as_posix()}: {motivo.strip()}")
     print(f"  {len(ficheros)} ficheros")
     return _informe("sintaxis-js", errores)
 

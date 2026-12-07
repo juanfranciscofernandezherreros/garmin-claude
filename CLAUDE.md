@@ -15,6 +15,10 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en Supabase y g
 - Proceso con Spec Kit 1.4.6 (desde la 0077) y política de Git en `.claude/rules/git.md` (0078).
 - La política de Git se cumple sola (0080): extensión `git` de Spec Kit, bloqueo en `.claude/settings.json`,
   hooks en `.githooks/` (`core.hooksPath`) y `comprobar.py git`. Nunca `--no-verify` sin permiso.
+- Dos agentes (0082): Codex analiza y planifica, Claude Code **implementa y verifica**. Contrato común,
+  roles y transferencia en `AGENTS.md`; antes de implementar o reanudar,
+  spec `aprobada` o `en curso` con la spec y el plan aprobados en su registro.
+  Sin Codex, Claude hace el flujo completo como siempre.
 
 ## Arrancar y probar
 - Abrir: `Abrir dashboard.bat`. Sincronizar y regenerar todo: `Actualizar dashboard.bat`.
@@ -30,4 +34,5 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en Supabase y g
 - Cada cambio se documenta en `ARQUITECTURA.md`, `CHANGELOG.md` y `docs/criterios.md`.
 - Reglas por tema en `.claude/rules/`.
 
-Las reglas de producto viven en .specify/memory/constitution.md y el estado del producto en specs/README.md
+Las reglas de producto viven en .specify/memory/constitution.md, el contrato común de los agentes en AGENTS.md
+y el estado del producto en specs/README.md

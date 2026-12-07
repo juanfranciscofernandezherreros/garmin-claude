@@ -1,7 +1,9 @@
 <!--
 Informe de sincronización
-- Versión: 2.0.0 → 2.1.0 (menor: principio VIII ampliado, spec 0080)
-- Principio VIII: la política de Git se hace cumplir sola, con cuatro capas (extensión git de Spec Kit, bloqueo de Claude Code, hooks de Git y comprobar.py git); prohibido saltarse los hooks sin autorización.
+- Versión: 2.1.0 → 2.2.0 (menor: principio IX nuevo, spec 0082)
+- Principio IX: colaboración entre agentes. Codex analiza y planifica, Claude Code implementa y verifica, el usuario aprueba; contrato común en AGENTS.md; transferencia manual por la rama y los artefactos de la spec; un solo agente escribiendo por cambio; si no hay Codex, Claude hace el flujo completo como hasta ahora.
+- Principio III: los skills de Spec Kit para Codex (.agents/skills/) los genera Spec Kit y no cuentan como skills propios; «nada programado» vale para cualquier agente.
+- Gobierno: la constitución manda también sobre AGENTS.md.
 - Quitado: nada.
 - Plantillas: no cambian.
 - Pendiente: nada.
@@ -9,7 +11,7 @@ Informe de sincronización
 
 # Constitución de garmin-claude
 
-Panel personal de entrenamiento a partir de Garmin Connect. **Aquí viven las reglas de producto** (spec 0079). Las reglas de `.claude/rules/` las desarrollan por tema y `CLAUDE.md` es la memoria técnica de Claude (stack, arranque, convenciones). Si alguna vez no coinciden, **manda esta constitución** y se corrige el otro fichero en el mismo cambio.
+Panel personal de entrenamiento a partir de Garmin Connect. **Aquí viven las reglas de producto** (spec 0079). Las reglas de `.claude/rules/` las desarrollan por tema, `AGENTS.md` es el contrato común de los agentes (spec 0082) y `CLAUDE.md` es la memoria técnica de Claude (stack, arranque, convenciones). Si alguna vez no coinciden, **manda esta constitución** y se corrige el otro fichero en el mismo cambio.
 
 ## Principios
 
@@ -37,7 +39,7 @@ Todo el entrenamiento va pensado para la media maratón objetivo de la temporada
 - Commits solo en la rama del cambio; push, PR, merge, etiquetas y despliegues, solo con su autorización (principio VIII). Para pasar a main, la regla `pasar-a-main.md`.
 - NADA se escribe en Garmin Connect (entrenamientos, material) sin confirmación explícita (`--ejecutar`).
 - Los datos de Garmin en Supabase se escriben solo con la sincronización y `datos_bd.py`.
-- Todo se ejecuta a mano, cuando el usuario lo pide; no hay nada programado que dependa de Claude. El proyecto tiene un solo skill propio, `dashboard-al-dia`; los `/speckit-*` son del usuario. Si solo pide ver o regenerar el dashboard, NO se sincroniza con Garmin.
+- Todo se ejecuta a mano, cuando el usuario lo pide; no hay nada programado que dependa de un agente. El proyecto tiene un solo skill propio, `dashboard-al-dia`; los `/speckit-*` de Claude son del usuario y los `$speckit-*` de Codex (`.agents/skills/`) los genera Spec Kit y no se editan a mano. Si solo pide ver o regenerar el dashboard, NO se sincroniza con Garmin.
 - NO se toca sin preguntar: la zapatilla y los entrenamientos ya cargados en Garmin; la carpeta antigua `C:\Develop\garmin-apk` (spec 0032); la carpeta `data/`, que ya no se usa.
 
 ### IV. En español
@@ -75,6 +77,17 @@ Todo cambio de ficheros, del tamaño que sea, sigue la regla `git.md` (spec 0078
 
 Flujo obligatorio de cada petición: estado del repositorio → rama base → rama del cambio → spec → plan → tareas → análisis → implementación → commits → pruebas → resumen → autorización → integración.
 
+### IX. Colaboración entre agentes
+
+Codex y Claude Code trabajan con **un solo proceso SDD**, esta constitución y las mismas reglas (spec 0082). El detalle está en `AGENTS.md`.
+
+- Una sola autoridad: esta constitución. `AGENTS.md` (contrato común), `CLAUDE.md` y las reglas la desarrollan sin copiarla; si no coinciden, manda la constitución y el agente lo dice.
+- Roles por defecto: **Codex** analiza, especifica, planifica, prepara las tareas y hace el análisis de coherencia, sin implementar código de producción; **Claude Code** implementa, prueba, documenta, registra y cierra, sin cambiar requisitos aprobados por su cuenta; **el usuario** aprueba la spec, el plan y la integración.
+- La transferencia es manual y solo con lo versionado: número de spec, rama, fase terminada y siguiente fase autorizada. Quien recibe comprueba Git, documentos y aprobaciones antes de tocar nada; con una discrepancia, se para y lo dice.
+- Un solo agente escribe en cada cambio y copia de trabajo a la vez. No hay orquestación ni ejecución automática de agentes.
+- Si Codex no está disponible, Claude Code hace el flujo completo como hasta ahora, con las mismas aprobaciones.
+- Cada agente dice qué verificaciones ha ejecutado y cuáles no; una prueba no hecha nunca se da por superada. Las instrucciones escritas no son una barrera técnica: los controles automáticos son los del principio VIII.
+
 ## Restricciones técnicas
 
 - Python siempre con `.venv\Scripts\python.exe`; JSON con `encoding="utf-8"` y `ensure_ascii=False`.
@@ -97,10 +110,10 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 
 ## Gobierno
 
-- Esta constitución manda sobre `CLAUDE.md` y las reglas. Si una regla o `CLAUDE.md` cambia algo que toca un principio, se revisa aquí en el mismo cambio.
+- Esta constitución manda sobre `AGENTS.md`, `CLAUDE.md` y las reglas. Si una regla, `AGENTS.md` o `CLAUDE.md` cambia algo que toca un principio, se revisa aquí en el mismo cambio.
 - Esta constitución se cambia con una spec, como cualquier otro cambio, y se sube la versión: mayor si se quita o cambia un principio, menor si se añade uno, parche si es redacción.
 - `/speckit-analyze` trata como crítico cualquier incumplimiento de un principio.
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 2.1.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-06
+**Versión**: 2.2.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-07

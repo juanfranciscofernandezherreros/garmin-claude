@@ -31,7 +31,7 @@
  },
  "CLAUDE.md": {
   "grupo": "Claude",
-  "que": "Memoria técnica de Claude, de una pantalla (spec 0079): qué es la app, stack, arranque y pruebas, convenciones y dónde están las reglas de producto (constitución) y el estado del producto (specs/README.md).",
+  "que": "Memoria técnica de Claude, de una pantalla (spec 0079): qué es la app, stack, arranque y pruebas, convenciones y dónde están las reglas de producto (constitución) y el estado del producto (specs/README.md). Desde la spec 0082, el rol de Claude Code (implementar y verificar) y la referencia a `AGENTS.md`.",
   "cuando": "Lo lee Claude en cada sesión"
  },
  "README.md": {
@@ -651,7 +651,7 @@
  },
  ".specify/memory/constitution.md": {
   "grupo": "Claude",
-  "que": "Constitución de Spec Kit en español (spec 0076): las reglas de producto (la media manda, privacidad, decide el usuario, español, un solo sitio para cada dato, una interfaz para todas las salidas, verificado y documentado y control de versiones con Git), sin valores del plan ni personales. Desde la spec 0079 (versión 2.0.0; 2.1.0 con la spec 0080) manda sobre `CLAUDE.md` y `.claude/rules/`, que la desarrollan.",
+  "que": "Constitución de Spec Kit en español (spec 0076): las reglas de producto (la media manda, privacidad, decide el usuario, español, un solo sitio para cada dato, una interfaz para todas las salidas, verificado y documentado y control de versiones con Git), sin valores del plan ni personales. Desde la spec 0079 (versión 2.0.0; 2.1.0 con la spec 0080) manda sobre `CLAUDE.md` y `.claude/rules/`, que la desarrollan. Versión 2.2.0 con la spec 0082: principio IX de colaboración entre agentes (Codex analiza, Claude Code implementa, el usuario aprueba) y manda también sobre `AGENTS.md`.",
   "cuando": "Con `/speckit-plan` y `/speckit-analyze`"
  },
  ".specify/scripts/powershell/create-new-feature.ps1": {
@@ -711,7 +711,7 @@
  },
  ".specify/extensions/git/git-config.yml": {
   "grupo": "Claude",
-  "que": "Configuración de la extensión `git` de Spec Kit (spec 0080): commits automáticos con Conventional Commits tras specify, plan, tasks e implement; la rama, con `GIT_BRANCH_NAME`.",
+  "que": "Configuración de la extensión `git` de Spec Kit (spec 0080): la rama, con `GIT_BRANCH_NAME`. Los commits automáticos, desactivados desde la spec 0082 (sus scripts hacen `git add .`).",
   "cuando": "Con `/speckit-specify` y los demás `/speckit-*`"
  },
  "ui/comparar.js": {
@@ -723,5 +723,85 @@
   "grupo": "Comprobación",
   "que": "Casos de prueba de `ui/comparar.js` con Node (spec 0081): 6:00 → 5:30 min/km, ceros, «Sin datos», deportes distintos, cautela, FC y resumen. Lo lanza `comprobar.py comparar`.",
   "cuando": "Con `comprobar.py comparar`"
+ },
+ "AGENTS.md": {
+  "grupo": "Claude",
+  "que": "Contrato común de los agentes y entrada de Codex (spec 0082): qué leer y qué manda (la constitución), roles, proceso SDD único, transferencia manual entre agentes, Git y privacidad por referencia a sus reglas y qué verificaciones contar.",
+  "cuando": "Lo lee Codex en cada sesión; Claude, por referencia de `CLAUDE.md`"
+ },
+ ".agents/skills/speckit-analyze/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-analyze` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-analyze` en Codex"
+ },
+ ".agents/skills/speckit-checklist/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-checklist` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-checklist` en Codex"
+ },
+ ".agents/skills/speckit-clarify/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-clarify` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-clarify` en Codex"
+ },
+ ".agents/skills/speckit-constitution/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-constitution` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-constitution` en Codex"
+ },
+ ".agents/skills/speckit-converge/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-converge` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-converge` en Codex"
+ },
+ ".agents/skills/speckit-git-commit/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-git-commit` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-git-commit` en Codex"
+ },
+ ".agents/skills/speckit-git-feature/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-git-feature` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-git-feature` en Codex"
+ },
+ ".agents/skills/speckit-git-initialize/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-git-initialize` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-git-initialize` en Codex"
+ },
+ ".agents/skills/speckit-git-remote/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-git-remote` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-git-remote` en Codex"
+ },
+ ".agents/skills/speckit-git-validate/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-git-validate` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-git-validate` en Codex"
+ },
+ ".agents/skills/speckit-implement/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-implement` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-implement` en Codex"
+ },
+ ".agents/skills/speckit-plan/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-plan` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-plan` en Codex"
+ },
+ ".agents/skills/speckit-specify/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-specify` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-specify` en Codex"
+ },
+ ".agents/skills/speckit-tasks/SKILL.md": {
+  "grupo": "Claude",
+  "que": "Skill `speckit-tasks` de Spec Kit para Codex (spec 0082), generado por `specify integration install codex`; no se edita a mano.",
+  "cuando": "Con `$speckit-tasks` en Codex"
+ },
+ ".specify/integrations/codex.manifest.json": {
+  "grupo": "Claude",
+  "que": "Manifiesto de la integración `codex` de Spec Kit (spec 0082): los skills de `.agents/skills/` y su huella.",
+  "cuando": "Con `specify integration`"
  }
 }

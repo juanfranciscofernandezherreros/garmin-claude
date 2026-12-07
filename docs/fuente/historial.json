@@ -75,5 +75,6 @@
  "0078": "Política de Git: rama por cambio, Conventional Commits, autorización para integrar y etiquetas, en la regla git.md y la constitución 1.1.0.",
  "0079": "CLAUDE.md corto como memoria técnica; las reglas de producto en la constitución 2.0.0, que manda, y el estado del producto en specs/README.md.",
  "0080": "La política de Git se cumple sola: extensión git de Spec Kit, bloqueo de Claude Code, hooks de Git (`.githooks/`) y `comprobar.py git`; constitución 2.1.0.",
- "0081": "Comparar entrenamientos en la pestaña Actividad: dos actividades del mismo deporte, diferencias respecto a la más antigua, colores solo con condiciones parecidas, resumen local y «Copiar para Claude» (`ui/comparar.js`, `comprobar.py comparar`)."
+ "0081": "Comparar entrenamientos en la pestaña Actividad: dos actividades del mismo deporte, diferencias respecto a la más antigua, colores solo con condiciones parecidas, resumen local y «Copiar para Claude» (`ui/comparar.js`, `comprobar.py comparar`).",
+ "0082": "Gobernanza multiagente: Codex analiza y planifica y Claude Code implementa y verifica con un solo proceso SDD (`AGENTS.md`, constitución 2.2.0, integración `codex` de Spec Kit en `.agents/skills/`, commits automáticos de Spec Kit desactivados) y transferencia manual por la rama y los artefactos."
 }

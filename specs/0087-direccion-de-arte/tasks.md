@@ -80,10 +80,10 @@
 
 **Prueba independiente**: comparar tarjetas, gráficos, filtros y calendarios en todas las pestañas y ambos temas.
 
-- [ ] T020 [US4] Migrar colores de estado, tipo de actividad y acento en `build_dashboard.py` y `ui/*.js` a las tres familias semánticas (FR-012, SC-003).
-- [ ] T021 [US4] Sustituir emojis de interfaz por iconos SVG monocromo accesibles en `build_dashboard.py` y los módulos `ui/*.js` (FR-013, SC-010).
-- [ ] T022 [US4] Aplicar el diccionario de `ui/tipos.js` a filtros, listas, gráficos y calendarios de `ui/actividad.js`, `ui/plan.js` y `ui/nutricion.js` (FR-014, SC-010).
-- [ ] T023 [US4] Extraer lógica común de presentación a `ui/*.js` sin acceso al DOM cuando corresponda y conservar la paridad del HTML Cordova (FR-011, FR-021).
+- [X] T020 [US4] Migrar colores de estado, tipo de actividad y acento en `build_dashboard.py` y `ui/*.js` a las tres familias semánticas (FR-012, SC-003).
+- [X] T021 [US4] Sustituir emojis de interfaz por iconos SVG monocromo accesibles en `build_dashboard.py` y los módulos `ui/*.js` (FR-013, SC-010).
+- [X] T022 [US4] Aplicar el diccionario de `ui/tipos.js` a filtros, listas, gráficos y calendarios de `ui/actividad.js`, `ui/plan.js` y `ui/nutricion.js` (FR-014, SC-010).
+- [X] T023 [US4] Extraer lógica común de presentación a `ui/*.js` sin acceso al DOM cuando corresponda y conservar la paridad del HTML Cordova (FR-011, FR-021).
 
 ---
 

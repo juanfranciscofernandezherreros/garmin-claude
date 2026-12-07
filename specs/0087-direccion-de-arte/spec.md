@@ -260,6 +260,7 @@ Los detalles menores (H-M1 a H-M9) quedan resueltos: la cabecera no salta, las r
 | P6 | Alinear la barra inferior de la app nativa con la de la web (Hoy, Agenda, Plan, Resumen y «Más»); hoy la nativa lleva Forma y Actividad en lugar de Plan y Resumen | T016 | media | pendiente |
 | P7 | El gráfico de peso de Nutrición dibuja la meta con un valor fijo en el código en lugar de sacarlo de `textos.objetivo` (regla de coherencia) | Revisión de T014 | media | pendiente |
 | P8 | Decimales con punto en lugar de coma en el calendario del Plan (km de cada día) y en «Números clave» de Resumen (km del plan de la semana) | Revisión de T016 | baja | pendiente |
+| P9 | La tabla «Series» de la ficha de fuerza enseña los nombres de ejercicio de Garmin en inglés y el peso con punto decimal | Revisión de T022 | baja | pendiente |
 
 ## Registro de cambios de la spec
 

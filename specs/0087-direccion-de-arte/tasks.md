@@ -93,11 +93,11 @@
 
 **Prueba independiente**: revisar Hoy, Resumen, Agenda, Plan, Nutrición, Forma y Peso a 375 px.
 
-- [ ] T024 [US5] Eliminar repeticiones de sesión, alertas y métricas en `build_dashboard.py`, `ui/plan.js` y módulos afectados sin cambiar datos (FR-015, SC-011).
-- [ ] T025 [US5] Ordenar contenido del día, plegar secciones de consulta, destacar bloque actual y métrica protagonista en `ui/plan.js` y `build_dashboard.py` (FR-016, FR-019, SC-008).
-- [ ] T026 [US5] Convertir tablas de `ui/plan.js`, `ui/nutricion.js` y `ui/peso.js` en filas-tarjeta o detalles desplegables sin scroll horizontal ni vertical interior (FR-017, SC-007).
-- [ ] T027 [US5] Crear el componente común de estado vacío, sin conexión y error en `build_dashboard.py` y módulos que lo consumen, con acciones solo resolutivas (FR-018).
-- [ ] T028 [US5] Actualizar `android/paridad.json` solo si se retira o fusiona contenido visible por T024–T027; no modificar Kotlin/Compose (FR-021).
+- [X] T024 [US5] Eliminar repeticiones de sesión, alertas y métricas en `build_dashboard.py`, `ui/plan.js` y módulos afectados sin cambiar datos (FR-015, SC-011).
+- [X] T025 [US5] Ordenar contenido del día, plegar secciones de consulta, destacar bloque actual y métrica protagonista en `ui/plan.js` y `build_dashboard.py` (FR-016, FR-019, SC-008).
+- [X] T026 [US5] Convertir tablas de `ui/plan.js`, `ui/nutricion.js` y `ui/peso.js` en filas-tarjeta o detalles desplegables sin scroll horizontal ni vertical interior (FR-017, SC-007).
+- [X] T027 [US5] Crear el componente común de estado vacío, sin conexión y error en `build_dashboard.py` y módulos que lo consumen, con acciones solo resolutivas (FR-018).
+- [X] T028 [US5] Actualizar `android/paridad.json` solo si se retira o fusiona contenido visible por T024–T027; no modificar Kotlin/Compose (FR-021). Sin cambios: ninguna tarjeta (`<h2>`) se retira ni se fusiona; solo filas y textos repetidos. `comprobar.py android` en OK.
 
 ---
 

@@ -251,7 +251,7 @@
  },
  "comprobar.py": {
   "grupo": "Comprobación",
-  "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git y `comparar` (spec 0081) prueba la lógica de comparar entrenamientos.",
+  "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git `comparar` (spec 0081) prueba la lógica de comparar entrenamientos y `transferencia` (spec 0084) valida el `handoff.md` entre agentes antes de editar.",
   "cuando": "En la generación, al cerrar una spec o a mano"
  },
  "comprobar_navegador.js": {

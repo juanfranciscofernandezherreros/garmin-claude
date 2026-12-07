@@ -50,10 +50,10 @@ h1{font-size:var(--t4);margin:0;margin-right:auto}
 .chip em{font-style:normal;color:var(--mut)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(12,1fr);margin-top:14px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;box-shadow:var(--sh);min-width:0}
-.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.c3{grid-column:span 3}/* Métricas en número variable (Peso): llenan la fila sin dejar huecos (spec 0087, FR-020) */.kpis{display:flex;flex-wrap:wrap;gap:inherit}.claves{display:grid;gap:8px;grid-template-columns:repeat(var(--col,3),minmax(0,1fr))}@media(max-width:860px){.claves{grid-template-columns:1fr}}.kpis>.card{flex:1 1 calc(100% / var(--col,4) - 14px)}@media(max-width:860px){.kpis>.card{flex-basis:calc(50% - 12px)}}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 @media(max-width:860px){.c3{grid-column:span 6}.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
 h2{font-size:var(--t1);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px;color:var(--mut);font-weight:var(--w-m);display:flex;justify-content:space-between;align-items:center}
-.kpi b{display:block;font-size:var(--t5);letter-spacing:-.02em;line-height:1.1}.kpi span{color:var(--mut);font-size:var(--t1)}.kpi small{color:var(--mut)}
+/* spec 0087 (FR-020): una métrica junto a una tarjeta más alta se centra en vez de dejar el hueco debajo */.card.kpi{display:flex;flex-direction:column;justify-content:center}.kpi b{display:block;font-size:var(--t5);letter-spacing:-.02em;line-height:1.1}.kpi span{color:var(--mut);font-size:var(--t1)}.kpi small{color:var(--mut)}
 svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--mut);font-size:var(--t1)}
 #tip{position:fixed;pointer-events:none;background:var(--tip-bg);color:var(--tip-tx);font-size:var(--t1);padding:5px 8px;border-radius:6px;display:none;z-index:50;white-space:nowrap}
 .list{display:grid;gap:8px;margin-top:14px}
@@ -192,7 +192,8 @@ button:focus-visible,.act:focus-visible,.cc:focus-visible,input:focus-visible,se
 .card.plg>h2{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:-8px 0}
 .card.plg>h2::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .15s}
 .card.plg.abierta>h2::after{transform:rotate(-135deg);margin-bottom:-4px}.card.plg.abierta>h2{margin-bottom:var(--s2)}
-.card.plg:not(.abierta)>:not(h2){display:none!important}.card.plg>h2:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:var(--r-s)}
+.card.plg:not(.abierta)>:not(h2){display:none!important}.card.plg:not(.abierta){align-self:start}
+@media(min-width:861px){.card.dosc>.cl{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s5)}}.card.plg>h2:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:var(--r-s)}
 .clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .enlace{background:none;border:0;color:var(--ac);font:inherit;font-weight:var(--w-m);padding:0;min-height:44px;cursor:pointer}
 .bloq{background:var(--bg);border-radius:var(--r);padding:10px 12px}.bloq.ya{box-shadow:inset 0 0 0 2px var(--ac)}
@@ -427,6 +428,8 @@ function renderRs(){const C=PL.coach;
  const tW=new Set(C.watch.map(x=>x[1])),qh=Object.fromEntries(C.actions.filter(x=>tW.has(x[1])).map(x=>[x[1],x[2]]));
  const acciones=C.actions.filter(x=>!tW.has(x[1])),vigilar=C.watch.map(x=>qh[x[1]]?[x[0],x[1],`${x[2]}<br><b>Qué hacer:</b> ${qh[x[1]]}`]:x);
  // Spec 0087 (FR-019): una métrica protagonista (la predicción de la media, si la hay) y las demás, secundarias
+ // Spec 0087 (FR-020): si una lista es mucho más larga que la otra, cada una ocupa su fila (sin media tarjeta vacía); la larga, en dos columnas
+ const nG=C.good.length,nV=vigilar.length,apil=Math.max(nG,nV)>1.6*Math.max(1,Math.min(nG,nV)),cG=apil?'c12'+(nG>nV?' dosc':''):'c6',cV=apil?'c12'+(nV>nG?' dosc':''):'c6';
  const kp=C.kpi.findIndex(k=>/predicci/i.test(k[1])),K=kp>0?[C.kpi[kp],...C.kpi.filter((_,i)=>i!==kp)]:C.kpi;
  $('#rs').innerHTML=`<div class="grid">`+
   `<div class="card c12" style="border-left:4px solid ${C.verdict[0]}"><h2>Tu entrenador · análisis del ${fD(C.date+' 00:00')}</h2><div class="cv"><i style="background:${C.verdict[0]}"></i><b>${C.verdict[1]}</b></div>${(()=>{const F=C.msg_partes||[C.msg],li=x=>`<li>${x}</li>`;// frases del entrenador en lista (spec 0030)
@@ -434,8 +437,8 @@ function renderRs(){const C=PL.coach;
   `<div class="card c12"><h2>Números clave</h2><div class="ckp">${K.map((k,i)=>`<div${i?'':' class="prota"'}><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div></div>`+
   `<div class="card c7"><h2>Prioridades de esta semana</h2>${li(acciones,'Sin plan para esta semana.')}</div>`+
   `<div class="card c5"><h2>Volumen semanal · real vs plan</h2><div id="cvol"></div><div class="sm" style="margin-top:6px"><span aria-hidden="true" style="color:var(--ac)">■</span> real · <span aria-hidden="true" style="color:${PALETA.gris}">■</span> plan · <span aria-hidden="true" style="color:${PALETA.gris_claro}">■</span> semana en curso (plan)</div></div>`+
-  `<div class="card c6 cg2"><h2><span><b>✓</b> Lo que va bien</span></h2>${li(C.good,'Aún no hay suficientes datos.')}</div>`+
-  `<div class="card c6 cw2"><h2><span><b>!</b> A vigilar</span></h2>${li(vigilar,'Nada importante que corregir. ¡Sigue así!')}</div>`+
+  `<div class="card ${cV} cw2"><h2><span><b>!</b> A vigilar</span></h2>${li(vigilar,'Nada importante que corregir. ¡Sigue así!')}</div>`+
+  `<div class="card ${cG} cg2"><h2><span><b>✓</b> Lo que va bien</span></h2>${li(C.good,'Aún no hay suficientes datos.')}</div>`+
   (C.info.length?`<div class="card c12"><h2>Notas</h2>${li(C.info,'')}</div>`:'')+
   `</div><div class="sm" style="margin-top:12px">Orientación automática a partir de tus datos de Garmin y del plan. No sustituye a un entrenador ni a un médico.</div>`;
  // semana en curso: barra del plan en gris claro hasta que lo hecho la supere (volBarras() en ui/resumen.js, spec 0034)
@@ -686,7 +689,7 @@ function renderPl(){
  compliance(today)+
  `<div class="card c12" id="cal"></div>`+
  `<div class="card c12"><h2>Ritmos de referencia <small style="text-transform:none;letter-spacing:0">· ${TX.ritmos_nota}</small></h2><div class="kp">${TX.ritmos.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div></div>`+
- `<div class="card c12"><h2>Claves del plan</h2><div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${TX.claves.map(x=>`<div style="background:var(--bg);border-radius:10px;padding:10px 12px"><b>${x[0]}</b><div class="sm" style="margin-top:4px">${x[1]}</div></div>`).join('')}</div></div>`+
+ `<div class="card c12"><h2>Claves del plan</h2><div class="claves" style="--col:${Math.ceil(TX.claves.length/Math.ceil(TX.claves.length/4))}">${TX.claves.map(x=>`<div style="background:var(--bg);border-radius:10px;padding:10px 12px"><b>${x[0]}</b><div class="sm" style="margin-top:4px">${x[1]}</div></div>`).join('')}</div></div>`+
  '</div>';$('#pl').innerHTML=h;renderCal()}
 
 /*__PLAN_JS__*/
@@ -852,8 +855,8 @@ function renderNu(){
  // tabla
  h+=`<div class="card c6"><h2>Calorías por tipo de día</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Tipo</th><th>Cuándo</th><th>Con déficit</th><th>Sin déficit</th><th>Carbohidratos</th></tr></thead><tbody>${V.tipos.map(t=>`<tr><td><span aria-hidden="true" style="color:${t.col}">●</span> ${t.nombre}</td><td style="text-align:left;white-space:normal">${t.cuando}</td><td>${t.con}</td><td>${t.sin}</td><td>${t.hc}</td></tr>`).join('')}</tbody></table></div><div class="sm" style="margin-top:8px">${V.notaTipos}</div></div>`;
  h+=`<div class="card c6"><h2>Peso</h2><div id="wg"></div></div>`;
- // menús
- const menu=(t,items)=>`<div class="card c6"><h2>${t}</h2>${items.map((x,i)=>`<div style="display:flex;gap:12px;padding:7px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:110px">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+ // menús: los tres en una fila, sin uno suelto debajo (spec 0087, FR-020)
+ const menu=(t,items)=>`<div class="card c4"><h2>${t}</h2>${items.map((x,i)=>`<div style="display:flex;gap:12px;padding:7px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:110px">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
  V.menus.forEach(m=>{h+=menu(m.titulo,m.items)});
  h+=`<div class="card c12"><h2>Reglas</h2>${V.reglas.map((x,i)=>`<div style="display:flex;gap:12px;padding:7px 0;${i?'border-top:1px solid var(--bd)':''}"><b style="min-width:190px">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>`;
  $('#nu').innerHTML=h;
@@ -876,7 +879,7 @@ function renderPs(){
   `<span style="color:${col(c.estado)};font-weight:var(--w-m)">${c.dif>0?'▲ +':'▼ −'}${fN(Math.abs(c.dif),c.dec)}${c.unidad?' '+c.unidad:''}</span> <span class="sm">desde el ${fc(c.desde)}</span>`;
  let h=`<div class="grid"><div class="card c12" style="border-left:4px solid var(--ac)"><h2>Última medición</h2>`+
   `<div><b>${fl(B.fecha)}</b> · báscula · ${B.mediciones} ${B.mediciones===1?'medición':'mediciones'}</div>${rev}</div>`+
-  B.campos.map(c=>`<div class="card kpi c3"><b>${val(c.valor,c.dec)}${c.unidad?` <small>${c.unidad}</small>`:''}</b><span>${c.nombre}</span><br><small>${dif(c)}</small></div>`).join('');
+  `<div class="c12 kpis" style="--col:${Math.ceil(B.campos.length/Math.ceil(B.campos.length/4))}">`+B.campos.map(c=>`<div class="card kpi"><b>${val(c.valor,c.dec)}${c.unidad?` <small>${c.unidad}</small>`:''}</b><span>${c.nombre}</span><br><small>${dif(c)}</small></div>`).join('')+`</div>`;
  h+=`<div class="card c6"><h2>Evolución del peso</h2><div id="psg1"></div></div><div class="card c6"><h2>Grasa y agua</h2><div id="psg2"></div></div>`;
  h+=`<div class="card c12"><h2>Historial de la báscula</h2><div class="tw" style="max-height:none"><table><thead><tr><th>Fecha</th>${B.columnas.map(c=>`<th>${c.nombre}${c.unidad?` (${c.unidad})`:''}</th>`).join('')}</tr></thead><tbody>`+
   B.historial.map(m=>`<tr><td>${fD(m.fecha+' 00:00')}</td>${B.columnas.map(c=>`<td>${val(m[c.clave],c.dec)}</td>`).join('')}</tr>`).join('')+`</tbody></table></div></div></div>`;

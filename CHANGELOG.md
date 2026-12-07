@@ -13,6 +13,27 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-07 — Dirección de arte del dashboard (spec 0087)
+- **Qué:**
+  - **Sistema visual:** un solo juego de tokens por tema: 6 tamaños de letra desde 12 px, 3 pesos, espacios de 4 px, 3 radios, 2 sombras y color semántico con contraste AA en claro y oscuro. Fuentes del sistema declaradas y cifras tabulares. Colores de datos en `PALETA` (`ui/tipos.js`).
+  - **Gráficos honestos:** un dominio por eje, leyenda y descripción, y fechas proporcionales en Forma.
+  - **Navegación en el móvil:** barra inferior con Hoy, Agenda, Plan, Resumen y «Más», cabecera opaca con el nombre de la pestaña y zonas táctiles de 44 px.
+  - **Iconos:** SVG monocromos en lugar de emojis (`ui/iconos.js`) y nombres de actividad en español.
+  - **Contenido:** sin repeticiones en Hoy, Resumen y la Agenda; secciones de consulta plegadas; bloque actual del Plan destacado; tablas como filas-tarjeta y «Ver las N filas».
+  - **Estados y controles:** estado común de vacío y sin conexión, que solo ofrece «Volver a intentarlo» cuando sirve, y selector de tema con sus tres opciones con nombre.
+  - **Acabado:** rejillas sin huecos, cabecera que no salta y km del plan con coma decimal.
+  - **Comprobaciones:** `comprobar_navegador.js` mide en 4 vistas el contraste, los tamaños, las zonas táctiles, lo fijo, las tablas, los gráficos, los emojis y los tipos en inglés.
+- **Por qué:** la revisión de dirección de arte encontró contraste insuficiente en 8 de 10 pestañas, 21 tamaños de letra y 18 radios, gráficos con dos escalas en un eje, menú de dos toques en el móvil, emojis como iconos, textos repetidos y pantallas de hasta 7 alturas en el móvil.
+- **Ficheros:** `build_dashboard.py`, `ui/iconos.js` (nuevo), `ui/tipos.js`, `ui/plan.js`, `ui/forma.js`, `ui/nutricion.js`, `ui/agenda.js`, `ui/exportar_app.js`, `ui/mobile.css`, `ui/mobile.js`, `coach.py`, `comprobar.py`, `comprobar_navegador.js`, `.claude/rules/interfaz.md`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/fuente/historial.json`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `specs/README.md`, `specs/0087-direccion-de-arte/`, `CHANGELOG.md`. Kotlin sin cambios.
+- **Verificación:**
+  - `comprobar.py navegador` pasa de 91 errores a 0 en las 4 vistas.
+  - Generación completa (`build_dashboard.py`, sin sincronizar) en OK: plan, coherencia, dashboard, navegador y servidor.
+  - `comprobar.py specs`, `docs`, `git`, `android` y `comparar` en OK.
+  - Consola sin errores con el programa local abierto, en escritorio y a 375 px.
+  - A 375 px, Nutrición, Plan y Forma miden entre un 37 % y un 50 % menos.
+  - Solo recuentos agregados; ningún dato personal.
+- **Commit:** rama `feature/0087-direccion-de-arte`.
+
 ## 2026-12-07 — Integración continua y calidad automática (spec 0085)
 - **Qué:** `comprobar.py ci` es la matriz de CI, la misma en local y en GitHub Actions: 12 comprobaciones obligatorias (sintaxis de Python y JavaScript, `specs`, `reglas`, `docs`, `git`, `comparar`, `entrenamientos`, `servidor`, `coherencia` con un plan ficticio, las pruebas de transferencia de la 0084 y el contrato de la propia matriz) y 6 opcionales que se omiten con su motivo (necesitan Supabase, el dashboard generado o los datos del usuario). Cada una sale `OK`, `ERROR` u `OMITIDA`; los requisitos se miran antes de ejecutar y una obligatoria omitida hace fallar el resultado. `.github/workflows/ci.yml` la ejecuta en cada PR contra `main` y a mano, en Ubuntu con Python 3.14 y Node 22, `contents: read`, sin credenciales guardadas y cancelando las ejecuciones antiguas de la misma PR, y publica la tabla en el resumen. Check estable: «CI / calidad obligatoria», sin activarlo todavía en el ruleset de `main` (0085/P1). Dependencias fijadas en `ci/requirements.txt` (`garminconnect` y `pydantic`, sin red ni cuenta) y plan inventado en `ci/plan_ficticio.json`.
 - **Por qué:** integrar en `main` solo con pruebas reproducibles, iguales para Codex, Claude Code y GitHub, y sin credenciales ni datos personales en CI.

@@ -47,3 +47,6 @@ La generación, el navegador y la consola deben quedar en OK. Las pruebas que no
 |---|---|---|---|---|---|
 | Línea base (antes de T004) | 91 | fallos en 8 pestañas (peor 1,9:1) | en las 10 pestañas (mínimo 9 px) | 25 | — |
 | Historia 1 cerrada (T008–T010) | 26 | 0 | 0 | 6 | zonas táctiles, lo fijo en Actividad, tablas y scroll interior (historias 3, 5 y 6) |
+| Cierre (T033–T034) | 0 | 0 | 0 | 6 | — |
+
+Al cierre, además: zonas táctiles < 44 px, lo fijo > 15 %, tablas con scroll horizontal, tarjetas con scroll interior, gráficos sin descripción o leyenda, emojis visibles y tipos en inglés, todos en 0 en las 4 vistas. Con el programa local de la rama, consola sin errores en escritorio y a 375 px. Altura a 375 px frente a la revisión: Nutrición −50 %, Plan −42 %, Forma −37 %. En estilos y `ui/*.js`, 0 colores hexadecimales fuera de los tokens y de `PALETA`, 3 radios y 2 sombras.

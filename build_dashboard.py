@@ -34,7 +34,7 @@ TEMPLATE = r"""<!doctype html>
 :root{color-scheme:light;__CLARO__}
 :root[data-theme="dark"]{color-scheme:dark;__OSCURO__}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;__OSCURO__}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-gutter:stable}/* spec 0087 (FR-020): con o sin barra de desplazamiento, la cabecera no se mueve al cambiar de pestaña */
 small{font-size:var(--t1)}h1,h3,h4{font-size:inherit}/* spec 0087: sin tamaños por defecto del navegador fuera de la escala */
 body{margin:0;background:var(--bg);color:var(--tx);font:var(--w-n) var(--t2)/1.5 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 .wrap{max-width:1180px;margin:auto;padding:0 16px 40px}

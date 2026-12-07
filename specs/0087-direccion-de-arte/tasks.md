@@ -20,9 +20,9 @@
 
 **Objetivo**: disponer de tokens, funciones de medición y reglas compartidas antes de modificar las pestañas.
 
-- [ ] T004 Crear en el bloque `<style>` de `build_dashboard.py` el único juego de tokens claro/oscuro para color semántico, tipografía, espaciado de 4 px, tres radios y dos sombras (FR-011, SC-003).
-- [ ] T005 [P] Centralizar en `ui/tipos.js` el diccionario de nombres de actividad en español con mayúscula inicial (FR-014, SC-010).
-- [ ] T006 [P] Definir en `ui/mobile.css` la pila de fuentes del sistema aprobada y las reglas de texto tabular para métricas y tablas (FR-002, FR-003).
+- [X] T004 Crear en el bloque `<style>` de `build_dashboard.py` el único juego de tokens claro/oscuro para color semántico, tipografía, espaciado de 4 px, tres radios y dos sombras (FR-011, SC-003).
+- [X] T005 [P] Centralizar en `ui/tipos.js` el diccionario de nombres de actividad en español con mayúscula inicial (FR-014, SC-010).
+- [X] T006 [P] Definir en `ui/mobile.css` la pila de fuentes del sistema aprobada y las reglas de texto tabular para métricas y tablas (FR-002, FR-003).
 - [X] T007 Añadir a `comprobar_navegador.js` las mediciones de contraste AA, tamaño mínimo, zonas táctiles, elementos fijos, scroll interior y desbordamiento horizontal (FR-001, FR-002, FR-009, FR-017, FR-020).
 
 **Punto de control**: tokens y mediciones están disponibles; no hay cambios de contenido.
@@ -35,10 +35,10 @@
 
 **Prueba independiente**: matriz automática en las diez pestañas, dos temas y dos anchos, sin textos por debajo de 12 px ni contraste inferior a AA.
 
-- [ ] T008 [US1] Migrar botones, chips, etiquetas, textos de filas, ejes y leyendas de `build_dashboard.py` a los tokens semánticos con contraste mínimo 4,5:1 (FR-001, SC-001).
-- [ ] T009 [US1] Ajustar reglas tipográficas en `build_dashboard.py` y `ui/mobile.css` a seis tamaños como máximo, tres pesos como máximo y mínimo 12 px (FR-002, SC-002).
-- [ ] T010 [US1] Aplicar la pila de fuentes del sistema y cifras tabulares en las métricas y tablas de `build_dashboard.py` y `ui/mobile.css` (FR-003).
-- [ ] T011 [US1] Ejecutar la matriz de `comprobar_navegador.js` y documentar resultados agregados en `specs/0087-direccion-de-arte/quickstart.md`, sin registrar textos o valores personales (SC-001, SC-002).
+- [X] T008 [US1] Migrar botones, chips, etiquetas, textos de filas, ejes y leyendas de `build_dashboard.py` a los tokens semánticos con contraste mínimo 4,5:1 (FR-001, SC-001).
+- [X] T009 [US1] Ajustar reglas tipográficas en `build_dashboard.py` y `ui/mobile.css` a seis tamaños como máximo, tres pesos como máximo y mínimo 12 px (FR-002, SC-002).
+- [X] T010 [US1] Aplicar la pila de fuentes del sistema y cifras tabulares en las métricas y tablas de `build_dashboard.py` y `ui/mobile.css` (FR-003).
+- [X] T011 [US1] Ejecutar la matriz de `comprobar_navegador.js` y documentar resultados agregados en `specs/0087-direccion-de-arte/quickstart.md`, sin registrar textos o valores personales (SC-001, SC-002).
 
 **Punto de control**: Historia 1 verificable en escritorio y 375 px, claro y oscuro.
 

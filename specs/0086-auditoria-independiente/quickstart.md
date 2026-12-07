@@ -34,3 +34,13 @@ Todos se ejecutan en un repositorio temporal con `python specs/0086-auditoria-in
 | Límite de ciclos | Ciclo 2, verificación final y el bloqueo sigue | Salida 1, decide el propietario; 3 ciclos se rechazan |
 
 Las pruebas validan el **informe**, con informes inventados. Que Codex encuentre el defecto en una sesión nueva es una prueba aparte, pendiente (0086/P4).
+
+## Resultado de las comprobaciones de T024 (2026-12-07)
+
+| Resultado | Comprobaciones |
+|---|---|
+| Obligatorias superadas | `ci` 13/13 (sintaxis de Python y JavaScript, `specs`, `reglas`, `docs`, `git`, `comparar`, `entrenamientos`, `servidor`, `coherencia` ficticia, `transferencia`, `contrato-ci`, `auditoria`); `transferencia` del handoff; `git`; `specs`; `docs` |
+| Obligatorias fallidas | ninguna |
+| Otras superadas | `pruebas_auditoria.py` (41 casos), `pruebas_ci.py`, `coherencia` con el plan real (carpeta principal, solo lectura) |
+| Omitidas | `dashboard` (necesita el HTML generado), `plan` (Supabase), `navegador` (HTML y navegador), `apk`, `android` y `connectiq` (datos del usuario) |
+| No ejecutadas | CI en GitHub (no hay push); auditoría real de Codex (0086/P4); `comprobar.py auditoria` sobre un informe real, porque todavía no hay ninguno: solo la plantilla, que se rechaza como debe |

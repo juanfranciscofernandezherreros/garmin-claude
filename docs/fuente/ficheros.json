@@ -726,7 +726,7 @@
  },
  "AGENTS.md": {
   "grupo": "Claude",
-  "que": "Contrato común de los agentes y entrada de Codex (spec 0082): qué leer y qué manda (la constitución), roles, proceso SDD único, transferencia manual entre agentes, Git y privacidad por referencia a sus reglas y qué verificaciones contar.",
+  "que": "Contrato común de los agentes y entrada de Codex (spec 0082 y 0084): qué leer y qué manda (la constitución), roles, proceso SDD único, handoff.md y comprobación de transferencia, Git y privacidad por referencia a sus reglas y qué verificaciones contar.",
   "cuando": "Lo lee Codex en cada sesión; Claude, por referencia de `CLAUDE.md`"
  },
  ".agents/skills/speckit-analyze/SKILL.md": {

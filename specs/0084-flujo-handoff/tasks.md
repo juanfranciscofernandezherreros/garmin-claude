@@ -19,7 +19,7 @@
 
 - [X] T008 Crear la plantilla o ejemplo de `handoff.md` con los campos obligatorios.
 - [X] T009 Actualizar `AGENTS.md`, `.claude/rules/sdd.md` y `CLAUDE.md` para exigir el validador antes de transferir.
-- [ ] T010 Actualizar `README.md`, `ARQUITECTURA.md` y `docs/fuente/` con el flujo y los estados.
+- [X] T010 Actualizar `README.md`, `ARQUITECTURA.md` y `docs/fuente/` con el flujo y los estados.
 
 ## Fase 4: Pruebas aisladas
 

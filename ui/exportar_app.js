@@ -19,7 +19,7 @@ const FICHEROS = ["formato.js", "tipos.js", "plan.js", "salud.js", "resumen.js",
 const planJs = FICHEROS.map(f => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n;\n");
 // Esperan PL y D (actividades) globales, como en el dashboard
 const L = vm.runInNewContext(
-  planJs + "\n;({sesionHecha,textoHecha,T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,sincronizacionDatos,volBarras,umbralDatos,zapatillasDatos,estadoDatos,equilibrioDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
+  planJs + "\n;({PALETA,sesionHecha,textoHecha,T,ti,iso,RUN,wkOf,fD,fN,dayPlan,steps,nutDay,COL,ICO,recuperacionDatos,pasosDatos,sincronizacionDatos,volBarras,umbralDatos,zapatillasDatos,estadoDatos,equilibrioDatos,vo2Datos,predDatos,carrerasSeries,marcasDatos,nivelSueno," +
   "filtrarActividades,tiposPeriodo,totalesActividades,volumenSemanalAct,porTipoAct,calendarioAct,opacidadCal,ordenarActividades,kpisActividad,ritmoDetalle," +
   "macro,subtituloFase,wkTag,PH,kmAKm,FASES_PLAN,OBJETIVO_PLAN,SEMANA_TIPO,MESES_PLAN,semanaActualPlan,cumplimientoDatos,carrerasPorDia,esClub,agendaDatos,agendaSemana,diaLargo,diaCorto,lineaActividad,saludDia,nutricionVista,comidaDeHoy,calendarioNutricion})",
   { PL: E.PL, D: E.D }, { filename: FICHEROS.join("+") });
@@ -31,7 +31,7 @@ const agenda = Object.keys(M).sort().map(fecha => {
   const p = M[fecha], wk = semana(p.w), nd = L.nutDay(fecha, p);
   return {
     fecha, tipo: p.t, titulo: p.label, km: typeof p.km === "number" ? p.km : 0, semana: p.w,
-    fase: wk ? wk.fase : "", color: L.COL[p.t] || "#94a3b8", icono: L.ICO[p.t] || "",
+    fase: wk ? wk.fase : "", color: L.COL[p.t] || L.PALETA.gris, icono: L.ICO[p.t] || "",
     club: L.esClub(p),
     pendiente: !!p.locked,
     hecho: L.sesionHecha(p, E.D.filter(r => r.startTimeLocal.slice(0, 10) === fecha)),

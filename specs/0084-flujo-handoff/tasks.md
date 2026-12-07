@@ -4,9 +4,9 @@
 
 ## Fase 1: Preparación
 
-- [ ] T001 Revisar `comprobar.py`, `.githooks/`, `AGENTS.md` y las reglas SDD/Git para identificar puntos de integración del validador.
-- [ ] T002 Definir el esquema obligatorio de `handoff.md` y los estados de fase en `specs/0084-flujo-handoff/`.
-- [ ] T003 Documentar decisiones y límites en `research.md` y `quickstart.md`.
+- [X] T001 Revisar `comprobar.py`, `.githooks/`, `AGENTS.md` y las reglas SDD/Git para identificar puntos de integración del validador.
+- [X] T002 Definir el esquema obligatorio de `handoff.md` y los estados de fase en `specs/0084-flujo-handoff/`.
+- [X] T003 Documentar decisiones y límites en `research.md` y `quickstart.md`.
 
 ## Fase 2: Validador de transferencia
 

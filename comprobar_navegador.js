@@ -40,7 +40,7 @@ const EN_PAGINA = async (ancho, oscuro, movil, alto) => {
   const quien = (e) => (e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : '') + (e.id ? '#' + e.id : '')).slice(0, 40);
   const visibleEn = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
   const diseno = (raiz) => {
-    const d = {aa: 0, peor: null, peorEn: '', pequenos: 0, menorTam: null, menorEn: '', tamanos: [], tactiles: 0, tactilEn: '', scrollInterior: 0, scrollEn: '', tablasX: 0, graficos: 0, graficoEn: ''};
+    const d = {aa: 0, peor: null, peorEn: '', pequenos: 0, menorTam: null, menorEn: '', tamanos: [], tactiles: 0, tactilEn: '', scrollInterior: 0, scrollEn: '', tablasX: 0, graficos: 0, graficoEn: '', emojis: 0, emojiEn: ''};
     const tam = new Set();
     const zonas = [raiz, document.querySelector('header.topbar'), document.querySelector('nav.barra')].filter(Boolean);
     for (const z of zonas) for (const e of z.querySelectorAll('*')) {
@@ -76,6 +76,14 @@ const EN_PAGINA = async (ancho, oscuro, movil, alto) => {
       const cs = getComputedStyle(e);
       if (/(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 4) { d.scrollInterior++; if (!d.scrollEn) d.scrollEn = quien(e); }
       if (movil && /(auto|scroll)/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 4 && e.querySelector('table')) d.tablasX++;
+    }
+    // Emojis como icono (spec 0087, FR-013): ninguno en lo que pinta la interfaz; las notas del usuario no cuentan
+    const tw = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      const n = tw.currentNode, pe = n.parentElement;
+      if (!pe || pe.closest('script,style,textarea,.nt') || !visibleEn(pe)) continue;
+      const m = n.nodeValue.match(/\p{Extended_Pictographic}/gu);
+      if (m) { d.emojis += m.length; if (!d.emojiEn) d.emojiEn = `${m[0]} en ${quien(pe)}`; }
     }
     // Gráficos (spec 0087, FR-004 a FR-007): descripción accesible, leyenda con varias series y eje derecho rotulado
     for (const g of raiz.querySelectorAll('svg')) {
@@ -215,6 +223,7 @@ async function principal() {
       const coma = (v) => String(v).replace('.', ',');
       if (d.aa) errores.push(`${q}: ${d.aa} texto(s) por debajo de WCAG AA (peor ${coma(d.peor)}:1 en ${d.peorEn})`);
       if (d.pequenos) errores.push(`${q}: ${d.pequenos} texto(s) de menos de 12 px (el menor, ${coma(d.menorTam)} px en ${d.menorEn})`);
+      if (d.emojis) errores.push(`${q}: ${d.emojis} emoji(s) usados como icono (${d.emojiEn})`);
       if (d.graficos) errores.push(`${q}: ${d.graficos} gráfico(s) mal rotulados (${d.graficoEn})`);
       if (d.scrollInterior) errores.push(`${q}: ${d.scrollInterior} elemento(s) con scroll vertical interior (${d.scrollEn})`);
       if (medidas.mobile) {

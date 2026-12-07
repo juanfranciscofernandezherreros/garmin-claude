@@ -10,9 +10,9 @@
 
 **Objetivo**: fijar inventario visual y la matriz de medición sin tocar datos ni producción.
 
-- [ ] T001 Revisar los estilos del bloque `<style>` de `build_dashboard.py` y documentar sus dos `:root`, definiciones de tema oscuro y puntos de color/tipografía que deben migrarse.
-- [ ] T002 [P] Revisar `ui/mobile.css`, `ui/mobile.js`, `ui/forma.js`, `ui/peso.js`, `ui/actividad.js`, `ui/tipos.js`, `ui/plan.js` y `ui/nutricion.js` y registrar renderizadores afectados.
-- [ ] T003 [P] Definir en `comprobar_navegador.js` la matriz de pestañas, temas y anchos que medirá SC-001 sin guardar textos ni valores del usuario.
+- [X] T001 Revisar los estilos del bloque `<style>` de `build_dashboard.py` y documentar sus dos `:root`, definiciones de tema oscuro y puntos de color/tipografía que deben migrarse.
+- [X] T002 [P] Revisar `ui/mobile.css`, `ui/mobile.js`, `ui/forma.js`, `ui/peso.js`, `ui/actividad.js`, `ui/tipos.js`, `ui/plan.js` y `ui/nutricion.js` y registrar renderizadores afectados.
+- [X] T003 [P] Definir en `comprobar_navegador.js` la matriz de pestañas, temas y anchos que medirá SC-001 sin guardar textos ni valores del usuario.
 
 ---
 
@@ -23,7 +23,7 @@
 - [ ] T004 Crear en el bloque `<style>` de `build_dashboard.py` el único juego de tokens claro/oscuro para color semántico, tipografía, espaciado de 4 px, tres radios y dos sombras (FR-011, SC-003).
 - [ ] T005 [P] Centralizar en `ui/tipos.js` el diccionario de nombres de actividad en español con mayúscula inicial (FR-014, SC-010).
 - [ ] T006 [P] Definir en `ui/mobile.css` la pila de fuentes del sistema aprobada y las reglas de texto tabular para métricas y tablas (FR-002, FR-003).
-- [ ] T007 Añadir a `comprobar_navegador.js` las mediciones de contraste AA, tamaño mínimo, zonas táctiles, elementos fijos, scroll interior y desbordamiento horizontal (FR-001, FR-002, FR-009, FR-017, FR-020).
+- [X] T007 Añadir a `comprobar_navegador.js` las mediciones de contraste AA, tamaño mínimo, zonas táctiles, elementos fijos, scroll interior y desbordamiento horizontal (FR-001, FR-002, FR-009, FR-017, FR-020).
 
 **Punto de control**: tokens y mediciones están disponibles; no hay cambios de contenido.
 

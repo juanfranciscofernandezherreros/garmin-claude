@@ -262,22 +262,43 @@ function bars(el,data,{fmt=v=>v,color='var(--ac)',h=190,colors,paso,tfmt}={}){
   if(n<=14||i%Math.ceil(n/10)==0)s+=`<text x="${x+bw/2}" y="${h-10}" text-anchor="middle">${d[2]||d[0]}</text>`});
  el.innerHTML=s+'</svg>';
  el.querySelectorAll('rect').forEach(r=>{const d=data[+r.dataset.i];r.onmousemove=e=>tipOn(e,`<b>${d[3]||d[0]}</b><br>${fmt(d[1])}`);r.onmouseleave=tipOff;r.style.opacity=.9;})}
-function line(el,xs,sers,{h=150,xfmt=v=>v,invert=false,W=640,dots=false}={}){
- // sers:[{y:[],color,fmt,label}]
- const p=38,H=h,x0=xs[0],x1=xs.at(-1)||1;
- const S=sers.map(q=>{const v=q.y.filter(a=>a!=null);let lo=Math.min(...v),hi=Math.max(...v);if(!v.length){return null}if(hi==lo){hi+=1;lo-=1}const pd=(hi-lo)*.08;return{...q,lo:lo-pd,hi:hi+pd}}).filter(Boolean);
- if(!S.length||xs.length<2){el.innerHTML='<div class="empty">Sin datos</div>';return}
- const X_=v=>p+(W-p-6)*(v-x0)/(x1-x0||1);
- const Y=(q,v)=>{const f=(v-q.lo)/(q.hi-q.lo);return 8+(H-26)*(invert?f:1-f)};
- let s=`<svg viewBox="0 0 ${W} ${H}">`;
- const q0=S[0];for(let i=0;i<=2;i++){const v=q0.lo+(q0.hi-q0.lo)*i/2,y=Y(q0,v);s+=`<line x1="${p}" x2="${W-6}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${p-4}" y="${y+3}" text-anchor="end">${q0.fmt(v)}</text>`}
+// Spec 0087 (FR-004 a FR-007): un dominio por eje. Las series comparten el eje izquierdo salvo las que piden eje:1, que se
+// dibujan con su propio eje rotulado a la derecha (nunca dos escalas sobre un eje). Con 20 puntos o más, el dominio va del
+// percentil 2 al 98: los atípicos se pintan en el borde, huecos, y se cuentan; el tooltip da su valor real.
+function line(el,xs,sers,{h=150,xfmt=v=>v,invert=false,W=640,dots=false,recorte,desc,leyenda=true}={}){
+ // sers:[{y:[],color,fmt,label,eje?}]
+ const S0=sers.filter(q=>q.y.some(a=>a!=null));
+ if(!S0.length||xs.length<2){el.innerHTML='<div class="empty">Sin datos</div>';return}
+ const dual=S0.some(q=>q.eje===1),p=38,pr=dual?44:6,H=h,x0=xs[0],x1=xs.at(-1)||1;
+ const dominio=eje=>{const v=S0.filter(q=>(q.eje||0)===eje).flatMap(q=>q.y.filter(a=>a!=null)).sort((a,b)=>a-b);if(!v.length)return null;
+  const rc=recorte??v.length>=20,qt=f=>v[Math.min(v.length-1,Math.max(0,Math.round(f*(v.length-1))))];
+  let lo=rc?qt(.02):v[0],hi=rc?qt(.98):v.at(-1);if(hi==lo){hi+=1;lo-=1}const pd=(hi-lo)*.08;return{lo:lo-pd,hi:hi+pd}};
+ const DM=[dominio(0),dominio(1)];
+ // Si al redondear dos marcas dicen lo mismo, se abre el dominio hasta que las tres se distingan
+ DM.forEach((d,e)=>{const q=S0.find(z=>(z.eje||0)===e);if(!d||!q)return;
+  for(let k=0;k<30;k++){const m=(d.lo+d.hi)/2,t=[d.lo,m,d.hi].map(q.fmt);if(t[0]!==t[1]&&t[1]!==t[2])break;const r=(d.hi-d.lo)*.75;d.lo=m-r;d.hi=m+r}});
+ const S=S0.map(q=>({...q,...DM[q.eje||0]}));
+ const X_=v=>p+(W-p-pr)*(v-x0)/(x1-x0||1);
+ const Y=(q,v)=>{const f=Math.min(1,Math.max(0,(v-q.lo)/(q.hi-q.lo)));return 8+(H-26)*(invert?f:1-f)};
+ const fuera=(q,v)=>v<q.lo||v>q.hi;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${(desc||'Gráfico de '+S.map(q=>q.label).join(' y ')+', del '+xfmt(x0)+' al '+xfmt(x1)).replace(/"/g,'')}">`;
+ // Marcas del eje: tres, sin repetir la misma etiqueta (redondeo)
+ const marcas=(q,x,anc)=>{let prev=null;for(let i=0;i<=2;i++){const v=q.lo+(q.hi-q.lo)*i/2,y=+Y(q,v).toFixed(1),t=q.fmt(v);
+  if(anc==='end')s+=`<line x1="${p}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--bd)"/>`;if(t!==prev)s+=`<text x="${x}" y="${y+3}" text-anchor="${anc}">${t}</text>`;prev=t}};
+ marcas(S.find(q=>!(q.eje||0))||S[0],p-4,'end');if(dual)marcas(S.find(q=>q.eje===1),W-pr+4,'start');
+ let nf=0;
  S.forEach(q=>{let d='';q.y.forEach((v,i)=>{if(v!=null)d+=(d&&q.y[i-1]!=null?'L':'M')+X_(xs[i]).toFixed(1)+' '+Y(q,v).toFixed(1)});
   s+=`<path d="${d}" fill="none" stroke="${q.color}" stroke-width="1.8" stroke-linejoin="round"/>`;
-  if(dots)q.y.forEach((v,i)=>{if(v!=null)s+=`<circle cx="${X_(xs[i]).toFixed(1)}" cy="${Y(q,v).toFixed(1)}" r="${i===q.y.length-1?3.5:2}" fill="${q.color}"/>`})});
- s+=`<text x="${p}" y="${H-4}">${xfmt(x0)}</text><text x="${W-6}" y="${H-4}" text-anchor="end">${xfmt(x1)}</text>`;
- s+=`<line id="cx" y1="8" y2="${H-18}" stroke="var(--mut)" opacity="0" /><rect class="hov" x="${p}" y="0" width="${W-p}" height="${H-14}" fill="transparent"/></svg>`;
- el.innerHTML=s;const svg=el.firstChild,ov=svg.querySelector('.hov'),cx=svg.querySelector('#cx');
- ov.onmousemove=e=>{const r=svg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width*W,t=x0+(fx-p)/(W-p-6)*(x1-x0);
+  q.y.forEach((v,i)=>{if(v==null)return;if(fuera(q,v)){nf++;s+=`<circle cx="${X_(xs[i]).toFixed(1)}" cy="${Y(q,v).toFixed(1)}" r="3.5" fill="var(--card)" stroke="${q.color}" stroke-width="1.5"/>`}
+   else if(dots)s+=`<circle cx="${X_(xs[i]).toFixed(1)}" cy="${Y(q,v).toFixed(1)}" r="${i===q.y.length-1?3.5:2}" fill="${q.color}"/>`})});
+ const xm=x0+(x1-x0)/2;
+ s+=`<text x="${p}" y="${H-4}">${xfmt(x0)}</text>`+(W>=260&&xs.length>2?`<text x="${X_(xm).toFixed(1)}" y="${H-4}" text-anchor="middle">${xfmt(xm)}</text>`:'')+`<text x="${W-pr}" y="${H-4}" text-anchor="end">${xfmt(x1)}</text>`;
+ if(nf)s+=`<text x="${W-pr}" y="10" text-anchor="end">${nf} ${nf>1?'valores fuera':'valor fuera'} de escala (○)</text>`;
+ s+=`<line id="cx" y1="8" y2="${H-18}" stroke="var(--mut)" opacity="0" /><rect class="hov" x="${p}" y="0" width="${W-p-pr}" height="${H-14}" fill="transparent"/></svg>`;
+ // Con más de una serie, leyenda junto al gráfico; con dos ejes, dice a cuál va cada una (FR-004, FR-007)
+ const ley=leyenda&&S.length>1?`<div class="sm" style="margin-top:4px">`+S.map(q=>`<span aria-hidden="true" style="color:${q.color}">●</span> ${q.label}`+(dual?(q.eje===1?' (eje derecho)':' (eje izquierdo)'):'')).join(' · ')+`</div>`:'';
+ el.innerHTML=s+ley;const svg=el.firstChild,ov=svg.querySelector('.hov'),cx=svg.querySelector('#cx');
+ ov.onmousemove=e=>{const r=svg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width*W,t=x0+(fx-p)/(W-p-pr)*(x1-x0);
   let b=0,bd=1e18;xs.forEach((v,i)=>{const dd=Math.abs(v-t);if(dd<bd){bd=dd;b=i}});
   cx.setAttribute('x1',X_(xs[b]));cx.setAttribute('x2',X_(xs[b]));cx.setAttribute('opacity',.6);
   tipOn(e,`<b>${xfmt(xs[b])}</b>`+S.map(q=>`<br><span style="color:${q.color}">●</span> ${q.label}: ${q.y[b]==null?'–':q.fmt(q.y[b])}`).join(''))};
@@ -411,7 +432,7 @@ function recCharts(){
  const H=(PL.health||[]).slice(-30);if(!H.length||!$('#h1'))return;
  const sc=s=>'var(--'+nivelSueno(s)+')';  // umbrales en ui/forma.js
  bars($('#h1'),H.map(r=>[r.fecha,r.sueno_h||0,r.fecha.slice(8)+'/'+r.fecha.slice(5,7),fdS(r.fecha)+(r.sueno_h==null?' · sin datos':` · puntuación ${r.sueno_pts??'–'}`)]),{fmt:v=>fH(v),colors:H.map(r=>sc(r.sueno_pts)),h:170,paso:[1,2,3],tfmt:v=>Math.round(v)+' h'});
- const el=$('#h2');line(el,H.map(r=>+new Date(r.fecha+'T00:00')),[{y:H.map(r=>r.vfc),color:'#0ea5e9',fmt:v=>Math.round(v)+' ms',label:'VFC'},{y:H.map(r=>r.fc_reposo),color:'#ef4444',fmt:v=>Math.round(v)+' ppm',label:'FC reposo'}],
+ const el=$('#h2');line(el,H.map(r=>+new Date(r.fecha+'T00:00')),[{y:H.map(r=>r.vfc),color:'#0ea5e9',fmt:v=>Math.round(v)+' ms',label:'VFC'},{y:H.map(r=>r.fc_reposo),color:'#ef4444',eje:1,fmt:v=>Math.round(v)+' ppm',label:'FC reposo'}],
   {W:Math.max(300,el.clientWidth||640),h:170,xfmt:v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'}),dots:true})}
 // cuándo se habló con Garmin por última vez (spec 0052)
 function syncLinea(){const S=sincronizacionDatos();
@@ -464,7 +485,8 @@ function renderRd(){
  const P=(predDatos()||{serie:[]}).serie;if(P.length>1&&$('#pr'))line($('#pr'),P.map(r=>+new Date(r.fecha+'T00:00')),[{y:P.map(r=>r.media&&r.media/60),color:'#6366f1',fmt:v=>fT(v*60),label:'Media maratón'}],{W:cw('#pr'),h:140,invert:true,xfmt:xfY,dots:P.length<=60});
  // ritmo, FC y eficiencia
  const CS=carrerasSeries();
- const rx=CS.inicio.map(s=>+new Date(s.replace(' ','T'))),xf=v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'});
+ // Spec 0087 (FR-006): eje de tiempo real; con más de 10 meses, las fechas llevan año para que no se confundan
+ const rx=CS.inicio.map(s=>+new Date(s.replace(' ','T'))),largo=rx.length>1&&rx.at(-1)-rx[0]>300*864e5,xf=v=>new Date(v).toLocaleDateString('es',largo?{day:'numeric',month:'short',year:'2-digit'}:{day:'numeric',month:'short'});
  line($('#g4'),rx,[{y:CS.ritmo,color:'#f9731655',fmt:fmM,label:'Ritmo'},{y:CS.ritmoMedia,color:'#f97316',fmt:fmM,label:'Media móvil'}],{W:cw('#g4'),h:160,invert:true,xfmt:xf});
  line($('#g5'),rx,[{y:CS.fc,color:'#ef4444',fmt:v=>Math.round(v)+' ppm',label:'FC media'}],{W:cw('#g5'),h:160,xfmt:xf});
  line($('#g6'),rx,[{y:CS.ef,color:'#16a34a55',fmt:v=>fN(v,2)+' m',label:'Metros/latido'},{y:CS.efMedia,color:'#16a34a',fmt:v=>fN(v,2)+' m',label:'Media móvil'}],{W:cw('#g6'),h:160,xfmt:xf});
@@ -512,7 +534,7 @@ function renderLs(){
  $('#g2').innerHTML=porTipoAct(R0).map(({tipo:t,seg:v,pct})=>`<div style="margin:7px 0"><div style="display:flex;justify-content:space-between"><span>${ti(t)[1]} ${ti(t)[0]}</span><span style="color:var(--mut)">${fN((v/3600),1)} h · ${Math.round(pct)}%</span></div><div style="height:7px;border-radius:4px;background:var(--bd);margin-top:3px"><div style="height:7px;border-radius:4px;width:${pct}%;background:${ti(t)[2]}"></div></div></div>`).join('')||'<div class="empty">Sin datos</div>';
  // calendario
  const CA=calendarioAct(R0,st.range),mp=CA.minutos,end=new Date(),a0=CA.desde;
- const nw=Math.ceil((end-a0)/(7*864e5))+1,cs=Math.min(16,Math.floor(1080/nw)),gp=3;let s=`<svg viewBox="0 0 ${nw*(cs+gp)+24} ${7*(cs+gp)+16}">`;
+ const nw=Math.ceil((end-a0)/(7*864e5))+1,cs=Math.min(16,Math.floor(1080/nw)),gp=3,nd=Object.values(mp).filter(m=>m>0).length;let s=`<svg viewBox="0 0 ${nw*(cs+gp)+24} ${7*(cs+gp)+16}" role="img" aria-label="Calendario de actividad: ${nd} ${nd===1?'día':'días'} con actividad en ${nw} semanas">`;
  ['L','','X','','V','','D'].forEach((l,i)=>s+=`<text x="0" y="${i*(cs+gp)+cs-3}">${l}</text>`);
  for(let w=0;w<nw;w++)for(let d=0;d<7;d++){const x=new Date(a0);x.setDate(x.getDate()+w*7+d);if(x>end)continue;const k=iso(x),m=mp[k]||0;
   const o=opacidadCal(m);s+=`<rect data-k="${k}" data-m="${Math.round(m)}" x="${24+w*(cs+gp)}" y="${d*(cs+gp)}" width="${cs}" height="${cs}" rx="3" fill="${m?'var(--ac)':'var(--bd)'}" opacity="${m?o:.5}"/>`}
@@ -817,8 +839,8 @@ function renderPs(){
  const xf=v=>new Date(v).toLocaleDateString('es',{day:'numeric',month:'short'}),t=x=>+new Date(x.fecha+'T00:00');
  const graf=(el,A,Bs,ua,ub,na,nb,ca,cb)=>{if(A.length<2){el.innerHTML=`<div class="empty">Con dos mediciones aparece la gráfica.</div>`;return}
   const mapa=Object.fromEntries(Bs.map(x=>[x.fecha,x.y]));
-  line(el,A.map(t),[{y:A.map(x=>x.y),color:ca,fmt:v=>fN(v,1)+' '+ua,label:na},{y:A.map(x=>mapa[x.fecha]??null),color:cb,fmt:v=>fN(v,1)+' '+ub,label:nb}],{xfmt:xf,dots:true});
-  el.insertAdjacentHTML('beforeend',`<div class="sm" style="margin-top:4px"><span aria-hidden="true" style="color:${ca}">●</span> ${na} · <span aria-hidden="true" style="color:${cb}">●</span> ${nb} · cada línea con su escala</div>`)};
+  line(el,A.map(t),[{y:A.map(x=>x.y),color:ca,fmt:v=>fN(v,1)+' '+ua,label:na},{y:A.map(x=>mapa[x.fecha]??null),color:cb,eje:1,fmt:v=>fN(v,1)+' '+ub,label:nb}],{xfmt:xf,dots:true});
+  };
  graf($('#psg1'),B.series.peso,B.series.musculo,'kg','kg','Peso','Músculo','#0ea5e9','#8b5cf6');
  graf($('#psg2'),B.series.grasa,B.series.agua,'%','%','Grasa','Agua','#f97316','#14b8a6')}
 

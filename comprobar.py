@@ -903,7 +903,7 @@ def transferencia(ruta=None):
     if campos.get("estado", "") not in ESTADOS_HANDOFF:
         errores.append(f"estado no reconocido: «{campos.get('estado', '')}»")
     commit = campos.get("commit base", "")
-    if commit and not _git(raiz, "cat-file", "-e", f"{commit}^{{commit}}"):
+    if commit and not _git(raiz, "rev-parse", "--verify", "-q", f"{commit}^{{commit}}"):
         errores.append(f"no existe el commit base «{commit}»")
     spec = campos.get("spec", "")
     spec_dir = raiz / "specs" / spec if spec and not spec.startswith("<") else None

@@ -3,14 +3,13 @@
 - **Spec**: 0088-base-datos-local
 - **Rama**: feature/0088-base-datos-local
 - **Copia oficial**: C:\Develop\garmin-claude
-- **Agente emisor**: Codex
-- **Agente receptor**: Claude Code
-- **Estado**: implementación
-- **Fase completada**: spec, plan, tareas y análisis de coherencia
-- **Siguiente tarea autorizada**: T001
-- **Commit base**: 4da204c
+- **Agente emisor**: Claude Code
+- **Agente receptor**: Codex
+- **Estado**: verificación
+- **Fase completada**: T001–T006
+- **Siguiente tarea autorizada**: auditoría independiente (cambio crítico: escritura en la base)
+- **Commit base**: c1538d8e498d8e4f2e11305c586bbc7de01909a9
 - **Aprobaciones**: spec y plan aprobados por el propietario el 2026-12-07
-- **Comprobaciones**: `comprobar.py specs` en OK; `git diff --check` en OK; no se ejecutó conexión ni sincronización real
-- **Análisis**: FR-001–FR-007 y SC-001–SC-004 tienen cobertura en T001–T006; no hay conflictos entre spec, plan y tareas; el motor, TLS, destinos y sanitización están definidos.
-- **Bloqueos**: antes de implementar, confirmar que el `.env` local no se lee ni se versiona; no ejecutar Garmin Connect sin `--ejecutar` confirmado.
+- **Comprobaciones**: `pruebas_conexion.py` en OK (aisladas y `--local`); `build_dashboard.py` contra la base local, sin sincronizar, con plan, coherencia, dashboard, navegador y servidor en OK; `comprobar.py ci` 13/14 obligatorias en OK (`docs` en OK tras el commit base); `git` en ERROR por causas previas a esta implementación; sin ejecutar: sincronización real contra la base local y CI en GitHub
+- **Bloqueos**: `comprobar.py git` rechaza 9 commits de la 0087 con ámbito (0087) en esta rama (el historial no se reescribe: decide el propietario); `core.hooksPath` con ruta absoluta; el merge dddbed9 sin etiqueta
 - **Fecha**: 2026-12-07

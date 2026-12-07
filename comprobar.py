@@ -16,6 +16,7 @@ Uso:
   python comprobar.py comparar                 prueba la lógica de comparar entrenamientos (ui/comparar.js) con Node (spec 0081)
   python comprobar.py transferencia [handoff]  valida un handoff.md entre agentes contra la copia y la rama activas (spec 0084)
   python comprobar.py ci                       la matriz de CI: obligatorias en OK, ERROR u OMITIDA y resumen (spec 0085)
+  python comprobar.py auditoria <audit.md> [commit]  valida un informe de auditoría y si permite integrar (spec 0086)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -957,11 +958,206 @@ def transferencia(ruta=None):
     return _informe("transferencia", errores, avisos)
 
 
+# ----------------------------------------------------------------------------- auditoria (spec 0086)
+
+CAMPOS_AUDITORIA = ("spec", "commit auditado", "commit anterior", "auditor", "estado", "riesgo", "justificación del riesgo",
+                    "nivel de auditoría", "veredicto", "ciclos de corrección", "verificación final", "ci", "fecha")
+VEREDICTOS = ("APROBADA", "APROBADA CON OBSERVACIONES", "BLOQUEADA")
+ESTADOS_AUDITORIA = ("preparada", "en curso", "corregir", "verificada", "cerrada")
+NIVELES_RIESGO = {"menor": ("automática", "independiente"), "funcional": ("automática", "independiente"),
+                  "crítico": ("independiente",)}
+MAX_CICLOS = 2   # dos correcciones; la auditoría tras la segunda es la verificación final
+COLUMNAS_HALLAZGO = ("ID", "gravedad", "fichero y líneas", "descripción", "evidencia", "impacto", "resolución", "estado")
+
+
+def _tabla(texto, titulo):
+    """Filas de la tabla Markdown que sigue a «## titulo», sin la cabecera; None si falta la sección o la tabla."""
+    m = re.search(rf"^## {re.escape(titulo)}\s*$(.*?)(?=^## |\Z)", texto, re.M | re.S)
+    if not m:
+        return None
+    lineas = [l.strip() for l in m[1].splitlines() if l.strip().startswith("|")]
+    if len(lineas) < 2:
+        return None
+    return [[c.strip() for c in re.split(r"(?<!\\)\|", l.strip("|"))] for l in lineas[2:]]
+
+
+def _auditoria_comprobaciones(filas, errores):
+    """Devuelve los motivos por los que las comprobaciones impiden aprobar (FR-012)."""
+    bloqueos, vistas = [], {}
+    for f in filas:
+        if len(f) != 4:
+            errores.append(f"comprobaciones: fila con {len(f)} columnas, deben ser 4: {f[:1]}")
+            continue
+        nombre, obligatoria, resultado, motivo = f[0].strip("`"), f[1].lower(), f[2].lower(), f[3]
+        if not nombre or obligatoria not in ("sí", "no") or resultado not in ("superada", "fallida", "omitida"):
+            errores.append(f"comprobación «{nombre}»: obligatoria debe ser «sí» o «no» y el resultado «superada», «fallida» u «omitida»")
+            continue
+        if resultado == "omitida" and motivo in ("", "—"):
+            errores.append(f"comprobación «{nombre}» omitida sin motivo")
+        vistas[nombre] = (obligatoria, resultado)
+        if obligatoria == "sí" and resultado != "superada":
+            bloqueos.append(f"comprobación obligatoria «{nombre}» {resultado}")
+    if "ci" not in vistas:
+        errores.append("falta la comprobación «ci»")
+    elif vistas["ci"][0] != "sí":
+        errores.append("la comprobación «ci» es obligatoria")
+    cuenta = {r: sum(v[1] == r for v in vistas.values()) for r in ("superada", "fallida", "omitida")}
+    print("  comprobaciones: " + ", ".join(f"{n} {r}(s)" for r, n in cuenta.items()))
+    return bloqueos
+
+
+def _auditoria_hallazgos(filas, ciclos, errores):
+    """Valida cada hallazgo (FR-004). Devuelve (motivos de bloqueo, hay observaciones aceptadas)."""
+    bloqueos, aceptados, ids = [], False, set()
+    for f in filas:
+        if len(f) != len(COLUMNAS_HALLAZGO):
+            errores.append(f"hallazgos: fila con {len(f)} columnas, deben ser {len(COLUMNAS_HALLAZGO)}: {f[:1]}")
+            continue
+        h = dict(zip(COLUMNAS_HALLAZGO, f))
+        ident = h["ID"] or "(sin ID)"
+        vacios = [c for c, v in h.items() if not v or v.startswith("<") or (v == "—" and c != "fichero y líneas")]
+        if vacios:
+            errores.append(f"hallazgo {ident}: sin {', '.join(vacios)}")
+        if ident in ids:
+            errores.append(f"hallazgo {ident}: ID repetido")
+        ids.add(ident)
+        gravedad, estado = h["gravedad"], h["estado"].lower()
+        if gravedad not in ("P0", "P1", "P2", "P3") or estado not in ("abierto", "corregido", "aceptado"):
+            errores.append(f"hallazgo {ident}: gravedad P0–P3 y estado «abierto», «corregido» o «aceptado»")
+            bloqueos.append(f"hallazgo {ident} sin clasificar")
+            continue
+        grave = gravedad in ("P0", "P1")
+        if estado == "aceptado" and grave:
+            errores.append(f"hallazgo {ident}: un {gravedad} no se puede aceptar, solo corregir")
+        if estado == "corregido" and ciclos == 0:
+            errores.append(f"hallazgo {ident}: figura corregido sin ningún ciclo de corrección")
+        if estado == "abierto" or (estado == "aceptado" and grave):
+            bloqueos.append(f"hallazgo {ident} ({gravedad}) sin {'corregir' if grave else 'aceptar ni corregir'}")
+        elif estado == "aceptado":
+            aceptados = True
+    print(f"  hallazgos: {len(filas)}")
+    return bloqueos, aceptados
+
+
+def _auditoria_vigencia(raiz, spec, commit, objetivo, errores):
+    """FR-007: el informe solo vale para lo auditado. Después solo pueden cambiar su audit.md y su handoff.md."""
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        errores.append("«commit auditado» debe ser el hash completo (40 caracteres)")
+        return
+    if _git(raiz, "rev-parse", "--verify", "-q", f"{commit}^{{commit}}") is None:
+        errores.append(f"no existe el commit auditado {commit[:7]}")
+        return
+    destino = _git(raiz, "rev-parse", "--verify", "-q", f"{objetivo}^{{commit}}")
+    if destino is None:
+        errores.append(f"no existe el commit objetivo «{objetivo}»")
+        return
+    if _git(raiz, "merge-base", "--is-ancestor", commit, destino) is None:
+        errores.append(f"informe obsoleto: {commit[:7]} no es antecesor del commit objetivo {destino[:7]}")
+        return
+    permitidos = {f"specs/{spec}/audit.md", f"specs/{spec}/handoff.md"}
+    # Commit a commit, para que un cambio deshecho después no pase desapercibido
+    cambios = set((_git(raiz, "log", "--no-renames", "-m", "--format=", "--name-only", f"{commit}..{destino}") or "").splitlines())
+    if destino == _git(raiz, "rev-parse", "HEAD"):   # lo que aún no está confirmado también cuenta
+        for linea in (_git(raiz, "--no-optional-locks", "status", "--porcelain", "--no-renames", "-uall") or "").splitlines():
+            cambios.add(linea[2:].strip().strip('"'))   # _git() recorta el primer espacio de la salida
+    fuera = sorted(c for c in cambios if c and c not in permitidos)
+    if fuera:
+        errores.append(f"informe obsoleto: después del commit auditado cambian {len(fuera)} fichero(s) ({', '.join(fuera[:3])})")
+
+
+def auditoria(ruta=None, objetivo=None):
+    """Puerta de integración (spec 0086): sale con 0 solo si el informe es válido, vigente y aprueba. Solo lee."""
+    ruta = Path(ruta) if ruta else ROOT / "audit.md"
+    if not ruta.is_absolute():
+        ruta = ROOT / ruta
+    print(f"Comprobando la auditoría {ruta.name}")
+    campos, errores = _campos_handoff(ruta)
+    if campos is None:
+        return _informe("auditoria", errores)
+    texto = ruta.read_text(encoding="utf-8")
+    for c in CAMPOS_AUDITORIA:
+        if not campos.get(c) or campos[c].startswith("<"):
+            errores.append(f"campo «{c}» ausente o sin completar")
+    if errores:
+        return _informe("auditoria", errores)
+
+    spec = campos["spec"]
+    if not re.fullmatch(r"\d{4}-[a-z0-9-]+", spec):
+        return _informe("auditoria", [f"«spec» no es el nombre de una carpeta de specs: «{spec}»"])
+    for f in ("spec.md", "plan.md", "tasks.md", "handoff.md"):
+        if not (ROOT / "specs" / spec / f).exists():
+            errores.append(f"falta specs/{spec}/{f}: sin él la auditoría no es válida")
+
+    veredicto, estado = campos["veredicto"], campos["estado"]
+    if veredicto not in VEREDICTOS:
+        errores.append(f"veredicto «{veredicto}» no es {' / '.join(VEREDICTOS)}")
+    if estado not in ESTADOS_AUDITORIA:
+        errores.append(f"estado «{estado}» no es {' / '.join(ESTADOS_AUDITORIA)}")
+    elif estado in ("preparada", "en curso"):
+        errores.append(f"la auditoría está «{estado}»: todavía no sirve para integrar")
+    elif (estado == "corregir") != (veredicto == "BLOQUEADA"):
+        errores.append(f"estado «{estado}» no cuadra con el veredicto «{veredicto}»")
+
+    riesgo, nivel = campos["riesgo"], campos["nivel de auditoría"]
+    if riesgo not in NIVELES_RIESGO:
+        errores.append(f"riesgo «{riesgo}» no es menor, funcional ni crítico")
+    elif nivel not in NIVELES_RIESGO[riesgo]:
+        errores.append(f"un cambio {riesgo} exige auditoría {' o '.join(NIVELES_RIESGO[riesgo])}, no «{nivel}»")
+    if nivel == "independiente" and "claude" in campos["auditor"].lower():
+        errores.append("auditoría independiente: no puede auditar quien implementa (Claude Code)")
+
+    ciclos = int(campos["ciclos de corrección"]) if campos["ciclos de corrección"].isdigit() else None
+    final = campos["verificación final"]
+    if ciclos is None or final not in ("sí", "no"):
+        errores.append("«ciclos de corrección» es un número y «verificación final», «sí» o «no»")
+        ciclos = 0
+    elif ciclos > MAX_CICLOS:
+        errores.append(f"{ciclos} ciclos: el límite son {MAX_CICLOS}. BLOQUEADA, decide el propietario")
+    elif (final == "sí") != (ciclos == MAX_CICLOS):
+        errores.append(f"la verificación final es la auditoría tras la corrección {MAX_CICLOS}: «sí» solo con {MAX_CICLOS} ciclos")
+
+    commit, anterior = campos["commit auditado"], campos["commit anterior"]
+    _auditoria_vigencia(ROOT, spec, commit, objetivo or "HEAD", errores)
+    if ciclos and not re.fullmatch(r"[0-9a-f]{40}", anterior):
+        errores.append("tras una corrección, «commit anterior» es el hash completo auditado antes")
+    elif ciclos and (anterior == commit or _git(ROOT, "merge-base", "--is-ancestor", anterior, commit) is None):
+        errores.append("una corrección exige un commit nuevo, posterior al «commit anterior»")
+    elif not ciclos and anterior != "ninguno":
+        errores.append("sin correcciones, «commit anterior» es «ninguno»")
+
+    comprobaciones, hallazgos = _tabla(texto, "Comprobaciones"), _tabla(texto, "Hallazgos")
+    bloqueos, aceptados = [], False
+    if comprobaciones is None:
+        errores.append("falta la tabla «Comprobaciones»")
+    else:
+        bloqueos += _auditoria_comprobaciones(comprobaciones, errores)
+    if hallazgos is None:
+        errores.append("falta la tabla «Hallazgos» (vacía si no hay ninguno)")
+    else:
+        mas, aceptados = _auditoria_hallazgos(hallazgos, ciclos, errores)
+        bloqueos += mas
+
+    # El veredicto declarado tiene que salir de lo anterior (FR-005, FR-006). BLOQUEADA siempre se admite
+    if veredicto in VEREDICTOS and veredicto != "BLOQUEADA":
+        esperado = "BLOQUEADA" if bloqueos else "APROBADA CON OBSERVACIONES" if aceptados else "APROBADA"
+        if veredicto != esperado:
+            errores.append(f"con este contenido el veredicto es {esperado}, no {veredicto}"
+                           + (f" ({'; '.join(bloqueos[:3])})" if bloqueos else ""))
+    elif veredicto == "BLOQUEADA":
+        motivo = "; ".join(bloqueos[:3]) or "decisión del auditor"
+        if ciclos >= MAX_CICLOS:
+            motivo += f". Agotados los {MAX_CICLOS} ciclos: decide el propietario"
+        errores.append(f"veredicto BLOQUEADA, no se puede integrar: {motivo}")
+    print(f"  spec {spec}, veredicto «{veredicto}», commit {commit[:7]}")
+    return _informe("auditoria", errores)
+
+
 # ----------------------------------------------------------------------------- ci (spec 0085)
 
 CHECK_CI = "CI / calidad obligatoria"   # workflow «CI», job «calidad obligatoria»: el nombre que verá el ruleset de main
 PLAN_FICTICIO = ROOT / "ci" / "plan_ficticio.json"
 PRUEBAS_TRANSFERENCIA = ROOT / "specs" / "0084-flujo-handoff" / "pruebas_transferencia.py"
+PRUEBAS_AUDITORIA = ROOT / "specs" / "0086-auditoria-independiente" / "pruebas_auditoria.py"
 
 
 def _ficheros_git(*patrones):
@@ -995,9 +1191,18 @@ def _ci_sintaxis_js(_=None):
     return _informe("sintaxis-js", errores)
 
 
+def _ci_auditoria(_=None):
+    print("Pruebas aisladas de la auditoría (repositorio temporal)")
+    return _ci_pruebas(PRUEBAS_AUDITORIA)
+
+
 def _ci_transferencia(_=None):
     print("Pruebas aisladas de la transferencia (clon temporal, sin subida)")
-    r = subprocess.run([sys.executable, str(PRUEBAS_TRANSFERENCIA)], capture_output=True, text=True, encoding="utf-8",
+    return _ci_pruebas(PRUEBAS_TRANSFERENCIA)
+
+
+def _ci_pruebas(script):
+    r = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, encoding="utf-8",
                        errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"}, timeout=600)
     print(r.stdout.rstrip())
     if r.returncode and r.stderr.strip():
@@ -1025,6 +1230,8 @@ def _matriz_ci():
         ("transferencia", "pruebas aisladas de la transferencia", True,
          [("programa", "git"), ("fichero", PRUEBAS_TRANSFERENCIA)], _ci_transferencia),
         ("contrato-ci", "contrato de resultados de la matriz", True, [], _ci_contrato),
+        ("auditoria", "pruebas aisladas de la auditoría", True, [("programa", "git"), ("fichero", PRUEBAS_AUDITORIA)],
+         _ci_auditoria),
         ("dashboard", "dashboard.html", False, [], "necesita dashboard.html, que se genera con el plan de Supabase"),
         ("plan", "plan de Supabase", False, [], "lee el plan de Supabase: CI no tiene credenciales"),
         ("navegador", "pestañas en Edge o Chrome", False, [], "necesita dashboard.html y Edge o Chrome"),
@@ -1631,7 +1838,8 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci, "auditoria": auditoria}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
-    sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))
+    args = sys.argv[2:4] if sys.argv[1] == "auditoria" else sys.argv[2:3]   # auditoria admite el commit objetivo
+    sys.exit(modos[sys.argv[1]](*args))

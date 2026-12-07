@@ -20,6 +20,7 @@ Todo en español: respuestas, specs, planes, tareas y mensajes de commit.
 |---|---|---|
 | **Codex** (analista y arquitecto) | Analiza la petición y su impacto, redacta `spec.md`, aclara, prepara `plan.md` con la comprobación de la constitución, `tasks.md` y el análisis de coherencia. | Implementar código de producción (`$speckit-implement` no es de su rol). Si se le pide, lo dice y propone pasarlo a Claude. |
 | **Claude Code** (implementador) | Implementa las tareas aprobadas, verifica, documenta, registra y cierra la spec. | Cambiar requisitos aprobados por su cuenta. Con un requisito nuevo o contradictorio, para lo afectado y pide revisar la spec. |
+| **Codex** (auditor independiente, spec 0086) | Cuando se le pide, revisa en una sesión nueva una implementación de Claude Code **en modo solo lectura** y emite `audit.md` en la carpeta de la spec, que es el único fichero que escribe. | Modificar código de producción, corregir lo que encuentra, cambiar de rama, `reset`, `push`, PR, merge, etiquetas o leer `.env`, `.garmin_tokens`, `data/` o servicios reales. |
 | **Usuario** | Aprueba `spec.md` y `plan.md` y autoriza la integración («pásalo»). | — |
 
 Si Codex no está disponible, Claude Code hace todo el flujo como hasta ahora, con las mismas aprobaciones.
@@ -46,6 +47,16 @@ Manual y solo con lo versionado, sin copiar conversaciones. Desde la spec 0084, 
 4. Se para y lo dice si: la rama no es la indicada, hay cambios sin commitear que no son de la tarea, falta una aprobación, el plan contradice la spec o la fase pedida no es la siguiente.
 
 Un solo agente escribe en un cambio y copia de trabajo a la vez.
+
+### Auditoría independiente (spec 0086)
+
+1. **Claude Code implementa**, comprueba, commitea y deja el handoff con `Agente receptor: Codex` y estado `verificación`.
+2. **Codex audita** en una sesión nueva y en solo lectura y escribe `audit.md` (plantilla y artefactos a revisar en `specs/0086-auditoria-independiente/audit.md`).
+3. `comprobar.py auditoria specs/NNNN-nombre/audit.md` decide: salida 0, se puede seguir; si no, no se integra.
+4. Con `BLOQUEADA`, **Claude Code corrige** y prepara un nuevo handoff; **Codex reaudita** el commit nuevo. Como mucho dos correcciones y una verificación final; si sigue bloqueada, decide el usuario.
+5. El informe solo vale para el commit auditado: después solo pueden cambiar su `audit.md` y su `handoff.md`.
+
+Cuándo se exige, según el riesgo: `data-model.md` de esa spec. Una auditoría aprobada **no** autoriza publicar la rama, abrir la PR ni mezclar: son permisos distintos del usuario, y el merge sigue pidiendo su «pásalo».
 
 ## 5. Git y privacidad
 

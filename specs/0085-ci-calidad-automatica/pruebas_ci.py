@@ -104,7 +104,8 @@ def main():
         apunta("| `specs` — specs cerradas | sí | ❌ ERROR | fallo simulado" in texto, "el resumen marca specs como ERROR")
         apunta(texto.count("⏭️ OMITIDA") == 6, "el resumen enseña las seis opcionales como OMITIDA")
         demas = [l for l in texto.splitlines() if l.startswith("| `") and "| sí |" in l and "`specs`" not in l]
-        apunta(len(demas) == 11 and all("✅ OK" in l for l in demas), "las otras once obligatorias, en OK")
+        apunta(len(demas) == sum(e[2] for e in comprobar._matriz_ci()) - 1 and all("✅ OK" in l for l in demas),
+               "las demás obligatorias, en OK")
 
     print("4. Repositorio real")
     apunta(huella() == inicial, "ramas, HEAD y estado del repositorio real, iguales")

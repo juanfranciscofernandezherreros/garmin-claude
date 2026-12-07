@@ -587,3 +587,20 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0085 | SC-008 | Las comprobaciones existentes aplicables continúan en OK. | Cumple | `comprobar.py coherencia`, `docs`, `specs` y `git` en OK al cierre |
 | 0085 | SC-009 | El check estable queda disponible para seleccionarse posteriormente en la protección de `main`. | Cumple | Check «CI / calidad obligatoria» en las PR #59 y #60; ruleset «Protección de main» sin cambios (0085/P1) |
 | 0085 | SC-010 | El workflow es compatible con Spec Kit, Codex y Claude Code. | Cumple | Un solo comando, `comprobar.py ci`, para los dos agentes y GitHub; sin cambios en Spec Kit ni en los hooks |
+
+## Auditoría independiente (spec 0086): qué comprueba cada cosa
+
+`comprobar.py auditoria` y los casos de `pruebas_auditoria.py`.
+
+| Requisito | Comprobación real | Veredicto o resultado |
+|---|---|---|
+| FR-003 | Lista de artefactos y diff en `audit.md` de la 0086; la revisión en sí la hace el auditor | No es determinista |
+| FR-004, SC-002 | Campos del informe y las ocho columnas de cada hallazgo | Falta algo → salida 1 |
+| FR-005, SC-004 | Sin hallazgos pendientes y fila `ci` obligatoria superada | `APROBADA` |
+| FR-006, SC-003 | P0 o P1 sin corregir, P2 o P3 sin aceptar, u obligatoria fallida u omitida | `BLOQUEADA` |
+| FR-006 | Solo P2 o P3 aceptados | `APROBADA CON OBSERVACIONES` |
+| FR-007, SC-005 | Cambios posteriores al commit auditado fuera de `audit.md` y `handoff.md` | Informe obsoleto |
+| FR-010, SC-006 | Más de dos ciclos, o verificación final aún bloqueada | `BLOQUEADA`, decide el propietario |
+| FR-012 | Resultado `superada`, `fallida` u `omitida` con motivo | Recuento separado |
+
+Ejemplos de clasificación (FR-011): una errata en el README es `menor` y basta con CI; cambiar cómo se calcula un resumen es `funcional` y se razona si necesita auditoría; cambiar la escritura en Supabase o la protección de `main` es `crítico` y exige auditoría independiente. No se eligen modelos automáticamente.

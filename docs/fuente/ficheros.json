@@ -251,7 +251,7 @@
  },
  "comprobar.py": {
   "grupo": "Comprobación",
-  "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git, `comparar` (spec 0081) prueba la lógica de comparar entrenamientos, `transferencia` (spec 0084) valida el `handoff.md` entre agentes antes de editar y `ci` (spec 0085) ejecuta la matriz de CI, la misma en local y en GitHub Actions.",
+  "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git, `comparar` (spec 0081) prueba la lógica de comparar entrenamientos, `transferencia` (spec 0084) valida el `handoff.md` entre agentes antes de editar y `ci` (spec 0085) ejecuta la matriz de CI, la misma en local y en GitHub Actions. `auditoria` (spec 0086) valida un informe de auditoría y si permite integrar.",
   "cuando": "En la generación, al cerrar una spec o a mano"
  },
  ".github/workflows/ci.yml": {
@@ -741,7 +741,7 @@
  },
  "AGENTS.md": {
   "grupo": "Claude",
-  "que": "Contrato común de los agentes y entrada de Codex (spec 0082 y 0084): qué leer y qué manda (la constitución), roles, proceso SDD único, handoff.md y comprobación de transferencia, Git y privacidad por referencia a sus reglas y qué verificaciones contar.",
+  "que": "Contrato común de los agentes y entrada de Codex (spec 0082 y 0084): qué leer y qué manda (la constitución), roles, proceso SDD único, handoff.md y comprobación de transferencia, Git y privacidad por referencia a sus reglas y qué verificaciones contar. Desde la spec 0086, el ciclo de auditoría independiente de Codex.",
   "cuando": "Lo lee Codex en cada sesión; Claude, por referencia de `CLAUDE.md`"
  },
  ".agents/skills/speckit-analyze/SKILL.md": {

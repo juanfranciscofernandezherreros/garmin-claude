@@ -10,10 +10,10 @@
 
 ## Fase 2: Validador de transferencia
 
-- [ ] T004 Implementar en `comprobar.py` la entrada `transferencia` en modo solo lectura.
-- [ ] T005 Validar rama, copia oficial, estado Git, commit base y worktrees activos.
-- [ ] T006 Validar hooks, aprobaciones, estado de spec/plan y siguiente tarea pendiente.
-- [ ] T007 Emitir errores accionables y códigos de salida estables sin modificar archivos.
+- [X] T004 Implementar en `comprobar.py` la entrada `transferencia` en modo solo lectura.
+- [X] T005 Validar rama, copia oficial, estado Git, commit base y worktrees activos.
+- [X] T006 Validar hooks, aprobaciones, estado de spec/plan y siguiente tarea pendiente.
+- [X] T007 Emitir errores accionables y códigos de salida estables sin modificar archivos.
 
 ## Fase 3: Integración documental
 

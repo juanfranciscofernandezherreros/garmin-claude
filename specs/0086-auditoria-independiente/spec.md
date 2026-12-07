@@ -88,7 +88,7 @@ Cada cambio se clasifica como menor, funcional o crítico según su impacto. Los
 - **FR-004**: Cada hallazgo DEBE incluir identificador, gravedad P0/P1/P2/P3, fichero y líneas afectadas cuando proceda, descripción, evidencia verificable, impacto y propuesta de resolución.
 - **FR-005**: El informe DEBE emitir exactamente uno de estos veredictos: `APROBADA`, `APROBADA CON OBSERVACIONES` o `BLOQUEADA`.
 - **FR-006**: Los hallazgos P0 y P1 DEBEN producir `BLOQUEADA` hasta que se corrijan y se verifiquen; los P2 y P3 podrán quedar documentados si el propietario acepta aplazarlos.
-- **FR-007**: El veredicto DEBE registrar el hash completo del commit auditado y rechazar informes cuyo commit ya no coincida con el cambio que se pretende integrar.
+- **FR-007**: El veredicto DEBE registrar el hash completo del commit auditado y rechazar informes cuyo commit ya no coincida con el cambio que se pretende integrar. **Aclaración aprobada (2026-12-07):** versionar el informe crea commits; el informe sigue vigente si después del commit auditado solo cambian `audit.md` y `handoff.md` de la spec auditada. Un cambio en cualquier otro fichero, confirmado o no, lo invalida.
 - **FR-008**: El proceso DEBE reutilizar `handoff.md`, `comprobar.py` y el workflow de CI existentes, sin duplicar la lógica determinista de validación.
 - **FR-009**: El flujo DEBE permitir transferir hallazgos a Claude Code, ejecutar las comprobaciones aplicables y solicitar una reauditoría de las correcciones.
 - **FR-010**: El proceso DEBE limitar los ciclos a dos correcciones y una verificación final antes de requerir una decisión del propietario.
@@ -125,7 +125,7 @@ Cada cambio se clasifica como menor, funcional o crítico según su impacto. Los
 - El handoff existente se amplía con el estado necesario para solicitar auditoría, sin crear un sistema paralelo.
 - Codex dispone de una sesión nueva y acceso de lectura al repositorio, historial, CI y artefactos versionados.
 - La integración continúa requiriendo la autorización explícita del propietario mediante la política vigente de «pásalo».
-- Un cambio de commit invalida cualquier informe anterior aunque el contenido funcional parezca equivalente.
+- Un cambio de commit invalida cualquier informe anterior aunque el contenido funcional parezca equivalente, con la única excepción de los commits que solo tocan `audit.md` y `handoff.md` de esa spec (FR-007).
 
 ## Datos sensibles
 
@@ -147,3 +147,4 @@ Cada cambio se clasifica como menor, funcional o crítico según su impacto. Los
 - 2026-12-07 — el propietario aprueba el plan.
 - 2026-12-07 — el propietario aprueba las tareas y autoriza implementar.
 - 2026-12-07 — Claude Code recibe el handoff de Codex (210c72a, transferencia en OK) y pasa a `en curso`. Con autorización del propietario, la rama pasa de la carpeta principal a la copia de trabajo de Claude Code y `handoff.md` cambia su copia oficial.
+- 2026-12-07 — en T001 aparece que el informe versionado quedaría obsoleto por su propio commit; el propietario aprueba la excepción acotada de FR-007 (solo `audit.md` y `handoff.md` de la spec auditada).

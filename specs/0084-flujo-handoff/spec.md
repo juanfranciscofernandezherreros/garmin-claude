@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-07
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: mejorar y optimizar el flujo de trabajo cuando Codex y Claude colaboran sobre una misma rama.
 
@@ -104,3 +104,4 @@ Como propietario, quiero conocer la fase exacta de cada cambio y sus comprobacio
 ## Registro de cambios de la spec
 
 - 2026-12-07 — creada como borrador a partir de la revisión del flujo de la spec 0082.
+- 2026-12-07 — el propietario aprueba la spec y autoriza preparar el plan.

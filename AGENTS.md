@@ -38,7 +38,7 @@ Un solo proceso: el de la regla `sdd.md`, con Spec Kit 1.4.6 y la misma carpeta 
 
 ## 4. Transferencia entre agentes
 
-Manual y solo con lo versionado, sin copiar conversaciones:
+Manual y solo con lo versionado, sin copiar conversaciones. Desde la spec 0084, se registra además `handoff.md` y se valida con `comprobar.py transferencia <handoff.md>` antes de escribir:
 
 1. Quien termina deja la fase **commiteada** en la rama del cambio (sin push) y cierra su sesión.
 2. El usuario abre al otro agente en la **misma copia de trabajo** y le dice: número de spec, rama, fase terminada y siguiente fase autorizada. Por ejemplo: «Implementa la spec 0083, rama `feature/0083-nombre`; spec y plan aprobados; análisis hecho».

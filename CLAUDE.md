@@ -16,7 +16,7 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en Supabase y g
 - La política de Git se cumple sola (0080): extensión `git` de Spec Kit, bloqueo en `.claude/settings.json`,
   hooks en `.githooks/` (`core.hooksPath`) y `comprobar.py git`. Nunca `--no-verify` sin permiso.
 - Dos agentes (0082): Codex analiza y planifica, Claude Code **implementa y verifica**. Contrato común,
-  roles y transferencia en `AGENTS.md`; antes de implementar o reanudar,
+  roles y transferencia en `AGENTS.md`; antes de implementar o reanudar, valida el handoff con `comprobar.py transferencia` cuando exista,
   spec `aprobada` o `en curso` con la spec y el plan aprobados en su registro.
   Sin Codex, Claude hace el flujo completo como siempre.
 

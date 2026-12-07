@@ -14,6 +14,7 @@ Uso:
   python comprobar.py connectiq [carpeta]      comprueba la app del reloj: estructura, manifiesto y datos fuera de git (spec 0059)
   python comprobar.py git [carpeta]            comprueba la política de Git: hooks activos, rama, commits y etiquetas (spec 0080)
   python comprobar.py comparar                 prueba la lógica de comparar entrenamientos (ui/comparar.js) con Node (spec 0081)
+  python comprobar.py transferencia [handoff]  valida un handoff.md entre agentes contra la copia y la rama activas (spec 0084)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -841,6 +842,117 @@ def git(raiz=None):
     return _informe("git", errores, avisos)
 
 
+# ----------------------------------------------------------------------------- transferencia (spec 0084)
+
+ESTADOS_HANDOFF = {"análisis", "plan aprobado", "tareas preparadas", "implementación", "verificación", "cierre", "bloqueada"}
+CAMPOS_HANDOFF = {
+    "spec", "rama", "copia oficial", "agente emisor", "agente receptor", "estado",
+    "fase completada", "siguiente tarea autorizada", "commit base", "aprobaciones",
+    "comprobaciones", "bloqueos", "fecha",
+}
+
+
+def _campos_handoff(ruta):
+    """Lee campos de un handoff sin ejecutarlo ni modificarlo."""
+    try:
+        texto = ruta.read_text(encoding="utf-8")
+    except OSError as e:
+        return None, [f"no se puede leer {ruta}: {e}"]
+    campos = {}
+    for linea in texto.splitlines():
+        m = re.match(r"^\s*-\s*\*\*([^*]+)\*\*\s*:\s*(.*?)\s*$", linea)
+        if m:
+            campos[m.group(1).strip().lower()] = m.group(2).strip()
+    return campos, []
+
+
+def transferencia(ruta=None):
+    """Valida un handoff contra la copia y la rama activas (spec 0084)."""
+    ruta = Path(ruta) if ruta else ROOT / "handoff.md"
+    if not ruta.is_absolute():
+        ruta = ROOT / ruta
+    print(f"Comprobando la transferencia {ruta.name}")
+    campos, errores = _campos_handoff(ruta)
+    if campos is None:
+        return _informe("transferencia", errores)
+    for campo in sorted(CAMPOS_HANDOFF - set(campos)):
+        errores.append(f"handoff sin campo obligatorio «{campo}»")
+    for campo in CAMPOS_HANDOFF & set(campos):
+        if not campos[campo] or campos[campo].startswith("<"):
+            errores.append(f"campo «{campo}» vacío o sin completar")
+    raiz_salida = _git(ROOT, "rev-parse", "--show-toplevel")
+    if raiz_salida is None:
+        return _informe("transferencia", errores + ["la copia actual no es un repositorio Git"])
+    raiz = Path(raiz_salida).resolve()
+    rama = _git(raiz, "symbolic-ref", "--short", "-q", "HEAD") or ""
+    if campos.get("rama") and campos["rama"] != rama:
+        errores.append(f"rama activa «{rama}» distinta de «{campos['rama']}»")
+    oficial = campos.get("copia oficial", "")
+    if oficial and not oficial.startswith("<"):
+        try:
+            if Path(oficial).resolve() != raiz:
+                errores.append(f"copia oficial «{oficial}» distinta de «{raiz}»")
+        except OSError:
+            errores.append(f"copia oficial no válida: «{oficial}»")
+    if _git(raiz, "status", "--porcelain"):
+        errores.append("hay cambios sin confirmar en la copia oficial")
+    if _git(raiz, "config", "core.hooksPath") != ".githooks":
+        errores.append("core.hooksPath no es .githooks")
+    for hook in HOOKS_GIT:
+        if not (raiz / ".githooks" / hook).exists():
+            errores.append(f"falta .githooks/{hook}")
+    if campos.get("estado", "") not in ESTADOS_HANDOFF:
+        errores.append(f"estado no reconocido: «{campos.get('estado', '')}»")
+    avisos = []
+    commit = campos.get("commit base", "")
+    if commit and not _git(raiz, "rev-parse", "--verify", "-q", f"{commit}^{{commit}}"):
+        errores.append(f"no existe el commit base «{commit}»")
+    elif commit:
+        if subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=raiz, capture_output=True).returncode != 0:
+            errores.append(f"el commit base «{commit[:7]}» no es antecesor de HEAD: el handoff es de otra rama o de otro historial")
+        else:
+            ruta_rel = ruta.resolve().relative_to(raiz).as_posix() if ruta.resolve().is_relative_to(raiz) else ""
+            despues = [f for f in (_git(raiz, "diff", "--name-only", commit, "HEAD") or "").splitlines() if f and f != ruta_rel]
+            if despues:
+                avisos.append(f"después del commit base cambian {len(despues)} fichero(s) además del handoff: ¿está al día?")
+    spec = campos.get("spec", "")
+    spec_dir = raiz / "specs" / spec if spec and not spec.startswith("<") else None
+    if spec_dir and not (spec_dir / "spec.md").exists():
+        errores.append(f"no existe la spec indicada: {spec_dir / 'spec.md'}")
+    elif spec_dir:
+        # Estado y aprobaciones de la spec (regla sdd.md): sin ellas no se implementa.
+        texto_spec = (spec_dir / "spec.md").read_text(encoding="utf-8")
+        estado_spec = re.search(r"^\*\*Estado\*\*\s*:\s*(.+?)\s*$", texto_spec, re.M)
+        estado_spec = estado_spec.group(1).strip().lower() if estado_spec else ""
+        registro = texto_spec.split("## Registro de cambios", 1)[1] if "## Registro de cambios" in texto_spec else ""
+        aprobada_spec = re.search(r"aprueba\w*[^\n|]*?\b(?:spec|especificaci)", registro, re.I)
+        aprobado_plan = re.search(r"aprueba\w*\s+(?:la\s+|el\s+)?plan", registro, re.I)
+        fase = campos.get("estado", "")
+        if fase not in {"análisis", "bloqueada"} and not aprobada_spec:
+            errores.append("el registro de la spec no recoge la aprobación de la spec")
+        if fase in {"tareas preparadas", "implementación", "verificación", "cierre"}:
+            if not aprobado_plan:
+                errores.append("el registro de la spec no recoge la aprobación del plan")
+            if estado_spec not in {"aprobada", "en curso"}:
+                errores.append(f"la spec está «{estado_spec or 'sin estado'}»: debe estar «aprobada» o «en curso»")
+    if spec_dir and (spec_dir / "tasks.md").exists():
+        pendientes = re.findall(r"^- \[ \] (T\d+)", (spec_dir / "tasks.md").read_text(encoding="utf-8"), re.M)
+        siguiente = campos.get("siguiente tarea autorizada", "")
+        if pendientes and siguiente and not siguiente.startswith("<") and pendientes[0] not in siguiente:
+            errores.append(f"la primera tarea pendiente es {pendientes[0]}, no «{siguiente}»")
+    worktrees = _git(raiz, "worktree", "list", "--porcelain") or ""
+    usos = []
+    for bloque in re.split(r"\n\s*\n", worktrees):
+        ruta_wt = re.search(r"^worktree (.+)$", bloque, re.M)
+        rama_wt = re.search(r"^branch refs/heads/(.+)$", bloque, re.M)
+        if ruta_wt and rama_wt and rama_wt.group(1) == rama and Path(ruta_wt.group(1)).resolve() != raiz:
+            usos.append(ruta_wt.group(1))
+    if usos:
+        errores.append("la rama puede estar usada por otros worktrees: " + ", ".join(usos))
+    print(f"  rama «{rama or 'HEAD suelto'}», estado «{campos.get('estado', '')}»")
+    return _informe("transferencia", errores, avisos)
+
+
 # ----------------------------------------------------------------------------- entrenamientos (spec 0020)
 
 def entrenamientos(accion=None):
@@ -1334,7 +1446,7 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     sys.exit(modos[sys.argv[1]](sys.argv[2] if len(sys.argv) > 2 else None))

@@ -123,5 +123,14 @@ svg.chx rect.bx{transition:opacity .12s}
   .cg>.cc.sm2{grid-column:1/-1;min-height:44px!important;flex-direction:row;gap:8px}
   .card>div[style*="display:flex"]>b[style*="min-width"]{min-width:0!important}
   .card>div[style*="display:flex"]:has(>b[style*="min-width"]){flex-direction:column;gap:2px!important}
+  /* Tablas como filas-tarjeta (spec 0087, FR-017): la primera columna es el título; el resto, «etiqueta / valor» en rejilla */
+  .tw:has(>table.tm){overflow:visible;mask-image:none;-webkit-mask-image:none;margin:0;padding:0}
+  table.tm,table.tm tbody{display:block;width:100%;min-width:0!important}
+  table.tm thead{display:none}
+  table.tm tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--bd)}
+  table.tm td{display:inline;border:0;padding:0!important;text-align:left!important;white-space:normal;min-width:0!important;overflow-wrap:anywhere}
+  table.tm td::before{content:attr(data-l);margin-right:5px;font-size:var(--t1);color:var(--mut);font-weight:var(--w-m)}
+  table.tm td:first-child{flex-basis:100%;font-weight:var(--w-b)}
+  table.tm td[data-l=""]::before,table.tm td:not([data-l])::before{content:none}
 }
 

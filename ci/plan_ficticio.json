@@ -1,0 +1,24 @@
+{
+ "_nota": "Plan inventado para la matriz de CI (spec 0085): no es el plan del usuario. Fechas de 2099 para que se compruebe todo; las semanas cuadran con la semana tipo de ui/plan.js.",
+ "carreras": [
+  {"fecha": "2099-03-15", "nombre": "Carrera ficticia 10K", "distancia": "10", "provisional": false}
+ ],
+ "semanas": [
+  {"n": 2, "lunes": "2099-03-02", "fase": "Base", "km": 30, "larga": 12, "clave": "Mié: series ficticias", "cuestas": "Sin cuestas", "carrera": ""},
+  {"n": 3, "lunes": "2099-03-09", "fase": "Competición", "km": 30, "larga": 0, "clave": "Mié: ritmo ficticio", "cuestas": "Sin cuestas", "carrera": "Carrera ficticia 10K"}
+ ],
+ "detalle": {},
+ "dias": {},
+ "textos": {
+  "objetivo": {"media": "1:59", "peso_kg": 70, "texto": "Objetivo ficticio de {objetivo_media} a {ritmo_media}/km.", "retiradas": ["Carrera retirada ficticia"]},
+  "bloques": [
+   {"desde": "2099-03-02", "hasta": "2099-03-08", "nombre": "Bloque ficticio de base", "texto": "Base inventada."},
+   {"desde": "2099-03-09", "hasta": "2099-03-15", "nombre": "Bloque ficticio de carrera", "texto": "Carrera inventada."}
+  ],
+  "semana_tipo": "Semana tipo ficticia.",
+  "sin_deficit": [],
+  "sesiones": {},
+  "frases": {},
+  "carreras": {}
+ }
+}

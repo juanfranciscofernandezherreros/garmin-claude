@@ -1,4 +1,4 @@
-"""Descarga el detalle de cada actividad (vueltas, zonas FC, series, gráficas) y lo guarda en Supabase.
+"""Descarga el detalle de cada actividad (vueltas, zonas FC, series, gráficas) y lo guarda en la base elegida en .env (Supabase o local, spec 0088).
 Idempotente: solo pide los apartados que faltan (spec 0051). Uso: python garmin_details.py"""
 import logging
 import os

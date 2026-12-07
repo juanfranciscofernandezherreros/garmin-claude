@@ -1,4 +1,4 @@
-"""Sirve el dashboard al día en el ordenador (spec 0049) y guarda las notas en Supabase (garmin.notas, spec 0042).
+"""Sirve el dashboard al día en el ordenador (spec 0049) y guarda las notas en la base de .env (Supabase o local, spec 0088; garmin.notas, spec 0042).
 
 Uso: python notas_local.py [--abrir] [--puerto N]
 Solo escucha en 127.0.0.1 y solo sirve el dashboard, api/datos, las notas, la sincronización con Garmin
@@ -197,7 +197,7 @@ def _motivo(errores):
     if any(x in e for x in ("401", "403", "unauthorized", "authentication", "oauth", "token")):
         return "La sesión de Garmin ha caducado: ejecuta garmin_login.py en la terminal y vuelve a intentarlo."
     if "supabase" in e:
-        return "No se puede guardar en Supabase: comprueba la conexión y vuelve a intentarlo."
+        return "No se puede guardar en la base: comprueba la conexión y vuelve a intentarlo."
     return "Garmin no ha respondido bien. Vuelve a intentarlo en unos minutos."
 
 
@@ -420,7 +420,7 @@ class Manejador(BaseHTTPRequestHandler):
         except Mala as e:
             self._responder(e.estado, {"error": str(e)})
         except PlanError as e:
-            self._responder(503, {"error": f"Sin conexión con Supabase: {e}."})
+            self._responder(503, {"error": f"Sin conexión con la base: {e}."})
         except Exception as e:  # el detalle puede llevar datos de la conexión: no se envía
             self._responder(500, {"error": f"No se ha podido completar ({type(e).__name__})."})
 

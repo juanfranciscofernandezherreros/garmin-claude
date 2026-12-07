@@ -1,4 +1,4 @@
-"""Los datos de Garmin en Supabase, esquema `garmin` (spec 0041). Es la única puerta a esas tablas.
+"""Los datos de Garmin en la base elegida en .env (Supabase o PostgreSQL local, spec 0088), esquema `garmin` (spec 0041). Es la única puerta a esas tablas.
 
 Pesajes a mano (mandan sobre los de Garmin del mismo día):
   python datos_bd.py pesos                    lista los apuntados a mano
@@ -258,7 +258,7 @@ def leer_todo():
     except ErrorBD:
         raise
     except Exception as e:
-        raise ErrorBD(f"no se pueden leer los datos de Supabase ({type(e).__name__})") from None
+        raise ErrorBD(f"no se pueden leer los datos de la base ({type(e).__name__})") from None
     finally:
         con.close()
     return {"actividades": [d for d, _ in filas], "detalles": {d["activityId"]: det for d, det in filas if det is not None},

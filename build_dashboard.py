@@ -1,4 +1,4 @@
-"""Genera dashboard.html con los datos y el plan de Supabase, y los datos de las apps (APK y app nativa).
+"""Genera dashboard.html con los datos y el plan de la base elegida en .env (Supabase o local, spec 0088), y los datos de las apps (APK y app nativa).
 
 La plantilla de la página está aquí (pagina()); el cálculo de los datos, en datos_dashboard.py (spec 0049).
 notas_local.py usa las dos cosas para servir el dashboard al día sin generar nada.
@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from datos_dashboard import ErrorDatos, construir
+from plan_bd import destino
 
 ROOT = Path(__file__).parent
 UI = ROOT / "ui"
@@ -218,7 +219,7 @@ body.con-sincro footer{padding-bottom:96px}
  <div class="chips" id="chips"></div></div>
 </div></header>
 <div class="wrap"><div id="hoy"></div><div id="rs" hidden></div><div id="ag" hidden></div><div id="rd" hidden></div><div id="ls" hidden></div><div id="pl" hidden></div><div id="ar" hidden></div><div id="nu" hidden></div><div id="no" hidden></div><div id="ps" hidden></div></div>
-<footer>Datos de Garmin Connect · __NACT__ actividades · leídos de Supabase el __BUILT__<span id="recarga" hidden> · <a href="?fresco=1" style="color:var(--ac)">Volver a leer</a></span></footer>
+<footer>Datos de Garmin Connect · __NACT__ actividades · leídos de __ORIGEN__ el __BUILT__<span id="recarga" hidden> · <a href="?fresco=1" style="color:var(--ac)">Volver a leer</a></span></footer>
 <button type="button" id="sincro" hidden title="Sincronizar con Garmin" aria-label="Sincronizar con Garmin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button><div id="sincmsg" role="status" title="Pulsa para cerrar"></div>
 <div id="dr" role="dialog" aria-modal="true"><div id="drc"></div></div><div id="tip"></div>
 <script id="dj" type="application/json">__DATA__</script>
@@ -925,7 +926,7 @@ def js(o, **kw):
 
 def pagina(datos):
     """El HTML completo del dashboard con estos datos (los de construir())."""
-    html = TEMPLATE.replace("__BUILT__", datos["leido"]).replace("__NACT__", str(len(datos["D"]))) \
+    html = TEMPLATE.replace("__ORIGEN__", "la base local" if destino() == "local" else "Supabase").replace("__BUILT__", datos["leido"]).replace("__NACT__", str(len(datos["D"]))) \
         .replace("__DATA__", js(datos["D"], ensure_ascii=False)).replace("__DET__", js(datos["X"])).replace("__PLAN__", js(datos["PL"], ensure_ascii=False))
     # Diseño móvil (el mismo en la web y en la APK): ui/mobile.css y ui/mobile.js se incrustan en el HTML
     # Lógica del plan (spec 0033): ui/plan.js, la misma que usa la app nativa

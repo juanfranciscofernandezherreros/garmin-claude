@@ -1,4 +1,4 @@
-"""Descarga datos de Garmin Connect y los guarda en Supabase (incremental, idempotente; spec 0041).
+"""Descarga datos de Garmin Connect y los guarda en la base elegida en .env (Supabase o local, spec 0088; incremental, idempotente; spec 0041).
 Uso: python garmin_sync.py [--days N | --since AAAA-MM-DD] [--borrar-eliminadas]
 Sin argumentos descarga desde el último día guardado en Supabase hasta hoy (mínimo 7 días,
 porque Garmin completa los datos tarde; 90 días si no hay datos). Specs 0025 y 0051.
@@ -136,8 +136,8 @@ def sincronizar_actividades(api, bd, today, days, borrar, cuenta):
             print(f"Actividad {i} del {dia}: ya no está en Garmin; se conserva (--borrar-eliminadas para borrarla)")
             log.warning("activity %s del %s no está en Garmin; se conserva", i, dia)
         elif intentar(f"borrar activity {i}", lambda: bd.borrar_actividad(i)):
-            print(f"Actividad {i} del {dia}: ya no está en Garmin; borrada de Supabase")
-            log.info("activity %s del %s borrada de Supabase", i, dia)
+            print(f"Actividad {i} del {dia}: ya no está en Garmin; borrada de la base")
+            log.info("activity %s del %s borrada de la base", i, dia)
 
 
 def material(api, today):
@@ -218,7 +218,7 @@ def main():
     ap.add_argument("--since", help="fecha YYYY-MM-DD de inicio")
     ap.add_argument("--activities-only", action="store_true")
     ap.add_argument("--borrar-eliminadas", action="store_true",
-                    help="borrar de Supabase las actividades del periodo que ya no están en Garmin")
+                    help="borrar de la base las actividades del periodo que ya no están en Garmin")
     args = ap.parse_args()
 
     if not TOKENS.exists():

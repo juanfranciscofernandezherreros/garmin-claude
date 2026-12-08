@@ -8,6 +8,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from app.api import compat
+from app.api.app import SIN_CABECERA, documentar
 from app.api.errors import ApiErrorException, registrar_manejadores
 from app.api.router import router
 from app.api.security import validar_peticion
@@ -23,7 +25,9 @@ from app.services.sync_launcher import Sincronizador
 from app.schemas.errors import ApiError
 
 
-def _error(estado, codigo, mensaje):
+def _error(estado, codigo, mensaje, ruta="/api/v1"):
+    if ruta.startswith("/api/") and not ruta.startswith("/api/v1"):  # las rutas antiguas contestan como siempre
+        return compat.error(estado, mensaje)
     return JSONResponse(status_code=estado, content=ApiError(code=codigo, message=mensaje).model_dump())
 
 
@@ -42,16 +46,17 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     async def defensas(request: Request, call_next):
         try:
             validar_peticion(request.headers.get("host"), request.headers.get("origin"),
-                             request.headers.get(s.CABECERA_LOCAL))
+                             request.headers.get(s.CABECERA_LOCAL),
+                             exigir_cabecera=request.url.path not in SIN_CABECERA)
         except ApiErrorException as e:
-            return JSONResponse(status_code=e.status, content=e.cuerpo())
+            return _error(e.status, e.code, e.message, request.url.path)
         if request.method in ("POST", "PATCH") and len(await request.body()) > s.MAXIMO_CUERPO_BYTES:
-            return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.")
+            return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.", request.url.path)
         try:
             respuesta = await call_next(request)
         except Exception as e:  # noqa: BLE001 — el detalle puede llevar datos: solo el tipo
             log.error("Error interno (%s)", type(e).__name__)
-            respuesta = _error(500, "interno", "No se ha podido completar.")
+            respuesta = _error(500, "interno", "No se ha podido completar.", request.url.path)
         respuesta.headers["Cache-Control"] = "no-store"
         respuesta.headers["X-Content-Type-Options"] = "nosniff"
         return respuesta
@@ -72,10 +77,11 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     @app.exception_handler(HTTPException)
     async def _http(request: Request, exc: HTTPException):
         mensaje = {404: "No existe.", 405: "Operación no válida."}.get(exc.status_code, "Petición no válida.")
-        return _error(exc.status_code, "peticion", mensaje)
+        return _error(exc.status_code, "peticion", mensaje, request.url.path)
 
     app.include_router(router)
-    return app
+    app.include_router(compat.router)
+    return documentar(app)
 
 
 app = crear_app()

@@ -3,6 +3,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Path, Request
 
+from app.api.app import errores
 from app.schemas.apuntes import Comida, ComidaCambio, ComidaNueva, Comidas
 
 router = APIRouter(prefix="/comidas", tags=["comidas"])
@@ -19,11 +20,11 @@ def crear(comida: ComidaNueva, request: Request):
     return request.app.state.comidas.crear(comida.fecha, comida.momento, comida.texto)
 
 
-@router.patch("/{comida_id}", response_model=Comida)
+@router.patch("/{comida_id}", response_model=Comida, responses=errores(404))
 def cambiar(comida_id: Id, cambio: ComidaCambio, request: Request):
     return request.app.state.comidas.cambiar(comida_id, cambio.momento, cambio.texto)
 
 
-@router.delete("/{comida_id}", response_model=Comida)
+@router.delete("/{comida_id}", response_model=Comida, responses=errores(404))
 def borrar(comida_id: Id, request: Request):
     return request.app.state.comidas.borrar(comida_id)

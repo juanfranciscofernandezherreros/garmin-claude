@@ -31,6 +31,7 @@ const fecha = (s: string) => new Date(s.length > 10 ? s.replace(' ', 'T') : `${s
 export const fD = (s: string) => fecha(s).toLocaleDateString('es', { day: 'numeric', month: 'short', year: '2-digit' });
 export const fDia = (s: string) =>
   fecha(s).toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' });
+export const fDiaCorto = (s: string) => fecha(s).toLocaleDateString('es', { day: 'numeric', month: 'short' });
 export const fDiaLargo = (s: string) => {
   const t = fecha(s).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
   return t.charAt(0).toUpperCase() + t.slice(1);

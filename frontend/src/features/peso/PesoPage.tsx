@@ -4,14 +4,14 @@ import { Card, Grid } from '@/components/common/Card';
 import { ConVistas } from '@/components/common/QueryView';
 import { EmptyState } from '@/components/common/States';
 import { Table, Td, Th } from '@/components/common/Table';
-import { fD, fDia, fDiaLargo, fN } from '@/utils/format';
+import { fD, fDiaCorto, fDiaLargo, fN } from '@/utils/format';
 import { WeightCharts } from './WeightCharts';
 
 const valor = (v: number | null | undefined, dec: number) => (v == null ? '–' : fN(v, dec));
 
 function Diferencia({ c }: { c: Esquemas['CampoPeso'] }) {
   if (c.desde == null) return <span className="text-suave">primera medición</span>;
-  if (!c.dif) return <span className="text-suave">= desde el {fDia(c.desde)}</span>;
+  if (!c.dif) return <span className="text-suave">= desde el {fDiaCorto(c.desde)}</span>;
   const tono = c.estado === 'ok' ? 'text-ok' : c.estado === 'bad' ? 'text-bad' : 'text-suave';
   return (
     <>
@@ -20,7 +20,7 @@ function Diferencia({ c }: { c: Esquemas['CampoPeso'] }) {
         {fN(Math.abs(c.dif), c.dec)}
         {c.unidad ? ` ${c.unidad}` : ''}
       </span>{' '}
-      <span className="text-suave">desde el {fDia(c.desde)}</span>
+      <span className="text-suave">desde el {fDiaCorto(c.desde)}</span>
     </>
   );
 }

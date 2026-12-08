@@ -81,8 +81,9 @@ function Agenda({ v }: { v: Vistas }) {
             {' '}
             · el plan recomienda un día{' '}
             <b className="text-texto border-b-2" style={{ borderColor: recomendado.col }}>
-              {recomendado.tipo.toLowerCase()}
+              {recomendado.tipo.toLowerCase().replace(/^día /, '')}
             </b>
+            {recomendado.kp[0] && ` (${recomendado.kp[0][0]})`}
           </span>
         )}
       </p>

@@ -1155,7 +1155,7 @@ def auditoria(ruta=None, objetivo=None):
 
 # ----------------------------------------------------------------------------- topologia (spec 0089)
 
-CAPAS_BACKEND = ("api", "config", "domain", "integrations", "repositories", "schemas", "services")
+CAPAS_BACKEND = ("api", "cli", "config", "domain", "integrations", "repositories", "schemas", "services")
 # Lo que el frontend no puede nombrar: la base, Garmin y las puertas de datos (FR-008 y FR-009)
 PROHIBIDO_EN_FRONTEND = re.compile(r"pg8000|garminconnect|datos_bd|plan_bd|garmin_tokens|SUPABASE_DB_URL|GARMIN_DB_URL|postgres(?:ql)?://")
 
@@ -1271,7 +1271,7 @@ CHECK_CI = "CI / calidad obligatoria"   # workflow «CI», job «calidad obligat
 PLAN_FICTICIO = ROOT / "ci" / "plan_ficticio.json"
 PRUEBAS_TRANSFERENCIA = ROOT / "specs" / "0084-flujo-handoff" / "pruebas_transferencia.py"
 PRUEBAS_AUDITORIA = ROOT / "specs" / "0086-auditoria-independiente" / "pruebas_auditoria.py"
-PRUEBAS_CONEXION = ROOT / "specs" / "0088-base-datos-local" / "pruebas_conexion.py"
+PRUEBAS_CONEXION = ROOT / "backend" / "tests" / "unit" / "test_conexion.py"
 
 
 def _ficheros_git(*patrones):
@@ -1306,8 +1306,12 @@ def _ci_sintaxis_js(_=None):
 
 
 def _ci_conexion(_=None):
-    print("Pruebas aisladas de la selección de base (spec 0088: .env ficticio, sin red)")
-    return _ci_pruebas(PRUEBAS_CONEXION)
+    print("Pruebas aisladas de la conexión (specs 0088 y 0091: solo la base local; .env ficticio, sin red)")
+    entorno = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(ROOT / "backend")}
+    r = subprocess.run([sys.executable, "-m", "unittest", "tests.unit.test_conexion"], cwd=ROOT / "backend",
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", env=entorno, timeout=600)
+    print("\n".join(r.stderr.strip().splitlines()[-30 if r.returncode else -3:]))
+    return r.returncode
 
 
 def _ci_auditoria(_=None):
@@ -1375,7 +1379,7 @@ def _matriz_ci():
         ("contrato-ci", "contrato de resultados de la matriz", True, [], _ci_contrato),
         ("auditoria", "pruebas aisladas de la auditoría", True, [("programa", "git"), ("fichero", PRUEBAS_AUDITORIA)],
          _ci_auditoria),
-        ("conexion", "selección de base, TLS y errores sin la cadena", True, [("fichero", PRUEBAS_CONEXION)],
+        ("conexion", "solo la base local y errores sin la cadena", True, [("fichero", PRUEBAS_CONEXION)],
          _ci_conexion),
         ("topologia", "estructura de backend y frontend", True, [], topologia),
         ("backend", "unitarias, integración con dobles y contratos del backend", True,

@@ -63,7 +63,7 @@ Cuándo se exige, según el riesgo: `data-model.md` de esa spec. Una auditoría 
 - Política completa en `git.md`: nunca en `main`, una rama por cambio, Conventional Commits `tipo(NNNN): descripción`, ficheros uno a uno (nunca `git add .`), sin comandos destructivos y **nunca** `--no-verify`.
 - Push, PR, merge, etiquetas y despliegues, **solo** con el «pásalo» del usuario para ese cambio (`pasar-a-main.md`).
 - Los cambios del usuario no se sobrescriben, ni se guardan aparte ni se descartan.
-- `privacidad.md`: ningún dato personal, de salud ni credencial en specs, commits, documentación o servicios externos. No abras `.env`, `.garmin_tokens` ni `data/`, y no leas datos de la base (Supabase o local, spec 0088) si la tarea no lo necesita. Nada se escribe en Garmin Connect sin `--ejecutar` confirmado.
+- `privacidad.md`: ningún dato personal, de salud ni credencial en specs, commits, documentación o servicios externos. No abras `.env`, `.garmin_tokens` ni `data/`, y no leas datos de la base local (spec 0091) si la tarea no lo necesita. Nada se escribe en Garmin Connect sin `--ejecutar` confirmado.
 
 **Antes de modificar ningún fichero**, cada agente comprueba que los hooks están activos: `git config --get core.hooksPath` da `.githooks` y existen `.githooks/pre-commit`, `commit-msg` y `pre-push`. Si `core.hooksPath` no está puesto, lo activa con `git config core.hooksPath .githooks` (como dice `pasar-a-main.md`) y lo vuelve a comprobar. Si aun así no lo puede verificar (no puede ejecutar `git`, faltan los hooks o el valor es otro), **no modifica nada** y lo dice.
 

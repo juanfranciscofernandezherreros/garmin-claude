@@ -1,4 +1,4 @@
-﻿# Tareas: Backend único con API y base de datos local
+# Tareas: Backend único con API y base de datos local
 
 **Entrada**: documentos de diseño de specs/0091-backend-api-local/
 **Requisitos previos**: plan.md, spec.md, research.md, data-model.md, contracts/api-v1.md y quickstart.md.
@@ -8,8 +8,8 @@
 
 **Objetivo**: preparar paquetes y comprobaciones de ubicación.
 
-- [ ] T001 Crear backend/app/cli como paquete y actualizar backend/pyproject.toml para incluir subpaquetes app.* y los comandos de producto.
-- [ ] T002 Actualizar las rutas de .claude/rules/python.md y las comprobaciones de comprobar.py para separar módulos backend de herramientas y pruebas fuera de backend.
+- [X] T001 Crear backend/app/cli como paquete y actualizar backend/pyproject.toml para incluir subpaquetes app.* y los comandos de producto.
+- [X] T002 Actualizar las rutas de .claude/rules/python.md y las comprobaciones de comprobar.py para separar módulos backend de herramientas y pruebas fuera de backend.
 
 ---
 
@@ -17,10 +17,10 @@
 
 **Objetivo**: preparar la única conexión local, el esquema y pruebas aisladas.
 
-- [ ] T003 [P] Preparar backend/tests/integration/pg_efimero.py para ejecutar pruebas contra PostgreSQL local temporal en loopback sin acceder a la base personal.
-- [ ] T004 [P] Mover db/esquema_supabase.sql y db/*.sql a backend/db/schema.sql y backend/db/migrations/, preservando User.username, Role.name, UserRole.user_id, UserRole.role_id y el resto de entidades de data-model.md.
-- [ ] T005 Añadir pruebas de instalación/actualización del esquema local en backend/tests/integration/test_repositories.py; comprobar que no se borran ni recrean tablas con datos.
-- [ ] T006 Documentar instalación y actualización local en backend/db/README.md, sin roles PostgreSQL de proveedor remoto ni pasos que recrean o borran tablas.
+- [X] T003 [P] Preparar backend/tests/integration/pg_efimero.py para ejecutar pruebas contra PostgreSQL local temporal en loopback sin acceder a la base personal.
+- [X] T004 [P] Mover db/esquema_supabase.sql y db/*.sql a backend/db/schema.sql y backend/db/migrations/, preservando User.username, Role.name, UserRole.user_id, UserRole.role_id y el resto de entidades de data-model.md.
+- [X] T005 Añadir pruebas de instalación/actualización del esquema local en backend/tests/integration/test_repositories.py; comprobar que no se borran ni recrean tablas con datos.
+- [X] T006 Documentar instalación y actualización local en backend/db/README.md, sin roles PostgreSQL de proveedor remoto ni pasos que recrean o borran tablas.
 
 **Punto de control**: backend solo abre PostgreSQL local y el esquema se instala sin perder filas.
 
@@ -32,11 +32,11 @@
 
 **Prueba independiente**: pruebas de conexión con loopback/remoto y lectura/escritura contra PostgreSQL efímero.
 
-- [ ] T007 [US1] Eliminar fallback, selección de destino, TLS remoto y mensajes del proveedor en backend/app/repositories/connection.py; probar LocalDatabase.url y LocalDatabase.host de data-model.md.
-- [ ] T008 [P] [US1] Retirar de backend/db/schema.sql dependencias de roles PostgreSQL externos y adaptar permisos locales, preservando restricciones y sin recrear tablas.
-- [ ] T009 [US1] Actualizar .env.example y backend/tests/unit/test_config.py para aceptar GARMIN_DB_URL de loopback y asegurar que la configuración antigua no abre ni selecciona otro destino; cubrir LocalDatabase.url y LocalDatabase.host de data-model.md.
-- [ ] T010 [US1] Actualizar el principio II y la versión de .specify/memory/constitution.md de 2.3.0 a 3.0.0 para declarar PostgreSQL local exclusivo; alinear AGENTS.md y .claude/rules/privacidad.md.
-- [ ] T011 [US1] Probar error de base local y filtrado por usuario en backend/tests/integration/test_repositories.py; cubrir ContextoUsuario.user_id y no fallback.
+- [X] T007 [US1] Eliminar fallback, selección de destino, TLS remoto y mensajes del proveedor en backend/app/repositories/connection.py; probar LocalDatabase.url y LocalDatabase.host de data-model.md.
+- [X] T008 [P] [US1] Retirar de backend/db/schema.sql dependencias de roles PostgreSQL externos y adaptar permisos locales, preservando restricciones y sin recrear tablas.
+- [X] T009 [US1] Actualizar .env.example y backend/tests/unit/test_config.py para aceptar GARMIN_DB_URL de loopback y asegurar que la configuración antigua no abre ni selecciona otro destino; cubrir LocalDatabase.url y LocalDatabase.host de data-model.md.
+- [X] T010 [US1] Actualizar el principio II y la versión de .specify/memory/constitution.md de 2.3.0 a 3.0.0 para declarar PostgreSQL local exclusivo; alinear AGENTS.md y .claude/rules/privacidad.md.
+- [X] T011 [US1] Probar error de base local y filtrado por usuario en backend/tests/integration/test_repositories.py; cubrir ContextoUsuario.user_id y no fallback.
 
 **Punto de control**: si PostgreSQL local no responde, se muestra error saneado y no se cambia de base.
 

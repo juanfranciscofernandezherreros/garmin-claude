@@ -5,7 +5,9 @@ después de mover el SQL.
 """
 import contextlib
 import io
+import os
 import unittest
+from unittest import mock
 
 import datos_bd
 import plan_bd
@@ -13,7 +15,7 @@ from app.domain.errors import Conflicto
 from app.repositories import comidas, notas
 from app.services import plan_service
 from backend.tests.golden import referencia
-from backend.tests.integration.pg_efimero import OTRO, BaseEfimera
+from backend.tests.integration.pg_efimero import ESQUEMA, OTRO, BaseEfimera
 
 
 def actividad(ident, **cambios):
@@ -87,6 +89,40 @@ class DatosTest(BaseEfimera):
         self.assertIsNotNone(todo["sync"])
         with self.como(OTRO):
             self.assertEqual(datos_bd.leer_todo()["actividades"], [])
+
+
+class EsquemaTest(BaseEfimera):
+    def test_volver_a_aplicar_el_esquema_conserva_las_filas(self):
+        with datos_bd.BD() as bd:
+            bd.guardar_actividad(actividad(10))
+            bd.poner_bascula("2026-09-01", {"peso": 70.0})
+        nota = notas.crear("2026-09-01", "Texto inventado")[0]
+        tablas = ("actividades", "bascula", "pesos", "notas", "users")
+        antes = {t: self.sql(f"SELECT count(*) FROM garmin.{t}")[0][0] for t in tablas}
+        self.aplicar(ESQUEMA)
+        for migracion in ("0060_bascula.sql", "0064_comidas.sql"):
+            self.aplicar(ESQUEMA.parent / "migrations" / migracion)
+        self.assertEqual({t: self.sql(f"SELECT count(*) FROM garmin.{t}")[0][0] for t in tablas}, antes)
+        notas.borrar(nota["id"])
+
+    def test_el_esquema_no_pide_roles_externos(self):
+        for fichero in [ESQUEMA, *(ESQUEMA.parent / "migrations").glob("*.sql")]:
+            texto = fichero.read_text(encoding="utf-8")
+            self.assertNotRegex(texto, r"\b(anon|authenticated)\b", fichero.name)
+
+
+class SinBaseTest(unittest.TestCase):
+    def test_si_la_base_no_responde_no_se_prueba_otra(self):
+        import socket
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            puerto = s.getsockname()[1]
+        entorno = {"GARMIN_DB_URL": f"postgresql://postgres:Secreta@127.0.0.1:{puerto}/garmin",
+                   "SUPABASE_DB_URL": "postgresql://x:Secreta@remoto.example.com:5432/postgres"}
+        with mock.patch.dict(os.environ, entorno), self.assertRaises(plan_bd.PlanError) as error:
+            datos_bd.leer_todo()
+        self.assertIn("base local", str(error.exception))
+        self.assertNotIn("Secreta", str(error.exception))
 
 
 class ApuntesTest(BaseEfimera):

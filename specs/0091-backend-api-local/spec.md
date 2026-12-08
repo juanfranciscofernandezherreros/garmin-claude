@@ -1,10 +1,10 @@
-﻿# Especificación: Backend único con API y base de datos local
+# Especificación: Backend único con API y base de datos local
 
 **Carpeta**: specs/0091-backend-api-local/
 
 **Creada**: 2026-12-08
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: «Quiero que me pongas todo lo que sea funcionalidad en el backend con una API en ese directorio; organiza todo el directorio. Todo va contra la base de datos en local. Supabase no existe más».
 
@@ -156,3 +156,4 @@ La persona mantiene el backend, los comandos de producto, el frontend y las herr
 - 2026-12-08 — el propietario aprueba la spec al autorizar completar el proceso solicitado.
 
 - 2026-12-08 — plan, modelo, contrato, guía y tareas preparados; el propietario autoriza continuar sin preguntas y se registra la aprobación del plan.
+- 2026-12-08 — implementación iniciada por Claude Code en `refactor/0091-backend-api-local-cont`, a petición del propietario («Sí, impleméntala») tras avisarle de que la base local pasa a ser la única.

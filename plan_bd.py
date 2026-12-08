@@ -22,8 +22,8 @@ sys.path.insert(0, str(ROOT / "backend"))
 from app.domain.errors import PlanError
 from app.domain.plan_formato import (CAMPOS_SEMANA, SECCIONES, TEXTOS, aplicar, clave_de, huecos_objetivo, montar,
                                      resolver)
-from app.repositories.connection import (CERTIFICADO, LOOPBACK, conectar, destino, es_loopback, parametros_conexion,
-                                         partes_url, url_base, usuario_actual)
+from app.repositories.connection import (LOOPBACK, conectar, es_loopback, parametros_conexion, partes_url,
+                                         url_base, usuario_actual)
 from app.repositories.training_plan import cambiar, leer
 
 
@@ -53,10 +53,10 @@ def main(args):
         except json.JSONDecodeError as e:
             raise PlanError(f"el JSON no es válido: {e.msg} (línea {e.lineno}, columna {e.colno})") from None
         poner(args[1], args[2], datos)
-        print(f"Guardado en Supabase: {args[1]}.{args[2]}")
+        print(f"Guardado: {args[1]}.{args[2]}")
     elif args[:1] == ["borrar"] and len(args) == 3:
         borrar(args[1], args[2])
-        print(f"Borrado de Supabase: {args[1]}.{args[2]}")
+        print(f"Borrado del plan: {args[1]}.{args[2]}")
     else:
         print(__doc__)
         return 2

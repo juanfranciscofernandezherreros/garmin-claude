@@ -10,7 +10,7 @@ from pathlib import Path
 
 from datos_dashboard import ErrorDatos, construir
 from frontend import ensamblar
-from plan_bd import destino  # añade backend/ a la ruta
+import plan_bd  # noqa: F401  (añade backend/ a la ruta)
 from app.integrations import snapshot_files
 from app.services import snapshot_service, watch_snapshot
 
@@ -34,7 +34,7 @@ def vistas_pagina(datos):
 
 def pagina(datos):
     """El HTML completo del dashboard con estos datos (los de construir())."""
-    html = TEMPLATE.replace("__ORIGEN__", "la base local" if destino() == "local" else "Supabase").replace("__BUILT__", datos["leido"]).replace("__NACT__", str(len(datos["D"]))) \
+    html = TEMPLATE.replace("__ORIGEN__", "la base local").replace("__BUILT__", datos["leido"]).replace("__NACT__", str(len(datos["D"]))) \
         .replace("__VISTAS__", js(vistas_pagina(datos), ensure_ascii=False)) \
         .replace("__DATA__", js(datos["D"], ensure_ascii=False)).replace("__DET__", js(datos["X"])).replace("__PLAN__", js(datos["PL"], ensure_ascii=False))
     # Lógica compartida (ui/*.js) y diseño móvil: los mismos en la web, la APK y el frontend conectado

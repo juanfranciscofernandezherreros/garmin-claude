@@ -58,6 +58,4 @@ $$;
 ALTER TABLE garmin.users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.roles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.users_roles ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON ALL TABLES IN SCHEMA garmin FROM anon, authenticated;
-REVOKE ALL ON ALL SEQUENCES IN SCHEMA garmin FROM anon, authenticated;
-REVOKE ALL ON FUNCTION garmin.guardar_historial_plan() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION garmin.guardar_historial_plan() FROM PUBLIC;

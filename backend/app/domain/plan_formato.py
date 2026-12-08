@@ -17,7 +17,7 @@ def montar(filas):
         por.setdefault(seccion, {})[clave] = datos
     falta = [s for s in SECCIONES if s not in por]
     if falta:
-        raise PlanError(f"al plan de Supabase le falta: {', '.join(falta)}")
+        raise PlanError(f"al plan de la base le falta: {', '.join(falta)}")
     plan = {"_info": por["_info"][""]} if "_info" in por else {}
     plan["carreras"] = sorted(por["carreras"].values(), key=lambda r: (r.get("fecha", ""), r.get("nombre", "")))
     plan["semanas"] = sorted(por["semanas"].values(), key=lambda w: w.get("n", 0))

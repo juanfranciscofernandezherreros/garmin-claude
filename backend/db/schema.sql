@@ -1,5 +1,5 @@
--- Esquema `garmin` del proyecto Supabase `garmin-claude` (spec 0040).
--- Idempotente. Sin políticas de RLS a propósito: la clave pública no lee ni escribe nada.
+-- Esquema `garmin` de la base PostgreSQL local (specs 0040 y 0091).
+-- Idempotente: se puede volver a aplicar sobre una base con datos; no borra ni recrea tablas (ver README.md).
 
 CREATE SCHEMA IF NOT EXISTS garmin;
 
@@ -7,7 +7,7 @@ CREATE SCHEMA IF NOT EXISTS garmin;
 -- no dan ni quitan permisos. En una instalación nueva, crea después tu usuario con sus roles:
 --   INSERT INTO garmin.users (username) VALUES ('tu-usuario');
 --   INSERT INTO garmin.users_roles SELECT u.id, r.id FROM garmin.users u CROSS JOIN garmin.roles r WHERE u.username = 'tu-usuario';
--- Una base anterior a la spec 0057 no se actualiza con este fichero, sino con db/0057_usuarios.sql.
+-- Una base anterior a la spec 0057 no se actualiza con este fichero, sino con migrations/0057_usuarios.sql.
 CREATE TABLE IF NOT EXISTS garmin.users (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username TEXT NOT NULL UNIQUE CHECK (length(btrim(username)) >= 1),
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS garmin.users_roles (
 );
 INSERT INTO garmin.roles (name) VALUES ('ROLE_USER'), ('ROLE_RUNNER') ON CONFLICT (name) DO NOTHING;
 
--- Copia de las tablas de db/esquema.sql (las rellena el paso 1b de actualizar-dashboard)
+-- Datos importados de Garmin Connect
 CREATE TABLE IF NOT EXISTS garmin.actividades (
     user_id BIGINT NOT NULL REFERENCES garmin.users (id),
     id BIGINT PRIMARY KEY, inicio TIMESTAMP, tipo TEXT, nombre TEXT, distancia_m DOUBLE PRECISION,
@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS garmin.cargas (
 );
 CREATE INDEX IF NOT EXISTS cargas_usuario ON garmin.cargas (user_id, fecha);
 
--- Pestaña Notas (spec 0042): las lee y escribe notas_local.py
+-- Pestaña Notas (spec 0042): las lee y escribe app/repositories/notas.py
 CREATE TABLE IF NOT EXISTS garmin.notas (
     user_id BIGINT NOT NULL REFERENCES garmin.users (id),
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, fecha DATE NOT NULL,
@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS garmin.notas (
 CREATE INDEX IF NOT EXISTS notas_fecha ON garmin.notas (fecha);
 CREATE INDEX IF NOT EXISTS notas_usuario ON garmin.notas (user_id, fecha);
 
--- Agenda de comidas (spec 0064): la lee y escribe notas_local.py
+-- Agenda de comidas (spec 0064): la lee y escribe app/repositories/comidas.py
 CREATE TABLE IF NOT EXISTS garmin.comidas (
     user_id BIGINT NOT NULL REFERENCES garmin.users (id),
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -100,7 +100,7 @@ CREATE TABLE IF NOT EXISTS garmin.comidas (
 );
 CREATE INDEX IF NOT EXISTS comidas_usuario ON garmin.comidas (user_id, fecha);
 
--- El plan de entrenamiento: fuente única (la lee y la escribe plan_bd.py)
+-- El plan de entrenamiento: fuente única (la lee y la escribe app/repositories/training_plan.py)
 CREATE TABLE IF NOT EXISTS garmin.plan (
     user_id BIGINT NOT NULL REFERENCES garmin.users (id),
     seccion TEXT NOT NULL, clave TEXT NOT NULL, datos JSONB NOT NULL,
@@ -142,7 +142,5 @@ ALTER TABLE garmin.comidas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.plan ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.plan_historial ENABLE ROW LEVEL SECURITY;
 
-REVOKE ALL ON SCHEMA garmin FROM anon, authenticated;
-REVOKE ALL ON ALL TABLES IN SCHEMA garmin FROM anon, authenticated;
-REVOKE ALL ON ALL SEQUENCES IN SCHEMA garmin FROM anon, authenticated;
-REVOKE ALL ON FUNCTION garmin.guardar_historial_plan() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON SCHEMA garmin FROM PUBLIC;
+REVOKE ALL ON FUNCTION garmin.guardar_historial_plan() FROM PUBLIC;

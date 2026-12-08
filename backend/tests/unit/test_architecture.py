@@ -7,7 +7,7 @@ APP = Path(__file__).resolve().parents[2] / "app"
 PROHIBIDO_EN_DOMINIO = {"fastapi", "starlette", "pg8000", "garminconnect", "plan_bd", "datos_bd",
                         "notas_local", "ui", "frontend", "apk", "android", "connectiq"}
 PROHIBIDO_EN_TODO = {"ui", "frontend", "apk", "android", "connectiq"}
-CAPAS = ("api", "services", "domain", "repositories", "integrations", "schemas", "config")
+CAPAS = ("api", "services", "domain", "repositories", "integrations", "schemas", "config", "cli")
 
 
 def importaciones(fichero):

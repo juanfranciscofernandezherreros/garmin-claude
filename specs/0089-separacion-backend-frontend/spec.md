@@ -223,3 +223,4 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 
 - 2026-12-08 — creada en estado `borrador` tras auditoría del repositorio; rama `refactor/0089-separacion-backend-frontend`.
 - 2026-12-08 — el propietario aprueba la spec al solicitar la ejecución de `$speckit-plan`.
+- 2026-12-08 — el propietario aprueba el plan al solicitar la ejecución de `$speckit-tasks`.

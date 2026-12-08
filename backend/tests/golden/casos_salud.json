@@ -1,0 +1,1618 @@
+{
+ "recuperacion": [
+  {
+   "variante": "vacia",
+   "hoy": "2026-12-08",
+   "salida": null
+  },
+  {
+   "variante": "vacia",
+   "hoy": "2026-12-07",
+   "salida": null
+  },
+  {
+   "variante": "vacia",
+   "hoy": "2026-11-30",
+   "salida": null
+  },
+  {
+   "variante": "buena",
+   "hoy": "2026-12-08",
+   "salida": {
+    "nivel": 0,
+    "estado": "ok",
+    "titulo": "Adelante con lo previsto",
+    "texto": "Las señales de recuperación están bien.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "h": 7.4,
+     "pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "vfc": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "ms": 58,
+     "estado": "equilibrada",
+     "baja": 50,
+     "alta": 62,
+     "media7": 56
+    },
+    "pulso": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "ppm": 49,
+     "media7": 49,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "bb": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "valor": 74,
+     "despertar": true,
+     "min": 22,
+     "estresAyer": 25
+    }
+   }
+  },
+  {
+   "variante": "buena",
+   "hoy": "2026-12-07",
+   "salida": {
+    "nivel": 0,
+    "estado": "ok",
+    "titulo": "Adelante con lo previsto",
+    "texto": "Las señales de recuperación están bien.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "h": 7.4,
+     "pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "vfc": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "ms": 58,
+     "estado": "equilibrada",
+     "baja": 50,
+     "alta": 62,
+     "media7": 56
+    },
+    "pulso": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "ppm": 49,
+     "media7": 49,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "bb": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "valor": 74,
+     "despertar": true,
+     "min": 22,
+     "estresAyer": 25
+    }
+   }
+  },
+  {
+   "variante": "buena",
+   "hoy": "2026-11-30",
+   "salida": {
+    "nivel": -1,
+    "estado": "neutral",
+    "titulo": "Sin datos de hoy",
+    "texto": "Todavía no hay sueño, VFC, pulso en reposo ni Body Battery de hoy: sincroniza el reloj y después Garmin.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": null,
+    "vfc": null,
+    "pulso": null,
+    "bb": {
+     "fecha": null,
+     "fresca": false,
+     "valor": null,
+     "despertar": false,
+     "min": null,
+     "estresAyer": null
+    }
+   }
+  },
+  {
+   "variante": "mala",
+   "hoy": "2026-12-08",
+   "salida": {
+    "nivel": 2,
+    "estado": "bad",
+    "titulo": "Rebaja: suave o descanso",
+    "texto": "Varias señales en contra: cambia la sesión por algo suave o descansa.",
+    "motivos": [
+     "sueño flojo (48/100)",
+     "VFC por debajo de tu rango",
+     "pulso en reposo alto (+7 ppm)",
+     "Body Battery bajo al despertar (35)"
+    ],
+    "faltan": null,
+    "sueno": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "h": 5.2,
+     "pts": 48,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "dif": {
+      "d": -2.2,
+      "bueno": false
+     }
+    },
+    "vfc": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "ms": 40,
+     "estado": "baja",
+     "baja": 50,
+     "alta": 62,
+     "media7": 56
+    },
+    "pulso": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "ppm": 56,
+     "media7": 49,
+     "dif": {
+      "d": 7,
+      "bueno": false
+     }
+    },
+    "bb": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "valor": 35,
+     "despertar": true,
+     "min": 10,
+     "estresAyer": 25
+    }
+   }
+  },
+  {
+   "variante": "mala",
+   "hoy": "2026-12-07",
+   "salida": {
+    "nivel": 0,
+    "estado": "ok",
+    "titulo": "Adelante con lo previsto",
+    "texto": "Las señales de recuperación están bien.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "h": 7.4,
+     "pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "vfc": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "ms": 58,
+     "estado": "equilibrada",
+     "baja": 50,
+     "alta": 62,
+     "media7": 56
+    },
+    "pulso": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "ppm": 49,
+     "media7": 49,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "bb": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "valor": 74,
+     "despertar": true,
+     "min": 22,
+     "estresAyer": 25
+    }
+   }
+  },
+  {
+   "variante": "mala",
+   "hoy": "2026-11-30",
+   "salida": {
+    "nivel": -1,
+    "estado": "neutral",
+    "titulo": "Sin datos de hoy",
+    "texto": "Todavía no hay sueño, VFC, pulso en reposo ni Body Battery de hoy: sincroniza el reloj y después Garmin.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": null,
+    "vfc": null,
+    "pulso": null,
+    "bb": {
+     "fecha": null,
+     "fresca": false,
+     "valor": null,
+     "despertar": false,
+     "min": null,
+     "estresAyer": null
+    }
+   }
+  },
+  {
+   "variante": "soloSueno",
+   "hoy": "2026-12-08",
+   "salida": {
+    "nivel": 0,
+    "estado": "ok",
+    "titulo": "Adelante con lo previsto",
+    "texto": "Las señales de recuperación están bien.",
+    "motivos": [],
+    "faltan": "Faltan datos de hoy: VFC, pulso en reposo y Body Battery al despertar. La valoración solo usa el resto.",
+    "sueno": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "h": 7.4,
+     "pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "vfc": {
+     "fecha": "2026-12-07",
+     "fresca": false,
+     "ms": 58,
+     "estado": "equilibrada",
+     "baja": 50,
+     "alta": 62,
+     "media7": 56
+    },
+    "pulso": {
+     "fecha": "2026-12-07",
+     "fresca": false,
+     "ppm": 49,
+     "media7": 49,
+     "dif": null
+    },
+    "bb": {
+     "fecha": "2026-12-07",
+     "fresca": false,
+     "valor": 74,
+     "despertar": true,
+     "min": 22,
+     "estresAyer": 25
+    }
+   }
+  },
+  {
+   "variante": "soloSueno",
+   "hoy": "2026-12-07",
+   "salida": {
+    "nivel": 0,
+    "estado": "ok",
+    "titulo": "Adelante con lo previsto",
+    "texto": "Las señales de recuperación están bien.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "h": 7.4,
+     "pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "vfc": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "ms": 58,
+     "estado": "equilibrada",
+     "baja": 50,
+     "alta": 62,
+     "media7": 56
+    },
+    "pulso": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "ppm": 49,
+     "media7": 49,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "bb": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "valor": 74,
+     "despertar": true,
+     "min": 22,
+     "estresAyer": 25
+    }
+   }
+  },
+  {
+   "variante": "soloSueno",
+   "hoy": "2026-11-30",
+   "salida": {
+    "nivel": -1,
+    "estado": "neutral",
+    "titulo": "Sin datos de hoy",
+    "texto": "Todavía no hay sueño, VFC, pulso en reposo ni Body Battery de hoy: sincroniza el reloj y después Garmin.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": null,
+    "vfc": null,
+    "pulso": null,
+    "bb": {
+     "fecha": null,
+     "fresca": false,
+     "valor": null,
+     "despertar": false,
+     "min": null,
+     "estresAyer": null
+    }
+   }
+  },
+  {
+   "variante": "sinHoy",
+   "hoy": "2026-12-08",
+   "salida": {
+    "nivel": -1,
+    "estado": "neutral",
+    "titulo": "Sin datos de hoy",
+    "texto": "Todavía no hay sueño, VFC, pulso en reposo ni Body Battery de hoy: sincroniza el reloj y después Garmin.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": {
+     "fecha": "2026-12-07",
+     "fresca": false,
+     "h": 7.4,
+     "pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "dif": null
+    },
+    "vfc": {
+     "fecha": "2026-12-07",
+     "fresca": false,
+     "ms": 58,
+     "estado": "equilibrada",
+     "baja": 50,
+     "alta": 62,
+     "media7": 56
+    },
+    "pulso": {
+     "fecha": "2026-12-07",
+     "fresca": false,
+     "ppm": 49,
+     "media7": 49,
+     "dif": null
+    },
+    "bb": {
+     "fecha": "2026-12-07",
+     "fresca": false,
+     "valor": 74,
+     "despertar": true,
+     "min": 22,
+     "estresAyer": 25
+    }
+   }
+  },
+  {
+   "variante": "sinHoy",
+   "hoy": "2026-12-07",
+   "salida": {
+    "nivel": 0,
+    "estado": "ok",
+    "titulo": "Adelante con lo previsto",
+    "texto": "Las señales de recuperación están bien.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "h": 7.4,
+     "pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "vfc": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "ms": 58,
+     "estado": "equilibrada",
+     "baja": 50,
+     "alta": 62,
+     "media7": 56
+    },
+    "pulso": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "ppm": 49,
+     "media7": 49,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "bb": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "valor": 74,
+     "despertar": true,
+     "min": 22,
+     "estresAyer": 25
+    }
+   }
+  },
+  {
+   "variante": "sinHoy",
+   "hoy": "2026-11-30",
+   "salida": {
+    "nivel": -1,
+    "estado": "neutral",
+    "titulo": "Sin datos de hoy",
+    "texto": "Todavía no hay sueño, VFC, pulso en reposo ni Body Battery de hoy: sincroniza el reloj y después Garmin.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": null,
+    "vfc": null,
+    "pulso": null,
+    "bb": {
+     "fecha": null,
+     "fresca": false,
+     "valor": null,
+     "despertar": false,
+     "min": null,
+     "estresAyer": null
+    }
+   }
+  },
+  {
+   "variante": "nulos",
+   "hoy": "2026-12-08",
+   "salida": {
+    "nivel": 0,
+    "estado": "ok",
+    "titulo": "Adelante con lo previsto",
+    "texto": "Las señales de recuperación están bien.",
+    "motivos": [],
+    "faltan": "Faltan datos de hoy: sueño, pulso en reposo y Body Battery al despertar. La valoración solo usa el resto.",
+    "sueno": {
+     "fecha": "2026-12-07",
+     "fresca": false,
+     "h": 7.4,
+     "pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "dif": null
+    },
+    "vfc": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "ms": 58,
+     "estado": "equilibrada",
+     "baja": null,
+     "alta": null,
+     "media7": null
+    },
+    "pulso": {
+     "fecha": "2026-12-07",
+     "fresca": false,
+     "ppm": 50,
+     "media7": 25,
+     "dif": null
+    },
+    "bb": {
+     "fecha": "2026-12-08",
+     "fresca": true,
+     "valor": 60,
+     "despertar": false,
+     "min": 22,
+     "estresAyer": 25
+    }
+   }
+  },
+  {
+   "variante": "nulos",
+   "hoy": "2026-12-07",
+   "salida": {
+    "nivel": 1,
+    "estado": "warn",
+    "titulo": "Hazlo, pero sin apretar",
+    "texto": "Una señal en contra: haz la sesión controlando el esfuerzo.",
+    "motivos": [
+     "pulso en reposo alto (+25 ppm)"
+    ],
+    "faltan": null,
+    "sueno": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "h": 7.4,
+     "pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "dif": {
+      "d": 0,
+      "bueno": false
+     }
+    },
+    "vfc": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "ms": 58,
+     "estado": "equilibrada",
+     "baja": 50,
+     "alta": 62,
+     "media7": 56
+    },
+    "pulso": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "ppm": 50,
+     "media7": 25,
+     "dif": {
+      "d": 25,
+      "bueno": false
+     }
+    },
+    "bb": {
+     "fecha": "2026-12-07",
+     "fresca": true,
+     "valor": 74,
+     "despertar": true,
+     "min": 22,
+     "estresAyer": 25
+    }
+   }
+  },
+  {
+   "variante": "nulos",
+   "hoy": "2026-11-30",
+   "salida": {
+    "nivel": -1,
+    "estado": "neutral",
+    "titulo": "Sin datos de hoy",
+    "texto": "Todavía no hay sueño, VFC, pulso en reposo ni Body Battery de hoy: sincroniza el reloj y después Garmin.",
+    "motivos": [],
+    "faltan": null,
+    "sueno": null,
+    "vfc": null,
+    "pulso": null,
+    "bb": {
+     "fecha": null,
+     "fresca": false,
+     "valor": null,
+     "despertar": false,
+     "min": null,
+     "estresAyer": null
+    }
+   }
+  }
+ ],
+ "sincronizacion": [
+  {
+   "variante": "nula",
+   "hoy": "2026-12-08",
+   "sync": null,
+   "salida": {
+    "texto": "No hay ninguna sincronización con Garmin registrada.",
+    "aviso": null
+   }
+  },
+  {
+   "variante": "nula",
+   "hoy": "2026-12-07",
+   "sync": null,
+   "salida": {
+    "texto": "No hay ninguna sincronización con Garmin registrada.",
+    "aviso": null
+   }
+  },
+  {
+   "variante": "nula",
+   "hoy": "2026-11-30",
+   "sync": null,
+   "salida": {
+    "texto": "No hay ninguna sincronización con Garmin registrada.",
+    "aviso": null
+   }
+  },
+  {
+   "variante": "hoy",
+   "hoy": "2026-12-08",
+   "sync": "2026-12-08T07:30",
+   "salida": {
+    "texto": "Última sincronización con Garmin: 08/12 a las 07:30",
+    "aviso": "Aún no hay datos de hoy en Garmin: sincroniza el reloj y después Garmin."
+   }
+  },
+  {
+   "variante": "hoy",
+   "hoy": "2026-12-07",
+   "sync": "2026-12-08T07:30",
+   "salida": {
+    "texto": "Última sincronización con Garmin: 08/12 a las 07:30",
+    "aviso": "No es de hoy: sincroniza para ver los datos al día."
+   }
+  },
+  {
+   "variante": "hoy",
+   "hoy": "2026-11-30",
+   "sync": "2026-12-08T07:30",
+   "salida": {
+    "texto": "Última sincronización con Garmin: 08/12 a las 07:30",
+    "aviso": "No es de hoy: sincroniza para ver los datos al día."
+   }
+  },
+  {
+   "variante": "ayer",
+   "hoy": "2026-12-08",
+   "sync": "2026-12-07T21:05",
+   "salida": {
+    "texto": "Última sincronización con Garmin: 07/12 a las 21:05",
+    "aviso": "No es de hoy: sincroniza para ver los datos al día."
+   }
+  },
+  {
+   "variante": "ayer",
+   "hoy": "2026-12-07",
+   "sync": "2026-12-07T21:05",
+   "salida": {
+    "texto": "Última sincronización con Garmin: 07/12 a las 21:05",
+    "aviso": "Aún no hay datos de hoy en Garmin: sincroniza el reloj y después Garmin."
+   }
+  },
+  {
+   "variante": "ayer",
+   "hoy": "2026-11-30",
+   "sync": "2026-12-07T21:05",
+   "salida": {
+    "texto": "Última sincronización con Garmin: 07/12 a las 21:05",
+    "aviso": "No es de hoy: sincroniza para ver los datos al día."
+   }
+  }
+ ],
+ "pasos": [
+  {
+   "variante": "vacia",
+   "hoy": "2026-12-08",
+   "salida": null
+  },
+  {
+   "variante": "vacia",
+   "hoy": "2026-12-07",
+   "salida": null
+  },
+  {
+   "variante": "vacia",
+   "hoy": "2026-11-30",
+   "salida": null
+  },
+  {
+   "variante": "normal",
+   "hoy": "2026-12-08",
+   "salida": {
+    "fecha": "2026-11-29",
+    "textoKcal": "kcal quemadas ese día",
+    "enCurso": null,
+    "pasos": 9000,
+    "objetivo": 10000,
+    "kcal": 2400,
+    "kcal_activas": 410,
+    "pct": 90,
+    "pasos7": 7800,
+    "kcal7": 2360,
+    "diasObjetivo": 0,
+    "dias": 10
+   }
+  },
+  {
+   "variante": "normal",
+   "hoy": "2026-12-07",
+   "salida": {
+    "fecha": "2026-11-29",
+    "textoKcal": "kcal quemadas ese día",
+    "enCurso": null,
+    "pasos": 9000,
+    "objetivo": 10000,
+    "kcal": 2400,
+    "kcal_activas": 410,
+    "pct": 90,
+    "pasos7": 7800,
+    "kcal7": 2360,
+    "diasObjetivo": 0,
+    "dias": 10
+   }
+  },
+  {
+   "variante": "normal",
+   "hoy": "2026-11-30",
+   "salida": {
+    "fecha": "2026-11-29",
+    "textoKcal": "kcal quemadas ese día",
+    "enCurso": null,
+    "pasos": 9000,
+    "objetivo": 10000,
+    "kcal": 2400,
+    "kcal_activas": 410,
+    "pct": 90,
+    "pasos7": 7800,
+    "kcal7": 2360,
+    "diasObjetivo": 0,
+    "dias": 10
+   }
+  },
+  {
+   "variante": "objetivoCero",
+   "hoy": "2026-12-08",
+   "salida": {
+    "fecha": "2026-12-08",
+    "textoKcal": "kcal quemadas hoy",
+    "enCurso": "el día aún no ha terminado",
+    "pasos": 4000,
+    "objetivo": 0,
+    "kcal": 2250,
+    "kcal_activas": 310,
+    "pct": 100,
+    "pasos7": 3000,
+    "kcal7": 2200,
+    "diasObjetivo": 2,
+    "dias": 2
+   }
+  },
+  {
+   "variante": "objetivoCero",
+   "hoy": "2026-12-07",
+   "salida": {
+    "fecha": "2026-12-08",
+    "textoKcal": "kcal quemadas ese día",
+    "enCurso": null,
+    "pasos": 4000,
+    "objetivo": 0,
+    "kcal": 2250,
+    "kcal_activas": 310,
+    "pct": 100,
+    "pasos7": 3000,
+    "kcal7": 2200,
+    "diasObjetivo": 2,
+    "dias": 2
+   }
+  },
+  {
+   "variante": "objetivoCero",
+   "hoy": "2026-11-30",
+   "salida": {
+    "fecha": "2026-12-08",
+    "textoKcal": "kcal quemadas ese día",
+    "enCurso": null,
+    "pasos": 4000,
+    "objetivo": 0,
+    "kcal": 2250,
+    "kcal_activas": 310,
+    "pct": 100,
+    "pasos7": 3000,
+    "kcal7": 2200,
+    "diasObjetivo": 2,
+    "dias": 2
+   }
+  }
+ ],
+ "entrada": {
+  "salud": {
+   "vacia": [],
+   "buena": [
+    {
+     "fecha": "2026-12-01",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-02",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-03",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-04",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-05",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-06",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-07",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-08",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    }
+   ],
+   "mala": [
+    {
+     "fecha": "2026-12-01",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-02",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-03",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-04",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-05",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-06",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-07",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-08",
+     "sueno_h": 5.2,
+     "sueno_pts": 48,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 40,
+     "vfc_7d": 56,
+     "vfc_estado": "LOW",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 56,
+     "bb_despertar": 35,
+     "bb_max": 90,
+     "bb_min": 10,
+     "estres": 25
+    }
+   ],
+   "soloSueno": [
+    {
+     "fecha": "2026-12-01",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-02",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-03",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-04",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-05",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-06",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-07",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-08",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": null,
+     "vfc_7d": 56,
+     "vfc_estado": null,
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": null,
+     "bb_despertar": null,
+     "bb_max": null,
+     "bb_min": 22,
+     "estres": 25
+    }
+   ],
+   "sinHoy": [
+    {
+     "fecha": "2026-12-01",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-02",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-03",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-04",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-05",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-06",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-07",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 49,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    }
+   ],
+   "nulos": [
+    {
+     "fecha": "2026-12-01",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 50,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-02",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 0,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-03",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 50,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-04",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 0,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-05",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 50,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-06",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 0,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-07",
+     "sueno_h": 7.4,
+     "sueno_pts": 82,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": 56,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 50,
+     "vfc_alta": 62,
+     "fc_reposo": 50,
+     "bb_despertar": 74,
+     "bb_max": 90,
+     "bb_min": 22,
+     "estres": 25
+    },
+    {
+     "fecha": "2026-12-08",
+     "sueno_h": null,
+     "sueno_pts": null,
+     "profundo_h": 1.6,
+     "rem_h": 1.8,
+     "vfc": 58,
+     "vfc_7d": null,
+     "vfc_estado": "BALANCED",
+     "vfc_baja": 0,
+     "vfc_alta": null,
+     "fc_reposo": 0,
+     "bb_despertar": null,
+     "bb_max": 60,
+     "bb_min": 22,
+     "estres": -1
+    }
+   ]
+  },
+  "sync": {
+   "nula": null,
+   "hoy": "2026-12-08T07:30",
+   "ayer": "2026-12-07T21:05"
+  },
+  "stats": {
+   "vacia": [],
+   "normal": [
+    {
+     "fecha": "2026-11-20",
+     "pasos": 6300,
+     "objetivo": 10000,
+     "kcal": 2310,
+     "kcal_activas": 401
+    },
+    {
+     "fecha": "2026-11-21",
+     "pasos": 6600,
+     "objetivo": 10000,
+     "kcal": 2320,
+     "kcal_activas": 402
+    },
+    {
+     "fecha": "2026-11-22",
+     "pasos": 6900,
+     "objetivo": 10000,
+     "kcal": 2330,
+     "kcal_activas": 403
+    },
+    {
+     "fecha": "2026-11-23",
+     "pasos": 7200,
+     "objetivo": 10000,
+     "kcal": 2340,
+     "kcal_activas": 404
+    },
+    {
+     "fecha": "2026-11-24",
+     "pasos": 7500,
+     "objetivo": 10000,
+     "kcal": 2350,
+     "kcal_activas": 405
+    },
+    {
+     "fecha": "2026-11-25",
+     "pasos": 7800,
+     "objetivo": 10000,
+     "kcal": 2360,
+     "kcal_activas": 406
+    },
+    {
+     "fecha": "2026-11-26",
+     "pasos": 8100,
+     "objetivo": 10000,
+     "kcal": 2370,
+     "kcal_activas": 407
+    },
+    {
+     "fecha": "2026-11-27",
+     "pasos": 8400,
+     "objetivo": 10000,
+     "kcal": 2380,
+     "kcal_activas": 408
+    },
+    {
+     "fecha": "2026-11-28",
+     "pasos": 8700,
+     "objetivo": 10000,
+     "kcal": 2390,
+     "kcal_activas": 409
+    },
+    {
+     "fecha": "2026-11-29",
+     "pasos": 9000,
+     "objetivo": 10000,
+     "kcal": 2400,
+     "kcal_activas": 410
+    }
+   ],
+   "objetivoCero": [
+    {
+     "fecha": "2026-12-07",
+     "pasos": 3000,
+     "objetivo": 0,
+     "kcal": 2200,
+     "kcal_activas": 300
+    },
+    {
+     "fecha": "2026-12-08",
+     "pasos": 4000,
+     "objetivo": 0,
+     "kcal": 2250,
+     "kcal_activas": 310
+    }
+   ]
+  }
+ }
+}

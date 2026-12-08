@@ -111,3 +111,7 @@ La puerta posterior al diseno pasa. No hay incumplimientos que justificar.
 | Incumplimiento | Por que hace falta | Alternativa descartada |
 |---|---|---|
 | Ninguno | — | — |
+
+## Registro de aprobacion
+
+- 2026-12-08 — plan aprobado por el usuario al solicitar la ejecucion de `$speckit-tasks`.

@@ -248,6 +248,7 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 | P2 | Reescribir Android nativo o Connect IQ | Petición explícitamente excluida | baja | pendiente |
 | P3 | Cambiar algoritmos de entrenamiento, nutrición o recuperación | Fuera del alcance de presentación | baja | pendiente |
 | P4 | Añadir autenticación multiusuario, exponer la API fuera de loopback o introducir servicios externos | Restricciones expresas | baja | pendiente |
+| P5 | `docs/generar.py` solo reconoce «spec NNNN» en los títulos de commit, no `tipo(NNNN):`; por eso la auditoría marca la 0091 sin commit | Corrección de la ingeniería inversa (2026-12-08) | baja | pendiente |
 
 ## Registro de cambios de la spec
 

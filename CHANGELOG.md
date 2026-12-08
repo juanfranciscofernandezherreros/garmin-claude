@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-08 — Modernización del frontend: fixtures sintéticos (spec 0093, en curso)
+- **Qué:** fixtures inventados de la API v1 para las pruebas del frontend React, generados por `frontend/tests/fixtures/generar.py` (T003), y documentación de ingeniería inversa de nuevo alineada. La página no cambia.
+- **Por qué:** las pruebas de la migración necesitan respuestas reproducibles sin datos reales.
+- **Ficheros:** `frontend/tests/fixtures/`, `frontend/tests/test_fixtures.py`, `ARQUITECTURA.md`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`, `specs/0093-modernizacion-frontend/`.
+- **Verificación:** pruebas de `frontend/tests` (13), `comprobar.py topologia` y `comprobar.py docs` en OK.
+
 ## 2026-12-08 — Backend único con API y base de datos local (spec 0091)
 - **Qué:** el PostgreSQL local (`GARMIN_DB_URL`, solo loopback) es la única base: se retiran Supabase, `SUPABASE_DB_URL` y cualquier base alternativa. Todo el Python de producto pasa a `backend/` (órdenes en `backend/app/cli/`, esquema y migraciones en `backend/db/`); en la raíz solo queda `comprobar.py`. La web lee y escribe solo por `/api/v1/` (rutas nuevas de peso, báscula y entradas del plan) en 127.0.0.1:5182 y se sirve en 127.0.0.1:5180. Se retiran `notas_local.py`, las rutas `/api/*` antiguas, `docs/openapi.json` y `GARMIN_LEGACY_DASHBOARD`.
 - **Por qué:** una sola base y un solo sitio para la lógica del producto.

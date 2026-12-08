@@ -1669,6 +1669,111 @@
   "que": "Montaje de la página (spec 0089, T019 y T020). Sin red, sin base y sin datos.",
   "cuando": "Al probar"
  },
+ "frontend/tests/fixtures/README.md": {
+  "grupo": "Pruebas",
+  "que": "Qué son los fixtures del frontend React y cómo se regeneran (spec 0093).",
+  "cuando": "Al consultar"
+ },
+ "frontend/tests/fixtures/completo/bascula.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: la báscula.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/comidas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: las comidas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/comparacion-no-comparable.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: dos actividades que no se pueden comparar.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/comparacion.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: una comparación de actividades.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/dashboard.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: el dashboard.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/health.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: el estado de la API.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/notas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: las notas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/peso.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: los pesajes.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/plan.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: el plan.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/sync.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: la sincronización simulada.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/vistas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: las vistas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/errores.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado: cada error de la API que la página tiene que distinguir.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/generar.py": {
+  "grupo": "Pruebas",
+  "que": "Genera los fixtures llamando a la API v1 con repositorios en memoria y datos inventados, con fecha fija (spec 0093).",
+  "cuando": "Al cambiar la API o los datos inventados"
+ },
+ "frontend/tests/fixtures/minimo/bascula.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: la báscula.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/comidas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: las comidas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/dashboard.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: el dashboard.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/notas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: las notas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/peso.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: los pesajes.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/vistas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: las vistas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/test_fixtures.py": {
+  "grupo": "Pruebas",
+  "que": "Los fixtures son los que da el generador y no llevan credenciales, identidad ni posición (spec 0093).",
+  "cuando": "Al probar"
+ },
  "frontend/tests/test_lanzador.py": {
   "grupo": "Pruebas",
   "que": "Arranque y cierre del frontend y el backend separados (spec 0089, T021). Con piezas falsas: sin puertos ni base.",

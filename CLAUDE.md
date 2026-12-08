@@ -9,8 +9,8 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en un PostgreSQ
   (`garmin_sync.py`, `garmin_details.py`, `garmin_login.py`, `datos.py`, `plan.py`, `generar_dashboard.py`,
   `servidor_local.py`, `dashboard_al_dia.py`). Esquema y migraciones en `backend/db/`.
 - Única base: el PostgreSQL local, `GARMIN_DB_URL` en `.env`; solo loopback, sin base remota ni de reserva.
-- `frontend/`: la página solo pinta; `ensamblar.py` monta `frontend/dist/` y el HTML con los datos dentro;
-  `ui/*.js` queda para la app nativa y las comprobaciones. `comprobar.py topologia` y `contrato` lo vigilan.
+- `frontend/`: web en React/TypeScript que solo pinta (spec 0093); `montaje.py` monta `frontend/dist/` y el HTML
+  con los datos dentro (necesita Node); `ui/*.js` queda para la app nativa y las comprobaciones. `comprobar.py topologia` y `contrato` lo vigilan.
 - Dashboard local: API en 127.0.0.1:5182 y página en 127.0.0.1:5180.
 - `apk/` (Cordova), `android/` (Kotlin + Compose, paridad en `android/paridad.json`),
   `connectiq/` (Monkey C, Forerunner 255).

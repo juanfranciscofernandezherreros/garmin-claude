@@ -52,7 +52,7 @@ Abre siempre el dashboard con uno de esos dos ficheros. Si abres `dashboard.html
 
 ### Primera vez (o en otro ordenador)
 
-Necesitas Windows, Python 3.14 (o compatible), Git, una cuenta de Garmin Connect y PostgreSQL en este ordenador, con el esquema de [backend/db/](backend/db/README.md). Para compilar las apps, además, Node, un JDK 17 o posterior y el SDK de Android. Los comandos se ejecutan dentro de la carpeta del proyecto.
+Necesitas Windows, Python 3.14 (o compatible), Git, una cuenta de Garmin Connect y PostgreSQL en este ordenador, con el esquema de [backend/db/](backend/db/README.md), y Node 24 o posterior (compila la web; la primera vez descarga sus dependencias y necesita internet). Para compilar las apps, además, un JDK 17 o posterior y el SDK de Android. Los comandos se ejecutan dentro de la carpeta del proyecto.
 
 1. Crea el entorno de Python:
 
@@ -131,7 +131,7 @@ Todo el programa está en `backend/` (API local, cálculos, base, Garmin y órde
 | `backend/app/cli/` | Órdenes: `garmin_login.py`, `garmin_sync.py`, `garmin_details.py`, `backfill_stats.py`, `datos.py` (datos, pesajes y báscula), `plan.py` (plan), `generar_dashboard.py`, `servidor_local.py` y `dashboard_al_dia.py`. |
 | `backend/` | API local, cálculos, base de datos y Garmin (specs 0089 y 0091). |
 | `backend/db/` | Esquema y migraciones de la base. |
-| `frontend/` | La página: pinta lo que calcula el backend; `frontend/ensamblar.py` la monta y `frontend/serve.py` la sirve. |
+| `frontend/` | La web (React): pinta lo que calcula el backend; `frontend/montaje.py` la compila y `frontend/serve.py` la sirve. Para trabajar en ella: `npm ci`, `npm run test` y `npm run test:e2e` dentro de `frontend/`. |
 | `comprobar.py` | Comprobación automática del formato del plan, del dashboard (también en un navegador sin ventana) y de las specs. |
 | `comprobar_navegador.js` | Lo usa `comprobar.py navegador` para pulsar cada pestaña en Edge o Chrome sin ventana. |
 | `scripts/entrenamientos/` | Scripts de referencia para crear entrenamientos en Garmin y enviarlos al reloj. |

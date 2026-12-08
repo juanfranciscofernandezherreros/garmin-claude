@@ -13,6 +13,14 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-09 — La web del dashboard pasa a React (spec 0093, en curso)
+- **Qué:** las diez pestañas en React y TypeScript; el generador, la APK de Cordova y el programa local montan la web nueva con `frontend/montaje.py`. La web anterior se conserva sin usarse. Controles de arquitectura, CI de la web y documentación.
+- **Por qué:** modernizar la interfaz sin cambiar la API, la base ni las apps nativas.
+- **Ficheros:** `frontend/`, `backend/app/cli/`, `backend/app/services/dashboard_service.py`, `backend/app/schemas/`, `comprobar.py`, `comprobar_navegador.js`, `.github/workflows/ci.yml`, `docs/`, `specs/0093-modernizacion-frontend/`.
+- **Verificación:** con datos inventados; resultados y omisiones en `specs/0093-modernizacion-frontend/evidencias/validacion-final.md`. **El criterio de rendimiento (SC-007) no se cumple.** Sin probar con la base ni los datos reales.
+- **Antes de usarlo:** hace falta Node para abrir o generar el dashboard.
+- **Commit:** rama `refactor/0093-modernizacion-frontend`.
+
 ## 2026-12-08 — Modernización del frontend: fixtures y referencia previa (spec 0093, en curso)
 - **Qué:** fixtures inventados de la API v1 generados por `frontend/tests/fixtures/generar.py` (T003); referencia visual (T004) y de rendimiento (T005) de la web actual; flujos y contrato reales documentados (T006); ingeniería inversa de nuevo alineada. La página no cambia.
 - **Por qué:** las pruebas de la migración necesitan respuestas reproducibles sin datos reales.

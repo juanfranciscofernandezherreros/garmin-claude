@@ -19,6 +19,7 @@ from unittest import mock
 
 import build_dashboard
 import comprobar
+from app.schemas.dashboard import DashboardResponse, SincronizacionResumen
 from app.services import dashboard_service, snapshot_service, watch_snapshot
 from backend.tests.golden import referencia
 from backend.tests.unit.test_dashboard_service import Datos, Plan
@@ -49,7 +50,8 @@ def entradas(variante="completa"):
     plan["textos"]["articulos"] = [{
         "id": "prueba", "titulo": "Artículo inventado para las pruebas", "fecha": HOY.isoformat(),
         "resumen": "Texto de relleno que solo sirve para comprobar que la pestaña se pinta.",
-        "bloques": [{"t": "parrafo", "texto": "Párrafo inventado."}]}]
+        "bloques": [{"tipo": "parrafo", "texto": "Párrafo inventado."},
+                    {"tipo": "fechas", "buscar": "series", "desde": HOY.isoformat()}]}]
     plan["textos"]["sin_deficit"] = [{"desde": HOY.isoformat(), "hasta": HOY.isoformat(), "motivo": "prueba"}]
 
     actividades = referencia._actividades()
@@ -84,6 +86,15 @@ def entradas(variante="completa"):
     if variante == "sin_entrenador":
         PL["coach"] = None
     return D, X, PL
+
+
+def respuesta_inventada(variante="completa"):
+    """La respuesta del dashboard con los datos inventados y dos actividades numeradas 1 y 2."""
+    D, X, PL = entradas(variante)
+    D = copy.deepcopy(D)
+    D[0]["activityId"], D[1]["activityId"] = 1, 2
+    return DashboardResponse(version="1", generated_at=GENERADO + ":00", data=D, details=X, plan=PL,
+                             sync=SincronizacionResumen(), capabilities={})
 
 
 def de_javascript(D, X, PL):

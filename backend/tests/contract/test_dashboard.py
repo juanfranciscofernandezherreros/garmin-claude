@@ -54,8 +54,9 @@ def llamar(app, metodo, ruta, cuerpo=None, **cabeceras):
         base[k.replace("_", "-")] = v
     datos = cuerpo if isinstance(cuerpo, bytes) else b"" if cuerpo is None else json.dumps(cuerpo).encode()
     base["content-length"] = str(len(datos))
+    ruta, _, consulta = ruta.partition("?")
     scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": metodo, "scheme": "http",
-             "path": ruta, "raw_path": ruta.encode(), "query_string": b"", "root_path": "",
+             "path": ruta, "raw_path": ruta.encode(), "query_string": consulta.encode(), "root_path": "",
              "headers": [(k.encode(), v.encode()) for k, v in base.items() if v is not None],
              "client": ("127.0.0.1", 50000), "server": ("127.0.0.1", 5182)}
     mensajes, enviado = [], False
@@ -122,7 +123,8 @@ class LecturaTest(Base):
         self.assertEqual(estado, 200)
         self.assertEqual(set(cuerpo["paths"]), {"/api/v1/health", "/api/v1/dashboard", "/api/v1/notas",
                                                 "/api/v1/notas/{nota_id}", "/api/v1/comidas",
-                                                "/api/v1/comidas/{comida_id}", "/api/v1/plan", "/api/v1/sync"})
+                                                "/api/v1/comidas/{comida_id}", "/api/v1/plan", "/api/v1/sync",
+                                                "/api/v1/vistas", "/api/v1/comparacion"})
         self.error(self.pedir("GET", "/docs"), 404)
 
 

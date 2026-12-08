@@ -20,6 +20,6 @@ def articulo_vista(lista, id, M):
     a = next((x for x in (lista or []) if x["id"] == id), None)
     if a is None:
         return None
-    bloques = [{**b, "dias": dias_que_encajan(b["buscar"], b.get("desde"), M)} if b["tipo"] == "fechas" else b
+    bloques = [{**b, "dias": dias_que_encajan(b["buscar"], b.get("desde"), M)} if b.get("tipo") == "fechas" else b
                for b in a["bloques"]]
     return {**a, "bloques": bloques}

@@ -132,6 +132,118 @@
     "title": "Comidas",
     "type": "object"
    },
+   "ComparacionResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "avisos": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Avisos",
+      "type": "array"
+     },
+     "comparable": {
+      "title": "Comparable",
+      "type": "boolean"
+     },
+     "deporte": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deporte"
+     },
+     "dias": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dias"
+     },
+     "filas": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Filas",
+      "type": "array"
+     },
+     "motivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Motivo"
+     },
+     "nueva": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nueva"
+     },
+     "parecidas": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parecidas"
+     },
+     "ref": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ref"
+     },
+     "resumen": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Resumen",
+      "type": "array"
+     },
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     }
+    },
+    "required": [
+     "comparable",
+     "avisos",
+     "filas",
+     "resumen",
+     "texto"
+    ],
+    "title": "ComparacionResponse",
+    "type": "object"
+   },
    "DashboardResponse": {
     "additionalProperties": false,
     "properties": {
@@ -407,6 +519,36 @@
      "resumen"
     ],
     "title": "SyncResponse",
+    "type": "object"
+   },
+   "VistasResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+     },
+     "today": {
+      "title": "Today",
+      "type": "string"
+     },
+     "version": {
+      "title": "Version",
+      "type": "integer"
+     },
+     "views": {
+      "additionalProperties": true,
+      "title": "Views",
+      "type": "object"
+     }
+    },
+    "required": [
+     "version",
+     "generated_at",
+     "today",
+     "views"
+    ],
+    "title": "VistasResponse",
     "type": "object"
    }
   },
@@ -769,6 +911,101 @@
     "summary": "Cambiar",
     "tags": [
      "comidas"
+    ]
+   }
+  },
+  "/api/v1/comparacion": {
+   "get": {
+    "operationId": "comparacion_api_v1_comparacion_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "a",
+      "required": true,
+      "schema": {
+       "maximum": 999999999999999,
+       "minimum": 0,
+       "title": "A",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "b",
+      "required": true,
+      "schema": {
+       "maximum": 999999999999999,
+       "minimum": 0,
+       "title": "B",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ComparacionResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Comparacion",
+    "tags": [
+     "vistas"
     ]
    }
   },
@@ -1487,6 +1724,57 @@
      "sync"
     ]
    }
+  },
+  "/api/v1/vistas": {
+   "get": {
+    "operationId": "vistas_api_v1_vistas_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VistasResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Vistas",
+    "tags": [
+     "vistas"
+    ]
+   }
   }
  },
  "security": [
@@ -1507,6 +1795,10 @@
   {
    "description": "Los datos de las diez pestañas.",
    "name": "dashboard"
+  },
+  {
+   "description": "Resultados calculados que la página solo pinta.",
+   "name": "vistas"
   },
   {
    "description": "Notas del usuario.",

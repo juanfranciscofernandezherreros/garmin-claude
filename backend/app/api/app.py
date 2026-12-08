@@ -21,6 +21,7 @@ SIN_CABECERA = frozenset({RUTA_DOCS, RUTA_DOCS + "/swagger-ui-bundle.js", RUTA_D
 ETIQUETAS = [
     {"name": "estado", "description": "Si la API responde, sin datos personales."},
     {"name": "dashboard", "description": "Los datos de las diez pestañas."},
+    {"name": "vistas", "description": "Resultados calculados que la página solo pinta."},
     {"name": "notas", "description": "Notas del usuario."},
     {"name": "comidas", "description": "Agenda de comidas."},
     {"name": "plan", "description": "Plan de entrenamiento, con control de versión. No borra."},

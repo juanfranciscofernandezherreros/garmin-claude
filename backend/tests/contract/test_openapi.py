@@ -13,6 +13,7 @@ from app.main import crear_app
 from app.services.sync_launcher import Sincronizador
 from backend.tests.contract.test_dashboard import Memoria, fixture_dashboard, llamar
 from backend.tests.contract.test_plan_sync import RepoMemoria, ServicioPlan, correcto
+from backend.tests.integration.test_snapshots import respuesta_inventada
 
 RAIZ = Path(__file__).resolve().parents[3]
 CONTRATO = RAIZ / "specs" / "0089-separacion-backend-frontend" / "contracts" / "api-v1.md"
@@ -82,10 +83,20 @@ class OpenApiTest(unittest.TestCase):
 
 
 FECHA = "2026-01-05"
+
+
+def dashboard_inventado():
+    """Respuesta completa con datos inventados: las vistas necesitan un plan entero."""
+    return RESPUESTA
+
+
+RESPUESTA = respuesta_inventada()
 # (método, ruta, cuerpo válido, cuerpo que no cumple, estado de ese cuerpo)
 CASOS = [
     ("GET", "health", None, None, None),
     ("GET", "dashboard", None, None, None),
+    ("GET", "vistas", None, None, None),
+    ("GET", "comparacion?a=1&b=2", None, None, None),
     ("GET", "notas", None, None, None),
     ("POST", "notas", {"fecha": FECHA, "texto": "inventado"}, {"fecha": FECHA}, 422),
     ("PATCH", "notas/1", {"texto": "otro"}, {"texto": ""}, 400),
@@ -107,7 +118,7 @@ class CadaRutaTest(unittest.TestCase):
         notas.crear(FECHA, "inventado")
         comidas.crear(FECHA, 1, "inventado")
         repo = RepoMemoria()
-        app = crear_app(dashboard=fixture_dashboard, notas=notas, comidas=comidas, plan=ServicioPlan(repo),
+        app = crear_app(dashboard=dashboard_inventado, notas=notas, comidas=comidas, plan=ServicioPlan(repo),
                         sincronizar=Sincronizador(correcto))
         return app, notas, comidas, repo
 
@@ -119,7 +130,7 @@ class CadaRutaTest(unittest.TestCase):
                 "datos": {"t": "e", "label": "Inventado", "km": 5, "w": 0}}
 
     def test_estan_todas_las_rutas(self):
-        casos = {(m.lower(), "/api/v1/" + re.sub(r"/\d+$", "/{id}", r)) for m, r, *_ in CASOS}
+        casos = {(m.lower(), "/api/v1/" + re.sub(r"/\d+$", "/{id}", r.split("?")[0])) for m, r, *_ in CASOS}
         self.assertEqual(casos, rutas_del_openapi(crear_app().openapi()))
 
     def test_exito_validacion_y_error_de_cada_ruta(self):
@@ -149,8 +160,8 @@ class CadaRutaTest(unittest.TestCase):
                 raise excepcion
             return lanzar
 
-        recurso = ruta.split("/")[0]
-        if recurso == "dashboard":
+        recurso = ruta.split("?")[0].split("/")[0]
+        if recurso in ("dashboard", "vistas", "comparacion"):
             app.state.dashboard = falla(ErrorDashboard("sin datos"))
         elif recurso == "plan":
             repo.falla = PlanError("sin base")

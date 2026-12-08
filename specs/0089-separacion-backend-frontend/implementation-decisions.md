@@ -76,6 +76,7 @@ Regla de dependencias: `api -> services -> domain/ports`; `repositories` e `inte
 - `frontend/` solo transforma datos para componentes y formato visual; no calcula kilometros, objetivos, fases, cargas, nutricion ni predicciones.
 - Kotlin y Monkey C solo deserializan y pintan snapshots; no recalculan plan ni metricas.
 - Durante la migracion se conservan copias antiguas solo para comparar fixtures. Se eliminan despues de dos ciclos completos de equivalencia y rollback probado.
+- Transitorio (traslado por fases): hasta completar T056-T058, el frontend web puede llamar a los calculos existentes de `ui/*.js`. No se copian dentro de `frontend/` (el generador o el servidor estatico los toma de `ui/`), no se modifican para el frontend nuevo y no se añade ningun calculo en JavaScript. La respuesta de §5 no cambia en este paso.
 
 ## 7. Offline y snapshots
 

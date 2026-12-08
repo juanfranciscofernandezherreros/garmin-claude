@@ -40,9 +40,9 @@
 - [X] T016 [US1] Crear `backend/app/services/dashboard_service.py` para componer datos, plan y calculos en `DashboardResponse` sin importar presentacion. Hecho el 2026-12-08; corrige `data` a lista en el esquema y el fixture, porque `D` es una lista (decisiones §5).
 - [X] T017 [US1] Crear `backend/app/api/v1/dashboard.py`, `notas.py`, `comidas.py` y `backend/app/api/router.py` con dashboard, health, notas y comidas de `contracts/api-v1.md`. Hecho el 2026-12-08; `plan` y `sync` van en T028 y Swagger en T041.
 - [X] T018 [P] [US1] Crear `frontend/src/http/client.js` y `frontend/src/http/api.js` para consumir exclusivamente `/api/v1/`, normalizar errores y soportar operaciones de notas y comidas.
-- [ ] T019 [P] [US1] Trasladar `ui/mobile.css`, `ui/mobile.js` y la plantilla de `build_dashboard.py` a `frontend/src/styles/`, `frontend/src/components/` y `frontend/src/pages/` conservando pestanas y tema.
-- [ ] T020 [US1] Crear `frontend/src/app.js`, `frontend/src/pages/dashboard.js`, `notas.js` y `comidas.js` para renderizar `DashboardResponse` y operaciones de notas/comidas sin calculos de negocio ni acceso a base/Garmin.
-- [ ] T021 [US1] Adaptar `notas_local.py`, `serve.py`, `Abrir dashboard.bat`, `Actualizar dashboard.bat`, `dashboard_al_dia.py` y `build_dashboard.py` como fachadas/orquestadores: backend en 5182, frontend estatico en 5180, cierre de ambos procesos, delegacion al servicio nuevo y rollback mediante `GARMIN_LEGACY_DASHBOARD=1`.
+- [ ] T019 [P] [US1] Trasladar `ui/mobile.css`, `ui/mobile.js` y la plantilla de `build_dashboard.py` a `frontend/src/styles/`, `frontend/src/components/` y `frontend/src/pages/` conservando pestanas y tema. Los calculos de `ui/*.js` se reutilizan sin copiarlos (transitorio, `implementation-decisions.md` §6).
+- [ ] T020 [US1] Crear `frontend/src/app.js`, `frontend/src/pages/dashboard.js`, `notas.js` y `comidas.js` para renderizar `DashboardResponse` y operaciones de notas/comidas sin calculos nuevos en el frontend (solo los transitorios de `ui/*.js`) ni acceso a base/Garmin.
+- [ ] T021 [US1] Adaptar `notas_local.py`, `serve.py`, `Abrir dashboard.bat`, `Actualizar dashboard.bat`, `dashboard_al_dia.py` y `build_dashboard.py` como fachadas/orquestadores: backend en 5182, frontend estatico en 5180, cierre de ambos procesos, delegacion al servicio nuevo y rollback mediante `GARMIN_LEGACY_DASHBOARD=1`. El camino nuevo no pasa a ser el predeterminado hasta que sincronizar funcione en el (T028); hasta entonces se activa con `GARMIN_LEGACY_DASHBOARD=0`.
 - [X] T022 [US1] Crear `backend/tests/contract/test_dashboard.py` para dashboard, notas y comidas, con rutas, errores, ausencia de secretos y equivalencia con fixtures. Hecho el 2026-12-08 junto a T017; llama a la aplicación ASGI sin cliente HTTP añadido.
 - [ ] T023 [US1] Crear `frontend/tests/dashboard-regression.js` y adaptar `comprobar_navegador.js` para diez pestanas, notas/comidas, los puertos 5180/5182, escritorio, 375 px, claro/oscuro, consola y scroll.
 - [ ] T024 [US1] Ejecutar SC-001, SC-002, SC-004 y SC-008; no cerrar US1 hasta conservar rollback.
@@ -91,6 +91,14 @@
 - [ ] T046 [US4] Adaptar `.github/workflows/ci.yml`, `ci/requirements.txt` y `comprobar.py ci` para backend, contratos y regresion sin credenciales, datos reales, sincronizacion ni Docker.
 - [ ] T047 [US4] Ejecutar SC-002, SC-006 y SC-010 y documentar resultados antes de retirar duplicidades.
 
+## Fase 6b: El frontend deja de calcular (segundo paso del traslado)
+
+**Objetivo**: cumplir FR-007 en el frontend web. Va despues de T024 y antes del cierre.
+
+- [ ] T056 [US1] Inventariar los calculos de `ui/*.js` que usa el frontend y ampliar `contracts/api-v1.md` e `implementation-decisions.md` §5 con las vistas calculadas y las consultas de filtros y comparacion; requiere la aprobacion del propietario antes de T057.
+- [ ] T057 [US1] Entregar esas vistas desde `backend/app/services/` y `backend/app/api/v1/` con pruebas de equivalencia y de contrato.
+- [ ] T058 [US1] Hacer que el frontend pinte las vistas de la API, quitar el uso de calculos de `ui/*.js`, hacer que `comprobar.py topologia` lo impida y repetir T023-T024.
+
 ## Fase 7: Pulido y cierre transversal
 
 - [ ] T048 [P] Actualizar `ARQUITECTURA.md`, `README.md`, `.claude/rules/privacidad.md` y `docs/fuente/`; regenerar HTML solo mediante `docs/generar.py`.
@@ -110,6 +118,7 @@
 - US2 T025-T033 depende de la base; T025 y T027 pueden empezar en paralelo con US1.
 - US3 T034-T040 depende de DTOs US1 y servicios de plan US2.
 - US4 T041-T047 depende de routers y contratos US1/US2.
+- T056-T058 siguen a T024, en ese orden, y preceden a T048-T055.
 - T048-T055 siguen a todas las historias; T054 requiere backend y fixtures terminados y precede al cierre T055.
 
 ## Paralelizacion

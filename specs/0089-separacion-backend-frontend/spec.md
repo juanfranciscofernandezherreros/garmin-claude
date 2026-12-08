@@ -15,6 +15,7 @@
 - Q: ¿Qué alcance debe tener el modo offline? → A: La web funcionará conectada mediante la API; Cordova, Android y Connect IQ funcionarán offline mediante snapshots.
 - Q: ¿Qué modelo de acceso debe usar la API local? → A: Solo loopback, validación de host/origen y cabecera local, con el usuario configurado en el entorno y sin login web.
 - Q: ¿Debe el backend ser la única autoridad de todos los cálculos deportivos? → A: Sí. El backend calculará; frontend, Android y Connect IQ solo presentarán datos o snapshots calculados.
+- Q: La página actual calcula en el navegador y la API del dashboard no entrega esos resultados. ¿Cómo se pasa al frontend nuevo? → A: Por fases. Primero se traslada la página reutilizando los cálculos actuales de `ui/*.js`; después el backend entrega esos resultados y el frontend deja de calcular.
 
 ## Escenarios de uso y pruebas *(obligatorio)*
 
@@ -148,7 +149,7 @@ La auditoría se realizó sobre los 29 ficheros Python, 20 JavaScript, 2 HTML, 2
 - **FR-004**: El backend DEBE separar routers, servicios de aplicación, dominio, repositorios, esquemas, configuración, errores e integraciones, sin dependencias de componentes de presentación.
 - **FR-005**: El backend DEBE reutilizar `garminconnect` y `pg8000`, admitir PostgreSQL local y Supabase mediante la configuración existente y conservar TLS, loopback, selección de usuario, RLS, upserts e historial.
 - **FR-006**: La sincronización DEBE estar centralizada, ser idempotente, mantener pausas, tolerar errores parciales según las reglas actuales y no permitir escrituras en Garmin sin confirmación explícita.
-- **FR-007**: El backend DEBE ser la única autoridad de cada cálculo deportivo y agregado, incluyendo plan, agenda, forma, recuperación, nutrición, peso, actividad y resumen. El frontend, Android y Connect IQ solo DEBEN presentar esos resultados o snapshots derivados, sin recalcularlos.
+- **FR-007**: El backend DEBE ser la única autoridad de cada cálculo deportivo y agregado, incluyendo plan, agenda, forma, recuperación, nutrición, peso, actividad y resumen. El frontend, Android y Connect IQ solo DEBEN presentar esos resultados o snapshots derivados, sin recalcularlos. De forma transitoria, el frontend web PUEDE usar los cálculos existentes de `ui/*.js`, sin copiarlos ni añadir otros, hasta que la API entregue sus resultados; la spec NO se cierra mientras quede alguno.
 - **FR-008**: El frontend DEBE vivir en `frontend/` y separar componentes, páginas, estilos, utilidades, modelos de vista y cliente HTTP; no DEBE importar módulos de base de datos ni de Garmin.
 - **FR-009**: En modo conectado, el frontend DEBE consumir datos exclusivamente por la API; no DEBE abrir conexiones PostgreSQL/Supabase ni conocer credenciales o tokens.
 - **FR-010**: El frontend DEBE conservar las diez pestañas actuales, el tema claro/oscuro, el uso en escritorio y a 375 px, los límites de idioma/formato y las interacciones actuales, salvo cambios aprobados expresamente.
@@ -226,3 +227,4 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 - 2026-12-08 — el propietario aprueba la spec al solicitar la ejecución de `$speckit-plan`.
 - 2026-12-08 — el propietario aprueba el plan al solicitar la ejecución de `$speckit-tasks`.
 - 2026-12-08 — implementación en curso con Claude Code; T001–T015 verificadas. Nuevo pendiente P6.
+- 2026-12-08 — el propietario elige trasladar el frontend por fases (Clarificaciones y FR-007; tareas T019–T021 y T056–T058). Cambio de spec y plan pendiente de su aprobación; T019–T021 no empiezan antes.

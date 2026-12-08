@@ -88,7 +88,7 @@ Orden previsto para las tareas posteriores:
 2. Crear esqueleto backend, configuracion, errores, repositorios y servicios.
 3. Exponer `/api/v1/`, OpenAPI generado y compatibilidad `/api/*`.
 4. Trasladar calculos y textos de negocio a dominio/servicios con pruebas de equivalencia.
-5. Crear `frontend/` y activar primero el modo conectado con rollback al generador antiguo.
+5. Crear `frontend/` y activar primero el modo conectado con rollback al generador antiguo. Por fases: la pagina se traslada reutilizando `ui/*.js` y despues, antes del cierre, la API entrega los resultados calculados y el frontend deja de calcular (T056-T058).
 6. Generar snapshots para Cordova, Android y Connect IQ sin anadir red.
 7. Adaptar lanzadores, comprobaciones, documentacion y CI.
 8. Retirar duplicidades solo tras dos ciclos de equivalencia, rollback ensayado y aprobacion.
@@ -116,3 +116,4 @@ La puerta posterior al diseno pasa. No hay incumplimientos que justificar.
 ## Registro de aprobacion
 
 - 2026-12-08 — el propietario aprueba el plan al solicitar la ejecucion de `$speckit-tasks`.
+- 2026-12-08 — traslado del frontend por fases, elegido por el propietario; cambio del plan pendiente de aprobacion.

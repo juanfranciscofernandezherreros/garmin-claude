@@ -4,6 +4,7 @@ Ejecuta los mismos programas que el usuario (garmin_sync.main y garmin_details.m
 sustituye entero antes de importarlos: ninguna prueba puede llegar a Garmin.
 """
 import contextlib
+import importlib
 import io
 import logging
 import os
@@ -15,7 +16,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
-import datos_bd
+from app.repositories import garmin_data
 from backend.tests.integration.pg_efimero import BaseEfimera
 
 HOY = date.today()
@@ -75,11 +76,11 @@ class SyncTest(BaseEfimera):
                        mock.patch("time.sleep")):
             parche.start()
             self.addCleanup(parche.stop)
-        for nombre in ("garmin_sync", "garmin_details"):
-            sys.modules.pop(nombre, None)
-        import garmin_details
-        import garmin_sync
-        self.sync, self.detalles = garmin_sync, garmin_details
+        programas = []
+        for nombre in ("app.cli.garmin_sync", "app.cli.garmin_details"):
+            sys.modules.pop(nombre, None)  # la ruta de los tokens se decide al importar
+            programas.append(importlib.import_module(nombre))
+        self.sync, self.detalles = programas
         for tabla in ("actividades", "diario", "metricas", "pesos", "cargas"):
             self.sql(f"DELETE FROM garmin.{tabla}")
 
@@ -90,7 +91,7 @@ class SyncTest(BaseEfimera):
         return salida.getvalue()
 
     def ids(self):
-        with datos_bd.BD() as bd:
+        with garmin_data.BD() as bd:
             return bd.ids_actividades()
 
     def nombre(self, ident):
@@ -159,7 +160,7 @@ class SyncTest(BaseEfimera):
         self.tokens.rmdir()
         with self.assertRaises(SystemExit) as e:
             self.ejecutar()
-        self.assertEqual(str(e.exception), "No hay tokens. Ejecuta primero garmin_login.py")
+        self.assertEqual(str(e.exception), "No hay tokens. Ejecuta primero backend\\app\\cli\\garmin_login.py")
         self.assertEqual(GarminFalso.llamadas, [])
 
     def test_sin_base_no_pide_nada_a_garmin(self):

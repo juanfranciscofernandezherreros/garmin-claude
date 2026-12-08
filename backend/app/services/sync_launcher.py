@@ -15,9 +15,9 @@ def motivo(errores):
     """Mensaje fijo para un fallo: la salida de error no se envía (puede llevar detalles de la conexión)."""
     e = errores.lower()
     if "no hay tokens" in e:
-        return "No hay sesión de Garmin: ejecuta garmin_login.py en la terminal y vuelve a intentarlo."
+        return "No hay sesión de Garmin: ejecuta backend\\app\\cli\\garmin_login.py en la terminal y vuelve a intentarlo."
     if any(x in e for x in ("401", "403", "unauthorized", "authentication", "oauth", "token")):
-        return "La sesión de Garmin ha caducado: ejecuta garmin_login.py en la terminal y vuelve a intentarlo."
+        return "La sesión de Garmin ha caducado: ejecuta backend\\app\\cli\\garmin_login.py en la terminal y vuelve a intentarlo."
     if any(x in e for x in ("la base", "conectar con")):
         return "No se puede guardar en la base: comprueba la conexión y vuelve a intentarlo."
     return "Garmin no ha respondido bien. Vuelve a intentarlo en unos minutos."

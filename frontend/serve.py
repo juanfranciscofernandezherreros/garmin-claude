@@ -1,7 +1,7 @@
 """Servidor local de ficheros sin caché: siempre muestra lo recién generado. Solo en 127.0.0.1.
-Uso: python serve.py [puerto] [carpeta]
+Uso: python frontend/serve.py [puerto] [carpeta]
 
-También sirve el frontend conectado (spec 0089): notas_local.py usa crear() sobre frontend/dist/.
+También sirve el frontend conectado (spec 0089): backend/app/cli/servidor_local.py lo lanza sobre frontend/dist/.
 """
 import sys
 from functools import partial

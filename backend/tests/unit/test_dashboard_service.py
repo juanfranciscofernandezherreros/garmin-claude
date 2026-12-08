@@ -1,9 +1,9 @@
-"""T016: el servicio compone lo mismo que datos_dashboard.construir(), sin base ni Garmin."""
+"""T016: el servicio compone lo mismo que la referencia guardada, sin base ni Garmin."""
 import json
 import unittest
 from datetime import datetime, timezone
 
-import plan_bd
+from app.domain import plan_formato
 
 from app.domain.errors import ErrorDashboard, ErrorLectura
 from app.services import dashboard_service as ds
@@ -21,7 +21,7 @@ class Datos:
 
 
 class Plan:
-    resolver = staticmethod(plan_bd.resolver)
+    resolver = staticmethod(plan_formato.resolver)
 
     def __init__(self, plan, valido=True, error=None):
         self.plan, self.valido, self.error = plan, valido, error
@@ -51,7 +51,7 @@ class ServicioTest(unittest.TestCase):
         ahora = datetime(2026, 12, 8, 10, 0, tzinfo=timezone.utc)
         r = ds.respuesta(ahora=ahora, **dependencias())
         salida = json.loads(r.model_dump_json())
-        # referencia.construir_referencia() ejecuta hoy datos_dashboard.construir() con los mismos datos
+        # referencia.construir_referencia() ejecuta hoy la referencia guardada con los mismos datos
         esperado = referencia.construir_referencia()
         self.assertEqual(salida["data"], esperado["D"])
         self.assertEqual(salida["details"], esperado["X"])

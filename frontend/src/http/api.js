@@ -27,6 +27,7 @@
   return {
    salud:async()=>c.peticion('GET','health'),
    dashboard:async()=>c.peticion('GET','dashboard'),
+   dashboardSiCambia:async(marca,fresco)=>c.peticion('GET',fresco?'dashboard?fresco=true':'dashboard',undefined,undefined,{marca}),
    vistas:async()=>c.peticion('GET','vistas'),
    comparacion:async(a,b)=>c.peticion('GET','comparacion?a='+a+'&b='+b),
    sincronizar:async()=>c.peticion('POST','sync'),

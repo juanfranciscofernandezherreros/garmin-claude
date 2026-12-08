@@ -20,30 +20,3 @@ document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.range=+b.d
  const ap=()=>{if(t)r.dataset.theme=t;else delete r.dataset.theme;b.innerHTML=lab[t];b.title='Tema: '+(t||'automático')};ap();
  b.onclick=()=>{t=seq[(seq.indexOf(t)+1)%3];try{localStorage.setItem('theme',t)}catch(e){}ap();setTab()}})();
 renderChips();setTab();
-// Servido por notas_local.py (spec 0049): enlace para volver a leer Supabase
-if(location.protocol.startsWith('http'))$('#recarga').hidden=false;
-// Sincronizar con Garmin desde la página (spec 0058): botón flotante azul, abajo a la derecha, en todas las pestañas.
-// Solo con notas_local.py (http con puerto); la APK de Cordova se sirve como https://localhost y no puede sincronizar
-(()=>{const b=$('#sincro'),msg=$('#sincmsg'),CLAVE='sincro-resumen';
- if(!(location.protocol==='http:'&&location.port))return;
- b.hidden=false;document.body.classList.add('con-sincro');
- // Contradicciones del plan (spec 0063): solo en el dashboard del ordenador
- const errores=VISTAS.coherencia;
- if(errores.length){const a=document.createElement('details');a.id='coherencia';
-  const t=document.createElement('summary');t.textContent=`⚠️ El plan tiene ${errores.length} ${errores.length>1?'contradicciones':'contradicción'}`;
-  const ul=document.createElement('ul');errores.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)});
-  a.append(t,ul);document.querySelector('header').after(a)}
- let quitar;const aviso=(texto,segundos)=>{clearTimeout(quitar);msg.textContent=texto;if(segundos)quitar=setTimeout(()=>msg.textContent='',segundos*1000)};
- msg.onclick=()=>aviso('');
- try{const r=sessionStorage.getItem(CLAVE);if(r){aviso(r,12);sessionStorage.removeItem(CLAVE)}}catch(e){}
- b.onclick=async()=>{b.disabled=true;b.setAttribute('aria-label','Sincronizando…');b.title='Sincronizando…';
-  aviso('Sincronizando con Garmin… Puede tardar un minuto.');
-  let texto;
-  try{const r=await fetch('api/sincronizar',{method:'POST',headers:{'X-Notas':'1'}});
-   const d=(r.headers.get('content-type')||'').includes('application/json')?await r.json():{};
-   if(r.ok){texto='Sincronizado'+String(d.resumen||'').replace(/^Sync OK/,'');
-    try{sessionStorage.setItem(CLAVE,texto)}catch(e){}
-    location.href=location.pathname+'?fresco=1';return}
-   texto=d.error||'No se ha podido sincronizar.'}
-  catch(e){texto='No responde el programa del dashboard. Vuelve a abrirlo con «Abrir dashboard.bat».'}
-  aviso(texto);b.disabled=false;b.setAttribute('aria-label','Sincronizar con Garmin');b.title='Sincronizar con Garmin'}})();

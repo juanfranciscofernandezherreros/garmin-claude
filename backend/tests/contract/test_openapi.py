@@ -11,28 +11,31 @@ import comprobar
 from app.domain.errors import ErrorDashboard, ErrorLectura, ErrorSincronizacion, PlanError
 from app.main import crear_app
 from app.services.sync_launcher import Sincronizador
-from backend.tests.contract.test_dashboard import Memoria, fixture_dashboard, llamar
+from backend.tests.contract.test_dashboard import Memoria, MemoriaPeso, llamar
 from backend.tests.contract.test_plan_sync import RepoMemoria, ServicioPlan, correcto
 from backend.tests.integration.test_snapshots import respuesta_inventada
 
 RAIZ = Path(__file__).resolve().parents[3]
-CONTRATO = RAIZ / "specs" / "0089-separacion-backend-frontend" / "contracts" / "api-v1.md"
+CONTRATO = RAIZ / "specs" / "0091-backend-api-local" / "contracts" / "api-v1.md"
 # Las dos rutas de documentación del contrato no se describen a sí mismas
 DOCUMENTACION = {("get", "/api/v1/openapi.json"), ("get", "/api/v1/docs")}
 
 
+def sin_nombres(ruta):
+    return re.sub(r"\{\w+\}", "{id}", ruta)
+
+
 def rutas_del_contrato():
-    """{(método, ruta)} de la tabla «Recursos», con {id} sin nombre."""
+    """{(método, ruta)} de las dos tablas del contrato, con los parámetros sin nombre."""
     texto = CONTRATO.read_text(encoding="utf-8")
-    tabla = texto.split("## Recursos", 1)[1].split("\n## ", 1)[0]
     rutas = set()
-    for metodos, ruta in re.findall(r"^\| ([A-Z/]+) \| `([^`]+)` \|", tabla, re.M):
-        rutas |= {(m.lower(), ruta) for m in metodos.split("/")}
+    for metodo, celda in re.findall(r"^\| (GET|POST|PUT|PATCH|DELETE) \| ([^|]+) \|", texto, re.M):
+        rutas |= {(metodo.lower(), "/api/v1" + sin_nombres(r)) for r in re.findall(r"/[\w{}./]+", celda)}
     return rutas
 
 
 def rutas_del_openapi(api):
-    return {(m, re.sub(r"\{\w+\}", "{id}", p)) for p, ops in api["paths"].items() for m in ops}
+    return {(m, sin_nombres(p)) for p, ops in api["paths"].items() for m in ops}
 
 
 class OpenApiTest(unittest.TestCase):
@@ -51,7 +54,7 @@ class OpenApiTest(unittest.TestCase):
                 with self.subTest(ruta=ruta, metodo=metodo):
                     self.assertEqual(len(op["tags"]), 1)
                     self.assertIn("schema", op["responses"]["200"]["content"]["application/json"])
-                    fallos = {k: v for k, v in op["responses"].items() if k != "200"}
+                    fallos = {k: v for k, v in op["responses"].items() if k not in ("200", "304")}  # 304 no es un error
                     self.assertTrue(fallos)
                     for estado, r in fallos.items():
                         esquema = r["content"]["application/json"]["schema"]
@@ -83,6 +86,7 @@ class OpenApiTest(unittest.TestCase):
 
 
 FECHA = "2026-01-05"
+DIA_PLAN = "plan/dias/2099-03-04"
 
 
 def dashboard_inventado():
@@ -108,6 +112,14 @@ CASOS = [
     ("DELETE", "comidas/1", None, None, None),
     ("GET", "plan", None, None, None),
     ("PATCH", "plan", "versión", {"seccion": "dias"}, 422),
+    ("PUT", DIA_PLAN, "entrada", {"datos": {}}, 422),
+    ("DELETE", DIA_PLAN, "borrado", None, None),
+    ("GET", "peso", None, None, None),
+    ("PUT", "peso/" + FECHA, {"kg": 70.5}, {"kg": 900}, 400),
+    ("DELETE", "peso/" + FECHA, None, None, None),
+    ("GET", "bascula", None, None, None),
+    ("PUT", "bascula/" + FECHA, {"grasa": 20}, {"grasa": "20"}, 422),
+    ("DELETE", "bascula/" + FECHA, None, None, None),
     ("POST", "sync", None, {"borrar": True}, 422),
 ]
 
@@ -117,43 +129,55 @@ class CadaRutaTest(unittest.TestCase):
         notas, comidas = Memoria(["fecha", "texto"]), Memoria(["fecha", "momento", "texto"])
         notas.crear(FECHA, "inventado")
         comidas.crear(FECHA, 1, "inventado")
+        peso = MemoriaPeso()
+        peso.poner_bascula(FECHA, {"peso": 70.0})
         repo = RepoMemoria()
         app = crear_app(dashboard=dashboard_inventado, notas=notas, comidas=comidas, plan=ServicioPlan(repo),
-                        sincronizar=Sincronizador(correcto))
-        return app, notas, comidas, repo
+                        sincronizar=Sincronizador(correcto), peso=peso)
+        return app, notas, comidas, repo, peso
 
-    def cuerpo(self, app, valido):
-        if valido != "versión":
-            return valido
+    ENTRADA = {"t": "e", "label": "Inventado", "km": 5, "w": 0}
+
+    def peticion(self, app, metodo, ruta, valido):
+        """(url, cuerpo) de la petición válida; las del plan necesitan la versión leída."""
+        url = "/api/v1/" + ruta
+        if valido not in ("versión", "entrada", "borrado"):
+            return url, valido
+        if valido == "borrado":  # para borrar, primero tiene que existir
+            version = llamar(app, "GET", "/api/v1/plan")[2]["version"]
+            llamar(app, "PUT", url, {"expected_version": version, "datos": self.ENTRADA})
         version = llamar(app, "GET", "/api/v1/plan")[2]["version"]
-        return {"expected_version": version, "seccion": "dias", "clave": "2099-03-04",
-                "datos": {"t": "e", "label": "Inventado", "km": 5, "w": 0}}
+        if valido == "borrado":
+            return f"{url}?expected_version={version}", None
+        cuerpo = {"expected_version": version, "datos": self.ENTRADA}
+        if valido == "versión":
+            cuerpo |= {"seccion": "dias", "clave": "2099-03-04"}
+        return url, cuerpo
 
     def test_estan_todas_las_rutas(self):
-        casos = {(m.lower(), "/api/v1/" + re.sub(r"/\d+$", "/{id}", r.split("?")[0])) for m, r, *_ in CASOS}
+        def plantilla(ruta):
+            ruta = re.sub(r"^plan/dias/.+$", "plan/{id}/{id}", ruta.split("?")[0])
+            return "/api/v1/" + re.sub(r"/(\d{4}-\d\d-\d\d|\d+)$", "/{id}", ruta)
+
+        casos = {(m.lower(), plantilla(r)) for m, r, *_ in CASOS}
         self.assertEqual(casos, rutas_del_openapi(crear_app().openapi()))
 
     def test_exito_validacion_y_error_de_cada_ruta(self):
         for metodo, ruta, valido, invalido, estado_invalido in CASOS:
             with self.subTest(metodo=metodo, ruta=ruta):
-                app, notas, comidas, repo = self.crear()
-                url = "/api/v1/" + ruta
-                r = llamar(app, metodo, url, self.cuerpo(app, valido))
+                app, notas, comidas, repo, peso = self.crear()
+                url, cuerpo = self.peticion(app, metodo, ruta, valido)
+                r = llamar(app, metodo, url, cuerpo)
                 self.assertEqual(r[0], 200, r[2])
                 # protección: sin cabecera no se atiende ninguna
-                self.error(llamar(app, metodo, url, valido if valido != "versión" else {}, x_notas=None), 403)
+                self.error(llamar(app, metodo, url, cuerpo, x_notas=None), 403)
                 if invalido is not None:
-                    self.error(llamar(app, metodo, url, invalido), estado_invalido)
+                    self.error(llamar(app, metodo, "/api/v1/" + ruta, invalido), estado_invalido)
                 if ruta != "health":
-                    self.romper(app, ruta, notas, comidas, repo)
-                    self.error(llamar(app, metodo, url, self.cuerpo_roto(valido)), 503)
+                    self.romper(app, ruta, notas, comidas, repo, peso)
+                    self.error(llamar(app, metodo, url, cuerpo), 503)
 
-    def cuerpo_roto(self, valido):
-        if valido != "versión":
-            return valido
-        return {"expected_version": "0", "seccion": "dias", "clave": "2099-03-04", "datos": {}}
-
-    def romper(self, app, ruta, notas, comidas, repo):
+    def romper(self, app, ruta, notas, comidas, repo, peso):
         """La dependencia de esa ruta deja de estar disponible."""
         def falla(excepcion):
             def lanzar(*_, **__):
@@ -168,6 +192,9 @@ class CadaRutaTest(unittest.TestCase):
             repo.cambiar = falla(PlanError("sin base"))
         elif recurso == "sync":
             app.state.sincronizar = falla(ErrorSincronizacion("sin Garmin"))
+        elif recurso in ("peso", "bascula"):
+            for nombre in ("listar", "poner", "quitar", "listar_bascula", "poner_bascula", "quitar_bascula"):
+                setattr(peso, nombre, falla(ErrorLectura("sin base")))
         else:
             memoria = notas if recurso == "notas" else comidas
             for nombre in ("listar", "crear", "cambiar", "borrar"):

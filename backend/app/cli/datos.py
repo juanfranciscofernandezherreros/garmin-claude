@@ -1,27 +1,28 @@
-"""Los datos de Garmin en la base elegida en .env (Supabase o PostgreSQL local, spec 0088), esquema `garmin` (spec 0041). Es la única puerta a esas tablas.
+"""Los datos de Garmin en la base local, esquema `garmin` (specs 0041 y 0091). El SQL está en app/repositories/garmin_data.py.
 
 Pesajes a mano (mandan sobre los de Garmin del mismo día):
-  python datos_bd.py pesos                    lista los apuntados a mano
-  python datos_bd.py peso AAAA-MM-DD KG       apunta o corrige uno
-  python datos_bd.py quitar-peso AAAA-MM-DD   lo borra
+  python backend\\app\\cli\\datos.py pesos                    lista los apuntados a mano
+  python backend\\app\\cli\\datos.py peso AAAA-MM-DD KG       apunta o corrige uno
+  python backend\\app\\cli\\datos.py quitar-peso AAAA-MM-DD   lo borra
 Báscula (composición corporal, spec 0060; el peso se apunta también como pesaje a mano):
-  python datos_bd.py basculas                              lista las mediciones
-  python datos_bd.py bascula AAAA-MM-DD campo=valor ...    apunta o corrige una (los campos que no se dan se conservan)
-  python datos_bd.py quitar-bascula AAAA-MM-DD             la borra (el pesaje a mano se conserva)
+  python backend\\app\\cli\\datos.py basculas                              lista las mediciones
+  python backend\\app\\cli\\datos.py bascula AAAA-MM-DD campo=valor ...    apunta o corrige una (los campos que no se dan se conservan)
+  python backend\\app\\cli\\datos.py quitar-bascula AAAA-MM-DD             la borra (el pesaje a mano se conserva)
   Campos: peso (kg), puntuacion, grasa (%), grasa_perder (kg), agua (%), visceral, osea (kg),
           musculo (kg), proteina (%), basal (kcal), edad. Coma o punto decimal.
-  python datos_bd.py usuario                  dice de quién son los datos y sus roles
-Todo se lee y se escribe solo para el usuario activo (spec 0057, plan_bd.usuario_actual).
-La conexión es la de plan_bd.py (GARMIN_DB_URL o SUPABASE_DB_URL, spec 0088). Sin conexión no hay datos.
+  python backend\\app\\cli\\datos.py usuario                  dice de quién son los datos y sus roles
+Todo se lee y se escribe solo para el usuario activo (spec 0057, usuario_actual).
+La conexión es GARMIN_DB_URL, siempre la base local. Sin conexión no hay datos.
 """
 import sys
 from datetime import date
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent / "backend"))
+if __package__ in (None, ""):  # ejecutado como fichero: backend/ en la ruta
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from app.repositories.garmin_data import (BASCULA, BD, DIARIOS, METRICAS, ErrorBD, leer_todo, pesos_de,
-                                          valores_bascula)
+from app.services.peso_service import MAXIMO, MINIMO
+from app.repositories.garmin_data import BASCULA, BD, ErrorBD, valores_bascula
 
 
 def main(args):
@@ -62,7 +63,7 @@ def main(args):
             fecha, kg = date.fromisoformat(args[1]).isoformat(), round(float(args[2].replace(",", ".")), 1)
         except ValueError:
             raise ErrorBD("usa: peso AAAA-MM-DD KG (por ejemplo, peso 2026-01-15 70,5)") from None
-        if not 30 <= kg <= 250 or fecha > date.today().isoformat():
+        if not MINIMO <= kg <= MAXIMO or fecha > date.today().isoformat():  # los límites de la API
             raise ErrorBD("peso fuera de rango o fecha futura: no se ha guardado")
         with BD() as bd:
             bd.poner_peso(fecha, kg)

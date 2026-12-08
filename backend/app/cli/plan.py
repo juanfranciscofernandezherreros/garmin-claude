@@ -1,38 +1,25 @@
-"""El plan de entrenamiento, guardado en Supabase (tabla garmin.plan, spec 0040). Es la única fuente.
+"""El plan de entrenamiento, guardado en la base local (tabla garmin.plan, specs 0040 y 0091). Es la única fuente.
 
 Uso:
-  python plan_bd.py ver [seccion [clave]]          muestra el plan, una sección o una entrada
-  python plan_bd.py poner SECCION CLAVE FICHERO    crea o cambia una entrada con el JSON de FICHERO («-» = entrada estándar)
-  python plan_bd.py borrar SECCION CLAVE           borra una entrada
+  python backend\\app\\cli\\plan.py ver [seccion [clave]]          muestra el plan, una sección o una entrada
+  python backend\\app\\cli\\plan.py poner SECCION CLAVE FICHERO    crea o cambia una entrada con el JSON de FICHERO («-» = entrada estándar)
+  python backend\\app\\cli\\plan.py borrar SECCION CLAVE           borra una entrada
 Secciones: dias (clave AAAA-MM-DD), semanas (n), carreras («fecha nombre»), detalle (n.º de semana), textos (parte).
 Cada fila es de un usuario (spec 0057): se lee y se escribe la del usuario activo, GARMIN_USUARIO (entorno o .env)
 o, si no está, el único que haya.
 Antes de escribir se valida el plan entero; con errores no se escribe nada. El valor anterior queda en
-garmin.plan_historial. La conexión sale de GARMIN_DB_URL o, si no está, de SUPABASE_DB_URL (entorno o .env; spec 0088) y nunca se muestra.
-Puede ser Supabase o el PostgreSQL local: sin TLS solo para localhost, 127.0.0.1 y ::1.
-No hay copia local (spec 0041): sin conexión no hay plan.
+garmin.plan_historial. La conexión es GARMIN_DB_URL, siempre la base local, y nunca se muestra. No hay copia: sin conexión no hay plan.
 """
 import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).parent
-sys.path.insert(0, str(ROOT / "backend"))
+if __package__ in (None, ""):  # ejecutado como fichero: backend/ en la ruta
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from app.domain.errors import PlanError
-from app.domain.plan_formato import (CAMPOS_SEMANA, SECCIONES, TEXTOS, aplicar, clave_de, huecos_objetivo, montar,
-                                     resolver)
-from app.repositories.connection import (LOOPBACK, conectar, es_loopback, parametros_conexion, partes_url,
-                                         url_base, usuario_actual)
+from app.domain.plan_formato import clave_de
 from app.repositories.training_plan import cambiar, leer
-
-
-def poner(seccion, clave, datos):
-    cambiar(seccion, clave, datos)
-
-
-def borrar(seccion, clave):
-    cambiar(seccion, clave, borrar=True)
 
 
 def main(args):
@@ -52,10 +39,10 @@ def main(args):
             datos = json.loads(texto)
         except json.JSONDecodeError as e:
             raise PlanError(f"el JSON no es válido: {e.msg} (línea {e.lineno}, columna {e.colno})") from None
-        poner(args[1], args[2], datos)
+        cambiar(args[1], args[2], datos)
         print(f"Guardado: {args[1]}.{args[2]}")
     elif args[:1] == ["borrar"] and len(args) == 3:
-        borrar(args[1], args[2])
+        cambiar(args[1], args[2], borrar=True)
         print(f"Borrado del plan: {args[1]}.{args[2]}")
     else:
         print(__doc__)

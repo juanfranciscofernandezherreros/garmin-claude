@@ -8,7 +8,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-from app.api import compat
 from app.api.app import SIN_CABECERA, documentar
 from app.api.errors import ApiErrorException, registrar_manejadores
 from app.api.router import router
@@ -18,25 +17,34 @@ from app.config.logging import configurar
 from app.domain.errors import (Conflicto, ErrorDashboard, ErrorLectura, ErrorSincronizacion, NoExiste,
                                ReglaIncumplida)
 from app.repositories import comidas as repo_comidas
+from app.repositories import huella as repo_huella
 from app.repositories import notas as repo_notas
+from app.repositories import peso as repo_peso
 from app.services import dashboard_service, plan_service
 from app.services.apuntes_service import Comidas, Notas
+from app.services.bascula_service import Bascula
+from app.services.dashboard_cache import CacheDashboard
+from app.services.peso_service import Pesos
 from app.services.sync_launcher import Sincronizador
 from app.schemas.errors import ApiError
 
 
-def _error(estado, codigo, mensaje, ruta="/api/v1"):
-    if ruta.startswith("/api/") and not ruta.startswith("/api/v1"):  # las rutas antiguas contestan como siempre
-        return compat.error(estado, mensaje)
+def _error(estado, codigo, mensaje):
     return JSONResponse(status_code=estado, content=ApiError(code=codigo, message=mensaje).model_dump())
 
 
 def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=repo_comidas, plan=plan_service,
-              sincronizar=None):
+              sincronizar=None, peso=repo_peso, huella=None):
+    """huella(): lo que cambia cuando cambian los datos. Sin ella (y con un dashboard propio) no se cachea."""
+    if huella is None and dashboard is dashboard_service.respuesta:
+        huella = repo_huella.leer
     log = configurar(s.Ajustes.desde_entorno().nivel_log)
     app = FastAPI(title="API local del dashboard", version="1", docs_url=None, redoc_url=None,
                   openapi_url="/api/v1/openapi.json")
     app.state.dashboard = dashboard
+    app.state.cache = CacheDashboard(lambda: app.state.dashboard(), huella)
+    app.state.pesos = Pesos(peso)
+    app.state.bascula = Bascula(peso)
     app.state.notas = Notas(notas)
     app.state.comidas = Comidas(comidas)
     app.state.plan = plan
@@ -49,22 +57,22 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
                              request.headers.get(s.CABECERA_LOCAL),
                              exigir_cabecera=request.url.path not in SIN_CABECERA)
         except ApiErrorException as e:
-            return _error(e.status, e.code, e.message, request.url.path)
-        if request.method in ("POST", "PATCH") and len(await request.body()) > s.MAXIMO_CUERPO_BYTES:
-            return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.", request.url.path)
+            return _error(e.status, e.code, e.message)
+        if request.method in ("POST", "PUT", "PATCH") and len(await request.body()) > s.MAXIMO_CUERPO_BYTES:
+            return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.")
         try:
             respuesta = await call_next(request)
         except Exception as e:  # noqa: BLE001 — el detalle puede llevar datos: solo el tipo
             log.error("Error interno (%s)", type(e).__name__)
-            respuesta = _error(500, "interno", "No se ha podido completar.", request.url.path)
+            respuesta = _error(500, "interno", "No se ha podido completar.")
         respuesta.headers["Cache-Control"] = "no-store"
         respuesta.headers["X-Content-Type-Options"] = "nosniff"
         return respuesta
 
     # El último añadido es el de fuera: así también los errores llevan las cabeceras CORS
     app.add_middleware(CORSMiddleware, allow_origins=sorted(s.ORIGENES_PERMITIDOS),
-                       allow_methods=["GET", "POST", "PATCH", "DELETE"],
-                       allow_headers=[s.CABECERA_LOCAL, "Content-Type"])
+                       allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+                       allow_headers=[s.CABECERA_LOCAL, "Content-Type", "If-None-Match"], expose_headers=["ETag"])
     registrar_manejadores(app)
 
     for clase, estado, codigo in ((ReglaIncumplida, 400, "regla"), (NoExiste, 404, "no_existe"),
@@ -77,10 +85,9 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     @app.exception_handler(HTTPException)
     async def _http(request: Request, exc: HTTPException):
         mensaje = {404: "No existe.", 405: "Operación no válida."}.get(exc.status_code, "Petición no válida.")
-        return _error(exc.status_code, "peticion", mensaje, request.url.path)
+        return _error(exc.status_code, "peticion", mensaje)
 
     app.include_router(router)
-    app.include_router(compat.router)
     return documentar(app)
 
 

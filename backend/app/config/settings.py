@@ -1,7 +1,9 @@
 """Configuración del backend (spec 0089, T005). Solo lee el entorno; no guarda ni muestra secretos."""
 import os
 from dataclasses import dataclass
+from pathlib import Path
 
+RAIZ = Path(__file__).resolve().parents[3]  # la carpeta del proyecto: .env, .garmin_tokens y sync.log
 HOST = "127.0.0.1"
 PUERTO_API = 5182
 PUERTO_FRONTEND = 5180
@@ -12,7 +14,7 @@ ORIGENES_PERMITIDOS = frozenset({
 })
 CABECERA_LOCAL = "X-Notas"
 VALOR_CABECERA_LOCAL = "1"
-# Límites actuales (notas_local.py): texto de notas y comidas, y tamaño del cuerpo de una petición.
+# Límites: texto de notas y comidas, y tamaño del cuerpo de una petición.
 MAXIMO_TEXTO = 2000
 MAXIMO_CUERPO_BYTES = 20000
 NIVELES_LOG = frozenset({"DEBUG", "INFO", "WARNING", "ERROR"})

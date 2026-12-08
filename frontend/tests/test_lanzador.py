@@ -1,91 +1,69 @@
-"""Arranque y cierre del frontend y el backend separados (spec 0089, T021). Con piezas falsas: sin puertos ni base.
+"""Arranque y cierre del frontend y el backend (specs 0089 y 0091). Con procesos falsos: sin puertos ni base.
 
   .\\.venv\\Scripts\\python.exe -m unittest discover -s frontend/tests
 """
 import contextlib
 import io
-import os
 import sys
 import unittest
 from pathlib import Path
-from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-import notas_local  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
+from app.cli import servidor_local  # noqa: E402
 
 
-class Api:
-    def __init__(self, orden, cwd=None):
-        self.orden, self.terminada, self.corte = orden, False, True
+class Proceso:
+    def __init__(self, orden):
+        self.orden, self.terminado, self.corte = orden, False, True
 
     def wait(self):
-        if self.corte:
+        if self.corte and not self.terminado:
             self.corte = False
             raise KeyboardInterrupt
         return 0
 
     def poll(self):
-        return 0 if self.terminada else None
+        return 0 if self.terminado else None
 
     def terminate(self):
-        self.terminada = True
-
-
-class Estatico:
-    def __init__(self, *_):
-        self.cerrado = False
-
-    def serve_forever(self):
-        pass
-
-    def shutdown(self):
-        pass
-
-    def server_close(self):
-        self.cerrado = True
+        self.terminado = True
 
 
 def arrancar(**cambios):
-    hechos = {}
+    hechos = {"procesos": [], "abierto": []}
 
-    def lanzar(orden, cwd=None):
-        hechos["api"] = Api(orden, cwd)
-        return hechos["api"]
+    def lanzar(orden, **_):
+        hechos["procesos"].append(Proceso(orden))
+        return hechos["procesos"][-1]
 
-    def servidor(puerto, carpeta):
-        hechos["puerto"], hechos["web"] = puerto, Estatico()
-        return hechos["web"]
-
-    piezas = {"lanzar": lanzar, "servidor": servidor, "ocupado": lambda _: False,
-              "montar": lambda origen_api=None: "dist", **cambios}
+    piezas = {"lanzar": lanzar, "ocupado": lambda _: False, "preparar": lambda: True,
+              "navegador": hechos["abierto"].append, **cambios}
     with contextlib.redirect_stdout(io.StringIO()):
-        hechos["codigo"] = notas_local.abrir_separado(False, **piezas)
+        hechos["codigo"] = servidor_local.abrir(True, **piezas)
     return hechos
 
 
 class LanzadorTest(unittest.TestCase):
     def test_al_cerrar_se_cierran_los_dos(self):
         h = arrancar()
-        self.assertEqual((h["codigo"], h["puerto"]), (0, 5180))
-        self.assertTrue(h["api"].terminada)
-        self.assertTrue(h["web"].cerrado)
+        self.assertEqual((h["codigo"], len(h["procesos"])), (0, 2))
+        self.assertTrue(all(p.terminado for p in h["procesos"]))
+        self.assertEqual(h["abierto"], ["http://127.0.0.1:5180/"])
 
-    def test_la_api_solo_escucha_en_este_ordenador(self):
-        orden = arrancar()["api"].orden
-        self.assertEqual(orden[orden.index("--host") + 1], "127.0.0.1")
-        self.assertEqual(orden[orden.index("--port") + 1], "5182")
+    def test_los_dos_solo_escuchan_en_este_ordenador(self):
+        web, api = (p.orden for p in arrancar()["procesos"])
+        self.assertEqual(api[api.index("--host") + 1], "127.0.0.1")
+        self.assertEqual(api[api.index("--port") + 1], "5182")
+        self.assertIn("5180", web)  # serve.py solo abre en 127.0.0.1
 
     def test_con_un_puerto_ocupado_no_arranca_nada(self):
         h = arrancar(ocupado=lambda p: p == 5182)
-        self.assertEqual(h["codigo"], 1)
-        self.assertNotIn("api", h)
+        self.assertEqual((h["codigo"], h["procesos"], h["abierto"]), (1, [], []))
 
-    def test_sin_la_variable_sigue_el_de_siempre(self):
-        for valor, esperado in ((None, False), ("1", False), ("0", True)):
-            with mock.patch.dict(os.environ, {} if valor is None else {"GARMIN_LEGACY_DASHBOARD": valor}, clear=False):
-                if valor is None:
-                    os.environ.pop("GARMIN_LEGACY_DASHBOARD", None)
-                self.assertIs(notas_local.separado(), esperado)
+    def test_si_ya_esta_abierto_solo_abre_el_navegador(self):
+        h = arrancar(ocupado=lambda _: True)
+        self.assertEqual((h["codigo"], h["procesos"]), (0, []))
+        self.assertEqual(len(h["abierto"]), 1)
 
 
 if __name__ == "__main__":

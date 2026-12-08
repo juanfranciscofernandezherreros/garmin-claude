@@ -8,7 +8,6 @@ import copy
 import io
 import json
 import math
-import os
 import shutil
 import subprocess
 import tempfile
@@ -17,8 +16,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
-import build_dashboard
 import comprobar
+from app.cli import generar_dashboard
 from app.schemas.dashboard import DashboardResponse, SincronizacionResumen
 from app.services import dashboard_service, snapshot_service, watch_snapshot
 from backend.tests.golden import referencia
@@ -202,22 +201,19 @@ class ContratoTest(unittest.TestCase):
 
 
 class GeneradorTest(unittest.TestCase):
-    """build_dashboard escribe lo mismo en datos.json por el camino de siempre (Node) y por el nuevo (backend)."""
+    """El generador escribe en datos.json la instantánea del backend."""
 
-    @unittest.skipUnless(shutil.which("node"), "sin Node no hay camino de siempre")
-    def test_los_dos_caminos_dan_lo_mismo(self):
+    def test_datos_json_es_la_instantanea(self):
         D, X, PL = entradas()
-        momento, salidas = datetime.fromisoformat(GENERADO), []
+        momento = datetime.fromisoformat(GENERADO)
         with tempfile.TemporaryDirectory() as carpeta:
-            for camino in ("1", "0"):
-                destino = Path(carpeta) / camino / "datos.json"
-                destino.parent.mkdir()
-                with mock.patch.object(build_dashboard, "ASSETS_APP", destino), \
-                        mock.patch.dict(os.environ, {"GARMIN_LEGACY_DASHBOARD": camino}), \
-                        contextlib.redirect_stdout(io.StringIO()):
-                    self.assertTrue(build_dashboard.exportar_app(D, X, PL, momento))
-                salidas.append(json.loads(destino.read_text(encoding="utf-8")))
-        self.assertEqual(diferencias(*salidas), [])
+            destino = Path(carpeta) / "datos.json"
+            with mock.patch.object(generar_dashboard, "ASSETS_APP", destino), contextlib.redirect_stdout(io.StringIO()):
+                devuelto = generar_dashboard.exportar_app(D, X, PL, momento)
+            escrito = json.loads(destino.read_text(encoding="utf-8"))
+        esperado = json.loads(json.dumps(snapshot_service.offline(D, X, PL, GENERADO, HOY.isoformat())))
+        self.assertEqual(diferencias(esperado, escrito), [])
+        self.assertEqual(diferencias(escrito, json.loads(json.dumps(devuelto))), [])
 
 
 if __name__ == "__main__":

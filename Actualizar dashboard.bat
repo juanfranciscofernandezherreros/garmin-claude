@@ -1,7 +1,7 @@
 @echo off
-rem Doble clic: sincroniza Garmin (guarda en Supabase), baja los detalles, regenera el dashboard,
+rem Doble clic: sincroniza Garmin (guarda en la base local), baja los detalles, regenera el dashboard,
 rem compila la APK (y la instala si hay un móvil conectado) y abre el dashboard. (run_sync.bat hace lo mismo sin ventana ni apertura; no está programado.)
-rem Necesita conexión: los datos y el plan están en Supabase (spec 0041).
+rem Necesita el PostgreSQL local encendido: ahí están los datos y el plan (spec 0091).
 rem Si faltan Node, Java o el SDK de Android, avisa y sigue: la web ya está generada (spec 0032).
 rem El paso 5 compila la app nativa en Kotlin (android/) con los mismos datos (spec 0033).
 chcp 65001 >nul
@@ -12,15 +12,15 @@ title Actualizando dashboard Garmin
 
 echo.
 echo [1/5] Sincronizando con Garmin Connect...
-"%PY%" garmin_sync.py || goto :error
+"%PY%" backend\app\cli\garmin_sync.py || goto :error
 
 echo.
 echo [2/5] Descargando detalles de actividades nuevas...
-"%PY%" garmin_details.py || goto :error
+"%PY%" backend\app\cli\garmin_details.py || goto :error
 
 echo.
 echo [3/5] Generando el dashboard...
-"%PY%" build_dashboard.py || goto :error
+"%PY%" backend\app\cli\generar_dashboard.py || goto :error
 
 echo.
 echo [4/5] Compilando la APK de Android (mismo dashboard)...

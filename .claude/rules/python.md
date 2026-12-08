@@ -46,6 +46,10 @@ paths:
   - "backend/tests/golden/__init__.py"
   - "backend/tests/golden/referencia.py"
   - "backend/tests/golden/test_referencia.py"
+  - "backend/app/domain/calculations/__init__.py"
+  - "backend/app/domain/calculations/plan.py"
+  - "backend/tests/golden/capturar_plan.py"
+  - "backend/tests/unit/test_calc_plan.py"
 ---
 
 <!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->

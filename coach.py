@@ -15,6 +15,10 @@ from app.domain.calculations.plan import (  # noqa: E402
     dia_de_tirada_larga as _fecha_larga,
     sesion_clave as _sesion_clave,
 )
+from app.domain.calculations.forma import (  # noqa: E402
+    pulso_reposo, prediccion_media, sueno_recientes, tendencia_vo2, vfc_reciente,
+)
+from app.domain.calculations.util import media  # noqa: E402
 
 RUN_TYPES = ("running", "track_running", "trail_running", "treadmill_running", "street_running")
 STRENGTH_TYPES = ("strength_training", "hiit", "pilates", "yoga", "indoor_cardio")
@@ -39,9 +43,7 @@ def _pace(mps):
     return f"{s // 60}:{s % 60:02d} /km"
 
 
-def _avg(v):
-    v = [x for x in v if x is not None]
-    return sum(v) / len(v) if v else None
+_avg = media  # el cálculo de la media vive en el dominio (spec 0089, T015c)
 
 
 def _n(x, d=1):
@@ -147,11 +149,12 @@ def coach(rows, det, plan, today=None, lthr=None):
     # ---------------- recuperación ----------------
     H = [h for h in plan.get("health", []) if _d(h["fecha"]) <= today]
     H14 = [h for h in H if _d(h["fecha"]) > today - timedelta(days=14)]
-    sl = [h["sueno_h"] for h in H14 if h["sueno_h"]]
-    no_watch = len([h for h in H14 if not h["sueno_h"]])
+    S = sueno_recientes(H14)
+    sl = S["horas"]
+    no_watch = S["sin_datos"]
     if sl:
-        s_avg, short = sum(sl) / len(sl), len([x for x in sl if x < 6])
-        sc = _avg([h["sueno_pts"] for h in H14])
+        s_avg, short = S["media"], S["cortas"]
+        sc = S["puntos"]
         txt = (f"{_n(s_avg)} h de media en 2 semanas" + (f" (puntuación {sc:.0f}/100)" if sc else "")
                + (f", {short} noches por debajo de 6 h" if short else ""))
         if s_avg < 6.5:
@@ -164,15 +167,14 @@ def coach(rows, det, plan, today=None, lthr=None):
             info.append(["⌚", "Noches sin datos", f"{no_watch} de las últimas 14 noches sin registro de sueño. "
                                                   "Duerme con el reloj para que la valoración diaria sea fiable."])
 
-    hv = next((h for h in reversed(H) if h["vfc_estado"]), None)
+    hv = vfc_reciente(H)
     if hv:
         if hv["vfc_estado"] == "BALANCED":
             good.append(["💓", "VFC equilibrada", f"Media semanal {hv["vfc_7d"]} ms, dentro de tu rango ({hv["vfc_baja"]}–{hv["vfc_alta"]} ms). Asimilas bien la carga."])
         else:
             watch.append(["💓", "VFC fuera de tu rango", f"Estado «{hv["vfc_estado"].lower()}» (media semanal {hv["vfc_7d"]} ms). "
                                                        "Prioriza sueño y rodajes suaves hasta que vuelva a equilibrada."])
-    rhr7 = _avg([h["fc_reposo"] for h in H[-7:]])
-    rhr28 = _avg([h["fc_reposo"] for h in H[-35:-7]])
+    rhr7, rhr28 = pulso_reposo(H)
     if rhr7 and rhr28:
         if rhr7 >= rhr28 + 3:
             watch.append(["🫀", "Pulso en reposo al alza", f"{rhr7:.0f} ppm esta semana vs {rhr28:.0f} antes: posible fatiga, estrés o algo de catarro."])
@@ -181,19 +183,18 @@ def coach(rows, det, plan, today=None, lthr=None):
 
     # ---------------- forma: VO2 y predicciones ----------------
     vo2 = plan.get("vo2") or []
-    if len(vo2) >= 2:
-        ref = next((v for v in reversed(vo2) if _d(v["fecha"]) <= today - timedelta(days=56)), vo2[0])
-        d = vo2[-1]["valor"] - ref["valor"]
+    tv = tendencia_vo2(vo2, today)
+    if tv:
+        d = tv["diferencia"]
         (good if d >= -0.5 else watch).append(
             ["🫁", "VO2 máx", f"{_n(vo2[-1]['valor'])} ({'+' if d >= 0 else '−'}{_n(abs(d))} en 8 semanas)."
              + ("" if d >= -0.5 else " Normal si has bajado volumen; vuelve a subir con la base.")])
-    pred = [p for p in (plan.get("pred") or []) if p["media"]]
+    # «hace 3 meses» = 90 días, igual que Forma (ago(P, 90) en ui/forma.js; spec 0070)
+    pm = prediccion_media(plan.get("pred") or [], today)
     half = None
-    if pred:
-        half = pred[-1]["media"]
-        # «hace 3 meses» = 90 días, igual que Forma (ago(P, 90) en ui/forma.js; spec 0070)
-        ref = next((p for p in reversed(pred) if _d(p["fecha"]) <= today - timedelta(days=90)), pred[0])
-        d = ref["media"] - half
+    if pm:
+        half = pm["media"]
+        d = pm["diferencia"]
         txt = f"Garmin te da {_fmt_t(half)} en la media ({_pace(21097.5 / half)})"
         if d > 30:
             txt += f", {_fmt_t(d)} mejor que hace 3 meses"

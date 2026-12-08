@@ -1,0 +1,16 @@
+# Backend de garmin-claude (spec 0089, T001). Rangos según implementation-decisions.md §2.
+# El lock exacto está en requirements.lock y lo instala CI.
+[project]
+name = "garmin-claude-backend"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "pydantic>=2.10,<3",
+    "uvicorn>=0.30,<1",
+    "pg8000>=1.31,<2",
+    "garminconnect==0.3.20",
+]
+
+[tool.setuptools]
+packages = ["app"]

@@ -15,15 +15,14 @@ DIST = Path(__file__).parent / "dist"
 
 # El código de la página, en este orden: son trozos de un mismo <script>
 PAGINA_JS = (
-    "components/base.js", "components/graficos.js", "pages/resumen.js", "pages/hoy.js", "pages/forma.js",
+    "components/base.js", "components/vistas.js", "components/graficos.js", "pages/resumen.js", "pages/hoy.js", "pages/forma.js",
     "pages/actividad.js", "components/detalle.js", "pages/comparar.js", "pages/plan.js", "pages/agenda.js",
     "pages/nutricion-calendario.js", "pages/articulos.js", "pages/nutricion.js", "pages/peso.js",
     "pages/apuntes.js", "components/navegacion.js",
 )
 # Cálculos compartidos con la app nativa (specs 0033 y 0034): cada marca de la página se cambia por su fichero de ui/.
 # Mientras dure el traslado por fases, el frontend los usa desde ahí, sin copias.
-LOGICA_UI = ("formato", "agenda", "nutricion", "notas", "articulos", "comidas", "tipos", "actividad", "comparar",
-             "forma", "resumen", "salud", "peso", "plan")
+LOGICA_UI = ("formato", "notas", "comidas", "tipos", "comparar")
 # Frontend conectado (T020): los ficheros que van tal cual a frontend/dist/, con su nombre allí
 CONECTADO = {
     "client.js": "http/client.js", "api.js": "http/api.js", "app.js": "app.js", "notas.js": "pages/notas.js",
@@ -67,7 +66,8 @@ def construir_dist(destino=DIST, origen_api=None):
     marcado, codigo = plantilla().split("<script>\n", 1)
     marcado = marcado.replace("</style></head>", _leer(SRC / "styles" / "mobile.css") + "</style></head>", 1)
     hueco = '<span data-campo="{}">…</span>'
-    for marca, valor in (("__DATA__", ""), ("__DET__", ""), ("__PLAN__", ""), ("__ORIGEN__", "la API local"),
+    for marca, valor in (("__DATA__", ""), ("__DET__", ""), ("__PLAN__", ""), ("__VISTAS__", ""),
+                         ("__ORIGEN__", "la API local"),
                          ("__BUILT__", hueco.format("leido")), ("__NACT__", hueco.format("actividades"))):
         marcado = marcado.replace(marca, valor)
     guiones = "".join(f'<script src="{n}"></script>\n' for n in ("config.js", "client.js", "api.js", "app.js"))

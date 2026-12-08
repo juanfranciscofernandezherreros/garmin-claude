@@ -4,6 +4,7 @@ import unittest
 from app.domain.errors import ErrorDashboard, ErrorLectura, ErrorSincronizacion
 from app.main import crear_app
 from backend.tests.contract.test_dashboard import SECRETO, Memoria, fixture_dashboard, llamar
+from backend.tests.integration.test_snapshots import respuesta_inventada
 from backend.tests.unit.test_architecture import APP, ficheros, importaciones
 
 FECHA = "2026-01-05"
@@ -22,10 +23,16 @@ class Base(unittest.TestCase):
 
 class CompatibilidadTest(Base):
     def test_datos_con_la_forma_de_siempre(self):
+        respuesta = respuesta_inventada()  # un plan completo: las vistas se calculan con él
+        self.app = crear_app(dashboard=lambda: respuesta)
         estado, cuerpo = self.pedir("GET", "/api/datos")
         self.assertEqual(estado, 200)
-        self.assertEqual(set(cuerpo), {"D", "X", "PL", "leido"})
-        self.assertEqual(cuerpo["D"], fixture_dashboard().data)
+        self.assertEqual(set(cuerpo), {"D", "X", "PL", "V", "leido"})
+        self.assertEqual([r["activityId"] for r in cuerpo["D"]], [r["activityId"] for r in respuesta.data])
+        # Las vistas que la página pinta (T058), sin repetir lo que ya va en D y X
+        self.assertEqual(set(cuerpo["V"]["actividad"]), {"periodos", "detalle"})
+        self.assertEqual(set(cuerpo["V"]["actividad"]["detalle"]["1"]), {"kpis", "zonasPct", "sp"})
+        self.assertIn("coherencia", cuerpo["V"])
         self.assertRegex(cuerpo["leido"], r"^\d\d/\d\d/\d{4} \d\d:\d\d$")
 
     def test_notas_listas_sueltas_sobre_los_mismos_datos(self):

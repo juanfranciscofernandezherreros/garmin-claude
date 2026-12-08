@@ -17,6 +17,7 @@ from app.api.v1.dashboard import leer_dashboard
 from app.api.v1.notas import Id
 from app.domain.errors import (Conflicto, ErrorDashboard, ErrorLectura, ErrorSincronizacion, NoExiste,
                                ReglaIncumplida)
+from app.services import vistas_service
 from app.services.apuntes_service import fecha_valida, momento_valido, texto_valido
 
 ESTADOS = ((ReglaIncumplida, 400), (NoExiste, 404), (Conflicto, 409), (ErrorSincronizacion, 503),
@@ -78,7 +79,8 @@ def _momento(datos):
 def datos(request: Request):
     r = leer_dashboard(request.app)
     leido = datetime.fromisoformat(r.generated_at).strftime("%d/%m/%Y %H:%M")
-    return {"D": r.data, "X": r.details, "PL": r.plan, "leido": leido}
+    vistas = vistas_service.componer(r.data, r.details, r.plan, datetime.now())["views"]
+    return {"D": r.data, "X": r.details, "PL": r.plan, "V": vistas_service.para_pagina(vistas), "leido": leido}
 
 
 @router.get("/notas")

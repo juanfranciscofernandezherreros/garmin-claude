@@ -1160,8 +1160,53 @@ CAPAS_BACKEND = ("api", "config", "domain", "integrations", "repositories", "sch
 PROHIBIDO_EN_FRONTEND = re.compile(r"pg8000|garminconnect|datos_bd|plan_bd|garmin_tokens|SUPABASE_DB_URL|GARMIN_DB_URL|postgres(?:ql)?://")
 
 
+# Lo único de ui/ que puede ir en la página (spec 0089, T058): formato, nombres de los tipos, lo que apunta el usuario
+# y comparar sin conexión. El resto son cálculos y los entrega el backend.
+UI_DE_PRESENTACION = ("formato", "tipos", "notas", "comidas", "comparar")
+UI_CON_CALCULOS = ("plan", "salud", "forma", "actividad", "agenda", "nutricion", "articulos", "peso", "resumen")
+# Cálculos de la comparación: solo pages/comparar.js los llama, y solo sin la API (excepción de T056)
+SOLO_SIN_CONEXION = ("compararActividades", "resumenComparacion", "textoParaClaude")
+FUNCION_JS = re.compile(r"^(?:async\s+)?function\s+(\w+)|^const\s+(\w+)\s*=\s*(?:\([^()\n]*\)|\w+)\s*=>", re.M)
+
+
+def _calculos_en_frontend(base, ficheros):
+    """El frontend no ensambla ni llama a los cálculos de ui/*.js."""
+    def funciones(ruta):
+        return {a or b for a, b in FUNCION_JS.findall(ruta.read_text(encoding="utf-8"))}
+
+    errores = []
+    ensamblador = base / "frontend" / "ensamblar.py"
+    if ensamblador.is_file():
+        m = re.search(r"^LOGICA_UI = \(([^)]*)\)", ensamblador.read_text(encoding="utf-8"), re.M)
+        for nombre in re.findall(r'"(\w+)"', m.group(1) if m else ""):
+            if nombre not in UI_DE_PRESENTACION:
+                errores.append(f"frontend/ensamblar.py mete ui/{nombre}.js en la página: esos cálculos son del backend")
+    codigo = [f for f in ficheros if f.suffix in (".js", ".html")]
+    propias = set().union(*(funciones(f) for f in codigo)) if codigo else set()
+    prohibidas = set()
+    for nombre in UI_CON_CALCULOS:
+        ruta = base / "ui" / f"{nombre}.js"
+        if ruta.is_file():
+            prohibidas |= funciones(ruta)
+    prohibidas -= propias  # presentación que el frontend define por su cuenta
+    for f in codigo:
+        texto = f.read_text(encoding="utf-8", errors="replace")
+        donde = f.relative_to(base).as_posix()
+        for marca in re.findall(r"/\*__(\w+?)_JS__\*/", texto):
+            if marca != "PAGINA" and marca.lower() not in UI_DE_PRESENTACION:
+                errores.append(f"{donde} incluye ui/{marca.lower()}.js, que tiene cálculos")
+        for nombre in sorted(prohibidas):
+            if re.search(rf"(?<![.\w]){nombre}\(", texto):
+                errores.append(f"{donde} llama a {nombre}() de ui/: la página solo pinta las vistas del backend")
+        if f.name != "comparar.js":
+            for nombre in SOLO_SIN_CONEXION:
+                if re.search(rf"(?<![.\w]){nombre}\(", texto):
+                    errores.append(f"{donde} compara con {nombre}(): solo la página sin conexión, en pages/comparar.js")
+    return errores
+
+
 def topologia(raiz=None):
-    """Estructura de backend/ y frontend/ y que el frontend no toque la base ni Garmin."""
+    """Estructura de backend/ y frontend/, y que el frontend no toque la base ni Garmin ni calcule."""
     base = Path(raiz) if raiz else ROOT
     print("Comprobando la topología de backend y frontend")
     errores = [f"falta la carpeta backend/app/{c}" for c in CAPAS_BACKEND if not (base / "backend" / "app" / c).is_dir()]
@@ -1175,6 +1220,7 @@ def topologia(raiz=None):
         m = PROHIBIDO_EN_FRONTEND.search(f.read_text(encoding="utf-8", errors="replace"))
         if m:
             errores.append(f"{f.relative_to(base).as_posix()} nombra «{m.group(0)}»: el frontend solo usa la API")
+    errores += _calculos_en_frontend(base, ficheros)
     print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend")
     return _informe("topologia", errores)
 

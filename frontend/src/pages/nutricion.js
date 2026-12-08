@@ -11,14 +11,14 @@ async function cargarComidas(){
 function pintarComidas(){
  const el=$('#cm');if(!el||!st.cm)return;
  const hoy=iso(new Date());if(!st.cmDia||st.cmDia>hoy)st.cmDia=hoy;
- const dia=st.cmDia,lista=comidasDelDia(st.cm,dia),M=dayPlan(),nd=M[dia]&&nutDay(dia,M[dia]);
+ const dia=st.cmDia,lista=comidasDelDia(st.cm,dia),nd=DIAS[dia]?.comida;
  const mover=n=>{const d=new Date(dia+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
  const b=st.cmBorrador&&st.cmBorrador.dia===dia?st.cmBorrador:{dia,texto:'',momento:momentoPropuesto(new Date().getHours(),lista)};
  const opciones=sel=>MOMENTOS_COMIDA.map(([v,t])=>`<option value="${v}"${v===sel?' selected':''}>${t}</option>`).join('');
  el.innerHTML=`<div class="cmdia"><button type="button" class="back" data-dia="${mover(-1)}" aria-label="Día anterior">←</button>
   <input type="date" id="cmfecha" value="${dia}" max="${hoy}" aria-label="Día">
   <button type="button" class="back" data-dia="${mover(1)}" aria-label="Día siguiente"${dia>=hoy?' disabled':''}>→</button>${dia!==hoy?`<button type="button" class="back" data-dia="${hoy}">Hoy</button>`:''}</div>
-  <div style="margin-top:10px"><b>${diaLargo(dia)}</b>${dia===hoy?' <span class="sm">· hoy</span>':''}${nd?` <span class="sm">· el plan recomienda un día <b style="color:${nd.col}">${nd.name.toLowerCase()}</b> (${nd.kcal} kcal)</span>`:''}</div>
+  <div style="margin-top:10px"><b>${diaLargo(dia)}</b>${dia===hoy?' <span class="sm">· hoy</span>':''}${nd?` <span class="sm">· el plan recomienda un día <b style="color:${nd.color}">${nd.nombre.toLowerCase()}</b> (${nd.kcal} kcal)</span>`:''}</div>
   ${lista.length?lista.map(c=>`<div class="nota" data-id="${Number(c.id)}" data-momento="${Number(c.momento)}"><span class="cmm">${nombreMomento(c.momento)}</span><span class="nt">${escN(c.texto)}</span><span class="nbs"><button type="button" class="btn sec" data-ed>Editar</button><button type="button" class="btn sec" data-del>Borrar</button></span></div>`).join(''):'<div class="empty">Sin apuntes este día.</div>'}
   <form id="cmnueva" class="cmform"><select id="cmmomento" aria-label="Momento del día">${opciones(b.momento)}</select>
   <textarea id="cmtexto" maxlength="2000" rows="2" placeholder="Qué has comido" aria-label="Qué has comido" required>${escN(b.texto)}</textarea>
@@ -48,8 +48,7 @@ function pintarComidas(){
     enviar(ok,()=>comidasApi('PATCH','/'+id,{momento:+fila.querySelector('select').value,texto:t}))}}});
 }
 function renderNu(){
- // Cálculos y textos en ui/nutricion.js (spec 0034), los mismos que recibe la app nativa; aquí solo se pinta
- const today=iso(new Date()),V=nutricionVista(today),s=V.peso;
+ const V=VISTAS.nutricion,s=V.peso;
  const esc=t=>t.replace(/</g,'&lt;');
  let h=`<div class="grid">`+
   `<div class="card c12" style="border-left:4px solid var(--ac)"><h2>Mi agenda de comidas</h2><div id="cm"></div></div>`+

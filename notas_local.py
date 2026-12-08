@@ -143,9 +143,8 @@ ACTUALIZACION_WEB = b"""<script>
    if(!r.ok)throw Error('HTTP '+r.status);
    const d=await r.json();
    if(turno!==solicitud)return;
-   if(!Array.isArray(d.D)||!d.PL||!d.X)throw Error('Formato de datos incorrecto');
-   D=d.D;X=d.X;PL=d.PL;
-   actualizarTextosPlan();actualizarTextosNutricion();
+   if(!Array.isArray(d.D)||!d.PL||!d.X||!d.V)throw Error('Formato de datos incorrecto');
+   D=d.D;X=d.X;PL=d.PL;ponerVistas(d.V);
    if(st.tab==='ls')renderChips();
    pintar();
    aviso.hidden=true;
@@ -372,7 +371,8 @@ class Manejador(BaseHTTPRequestHandler):
             if self.headers.get("X-Notas") != "1":
                 raise Mala(403, "Petición no permitida.")
             try:
-                return self._responder(200, datos_actuales(fresco, solo_datos=True)[0])
+                datos = datos_actuales(fresco, solo_datos=True)[0]
+                return self._responder(200, {**datos, "V": build_dashboard.vistas_pagina(datos)})
             except ErrorDatos as e:
                 raise Mala(503, str(e)) from None
         if metodo == "GET" and ruta == "/api/docs":

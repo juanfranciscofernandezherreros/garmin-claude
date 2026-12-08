@@ -42,6 +42,8 @@ def _km_semanas(datos):
             semana = _lunes(date.fromisoformat(r["inicio"][:10])).isoformat()
             hechos[semana] = hechos.get(semana, 0) + (r.get("distancia") or 0) / 1000
 
+    lunes |= set(hechos)  # semanas corridas fuera del plan
+
     def previstos(w):
         if w in plan:
             return plan[w]

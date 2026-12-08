@@ -2,8 +2,8 @@
 // ir a una pestaña desde un enlace de la página
 function irA(t){st.tab=t;setTab();scrollTo({top:0,behavior:'instant'})}
 function setTab(){document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===st.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['hoy','rs','ag','rd','ls','pl','ar','nu','no','ps'].forEach(t=>$('#'+t).hidden=st.tab!==t);$('#chips').hidden=$('#rng').hidden=st.tab!=='ls';({hoy:renderHoy,rs:renderRs,ag:renderAg,rd:renderRd,ls:renderLs,pl:renderPl,ar:renderAr,nu:renderNu,no:renderNo,ps:renderPs})[st.tab]()}
-function renderChips(){const TP=tiposPeriodo(st.range);  // ui/actividad.js (spec 0034)
- $('#chips').innerHTML=`<button class="chip ${st.type==='all'?'on':''}" data-t="all">Todos <em>${TP.total}</em></button>`+TP.tipos.map(([t,n])=>`<button class="chip ${st.type===t?'on':''}" data-t="${t}"><i style="background:${ti(t)[2]}"></i>${ti(t)[0]} <em>${n}</em></button>`).join('');
+function renderChips(){const TP=periodoAct();
+ $('#chips').innerHTML=`<button class="chip ${st.type==='all'?'on':''}" data-t="all">Todos <em>${TP.total}</em></button>`+TP.tipos.map(({tipo:t,n})=>`<button class="chip ${st.type===t?'on':''}" data-t="${t}"><i style="background:${ti(t)[2]}"></i>${ti(t)[0]} <em>${n}</em></button>`).join('');
  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{st.type=b.dataset.t;renderChips();setTab()})}
 addEventListener('scroll',()=>$('header.topbar').classList.toggle('sc',scrollY>4),{passive:true});// sombra del menú al bajar (spec 0026)
 // botón ☰ (spec 0028): en pantallas estrechas despliega el menú; se cierra al elegir, con clic fuera y con Escape
@@ -28,7 +28,7 @@ if(location.protocol.startsWith('http'))$('#recarga').hidden=false;
  if(!(location.protocol==='http:'&&location.port))return;
  b.hidden=false;document.body.classList.add('con-sincro');
  // Contradicciones del plan (spec 0063): solo en el dashboard del ordenador
- const errores=coherencia(iso(new Date()));
+ const errores=VISTAS.coherencia;
  if(errores.length){const a=document.createElement('details');a.id='coherencia';
   const t=document.createElement('summary');t.textContent=`⚠️ El plan tiene ${errores.length} ${errores.length>1?'contradicciones':'contradicción'}`;
   const ul=document.createElement('ul');errores.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)});

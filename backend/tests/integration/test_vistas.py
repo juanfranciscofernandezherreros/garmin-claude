@@ -108,6 +108,11 @@ class VistasTest(unittest.TestCase):
         vistas_service.componer(D, X, PL, MOMENTO)
         self.assertEqual(json.dumps([D, X, PL], sort_keys=True), antes)
 
+    def test_identificadores_guardados_como_texto(self):
+        D = [{**r, "activityId": str(r["activityId"])} for r in entradas()[0]]
+        a, b = int(D[0]["activityId"]), int(D[1]["activityId"])
+        self.assertIn("comparable", vistas_service.comparacion(D, a, b))
+
     def test_actividad_que_no_existe(self):
         D, _, _ = datos()
         with self.assertRaises(NoExiste):

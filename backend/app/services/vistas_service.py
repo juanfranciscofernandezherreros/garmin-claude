@@ -27,6 +27,14 @@ def componer(D, X, PL, momento):
             "today": hoy, "views": views}
 
 
+def para_pagina(views):
+    """Las vistas que se incrustan en la página: sin lo que ella ya lleva en sus datos (lista y series)."""
+    actividad = views["actividad"]
+    detalle = {k: {"kpis": d["kpis"], "zonasPct": d["zonasPct"], "sp": (d.get("s") or {}).get("sp")}
+               for k, d in actividad["detalle"].items()}
+    return {**views, "actividad": {"periodos": actividad["periodos"], "detalle": detalle}}
+
+
 def _texto_fila(f):
     """Los textos de una fila ya formateados, como los pinta la web (spec 0081)."""
     return {"ref": comparar.fmt_valor(f["clave"], f["ref"]), "nueva": comparar.fmt_valor(f["clave"], f["nueva"]),
@@ -35,7 +43,8 @@ def _texto_fila(f):
 
 def comparacion(D, a, b):
     """La comparación de las actividades a y b (sus identificadores), con su resumen y el texto para copiar."""
-    por_id = {r["activityId"]: r for r in D}
+    por_id = {str(r["activityId"]): r for r in D}  # según el origen, el identificador llega como número o texto
+    a, b = str(a), str(b)
     if a not in por_id or b not in por_id:
         raise NoExiste("Esa actividad no existe.")
     c = comparar.comparar_actividades(por_id[a], por_id[b])

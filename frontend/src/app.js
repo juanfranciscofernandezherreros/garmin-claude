@@ -30,16 +30,24 @@
    throw new Error('La página y el programa no son de la misma versión: vuelve a abrirla con «Abrir dashboard.bat».');
   return d;
  }
+ // El dashboard y sus vistas calculadas (T058)
+ async function leer(){
+  const [d,v]=await Promise.all([api.dashboard(),api.vistas()]);
+  if(!v||!v.views||!Array.isArray(v.views.agenda))
+   throw new Error('La página y el programa no son de la misma versión: vuelve a abrirla con «Abrir dashboard.bat».');
+  return {d:comprobada(d),vistas:v.views};
+ }
  async function arrancar(){
   document.getElementById('hoy').innerHTML='<div class="empty">Cargando tus datos…</div>';
   try{
-   const d=comprobada(await api.dashboard());
+   const {d,vistas}=await leer();
    document.getElementById('dj').textContent=JSON.stringify(d.data);
    document.getElementById('xj').textContent=JSON.stringify(d.details);
    document.getElementById('pj').textContent=JSON.stringify(d.plan);
+   document.getElementById('vj').textContent=JSON.stringify(vistas);
    campo('leido',leida(d.generated_at));
    campo('actividades',String(d.data.length));
-   window.GarminApp={api,comprobada,campo,leida,capacidades:d.capabilities||{}};
+   window.GarminApp={api,leer,campo,leida,capacidades:d.capabilities||{}};
    // En este orden: la página, lo que cambia al estar conectada y el comportamiento móvil
    for(const f of ['pagina.js','notas.js','comidas.js','dashboard.js','mobile.js'])await cargar(f);
    document.body.dataset.lista='1';  // señal para la regresión: ya está todo cargado

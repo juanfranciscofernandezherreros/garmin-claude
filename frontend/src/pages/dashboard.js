@@ -33,12 +33,11 @@
   const turno=++solicitud;
   aviso.hidden=false;aviso.textContent='Consultando datos...';
   try{
-   const d=app.comprobada(await app.api.dashboard());
+   const {d,vistas}=await app.leer();
    if(turno!==solicitud)return;
-   D=d.data;X=d.details;PL=d.plan;
+   D=d.data;X=d.details;PL=d.plan;ponerVistas(vistas);
    app.campo('leido',app.leida(d.generated_at));
    app.campo('actividades',String(d.data.length));
-   actualizarTextosPlan();actualizarTextosNutricion();
    if(st.tab==='ls')renderChips();
    pintar();
    aviso.hidden=true;

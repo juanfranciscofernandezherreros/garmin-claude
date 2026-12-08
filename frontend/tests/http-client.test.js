@@ -95,6 +95,15 @@ test('no sale de /api/v1/ ni admite ids que no sean enteros positivos',async()=>
  assert.strictEqual(llamadas.length,0);
 });
 
+test('comparar pide las dos actividades y no admite otra consulta',async()=>{
+ const urls=[];
+ const cliente=crearCliente({fetch:async url=>{urls.push(url);return respuesta({})}});
+ await crearApi(cliente).comparacion(12,34);
+ assert.ok(urls[0].endsWith('/api/v1/comparacion?a=12&b=34'));
+ for(const ruta of ['comparacion?a=1&b=x','comparacion?a=1&b=2&c=3','dashboard?a=1&b=2'])
+  await assert.rejects(cliente.peticion('GET',ruta),ApiError);
+});
+
 test('el origen de la API se puede configurar',async()=>{
  assert.strictEqual(crearCliente({origen:'http://localhost:6000/'}).origen,'http://localhost:6000');
  globalThis.GARMIN_API_ORIGIN='http://127.0.0.1:6001';

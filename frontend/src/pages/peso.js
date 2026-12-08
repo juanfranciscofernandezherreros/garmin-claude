@@ -1,7 +1,6 @@
-/* ---------- PESO (spec 0060): mediciones de la báscula. Cálculos en ui/peso.js; aquí solo se pinta ---------- */
-/*__PESO_JS__*/
+/* ---------- PESO (spec 0060): mediciones de la báscula. Aquí solo se pinta ---------- */
 function renderPs(){
- const B=basculaDatos(iso(new Date()));
+ const B=VISTAS.peso;
  const fl=d=>new Date(d+'T00:00').toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
  const fc=d=>new Date(d+'T00:00').toLocaleDateString('es',{day:'numeric',month:'short'});
  const val=(v,dec)=>v==null?'–':fN(v,dec);

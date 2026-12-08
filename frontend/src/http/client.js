@@ -32,7 +32,8 @@
   // ruta: relativa a /api/v1/ («notas», «notas/3»). aviso: el texto de la pantalla que pide, si no hay programa
   async function peticion(metodo,ruta,cuerpo,aviso){
    const texto=aviso||AVISO;
-   if(!/^[a-z]+(\/[a-z0-9]+)*$/.test(ruta))throw new ApiError(NO_COMPLETADA,{code:'ruta'});
+   // La única consulta admitida es la de comparar, con dos números
+   if(!/^([a-z]+(\/[a-z0-9]+)*|comparacion\?a=\d{1,15}&b=\d{1,15})$/.test(ruta))throw new ApiError(NO_COMPLETADA,{code:'ruta'});
    // El fichero suelto y las apps del móvil no pueden hablar con el programa
    if(!/^https?:$/.test(protocolo))throw new ApiError(texto,{code:'sin_programa',sinPrograma:true});
    const cabeceras={'X-Notas':'1'};

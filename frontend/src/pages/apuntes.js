@@ -1,7 +1,6 @@
 /* ---------- NOTAS (spec 0042): agenda de notas guardada en Supabase ---------- */
 /*__NOTAS_JS__*/
 /*__COMIDAS_JS__*/
-/*__ARTICULOS_JS__*/
 const escN=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Las guarda notas_local.py, el programa que sirve el dashboard en el ordenador («Abrir dashboard.bat»)
 let notasTurno=0;

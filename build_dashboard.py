@@ -24,9 +24,18 @@ def js(o, **kw):
     return json.dumps(o, separators=(",", ":"), **kw).replace("</", "<\\/")
 
 
+def vistas_pagina(datos):
+    """Las vistas calculadas por el backend que la página solo pinta (spec 0089, T058)."""
+    from datetime import datetime
+    from app.services import vistas_service
+    momento = datos.get("momento") or datetime.now()
+    return vistas_service.para_pagina(vistas_service.componer(datos["D"], datos["X"], datos["PL"], momento)["views"])
+
+
 def pagina(datos):
     """El HTML completo del dashboard con estos datos (los de construir())."""
     html = TEMPLATE.replace("__ORIGEN__", "la base local" if destino() == "local" else "Supabase").replace("__BUILT__", datos["leido"]).replace("__NACT__", str(len(datos["D"]))) \
+        .replace("__VISTAS__", js(vistas_pagina(datos), ensure_ascii=False)) \
         .replace("__DATA__", js(datos["D"], ensure_ascii=False)).replace("__DET__", js(datos["X"])).replace("__PLAN__", js(datos["PL"], ensure_ascii=False))
     # Lógica compartida (ui/*.js) y diseño móvil: los mismos en la web, la APK y el frontend conectado
     return ensamblar.con_diseno_movil(ensamblar.con_logica(html))

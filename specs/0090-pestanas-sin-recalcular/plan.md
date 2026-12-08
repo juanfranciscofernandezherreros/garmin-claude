@@ -67,3 +67,9 @@ backend/tests/unit/test_pestanas.py         # prueba nueva
 .claude/rules/python.md, docs/fuente/       # registro del fichero nuevo
 ARQUITECTURA.md, CHANGELOG.md, docs/criterios.md, specs/README.md
 ```
+
+## Análisis de coherencia (2026-12-08)
+
+- Cada FR y SC tiene tarea. SC-003 y la parte de SC-005 con datos reales solo se pueden medir tras el «pásalo» (T009).
+- Las notas y las comidas (historia 2) no pasan por `api/datos`: sus pestañas las piden a `api/notas` y `api/comidas`. Este cambio no las toca; T006 comprueba que siguen apareciendo.
+- Sin contradicciones con la constitución ni marcas por aclarar.

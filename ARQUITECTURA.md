@@ -49,6 +49,8 @@ Capas: `api → services → domain/ports`. `comprobar.py topologia` impide que 
 
 **Vistas.** `services/vistas_service.py` compone lo que pinta cada pestaña (la instantánea de las apps más Peso, Artículos y coherencia). La página de siempre y la de la APK las llevan dentro (`build_dashboard.vistas_pagina()`), `api/datos` las devuelve en `V` y la web conectada las pide a `/api/v1/vistas`. Son las de la fecha en que se calculan: abierta otro día, la página escribe la fecha en lugar de «hoy». Sin conexión, comparar dos actividades se hace con `ui/comparar.js`.
 
+**Cambiar de pestaña (spec 0090).** `notas_local.py` pone a cada lectura una marca al azar y calcula las vistas una sola vez por lectura (`respuesta_datos()`). `api/datos` la devuelve en `ETag`; la página la envía en `If-None-Match` y, si sigue vigente, recibe `304` sin cuerpo y pinta con lo que tiene. Cambia la marca cuando cambia `huella()` (datos o día), con `?fresco=1` (botón de recargar), tras sincronizar y al reiniciar el programa.
+
 **Dos caminos.** Por defecto, el de siempre (`notas_local.py`, `datos_dashboard.construir()` y, para la app nativa, Node con `ui/exportar_app.js`). Con `GARMIN_LEGACY_DASHBOARD=0`, los datos y las instantáneas los compone el backend, y `notas_local.py` arranca la API (5182) y el frontend conectado (5180, `frontend/dist/`, ignorado por git). La vuelta atrás es quitar la variable; la de los cálculos de la página (T058), volver a la etiqueta anterior.
 
 **Variables:** `GARMIN_LEGACY_DASHBOARD`, `GARMIN_API_ORIGIN` (solo loopback) y `GARMIN_API_LOG`.

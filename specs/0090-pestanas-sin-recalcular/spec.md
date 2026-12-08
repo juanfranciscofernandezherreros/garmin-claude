@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: aprobada
+**Estado**: cerrada
 
 **Petición**: «Sí, arréglalo», sobre: «que cambiar de pestaña no recalcule todas las vistas cada vez».
 
@@ -83,9 +83,13 @@ Lo que hoy aparece al cambiar de pestaña sigue apareciendo: una nota o una comi
 | P1 | Pintar la pestaña al momento y consultar la base después, para que el cambio sea instantáneo | Cambia cuándo se ven los datos nuevos; decisión aparte | media | pendiente |
 | P2 | Lo mismo en la web conectada a la API (`GARMIN_LEGACY_DASHBOARD=0`), que no está activada | Fuera de FR-006 | baja | pendiente |
 | P3 | Anotar en la spec 0089 que P9, P10 y P13 quedaron vistos al pasarla a `main` | Quedó sin registrar | baja | pendiente |
+| P4 | Medir con datos reales cuánto tarda ahora un cambio de pestaña (SC-003) y repetir la generación y las pestañas (SC-005) | Solo se puede en la carpeta principal tras el «pásalo» | alta | pendiente |
 
 ## Registro de cambios de la spec
 
 - 2026-12-08 — creada.
 - 2026-12-08 — el propietario aprueba la spec.
 - 2026-12-08 — plan, tareas y análisis preparados; plan pendiente de aprobación.
+- 2026-12-08 — el propietario aprueba el plan.
+- 2026-12-08 — implementada y verificada con datos inventados; SC-003 queda por medir tras el «pásalo» (P4).
+- 2026-12-08 — cerrada.

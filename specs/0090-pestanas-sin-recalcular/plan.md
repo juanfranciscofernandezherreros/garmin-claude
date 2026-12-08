@@ -2,7 +2,7 @@
 
 **Carpeta**: `specs/0090-pestanas-sin-recalcular/` | **Fecha**: 2026-12-08 | **Spec**: [spec.md](spec.md)
 
-**Estado**: pendiente de aprobación
+**Estado**: aprobado por el propietario el 2026-12-08
 
 ## Resumen
 

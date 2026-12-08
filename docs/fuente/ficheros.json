@@ -1793,5 +1793,10 @@
   "grupo": "Pruebas",
   "que": "Latencia local de la API con datos inventados (spec 0089, SC-011).",
   "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_pestanas.py": {
+  "grupo": "Pruebas",
+  "que": "Cambiar de pestaña sin recalcular ni reenviar si nada ha cambiado (spec 0090), con datos inventados.",
+  "cuando": "Al probar"
  }
 }

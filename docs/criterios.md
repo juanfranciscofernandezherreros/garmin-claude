@@ -606,6 +606,11 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0089 | SC-009 | Se puede volver al camino anterior sin modificar plan ni datos. | Cumple | Generación con `GARMIN_LEGACY_DASHBOARD` sin poner, a 1 y a 0, con datos inventados; para los cálculos de la página, la etiqueta anterior |
 | 0089 | SC-010 | Se puede añadir una ruta o integración sin tocar la presentación ni duplicar cálculos. | No cumple → backlog | 0089/P12: `comprobar.py topologia` lo vigila, pero `ui/*.js` sigue duplicando cálculos para la app nativa |
 | 0089 | SC-011 | `health` por debajo de 100 ms y `dashboard` por debajo de 2 s con datos de prueba. | Cumple | `backend/tests/performance/test_local_latency.py`: medianas de 6 y 7 ms, la referencia para el límite del 20 % |
+| 0090 | SC-001 | Sin cambios, un cambio de pestaña recibe menos de 1 KB. | Cumple | 184 bytes por cambio en el navegador; `test_pestanas.py`: `304` sin cuerpo |
+| 0090 | SC-002 | Sin cambios no se calculan las vistas. | Cumple | `backend/tests/unit/test_pestanas.py` cuenta los cálculos |
+| 0090 | SC-003 | Un cambio de pestaña sin cambios tarda al menos 0,5 s menos. | No cumple → backlog | 0090/P4: sin medir con datos reales hasta pasarlo a `main` |
+| 0090 | SC-004 | Los cambios de datos y de día aparecen al cambiar de pestaña. | Cumple | `test_pestanas.py` y navegador con datos inventados |
+| 0090 | SC-005 | `ci` y la generación en OK y las diez pestañas sin errores. | Cumple | `comprobar.py ci`, generación y navegador con datos inventados; con datos reales, 0090/P4 |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

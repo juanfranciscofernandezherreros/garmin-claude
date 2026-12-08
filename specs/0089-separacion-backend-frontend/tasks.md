@@ -36,15 +36,15 @@
 
 - [ ] T013 [P] [US1] Crear `backend/app/schemas/dashboard.py` con `DashboardResponse`, `Snapshot` y metadatos de sincronizacion (ver `data-model.md`, campos canonicos `Snapshot.version` y `Snapshot.generated_at`).
 - [ ] T014 [P] [US1] Crear `backend/app/repositories/garmin_data.py` y `backend/app/repositories/training_plan.py` trasladando lecturas actuales sin cambiar SQL, usuario ni upserts.
-- [ ] T015 [US1] Crear `backend/app/domain/calculations/` para trasladar calculos de `datos_dashboard.py`, `coach.py`, `ui/*.js` y cubrir entidades de `data-model.md` con pruebas unitarias.
+- [ ] T015 [US1] Crear `backend/app/domain/calculations/` para trasladar calculos de `datos_dashboard.py`, `coach.py`, `ui/plan.js`, `ui/agenda.js`, `ui/forma.js`, `ui/salud.js`, `ui/actividad.js`, `ui/nutricion.js`, `ui/peso.js`, `ui/resumen.js`, `ui/comparar.js` y `ui/articulos.js`, cubriendo entidades de `data-model.md` con pruebas unitarias.
 - [ ] T016 [US1] Crear `backend/app/services/dashboard_service.py` para componer datos, plan y calculos en `DashboardResponse` sin importar presentacion.
 - [ ] T017 [US1] Crear `backend/app/api/v1/dashboard.py`, `notas.py`, `comidas.py` y `backend/app/api/router.py` con dashboard, health, notas y comidas de `contracts/api-v1.md`.
 - [ ] T018 [P] [US1] Crear `frontend/src/http/client.js` y `frontend/src/http/api.js` para consumir exclusivamente `/api/v1/`, normalizar errores y soportar operaciones de notas y comidas.
 - [ ] T019 [P] [US1] Trasladar `ui/mobile.css`, `ui/mobile.js` y la plantilla de `build_dashboard.py` a `frontend/src/styles/`, `frontend/src/components/` y `frontend/src/pages/` conservando pestanas y tema.
 - [ ] T020 [US1] Crear `frontend/src/app.js`, `frontend/src/pages/dashboard.js`, `notas.js` y `comidas.js` para renderizar `DashboardResponse` y operaciones de notas/comidas sin calculos de negocio ni acceso a base/Garmin.
-- [ ] T021 [US1] Adaptar `notas_local.py` y `build_dashboard.py` como fachadas que sirvan frontend y deleguen en el servicio nuevo, con rollback.
+- [ ] T021 [US1] Adaptar `notas_local.py`, `serve.py`, `Abrir dashboard.bat`, `Actualizar dashboard.bat`, `dashboard_al_dia.py` y `build_dashboard.py` como fachadas/orquestadores: backend en 5182, frontend estatico en 5180, cierre de ambos procesos, delegacion al servicio nuevo y rollback mediante `GARMIN_LEGACY_DASHBOARD=1`.
 - [ ] T022 [US1] Crear `backend/tests/contract/test_dashboard.py` para dashboard, notas y comidas, con rutas, errores, ausencia de secretos y equivalencia con fixtures.
-- [ ] T023 [US1] Crear `frontend/tests/dashboard-regression.js` y adaptar `comprobar_navegador.js` para diez pestanas, notas/comidas, escritorio, 375 px, claro/oscuro, consola y scroll.
+- [ ] T023 [US1] Crear `frontend/tests/dashboard-regression.js` y adaptar `comprobar_navegador.js` para diez pestanas, notas/comidas, los puertos 5180/5182, escritorio, 375 px, claro/oscuro, consola y scroll.
 - [ ] T024 [US1] Ejecutar SC-001, SC-002, SC-004 y SC-008; no cerrar US1 hasta conservar rollback.
 
 ## Fase 4: Historia 2 - Sincronizacion y plan centralizados (Prioridad: P1)
@@ -71,9 +71,9 @@
 
 - [ ] T034 [US3] Crear `backend/app/services/snapshot_service.py` y exportadores para `OfflineSnapshot` y `WatchSnapshot` (ver `data-model.md`, campos canonicos `Snapshot.version`, `OfflineSnapshot.version` y `WatchSnapshot.version`).
 - [ ] T035 [US3] Adaptar `build_dashboard.py` y `ui/exportar_app.js` para consumir snapshots y mantener artefactos generados ignorados.
-- [ ] T036 [P] [US3] Adaptar `apk/compilar.ps1`, `apk/config.xml` y comprobaciones sin introducir red ni rutas de base de datos.
-- [ ] T037 [P] [US3] Adaptar `android/app/src/main/java/.../Datos.kt`, pantallas y `android/paridad.json` para pintar snapshots sin recalcular el plan ni añadir Internet.
-- [ ] T038 [P] [US3] Adaptar `connectiq/source/`, `connectiq/manifest.xml` y `connectiq/compilar.ps1` para snapshot reducido, permisos vacios y limites de tamano.
+- [ ] T036 [P] [US3] Adaptar `apk/compilar.ps1`, `apk/config.xml` y la comprobacion `comprobar.py apk` para empaquetar el snapshot sin introducir red ni rutas de base de datos.
+- [ ] T037 [P] [US3] Adaptar `android/app/src/main/java/com/misentrenamientos/nativa/datos/Datos.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/App.kt`, `ActividadPantalla.kt`, `AgendaPantalla.kt`, `Comun.kt`, `FichaActividad.kt`, `FichaDia.kt`, `FormaPantalla.kt`, `Graficas.kt`, `HoyPantalla.kt`, `NotasPantalla.kt`, `NutricionPantalla.kt`, `PlanPantalla.kt`, `ResumenPantalla.kt`, `Tema.kt` y `android/paridad.json` para pintar snapshots sin recalcular el plan ni añadir Internet.
+- [ ] T038 [P] [US3] Adaptar `connectiq/source/App.mc`, `Datos.mc`, `Fechas.mc`, `Pantallas.mc`, `VistaRapida.mc`, `VistaTexto.mc`, `connectiq/manifest.xml` y `connectiq/compilar.ps1` para snapshot reducido, permisos vacios y limites de tamano.
 - [ ] T039 [US3] Crear `backend/tests/integration/test_snapshots.py` y `frontend/tests/offline-regression.js` para version, secretos, nulos, offline y compatibilidad.
 - [ ] T040 [US3] Ejecutar `comprobar.py apk`, `android`, `connectiq`, `dashboard` y `navegador`, y demostrar SC-007/SC-008.
 
@@ -99,7 +99,8 @@
 - [ ] T051 Ejecutar `comprobar.py coherencia`, `plan`, `dashboard`, `servidor`, `docs`, `specs`, `reglas`, `git` y `ci`; dejar cada resultado como OK u OMITIDA con motivo.
 - [ ] T052 Regenerar dashboard con `build_dashboard.py` sin sincronizar Garmin y revisar diez pestanas en escritorio, 375 px, claro/oscuro y consola.
 - [ ] T053 Revisar pendientes en `spec.md`, actualizar backlogs citados y preparar `handoff.md` para Claude Code.
-- [ ] T054 Cambiar `spec.md` a `cerrada` solo despues de implementar, verificar y documentar todas las tareas; no se ejecuta en planificacion.
+- [ ] T054 Crear `backend/tests/performance/test_local_latency.py` para medir `GET /api/v1/health` por debajo de 100 ms y `GET /api/v1/dashboard` por debajo de 2 s con fixtures; bloquear la retirada si hay una regresion superior al 20 por ciento.
+- [ ] T055 Cambiar `spec.md` a `cerrada` solo despues de implementar, verificar y documentar todas las tareas; no se ejecuta en planificacion.
 
 ## Dependencias y orden
 
@@ -109,7 +110,7 @@
 - US2 T025-T033 depende de la base; T025 y T027 pueden empezar en paralelo con US1.
 - US3 T034-T040 depende de DTOs US1 y servicios de plan US2.
 - US4 T041-T047 depende de routers y contratos US1/US2.
-- T048-T054 siguen a todas las historias.
+- T048-T055 siguen a todas las historias; T054 requiere backend y fixtures terminados y precede al cierre T055.
 
 ## Paralelizacion
 
@@ -119,7 +120,7 @@
 - US2: T025 y T027; despues T030 y T031.
 - US3: T036, T037 y T038 despues de T034-T035.
 - US4: T041, T044 y pruebas iniciales.
-- Pulido: T048 y T049 antes de T051-T054.
+- Pulido: T048 y T049 antes de T051-T054; T055 es el cierre final.
 
 ## Estrategia de implementacion
 

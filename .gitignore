@@ -7,6 +7,8 @@ sync.log
 sync_output.log
 *.log
 dashboard.html
+# Página del frontend conectado (spec 0089): se genera al abrirlo
+frontend/dist/
 .claude/settings.local.json
 
 # Credenciales de la base de datos (spec 0031)

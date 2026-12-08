@@ -96,7 +96,8 @@ def huella():
 
 def huella_codigo():
     """Qué versión de los ficheros del programa hay en el disco (spec 0063)."""
-    ficheros = sorted([*ROOT.glob("*.py"), *(p for p in (ROOT / "ui").glob("*") if p.is_file())])
+    ficheros = sorted([*ROOT.glob("*.py"), *(p for p in (ROOT / "ui").glob("*") if p.is_file()),
+                       *(p for p in (ROOT / "frontend" / "src").rglob("*") if p.is_file())])
     return tuple((p.name, p.stat().st_mtime_ns) for p in ficheros)
 
 

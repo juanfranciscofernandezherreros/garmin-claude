@@ -1583,7 +1583,7 @@ def docs(ruta=None):
     cp = (ROOT / "comprobar.py").read_text(encoding="utf-8")
     modos = re.findall(r'"(\w+)"\s*:', re.search(r"modos = \{([^}]*)\}", cp)[1])
     for m in faltan("modo", modos, codigos): errores.append(f"falta el modo «{m}» de comprobar.py")
-    tabs = re.findall(r'<button data-t="(\w+)"', (ROOT / "build_dashboard.py").read_text(encoding="utf-8"))
+    tabs = re.findall(r'<button data-t="(\w+)"', (ROOT / "frontend" / "src" / "pages" / "plantilla.html").read_text(encoding="utf-8"))
     for t in faltan("pestaña", tabs, codigos): errores.append(f"falta la pestaña «{t}»")
     skills = sorted(p.name for p in (ROOT / ".claude" / "skills").iterdir() if p.is_dir())
     for s in faltan("skill", skills, texto): errores.append(f"falta el skill «{s}»")
@@ -1728,10 +1728,11 @@ def android(ruta=None):
 
 
 def tarjetas_dashboard(raiz=None):
-    """[(función, título)] de cada tarjeta del dashboard: <h2> con texto fijo, en build_dashboard.py y ui/*.js (spec 0034)."""
+    """[(función, título)] de cada tarjeta del dashboard: <h2> con texto fijo, en build_dashboard.py, frontend/src/ y ui/*.js (specs 0034 y 0089)."""
     raiz = Path(raiz) if raiz else ROOT
     src = (raiz / "build_dashboard.py").read_text(encoding="utf-8")
-    src += "\n" + "\n".join(p.read_text(encoding="utf-8") for p in sorted((raiz / "ui").glob("*.js")))
+    codigo = [*sorted((raiz / "frontend" / "src").rglob("*.js")), *sorted((raiz / "ui").glob("*.js"))]
+    src += "\n" + "\n".join(p.read_text(encoding="utf-8") for p in codigo)
     fn, pares = None, []
     for linea in src.split("\n"):
         m = re.match(r"\s*(?:async\s+)?function (\w+)\(", linea)

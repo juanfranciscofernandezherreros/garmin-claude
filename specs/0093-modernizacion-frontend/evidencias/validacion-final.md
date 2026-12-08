@@ -2,37 +2,48 @@
 
 **Fecha**: 2026-12-09 · Windows 11, Node 26.13, npm 11.20, Edge 158. Solo datos inventados. **La spec no está cerrada.**
 
-## Ejecutado y superado
+## Pruebas de la web (T064)
 
 | Comprobación | Resultado |
 |---|---|
-| `npm ci` | 303 paquetes |
+| `npm ci` | OK, 0 vulnerabilidades |
 | `api:check`, `typecheck`, `lint`, `format:check` | OK |
-| `npx vitest run` | 60 de 60 |
-| `npm run build` y `build:offline` | OK (aviso de tamaño: ~1 MB, ~340 KB comprimido) |
-| `npx playwright test` | 19 de 19, con axe en claro y oscuro |
-| `comprobar.py ci` | 17 de 18 obligatorias en OK (ver abajo) |
-| Generación a un destino temporal (`generar_dashboard.pagina` y `html_apk`) | `dashboard` y `navegador` OK en `dashboard.html` y en el de la APK, abiertos con `file://` |
-| La web conectada de `montaje.py` contra la API de verdad con repositorios en memoria | Diez pestañas a 375 px sin desbordamiento ni errores de consola, nota creada y sincronización (falsa) |
-| `comprobar.py android` y `connectiq` con datos inventados | OK; en Android, 48 de 57 tarjetas en la app nativa (aviso ya conocido) |
+| `npm run test` | 103 de 103 (15 ficheros), 0 fallos, 0 omitidas |
+| `build` y `build:offline` | OK |
+| `npm run test:e2e` (con axe en claro y oscuro) | 40 de 40 |
+| `npm audit --omit=dev --audit-level=high` | 0 vulnerabilidades |
+| `unittest discover -s frontend/tests` | 24 de 24 |
 
-La generación no llamó a `main()` del generador: no leyó la base ni `.env`, no sincronizó, no escribió en Garmin y no tocó ningún `dashboard.html`.
+## Comprobaciones del proyecto (T063)
 
-## Falla
+| Comprobación | Resultado |
+|---|---|
+| `comprobar.py specs`, `docs`, `contrato`, `git`, `topologia` | OK |
+| Pruebas del backend | **214 de 215**; falla `golden/test_referencia.py` (depende de la fecha; no lo causa esta rama) |
+| `comprobar.py ci` | **17 de 18** obligatorias, por la prueba anterior; las opcionales que usan datos del usuario, omitidas |
+| `comprobar.py coherencia` | Con la base: **no ejecutada** (la copia de trabajo no tiene `.env`). Con el plan inventado detecta su contradicción conocida. La rama no cambia la comprobación ni el plan |
+| `comprobar.py android` y `connectiq` | OK; ver `nativas.md` |
+| Sin conexión (`file://`) | OK; ver `offline-us4.md` |
+| `dashboard` y `navegador` sobre páginas generadas con datos inventados | OK (antes de la carga diferida de gráficas y de los dos últimos arreglos de pantalla; después, cubierto por `e2e/`) |
 
-- **`backend`** (1 de 215): `backend/tests/golden/test_referencia.py`, `test_salida_igual_a_la_referencia`. El 08/12 pasaban las 215; el 09/12 falla porque el resumen del entrenador usa la fecha del día y la referencia guardada es la del 08/12. Ni la prueba ni los cálculos han cambiado en esta rama. **Hará fallar la CI de la PR** (y la de `main`) hasta que se fije la fecha en la referencia, en un cambio aparte.
-- **SC-007 (rendimiento)**: no se cumple; ver `rendimiento-final.md`. Excepción aprobada por el propietario el 2026-12-09.
+## Revisión en navegador (T066)
+
+- Web conectada (API simulada): diez pestañas y ficha a 375, 768 y 1280 px, claro y oscuro, sin errores de consola ni peticiones ajenas y sin desbordamiento (`e2e/charts.spec.ts`, `e2e/full-regression.spec.ts`). Capturas en `capturas/` (móvil en los dos temas y escritorio en claro).
+- Fichero `file://`: diez pestañas a esos tres tamaños y dos temas, sin errores ni peticiones (`e2e/offline-file.spec.ts`).
+- Solo en Edge; en Chrome no se ha probado.
+- Antes, la web conectada contra la API de verdad con repositorios en memoria: diez pestañas a 375 px, nota creada y sincronización falsa.
+
+## Repaso de Git (T069)
+
+Rama `refactor/0093-modernizacion-frontend`; commits con ficheros añadidos uno a uno. Entre los ficheros cambiados no hay `.env`, `.garmin_tokens`, `data/`, `dashboard.html`, registros ni `datos.json`. `git diff --check` solo marca los dos espacios de salto de línea de `matriz-impacto.md` (intencionados en Markdown). Las capturas son de datos inventados.
 
 ## No ejecutado
 
-- CI en GitHub: el flujo nuevo no se ha ejecutado ni se ha validado su YAML en local; `npm ci`, las pruebas y Playwright no se han probado en Linux.
-- `npm audit` (solo en CI).
-- La base y los datos reales, `generar_dashboard.py` completo, los `.bat` sobre la instalación, compilar o instalar las apps, la APK en un móvil (WebView, botón «atrás») y el reloj.
-- Revisión manual de accesibilidad (teclado, lector de pantalla) y capturas visuales de la web nueva.
+- CI en GitHub.
+- La base y los datos reales, `generar_dashboard.py` completo, los `.bat` sobre la instalación, compilar o instalar las apps, la APK en un móvil y el reloj.
+- Revisión manual de accesibilidad.
 
-## Pendiente de la spec
+## No cumplido
 
-- Retirar la web anterior (T060): necesita la aprobación del propietario.
-- T039 y T040: la web no tenía edición de peso ni de plan; no hay nada que migrar.
-- La paridad de tarjetas de Android sigue leyendo los ficheros de la web anterior; habrá que cambiarla antes de retirarla.
-- El resto de tareas sin marcar de `tasks.md`: tienen parte hecha o ninguna, pero no la evidencia que pide cada una.
+- **SC-007 (rendimiento)**: excepción aprobada el 2026-12-09; ver `rendimiento-final.md`.
+- **SC-010**: la web anterior no se ha retirado.

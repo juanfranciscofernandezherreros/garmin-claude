@@ -6,7 +6,7 @@
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Claude Code
 - **Estado**: implementación
-- **Fase completada**: Web de React conectada al generador, la APK y el programa local; ver `evidencias/validacion-final.md`. La web anterior se conserva.
+- **Fase completada**: Todo lo que se puede hacer sin CI, sin el propietario y sin datos reales; ver `informe-final.md`.
 - **Siguiente tarea autorizada**: T007, la primera sin `[X]` (falta validar `npm ci` en CI).
 - **Commit base**: c4d4d9c
 - **Aprobaciones**: el propietario aprobó la spec y el plan revisado el 2026-12-08; autorizó continuar desde T003 y preparar esta transferencia. La comparación de actividades requiere conexión; en snapshot se muestra «Requiere conexión».

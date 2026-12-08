@@ -11,16 +11,16 @@
 
 | Entidad | Campos relevantes | Reglas |
 |---|---|---|
-| Contexto de usuario | `user_id` | Se obtiene del contexto seguro; toda lectura lo filtra. |
+| ContextoUsuario | `user_id` | Se obtiene del contexto seguro; toda lectura lo filtra. |
 | Actividad | id Garmin, inicio, tipo, nombre, distancia, duracion, resumen, detalle | Pertenece a un usuario; detalle puede llegar por partes. |
 | Registro diario | fecha, tipo, payload Garmin | Clave por usuario/fecha/tipo; admite huecos y reintentos. |
 | Metrica | nombre, fecha/periodo, payload | Upsert por usuario/nombre. |
-| Peso/bascula | fecha, origen, campos disponibles | Conserva precedencia y transacciones actuales. |
+| PesoBascula | `fecha`, `origen`, campos disponibles | Conserva precedencia y transacciones actuales. |
 | Plan | `carreras`, `semanas`, `detalle`, `dias`, `textos` | Fuente unica; valida entero e historial. |
 | Nota | id, fecha, texto | Limite actual; nunca se registra el contenido. |
 | Comida | id, fecha, momento, texto | Limite actual; nunca se registra el contenido. |
 | Sincronizacion | inicio, fin, recuentos, estado, errores agregados | Sin tokens ni payloads personales en logs. |
-| Snapshot | version, fecha, datos de vista, capacidades offline | Derivado de servicios; se invalida al cambiar contrato. |
+| Snapshot | `version`, `generated_at`, datos de vista, capacidades offline | Derivado de servicios; se invalida al cambiar contrato. |
 
 ## DTOs
 
@@ -30,6 +30,10 @@
 - `SyncRequest`: solo opciones permitidas por politica y sin parametros arbitrarios.
 - `ApiError`: codigo estable, mensaje seguro y detalles de validacion no sensibles.
 - `OfflineSnapshot` y `WatchSnapshot`: subconjuntos versionados para apps y reloj.
+
+## Campos canonicos citables
+
+Las tareas deben citar estos nombres exactos cuando implementen validacion o persistencia: `ContextoUsuario.user_id`, `Plan.carreras`, `Plan.semanas`, `Plan.detalle`, `Plan.dias`, `Plan.textos`, `Nota.texto`, `Comida.texto`, `PesoBascula.fecha`, `Snapshot.version`, `Snapshot.generated_at`, `OfflineSnapshot.version` y `WatchSnapshot.version`.
 
 ## Estados
 

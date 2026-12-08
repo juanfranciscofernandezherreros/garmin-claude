@@ -2,7 +2,7 @@
 
 - **Spec**: 0089-separacion-backend-frontend
 - **Rama**: refactor/0089-separacion-backend-frontend
-- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees	015-continuacion-e603e9
+- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\t015-continuacion-e603e9
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Codex
 - **Estado**: verificación
@@ -44,7 +44,7 @@ Con datos inventados, en la copia oficial:
 ```powershell
 & $py comprobar.py transferencia specs/0089-separacion-backend-frontend/handoff.md
 & $py comprobar.py ci
-$env:PYTHONPATH = "$PWD;$PWDackend"; Push-Location backend; & $py -m unittest discover -s tests -t .; Pop-Location
+$env:PYTHONPATH = "$PWD;$PWD\backend"; Push-Location backend; & $py -m unittest discover -s tests -t .; Pop-Location
 node --test frontend/tests/http-client.test.js
 $env:PYTHON = $py; node frontend/tests/dashboard-regression.js; node frontend/tests/offline-regression.js
 ```

@@ -4,7 +4,7 @@
 
 **Rama**: `refactor/0093-modernizacion-frontend`
 
-**Estado del plan**: aprobado por el propietario el 2026-12-08. Conforme a `AGENTS.md`, la aprobación registrada de la spec y este plan habilita la implementación tras completar tareas y análisis; integración en `main` sigue requiriendo «pásalo».
+**Estado del plan**: revisión pendiente tras la aclaración del propietario del 2026-12-08. El plan original fue aprobado el 2026-12-08; no implementar hasta que el propietario apruebe esta revisión. La integración en `main` sigue requiriendo «pásalo».
 
 ## Resumen
 
@@ -42,7 +42,7 @@ Migrar la única interfaz web de Garmin-Claude de Vanilla a una SPA React y Type
 | VI. Una interfaz, todas las salidas | Cumple con verificación de diseño | El build autocontenido React servirá web y Cordova; mismo código/componentes para proveedor API y snapshot. No se añadirá otra aplicación web. Se probará apertura `file://`. |
 | VII. Verificado y documentado | Cumple | Toda eliminación requiere evidencia de paridad y consumidores; verificaciones no ejecutadas quedarán pendientes. |
 | VIII. Control de versiones con Git | Cumple | Rama de cambio correcta, hooks activos, commits por fichero, sin comandos destructivos ni integración autorizada. |
-| IX. Colaboración entre agentes | Excepción específica autorizada | El usuario pidió a Codex realizar también la implementación de esta spec tras aprobar plan. Se registra esta excepción sin cambiar roles futuros ni el resto del control SDD. |
+| IX. Colaboración entre agentes | Cumple | Codex analiza y planifica; Claude Code implementa y verifica. La transferencia se prepara mediante `handoff.md` versionado y comprobado conforme a `AGENTS.md`. |
 
 ## Investigación y decisiones
 
@@ -60,6 +60,8 @@ La caché ETag se diseñará en el adaptador de API: conservará por URL la resp
 
 ### HTML offline y Cordova
 
+En el modo snapshot, comparar actividades no está disponible: se muestra «Requiere conexión» y la aplicación no intenta conectarse a FastAPI. La indisponibilidad de PostgreSQL cuando FastAPI sí responde se representa con un error explícito de base de datos.
+
 El empaquetado mantendrá una sola implementación React: se generará una salida de una sola página con CSS y JavaScript embebidos y un bloque JSON de snapshot seguro; el proveedor offline leerá ese bloque, mostrará su marca temporal y bloqueará escrituras. La salida conectada usará FastAPI; el modo `file://` nunca construirá ni llamará a `localhost`. Cordova recibirá el artefacto autocontenido con el snapshot disponible. Las rutas offline deberán funcionar bajo `file://` (enrutamiento compatible con la ruta del fichero, sin depender de rewrites del servidor). Un script de empaquetado, si resulta necesario, pertenecerá a `frontend/` y no contendrá cálculos de negocio.
 
 El CLI backend conservará la generación de snapshots. El límite exacto entre generación de snapshot y empaquetado HTML se concretará en la primera fase a partir de `backend/app/cli/generar_dashboard.py`, `frontend/ensamblar.py`, Cordova y los consumidores nativos. No se cambiarán formatos existentes de snapshot ni se retirarán `ui/*.js` que Android, reloj o pruebas sigan consumiendo.
@@ -76,9 +78,9 @@ El CLI backend conservará la generación de snapshots. El límite exacto entre 
 | VI. Una interfaz, todas las salidas | Cumple con riesgo verificable | React comparte componentes y salida autocontenida web/Cordova; modo API y modo snapshot son proveedores. `file://` y Cordova son gates previos a retirar salida vigente. |
 | VII. Verificado y documentado | Cumple | Cada fase y retirada exige comprobaciones y evidencia registradas; lo no ejecutado queda pendiente. |
 | VIII. Control de versiones con Git | Cumple | Se conserva rama `refactor/0093-modernizacion-frontend`, hooks activos y commits por fichero; sin acciones en `main`. |
-| IX. Colaboración entre agentes | Excepción específica autorizada | La instrucción del usuario permite a Codex implementar esta spec tras las aprobaciones, con el proceso y los límites sin cambios. |
+| IX. Colaboración entre agentes | Cumple | Codex realiza análisis y planificación; Claude Code implementa, prueba, documenta y cierra según el handoff manual. |
 
-La investigación no deja dependencias o decisiones sin resolver para producir el diseño. Las versiones exactas de parche y la prueba integrada de construcción se fijarán en el bloque de infraestructura; si no son compatibles, se actualizará el plan/spec con el usuario antes de migrar funcionalidad.
+La aclaración del propietario cierra la decisión de comparación offline: se deshabilita con un mensaje y no requiere extensión de API/snapshot. La revisión de este plan queda pendiente de aprobación; las versiones exactas de parche y la prueba integrada de construcción se fijarán en el bloque de infraestructura, y cualquier incompatibilidad se documentará antes de migrar funcionalidad.
 
 ## Estructura
 
@@ -129,7 +131,7 @@ comprobar.py / .github/workflows/ # guardas de contrato, legacy y calidad
 2. **Infraestructura**: incorporar React, TypeScript strict, Vite, Tailwind, shadcn/Radix/Lucide y herramientas de calidad con Node 24; fijar lock; configurar desarrollo conectado y artefacto estático, pruebas y control de bundles.
 3. **API y datos**: generar tipos desde el contrato local derivado de FastAPI; cliente openapi-fetch; caché TanStack Query, claves, cancelación, respuestas 304, errores discriminados y proveedores API/snapshot.
 4. **Diseño y navegación**: tokens, temas, layout responsive, navegación desktop/móvil/tablet, foco/teclado y componentes comunes; verificar 375 px antes de migrar vistas.
-5. **Migración por dependencias**: layout y estado común; Hoy/Resumen; Agenda/Forma; Actividad/detalle/comparación; Plan; Nutrición/Peso; Artículos/Notas. Cada bloque tendrá matriz, pruebas sintéticas y revisión visual antes del siguiente.
+5. **Migración por dependencias**: layout y estado común; Hoy/Resumen; Agenda/Forma; Actividad/detalle/comparación conectada; Plan; Nutrición/Peso; Artículos/Notas. Cada bloque tendrá matriz, pruebas sintéticas y revisión visual antes del siguiente; el snapshot informa que la comparación requiere conexión.
 6. **Gráficas**: biblioteca ECharts con importación selectiva y API de componentes; migrar toda la lista inventariada, comprobar nulos, unidades, tabla alternativa, tema y liberación de instancias.
 7. **Offline y clientes**: build autocontenido, snapshot backend, apertura `file://`, cero red externa, compatibilidad Cordova; conservar y verificar Android nativo y Connect IQ; actualizar lanzadores y cierres.
 8. **Validación integral**: paridad de cada fila, contratos, ETag/304, navegadores, pruebas visuales, accesibilidad automatizada y manual, rendimiento frente a baseline, seguridad, instalación limpia, CI y documentación.
@@ -160,4 +162,4 @@ La reversión nunca usa `git reset`, `clean`, `rebase` o reescritura. La estrate
 
 ## Seguimiento de complejidad
 
-No se identifica incumplimiento de la constitución. La compilación offline autocontenida, los dos proveedores y la separación por funcionalidades son necesarios para cumplir simultáneamente salida `file://`, FastAPI único y paridad web/Cordova. No se añaden gestores globales de estado, almacenamiento offline nuevo ni backend adicional.
+No se identifica incumplimiento de la constitución en esta revisión. La compilación offline autocontenida, los dos proveedores y la separación por funcionalidades son necesarios para cumplir simultáneamente salida `file://`, FastAPI único y paridad web/Cordova. No se añaden gestores globales de estado, almacenamiento offline nuevo ni backend adicional. Codex no implementará código de producción; la fase de implementación corresponde a Claude Code.

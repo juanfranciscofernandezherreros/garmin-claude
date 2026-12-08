@@ -53,7 +53,7 @@ La salida conectada se sirve como archivos estáticos. `build:offline` generará
 
 Usar el flujo oficial del backend, no ejecutar una sincronización con Garmin como parte de una compilación. El CLI generará el snapshot y el empaquetador integrará dicho JSON con los artefactos React locales. Para automatización y pruebas se usarán fixtures sintéticos. El nombre del comando y las opciones existentes se conservarán cuando sea técnicamente posible y se copiarán aquí tras verificar el comportamiento real.
 
-La comprobación offline obligatoria debe abrir el HTML final con `file://`, sin API ni conexión a internet, verificar fecha del snapshot, gráficas/navegación y cero peticiones de red externas.
+La comprobación offline obligatoria debe abrir el HTML final con `file://`, sin API ni conexión a internet, verificar fecha del snapshot, gráficas/navegación, el mensaje «Requiere conexión» en la comparación de actividades y cero peticiones de red externas.
 
 ## Cordova y clientes nativos
 

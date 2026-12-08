@@ -41,7 +41,7 @@ flowchart LR
   HTML --> CORDOVA[Cordova]
 ```
 
-El dominio, los cálculos de entrenamiento y las decisiones deportivas permanecen en FastAPI. El frontend puede ordenar y filtrar para presentación, dar formato regional y seleccionar rangos de una gráfica. La comparación offline de actividades debe conservar el resultado actual usando los datos de snapshot ya disponibles; si el backend/snapshot no aporta campos necesarios, no se reconstruirá lógica de negocio en React: se documentará la brecha contractual y se pedirá aprobación.
+El dominio, los cálculos de entrenamiento y las decisiones deportivas permanecen en FastAPI. El frontend puede ordenar y filtrar para presentación, dar formato regional y seleccionar rangos de una gráfica. Por decisión del propietario, comparar actividades requiere conexión: React consulta FastAPI en modo conectado y deshabilita esa acción en snapshot con «Requiere conexión», sin calcularla ni emitir peticiones. El resto de los datos del snapshot continúa disponible offline.
 
 ## Riesgos de compatibilidad que requieren prueba
 

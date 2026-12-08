@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: «Quiero que me pongas todo lo que sea funcionalidad en el backend con una API en ese directorio; organiza todo el directorio. Todo va contra la base de datos en local. Supabase no existe más».
 
@@ -153,3 +153,4 @@ La persona mantiene el backend, los comandos de producto, el frontend y las herr
 ## Registro de cambios de la spec
 
 - 2026-12-08 — creada.
+- 2026-12-08 — el propietario aprueba la spec al autorizar completar el proceso solicitado.

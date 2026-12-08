@@ -1265,7 +1265,7 @@ def _modulo_ts(fuentes, desde, ruta):
         return None
     for candidato in (destino, *(destino.parent / (destino.name + s) for s in (".ts", ".tsx", ".d.ts")),
                       destino / "index.ts", destino / "index.tsx"):
-        if candidato.is_file() and candidato.suffix in (".ts", ".tsx"):
+        if candidato.is_file() and candidato.suffix in (".ts", ".tsx", ".js"):
             return candidato.resolve()
     return None
 
@@ -1301,6 +1301,9 @@ def _arquitectura_react(base):
             if destino is None:
                 continue
             grafo[f].append(destino)
+            if destino.suffix == ".js":
+                errores.append(f"{donde} importa {ruta}: la web de React no usa la web anterior")
+                continue
             otro = destino.relative_to(fuentes).as_posix()
             for capa, prohibidas in CAPAS_REACT_PROHIBIDAS.items():
                 if rel.startswith(capa + "/") and otro.split("/")[0] in prohibidas:
@@ -1322,6 +1325,11 @@ def _arquitectura_react(base):
     for f in grafo:
         if f not in visto:
             recorrer(f)
+    for orden in ("generar_dashboard", "servidor_local"):
+        ruta = base / "backend" / "app" / "cli" / f"{orden}.py"
+        if ruta.is_file() and re.search(r"^\s*(?:from|import)\b.*\bensamblar\b|ensamblar\.py",
+                                        ruta.read_text(encoding="utf-8", errors="replace"), re.M):
+            errores.append(f"backend/app/cli/{orden}.py usa la web anterior: la página la monta frontend/montaje.py")
     return errores, len(ficheros)
 
 

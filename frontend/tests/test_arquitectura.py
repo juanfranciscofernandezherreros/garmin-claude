@@ -12,8 +12,11 @@ sys.path.insert(0, str(ROOT))
 import comprobar  # noqa: E402
 
 
-def errores(**ficheros):
+def errores(otros=(), **ficheros):
     with tempfile.TemporaryDirectory() as d:
+        for nombre, codigo in dict(otros).items():
+            (Path(d) / nombre).parent.mkdir(parents=True, exist_ok=True)
+            (Path(d) / nombre).write_text(codigo, encoding="utf-8")
         for nombre, codigo in ficheros.items():
             ruta = Path(d) / "frontend" / "src" / f"{nombre.replace('__', '/')}.ts"
             ruta.parent.mkdir(parents=True, exist_ok=True)
@@ -40,6 +43,12 @@ class ArquitecturaReactTest(unittest.TestCase):
         for mensaje, ficheros in casos.items():
             with self.subTest(mensaje=mensaje):
                 self.assertIn(mensaje, "\n".join(errores(**ficheros)))
+
+    def test_la_web_anterior_no_se_usa(self):
+        antigua = {"frontend/src/pages/hoy.js": ""}
+        self.assertIn("web anterior", " ".join(errores(antigua, app__a="import '../pages/hoy.js';")))
+        orden = {"backend/app/cli/servidor_local.py": "import ensamblar"}
+        self.assertIn("monta frontend/montaje.py", " ".join(errores(orden)))
 
 
 if __name__ == "__main__":

@@ -115,4 +115,4 @@ La puerta posterior al diseno pasa. No hay incumplimientos que justificar.
 
 ## Registro de aprobacion
 
-- 2026-12-08 — plan aprobado por el usuario al solicitar la ejecucion de `$speckit-tasks`.
+- 2026-12-08 — el propietario aprueba el plan al solicitar la ejecucion de `$speckit-tasks`.

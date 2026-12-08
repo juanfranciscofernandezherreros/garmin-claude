@@ -143,6 +143,25 @@ Auditoría estática de los ficheros versionados en la rama base, sin abrir `.en
 - Integraciones de API presentes: `dashboard`, `vistas`, `notas`, `comidas`, `peso`, `bascula`, `plan` y `sync`; schemas y servicios permanecen en FastAPI. `docs/openapi-v1.json` es un contrato generado/comprobado del backend.
 - Dependencias cruzadas: `generar_dashboard.py` produce el HTML y snapshots para Cordova, Android y Connect IQ; `android/paridad.json` gobierna tarjetas nativas; las comprobaciones Python/Node importan o validan varios módulos de `ui/`.
 
+### Matriz detallada de interacciones observadas
+
+| Pestaña o flujo | Interacciones y datos que deben conservarse | Visualizaciones actuales que requieren equivalencia |
+|---|---|---|
+| Navegación global | Abrir/cerrar menú compacto, Escape y foco, cambio de pestaña, volver arriba, alternar tema y conservar preferencia local, recarga fresca, sync manual con estado/progreso/resultado, reintentar API | Estado de carga, error y sincronización; sin nueva llamada completa al cambiar pestaña si ETag indica que no cambió |
+| Hoy | Entrenamiento de hoy o siguiente, resumen de recuperación, sueño, VFC, FC en reposo, sincronización y siguientes sesiones | Barras de sueño; serie temporal de VFC y FC en reposo |
+| Resumen | Veredicto y avisos, recomendación, cumplimiento y volumen semanal planificado/real, pasos y calorías con alternancia tabla/gráfica, evolución de umbral | Volumen semanal; pasos/calorías; evolución de lactato |
+| Agenda | Cambiar semana y avanzar 30 días, elegir un día, abrir ficha de sesión/actividad, leer recuperación, resumen y estado de cumplimiento | Calendario semanal/diario con estados semánticos; resumen de actividad del día |
+| Forma | Cambiar periodo de recuperación, abrir actividades relacionadas, consultar métricas de Garmin, material y desgaste | VO2 máx.; predicciones; sueño/recuperación y pasos/calorías; series de ritmo, FC y eficiencia de actividad |
+| Actividad | Buscar por nombre/tipo/lugar; seleccionar periodo y tipo; ordenar por fecha, distancia, duración o calorías; elegir unidad de volumen; cargar más; abrir ficha; seleccionar dos actividades y salir del modo comparación | Volumen por periodo; calendario de actividad; ritmo y otras series disponibles en detalle; comparativa con valores/diferencias y resumen copiable |
+| Detalle de actividad | Volver/cerrar con botón, fondo o Escape; consultar resumen, distancia, tiempo, ritmo, FC, zonas, vueltas, series, clima y series de ritmo/FC/cadencia/potencia/elevación si existen | Series temporales y tablas de vueltas/series; valores nulos diferenciados de cero |
+| Plan | Navegar calendario, semana y competición, abrir día/actividad/sesión, consultar pasos, cumplimiento y objetivos existentes | Calendario y volumen planificado/real; sin recalcular el plan en el cliente |
+| Nutrición | Consultar menús, calorías y carbohidratos; cambiar fecha/calendario; crear comida por fecha y momento; guardar borrador durante la edición; validar; guardar, cancelar, editar y borrar | Evolución nutricional que ya se muestra; cualquier objetivo se presenta según el dato del backend |
+| Notas | Consultar por fecha, crear, editar, cancelar, borrar con confirmación, validar longitud y reintentar errores conservando el texto pendiente | Listado/agenda por fecha; no añadir datos sensibles a los tooltips o logs |
+| Peso | Consultar historial y comparar mediciones respecto a la anterior; alternar series corporales existentes | Evolución de peso y composición, con huecos y objetivos recibidos del backend |
+| Artículos | Abrir índice, leer contenido, volver, seguir referencia a sesión/día y visualizar tablas como fichas adaptadas | Tablas de contenido preservadas como lectura accesible, no como métricas recalculadas |
+
+Las gráficas a revisar individualmente incluyen sueño, VFC/FC en reposo, volumen semanal, pasos, calorías, umbral de lactato, VO2 máx., predicciones, ritmo, FC, eficiencia/metros por latido, volumen y calendario de actividades, vueltas/series, comparación y composición corporal. La matriz final añadirá toda serie que se encuentre en los fixtures o en las páginas al capturar la referencia sintética.
+
 ## Requisitos *(obligatorio)*
 
 ### Requisitos funcionales

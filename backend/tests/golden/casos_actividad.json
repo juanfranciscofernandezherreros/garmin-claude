@@ -1,0 +1,1678 @@
+{
+ "D": [
+  {
+   "activityName": "Rodaje Parque",
+   "type": "running",
+   "startTimeLocal": "2026-12-08T08:10:00",
+   "distance": 10200,
+   "duration": 3300,
+   "calories": 720.4,
+   "averageHR": 142.2,
+   "maxHR": 165,
+   "elevationGain": 45,
+   "averageSpeed": 3.09,
+   "aerobicTrainingEffect": 2.8,
+   "vO2MaxValue": 52,
+   "activityTrainingLoad": 95.4,
+   "locationName": "Parque Juan Carlos",
+   "avgStrideLength": 105.2,
+   "avgGroundContactTime": 240.1,
+   "avgVerticalOscillation": 8.9,
+   "avgVerticalRatio": 7.4
+  },
+  {
+   "activityName": "Tempo",
+   "type": "running",
+   "startTimeLocal": "2026-12-06T18:30:00",
+   "distance": 8000,
+   "duration": 2500,
+   "calories": 610,
+   "averageHR": 160,
+   "maxHR": 176,
+   "elevationGain": 0,
+   "averageSpeed": 3.2,
+   "aerobicTrainingEffect": 3.7,
+   "vO2MaxValue": null,
+   "activityTrainingLoad": 120,
+   "locationName": null
+  },
+  {
+   "activityName": "Fuerza A",
+   "type": "strength_training",
+   "startTimeLocal": "2026-12-05T19:00:00",
+   "distance": 0,
+   "duration": 2700,
+   "calories": 300,
+   "averageHR": null,
+   "maxHR": 130,
+   "elevationGain": null,
+   "averageSpeed": null,
+   "aerobicTrainingEffect": 1.1,
+   "activityTrainingLoad": 30,
+   "locationName": "Gimnasio"
+  },
+  {
+   "activityName": null,
+   "type": "cycling",
+   "startTimeLocal": "2026-11-28T10:00:00",
+   "distance": 25000,
+   "duration": 3600,
+   "calories": 500,
+   "averageHR": 128,
+   "maxHR": 150,
+   "elevationGain": 220,
+   "averageSpeed": 6.9,
+   "aerobicTrainingEffect": 0,
+   "activityTrainingLoad": 0,
+   "locationName": ""
+  },
+  {
+   "activityName": "Carrera vieja",
+   "type": "running",
+   "startTimeLocal": "2026-10-20T09:00:00",
+   "distance": 21100,
+   "duration": 6600,
+   "calories": 1400,
+   "averageHR": 150,
+   "maxHR": 170,
+   "elevationGain": 120,
+   "averageSpeed": 3.2,
+   "aerobicTrainingEffect": 4.2,
+   "vO2MaxValue": 51,
+   "activityTrainingLoad": 200,
+   "locationName": "Casa de Campo"
+  },
+  {
+   "activityName": "Pilates",
+   "type": "pilates",
+   "startTimeLocal": "2026-12-08T20:00:00",
+   "distance": 0,
+   "duration": 1800,
+   "calories": 0,
+   "averageHR": 0,
+   "maxHR": 0,
+   "elevationGain": 0,
+   "averageSpeed": 0,
+   "aerobicTrainingEffect": 0,
+   "activityTrainingLoad": 0,
+   "locationName": "Casa"
+  }
+ ],
+ "nombresTipo": {
+  "running": "Carrera",
+  "strength_training": "Fuerza",
+  "cycling": "Bici"
+ },
+ "filtrar": [
+  {
+   "dias": 0,
+   "tipo": "all",
+   "salida": [
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    },
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    },
+    {
+     "activityName": null,
+     "type": "cycling",
+     "startTimeLocal": "2026-11-28T10:00:00",
+     "distance": 25000,
+     "duration": 3600,
+     "calories": 500,
+     "averageHR": 128,
+     "maxHR": 150,
+     "elevationGain": 220,
+     "averageSpeed": 6.9,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": ""
+    },
+    {
+     "activityName": "Carrera vieja",
+     "type": "running",
+     "startTimeLocal": "2026-10-20T09:00:00",
+     "distance": 21100,
+     "duration": 6600,
+     "calories": 1400,
+     "averageHR": 150,
+     "maxHR": 170,
+     "elevationGain": 120,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 4.2,
+     "vO2MaxValue": 51,
+     "activityTrainingLoad": 200,
+     "locationName": "Casa de Campo"
+    },
+    {
+     "activityName": "Pilates",
+     "type": "pilates",
+     "startTimeLocal": "2026-12-08T20:00:00",
+     "distance": 0,
+     "duration": 1800,
+     "calories": 0,
+     "averageHR": 0,
+     "maxHR": 0,
+     "elevationGain": 0,
+     "averageSpeed": 0,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": "Casa"
+    }
+   ]
+  },
+  {
+   "dias": 0,
+   "tipo": "running",
+   "salida": [
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    },
+    {
+     "activityName": "Carrera vieja",
+     "type": "running",
+     "startTimeLocal": "2026-10-20T09:00:00",
+     "distance": 21100,
+     "duration": 6600,
+     "calories": 1400,
+     "averageHR": 150,
+     "maxHR": 170,
+     "elevationGain": 120,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 4.2,
+     "vO2MaxValue": 51,
+     "activityTrainingLoad": 200,
+     "locationName": "Casa de Campo"
+    }
+   ]
+  },
+  {
+   "dias": 0,
+   "tipo": "strength_training",
+   "salida": [
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    }
+   ]
+  },
+  {
+   "dias": 7,
+   "tipo": "all",
+   "salida": [
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    },
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    },
+    {
+     "activityName": "Pilates",
+     "type": "pilates",
+     "startTimeLocal": "2026-12-08T20:00:00",
+     "distance": 0,
+     "duration": 1800,
+     "calories": 0,
+     "averageHR": 0,
+     "maxHR": 0,
+     "elevationGain": 0,
+     "averageSpeed": 0,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": "Casa"
+    }
+   ]
+  },
+  {
+   "dias": 7,
+   "tipo": "running",
+   "salida": [
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    }
+   ]
+  },
+  {
+   "dias": 7,
+   "tipo": "strength_training",
+   "salida": [
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    }
+   ]
+  },
+  {
+   "dias": 28,
+   "tipo": "all",
+   "salida": [
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    },
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    },
+    {
+     "activityName": null,
+     "type": "cycling",
+     "startTimeLocal": "2026-11-28T10:00:00",
+     "distance": 25000,
+     "duration": 3600,
+     "calories": 500,
+     "averageHR": 128,
+     "maxHR": 150,
+     "elevationGain": 220,
+     "averageSpeed": 6.9,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": ""
+    },
+    {
+     "activityName": "Pilates",
+     "type": "pilates",
+     "startTimeLocal": "2026-12-08T20:00:00",
+     "distance": 0,
+     "duration": 1800,
+     "calories": 0,
+     "averageHR": 0,
+     "maxHR": 0,
+     "elevationGain": 0,
+     "averageSpeed": 0,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": "Casa"
+    }
+   ]
+  },
+  {
+   "dias": 28,
+   "tipo": "running",
+   "salida": [
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    }
+   ]
+  },
+  {
+   "dias": 28,
+   "tipo": "strength_training",
+   "salida": [
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    }
+   ]
+  }
+ ],
+ "tipos": [
+  {
+   "dias": 0,
+   "salida": {
+    "total": 6,
+    "tipos": [
+     [
+      "running",
+      3
+     ],
+     [
+      "strength_training",
+      1
+     ],
+     [
+      "cycling",
+      1
+     ],
+     [
+      "pilates",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "dias": 7,
+   "salida": {
+    "total": 4,
+    "tipos": [
+     [
+      "running",
+      2
+     ],
+     [
+      "strength_training",
+      1
+     ],
+     [
+      "pilates",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "dias": 28,
+   "salida": {
+    "total": 5,
+    "tipos": [
+     [
+      "running",
+      2
+     ],
+     [
+      "strength_training",
+      1
+     ],
+     [
+      "cycling",
+      1
+     ],
+     [
+      "pilates",
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "totales": [
+  {
+   "nombre": "todas",
+   "salida": {
+    "n": 6,
+    "dias": 5,
+    "km": 64.3,
+    "horas": 5.694444444444445,
+    "kcal": 3530.4,
+    "rk": 39300,
+    "rt": 12400,
+    "carreras": 3
+   }
+  },
+  {
+   "nombre": "sinCarreras",
+   "salida": {
+    "n": 3,
+    "dias": 3,
+    "km": 25,
+    "horas": 2.25,
+    "kcal": 800,
+    "rk": 0,
+    "rt": 0,
+    "carreras": 0
+   }
+  },
+  {
+   "nombre": "vacio",
+   "salida": {
+    "n": 0,
+    "dias": 0,
+    "km": 0,
+    "horas": 0,
+    "kcal": 0,
+    "rk": 0,
+    "rt": 0,
+    "carreras": 0
+   }
+  }
+ ],
+ "volumen": [
+  {
+   "met": "km",
+   "salida": [
+    [
+     "2026-10-19",
+     21.1
+    ],
+    [
+     "2026-11-23",
+     25
+    ],
+    [
+     "2026-11-30",
+     8
+    ],
+    [
+     "2026-12-07",
+     10.2
+    ]
+   ]
+  },
+  {
+   "met": "h",
+   "salida": [
+    [
+     "2026-10-19",
+     1.8333333333333333
+    ],
+    [
+     "2026-11-23",
+     1
+    ],
+    [
+     "2026-11-30",
+     1.4444444444444444
+    ],
+    [
+     "2026-12-07",
+     1.4166666666666665
+    ]
+   ]
+  },
+  {
+   "met": "n",
+   "salida": [
+    [
+     "2026-10-19",
+     1
+    ],
+    [
+     "2026-11-23",
+     1
+    ],
+    [
+     "2026-11-30",
+     2
+    ],
+    [
+     "2026-12-07",
+     2
+    ]
+   ]
+  }
+ ],
+ "porTipo": [
+  {
+   "nombre": "todas",
+   "salida": [
+    {
+     "tipo": "running",
+     "seg": 12400,
+     "pct": 60.48780487804878
+    },
+    {
+     "tipo": "cycling",
+     "seg": 3600,
+     "pct": 17.560975609756095
+    },
+    {
+     "tipo": "strength_training",
+     "seg": 2700,
+     "pct": 13.170731707317074
+    },
+    {
+     "tipo": "pilates",
+     "seg": 1800,
+     "pct": 8.780487804878048
+    }
+   ]
+  },
+  {
+   "nombre": "vacio",
+   "salida": []
+  }
+ ],
+ "calendario": [
+  {
+   "dias": 0,
+   "salida": {
+    "desde": "2026-10-19",
+    "minutos": {
+     "2026-12-08": 85,
+     "2026-12-06": 41.666666666666664,
+     "2026-12-05": 45,
+     "2026-11-28": 60,
+     "2026-10-20": 110
+    }
+   }
+  },
+  {
+   "dias": 28,
+   "salida": {
+    "desde": "2026-11-09",
+    "minutos": {
+     "2026-12-08": 85,
+     "2026-12-06": 41.666666666666664,
+     "2026-12-05": 45,
+     "2026-11-28": 60,
+     "2026-10-20": 110
+    }
+   }
+  }
+ ],
+ "opacidad": [
+  {
+   "m": 0,
+   "salida": 0
+  },
+  {
+   "m": 10,
+   "salida": 0.3333333333333333
+  },
+  {
+   "m": 45,
+   "salida": 0.625
+  },
+  {
+   "m": 90,
+   "salida": 1
+  },
+  {
+   "m": 200,
+   "salida": 1
+  }
+ ],
+ "orden": [
+  {
+   "orden": "date",
+   "salida": [
+    {
+     "activityName": "Pilates",
+     "type": "pilates",
+     "startTimeLocal": "2026-12-08T20:00:00",
+     "distance": 0,
+     "duration": 1800,
+     "calories": 0,
+     "averageHR": 0,
+     "maxHR": 0,
+     "elevationGain": 0,
+     "averageSpeed": 0,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": "Casa"
+    },
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    },
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    },
+    {
+     "activityName": null,
+     "type": "cycling",
+     "startTimeLocal": "2026-11-28T10:00:00",
+     "distance": 25000,
+     "duration": 3600,
+     "calories": 500,
+     "averageHR": 128,
+     "maxHR": 150,
+     "elevationGain": 220,
+     "averageSpeed": 6.9,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": ""
+    },
+    {
+     "activityName": "Carrera vieja",
+     "type": "running",
+     "startTimeLocal": "2026-10-20T09:00:00",
+     "distance": 21100,
+     "duration": 6600,
+     "calories": 1400,
+     "averageHR": 150,
+     "maxHR": 170,
+     "elevationGain": 120,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 4.2,
+     "vO2MaxValue": 51,
+     "activityTrainingLoad": 200,
+     "locationName": "Casa de Campo"
+    }
+   ]
+  },
+  {
+   "orden": "dist",
+   "salida": [
+    {
+     "activityName": null,
+     "type": "cycling",
+     "startTimeLocal": "2026-11-28T10:00:00",
+     "distance": 25000,
+     "duration": 3600,
+     "calories": 500,
+     "averageHR": 128,
+     "maxHR": 150,
+     "elevationGain": 220,
+     "averageSpeed": 6.9,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": ""
+    },
+    {
+     "activityName": "Carrera vieja",
+     "type": "running",
+     "startTimeLocal": "2026-10-20T09:00:00",
+     "distance": 21100,
+     "duration": 6600,
+     "calories": 1400,
+     "averageHR": 150,
+     "maxHR": 170,
+     "elevationGain": 120,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 4.2,
+     "vO2MaxValue": 51,
+     "activityTrainingLoad": 200,
+     "locationName": "Casa de Campo"
+    },
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    },
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    },
+    {
+     "activityName": "Pilates",
+     "type": "pilates",
+     "startTimeLocal": "2026-12-08T20:00:00",
+     "distance": 0,
+     "duration": 1800,
+     "calories": 0,
+     "averageHR": 0,
+     "maxHR": 0,
+     "elevationGain": 0,
+     "averageSpeed": 0,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": "Casa"
+    }
+   ]
+  },
+  {
+   "orden": "dur",
+   "salida": [
+    {
+     "activityName": "Carrera vieja",
+     "type": "running",
+     "startTimeLocal": "2026-10-20T09:00:00",
+     "distance": 21100,
+     "duration": 6600,
+     "calories": 1400,
+     "averageHR": 150,
+     "maxHR": 170,
+     "elevationGain": 120,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 4.2,
+     "vO2MaxValue": 51,
+     "activityTrainingLoad": 200,
+     "locationName": "Casa de Campo"
+    },
+    {
+     "activityName": null,
+     "type": "cycling",
+     "startTimeLocal": "2026-11-28T10:00:00",
+     "distance": 25000,
+     "duration": 3600,
+     "calories": 500,
+     "averageHR": 128,
+     "maxHR": 150,
+     "elevationGain": 220,
+     "averageSpeed": 6.9,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": ""
+    },
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    },
+    {
+     "activityName": "Pilates",
+     "type": "pilates",
+     "startTimeLocal": "2026-12-08T20:00:00",
+     "distance": 0,
+     "duration": 1800,
+     "calories": 0,
+     "averageHR": 0,
+     "maxHR": 0,
+     "elevationGain": 0,
+     "averageSpeed": 0,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": "Casa"
+    }
+   ]
+  },
+  {
+   "orden": "cal",
+   "salida": [
+    {
+     "activityName": "Carrera vieja",
+     "type": "running",
+     "startTimeLocal": "2026-10-20T09:00:00",
+     "distance": 21100,
+     "duration": 6600,
+     "calories": 1400,
+     "averageHR": 150,
+     "maxHR": 170,
+     "elevationGain": 120,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 4.2,
+     "vO2MaxValue": 51,
+     "activityTrainingLoad": 200,
+     "locationName": "Casa de Campo"
+    },
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    },
+    {
+     "activityName": null,
+     "type": "cycling",
+     "startTimeLocal": "2026-11-28T10:00:00",
+     "distance": 25000,
+     "duration": 3600,
+     "calories": 500,
+     "averageHR": 128,
+     "maxHR": 150,
+     "elevationGain": 220,
+     "averageSpeed": 6.9,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": ""
+    },
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    },
+    {
+     "activityName": "Pilates",
+     "type": "pilates",
+     "startTimeLocal": "2026-12-08T20:00:00",
+     "distance": 0,
+     "duration": 1800,
+     "calories": 0,
+     "averageHR": 0,
+     "maxHR": 0,
+     "elevationGain": 0,
+     "averageSpeed": 0,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": "Casa"
+    }
+   ]
+  }
+ ],
+ "buscar": [
+  {
+   "q": "",
+   "salida": [
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    },
+    {
+     "activityName": "Fuerza A",
+     "type": "strength_training",
+     "startTimeLocal": "2026-12-05T19:00:00",
+     "distance": 0,
+     "duration": 2700,
+     "calories": 300,
+     "averageHR": null,
+     "maxHR": 130,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": 1.1,
+     "activityTrainingLoad": 30,
+     "locationName": "Gimnasio"
+    },
+    {
+     "activityName": null,
+     "type": "cycling",
+     "startTimeLocal": "2026-11-28T10:00:00",
+     "distance": 25000,
+     "duration": 3600,
+     "calories": 500,
+     "averageHR": 128,
+     "maxHR": 150,
+     "elevationGain": 220,
+     "averageSpeed": 6.9,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": ""
+    },
+    {
+     "activityName": "Carrera vieja",
+     "type": "running",
+     "startTimeLocal": "2026-10-20T09:00:00",
+     "distance": 21100,
+     "duration": 6600,
+     "calories": 1400,
+     "averageHR": 150,
+     "maxHR": 170,
+     "elevationGain": 120,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 4.2,
+     "vO2MaxValue": 51,
+     "activityTrainingLoad": 200,
+     "locationName": "Casa de Campo"
+    },
+    {
+     "activityName": "Pilates",
+     "type": "pilates",
+     "startTimeLocal": "2026-12-08T20:00:00",
+     "distance": 0,
+     "duration": 1800,
+     "calories": 0,
+     "averageHR": 0,
+     "maxHR": 0,
+     "elevationGain": 0,
+     "averageSpeed": 0,
+     "aerobicTrainingEffect": 0,
+     "activityTrainingLoad": 0,
+     "locationName": "Casa"
+    }
+   ]
+  },
+  {
+   "q": "tempo",
+   "salida": [
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    }
+   ]
+  },
+  {
+   "q": "PARQUE",
+   "salida": [
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    }
+   ]
+  },
+  {
+   "q": "carrera",
+   "salida": [
+    {
+     "activityName": "Rodaje Parque",
+     "type": "running",
+     "startTimeLocal": "2026-12-08T08:10:00",
+     "distance": 10200,
+     "duration": 3300,
+     "calories": 720.4,
+     "averageHR": 142.2,
+     "maxHR": 165,
+     "elevationGain": 45,
+     "averageSpeed": 3.09,
+     "aerobicTrainingEffect": 2.8,
+     "vO2MaxValue": 52,
+     "activityTrainingLoad": 95.4,
+     "locationName": "Parque Juan Carlos",
+     "avgStrideLength": 105.2,
+     "avgGroundContactTime": 240.1,
+     "avgVerticalOscillation": 8.9,
+     "avgVerticalRatio": 7.4
+    },
+    {
+     "activityName": "Tempo",
+     "type": "running",
+     "startTimeLocal": "2026-12-06T18:30:00",
+     "distance": 8000,
+     "duration": 2500,
+     "calories": 610,
+     "averageHR": 160,
+     "maxHR": 176,
+     "elevationGain": 0,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 3.7,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": 120,
+     "locationName": null
+    },
+    {
+     "activityName": "Carrera vieja",
+     "type": "running",
+     "startTimeLocal": "2026-10-20T09:00:00",
+     "distance": 21100,
+     "duration": 6600,
+     "calories": 1400,
+     "averageHR": 150,
+     "maxHR": 170,
+     "elevationGain": 120,
+     "averageSpeed": 3.2,
+     "aerobicTrainingEffect": 4.2,
+     "vO2MaxValue": 51,
+     "activityTrainingLoad": 200,
+     "locationName": "Casa de Campo"
+    }
+   ]
+  },
+  {
+   "q": "xyz",
+   "salida": []
+  }
+ ],
+ "kpis": [
+  {
+   "nombre": "Rodaje Parque",
+   "salida": [
+    [
+     "dist",
+     10200
+    ],
+    [
+     "tiempo",
+     3300
+    ],
+    [
+     "ritmo",
+     3.09
+    ],
+    [
+     "fc",
+     [
+      142.2,
+      165
+     ]
+    ],
+    [
+     "kcal",
+     720.4
+    ],
+    [
+     "desnivel",
+     45
+    ],
+    [
+     "efecto",
+     2.8
+    ],
+    [
+     "carga",
+     95.4
+    ],
+    [
+     "vo2",
+     52
+    ],
+    [
+     "zancada",
+     105.2
+    ],
+    [
+     "contacto",
+     240.1
+    ],
+    [
+     "oscilacion",
+     8.9
+    ],
+    [
+     "relacion",
+     7.4
+    ]
+   ]
+  },
+  {
+   "nombre": "Tempo",
+   "salida": [
+    [
+     "dist",
+     8000
+    ],
+    [
+     "tiempo",
+     2500
+    ],
+    [
+     "ritmo",
+     3.2
+    ],
+    [
+     "fc",
+     [
+      160,
+      176
+     ]
+    ],
+    [
+     "kcal",
+     610
+    ],
+    [
+     "efecto",
+     3.7
+    ],
+    [
+     "carga",
+     120
+    ]
+   ]
+  },
+  {
+   "nombre": "Fuerza A",
+   "salida": [
+    [
+     "tiempo",
+     2700
+    ],
+    [
+     "kcal",
+     300
+    ],
+    [
+     "efecto",
+     1.1
+    ],
+    [
+     "carga",
+     30
+    ]
+   ]
+  },
+  {
+   "nombre": null,
+   "salida": [
+    [
+     "dist",
+     25000
+    ],
+    [
+     "tiempo",
+     3600
+    ],
+    [
+     "fc",
+     [
+      128,
+      150
+     ]
+    ],
+    [
+     "kcal",
+     500
+    ],
+    [
+     "desnivel",
+     220
+    ]
+   ]
+  },
+  {
+   "nombre": "Carrera vieja",
+   "salida": [
+    [
+     "dist",
+     21100
+    ],
+    [
+     "tiempo",
+     6600
+    ],
+    [
+     "ritmo",
+     3.2
+    ],
+    [
+     "fc",
+     [
+      150,
+      170
+     ]
+    ],
+    [
+     "kcal",
+     1400
+    ],
+    [
+     "desnivel",
+     120
+    ],
+    [
+     "efecto",
+     4.2
+    ],
+    [
+     "carga",
+     200
+    ],
+    [
+     "vo2",
+     51
+    ]
+   ]
+  },
+  {
+   "nombre": "Pilates",
+   "salida": [
+    [
+     "tiempo",
+     1800
+    ]
+   ]
+  }
+ ],
+ "ritmo": [
+  {
+   "salida": [
+    null,
+    2.1,
+    null,
+    3,
+    null
+   ]
+  }
+ ],
+ "corte": [
+  {
+   "dias": 0,
+   "salida": ""
+  },
+  {
+   "dias": 7,
+   "salida": "2026-12-01"
+  },
+  {
+   "dias": 28,
+   "salida": "2026-11-10"
+  }
+ ]
+}

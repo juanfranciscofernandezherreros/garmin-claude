@@ -117,3 +117,4 @@ La puerta posterior al diseno pasa. No hay incumplimientos que justificar.
 
 - 2026-12-08 — el propietario aprueba el plan al solicitar la ejecucion de `$speckit-tasks`.
 - 2026-12-08 — traslado del frontend por fases, elegido por el propietario; cambio del plan pendiente de aprobacion.
+- 2026-12-08 — el propietario aprueba el cambio del plan (traslado por fases).

@@ -53,6 +53,7 @@ specs/0089-separacion-backend-frontend/
 |-- research.md
 |-- data-model.md
 |-- quickstart.md
+|-- implementation-decisions.md # decisiones cerradas y normativas
 |-- contracts/api-v1.md
 `-- tasks.md                 # fase posterior, speckit-tasks
 
@@ -62,7 +63,7 @@ frontend/
   src/{components,pages,styles,utils,http}
 ```
 
-Las fachadas de raiz (`datos_bd.py`, `plan_bd.py`, `garmin_sync.py`, `garmin_details.py`, `garmin_login.py`, `notas_local.py` y `build_dashboard.py`) se conservan durante la migracion. No habra imports del backend hacia frontend ni del frontend hacia persistencia o Garmin.
+Las fachadas de raiz (`datos_bd.py`, `plan_bd.py`, `garmin_sync.py`, `garmin_details.py`, `garmin_login.py`, `notas_local.py` y `build_dashboard.py`) se conservan durante la migracion. No habra imports del backend hacia frontend ni del frontend hacia persistencia o Garmin. Las decisiones exactas estan en [implementation-decisions.md](implementation-decisions.md) y son normativas.
 
 ## Fase 0: investigacion y decisiones
 

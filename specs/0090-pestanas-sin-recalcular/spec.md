@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: «Sí, arréglalo», sobre: «que cambiar de pestaña no recalcule todas las vistas cada vez».
 
@@ -87,3 +87,5 @@ Lo que hoy aparece al cambiar de pestaña sigue apareciendo: una nota o una comi
 ## Registro de cambios de la spec
 
 - 2026-12-08 — creada.
+- 2026-12-08 — el propietario aprueba la spec.
+- 2026-12-08 — plan, tareas y análisis preparados; plan pendiente de aprobación.

@@ -15,6 +15,13 @@ def texto_js(v):
     return str(v)
 
 
+def fN(v, d=1):
+    """fN de formato.js: decimales con coma, sin separador de miles. None o NaN → «–»."""
+    if v is None or (isinstance(v, float) and v != v):
+        return "–"
+    return numero_es(v, d, agrupar=False)
+
+
 def fR(v):
     """Valor ya redondeado con coma decimal (spec 0009). None → «–»."""
     return "–" if v is None else texto_js(v).replace(".", ",")
@@ -37,3 +44,43 @@ def fecha_corta(s):
     """fD de formato.js: «9 mar 99» a partir de «AAAA-MM-DD» (con o sin hora)."""
     d = date.fromisoformat(s[:10])
     return f"{d.day} {MESES[d.month - 1]} {d.year % 100:02d}"
+
+
+DIAS_LARGOS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+DIAS_CORTOS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def _pad(n):
+    """pad() de formato.js: dos cifras con cero delante."""
+    return f"{int(n):02d}"
+
+
+def _js_round(x):
+    """Math.round de JavaScript (el .5 sube)."""
+    import math
+    return math.floor(x + 0.5)
+
+
+def fT(s):
+    """Duración: «h:mm:ss» o «Xh MMm» (fT de formato.js). None cuenta como 0, como en JavaScript."""
+    s = _js_round(s or 0)
+    h, m = s // 3600, s % 3600 // 60
+    return f"{h}h {_pad(m)}m" if h else f"{m}:{_pad(s % 60)}"
+
+
+def fP(v):
+    """Ritmo en «m:ss» por km a partir de m/s (fP de formato.js). Por debajo de 0,3 m/s, «–»."""
+    if v is None or not v > 0.3:
+        return "–"
+    m = 1000 / v / 60
+    return f"{int(m)}:{_pad(_js_round(m % 1 * 60) % 60)}"
+
+
+def fH(h):
+    """Horas como «H h MM» (fH de formato.js). None → «–»."""
+    if h is None:
+        return "–"
+    import math
+    return f"{math.floor(h)} h {_pad(_js_round(h % 1 * 60) % 60)}"

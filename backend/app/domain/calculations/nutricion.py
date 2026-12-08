@@ -7,7 +7,7 @@ import math
 from datetime import timedelta
 
 from app.domain.calculations import textos_nutricion as tx
-from app.domain.calculations.formato_es import fR, fecha_corta, numero_es
+from app.domain.calculations.formato_es import DIAS_LARGOS, MESES_LARGOS, fR, fecha_corta, numero_es
 from app.domain.calculations.plan_diario import NUT, dia_plan, nut_dia
 from app.domain.calculations.plan_diario import _fecha, _iso, _redondeo_js
 
@@ -126,11 +126,6 @@ def nutricion_vista(hoy, pesos, perfil, stats, semanas, carreras, dias, textos):
         "menus": [{"titulo": tx.MENUS[t][0], "items": tx.MENUS[t][1]} for t in ("hard", "mid", "easy")],
         "reglas": [[titulo.replace("{limite}", str(limite)), texto] for titulo, texto in tx.REGLAS],
     }
-
-
-DIAS_LARGOS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
-MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
-                "septiembre", "octubre", "noviembre", "diciembre"]
 
 
 def _mayus(s):

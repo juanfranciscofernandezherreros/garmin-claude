@@ -8,6 +8,14 @@
 
 **Petición**: refactorizar integralmente garmin-claude para disponer de un backend y un frontend independientes, bien organizados y mantenidos dentro del mismo repositorio (monorepo), conservando la interfaz, las funciones actuales, la privacidad, la compatibilidad operativa y la paridad entre salidas.
 
+## Clarificaciones
+
+### Session 2026-12-08
+
+- Q: ¿Qué alcance debe tener el modo offline? → A: La web funcionará conectada mediante la API; Cordova, Android y Connect IQ funcionarán offline mediante snapshots.
+- Q: ¿Qué modelo de acceso debe usar la API local? → A: Solo loopback, validación de host/origen y cabecera local, con el usuario configurado en el entorno y sin login web.
+- Q: ¿Debe el backend ser la única autoridad de todos los cálculos deportivos? → A: Sí. El backend calculará; frontend, Android y Connect IQ solo presentarán datos o snapshots calculados.
+
 ## Escenarios de uso y pruebas *(obligatorio)*
 
 ### Historia 1 - Consultar el dashboard mediante el backend (Prioridad: P1)
@@ -136,15 +144,15 @@ La auditoría se realizó sobre los 29 ficheros Python, 20 JavaScript, 2 HTML, 2
 
 - **FR-001**: El sistema DEBE organizarse como un monorepo con directorios independientes `backend/` y `frontend/`, además de conservar separados `apk/`, `android/` y `connectiq/`.
 - **FR-002**: El backend DEBE exponer una API REST versionada bajo `/api/v1/` para datos del dashboard, notas, comidas, plan, sincronización y los recursos que sustituyan las rutas actuales.
-- **FR-003**: El backend DEBE validar entradas y salidas con esquemas explícitos, producir documentación OpenAPI/Swagger coherente con las rutas reales y devolver errores centralizados sin secretos.
+- **FR-003**: El backend DEBE validar entradas y salidas con esquemas explícitos, producir documentación OpenAPI/Swagger coherente con las rutas reales y devolver errores centralizados sin secretos. Su acceso web será local, sin login web, limitado a loopback, host/origen permitido y cabecera local.
 - **FR-004**: El backend DEBE separar routers, servicios de aplicación, dominio, repositorios, esquemas, configuración, errores e integraciones, sin dependencias de componentes de presentación.
 - **FR-005**: El backend DEBE reutilizar `garminconnect` y `pg8000`, admitir PostgreSQL local y Supabase mediante la configuración existente y conservar TLS, loopback, selección de usuario, RLS, upserts e historial.
 - **FR-006**: La sincronización DEBE estar centralizada, ser idempotente, mantener pausas, tolerar errores parciales según las reglas actuales y no permitir escrituras en Garmin sin confirmación explícita.
-- **FR-007**: El backend DEBE concentrar una única versión de cada cálculo deportivo y de cada agregado entregado a las salidas conectadas, incluyendo plan, agenda, forma, recuperación, nutrición, peso, actividad y resumen.
+- **FR-007**: El backend DEBE ser la única autoridad de cada cálculo deportivo y agregado, incluyendo plan, agenda, forma, recuperación, nutrición, peso, actividad y resumen. El frontend, Android y Connect IQ solo DEBEN presentar esos resultados o snapshots derivados, sin recalcularlos.
 - **FR-008**: El frontend DEBE vivir en `frontend/` y separar componentes, páginas, estilos, utilidades, modelos de vista y cliente HTTP; no DEBE importar módulos de base de datos ni de Garmin.
 - **FR-009**: En modo conectado, el frontend DEBE consumir datos exclusivamente por la API; no DEBE abrir conexiones PostgreSQL/Supabase ni conocer credenciales o tokens.
 - **FR-010**: El frontend DEBE conservar las diez pestañas actuales, el tema claro/oscuro, el uso en escritorio y a 375 px, los límites de idioma/formato y las interacciones actuales, salvo cambios aprobados expresamente.
-- **FR-011**: La web, Cordova y Android DEBEN conservar paridad funcional y visual; el modo offline DEBE funcionar mediante una instantánea previamente generada, sin convertir el offline en acceso directo a la base.
+- **FR-011**: La web DEBE funcionar en modo conectado consumiendo la API; Cordova y Android DEBEN conservar paridad funcional y visual y funcionar offline mediante una instantánea previamente generada; Connect IQ DEBE usar su snapshot reducido. Ninguna salida offline tendrá acceso directo a la base.
 - **FR-012**: Connect IQ DEBE seguir independiente, sin red, permisos de red ni acceso a la API; solo podrá consumir los JSON reducidos generados por el mismo contrato de datos.
 - **FR-013**: Los comandos, lanzadores y scripts actuales DEBEN seguir siendo utilizables durante y al finalizar la migración, con mensajes y códigos de salida compatibles o documentadamente equivalentes.
 - **FR-014**: La migración DEBE ofrecer una ruta progresiva y reversible: caracterización, backend paralelo, adaptación del frontend, adaptación móvil, cambio de lanzadores y retirada posterior de duplicidades.
@@ -189,8 +197,8 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 ## Supuestos
 
 - La primera fase mantiene el servidor y los comandos actuales como compatibilidad; no se exige un corte único.
-- La autenticación de la API reutilizará las defensas locales existentes y se ampliará con autorización explícita cuando el despliegue lo requiera; no se publicará la base directamente.
-- El frontend conectado usa la API; el offline de Cordova/Android/reloj usa snapshots generados y no representa sincronización en tiempo real.
+- La API no tendrá login web en esta refactorización: reutilizará loopback, host/origen, cabecera local y usuario configurado en el entorno; no se publicará la base directamente.
+- La web usa la API en modo conectado; Cordova, Android y Connect IQ usan snapshots generados en modo offline y no representan sincronización en tiempo real.
 - FastAPI, Pydantic y Swagger son restricciones solicitadas y se concretarán en el plan técnico, no en esta spec como diseño exhaustivo de módulos.
 - No se introduce Docker, microservicios, un proveedor de identidad externo ni una modificación del esquema de datos salvo que una spec posterior lo apruebe.
 

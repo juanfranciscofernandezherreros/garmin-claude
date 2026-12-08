@@ -13,11 +13,13 @@ from app.api.router import router
 from app.api.security import validar_peticion
 from app.config import settings as s
 from app.config.logging import configurar
-from app.domain.errors import ErrorDashboard, ErrorLectura, NoExiste, ReglaIncumplida
+from app.domain.errors import (Conflicto, ErrorDashboard, ErrorLectura, ErrorSincronizacion, NoExiste,
+                               ReglaIncumplida)
 from app.repositories import comidas as repo_comidas
 from app.repositories import notas as repo_notas
-from app.services import dashboard_service
+from app.services import dashboard_service, plan_service
 from app.services.apuntes_service import Comidas, Notas
+from app.services.sync_launcher import Sincronizador
 from app.schemas.errors import ApiError
 
 
@@ -25,13 +27,16 @@ def _error(estado, codigo, mensaje):
     return JSONResponse(status_code=estado, content=ApiError(code=codigo, message=mensaje).model_dump())
 
 
-def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=repo_comidas):
+def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=repo_comidas, plan=plan_service,
+              sincronizar=None):
     log = configurar(s.Ajustes.desde_entorno().nivel_log)
     app = FastAPI(title="API local del dashboard", version="1", docs_url=None, redoc_url=None,
                   openapi_url="/api/v1/openapi.json")
     app.state.dashboard = dashboard
     app.state.notas = Notas(notas)
     app.state.comidas = Comidas(comidas)
+    app.state.plan = plan
+    app.state.sincronizar = sincronizar or Sincronizador()
 
     @app.middleware("http")
     async def defensas(request: Request, call_next):
@@ -58,6 +63,7 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     registrar_manejadores(app)
 
     for clase, estado, codigo in ((ReglaIncumplida, 400, "regla"), (NoExiste, 404, "no_existe"),
+                                  (Conflicto, 409, "conflicto"), (ErrorSincronizacion, 503, "sin_sincronizar"),
                                   (ErrorDashboard, 503, "sin_datos"), (ErrorLectura, 503, "sin_base")):
         def manejar(request, exc, estado=estado, codigo=codigo):
             return _error(estado, codigo, str(exc))

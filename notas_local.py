@@ -33,6 +33,7 @@ import build_dashboard
 import serve
 from datos_dashboard import ErrorDatos, construir
 from frontend import ensamblar
+from app.services.sync_launcher import motivo  # noqa: E402  (spec 0089: backend/ ya está en la ruta)
 from plan_bd import PlanError, conectar, usuario_actual
 
 ROOT = Path(__file__).parent
@@ -199,18 +200,6 @@ def _ejecutar(script, segundos):
     return r.returncode, r.stdout, r.stderr
 
 
-def _motivo(errores):
-    """Mensaje fijo para un fallo: la salida de error no se envía (puede llevar detalles de la conexión)."""
-    e = errores.lower()
-    if "no hay tokens" in e:
-        return "No hay sesión de Garmin: ejecuta garmin_login.py en la terminal y vuelve a intentarlo."
-    if any(x in e for x in ("401", "403", "unauthorized", "authentication", "oauth", "token")):
-        return "La sesión de Garmin ha caducado: ejecuta garmin_login.py en la terminal y vuelve a intentarlo."
-    if any(x in e for x in ("supabase", "la base", "conectar con")):
-        return "No se puede guardar en la base: comprueba la conexión y vuelve a intentarlo."
-    return "Garmin no ha respondido bien. Vuelve a intentarlo en unos minutos."
-
-
 def sincronizar(ejecutar=None):
     """garmin_sync.py y después garmin_details.py, una sola vez a la vez. Devuelve solo el resumen de recuentos."""
     ejecutar = ejecutar or _ejecutar  # las comprobaciones cambian _ejecutar por uno falso, sin Garmin
@@ -227,7 +216,7 @@ def sincronizar(ejecutar=None):
             except subprocess.TimeoutExpired:
                 raise Mala(504, "La sincronización ha tardado más de 10 minutos y se ha cortado. Vuelve a intentarlo.") from None
             if codigo:
-                raise Mala(502, _motivo(errores))
+                raise Mala(502, motivo(errores))
             if resumen is None:
                 # La línea «Sync OK (...)» solo lleva recuentos: días, actividades y huecos
                 resumen = next((l.strip() for l in salida.splitlines() if l.startswith("Sync OK")), None)

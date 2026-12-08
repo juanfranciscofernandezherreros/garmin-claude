@@ -26,6 +26,7 @@ import comprobar  # noqa: E402
 import serve  # noqa: E402
 from app.main import crear_app  # noqa: E402
 from app.services import dashboard_service  # noqa: E402
+from app.services.sync_launcher import Sincronizador  # noqa: E402
 from backend.tests.contract.test_dashboard import Memoria  # noqa: E402
 from backend.tests.golden import referencia  # noqa: E402
 from backend.tests.unit.test_dashboard_service import Plan, dependencias  # noqa: E402
@@ -105,7 +106,10 @@ def main():
     Referencia.apuntes = {"/api/notas": notas, "/api/comidas": comidas}
     servir(5180, Callado, carpeta / "dist")
     servir(5181, Referencia, carpeta / "referencia")
-    app = crear_app(dashboard=lambda: dashboard_service.respuesta(**deps), notas=notas, comidas=comidas)
+    # La sincronización es siempre falsa: la regresión pulsa el botón y no puede llegar a Garmin
+    falsa = Sincronizador(lambda script, segundos: (0, "Sync OK (7 días): datos inventados", ""))
+    app = crear_app(dashboard=lambda: dashboard_service.respuesta(**deps), notas=notas, comidas=comidas,
+                    sincronizar=falsa)
     api = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=5182, log_level="critical", access_log=False))
     hilo = threading.Thread(target=api.run, daemon=True)
     hilo.start()

@@ -181,7 +181,9 @@ async function principal() {
     }
     if (res.tema && !(res.tema.fondo < 0.3 && res.tema.texto > 0.6))
       errores.push(`[${nombre}] el tema oscuro no se aplica: fondo ${res.tema.fondo.toFixed(2)}, texto ${res.tema.texto.toFixed(2)} (se espera fondo < 0,3 y texto > 0,6)`);
-    if (res.sincro) errores.push(`[${nombre}] el botón «Sincronizar con Garmin» se ve fuera del programa local`);
+    // El frontend conectado sincroniza por la API (T028); la página suelta no puede
+    if (res.sincro && !OP.conectado) errores.push(`[${nombre}] el botón «Sincronizar con Garmin» se ve fuera del programa local`);
+    if (!res.sincro && OP.conectado) errores.push(`[${nombre}] falta el botón «Sincronizar con Garmin»`);
     if (!res.ficha) avisos.push(`[${nombre}] no se ha podido abrir ninguna ficha del calendario`);
     else {
       if (!res.ficha.abierta) errores.push(`[${nombre}] la ficha del ${res.ficha.dia} no se abre`);
@@ -210,6 +212,13 @@ async function principal() {
     const fallos = await evaluar(`(${APUNTES.toString()})()`);
     fallos.forEach(f => errores.push(`[${vista}] ${f}`));
     if (!fallos.length) resumen.hechos.push('notas: crear, cambiar y borrar; comidas: apuntar y borrar');
+
+    vista = 'sincronizar'; paso = 'pulsando el botón de sincronizar';
+    await abrir(url, LISTA);
+    await evaluar(`document.getElementById('sincro').click()`);
+    if (await hasta(`document.getElementById('sincmsg').textContent.startsWith('Sincronizado') && !document.getElementById('sincro').disabled`))
+      resumen.hechos.push('el botón sincroniza por la API y enseña los recuentos');
+    else errores.push(`[${vista}] el botón no termina de sincronizar`);
 
     // SC-008: la API deja de responder con la página abierta
     vista = 'API caída'; paso = 'cortando la API';

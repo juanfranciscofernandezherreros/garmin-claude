@@ -27,6 +27,7 @@
   return {
    salud:async()=>c.peticion('GET','health'),
    dashboard:async()=>c.peticion('GET','dashboard'),
+   sincronizar:async()=>c.peticion('POST','sync'),
    notas:apuntes('notas',AVISO_NOTAS,
     d=>({fecha:d.fecha,texto:d.texto}),
     d=>({texto:d.texto})),

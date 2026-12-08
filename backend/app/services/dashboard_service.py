@@ -13,7 +13,7 @@ from app.repositories import garmin_data, training_plan
 from app.schemas.dashboard import DashboardResponse, SincronizacionResumen
 
 VERSION = "1"
-CAPACIDADES = {"notas": True, "comidas": True, "sincronizar": False}
+CAPACIDADES = {"notas": True, "comidas": True, "sincronizar": True}
 log = logging.getLogger("garmin.api")
 
 

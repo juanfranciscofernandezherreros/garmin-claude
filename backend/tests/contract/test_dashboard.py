@@ -122,7 +122,7 @@ class LecturaTest(Base):
         self.assertEqual(estado, 200)
         self.assertEqual(set(cuerpo["paths"]), {"/api/v1/health", "/api/v1/dashboard", "/api/v1/notas",
                                                 "/api/v1/notas/{nota_id}", "/api/v1/comidas",
-                                                "/api/v1/comidas/{comida_id}"})
+                                                "/api/v1/comidas/{comida_id}", "/api/v1/plan", "/api/v1/sync"})
         self.error(self.pedir("GET", "/docs"), 404)
 
 

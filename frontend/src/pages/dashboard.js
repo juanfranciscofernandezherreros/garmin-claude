@@ -3,10 +3,24 @@
 (function(){
  'use strict';
  const app=GarminApp;
- // La API todavía no sincroniza con Garmin (llega con T028): sin esa capacidad no se enseña el botón
+ // Sincronizar con Garmin (T028): el mismo botón de siempre, pidiéndolo a la API v1. Sin la capacidad, no se enseña
+ const sincro=document.querySelector('#sincro');
  if(!app.capacidades.sincronizar){
-  document.querySelector('#sincro').hidden=true;
+  sincro.hidden=true;
   document.body.classList.remove('con-sincro');
+ }else{
+  const msg=document.querySelector('#sincmsg');
+  const nombrar=texto=>{sincro.setAttribute('aria-label',texto);sincro.title=texto};
+  sincro.onclick=async()=>{
+   sincro.disabled=true;nombrar('Sincronizando…');
+   msg.textContent='Sincronizando con Garmin… Puede tardar un minuto.';
+   try{
+    const r=await app.api.sincronizar();
+    msg.textContent='Sincronizado'+String(r.resumen||'').replace(/^Sync OK/,'');
+    await leer();
+   }catch(e){msg.textContent=e.message}
+   sincro.disabled=false;nombrar('Sincronizar con Garmin');
+  };
  }
  const pintar=setTab;
  let ultima=st.tab,solicitud=0;

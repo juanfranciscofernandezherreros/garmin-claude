@@ -9,7 +9,9 @@ import unittest
 
 import datos_bd
 import plan_bd
+from app.domain.errors import Conflicto
 from app.repositories import comidas, notas
+from app.services import plan_service
 from backend.tests.golden import referencia
 from backend.tests.integration.pg_efimero import OTRO, BaseEfimera
 
@@ -137,6 +139,15 @@ class PlanTest(BaseEfimera):
         with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(plan_bd.PlanError):
             plan_bd.poner("dias", "2099-03-05", {"t": "no-existe", "label": "x", "km": "mucho"})
         self.assertEqual(plan_bd.leer(), antes)
+
+    def test_dos_cambios_con_la_misma_version_solo_escriben_uno(self):
+        leido = plan_service.leer()
+        dia = {"t": "e", "label": "Rodaje con versión", "km": 6, "w": 0}
+        nueva = plan_service.cambiar("dias", "2099-03-06", dia, leido["version"])["version"]
+        self.assertEqual(plan_service.leer()["version"], nueva)
+        with self.assertRaises(Conflicto):
+            plan_service.cambiar("dias", "2099-03-06", {**dia, "km": 9}, leido["version"])
+        self.assertEqual(plan_bd.leer()["dias"]["2099-03-06"]["km"], 6)
 
     def test_el_otro_usuario_no_tiene_plan(self):
         with self.como(OTRO), self.assertRaises(plan_bd.PlanError):

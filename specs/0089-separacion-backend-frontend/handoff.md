@@ -8,7 +8,7 @@
 - **Estado**: implementación
 - **Fase completada**: especificación, aprobación de spec y plan, investigación, modelo de datos, contrato API, decisiones normativas, 55 tareas y análisis formal final
 - **Siguiente tarea autorizada**: T001
-- **Commit base**: 59e2bef9d3fcb7c0854e23569006ab590e77be5a
+- **Commit base**: 1e16692
 - **Aprobaciones**: spec y plan aprobados por el propietario; implementación autorizada al recibir este handoff
 - **Comprobaciones**: hooks Git activos; formato de tareas OK; `comprobar.py specs` valida specs, reglas y Git; persiste el desfase previo de `docs/ingenieria-inversa.html`
 - **Bloqueos**: ninguno para iniciar; el desfase de `docs/ingenieria-inversa.html` debe resolverse durante T048 antes del cierre

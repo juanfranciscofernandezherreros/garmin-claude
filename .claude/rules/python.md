@@ -5,6 +5,7 @@ paths:
   - "frontend/ensamblar.py"
   - "frontend/tests/test_ensamblar.py"
   - "frontend/tests/test_lanzador.py"
+  - "frontend/tests/servidor_prueba.py"
   - "datos_bd.py"
   - "datos_dashboard.py"
   - "dashboard_al_dia.py"

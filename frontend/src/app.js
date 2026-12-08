@@ -42,6 +42,7 @@
    window.GarminApp={api,comprobada,campo,leida,capacidades:d.capabilities||{}};
    // En este orden: la página, lo que cambia al estar conectada y el comportamiento móvil
    for(const f of ['pagina.js','notas.js','comidas.js','dashboard.js','mobile.js'])await cargar(f);
+   document.body.dataset.lista='1';  // señal para la regresión: ya está todo cargado
   }catch(e){fallo(e.message)}
  }
  arrancar();

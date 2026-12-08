@@ -11,7 +11,7 @@
 - **Commit base**: c4d4d9c
 - **Aprobaciones**: el propietario aprobó la spec y el plan revisado el 2026-12-08; autorizó continuar desde T003 y preparar esta transferencia. La comparación de actividades requiere conexión; en snapshot se muestra «Requiere conexión».
 - **Comprobaciones**: ver `evidencias/validacion-final.md` y `evidencias/rendimiento-final.md`.
-- **Bloqueos**: decisiones del propietario sobre SC-007 y T060; la prueba de referencia del backend depende de la fecha y falla desde el 09/12. No sincronizar ni escribir en Garmin; no abrir datos reales, `.env`, `.garmin_tokens`, `data/`, dashboard ni snapshots generados.
+- **Bloqueos**: decisión del propietario sobre T060 (SC-007 aceptado como excepción el 2026-12-09); la prueba de referencia del backend depende de la fecha y falla desde el 09/12. No sincronizar ni escribir en Garmin; no abrir datos reales, `.env`, `.garmin_tokens`, `data/`, dashboard ni snapshots generados.
 - **Fecha**: 2026-12-09
 
 ## Decisiones y límites vigentes

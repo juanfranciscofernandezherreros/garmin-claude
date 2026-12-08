@@ -1,6 +1,6 @@
 # Rendimiento con la web nueva (spec 0093, SC-007)
 
-**Fecha**: 2026-12-09 · **Resultado**: **SC-007 no se cumple.**
+**Fecha**: 2026-12-09 · **Resultado**: **SC-007 no se cumple.** El propietario lo acepta así (2026-12-09, registro de la spec).
 
 ## Cómo se ha medido
 
@@ -40,4 +40,4 @@ Las diferencias son mucho mayores que el ruido anotado en `rendimiento-inicial.m
 
 ## Qué queda
 
-Decisión del propietario antes de «pásalo»: aceptar estas cifras (excepción a SC-007) o pedir una tarea de optimización (reutilizar las gráficas entre pestañas, dibujarlas por turnos, separar ECharts de la carga inicial y revisar el filtrado). No se ha medido en un móvil real ni sin frenar la CPU.
+El propietario ha aceptado estas cifras. Si más adelante se quiere optimizar, por dónde empezar (reutilizar las gráficas entre pestañas, dibujarlas por turnos, separar ECharts de la carga inicial y revisar el filtrado). No se ha medido en un móvil real ni sin frenar la CPU.

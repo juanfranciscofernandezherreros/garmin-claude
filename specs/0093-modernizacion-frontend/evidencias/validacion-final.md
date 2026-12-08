@@ -21,7 +21,7 @@ La generación no llamó a `main()` del generador: no leyó la base ni `.env`, n
 ## Falla
 
 - **`backend`** (1 de 215): `backend/tests/golden/test_referencia.py`, `test_salida_igual_a_la_referencia`. El 08/12 pasaban las 215; el 09/12 falla porque el resumen del entrenador usa la fecha del día y la referencia guardada es la del 08/12. Ni la prueba ni los cálculos han cambiado en esta rama. **Hará fallar la CI de la PR** (y la de `main`) hasta que se fije la fecha en la referencia, en un cambio aparte.
-- **SC-007 (rendimiento)**: no se cumple; ver `rendimiento-final.md`.
+- **SC-007 (rendimiento)**: no se cumple; ver `rendimiento-final.md`. Excepción aprobada por el propietario el 2026-12-09.
 
 ## No ejecutado
 
@@ -33,7 +33,6 @@ La generación no llamó a `main()` del generador: no leyó la base ni `.env`, n
 ## Pendiente de la spec
 
 - Retirar la web anterior (T060): necesita la aprobación del propietario.
-- Decidir sobre SC-007.
 - T039 y T040: la web no tenía edición de peso ni de plan; no hay nada que migrar.
 - La paridad de tarjetas de Android sigue leyendo los ficheros de la web anterior; habrá que cambiarla antes de retirarla.
 - El resto de tareas sin marcar de `tasks.md`: tienen parte hecha o ninguna, pero no la evidencia que pide cada una.

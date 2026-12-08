@@ -264,3 +264,4 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 - 2026-12-08 — desviación aprobada por el propietario: TypeScript 5.9 en lugar de 7.x, porque `openapi-typescript` 7 (`^5.x`) y `typescript-eslint` 8 (`<6.1.0`) aún no admiten la 7. Strict no se relaja.
 - 2026-12-08 — el propietario aprueba ampliar los esquemas de FastAPI para describir los datos que OpenAPI dejaba como objetos sin forma (dashboard, vistas, plan y comparación), sin cambiar las respuestas (FR-004).
 - 2026-12-08 — el propietario pide completar las tareas restantes, con las pruebas largas al final.
+- 2026-12-09 — excepción aprobada por el propietario a SC-007: acepta el rendimiento medido de la web nueva, peor que la referencia en más del 10 % (cifras en `evidencias/rendimiento-final.md`). El criterio no cambia y se da por no cumplido; no autoriza push, PR ni merge.

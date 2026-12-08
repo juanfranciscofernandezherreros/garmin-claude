@@ -17,7 +17,7 @@ Formato de cada entrada:
 - **Qué:** las diez pestañas en React y TypeScript; el generador, la APK de Cordova y el programa local montan la web nueva con `frontend/montaje.py`. La web anterior se conserva sin usarse. Controles de arquitectura, CI de la web y documentación.
 - **Por qué:** modernizar la interfaz sin cambiar la API, la base ni las apps nativas.
 - **Ficheros:** `frontend/`, `backend/app/cli/`, `backend/app/services/dashboard_service.py`, `backend/app/schemas/`, `comprobar.py`, `comprobar_navegador.js`, `.github/workflows/ci.yml`, `docs/`, `specs/0093-modernizacion-frontend/`.
-- **Verificación:** con datos inventados; resultados y omisiones en `specs/0093-modernizacion-frontend/evidencias/validacion-final.md`. **El criterio de rendimiento (SC-007) no se cumple.** Sin probar con la base ni los datos reales.
+- **Verificación:** con datos inventados; resultados y omisiones en `specs/0093-modernizacion-frontend/evidencias/validacion-final.md`. **El criterio de rendimiento (SC-007) no se cumple**; el propietario lo acepta así. Sin probar con la base ni los datos reales.
 - **Antes de usarlo:** hace falta Node para abrir o generar el dashboard.
 - **Commit:** rama `refactor/0093-modernizacion-frontend`.
 

@@ -1,0 +1,2608 @@
+{
+ "salida": {
+  "umbral": [
+   {
+    "nombre": "completo",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "lt": [
+      {
+       "fecha": "2026-03-10",
+       "velocidad": 3,
+       "fc": 160,
+       "potencia": 250
+      },
+      {
+       "fecha": "2026-06-02",
+       "velocidad": 3.2,
+       "fc": 165,
+       "potencia": 265
+      },
+      {
+       "fecha": "2026-09-15",
+       "velocidad": 3.3,
+       "fc": null,
+       "potencia": 275
+      },
+      {
+       "fecha": "2026-11-20",
+       "velocidad": 3.5,
+       "fc": 168,
+       "potencia": 290
+      }
+     ],
+     "weight": {
+      "profile": 72.5,
+      "series": [
+       {
+        "fecha": "2026-11-01",
+        "kg": 73.9
+       },
+       {
+        "fecha": "2026-12-01",
+        "kg": 73.1
+       }
+      ]
+     }
+    },
+    "salida": {
+     "fecha": "2026-11-20",
+     "mediciones": 4,
+     "peso": 73.1,
+     "kpis": [
+      {
+       "nombre": "Ritmo",
+       "clave": "velocidad",
+       "color": "#f97316",
+       "i": 1,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": 290
+       },
+       "anterior": {
+        "v": -17,
+        "fecha": "2026-09-15"
+       },
+       "inicio": {
+        "v": -48,
+        "fecha": "2026-03-10"
+       },
+       "mejor": "menos",
+       "serie": [
+        {
+         "fecha": "2026-03-10",
+         "y": 5.555555555555555
+        },
+        {
+         "fecha": "2026-06-02",
+         "y": 5.208333333333333
+        },
+        {
+         "fecha": "2026-09-15",
+         "y": 5.050505050505051
+        },
+        {
+         "fecha": "2026-11-20",
+         "y": 4.761904761904762
+        }
+       ]
+      },
+      {
+       "nombre": "FC",
+       "clave": "fc",
+       "color": "#ef4444",
+       "i": 2,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": 290
+       },
+       "anterior": {
+        "v": 3,
+        "fecha": "2026-06-02"
+       },
+       "inicio": {
+        "v": 8,
+        "fecha": "2026-03-10"
+       },
+       "mejor": null,
+       "serie": [
+        {
+         "fecha": "2026-03-10",
+         "y": 160
+        },
+        {
+         "fecha": "2026-06-02",
+         "y": 165
+        },
+        {
+         "fecha": "2026-11-20",
+         "y": 168
+        }
+       ]
+      },
+      {
+       "nombre": "Potencia",
+       "clave": "potencia",
+       "color": "#8b5cf6",
+       "i": 3,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": 290
+       },
+       "anterior": {
+        "v": 15,
+        "fecha": "2026-09-15"
+       },
+       "inicio": {
+        "v": 40,
+        "fecha": "2026-03-10"
+       },
+       "mejor": "mas",
+       "serie": [
+        {
+         "fecha": "2026-03-10",
+         "y": 250
+        },
+        {
+         "fecha": "2026-06-02",
+         "y": 265
+        },
+        {
+         "fecha": "2026-09-15",
+         "y": 275
+        },
+        {
+         "fecha": "2026-11-20",
+         "y": 290
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "una medicion",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "lt": [
+      {
+       "fecha": "2026-11-20",
+       "velocidad": 3.5,
+       "fc": 168,
+       "potencia": null
+      }
+     ],
+     "weight": {
+      "profile": 72.5,
+      "series": [
+       {
+        "fecha": "2026-11-01",
+        "kg": 73.9
+       },
+       {
+        "fecha": "2026-12-01",
+        "kg": 73.1
+       }
+      ]
+     }
+    },
+    "salida": {
+     "fecha": "2026-11-20",
+     "mediciones": 1,
+     "peso": 73.1,
+     "kpis": [
+      {
+       "nombre": "Ritmo",
+       "clave": "velocidad",
+       "color": "#f97316",
+       "i": 1,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": null
+       },
+       "anterior": null,
+       "inicio": null,
+       "mejor": "menos",
+       "serie": [
+        {
+         "fecha": "2026-11-20",
+         "y": 4.761904761904762
+        }
+       ]
+      },
+      {
+       "nombre": "FC",
+       "clave": "fc",
+       "color": "#ef4444",
+       "i": 2,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": null
+       },
+       "anterior": null,
+       "inicio": null,
+       "mejor": null,
+       "serie": [
+        {
+         "fecha": "2026-11-20",
+         "y": 168
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "sin mediciones",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "lt": [],
+     "weight": {
+      "profile": 72.5,
+      "series": [
+       {
+        "fecha": "2026-11-01",
+        "kg": 73.9
+       },
+       {
+        "fecha": "2026-12-01",
+        "kg": 73.1
+       }
+      ]
+     }
+    },
+    "salida": null
+   },
+   {
+    "nombre": "sin lt",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "weight": {
+      "profile": 72.5,
+      "series": [
+       {
+        "fecha": "2026-11-01",
+        "kg": 73.9
+       },
+       {
+        "fecha": "2026-12-01",
+        "kg": 73.1
+       }
+      ]
+     }
+    },
+    "salida": null
+   },
+   {
+    "nombre": "peso nulo usa perfil",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "lt": [
+      {
+       "fecha": "2026-03-10",
+       "velocidad": 3,
+       "fc": 160,
+       "potencia": 250
+      },
+      {
+       "fecha": "2026-06-02",
+       "velocidad": 3.2,
+       "fc": 165,
+       "potencia": 265
+      },
+      {
+       "fecha": "2026-09-15",
+       "velocidad": 3.3,
+       "fc": null,
+       "potencia": 275
+      },
+      {
+       "fecha": "2026-11-20",
+       "velocidad": 3.5,
+       "fc": 168,
+       "potencia": 290
+      }
+     ],
+     "weight": {
+      "profile": 70,
+      "series": [
+       {
+        "fecha": "2026-12-01",
+        "kg": null
+       }
+      ]
+     }
+    },
+    "salida": {
+     "fecha": "2026-11-20",
+     "mediciones": 4,
+     "peso": 70,
+     "kpis": [
+      {
+       "nombre": "Ritmo",
+       "clave": "velocidad",
+       "color": "#f97316",
+       "i": 1,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": 290
+       },
+       "anterior": {
+        "v": -17,
+        "fecha": "2026-09-15"
+       },
+       "inicio": {
+        "v": -48,
+        "fecha": "2026-03-10"
+       },
+       "mejor": "menos",
+       "serie": [
+        {
+         "fecha": "2026-03-10",
+         "y": 5.555555555555555
+        },
+        {
+         "fecha": "2026-06-02",
+         "y": 5.208333333333333
+        },
+        {
+         "fecha": "2026-09-15",
+         "y": 5.050505050505051
+        },
+        {
+         "fecha": "2026-11-20",
+         "y": 4.761904761904762
+        }
+       ]
+      },
+      {
+       "nombre": "FC",
+       "clave": "fc",
+       "color": "#ef4444",
+       "i": 2,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": 290
+       },
+       "anterior": {
+        "v": 3,
+        "fecha": "2026-06-02"
+       },
+       "inicio": {
+        "v": 8,
+        "fecha": "2026-03-10"
+       },
+       "mejor": null,
+       "serie": [
+        {
+         "fecha": "2026-03-10",
+         "y": 160
+        },
+        {
+         "fecha": "2026-06-02",
+         "y": 165
+        },
+        {
+         "fecha": "2026-11-20",
+         "y": 168
+        }
+       ]
+      },
+      {
+       "nombre": "Potencia",
+       "clave": "potencia",
+       "color": "#8b5cf6",
+       "i": 3,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": 290
+       },
+       "anterior": {
+        "v": 15,
+        "fecha": "2026-09-15"
+       },
+       "inicio": {
+        "v": 40,
+        "fecha": "2026-03-10"
+       },
+       "mejor": "mas",
+       "serie": [
+        {
+         "fecha": "2026-03-10",
+         "y": 250
+        },
+        {
+         "fecha": "2026-06-02",
+         "y": 265
+        },
+        {
+         "fecha": "2026-09-15",
+         "y": 275
+        },
+        {
+         "fecha": "2026-11-20",
+         "y": 290
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "peso cero usa perfil",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "lt": [
+      {
+       "fecha": "2026-03-10",
+       "velocidad": 3,
+       "fc": 160,
+       "potencia": 250
+      },
+      {
+       "fecha": "2026-06-02",
+       "velocidad": 3.2,
+       "fc": 165,
+       "potencia": 265
+      },
+      {
+       "fecha": "2026-09-15",
+       "velocidad": 3.3,
+       "fc": null,
+       "potencia": 275
+      },
+      {
+       "fecha": "2026-11-20",
+       "velocidad": 3.5,
+       "fc": 168,
+       "potencia": 290
+      }
+     ],
+     "weight": {
+      "profile": 69.9,
+      "series": [
+       {
+        "fecha": "2026-12-01",
+        "kg": 0
+       }
+      ]
+     }
+    },
+    "salida": {
+     "fecha": "2026-11-20",
+     "mediciones": 4,
+     "peso": 69.9,
+     "kpis": [
+      {
+       "nombre": "Ritmo",
+       "clave": "velocidad",
+       "color": "#f97316",
+       "i": 1,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": 290
+       },
+       "anterior": {
+        "v": -17,
+        "fecha": "2026-09-15"
+       },
+       "inicio": {
+        "v": -48,
+        "fecha": "2026-03-10"
+       },
+       "mejor": "menos",
+       "serie": [
+        {
+         "fecha": "2026-03-10",
+         "y": 5.555555555555555
+        },
+        {
+         "fecha": "2026-06-02",
+         "y": 5.208333333333333
+        },
+        {
+         "fecha": "2026-09-15",
+         "y": 5.050505050505051
+        },
+        {
+         "fecha": "2026-11-20",
+         "y": 4.761904761904762
+        }
+       ]
+      },
+      {
+       "nombre": "FC",
+       "clave": "fc",
+       "color": "#ef4444",
+       "i": 2,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": 290
+       },
+       "anterior": {
+        "v": 3,
+        "fecha": "2026-06-02"
+       },
+       "inicio": {
+        "v": 8,
+        "fecha": "2026-03-10"
+       },
+       "mejor": null,
+       "serie": [
+        {
+         "fecha": "2026-03-10",
+         "y": 160
+        },
+        {
+         "fecha": "2026-06-02",
+         "y": 165
+        },
+        {
+         "fecha": "2026-11-20",
+         "y": 168
+        }
+       ]
+      },
+      {
+       "nombre": "Potencia",
+       "clave": "potencia",
+       "color": "#8b5cf6",
+       "i": 3,
+       "ultimo": {
+        "fecha": "2026-11-20",
+        "velocidad": 3.5,
+        "fc": 168,
+        "potencia": 290
+       },
+       "anterior": {
+        "v": 15,
+        "fecha": "2026-09-15"
+       },
+       "inicio": {
+        "v": 40,
+        "fecha": "2026-03-10"
+       },
+       "mejor": "mas",
+       "serie": [
+        {
+         "fecha": "2026-03-10",
+         "y": 250
+        },
+        {
+         "fecha": "2026-06-02",
+         "y": 265
+        },
+        {
+         "fecha": "2026-09-15",
+         "y": 275
+        },
+        {
+         "fecha": "2026-11-20",
+         "y": 290
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "solo fc",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "lt": [
+      {
+       "fecha": "2026-10-01",
+       "velocidad": null,
+       "fc": 150,
+       "potencia": null
+      },
+      {
+       "fecha": "2026-11-01",
+       "velocidad": null,
+       "fc": 155,
+       "potencia": null
+      }
+     ],
+     "weight": {
+      "profile": 72.5,
+      "series": [
+       {
+        "fecha": "2026-11-01",
+        "kg": 73.9
+       },
+       {
+        "fecha": "2026-12-01",
+        "kg": 73.1
+       }
+      ]
+     }
+    },
+    "salida": {
+     "fecha": "2026-11-01",
+     "mediciones": 2,
+     "peso": 73.1,
+     "kpis": [
+      {
+       "nombre": "FC",
+       "clave": "fc",
+       "color": "#ef4444",
+       "i": 2,
+       "ultimo": {
+        "fecha": "2026-11-01",
+        "velocidad": null,
+        "fc": 155,
+        "potencia": null
+       },
+       "anterior": {
+        "v": 5,
+        "fecha": "2026-10-01"
+       },
+       "inicio": {
+        "v": 5,
+        "fecha": "2026-10-01"
+       },
+       "mejor": null,
+       "serie": [
+        {
+         "fecha": "2026-10-01",
+         "y": 150
+        },
+        {
+         "fecha": "2026-11-01",
+         "y": 155
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "estado": [
+   {
+    "nombre": "completo",
+    "PL": {
+     "estado": {
+      "fecha": "2026-12-07",
+      "codigo": "PRODUCTIVE_3",
+      "carga_aguda": 312.4,
+      "carga_cronica": 250.9,
+      "ratio": 1.2456,
+      "ratio_estado": "OPTIMAL"
+     }
+    },
+    "salida": {
+     "fecha": "2026-12-07",
+     "titulo": "Productivo",
+     "filas": [
+      [
+       "312",
+       "Carga reciente (aguda)"
+      ],
+      [
+       "251",
+       "Carga habitual (crónica)"
+      ],
+      [
+       "1,2",
+       "Reciente / habitual · óptima"
+      ]
+     ]
+    }
+   },
+   {
+    "nombre": "sin ratio",
+    "PL": {
+     "estado": {
+      "fecha": "2026-12-07",
+      "codigo": "OVERREACHING",
+      "carga_aguda": null,
+      "carga_cronica": 200,
+      "ratio": null,
+      "ratio_estado": null
+     }
+    },
+    "salida": {
+     "fecha": "2026-12-07",
+     "titulo": "Sobrecarga",
+     "filas": [
+      [
+       "200",
+       "Carga habitual (crónica)"
+      ]
+     ]
+    }
+   },
+   {
+    "nombre": "codigos fuera de tabla",
+    "PL": {
+     "estado": {
+      "fecha": "2026-12-07",
+      "codigo": "NUEVO_CODIGO",
+      "carga_aguda": 0,
+      "carga_cronica": -2.5,
+      "ratio": 0.5,
+      "ratio_estado": "VERY_HIGH_2"
+     }
+    },
+    "salida": {
+     "fecha": "2026-12-07",
+     "titulo": "Sin traducción (NUEVO_CODIGO)",
+     "filas": [
+      [
+       "0",
+       "Carga reciente (aguda)"
+      ],
+      [
+       "-2",
+       "Carga habitual (crónica)"
+      ],
+      [
+       "0,5",
+       "Reciente / habitual · muy alta"
+      ]
+     ]
+    }
+   },
+   {
+    "nombre": "sin codigo",
+    "PL": {
+     "estado": {
+      "fecha": "2026-12-07",
+      "codigo": null,
+      "carga_aguda": 401.5,
+      "carga_cronica": 300.5,
+      "ratio": 2,
+      "ratio_estado": "RARO"
+     }
+    },
+    "salida": {
+     "fecha": "2026-12-07",
+     "titulo": "Sin estado",
+     "filas": [
+      [
+       "402",
+       "Carga reciente (aguda)"
+      ],
+      [
+       "301",
+       "Carga habitual (crónica)"
+      ],
+      [
+       "2,0",
+       "Reciente / habitual · Sin traducción (RARO)"
+      ]
+     ]
+    }
+   },
+   {
+    "nombre": "sin estado",
+    "PL": {},
+    "salida": null
+   }
+  ],
+  "equilibrio": [
+   {
+    "nombre": "completo",
+    "PL": {
+     "equilibrio": {
+      "fecha": "2026-12-07",
+      "codigo": "AEROBIC_LOW_SHORTAGE",
+      "filas": [
+       {
+        "clave": "baja",
+        "valor": 120.4,
+        "min": 150,
+        "max": 250
+       },
+       {
+        "clave": "alta",
+        "valor": 60,
+        "min": 40,
+        "max": 90
+       },
+       {
+        "clave": "anaerobica",
+        "valor": 10,
+        "min": 0,
+        "max": 30
+       },
+       {
+        "clave": "otra",
+        "valor": 5,
+        "min": null,
+        "max": null
+       },
+       {
+        "clave": "vacia",
+        "valor": null,
+        "min": 10,
+        "max": 20
+       }
+      ]
+     }
+    },
+    "salida": {
+     "fecha": "2026-12-07",
+     "titulo": "Falta carga aeróbica baja",
+     "filas": [
+      {
+       "nombre": "Aeróbica baja",
+       "valor": 120,
+       "min": 150,
+       "max": 250,
+       "pct": 45.9,
+       "desde": 57.1,
+       "ancho": 38.1,
+       "situacion": "por debajo",
+       "estado": "warn"
+      },
+      {
+       "nombre": "Aeróbica alta",
+       "valor": 60,
+       "min": 40,
+       "max": 90,
+       "pct": 22.9,
+       "desde": 15.2,
+       "ancho": 19.1,
+       "situacion": "dentro",
+       "estado": "ok"
+      },
+      {
+       "nombre": "Anaeróbica",
+       "valor": 10,
+       "min": 0,
+       "max": 30,
+       "pct": 3.8,
+       "desde": 0,
+       "ancho": 11.4,
+       "situacion": "dentro",
+       "estado": "ok"
+      },
+      {
+       "nombre": "otra",
+       "valor": 5,
+       "min": null,
+       "max": null,
+       "pct": 1.9,
+       "desde": 0,
+       "ancho": 0,
+       "situacion": null,
+       "estado": "neutral"
+      },
+      {
+       "nombre": "vacia",
+       "valor": null,
+       "min": 10,
+       "max": 20,
+       "pct": 0,
+       "desde": 3.8,
+       "ancho": 3.8,
+       "situacion": null,
+       "estado": "neutral"
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "cero y dentro",
+    "PL": {
+     "equilibrio": {
+      "fecha": "2026-12-07",
+      "codigo": "BALANCED",
+      "filas": [
+       {
+        "clave": "baja",
+        "valor": 200,
+        "min": 150,
+        "max": 250
+       },
+       {
+        "clave": "alta",
+        "valor": 0,
+        "min": 0,
+        "max": 0
+       }
+      ]
+     }
+    },
+    "salida": {
+     "fecha": "2026-12-07",
+     "titulo": "Carga equilibrada",
+     "filas": [
+      {
+       "nombre": "Aeróbica baja",
+       "valor": 200,
+       "min": 150,
+       "max": 250,
+       "pct": 76.2,
+       "desde": 57.1,
+       "ancho": 38.1,
+       "situacion": "dentro",
+       "estado": "ok"
+      },
+      {
+       "nombre": "Aeróbica alta",
+       "valor": 0,
+       "min": 0,
+       "max": 0,
+       "pct": 0,
+       "desde": 0,
+       "ancho": 0,
+       "situacion": "dentro",
+       "estado": "ok"
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "sin filas",
+    "PL": {
+     "equilibrio": {
+      "fecha": "2026-12-07",
+      "codigo": "FUERA_DE_CATALOGO_2",
+      "filas": []
+     }
+    },
+    "salida": {
+     "fecha": "2026-12-07",
+     "titulo": "Sin traducción (FUERA_DE_CATALOGO_2)",
+     "filas": []
+    }
+   },
+   {
+    "nombre": "sin equilibrio",
+    "PL": {},
+    "salida": null
+   }
+  ],
+  "zapatillas": [
+   {
+    "nombre": "completo",
+    "PL": {
+     "material": {
+      "fecha": "2026-12-01",
+      "zapatillas": [
+       {
+        "nombre": "Dynablast 6",
+        "km": 420.3,
+        "actividades": 55,
+        "limite_km": 600
+       },
+       {
+        "nombre": "Gastada",
+        "km": 700,
+        "actividades": null,
+        "limite_km": 600
+       },
+       {
+        "nombre": "Sin limite",
+        "km": 100,
+        "actividades": 3,
+        "limite_km": null
+       },
+       {
+        "nombre": "Ochenta",
+        "km": 480,
+        "actividades": 40,
+        "limite_km": 600
+       },
+       {
+        "nombre": "Justo",
+        "km": 600,
+        "actividades": 70,
+        "limite_km": 600
+       },
+       {
+        "nombre": "Limite cero",
+        "km": 12,
+        "actividades": 1,
+        "limite_km": 0
+       }
+      ]
+     }
+    },
+    "salida": {
+     "fecha": "2026-12-01",
+     "pares": [
+      {
+       "nombre": "Dynablast 6",
+       "km": 420.3,
+       "actividades": 55,
+       "limite_km": 600,
+       "pct": 70,
+       "estado": "ok",
+       "aviso": null
+      },
+      {
+       "nombre": "Gastada",
+       "km": 700,
+       "actividades": null,
+       "limite_km": 600,
+       "pct": 100,
+       "estado": "bad",
+       "aviso": "Han llegado al límite: toca cambiarlas"
+      },
+      {
+       "nombre": "Sin limite",
+       "km": 100,
+       "actividades": 3,
+       "limite_km": null,
+       "pct": null,
+       "estado": "neutral",
+       "aviso": null
+      },
+      {
+       "nombre": "Ochenta",
+       "km": 480,
+       "actividades": 40,
+       "limite_km": 600,
+       "pct": 80,
+       "estado": "warn",
+       "aviso": "Cerca del límite: ve pensando en cambiarlas"
+      },
+      {
+       "nombre": "Justo",
+       "km": 600,
+       "actividades": 70,
+       "limite_km": 600,
+       "pct": 100,
+       "estado": "bad",
+       "aviso": "Han llegado al límite: toca cambiarlas"
+      },
+      {
+       "nombre": "Limite cero",
+       "km": 12,
+       "actividades": 1,
+       "limite_km": 0,
+       "pct": null,
+       "estado": "neutral",
+       "aviso": null
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "lista vacia",
+    "PL": {
+     "material": {
+      "fecha": "2026-12-01",
+      "zapatillas": []
+     }
+    },
+    "salida": null
+   },
+   {
+    "nombre": "sin material",
+    "PL": {},
+    "salida": null
+   }
+  ],
+  "vo2": [
+   {
+    "nombre": "completo",
+    "PL": {
+     "vo2": [
+      {
+       "fecha": "2026-03-01",
+       "valor": 48
+      },
+      {
+       "fecha": "2026-06-01",
+       "valor": 49.5
+      },
+      {
+       "fecha": "2026-09-03",
+       "valor": 50
+      },
+      {
+       "fecha": "2026-12-01",
+       "valor": 50.2
+      }
+     ]
+    },
+    "salida": {
+     "valor": 50.2,
+     "fecha": "2026-12-01",
+     "tresMeses": {
+      "d": 0.2,
+      "fecha": "2026-09-03"
+     },
+     "unAnyo": {
+      "d": 2.2,
+      "fecha": "2026-03-01"
+     },
+     "serie": [
+      {
+       "fecha": "2026-03-01",
+       "valor": 48
+      },
+      {
+       "fecha": "2026-06-01",
+       "valor": 49.5
+      },
+      {
+       "fecha": "2026-09-03",
+       "valor": 50
+      },
+      {
+       "fecha": "2026-12-01",
+       "valor": 50.2
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "limite de 90 dias y redondeo medio",
+    "PL": {
+     "vo2": [
+      {
+       "fecha": "2026-03-01",
+       "valor": 48
+      },
+      {
+       "fecha": "2026-09-09",
+       "valor": 49
+      },
+      {
+       "fecha": "2026-09-10",
+       "valor": 49.9
+      },
+      {
+       "fecha": "2026-12-01",
+       "valor": 50.25
+      }
+     ]
+    },
+    "salida": {
+     "valor": 50.25,
+     "fecha": "2026-12-01",
+     "tresMeses": {
+      "d": 1.3,
+      "fecha": "2026-09-09"
+     },
+     "unAnyo": {
+      "d": 2.3,
+      "fecha": "2026-03-01"
+     },
+     "serie": [
+      {
+       "fecha": "2026-03-01",
+       "valor": 48
+      },
+      {
+       "fecha": "2026-09-09",
+       "valor": 49
+      },
+      {
+       "fecha": "2026-09-10",
+       "valor": 49.9
+      },
+      {
+       "fecha": "2026-12-01",
+       "valor": 50.25
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "sin registros anteriores a 90 dias",
+    "PL": {
+     "vo2": [
+      {
+       "fecha": "2026-11-01",
+       "valor": 49
+      },
+      {
+       "fecha": "2026-12-01",
+       "valor": 50.2
+      }
+     ]
+    },
+    "salida": {
+     "valor": 50.2,
+     "fecha": "2026-12-01",
+     "tresMeses": {
+      "d": 1.2,
+      "fecha": "2026-11-01"
+     },
+     "unAnyo": {
+      "d": 1.2,
+      "fecha": "2026-11-01"
+     },
+     "serie": [
+      {
+       "fecha": "2026-11-01",
+       "valor": 49
+      },
+      {
+       "fecha": "2026-12-01",
+       "valor": 50.2
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "una medicion",
+    "PL": {
+     "vo2": [
+      {
+       "fecha": "2026-12-01",
+       "valor": 50.2
+      }
+     ]
+    },
+    "salida": {
+     "valor": 50.2,
+     "fecha": "2026-12-01",
+     "tresMeses": {
+      "d": 0,
+      "fecha": "2026-12-01"
+     },
+     "unAnyo": {
+      "d": 0,
+      "fecha": "2026-12-01"
+     },
+     "serie": [
+      {
+       "fecha": "2026-12-01",
+       "valor": 50.2
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "sin vo2",
+    "PL": {
+     "vo2": []
+    },
+    "salida": null
+   }
+  ],
+  "pred": [
+   {
+    "nombre": "completo con nulo",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "pred": [
+      {
+       "fecha": "2026-03-01",
+       "t5k": 1500,
+       "t10k": 3200,
+       "media": 6900,
+       "maraton": 14800
+      },
+      {
+       "fecha": "2026-09-09",
+       "t5k": 1420,
+       "t10k": 3050,
+       "media": 6600,
+       "maraton": 14000
+      },
+      {
+       "fecha": "2026-12-01",
+       "t5k": 1380,
+       "t10k": null,
+       "media": 6500,
+       "maraton": 13900
+      }
+     ]
+    },
+    "salida": {
+     "fecha": "2026-12-01",
+     "nota": "Actualizada el 1 dic 26. Objetivo del plan para la media: 5:15 /km, que se revisa el 13 de marzo. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.",
+     "filas": [
+      {
+       "nombre": "5K",
+       "clave": "t5k",
+       "metros": 5000,
+       "t": 1380,
+       "tresMeses": -40,
+       "unAnyo": -120
+      },
+      {
+       "nombre": "10K",
+       "clave": "t10k",
+       "metros": 10000,
+       "t": null,
+       "tresMeses": -3050,
+       "unAnyo": -3200
+      },
+      {
+       "nombre": "Media",
+       "clave": "media",
+       "metros": 21097.5,
+       "t": 6500,
+       "tresMeses": -100,
+       "unAnyo": -400
+      },
+      {
+       "nombre": "Maratón",
+       "clave": "maraton",
+       "metros": 42195,
+       "t": 13900,
+       "tresMeses": -100,
+       "unAnyo": -900
+      }
+     ],
+     "serie": [
+      {
+       "fecha": "2026-03-01",
+       "media": 6900
+      },
+      {
+       "fecha": "2026-09-09",
+       "media": 6600
+      },
+      {
+       "fecha": "2026-12-01",
+       "media": 6500
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "una prediccion",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "pred": [
+      {
+       "fecha": "2026-12-01",
+       "t5k": 1380,
+       "t10k": 2850,
+       "media": 6500,
+       "maraton": 13900
+      }
+     ]
+    },
+    "salida": {
+     "fecha": "2026-12-01",
+     "nota": "Actualizada el 1 dic 26. Objetivo del plan para la media: 5:15 /km, que se revisa el 13 de marzo. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.",
+     "filas": [
+      {
+       "nombre": "5K",
+       "clave": "t5k",
+       "metros": 5000,
+       "t": 1380,
+       "tresMeses": null,
+       "unAnyo": null
+      },
+      {
+       "nombre": "10K",
+       "clave": "t10k",
+       "metros": 10000,
+       "t": 2850,
+       "tresMeses": null,
+       "unAnyo": null
+      },
+      {
+       "nombre": "Media",
+       "clave": "media",
+       "metros": 21097.5,
+       "t": 6500,
+       "tresMeses": null,
+       "unAnyo": null
+      },
+      {
+       "nombre": "Maratón",
+       "clave": "maraton",
+       "metros": 42195,
+       "t": 13900,
+       "tresMeses": null,
+       "unAnyo": null
+      }
+     ],
+     "serie": [
+      {
+       "fecha": "2026-12-01",
+       "media": 6500
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "cero no cuenta como tiempo",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "pred": [
+      {
+       "fecha": "2026-09-01",
+       "t5k": 1420,
+       "t10k": 3100,
+       "media": 6600,
+       "maraton": 14000
+      },
+      {
+       "fecha": "2026-12-01",
+       "t5k": 1380,
+       "t10k": 0,
+       "media": 6500,
+       "maraton": 13900
+      }
+     ]
+    },
+    "salida": {
+     "fecha": "2026-12-01",
+     "nota": "Actualizada el 1 dic 26. Objetivo del plan para la media: 5:15 /km, que se revisa el 13 de marzo. Garmin tiende a ser optimista: tómalo como techo, no como ritmo de carrera.",
+     "filas": [
+      {
+       "nombre": "5K",
+       "clave": "t5k",
+       "metros": 5000,
+       "t": 1380,
+       "tresMeses": -40,
+       "unAnyo": -40
+      },
+      {
+       "nombre": "10K",
+       "clave": "t10k",
+       "metros": 10000,
+       "t": null,
+       "tresMeses": -3100,
+       "unAnyo": -3100
+      },
+      {
+       "nombre": "Media",
+       "clave": "media",
+       "metros": 21097.5,
+       "t": 6500,
+       "tresMeses": -100,
+       "unAnyo": -100
+      },
+      {
+       "nombre": "Maratón",
+       "clave": "maraton",
+       "metros": 42195,
+       "t": 13900,
+       "tresMeses": -100,
+       "unAnyo": -100
+      }
+     ],
+     "serie": [
+      {
+       "fecha": "2026-09-01",
+       "media": 6600
+      },
+      {
+       "fecha": "2026-12-01",
+       "media": 6500
+      }
+     ]
+    }
+   },
+   {
+    "nombre": "sin predicciones",
+    "PL": {
+     "textos": {
+      "objetivo": {
+       "media": "5:15 /km",
+       "revision": "el 13 de marzo"
+      }
+     },
+     "pred": []
+    },
+    "salida": null
+   }
+  ],
+  "carreras": [
+   {
+    "nombre": "completo",
+    "D": [
+     {
+      "activityName": "Media en Madrid",
+      "type": "running",
+      "startTimeLocal": "2026-11-22T09:00:00",
+      "distance": 21120,
+      "duration": 6600,
+      "averageSpeed": 3.2,
+      "averageHR": 165,
+      "elevationGain": 80,
+      "calories": 1500,
+      "vO2MaxValue": 52,
+      "fs": [
+       285,
+       470,
+       1450,
+       3000
+      ]
+     },
+     {
+      "activityName": "Rodaje",
+      "type": "running",
+      "startTimeLocal": "2026-11-20T08:00:00",
+      "distance": 8000,
+      "duration": 2640,
+      "averageSpeed": 3.03,
+      "averageHR": 142,
+      "elevationGain": null,
+      "calories": 520,
+      "vO2MaxValue": null,
+      "fs": []
+     },
+     {
+      "activityName": "Tirada 10",
+      "type": "running",
+      "startTimeLocal": "2026-11-15T08:30:00",
+      "distance": 10100,
+      "duration": 3100,
+      "averageSpeed": 3.26,
+      "averageHR": null,
+      "elevationGain": 30,
+      "calories": 700,
+      "vO2MaxValue": 51,
+      "fs": [
+       null,
+       null,
+       1480
+      ]
+     },
+     {
+      "activityName": "Cinta 5K",
+      "type": "treadmill_running",
+      "startTimeLocal": "2026-11-10T19:00:00",
+      "distance": 5000,
+      "duration": 1500,
+      "averageSpeed": 0,
+      "averageHR": 150,
+      "elevationGain": 0,
+      "calories": 350,
+      "vO2MaxValue": 50,
+      "fs": [
+       null,
+       null,
+       1490
+      ]
+     },
+     {
+      "activityName": "Ciclo",
+      "type": "cycling",
+      "startTimeLocal": "2026-11-08T10:00:00",
+      "distance": 40000,
+      "duration": 5000,
+      "averageSpeed": 8,
+      "averageHR": 128,
+      "elevationGain": 900,
+      "calories": 900,
+      "vO2MaxValue": 60,
+      "fs": []
+     },
+     {
+      "activityName": "Carrera corta",
+      "type": "running",
+      "startTimeLocal": "2026-11-01T07:30:00",
+      "distance": 800,
+      "duration": 240,
+      "averageSpeed": 3.33,
+      "averageHR": 150,
+      "elevationGain": 5,
+      "calories": 90,
+      "vO2MaxValue": 49,
+      "fs": [
+       200,
+       null,
+       null
+      ]
+     },
+     {
+      "activityName": "Parcial cero",
+      "type": "running",
+      "startTimeLocal": "2026-10-20T09:00:00",
+      "distance": 1000,
+      "duration": 320,
+      "averageSpeed": 3.1,
+      "averageHR": 0,
+      "elevationGain": 12,
+      "calories": 120,
+      "vO2MaxValue": null,
+      "fs": [
+       0,
+       null,
+       null
+      ]
+     },
+     {
+      "activityName": "Media empate",
+      "type": "running",
+      "startTimeLocal": "2026-10-05T09:00:00",
+      "distance": 21120,
+      "duration": 6800,
+      "averageSpeed": 3.1,
+      "averageHR": 170,
+      "elevationGain": 80,
+      "calories": 1520,
+      "vO2MaxValue": 52,
+      "fs": [
+       300,
+       490,
+       1500,
+       3100
+      ]
+     },
+     {
+      "activityName": "Maraton",
+      "type": "running",
+      "startTimeLocal": "2026-09-27T08:00:00",
+      "distance": 42300,
+      "duration": 14000,
+      "averageSpeed": 3.02,
+      "averageHR": 170,
+      "elevationGain": 210,
+      "calories": 3100,
+      "vO2MaxValue": 51,
+      "fs": []
+     }
+    ],
+    "series": {
+     "inicio": [
+      "2026-09-27T08:00:00",
+      "2026-10-05T09:00:00",
+      "2026-10-20T09:00:00",
+      "2026-11-01T07:30:00",
+      "2026-11-15T08:30:00",
+      "2026-11-20T08:00:00",
+      "2026-11-22T09:00:00"
+     ],
+     "ritmo": [
+      5.518763796909493,
+      5.376344086021505,
+      5.376344086021505,
+      5.005005005005005,
+      5.112474437627812,
+      5.500550055005501,
+      5.208333333333333
+     ],
+     "ritmoMedia": [
+      5.518763796909493,
+      5.4475539414654985,
+      5.423817322984167,
+      5.319114243489377,
+      5.277786282317064,
+      5.274143533936266,
+      5.2405413833986305
+     ],
+     "fc": [
+      170,
+      170,
+      0,
+      150,
+      null,
+      142,
+      165
+     ],
+     "ef": [
+      1.0658823529411765,
+      1.0941176470588236,
+      null,
+      1.332,
+      null,
+      1.280281690140845,
+      1.1636363636363636
+     ],
+     "efMedia": [
+      1.0658823529411765,
+      1.08,
+      1.08,
+      1.164,
+      1.164,
+      1.235466445733223,
+      1.2586393512590697
+     ]
+    }
+   },
+   {
+    "nombre": "sin carreras",
+    "D": [
+     {
+      "activityName": "Ciclo",
+      "type": "cycling",
+      "startTimeLocal": "2026-11-08T10:00:00",
+      "distance": 40000,
+      "duration": 5000,
+      "averageSpeed": 8,
+      "averageHR": 128,
+      "elevationGain": 900,
+      "calories": 900,
+      "vO2MaxValue": 60,
+      "fs": []
+     }
+    ],
+    "series": {
+     "inicio": [],
+     "ritmo": [],
+     "ritmoMedia": [],
+     "fc": [],
+     "ef": [],
+     "efMedia": []
+    }
+   },
+   {
+    "nombre": "vacio",
+    "D": [],
+    "series": {
+     "inicio": [],
+     "ritmo": [],
+     "ritmoMedia": [],
+     "fc": [],
+     "ef": [],
+     "efMedia": []
+    }
+   }
+  ],
+  "marcas": [
+   {
+    "nombre": "completo",
+    "D": [
+     {
+      "activityName": "Media en Madrid",
+      "type": "running",
+      "startTimeLocal": "2026-11-22T09:00:00",
+      "distance": 21120,
+      "duration": 6600,
+      "averageSpeed": 3.2,
+      "averageHR": 165,
+      "elevationGain": 80,
+      "calories": 1500,
+      "vO2MaxValue": 52,
+      "fs": [
+       285,
+       470,
+       1450,
+       3000
+      ]
+     },
+     {
+      "activityName": "Rodaje",
+      "type": "running",
+      "startTimeLocal": "2026-11-20T08:00:00",
+      "distance": 8000,
+      "duration": 2640,
+      "averageSpeed": 3.03,
+      "averageHR": 142,
+      "elevationGain": null,
+      "calories": 520,
+      "vO2MaxValue": null,
+      "fs": []
+     },
+     {
+      "activityName": "Tirada 10",
+      "type": "running",
+      "startTimeLocal": "2026-11-15T08:30:00",
+      "distance": 10100,
+      "duration": 3100,
+      "averageSpeed": 3.26,
+      "averageHR": null,
+      "elevationGain": 30,
+      "calories": 700,
+      "vO2MaxValue": 51,
+      "fs": [
+       null,
+       null,
+       1480
+      ]
+     },
+     {
+      "activityName": "Cinta 5K",
+      "type": "treadmill_running",
+      "startTimeLocal": "2026-11-10T19:00:00",
+      "distance": 5000,
+      "duration": 1500,
+      "averageSpeed": 0,
+      "averageHR": 150,
+      "elevationGain": 0,
+      "calories": 350,
+      "vO2MaxValue": 50,
+      "fs": [
+       null,
+       null,
+       1490
+      ]
+     },
+     {
+      "activityName": "Ciclo",
+      "type": "cycling",
+      "startTimeLocal": "2026-11-08T10:00:00",
+      "distance": 40000,
+      "duration": 5000,
+      "averageSpeed": 8,
+      "averageHR": 128,
+      "elevationGain": 900,
+      "calories": 900,
+      "vO2MaxValue": 60,
+      "fs": []
+     },
+     {
+      "activityName": "Carrera corta",
+      "type": "running",
+      "startTimeLocal": "2026-11-01T07:30:00",
+      "distance": 800,
+      "duration": 240,
+      "averageSpeed": 3.33,
+      "averageHR": 150,
+      "elevationGain": 5,
+      "calories": 90,
+      "vO2MaxValue": 49,
+      "fs": [
+       200,
+       null,
+       null
+      ]
+     },
+     {
+      "activityName": "Parcial cero",
+      "type": "running",
+      "startTimeLocal": "2026-10-20T09:00:00",
+      "distance": 1000,
+      "duration": 320,
+      "averageSpeed": 3.1,
+      "averageHR": 0,
+      "elevationGain": 12,
+      "calories": 120,
+      "vO2MaxValue": null,
+      "fs": [
+       0,
+       null,
+       null
+      ]
+     },
+     {
+      "activityName": "Media empate",
+      "type": "running",
+      "startTimeLocal": "2026-10-05T09:00:00",
+      "distance": 21120,
+      "duration": 6800,
+      "averageSpeed": 3.1,
+      "averageHR": 170,
+      "elevationGain": 80,
+      "calories": 1520,
+      "vO2MaxValue": 52,
+      "fs": [
+       300,
+       490,
+       1500,
+       3100
+      ]
+     },
+     {
+      "activityName": "Maraton",
+      "type": "running",
+      "startTimeLocal": "2026-09-27T08:00:00",
+      "distance": 42300,
+      "duration": 14000,
+      "averageSpeed": 3.02,
+      "averageHR": 170,
+      "elevationGain": 210,
+      "calories": 3100,
+      "vO2MaxValue": 51,
+      "fs": []
+     }
+    ],
+    "salida": {
+     "marcas": [
+      [
+       "1 km",
+       1000,
+       [
+        {
+         "t": 200,
+         "r": {
+          "activityName": "Carrera corta",
+          "type": "running",
+          "startTimeLocal": "2026-11-01T07:30:00",
+          "distance": 800,
+          "duration": 240,
+          "averageSpeed": 3.33,
+          "averageHR": 150,
+          "elevationGain": 5,
+          "calories": 90,
+          "vO2MaxValue": 49,
+          "fs": [
+           200,
+           null,
+           null
+          ]
+         },
+         "ap": false
+        },
+        {
+         "t": 285,
+         "r": {
+          "activityName": "Media en Madrid",
+          "type": "running",
+          "startTimeLocal": "2026-11-22T09:00:00",
+          "distance": 21120,
+          "duration": 6600,
+          "averageSpeed": 3.2,
+          "averageHR": 165,
+          "elevationGain": 80,
+          "calories": 1500,
+          "vO2MaxValue": 52,
+          "fs": [
+           285,
+           470,
+           1450,
+           3000
+          ]
+         },
+         "ap": false
+        },
+        {
+         "t": 300,
+         "r": {
+          "activityName": "Media empate",
+          "type": "running",
+          "startTimeLocal": "2026-10-05T09:00:00",
+          "distance": 21120,
+          "duration": 6800,
+          "averageSpeed": 3.1,
+          "averageHR": 170,
+          "elevationGain": 80,
+          "calories": 1520,
+          "vO2MaxValue": 52,
+          "fs": [
+           300,
+           490,
+           1500,
+           3100
+          ]
+         },
+         "ap": false
+        }
+       ]
+      ],
+      [
+       "1 milla",
+       1609,
+       [
+        {
+         "t": 470,
+         "r": {
+          "activityName": "Media en Madrid",
+          "type": "running",
+          "startTimeLocal": "2026-11-22T09:00:00",
+          "distance": 21120,
+          "duration": 6600,
+          "averageSpeed": 3.2,
+          "averageHR": 165,
+          "elevationGain": 80,
+          "calories": 1500,
+          "vO2MaxValue": 52,
+          "fs": [
+           285,
+           470,
+           1450,
+           3000
+          ]
+         },
+         "ap": false
+        },
+        {
+         "t": 490,
+         "r": {
+          "activityName": "Media empate",
+          "type": "running",
+          "startTimeLocal": "2026-10-05T09:00:00",
+          "distance": 21120,
+          "duration": 6800,
+          "averageSpeed": 3.1,
+          "averageHR": 170,
+          "elevationGain": 80,
+          "calories": 1520,
+          "vO2MaxValue": 52,
+          "fs": [
+           300,
+           490,
+           1500,
+           3100
+          ]
+         },
+         "ap": false
+        }
+       ]
+      ],
+      [
+       "5 km",
+       5000,
+       [
+        {
+         "t": 1450,
+         "r": {
+          "activityName": "Media en Madrid",
+          "type": "running",
+          "startTimeLocal": "2026-11-22T09:00:00",
+          "distance": 21120,
+          "duration": 6600,
+          "averageSpeed": 3.2,
+          "averageHR": 165,
+          "elevationGain": 80,
+          "calories": 1500,
+          "vO2MaxValue": 52,
+          "fs": [
+           285,
+           470,
+           1450,
+           3000
+          ]
+         },
+         "ap": false
+        },
+        {
+         "t": 1480,
+         "r": {
+          "activityName": "Tirada 10",
+          "type": "running",
+          "startTimeLocal": "2026-11-15T08:30:00",
+          "distance": 10100,
+          "duration": 3100,
+          "averageSpeed": 3.26,
+          "averageHR": null,
+          "elevationGain": 30,
+          "calories": 700,
+          "vO2MaxValue": 51,
+          "fs": [
+           null,
+           null,
+           1480
+          ]
+         },
+         "ap": false
+        },
+        {
+         "t": 1490,
+         "r": {
+          "activityName": "Cinta 5K",
+          "type": "treadmill_running",
+          "startTimeLocal": "2026-11-10T19:00:00",
+          "distance": 5000,
+          "duration": 1500,
+          "averageSpeed": 0,
+          "averageHR": 150,
+          "elevationGain": 0,
+          "calories": 350,
+          "vO2MaxValue": 50,
+          "fs": [
+           null,
+           null,
+           1490
+          ]
+         },
+         "ap": false
+        },
+        {
+         "t": 1500,
+         "r": {
+          "activityName": "Media empate",
+          "type": "running",
+          "startTimeLocal": "2026-10-05T09:00:00",
+          "distance": 21120,
+          "duration": 6800,
+          "averageSpeed": 3.1,
+          "averageHR": 170,
+          "elevationGain": 80,
+          "calories": 1520,
+          "vO2MaxValue": 52,
+          "fs": [
+           300,
+           490,
+           1500,
+           3100
+          ]
+         },
+         "ap": false
+        }
+       ]
+      ],
+      [
+       "10 km",
+       10000,
+       [
+        {
+         "t": 3069.3069306930693,
+         "r": {
+          "activityName": "Tirada 10",
+          "type": "running",
+          "startTimeLocal": "2026-11-15T08:30:00",
+          "distance": 10100,
+          "duration": 3100,
+          "averageSpeed": 3.26,
+          "averageHR": null,
+          "elevationGain": 30,
+          "calories": 700,
+          "vO2MaxValue": 51,
+          "fs": [
+           null,
+           null,
+           1480
+          ]
+         },
+         "ap": true
+        }
+       ]
+      ],
+      [
+       "Media maratón",
+       21097,
+       [
+        {
+         "t": 6592.8125,
+         "r": {
+          "activityName": "Media en Madrid",
+          "type": "running",
+          "startTimeLocal": "2026-11-22T09:00:00",
+          "distance": 21120,
+          "duration": 6600,
+          "averageSpeed": 3.2,
+          "averageHR": 165,
+          "elevationGain": 80,
+          "calories": 1500,
+          "vO2MaxValue": 52,
+          "fs": [
+           285,
+           470,
+           1450,
+           3000
+          ]
+         },
+         "ap": false
+        },
+        {
+         "t": 6792.594696969697,
+         "r": {
+          "activityName": "Media empate",
+          "type": "running",
+          "startTimeLocal": "2026-10-05T09:00:00",
+          "distance": 21120,
+          "duration": 6800,
+          "averageSpeed": 3.1,
+          "averageHR": 170,
+          "elevationGain": 80,
+          "calories": 1520,
+          "vO2MaxValue": 52,
+          "fs": [
+           300,
+           490,
+           1500,
+           3100
+          ]
+         },
+         "ap": false
+        }
+       ]
+      ],
+      [
+       "Maratón",
+       42195,
+       [
+        {
+         "t": 13965.248226950354,
+         "r": {
+          "activityName": "Maraton",
+          "type": "running",
+          "startTimeLocal": "2026-09-27T08:00:00",
+          "distance": 42300,
+          "duration": 14000,
+          "averageSpeed": 3.02,
+          "averageHR": 170,
+          "elevationGain": 210,
+          "calories": 3100,
+          "vO2MaxValue": 51,
+          "fs": []
+         },
+         "ap": true
+        }
+       ]
+      ]
+     ],
+     "longest": {
+      "activityName": "Maraton",
+      "type": "running",
+      "startTimeLocal": "2026-09-27T08:00:00",
+      "distance": 42300,
+      "duration": 14000,
+      "averageSpeed": 3.02,
+      "averageHR": 170,
+      "elevationGain": 210,
+      "calories": 3100,
+      "vO2MaxValue": 51,
+      "fs": []
+     },
+     "best": {
+      "activityName": "Tirada 10",
+      "type": "running",
+      "startTimeLocal": "2026-11-15T08:30:00",
+      "distance": 10100,
+      "duration": 3100,
+      "averageSpeed": 3.26,
+      "averageHR": null,
+      "elevationGain": 30,
+      "calories": 700,
+      "vO2MaxValue": 51,
+      "fs": [
+       null,
+       null,
+       1480
+      ]
+     },
+     "me": {
+      "activityName": "Ciclo",
+      "type": "cycling",
+      "startTimeLocal": "2026-11-08T10:00:00",
+      "distance": 40000,
+      "duration": 5000,
+      "averageSpeed": 8,
+      "averageHR": 128,
+      "elevationGain": 900,
+      "calories": 900,
+      "vO2MaxValue": 60,
+      "fs": []
+     },
+     "mc": {
+      "activityName": "Maraton",
+      "type": "running",
+      "startTimeLocal": "2026-09-27T08:00:00",
+      "distance": 42300,
+      "duration": 14000,
+      "averageSpeed": 3.02,
+      "averageHR": 170,
+      "elevationGain": 210,
+      "calories": 3100,
+      "vO2MaxValue": 51,
+      "fs": []
+     },
+     "mv": {
+      "activityName": "Ciclo",
+      "type": "cycling",
+      "startTimeLocal": "2026-11-08T10:00:00",
+      "distance": 40000,
+      "duration": 5000,
+      "averageSpeed": 8,
+      "averageHR": 128,
+      "elevationGain": 900,
+      "calories": 900,
+      "vO2MaxValue": 60,
+      "fs": []
+     }
+    }
+   },
+   {
+    "nombre": "sin carreras",
+    "D": [
+     {
+      "activityName": "Ciclo",
+      "type": "cycling",
+      "startTimeLocal": "2026-11-08T10:00:00",
+      "distance": 40000,
+      "duration": 5000,
+      "averageSpeed": 8,
+      "averageHR": 128,
+      "elevationGain": 900,
+      "calories": 900,
+      "vO2MaxValue": 60,
+      "fs": []
+     }
+    ],
+    "salida": {
+     "marcas": [],
+     "longest": null,
+     "best": null,
+     "me": {
+      "activityName": "Ciclo",
+      "type": "cycling",
+      "startTimeLocal": "2026-11-08T10:00:00",
+      "distance": 40000,
+      "duration": 5000,
+      "averageSpeed": 8,
+      "averageHR": 128,
+      "elevationGain": 900,
+      "calories": 900,
+      "vO2MaxValue": 60,
+      "fs": []
+     },
+     "mc": {
+      "activityName": "Ciclo",
+      "type": "cycling",
+      "startTimeLocal": "2026-11-08T10:00:00",
+      "distance": 40000,
+      "duration": 5000,
+      "averageSpeed": 8,
+      "averageHR": 128,
+      "elevationGain": 900,
+      "calories": 900,
+      "vO2MaxValue": 60,
+      "fs": []
+     },
+     "mv": {
+      "activityName": "Ciclo",
+      "type": "cycling",
+      "startTimeLocal": "2026-11-08T10:00:00",
+      "distance": 40000,
+      "duration": 5000,
+      "averageSpeed": 8,
+      "averageHR": 128,
+      "elevationGain": 900,
+      "calories": 900,
+      "vO2MaxValue": 60,
+      "fs": []
+     }
+    }
+   },
+   {
+    "nombre": "vacio",
+    "D": [],
+    "salida": {
+     "marcas": [],
+     "longest": null,
+     "best": null,
+     "me": null,
+     "mc": null,
+     "mv": null
+    }
+   }
+  ],
+  "nivelSueno": [
+   {
+    "s": null,
+    "salida": "neutral"
+   },
+   {
+    "s": 0,
+    "salida": "bad"
+   },
+   {
+    "s": 59,
+    "salida": "bad"
+   },
+   {
+    "s": 60,
+    "salida": "warn"
+   },
+   {
+    "s": 79,
+    "salida": "warn"
+   },
+   {
+    "s": 80,
+    "salida": "ok"
+   },
+   {
+    "s": 100,
+    "salida": "ok"
+   }
+  ],
+  "traducir": [
+   {
+    "tabla": "ESTADOS_ENT",
+    "codigo": "PRODUCTIVE_3",
+    "salida": "Productivo"
+   },
+   {
+    "tabla": "ESTADOS_ENT",
+    "codigo": "PEAKING",
+    "salida": "Pico de forma"
+   },
+   {
+    "tabla": "ESTADOS_ENT",
+    "codigo": "DESCONOCIDO_12",
+    "salida": "Sin traducción (DESCONOCIDO_12)"
+   },
+   {
+    "tabla": "ESTADOS_ENT",
+    "codigo": "",
+    "salida": null
+   },
+   {
+    "tabla": "ESTADOS_ENT",
+    "codigo": null,
+    "salida": null
+   },
+   {
+    "tabla": "RATIOS_CARGA",
+    "codigo": "LOW",
+    "salida": "baja"
+   },
+   {
+    "tabla": "RATIOS_CARGA",
+    "codigo": "VERY_HIGH_2",
+    "salida": "muy alta"
+   },
+   {
+    "tabla": "EQUILIBRIOS",
+    "codigo": "ABOVE_TARGETS",
+    "salida": "Por encima de los objetivos"
+   }
+  ],
+  "ago": [
+   {
+    "nombre": "90 dias",
+    "A": [
+     {
+      "fecha": "2026-03-01"
+     },
+     {
+      "fecha": "2026-09-09"
+     },
+     {
+      "fecha": "2026-09-10"
+     },
+     {
+      "fecha": "2026-12-01"
+     }
+    ],
+    "n": 90,
+    "salida": {
+     "fecha": "2026-09-09"
+    }
+   },
+   {
+    "nombre": "hoy",
+    "A": [
+     {
+      "fecha": "2026-03-01"
+     },
+     {
+      "fecha": "2026-12-01"
+     }
+    ],
+    "n": 0,
+    "salida": {
+     "fecha": "2026-12-01"
+    }
+   },
+   {
+    "nombre": "ninguno anterior",
+    "A": [
+     {
+      "fecha": "2026-11-01"
+     },
+     {
+      "fecha": "2026-12-01"
+     }
+    ],
+    "n": 90,
+    "salida": {
+     "fecha": "2026-11-01"
+    }
+   },
+   {
+    "nombre": "un año",
+    "A": [
+     {
+      "fecha": "2025-11-20"
+     },
+     {
+      "fecha": "2026-03-01"
+     },
+     {
+      "fecha": "2026-12-01"
+     }
+    ],
+    "n": 365,
+    "salida": {
+     "fecha": "2025-11-20"
+    }
+   }
+  ],
+  "ltPts": [
+   {
+    "k": "fc",
+    "salida": [
+     {
+      "fecha": "2026-03-10",
+      "velocidad": 3,
+      "fc": 160,
+      "potencia": 250
+     },
+     {
+      "fecha": "2026-06-02",
+      "velocidad": 3.2,
+      "fc": 165,
+      "potencia": 265
+     },
+     {
+      "fecha": "2026-11-20",
+      "velocidad": 3.5,
+      "fc": 168,
+      "potencia": 290
+     }
+    ]
+   },
+   {
+    "k": "potencia",
+    "salida": [
+     {
+      "fecha": "2026-03-10",
+      "velocidad": 3,
+      "fc": 160,
+      "potencia": 250
+     },
+     {
+      "fecha": "2026-06-02",
+      "velocidad": 3.2,
+      "fc": 165,
+      "potencia": 265
+     },
+     {
+      "fecha": "2026-09-15",
+      "velocidad": 3.3,
+      "fc": null,
+      "potencia": 275
+     },
+     {
+      "fecha": "2026-11-20",
+      "velocidad": 3.5,
+      "fc": 168,
+      "potencia": 290
+     }
+    ]
+   }
+  ]
+ }
+}

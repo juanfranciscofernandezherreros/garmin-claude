@@ -4,6 +4,7 @@ Pruebas de presentación del frontend. No calculan nada de negocio y no abren Po
 
 | Prueba | Tarea | Qué comprueba |
 |---|---|---|
+| `http-client.test.js` | T018 | Cliente HTTP: rutas de `/api/v1/`, cabecera local, errores en español. `node --test frontend/tests/http-client.test.js` |
 | `dashboard-regression.js` (se crea en T023) | T023 | Diez pestañas en escritorio, 375 px, claro y oscuro; consola sin errores; sin scroll horizontal |
 | `offline-regression.js` (se crea en T039) | T039 | Lectura del snapshot sin red y sin llamadas a la API |
 

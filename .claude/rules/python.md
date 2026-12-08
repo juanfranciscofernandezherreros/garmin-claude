@@ -50,6 +50,8 @@ paths:
   - "backend/app/schemas/vistas.py"
   - "backend/app/services/vistas_service.py"
   - "backend/tests/integration/test_vistas.py"
+  - "backend/tests/performance/__init__.py"
+  - "backend/tests/performance/test_local_latency.py"
   - "backend/app/__init__.py"
   - "backend/app/api/__init__.py"
   - "backend/app/api/errors.py"

@@ -1783,5 +1783,15 @@
   "grupo": "Pruebas",
   "que": "Arranque y cierre del frontend y el backend separados (spec 0089, T021). Con piezas falsas: sin puertos ni base.",
   "cuando": "Al probar"
+ },
+ "backend/tests/performance/__init__.py": {
+  "grupo": "Pruebas",
+  "que": "Paquete `backend/tests/performance`.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/performance/test_local_latency.py": {
+  "grupo": "Pruebas",
+  "que": "Latencia local de la API con datos inventados (spec 0089, SC-011).",
+  "cuando": "Al probar"
  }
 }

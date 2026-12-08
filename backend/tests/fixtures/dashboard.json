@@ -1,0 +1,9 @@
+{
+  "_aviso": "Datos SINTETICOS para pruebas (spec 0089, T002). No proceden de ninguna cuenta real.",
+  "version": "fixture-1",
+  "data": {"D": [{"f": "2026-12-01", "km": 0}, {"f": "2026-12-02", "km": 6.1}], "NACT": 2},
+  "details": {"X": {}},
+  "plan": {"semanas": [{"n": 1, "lunes": "2026-11-30", "km": 30}], "carreras": [], "dias": {}, "textos": {}},
+  "sync": {"ultima": null, "estado": "ok"},
+  "capabilities": {"notas": true, "comidas": true, "sincronizar": true}
+}

@@ -1,0 +1,10 @@
+# Pruebas del frontend (spec 0089)
+
+Pruebas de presentación del frontend. No calculan nada de negocio y no abren PostgreSQL, Supabase ni Garmin.
+
+| Prueba | Tarea | Qué comprueba |
+|---|---|---|
+| `dashboard-regression.js` (se crea en T023) | T023 | Diez pestañas en escritorio, 375 px, claro y oscuro; consola sin errores; sin scroll horizontal |
+| `offline-regression.js` (se crea en T039) | T039 | Lectura del snapshot sin red y sin llamadas a la API |
+
+Datos de entrada: los fixtures de `backend/tests/fixtures/`, servidos por la API de prueba. Referencia de salida: la de la versión anterior (fachada `GARMIN_LEGACY_DASHBOARD=1`), para comparar la regresión (SC-004).

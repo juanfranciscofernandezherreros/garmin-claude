@@ -11,9 +11,9 @@
 ## Fase 1: Preparacion
 
 - [X] T001 Leer `implementation-decisions.md` y crear `backend/pyproject.toml`, `backend/requirements.lock`, `backend/app/` y `frontend/src/` con las dependencias y rangos fijados en ese documento.
-- [ ] T002 [P] Crear fixtures anonimizados en `backend/tests/fixtures/` para dashboard, plan, actividades, notas, comidas, sincronizacion y snapshots.
-- [ ] T003 [P] Crear la matriz de salidas y contratos de referencia en `backend/tests/fixtures/README.md` y `frontend/tests/README.md`, enlazando FR-017 y SC-004.
-- [ ] T004 [P] Documentar en `backend/README.md` el arranque local, privacidad y ausencia de acceso directo desde frontend.
+- [X] T002 [P] Crear fixtures anonimizados en `backend/tests/fixtures/` para dashboard, plan, actividades, notas, comidas, sincronizacion y snapshots.
+- [X] T003 [P] Crear la matriz de salidas y contratos de referencia en `backend/tests/fixtures/README.md` y `frontend/tests/README.md`, enlazando FR-017 y SC-004.
+- [X] T004 [P] Documentar en `backend/README.md` el arranque local, privacidad y ausencia de acceso directo desde frontend.
 
 ## Fase 2: Base (bloquea las historias)
 

@@ -189,6 +189,7 @@ La auditoría se realizó sobre los 29 ficheros Python, 20 JavaScript, 2 HTML, 2
 - **SC-008**: Una caída del backend o de la conexión muestra un estado comprensible y conserva el último snapshot offline disponible sin revelar secretos.
 - **SC-009**: La migración puede detenerse después de cada fase y volver al camino anterior sin modificar el plan ni los datos existentes.
 - **SC-010**: La estructura resultante permite añadir una ruta o integración sin editar componentes de presentación ni duplicar un cálculo existente.
+- **SC-011**: En el entorno local de referencia, `GET /api/v1/health` responde por debajo de 100 ms y `GET /api/v1/dashboard` por debajo de 2 segundos con fixtures; una regresión superior al 20 % bloquea la retirada de la arquitectura anterior.
 
 ## Aportación indirecta a la media maratón
 

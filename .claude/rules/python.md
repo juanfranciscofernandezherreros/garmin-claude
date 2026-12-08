@@ -52,6 +52,7 @@ paths:
   - "backend/tests/integration/test_vistas.py"
   - "backend/tests/performance/__init__.py"
   - "backend/tests/performance/test_local_latency.py"
+  - "backend/tests/unit/test_pestanas.py"
   - "backend/app/__init__.py"
   - "backend/app/api/__init__.py"
   - "backend/app/api/errors.py"

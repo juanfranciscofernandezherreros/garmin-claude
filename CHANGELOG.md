@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-08 — Cambiar de pestaña sin recalcular cuando nada ha cambiado (spec 0090)
+- **Qué:** `notas_local.py` marca cada lectura de datos, calcula las vistas una sola vez y responde «sin cambios» (`304`, sin cuerpo) cuando la página ya tiene la versión vigente. El botón de recargar vuelve a leer y a traerlo todo.
+- **Por qué:** desde la 0089, cada cambio de pestaña recalculaba las vistas y reenviaba todos los datos aunque no hubiera nada nuevo.
+- **Ficheros:** `notas_local.py`, `docs/openapi.json`, `backend/tests/unit/test_pestanas.py`, `.claude/rules/python.md`, `ARQUITECTURA.md`, `docs/`, `specs/README.md`, `specs/0090-pestanas-sin-recalcular/`.
+- **Verificación:** con datos inventados: prueba nueva (7 casos) y `comprobar.py ci` en OK; en el navegador, escritorio y 375 px, las diez pestañas con el mismo texto que antes, 184 bytes por cambio sin novedades, datos nuevos, recargar y reintentar correctos y sin errores. Sin medir con datos reales.
+- **Commit:** rama `fix/0090-pestanas-sin-recalcular`.
+
 ## 2026-12-08 — Backend y frontend separados (spec 0089)
 - **Qué:** los cálculos, la base, Garmin y una API local `/api/v1/` (solo en 127.0.0.1) pasan a `backend/`; la página pasa a `frontend/` y pinta las vistas calculadas en Python. El camino de siempre sigue siendo el predeterminado; `GARMIN_LEGACY_DASHBOARD=0` arranca la API (5182) y la web conectada (5180). `datos_bd.py`, `plan_bd.py`, `garmin_sync.py`, `garmin_details.py` y `notas_local.py` conservan sus órdenes. Nuevos modos `comprobar.py topologia` y `contrato`.
 - **Por qué:** separar presentación, cálculos, datos e integraciones para cambiar una sin tocar las demás.

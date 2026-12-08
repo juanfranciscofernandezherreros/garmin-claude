@@ -22,6 +22,7 @@ import threading
 import time
 import json
 import re
+import secrets
 import socket
 import sys
 import webbrowser
@@ -84,8 +85,9 @@ SwaggerUIBundle({
 </script></body></html>""".encode("utf-8")
 
 
-# Lo último leído de Supabase y la «huella» de las tablas cuando se leyó
-_cache = {"huella": None, "datos": None, "html": None}
+# Lo último leído de Supabase y la «huella» de las tablas cuando se leyó. «version» es una marca al azar de esa
+# lectura (no sale de los datos) y «vistas», lo calculado con ella: se calcula una sola vez (spec 0090)
+_cache = {"huella": None, "datos": None, "html": None, "version": None, "vistas": None}
 _cerrojo = threading.Lock()
 TABLAS = ("plan", "actividades", "diario", "pesos", "metricas")
 
@@ -129,22 +131,30 @@ def con_aviso_de_codigo(html):
 ACTUALIZACION_WEB = b"""<script>
 (()=>{
  const pintar=setTab;
- let ultima=st.tab, solicitud=0;
+ let ultima=st.tab, solicitud=0, marca='';
  const aviso=document.createElement('div');
  aviso.setAttribute('role','status');
  aviso.className='sm';
  aviso.hidden=true;
  document.querySelector('header').after(aviso);
- async function leer(){
+ // marca: version de los datos que la pagina ya tiene aplicados; con 304 no llega nada y se pinta con ellos
+ async function leer(todo){
   const turno=++solicitud;
   aviso.hidden=false;aviso.textContent='Consultando datos...';
   try{
-   const r=await fetch('api/datos',{headers:{'X-Notas':'1'},cache:'no-store'});
-   if(!r.ok)throw Error('HTTP '+r.status);
-   const d=await r.json();
+   const cabeceras={'X-Notas':'1'};
+   if(marca&&!todo)cabeceras['If-None-Match']=marca;
+   const r=await fetch(todo?'api/datos?fresco=1':'api/datos',{headers:cabeceras,cache:'no-store'});
+   if(r.status!==304){
+    if(!r.ok)throw Error('HTTP '+r.status);
+    const d=await r.json();
+    if(turno!==solicitud)return;
+    if(!Array.isArray(d.D)||!d.PL||!d.X||!d.V)throw Error('Formato de datos incorrecto');
+    D=d.D;X=d.X;PL=d.PL;ponerVistas(d.V);
+    marca=r.headers.get('ETag')||'';
+   }
    if(turno!==solicitud)return;
-   if(!Array.isArray(d.D)||!d.PL||!d.X||!d.V)throw Error('Formato de datos incorrecto');
-   D=d.D;X=d.X;PL=d.PL;ponerVistas(d.V);
+   // tambien sin datos nuevos: pueden haber llegado estando en otra pestana
    if(st.tab==='ls')renderChips();
    pintar();
    aviso.hidden=true;
@@ -152,7 +162,7 @@ ACTUALIZACION_WEB = b"""<script>
    if(turno!==solicitud)return;
    pintar();
    aviso.textContent='No se han podido consultar los datos. Se muestran los ultimos disponibles. ';
-   const b=document.createElement('button');b.type='button';b.textContent='Reintentar';b.onclick=leer;aviso.append(b);
+   const b=document.createElement('button');b.type='button';b.textContent='Reintentar';b.onclick=()=>leer();aviso.append(b);
   }
  }
  setTab=function(){
@@ -161,7 +171,7 @@ ACTUALIZACION_WEB = b"""<script>
   leer();
  };
  const recarga=document.querySelector('#recarga');
- if(recarga)recarga.addEventListener('click',e=>{e.preventDefault();leer()});
+ if(recarga)recarga.addEventListener('click',e=>{e.preventDefault();leer(true)});
  leer();
 })();
 </script>"""
@@ -178,10 +188,22 @@ def datos_actuales(fresco=False, solo_datos=False):
         if fresco or h != _cache["huella"] or _cache["datos"] is None:
             with contextlib.redirect_stdout(io.StringIO()):
                 datos = construir()
-            _cache.update(huella=h, datos=datos, html=None)
+            _cache.update(huella=h, datos=datos, html=None, version=secrets.token_hex(8), vistas=None)
         if not solo_datos and _cache["html"] is None:
             _cache["html"] = build_dashboard.pagina(_cache["datos"]).encode("utf-8")
         return _cache["datos"], _cache["html"]
+
+
+def respuesta_datos(fresco=False, conocida=None):
+    """(marca, datos con sus vistas) o (marca, None) si la página ya tiene esa versión (spec 0090)."""
+    datos_actuales(fresco, solo_datos=True)
+    with _cerrojo:
+        marca = f'"{_cache["version"]}"'
+        if not fresco and conocida == marca:
+            return marca, None
+        if _cache["vistas"] is None:
+            _cache["vistas"] = build_dashboard.vistas_pagina(_cache["datos"])
+        return marca, {**_cache["datos"], "V": _cache["vistas"]}
 
 
 # Sincronización con Garmin (spec 0058): siempre estas dos órdenes, sin nada de la petición y sin --borrar-eliminadas
@@ -338,13 +360,16 @@ class Manejador(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass  # ni las direcciones ni el texto de las notas o las comidas se escriben en ningún registro
 
-    def _responder(self, estado, cuerpo, tipo="application/json; charset=utf-8"):
+    def _responder(self, estado, cuerpo, tipo="application/json; charset=utf-8", marca=None):
         if not isinstance(cuerpo, bytes):
             cuerpo = json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
         try:
             self.send_response(estado)
-            self.send_header("Content-Type", tipo)
-            self.send_header("Content-Length", str(len(cuerpo)))
+            if estado != 304:  # «sin cambios» no lleva cuerpo
+                self.send_header("Content-Type", tipo)
+                self.send_header("Content-Length", str(len(cuerpo)))
+            if marca:
+                self.send_header("ETag", marca)
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
@@ -371,8 +396,10 @@ class Manejador(BaseHTTPRequestHandler):
             if self.headers.get("X-Notas") != "1":
                 raise Mala(403, "Petición no permitida.")
             try:
-                datos = datos_actuales(fresco, solo_datos=True)[0]
-                return self._responder(200, {**datos, "V": build_dashboard.vistas_pagina(datos)})
+                marca, datos = respuesta_datos(fresco, self.headers.get("If-None-Match"))
+                if datos is None:
+                    return self._responder(304, b"", marca=marca)
+                return self._responder(200, datos, marca=marca)
             except ErrorDatos as e:
                 raise Mala(503, str(e)) from None
         if metodo == "GET" and ruta == "/api/docs":

@@ -1,0 +1,1266 @@
+{
+ "agendaDatos": [
+  {
+   "hoy": "2026-12-08",
+   "salida": {
+    "today": "2026-12-08",
+    "first": "2026-11-30",
+    "ks": [
+     "2026-12-08",
+     "2026-12-07",
+     "2026-12-06",
+     "2026-12-05",
+     "2026-12-04",
+     "2026-12-03",
+     "2026-12-02"
+    ],
+    "fut": [],
+    "dias": [
+     {
+      "k": "2026-12-08",
+      "p": {
+       "t": "q",
+       "label": "Tempo sintético",
+       "km": 8,
+       "w": 0
+      },
+      "a": [],
+      "h": {
+       "fecha": "2026-12-08",
+       "sueno_h": null,
+       "sueno_pts": null,
+       "profundo_h": null,
+       "rem_h": null,
+       "vfc": null,
+       "vfc_7d": null,
+       "vfc_estado": null,
+       "vfc_baja": null,
+       "vfc_alta": null,
+       "fc_reposo": null,
+       "bb_despertar": 72,
+       "bb_max": 85,
+       "bb_min": 20,
+       "estres": null
+      },
+      "s": null,
+      "R": {
+       "v": "Pendiente",
+       "c": "#94a3b8",
+       "txt": "Hoy toca tempo sintético (8 km). Body Battery 72 al despertar."
+      }
+     },
+     {
+      "k": "2026-12-07",
+      "p": {
+       "t": "e",
+       "label": "Rodaje suave",
+       "km": 5,
+       "w": 0
+      },
+      "a": [
+       {
+        "activityName": "Rodaje lento",
+        "type": "running",
+        "startTimeLocal": "2026-12-07T07:30:00",
+        "distance": 5200,
+        "duration": 1800,
+        "calories": 350,
+        "averageHR": 128,
+        "maxHR": 140,
+        "averageSpeed": 2.9,
+        "aerobicTrainingEffect": 2.1,
+        "activityTrainingLoad": 50,
+        "locationName": null
+       },
+       {
+        "activityName": "Spinning mañana",
+        "type": "indoor_cycling",
+        "startTimeLocal": "2026-12-07T19:00:00",
+        "distance": 0,
+        "duration": 2700,
+        "calories": 450,
+        "averageHR": 140,
+        "maxHR": 160,
+        "aerobicTrainingEffect": 3.6,
+        "activityTrainingLoad": 90,
+        "locationName": "Gimnasio"
+       }
+      ],
+      "h": {
+       "fecha": "2026-12-07",
+       "sueno_h": 7.8,
+       "sueno_pts": 82,
+       "profundo_h": 1.7,
+       "rem_h": 1.9,
+       "vfc": 58,
+       "vfc_7d": 55,
+       "vfc_estado": "BALANCED",
+       "vfc_baja": 50,
+       "vfc_alta": 62,
+       "fc_reposo": 48,
+       "bb_despertar": 80,
+       "bb_max": 92,
+       "bb_min": 25,
+       "estres": 20
+      },
+      "s": {
+       "fecha": "2026-12-07",
+       "pasos": 8100,
+       "objetivo": 10000,
+       "kcal": 2400,
+       "kcal_activas": 420
+      },
+      "R": {
+       "v": "Hecho, más intenso",
+       "c": "var(--warn)",
+       "txt": "Hiciste carrera (5,2 km, 30:00, FC 128) y spinning (45:00, FC 140). Ojo: spinning con TE 3,6, más de lo que pedía un día suave. Dormiste 7 h 48 (82 pts), VFC equilibrada, Body Battery 80 al despertar: llegaste bien recuperado. Hoy toca tempo sintético (8 km): llega con las piernas frescas, el resto del día suave y prioriza dormir."
+      }
+     },
+     {
+      "k": "2026-12-06",
+      "p": {
+       "t": "x",
+       "label": "Libre: senderismo, bici o descanso",
+       "km": 0,
+       "w": 0
+      },
+      "a": [],
+      "h": {
+       "fecha": "2026-12-06",
+       "sueno_h": 6.8,
+       "sueno_pts": 65,
+       "profundo_h": 1.1,
+       "rem_h": 1.4,
+       "vfc": 52,
+       "vfc_7d": 53,
+       "vfc_estado": "BALANCED",
+       "vfc_baja": 48,
+       "vfc_alta": 60,
+       "fc_reposo": 50,
+       "bb_despertar": 80,
+       "bb_max": 88,
+       "bb_min": 30,
+       "estres": 22
+      },
+      "s": {
+       "fecha": "2026-12-06",
+       "pasos": 12500,
+       "objetivo": 10000,
+       "kcal": 2650,
+       "kcal_activas": 480
+      },
+      "R": {
+       "v": "Descanso",
+       "c": "#94a3b8",
+       "txt": "Dormiste 6 h 48 (65 pts), VFC equilibrada, Body Battery 80 al despertar."
+      }
+     },
+     {
+      "k": "2026-12-05",
+      "p": {
+       "t": "px",
+       "label": "Pilates",
+       "km": 0,
+       "w": 0
+      },
+      "a": [
+       {
+        "activityId": "1004",
+        "activityName": "Carrera sintética 4",
+        "activityTrainingLoad": 120,
+        "aerobicTrainingEffect": 3.6,
+        "averageHR": 148,
+        "averageSpeed": 2.73,
+        "avgGroundContactTime": 245,
+        "avgStrideLength": 110.5,
+        "avgVerticalOscillation": 8.2,
+        "avgVerticalRatio": 7.4,
+        "calories": 470,
+        "distance": 9020,
+        "duration": 3300,
+        "elevationGain": 12,
+        "fs": [
+         312,
+         498,
+         1380
+        ],
+        "locationName": "Sintético",
+        "maxHR": 165,
+        "startTimeLocal": "2026-12-05 10:10:35",
+        "type": "running",
+        "vO2MaxValue": 50
+       }
+      ],
+      "h": null,
+      "s": null,
+      "R": {
+       "v": "Cambiado por carrera",
+       "c": "var(--warn)",
+       "txt": "Hiciste carrera (9,0 km, 55:00, FC 148). Ojo: carrera con TE 3,6, más de lo que pedía un día suave."
+      }
+     },
+     {
+      "k": "2026-12-04",
+      "p": {
+       "t": "r",
+       "label": "Carrera sintética 10K",
+       "km": 10,
+       "w": 0
+      },
+      "a": [
+       {
+        "activityId": "1003",
+        "activityName": "Carrera sintética 3",
+        "activityTrainingLoad": 120,
+        "aerobicTrainingEffect": 3,
+        "averageHR": 152,
+        "averageSpeed": 2.8,
+        "avgGroundContactTime": 245,
+        "avgStrideLength": 110.5,
+        "avgVerticalOscillation": 8.2,
+        "avgVerticalRatio": 7.4,
+        "calories": 430,
+        "distance": 6300,
+        "duration": 2250,
+        "elevationGain": 12,
+        "fs": [
+         308,
+         492,
+         1370
+        ],
+        "locationName": "Sintético",
+        "maxHR": 174,
+        "startTimeLocal": "2026-12-04 19:09:09",
+        "type": "running",
+        "vO2MaxValue": 50
+       },
+       {
+        "activityName": "Carrera sintética",
+        "type": "running",
+        "startTimeLocal": "2026-12-04T10:00:00",
+        "distance": 10050,
+        "duration": 3000,
+        "calories": 800,
+        "averageHR": 166,
+        "maxHR": 180,
+        "averageSpeed": 3.35,
+        "aerobicTrainingEffect": 4.5,
+        "activityTrainingLoad": 210,
+        "locationName": "Retiro"
+       }
+      ],
+      "h": null,
+      "s": null,
+      "R": {
+       "v": "Más largo (16,4 de 10 km)",
+       "c": "var(--warn)",
+       "txt": "Hiciste carrera (6,3 km, 37:30, FC 152) y carrera (10,1 km, 50:00, FC 166). Carrera completada."
+      }
+     },
+     {
+      "k": "2026-12-03",
+      "p": {
+       "t": "hx",
+       "label": "Funcional suave",
+       "km": 0,
+       "w": 0
+      },
+      "a": [],
+      "h": null,
+      "s": null,
+      "R": {
+       "v": "No hecho",
+       "c": "var(--bad)",
+       "txt": "No registraste la sesión prevista («Funcional suave»). No hace falta recuperarla: sigue el plan."
+      }
+     },
+     {
+      "k": "2026-12-02",
+      "p": {
+       "t": "l",
+       "label": "Tirada larga",
+       "km": 14,
+       "w": 0
+      },
+      "a": [
+       {
+        "activityId": "1002",
+        "activityName": "Carrera sintética 2",
+        "activityTrainingLoad": 120,
+        "aerobicTrainingEffect": 3.4,
+        "averageHR": 158,
+        "averageSpeed": 2.91,
+        "avgGroundContactTime": 245,
+        "avgStrideLength": 110.5,
+        "avgVerticalOscillation": 8.2,
+        "avgVerticalRatio": 7.4,
+        "calories": 390,
+        "distance": 6110,
+        "duration": 2100,
+        "elevationGain": 12,
+        "fs": [
+         304,
+         486,
+         1360
+        ],
+        "locationName": "Sintético",
+        "maxHR": 178,
+        "startTimeLocal": "2026-12-02 20:02:24",
+        "type": "running",
+        "vO2MaxValue": 50
+       },
+       {
+        "activityName": "Tirada",
+        "type": "running",
+        "startTimeLocal": "2026-12-02T09:00:00",
+        "distance": 15100,
+        "duration": 5400,
+        "calories": 1100,
+        "averageHR": 150,
+        "maxHR": 168,
+        "averageSpeed": 2.8,
+        "aerobicTrainingEffect": 3.2,
+        "activityTrainingLoad": 150,
+        "locationName": "Casa de Campo"
+       }
+      ],
+      "h": null,
+      "s": null,
+      "R": {
+       "v": "Más largo (21,2 de 14 km)",
+       "c": "var(--warn)",
+       "txt": "Hiciste carrera (6,1 km, 35:00, FC 158) y carrera (15,1 km, 1h 30m, FC 150). Ojo: carrera con FC media 158, por encima del límite de 150 que pedía el plan."
+      }
+     }
+    ],
+    "mas": true
+   }
+  },
+  {
+   "hoy": "2026-12-07",
+   "salida": {
+    "today": "2026-12-07",
+    "first": "2026-11-30",
+    "ks": [
+     "2026-12-07",
+     "2026-12-06",
+     "2026-12-05",
+     "2026-12-04",
+     "2026-12-03",
+     "2026-12-02",
+     "2026-12-01"
+    ],
+    "fut": [
+     "2026-12-08"
+    ],
+    "dias": [
+     {
+      "k": "2026-12-07",
+      "p": {
+       "t": "e",
+       "label": "Rodaje suave",
+       "km": 5,
+       "w": 0
+      },
+      "a": [
+       {
+        "activityName": "Rodaje lento",
+        "type": "running",
+        "startTimeLocal": "2026-12-07T07:30:00",
+        "distance": 5200,
+        "duration": 1800,
+        "calories": 350,
+        "averageHR": 128,
+        "maxHR": 140,
+        "averageSpeed": 2.9,
+        "aerobicTrainingEffect": 2.1,
+        "activityTrainingLoad": 50,
+        "locationName": null
+       },
+       {
+        "activityName": "Spinning mañana",
+        "type": "indoor_cycling",
+        "startTimeLocal": "2026-12-07T19:00:00",
+        "distance": 0,
+        "duration": 2700,
+        "calories": 450,
+        "averageHR": 140,
+        "maxHR": 160,
+        "aerobicTrainingEffect": 3.6,
+        "activityTrainingLoad": 90,
+        "locationName": "Gimnasio"
+       }
+      ],
+      "h": {
+       "fecha": "2026-12-07",
+       "sueno_h": 7.8,
+       "sueno_pts": 82,
+       "profundo_h": 1.7,
+       "rem_h": 1.9,
+       "vfc": 58,
+       "vfc_7d": 55,
+       "vfc_estado": "BALANCED",
+       "vfc_baja": 50,
+       "vfc_alta": 62,
+       "fc_reposo": 48,
+       "bb_despertar": 80,
+       "bb_max": 92,
+       "bb_min": 25,
+       "estres": 20
+      },
+      "s": {
+       "fecha": "2026-12-07",
+       "pasos": 8100,
+       "objetivo": 10000,
+       "kcal": 2400,
+       "kcal_activas": 420
+      },
+      "R": {
+       "v": "Hecho, más intenso",
+       "c": "var(--warn)",
+       "txt": "Hiciste carrera (5,2 km, 30:00, FC 128) y spinning (45:00, FC 140). Ojo: spinning con TE 3,6, más de lo que pedía un día suave. Dormiste 7 h 48 (82 pts), VFC equilibrada, Body Battery 80 al despertar: llegaste bien recuperado. Mañana toca tempo sintético (8 km): llega con las piernas frescas, el resto del día suave y prioriza dormir."
+      }
+     },
+     {
+      "k": "2026-12-06",
+      "p": {
+       "t": "x",
+       "label": "Libre: senderismo, bici o descanso",
+       "km": 0,
+       "w": 0
+      },
+      "a": [],
+      "h": {
+       "fecha": "2026-12-06",
+       "sueno_h": 6.8,
+       "sueno_pts": 65,
+       "profundo_h": 1.1,
+       "rem_h": 1.4,
+       "vfc": 52,
+       "vfc_7d": 53,
+       "vfc_estado": "BALANCED",
+       "vfc_baja": 48,
+       "vfc_alta": 60,
+       "fc_reposo": 50,
+       "bb_despertar": 80,
+       "bb_max": 88,
+       "bb_min": 30,
+       "estres": 22
+      },
+      "s": {
+       "fecha": "2026-12-06",
+       "pasos": 12500,
+       "objetivo": 10000,
+       "kcal": 2650,
+       "kcal_activas": 480
+      },
+      "R": {
+       "v": "Descanso",
+       "c": "#94a3b8",
+       "txt": "Dormiste 6 h 48 (65 pts), VFC equilibrada, Body Battery 80 al despertar."
+      }
+     },
+     {
+      "k": "2026-12-05",
+      "p": {
+       "t": "px",
+       "label": "Pilates",
+       "km": 0,
+       "w": 0
+      },
+      "a": [
+       {
+        "activityId": "1004",
+        "activityName": "Carrera sintética 4",
+        "activityTrainingLoad": 120,
+        "aerobicTrainingEffect": 3.6,
+        "averageHR": 148,
+        "averageSpeed": 2.73,
+        "avgGroundContactTime": 245,
+        "avgStrideLength": 110.5,
+        "avgVerticalOscillation": 8.2,
+        "avgVerticalRatio": 7.4,
+        "calories": 470,
+        "distance": 9020,
+        "duration": 3300,
+        "elevationGain": 12,
+        "fs": [
+         312,
+         498,
+         1380
+        ],
+        "locationName": "Sintético",
+        "maxHR": 165,
+        "startTimeLocal": "2026-12-05 10:10:35",
+        "type": "running",
+        "vO2MaxValue": 50
+       }
+      ],
+      "h": null,
+      "s": null,
+      "R": {
+       "v": "Cambiado por carrera",
+       "c": "var(--warn)",
+       "txt": "Hiciste carrera (9,0 km, 55:00, FC 148). Ojo: carrera con TE 3,6, más de lo que pedía un día suave."
+      }
+     },
+     {
+      "k": "2026-12-04",
+      "p": {
+       "t": "r",
+       "label": "Carrera sintética 10K",
+       "km": 10,
+       "w": 0
+      },
+      "a": [
+       {
+        "activityId": "1003",
+        "activityName": "Carrera sintética 3",
+        "activityTrainingLoad": 120,
+        "aerobicTrainingEffect": 3,
+        "averageHR": 152,
+        "averageSpeed": 2.8,
+        "avgGroundContactTime": 245,
+        "avgStrideLength": 110.5,
+        "avgVerticalOscillation": 8.2,
+        "avgVerticalRatio": 7.4,
+        "calories": 430,
+        "distance": 6300,
+        "duration": 2250,
+        "elevationGain": 12,
+        "fs": [
+         308,
+         492,
+         1370
+        ],
+        "locationName": "Sintético",
+        "maxHR": 174,
+        "startTimeLocal": "2026-12-04 19:09:09",
+        "type": "running",
+        "vO2MaxValue": 50
+       },
+       {
+        "activityName": "Carrera sintética",
+        "type": "running",
+        "startTimeLocal": "2026-12-04T10:00:00",
+        "distance": 10050,
+        "duration": 3000,
+        "calories": 800,
+        "averageHR": 166,
+        "maxHR": 180,
+        "averageSpeed": 3.35,
+        "aerobicTrainingEffect": 4.5,
+        "activityTrainingLoad": 210,
+        "locationName": "Retiro"
+       }
+      ],
+      "h": null,
+      "s": null,
+      "R": {
+       "v": "Más largo (16,4 de 10 km)",
+       "c": "var(--warn)",
+       "txt": "Hiciste carrera (6,3 km, 37:30, FC 152) y carrera (10,1 km, 50:00, FC 166). Carrera completada."
+      }
+     },
+     {
+      "k": "2026-12-03",
+      "p": {
+       "t": "hx",
+       "label": "Funcional suave",
+       "km": 0,
+       "w": 0
+      },
+      "a": [],
+      "h": null,
+      "s": null,
+      "R": {
+       "v": "No hecho",
+       "c": "var(--bad)",
+       "txt": "No registraste la sesión prevista («Funcional suave»). No hace falta recuperarla: sigue el plan."
+      }
+     },
+     {
+      "k": "2026-12-02",
+      "p": {
+       "t": "l",
+       "label": "Tirada larga",
+       "km": 14,
+       "w": 0
+      },
+      "a": [
+       {
+        "activityId": "1002",
+        "activityName": "Carrera sintética 2",
+        "activityTrainingLoad": 120,
+        "aerobicTrainingEffect": 3.4,
+        "averageHR": 158,
+        "averageSpeed": 2.91,
+        "avgGroundContactTime": 245,
+        "avgStrideLength": 110.5,
+        "avgVerticalOscillation": 8.2,
+        "avgVerticalRatio": 7.4,
+        "calories": 390,
+        "distance": 6110,
+        "duration": 2100,
+        "elevationGain": 12,
+        "fs": [
+         304,
+         486,
+         1360
+        ],
+        "locationName": "Sintético",
+        "maxHR": 178,
+        "startTimeLocal": "2026-12-02 20:02:24",
+        "type": "running",
+        "vO2MaxValue": 50
+       },
+       {
+        "activityName": "Tirada",
+        "type": "running",
+        "startTimeLocal": "2026-12-02T09:00:00",
+        "distance": 15100,
+        "duration": 5400,
+        "calories": 1100,
+        "averageHR": 150,
+        "maxHR": 168,
+        "averageSpeed": 2.8,
+        "aerobicTrainingEffect": 3.2,
+        "activityTrainingLoad": 150,
+        "locationName": "Casa de Campo"
+       }
+      ],
+      "h": null,
+      "s": null,
+      "R": {
+       "v": "Más largo (21,2 de 14 km)",
+       "c": "var(--warn)",
+       "txt": "Hiciste carrera (6,1 km, 35:00, FC 158) y carrera (15,1 km, 1h 30m, FC 150). Ojo: carrera con FC media 158, por encima del límite de 150 que pedía el plan."
+      }
+     },
+     {
+      "k": "2026-12-01",
+      "p": {
+       "t": "gym",
+       "label": "Funcional de fuerza",
+       "km": 0,
+       "v": "A",
+       "w": 0
+      },
+      "a": [
+       {
+        "activityName": "Fuerza",
+        "type": "strength_training",
+        "startTimeLocal": "2026-12-01T19:00:00",
+        "distance": 0,
+        "duration": 2400,
+        "calories": 300,
+        "averageHR": 110,
+        "maxHR": 130,
+        "aerobicTrainingEffect": 1.2,
+        "activityTrainingLoad": 35,
+        "locationName": null
+       }
+      ],
+      "h": {
+       "fecha": "2026-12-01",
+       "sueno_h": 6.1,
+       "sueno_pts": 55,
+       "profundo_h": 0.9,
+       "rem_h": 1.2,
+       "vfc": 44,
+       "vfc_7d": 50,
+       "vfc_estado": "LOW",
+       "vfc_baja": 48,
+       "vfc_alta": 60,
+       "fc_reposo": 52,
+       "bb_despertar": 38,
+       "bb_max": 70,
+       "bb_min": 15,
+       "estres": 30
+      },
+      "s": null,
+      "R": {
+       "v": "Cumplido",
+       "c": "var(--ok)",
+       "txt": "Hiciste fuerza (40:00, FC 110). La intensidad encaja con lo que pedía el plan. Dormiste 6 h 06 (55 pts), VFC baja, Body Battery 38 al despertar: recuperación justa."
+      }
+     }
+    ],
+    "mas": true
+   }
+  },
+  {
+   "hoy": "2026-11-29",
+   "salida": {
+    "today": "2026-11-29",
+    "first": "2026-11-30",
+    "ks": [],
+    "fut": [
+     "2026-11-30",
+     "2026-12-01"
+    ],
+    "dias": [],
+    "mas": false
+   }
+  }
+ ],
+ "agendaSemana": [
+  {
+   "w": "2026-11-30",
+   "salida": [
+    60.64999999999999,
+    34
+   ]
+  },
+  {
+   "w": "2026-12-07",
+   "salida": [
+    5.2,
+    13
+   ]
+  }
+ ],
+ "diaLargo": {
+  "2026-11-28": "Sábado, 28 de noviembre",
+  "2026-11-29": "Domingo, 29 de noviembre",
+  "2026-11-30": "Lunes, 30 de noviembre",
+  "2026-12-01": "Martes, 1 de diciembre",
+  "2026-12-02": "Miércoles, 2 de diciembre",
+  "2026-12-03": "Jueves, 3 de diciembre",
+  "2026-12-04": "Viernes, 4 de diciembre",
+  "2026-12-05": "Sábado, 5 de diciembre",
+  "2026-12-06": "Domingo, 6 de diciembre",
+  "2026-12-07": "Lunes, 7 de diciembre",
+  "2026-12-08": "Martes, 8 de diciembre",
+  "2026-12-09": "Miércoles, 9 de diciembre"
+ },
+ "diaCorto": {
+  "2026-11-28": "Sáb 28",
+  "2026-11-29": "Dom 29",
+  "2026-11-30": "Lun 30",
+  "2026-12-01": "Mar 1",
+  "2026-12-02": "Mié 2",
+  "2026-12-03": "Jue 3",
+  "2026-12-04": "Vie 4",
+  "2026-12-05": "Sáb 5",
+  "2026-12-06": "Dom 6",
+  "2026-12-07": "Lun 7",
+  "2026-12-08": "Mar 8",
+  "2026-12-09": "Mié 9"
+ },
+ "lineaActividad": [
+  "🏃 Carrera sintética 4 · 9,02 km · 55:00 · 6:06 /km · FC 148 · TE 3,6",
+  "🏃 Carrera sintética 3 · 6,30 km · 37:30 · 5:57 /km · FC 152 · TE 3,0",
+  "🏃 Carrera sintética 2 · 6,11 km · 35:00 · 5:44 /km · FC 158 · TE 3,4",
+  "🏃 Carrera sintética 1 · 4,47 km · 25:00 · 5:36 /km · FC 150 · TE 3,1",
+  "🏃 Serie rápida · 9,60 km · 50:00 · 5:12 /km · FC 175 · TE 4,1",
+  "🏃 Rodaje lento · 5,20 km · 30:00 · 5:45 /km · FC 128 · TE 2,1",
+  "🚴 Spinning mañana · 45:00 · FC 140 · TE 3,6",
+  "🏋️ Fuerza · 40:00 · FC 110 · TE 1,2",
+  "🏃 Tirada · 15,10 km · 1h 30m · 5:57 /km · FC 150 · TE 3,2",
+  "🏃 Carrera sintética · 10,05 km · 50:00 · 4:59 /km · FC 166 · TE 4,5"
+ ],
+ "saludDia": {
+  "2026-11-28": [],
+  "2026-11-29": [],
+  "2026-11-30": [],
+  "2026-12-01": [
+   [
+    "Sueño ",
+    "6 h 06",
+    " · 55 pts"
+   ],
+   [
+    "VFC ",
+    "44 ms",
+    " · baja"
+   ],
+   [
+    "FC reposo ",
+    "52",
+    ""
+   ],
+   [
+    "Body Battery ",
+    "38",
+    " al despertar"
+   ],
+   [
+    "Estrés ",
+    "30",
+    ""
+   ]
+  ],
+  "2026-12-02": [],
+  "2026-12-03": [],
+  "2026-12-04": [],
+  "2026-12-05": [],
+  "2026-12-06": [
+   [
+    "Sueño ",
+    "6 h 48",
+    " · 65 pts"
+   ],
+   [
+    "VFC ",
+    "52 ms",
+    " · equilibrada"
+   ],
+   [
+    "FC reposo ",
+    "50",
+    ""
+   ],
+   [
+    "Body Battery ",
+    "80",
+    " al despertar"
+   ],
+   [
+    "Estrés ",
+    "22",
+    ""
+   ],
+   [
+    "Pasos ",
+    "12.500",
+    ""
+   ]
+  ],
+  "2026-12-07": [
+   [
+    "Sueño ",
+    "7 h 48",
+    " · 82 pts"
+   ],
+   [
+    "VFC ",
+    "58 ms",
+    " · equilibrada"
+   ],
+   [
+    "FC reposo ",
+    "48",
+    ""
+   ],
+   [
+    "Body Battery ",
+    "80",
+    " al despertar"
+   ],
+   [
+    "Estrés ",
+    "20",
+    ""
+   ],
+   [
+    "Pasos ",
+    "8100",
+    ""
+   ]
+  ],
+  "2026-12-08": [
+   [
+    "Body Battery ",
+    "72",
+    " al despertar"
+   ]
+  ],
+  "2026-12-09": []
+ },
+ "entrada": {
+  "weeks": [
+   {
+    "carrera": "",
+    "clave": "Mié: series ficticias",
+    "cuestas": "Sin cuestas",
+    "fase": "Base",
+    "km": 30,
+    "larga": 12,
+    "lunes": "2099-03-02",
+    "n": 0
+   },
+   {
+    "carrera": "Carrera ficticia 10K",
+    "clave": "Mié: ritmo ficticio",
+    "cuestas": "Sin cuestas",
+    "fase": "Competición",
+    "km": 30,
+    "larga": 0,
+    "lunes": "2099-03-09",
+    "n": 1
+   }
+  ],
+  "races": [
+   {
+    "distancia": "10",
+    "fecha": "2099-03-15",
+    "nombre": "Carrera ficticia 10K",
+    "provisional": 0
+   }
+  ],
+  "dias": {
+   "2026-11-28": {
+    "t": "rest",
+    "label": "Descanso",
+    "km": 0,
+    "w": 0
+   },
+   "2026-11-29": {
+    "t": "e",
+    "label": "Rodaje fácil + rectas",
+    "km": 8,
+    "w": 0,
+    "st": [
+     [
+      "Ritmo",
+      "suave, por debajo de 130 ppm"
+     ]
+    ]
+   },
+   "2026-11-30": {
+    "t": "q",
+    "label": "Series de 1000 m",
+    "km": 10,
+    "w": 0
+   },
+   "2026-12-01": {
+    "t": "gym",
+    "label": "Funcional de fuerza",
+    "km": 0,
+    "v": "A",
+    "w": 0
+   },
+   "2026-12-02": {
+    "t": "l",
+    "label": "Tirada larga",
+    "km": 14,
+    "w": 0
+   },
+   "2026-12-03": {
+    "t": "hx",
+    "label": "Funcional suave",
+    "km": 0,
+    "w": 0
+   },
+   "2026-12-04": {
+    "t": "r",
+    "label": "Carrera sintética 10K",
+    "km": 10,
+    "w": 0
+   },
+   "2026-12-05": {
+    "t": "px",
+    "label": "Pilates",
+    "km": 0,
+    "w": 0
+   },
+   "2026-12-06": {
+    "t": "x",
+    "label": "Libre: senderismo, bici o descanso",
+    "km": 0,
+    "w": 0
+   },
+   "2026-12-07": {
+    "t": "e",
+    "label": "Rodaje suave",
+    "km": 5,
+    "w": 0
+   },
+   "2026-12-08": {
+    "t": "q",
+    "label": "Tempo sintético",
+    "km": 8,
+    "w": 0
+   }
+  },
+  "health": [
+   {
+    "fecha": "2026-12-01",
+    "sueno_h": 6.1,
+    "sueno_pts": 55,
+    "profundo_h": 0.9,
+    "rem_h": 1.2,
+    "vfc": 44,
+    "vfc_7d": 50,
+    "vfc_estado": "LOW",
+    "vfc_baja": 48,
+    "vfc_alta": 60,
+    "fc_reposo": 52,
+    "bb_despertar": 38,
+    "bb_max": 70,
+    "bb_min": 15,
+    "estres": 30
+   },
+   {
+    "fecha": "2026-12-06",
+    "sueno_h": 6.8,
+    "sueno_pts": 65,
+    "profundo_h": 1.1,
+    "rem_h": 1.4,
+    "vfc": 52,
+    "vfc_7d": 53,
+    "vfc_estado": "BALANCED",
+    "vfc_baja": 48,
+    "vfc_alta": 60,
+    "fc_reposo": 50,
+    "bb_despertar": 80,
+    "bb_max": 88,
+    "bb_min": 30,
+    "estres": 22
+   },
+   {
+    "fecha": "2026-12-07",
+    "sueno_h": 7.8,
+    "sueno_pts": 82,
+    "profundo_h": 1.7,
+    "rem_h": 1.9,
+    "vfc": 58,
+    "vfc_7d": 55,
+    "vfc_estado": "BALANCED",
+    "vfc_baja": 50,
+    "vfc_alta": 62,
+    "fc_reposo": 48,
+    "bb_despertar": 80,
+    "bb_max": 92,
+    "bb_min": 25,
+    "estres": 20
+   },
+   {
+    "fecha": "2026-12-08",
+    "sueno_h": null,
+    "sueno_pts": null,
+    "profundo_h": null,
+    "rem_h": null,
+    "vfc": null,
+    "vfc_7d": null,
+    "vfc_estado": null,
+    "vfc_baja": null,
+    "vfc_alta": null,
+    "fc_reposo": null,
+    "bb_despertar": 72,
+    "bb_max": 85,
+    "bb_min": 20,
+    "estres": null
+   }
+  ],
+  "stats": [
+   {
+    "fecha": "2026-12-06",
+    "pasos": 12500,
+    "objetivo": 10000,
+    "kcal": 2650,
+    "kcal_activas": 480
+   },
+   {
+    "fecha": "2026-12-07",
+    "pasos": 8100,
+    "objetivo": 10000,
+    "kcal": 2400,
+    "kcal_activas": 420
+   }
+  ],
+  "D": [
+   {
+    "activityId": "1004",
+    "activityName": "Carrera sintética 4",
+    "activityTrainingLoad": 120,
+    "aerobicTrainingEffect": 3.6,
+    "averageHR": 148,
+    "averageSpeed": 2.73,
+    "avgGroundContactTime": 245,
+    "avgStrideLength": 110.5,
+    "avgVerticalOscillation": 8.2,
+    "avgVerticalRatio": 7.4,
+    "calories": 470,
+    "distance": 9020,
+    "duration": 3300,
+    "elevationGain": 12,
+    "fs": [
+     312,
+     498,
+     1380
+    ],
+    "locationName": "Sintético",
+    "maxHR": 165,
+    "startTimeLocal": "2026-12-05 10:10:35",
+    "type": "running",
+    "vO2MaxValue": 50
+   },
+   {
+    "activityId": "1003",
+    "activityName": "Carrera sintética 3",
+    "activityTrainingLoad": 120,
+    "aerobicTrainingEffect": 3,
+    "averageHR": 152,
+    "averageSpeed": 2.8,
+    "avgGroundContactTime": 245,
+    "avgStrideLength": 110.5,
+    "avgVerticalOscillation": 8.2,
+    "avgVerticalRatio": 7.4,
+    "calories": 430,
+    "distance": 6300,
+    "duration": 2250,
+    "elevationGain": 12,
+    "fs": [
+     308,
+     492,
+     1370
+    ],
+    "locationName": "Sintético",
+    "maxHR": 174,
+    "startTimeLocal": "2026-12-04 19:09:09",
+    "type": "running",
+    "vO2MaxValue": 50
+   },
+   {
+    "activityId": "1002",
+    "activityName": "Carrera sintética 2",
+    "activityTrainingLoad": 120,
+    "aerobicTrainingEffect": 3.4,
+    "averageHR": 158,
+    "averageSpeed": 2.91,
+    "avgGroundContactTime": 245,
+    "avgStrideLength": 110.5,
+    "avgVerticalOscillation": 8.2,
+    "avgVerticalRatio": 7.4,
+    "calories": 390,
+    "distance": 6110,
+    "duration": 2100,
+    "elevationGain": 12,
+    "fs": [
+     304,
+     486,
+     1360
+    ],
+    "locationName": "Sintético",
+    "maxHR": 178,
+    "startTimeLocal": "2026-12-02 20:02:24",
+    "type": "running",
+    "vO2MaxValue": 50
+   },
+   {
+    "activityId": "1001",
+    "activityName": "Carrera sintética 1",
+    "activityTrainingLoad": 120,
+    "aerobicTrainingEffect": 3.1,
+    "averageHR": 150,
+    "averageSpeed": 2.98,
+    "avgGroundContactTime": 245,
+    "avgStrideLength": 110.5,
+    "avgVerticalOscillation": 8.2,
+    "avgVerticalRatio": 7.4,
+    "calories": 350,
+    "distance": 4470,
+    "duration": 1500,
+    "elevationGain": 12,
+    "fs": [
+     300,
+     480,
+     1350
+    ],
+    "locationName": "Sintético",
+    "maxHR": 170,
+    "startTimeLocal": "2026-11-30 18:36:21",
+    "type": "running",
+    "vO2MaxValue": 50
+   },
+   {
+    "activityName": "Serie rápida",
+    "type": "running",
+    "startTimeLocal": "2026-11-30T08:00:00",
+    "distance": 9600,
+    "duration": 3000,
+    "calories": 700,
+    "averageHR": 175,
+    "maxHR": 185,
+    "averageSpeed": 3.2,
+    "aerobicTrainingEffect": 4.1,
+    "activityTrainingLoad": 180,
+    "locationName": "Pista"
+   },
+   {
+    "activityName": "Rodaje lento",
+    "type": "running",
+    "startTimeLocal": "2026-12-07T07:30:00",
+    "distance": 5200,
+    "duration": 1800,
+    "calories": 350,
+    "averageHR": 128,
+    "maxHR": 140,
+    "averageSpeed": 2.9,
+    "aerobicTrainingEffect": 2.1,
+    "activityTrainingLoad": 50,
+    "locationName": null
+   },
+   {
+    "activityName": "Spinning mañana",
+    "type": "indoor_cycling",
+    "startTimeLocal": "2026-12-07T19:00:00",
+    "distance": 0,
+    "duration": 2700,
+    "calories": 450,
+    "averageHR": 140,
+    "maxHR": 160,
+    "aerobicTrainingEffect": 3.6,
+    "activityTrainingLoad": 90,
+    "locationName": "Gimnasio"
+   },
+   {
+    "activityName": "Fuerza",
+    "type": "strength_training",
+    "startTimeLocal": "2026-12-01T19:00:00",
+    "distance": 0,
+    "duration": 2400,
+    "calories": 300,
+    "averageHR": 110,
+    "maxHR": 130,
+    "aerobicTrainingEffect": 1.2,
+    "activityTrainingLoad": 35,
+    "locationName": null
+   },
+   {
+    "activityName": "Tirada",
+    "type": "running",
+    "startTimeLocal": "2026-12-02T09:00:00",
+    "distance": 15100,
+    "duration": 5400,
+    "calories": 1100,
+    "averageHR": 150,
+    "maxHR": 168,
+    "averageSpeed": 2.8,
+    "aerobicTrainingEffect": 3.2,
+    "activityTrainingLoad": 150,
+    "locationName": "Casa de Campo"
+   },
+   {
+    "activityName": "Carrera sintética",
+    "type": "running",
+    "startTimeLocal": "2026-12-04T10:00:00",
+    "distance": 10050,
+    "duration": 3000,
+    "calories": 800,
+    "averageHR": 166,
+    "maxHR": 180,
+    "averageSpeed": 3.35,
+    "aerobicTrainingEffect": 4.5,
+    "activityTrainingLoad": 210,
+    "locationName": "Retiro"
+   }
+  ],
+  "fechas": [
+   "2026-11-28",
+   "2026-11-29",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09"
+  ]
+ }
+}

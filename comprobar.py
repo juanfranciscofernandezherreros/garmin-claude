@@ -1179,6 +1179,46 @@ def topologia(raiz=None):
     return _informe("topologia", errores)
 
 
+# ----------------------------------------------------------------------------- contrato de la API v1 (spec 0089)
+
+OPENAPI_V1 = ROOT / "docs" / "openapi-v1.json"
+
+
+def _api_generada():
+    """(aplicación, texto del OpenAPI que genera). No abre la base ni la red."""
+    for carpeta in (str(ROOT / "backend"), str(ROOT)):
+        if carpeta not in sys.path:
+            sys.path.insert(0, carpeta)
+    from app.main import crear_app
+    app = crear_app()
+    return app, json.dumps(app.openapi(), ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+
+
+def contrato(accion=None):
+    """docs/openapi-v1.json es lo que genera la API y las rutas de siempre siguen cubiertas (T043).
+    «actualizar» lo reescribe."""
+    print("Comprobando el contrato generado de la API v1")
+    if accion not in (None, "actualizar"):
+        return _informe("contrato", [f"opción desconocida «{accion}» (solo «actualizar»)"])
+    import notas_local
+    app, texto = _api_generada()
+    errores = []
+    if accion == "actualizar":
+        OPENAPI_V1.write_text(texto, encoding="utf-8", newline="\n")
+    elif not OPENAPI_V1.is_file() or OPENAPI_V1.read_text(encoding="utf-8") != texto:
+        errores.append("docs/openapi-v1.json no es el que genera la API: ejecuta «comprobar.py contrato actualizar»")
+    antiguas = {}
+    from app.api import compat
+    for ruta in compat.router.routes:
+        antiguas.setdefault(ruta.path, set()).update(m.lower() for m in ruta.methods)
+    propias = [r for r in notas_local.RUTAS if r.startswith("/api/") and not r.startswith("/api/docs/")]
+    for ruta in propias:
+        for metodo in sorted(notas_local.RUTAS[ruta] - antiguas.get(ruta, set())):
+            errores.append(f"la API nueva no cubre {metodo.upper()} {ruta}")
+    print(f"  {len(app.openapi()['paths'])} rutas v1; {len(propias)} rutas de siempre cubiertas por compatibilidad")
+    return _informe("contrato", errores)
+
+
 # ----------------------------------------------------------------------------- ci (spec 0085)
 
 CHECK_CI = "CI / calidad obligatoria"   # workflow «CI», job «calidad obligatoria»: el nombre que verá el ruleset de main
@@ -1243,6 +1283,30 @@ def _ci_pruebas(script):
     return r.returncode
 
 
+def _ci_backend(_=None):
+    print("Pruebas del backend (sin base real, sin Garmin y sin .env)")
+    entorno = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONPATH": os.pathsep.join([str(ROOT), str(ROOT / "backend")])}
+    r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=ROOT / "backend",
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", env=entorno, timeout=900)
+    salida = r.stderr.strip().splitlines()
+    print("\n".join(salida[-40:] if r.returncode else salida[-3:]))   # unittest informa por la salida de error
+    return r.returncode
+
+
+def _ci_frontend(_=None):
+    print("Pruebas del frontend sin navegador")
+    entorno = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    codigo = 0
+    for orden in ([sys.executable, "-m", "unittest", "discover", "-s", "frontend/tests"],
+                  [shutil.which("node"), "--test", "frontend/tests/http-client.test.js"]):
+        r = subprocess.run(orden, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env=entorno, timeout=600)
+        if r.returncode:
+            print((r.stdout + r.stderr).strip()[-2000:])
+        codigo = codigo or r.returncode
+    return codigo
+
+
 def _matriz_ci():
     """La matriz de CI: (id, qué comprueba, obligatoria, requisitos, función o motivo de la omisión).
 
@@ -1267,6 +1331,13 @@ def _matriz_ci():
          _ci_auditoria),
         ("conexion", "selección de base, TLS y errores sin la cadena", True, [("fichero", PRUEBAS_CONEXION)],
          _ci_conexion),
+        ("topologia", "estructura de backend y frontend", True, [], topologia),
+        ("backend", "unitarias, integración con dobles y contratos del backend", True,
+         [("modulo", "fastapi"), ("modulo", "pg8000"), ("programa", "node")], _ci_backend),
+        ("contrato-api", "OpenAPI generado y rutas de compatibilidad", True, [("modulo", "fastapi")], contrato),
+        ("frontend", "pruebas del frontend sin navegador", True, [("programa", "node")], _ci_frontend),
+        ("regresion", "regresión de la web en el navegador", False, [],
+         "necesita Edge o Chrome y los puertos 5180–5182: se ejecuta en local (frontend/tests/*-regression.js)"),
         ("dashboard", "dashboard.html", False, [], "necesita dashboard.html, que se genera con el plan de la base"),
         ("plan", "plan de la base", False, [], "lee el plan de la base: CI no tiene credenciales"),
         ("navegador", "pestañas en Edge o Chrome", False, [], "necesita dashboard.html y Edge o Chrome"),
@@ -1889,7 +1960,7 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci, "auditoria": auditoria, "topologia": topologia}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci, "auditoria": auditoria, "topologia": topologia, "contrato": contrato}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     args = sys.argv[2:4] if sys.argv[1] == "auditoria" else sys.argv[2:3]   # auditoria admite el commit objetivo

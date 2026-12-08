@@ -3,12 +3,15 @@ __pycache__/
 .garmin_tokens
 .garmin_tokens/
 data/
+# Código del frontend que lee los datos (spec 0093): no contiene datos
+!frontend/src/data/
 sync.log
 sync_output.log
 *.log
 dashboard.html
 # Página del frontend conectado (spec 0089): se genera al abrirlo
 frontend/dist/
+frontend/dist-react/
 frontend/node_modules/
 frontend/.vite/
 frontend/coverage/

@@ -261,3 +261,6 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 - 2026-12-08 — comienza la preparación de tareas aprobadas en la rama del cambio. Codex completa T001 y T002 como auditoría e inventario; Claude Code será responsable de la implementación conforme al principio IX.
 - 2026-12-08 — el propietario aclara que la comparación de actividades requiere conexión; el snapshot la deshabilita con «Requiere conexión» y conserva la consulta offline del resto de los datos. Si FastAPI no puede conectar con PostgreSQL, se muestra un error claro de base de datos no disponible.
 - 2026-12-08 — el propietario aprueba el plan revisado, con la comparación conectada y el reparto de roles del principio IX. Se autoriza preparar el handoff a Claude Code para continuar desde T003.
+- 2026-12-08 — desviación aprobada por el propietario: TypeScript 5.9 en lugar de 7.x, porque `openapi-typescript` 7 (`^5.x`) y `typescript-eslint` 8 (`<6.1.0`) aún no admiten la 7. Strict no se relaja.
+- 2026-12-08 — el propietario aprueba ampliar los esquemas de FastAPI para describir los datos que OpenAPI dejaba como objetos sin forma (dashboard, vistas, plan y comparación), sin cambiar las respuestas (FR-004).
+- 2026-12-08 — el propietario pide completar las tareas restantes, con las pruebas largas al final.

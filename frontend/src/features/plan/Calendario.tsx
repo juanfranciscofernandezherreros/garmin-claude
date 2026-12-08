@@ -83,7 +83,7 @@ export function Calendario({ v }: { v: Vistas }) {
                   aria-current={k === hoy ? 'date' : undefined}
                   className={cn(
                     'bg-tarjeta border-borde flex min-h-16 min-w-0 flex-col items-stretch gap-0.5 overflow-hidden rounded-lg border p-1 text-left',
-                    k.slice(0, 7) !== mes && 'opacity-40',
+                    k.slice(0, 7) !== mes && 'bg-fondo border-dashed',
                     k === hoy && 'border-acento border-2',
                     p?.tipo === 'r' && 'border-bad',
                     p?.club && 'border-club',

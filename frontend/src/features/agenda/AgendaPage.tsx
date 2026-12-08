@@ -42,7 +42,11 @@ function Dia({ d, hoy }: { d: Esquemas['DiaAgenda']; hoy: string }) {
           <h3 className="inline font-semibold">{d.dl}</h3>
           {d.fecha === hoy && <span className="bg-acento text-sobre-acento ml-2 rounded-full px-2 text-xs">Hoy</span>}
           {plan ? (
-            <button type="button" className="text-suave block text-left underline" onClick={() => abrirSesion(d.fecha)}>
+            <button
+              type="button"
+              className="text-suave my-0.5 block min-h-6 text-left underline"
+              onClick={() => abrirSesion(d.fecha)}
+            >
               {plan}
             </button>
           ) : (
@@ -54,7 +58,12 @@ function Dia({ d, hoy }: { d: Esquemas['DiaAgenda']; hoy: string }) {
         </span>
       </div>
       {d.acts.map((a) => (
-        <button key={a.id} type="button" className="text-acento block text-left" onClick={() => abrirActividad(a.id)}>
+        <button
+          key={a.id}
+          type="button"
+          className="text-acento my-0.5 block min-h-6 text-left"
+          onClick={() => abrirActividad(a.id)}
+        >
           {a.texto} →
         </button>
       ))}

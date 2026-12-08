@@ -79,7 +79,10 @@ function Agenda({ v }: { v: Vistas }) {
         {recomendado && (
           <span className="text-suave">
             {' '}
-            · el plan recomienda un día <b style={{ color: recomendado.col }}>{recomendado.tipo.toLowerCase()}</b>
+            · el plan recomienda un día{' '}
+            <b className="text-texto border-b-2" style={{ borderColor: recomendado.col }}>
+              {recomendado.tipo.toLowerCase()}
+            </b>
           </span>
         )}
       </p>

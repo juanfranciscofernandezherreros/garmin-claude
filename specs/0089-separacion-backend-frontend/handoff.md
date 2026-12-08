@@ -8,7 +8,7 @@
 - **Estado**: implementación
 - **Fase completada**: base, historias 1 a 4 y cierre salvo T040, T043, T051, T052 y T055
 - **Siguiente tarea autorizada**: T040
-- **Commit base**: 039da81
+- **Commit base**: a0e5aff
 - **Aprobaciones**: spec y plan aprobados por el propietario (registro de la spec)
 - **Comprobaciones**: con datos inventados: 196 pruebas de `backend/tests`, 7 de `frontend/tests`, 8 del cliente HTTP, regresiones conectada y sin conexión, vuelta atrás y `docs`, `specs`, `reglas`, `contrato`, `topologia`, `servidor` en OK; `git` en ERROR por el `core.hooksPath` de la copia de trabajo; `plan` omitida (sin `.env`). Sin ejecutar: CI en GitHub, dispositivo, APK de Cordova, reloj, Garmin real, base y datos reales y Supabase
 - **Bloqueos**: ninguno

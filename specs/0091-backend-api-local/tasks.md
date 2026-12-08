@@ -105,7 +105,7 @@
 
 **Objetivo**: verificar el cambio, actualizar documentación y cerrar la spec.
 
-- [ ] T038 Ejecutar comprobar.py coherencia, contratos, topologia, reglas, docs, specs, servidor y CI; las pruebas omitidas deben llevar motivo.
+- [ ] T038 Ejecutar comprobar.py coherencia, contrato, topologia, reglas, docs, specs, servidor y CI; las pruebas omitidas deben llevar motivo.
 - [ ] T039 Regenerar dashboard y snapshots sin sincronizar con Garmin real; usar solo base temporal o fixtures, con comandos backend.
 - [ ] T040 Revisar navegador de escritorio y 375 px, tema claro/oscuro, consola sin errores ni scroll horizontal.
 - [ ] T041 Verificar backend unitarias, integración local aislada, contratos, privacidad, frontend, golden y rendimiento sintético; no marcar no ejecutado como superado.
@@ -114,7 +114,7 @@
 - [ ] T044 Revisar pendientes de specs/0091-backend-api-local/spec.md; no reescribir specs históricas cerradas.
 - [ ] T045 Confirmar spec cerrada, todas las tareas verificadas, aprobaciones registradas y cierre válido con comprobar.py specs.
 - [ ] T046 Comprobar git status, git diff --check, core.hooksPath y rama; entregar lista de cambios, commits y verificaciones.
-- [ ] T047 Dejar handoff.md commiteado para Claude Code con la fase de implementación y siguiente tarea sin marcar; validar con comprobar.py transferencia.
+
 
 ---
 

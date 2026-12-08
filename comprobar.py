@@ -1660,6 +1660,11 @@ def apk(ruta=None):
         errores.append("cordova.js debe aparecer una vez")
     if 'name="viewport"' not in h:
         errores.append("falta la etiqueta viewport para móvil")
+    # Sin red ni base (spec 0089): la APK no habla con la API ni lleva cadenas de conexión
+    if "/api/v1/" in h:
+        errores.append("la APK lleva el cliente de la API (/api/v1/): tiene que funcionar sin conexión")
+    if re.search(r"postgres(?:ql)?://[^\s\"'<]+@", h):
+        errores.append("la APK lleva una cadena de conexión a la base")
     ext = re.findall(r"<(?:script|link|img|iframe)[^>]+(?:src|href)=[\"'](?:https?:)?//[^\"']+", h, re.I)
     for m in ext:
         errores.append(f"recurso externo (la app debe funcionar sin conexión): {m[:80]}")
@@ -1674,6 +1679,12 @@ def apk(ruta=None):
 
 
 # ----------------------------------------------------------------------------- android (spec 0033)
+
+def _version_de(fichero):
+    """El número de «VERSION = N» de un fichero del proyecto, o None."""
+    m = re.search(r"^VERSION = (\d+)", (ROOT / fichero).read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else None
+
 
 def android(ruta=None):
     """Comprueba android/app/src/main/assets/datos.json: versión que espera la app, apartados completos,
@@ -1698,6 +1709,8 @@ def android(ruta=None):
         errores.append("la versión de ui/exportar_app.js (VERSION) y la de Datos.kt (VERSION_DATOS) no coinciden")
     elif d.get("version") != int(v_js.group(1)):
         errores.append(f"datos.json es de la versión {d.get('version')}; la app espera {v_js.group(1)}: vuelve a generar")
+    if v_js and _version_de("backend/app/services/snapshot_service.py") != v_js.group(1):
+        errores.append("la versión de backend/app/services/snapshot_service.py y la de ui/exportar_app.js no coinciden")
     for k in ("generado", "hoy", "agenda", "hechas", "semanas", "carreras", "resumen"):
         if k not in d:
             errores.append(f"falta el apartado «{k}»")
@@ -1851,6 +1864,8 @@ def connectiq(carpeta=None):
             errores.append("hoy.json sin «l» o «d»")
         elif nombre_base == "reloj" and [k for k in ("v", "gen", "l", "sem", "car", "forma") if k not in d]:
             errores.append("reloj.json sin " + ", ".join(k for k in ("v", "gen", "l", "sem", "car", "forma") if k not in d))
+        elif nombre_base == "reloj" and str(d["v"]) != _version_de("backend/app/services/watch_snapshot.py"):
+            errores.append(f"reloj.json es de la versión {d['v']}: vuelve a generar")
         elif nombre_base.startswith("sem"):
             for dia in d.get("dias", []):
                 falta = [k for k in ("f", "t", "ti", "km", "w", "h", "c", "p") if k not in dia]

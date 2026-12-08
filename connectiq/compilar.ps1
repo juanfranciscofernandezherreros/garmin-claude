@@ -43,6 +43,9 @@ if (-not (Test-Path $clave)) {
 $faltan = @("hoy", "reloj", "sem0", "sem1", "sem2", "sem3", "sem4") | Where-Object { -not (Test-Path "resources\jsonData\$_.json") }
 if ($faltan) { Falta "faltan los datos del reloj ($($faltan -join ', ')): genera antes el dashboard con build_dashboard.py" }
 
+$version = (Get-Content "resources\jsonData\reloj.json" -Raw -Encoding UTF8 | ConvertFrom-Json).v
+if ($version -ne 1) { Falta "los datos del reloj son de otra version ($version; la app espera 1): vuelve a generar con build_dashboard.py" }
+
 # 4. Compilar
 try {
     New-Item -ItemType Directory -Force bin | Out-Null

@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: refactorizar integralmente garmin-claude para disponer de un backend y un frontend independientes, bien organizados y mantenidos dentro del mismo repositorio (monorepo), conservando la interfaz, las funciones actuales, la privacidad, la compatibilidad operativa y la paridad entre salidas.
 
@@ -213,3 +213,4 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 ## Registro de cambios de la spec
 
 - 2026-12-08 — creada en estado `borrador` tras auditoría del repositorio; rama `refactor/0089-separacion-backend-frontend`.
+- 2026-12-08 — aprobada por el usuario al solicitar la ejecución de `$speckit-plan`.

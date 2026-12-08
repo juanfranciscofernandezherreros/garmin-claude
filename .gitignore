@@ -5,6 +5,7 @@ __pycache__/
 data/
 # Código del frontend que lee los datos (spec 0093): no contiene datos
 !frontend/src/data/
+!frontend/tests/integration/data/
 sync.log
 sync_output.log
 *.log

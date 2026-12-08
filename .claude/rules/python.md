@@ -43,6 +43,9 @@ paths:
   - "backend/app/repositories/training_plan.py"
   - "backend/app/schemas/dashboard.py"
   - "backend/tests/unit/test_schemas_dashboard.py"
+  - "backend/tests/golden/__init__.py"
+  - "backend/tests/golden/referencia.py"
+  - "backend/tests/golden/test_referencia.py"
 ---
 
 <!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->

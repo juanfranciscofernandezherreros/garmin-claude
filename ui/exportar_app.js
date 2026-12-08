@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const VERSION = 15; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
+const VERSION = 16; // súbelo si cambia el formato; la app comprueba que coincide (Datos.kt → VERSION_DATOS)
 const [entrada, salida] = process.argv.slice(2);
 if (!entrada || !salida) { console.error("Uso: node ui/exportar_app.js <entrada.json> <salida.json>"); process.exit(2); }
 

@@ -88,16 +88,15 @@ fun FichaActividad(a: Actividad, r: ActLista, onVolver: () -> Unit) {
                 }
             }
             if (d.zonas.isNotEmpty()) item {
-                val tot = d.zonas.sumOf { it[1] }.takeIf { it > 0 } ?: 1.0
                 Tarjeta {
                     Etiqueta("Zonas de frecuencia cardíaca")
                     Row(Modifier.fillMaxWidth().height(14.dp).clip(RoundedCornerShape(7.dp))) {
-                        d.zonas.forEach { z -> if (z[1] > 0) Box(Modifier.weight((z[1] / tot).toFloat()).fillMaxHeight().background(ZONAS[z[0].toInt() - 1])) }
+                        d.zonas.forEach { z -> if (z[1] > 0) Box(Modifier.weight(z[1].toFloat()).fillMaxHeight().background(ZONAS[z[0].toInt() - 1])) }
                     }
-                    d.zonas.forEach { z ->
+                    d.zonas.forEachIndexed { i, z ->
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("●", color = ZONAS[z[0].toInt() - 1])
-                            Text("Z${z[0].toInt()} · ${fT(z[1])} (${Math.round(z[1] / tot * 100)}%)", fontSize = 13.sp)
+                            Text("Z${z[0].toInt()} · ${fT(z[1])} (${d.zonasPct.getOrNull(i)?.let { fR(it) } ?: "–"}%)", fontSize = 13.sp)
                         }
                     }
                 }

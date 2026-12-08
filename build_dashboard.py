@@ -74,7 +74,11 @@ def exportar_app(filas, detalle, pl, momento):
     print(r.stdout.strip() or "Aviso: la exportación de la app nativa no ha dicho nada")
     if r.returncode:
         print("Aviso: no se han exportado los datos de la app nativa:", r.stderr.strip()[-300:])
-    return not r.returncode
+        return False
+    # Las cifras que la app solo pinta las calcula el backend por los dos caminos (spec 0089, T037)
+    datos = json.loads(ASSETS_APP.read_text(encoding="utf-8"))
+    snapshot_files.escribir_app(snapshot_service.completar(datos), ASSETS_APP)
+    return True
 
 
 def leer_datos():

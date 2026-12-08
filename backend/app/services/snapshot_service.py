@@ -10,6 +10,7 @@ from datetime import date, timedelta
 from app.domain.calculations import actividad as ac
 from app.domain.calculations import agenda as ag
 from app.domain.calculations import forma_datos as fd
+from app.domain.calculations import instantanea
 from app.domain.calculations import nutricion as nu
 from app.domain.calculations import plan_pasos, salud
 from app.domain.calculations import plan_semana as ps
@@ -19,7 +20,7 @@ from app.domain.calculations.resumen import vol_barras
 from app.domain.calculations.tipos_actividad import T
 
 # Súbela si cambia el formato: tiene que coincidir con VERSION_DATOS de Datos.kt (y con VERSION de ui/exportar_app.js)
-VERSION = 15
+VERSION = 16
 
 # Color e icono de cada tipo de sesión y color de cada fase (ui/plan.js)
 COL = {"end": "#f43f5e", "gym": "#a855f7", "rest": "#94a3b8", "str": "#8b5cf6", "hx": "#eab308", "q": "#f97316",
@@ -232,6 +233,11 @@ def _resumen(coach):
             "volumen": vol_barras(coach.get("vol") or [])}
 
 
+def completar(datos):
+    """Añade las cifras derivadas que la app solo pinta (T037). También las usa el camino de siempre."""
+    return _como_json_de_js(instantanea.completar(datos))
+
+
 def offline(D, X, PL, generado, hoy):
     """El OfflineSnapshot. generado: «AAAA-MM-DDTHH:MM»; hoy: «AAAA-MM-DD»."""
     # Como en el fichero que recibía el exportador: claves de texto y nada que no sea JSON
@@ -239,7 +245,7 @@ def offline(D, X, PL, generado, hoy):
     M = dia_plan(pl["weeks"], pl["races"], pl.get("dias"))
     ctx = (pl["weeks"], pl["races"], pl["textos"].get("sin_deficit"), pl["textos"].get("nutricion_diaria"))
     peso = pl.get("weight") or {}
-    return _como_json_de_js({
+    return completar({
         "version": VERSION, "generado": generado, "hoy": hoy,
         "agenda": _agenda(pl, D, M, ctx),
         "hechas": _hechas(D),

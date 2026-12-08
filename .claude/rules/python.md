@@ -114,6 +114,7 @@ paths:
   - "backend/app/domain/calculations/plan_pasos.py"
   - "backend/app/domain/calculations/plan_semana.py"
   - "backend/app/domain/calculations/coherencia.py"
+  - "backend/app/domain/calculations/instantanea.py"
   - "backend/tests/unit/test_plan_resto.py"
   - "backend/app/domain/errors.py"
   - "backend/app/services/dashboard_service.py"

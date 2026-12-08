@@ -57,6 +57,8 @@ paths:
   - "backend/tests/unit/test_coach_equivalencia.py"
   - "backend/app/domain/calculations/peso.py"
   - "backend/tests/unit/test_calc_peso.py"
+  - "backend/app/domain/calculations/plan_diario.py"
+  - "backend/tests/unit/test_plan_diario.py"
 ---
 
 <!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->

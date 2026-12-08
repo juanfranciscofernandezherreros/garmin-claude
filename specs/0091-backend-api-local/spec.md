@@ -154,3 +154,5 @@ La persona mantiene el backend, los comandos de producto, el frontend y las herr
 
 - 2026-12-08 — creada.
 - 2026-12-08 — el propietario aprueba la spec al autorizar completar el proceso solicitado.
+
+- 2026-12-08 — plan, modelo, contrato, guía y tareas preparados; el propietario autoriza continuar sin preguntas y se registra la aprobación del plan.

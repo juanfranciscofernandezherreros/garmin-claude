@@ -108,4 +108,4 @@ No se justifica introducir framework, ORM, servicio remoto ni microservicio. La 
 
 ## Registro de aprobación del plan
 
-- Estado: pendiente de aprobación del propietario.
+- 2026-12-08 — el propietario autoriza completar todo el proceso sin nuevas preguntas; se registra la aprobación del plan.

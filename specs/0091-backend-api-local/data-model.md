@@ -83,7 +83,7 @@ Tablas: garmin.pesos y garmin.bascula.
 
 - Weight.user_id, fecha, origen, kg y actualizado. origen pertenece a garmin o manual; kg respeta el rango del esquema y fecha no puede ser futura al apuntar peso manual.
 - ScaleMeasurement.user_id y fecha identifican la medición. La fecha es local y única por usuario.
-- Campos de báscula: peso, puntuacion, grasa, grasa_perder, agua, visceral, osea, musculo, proteina, basal y edad; cada valor puede quedar ausente si no se midió.
+- Campos de báscula: ScaleMeasurement.peso, ScaleMeasurement.puntuacion, ScaleMeasurement.grasa, ScaleMeasurement.grasa_perder, ScaleMeasurement.agua, ScaleMeasurement.visceral, ScaleMeasurement.osea, ScaleMeasurement.musculo, ScaleMeasurement.proteina, ScaleMeasurement.basal y ScaleMeasurement.edad; cada valor puede quedar ausente si no se midió.
 - Límites actuales de garmin.bascula: peso 30–250; puntuacion 0–100; grasa 2–70; grasa_perder -50–100; agua 20–80; visceral 1–60; osea 0.5–10; musculo 10–150; proteina 5–40; basal 500–5000; edad 10–120.
 - El peso de báscula puede generar también el registro manual de peso según la regla existente.
 - Las operaciones soportadas actualmente por CLI (listar, apuntar, corregir y quitar) se exponen por API con las mismas validaciones y aislamiento de usuario.

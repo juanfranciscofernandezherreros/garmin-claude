@@ -2,7 +2,7 @@
 
 - **Spec**: 0093-modernizacion-frontend
 - **Rama**: refactor/0093-modernizacion-frontend
-- **Copia oficial**: C:\Develop\garmin-claude
+- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\admiring-brahmagupta-332174
 - **Agente emisor**: Codex
 - **Agente receptor**: Claude Code
 - **Estado**: tareas preparadas

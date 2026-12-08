@@ -93,6 +93,18 @@ paths:
   - "backend/app/domain/errors.py"
   - "backend/app/services/dashboard_service.py"
   - "backend/tests/unit/test_dashboard_service.py"
+  - "backend/app/main.py"
+  - "backend/app/api/router.py"
+  - "backend/app/api/v1/__init__.py"
+  - "backend/app/api/v1/dashboard.py"
+  - "backend/app/api/v1/notas.py"
+  - "backend/app/api/v1/comidas.py"
+  - "backend/app/repositories/notas.py"
+  - "backend/app/repositories/comidas.py"
+  - "backend/app/services/apuntes_service.py"
+  - "backend/app/schemas/apuntes.py"
+  - "backend/tests/contract/__init__.py"
+  - "backend/tests/contract/test_dashboard.py"
 ---
 
 <!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->

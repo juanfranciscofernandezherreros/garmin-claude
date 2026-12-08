@@ -112,8 +112,8 @@
 - [X] T042 Actualizar ARQUITECTURA.md con el mapa final de procesos, módulos, rutas, API, lanzadores y flujos de datos.
 - [X] T043 Verificar docs/fuente/ficheros.json, docs/fuente/historial.json y docs/ingenieria-inversa.html con comprobar.py docs después de la regeneración.
 - [X] T044 Revisar pendientes de specs/0091-backend-api-local/spec.md; no reescribir specs históricas cerradas.
-- [ ] T045 Confirmar spec cerrada, todas las tareas verificadas, aprobaciones registradas y cierre válido con comprobar.py specs.
-- [ ] T046 Comprobar git status, git diff --check, core.hooksPath y rama; entregar lista de cambios, commits y verificaciones.
+- [X] T045 Confirmar spec cerrada, todas las tareas verificadas, aprobaciones registradas y cierre válido con comprobar.py specs.
+- [X] T046 Comprobar git status, git diff --check, core.hooksPath y rama; entregar lista de cambios, commits y verificaciones.
 
 
 ---

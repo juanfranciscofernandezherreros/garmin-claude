@@ -444,16 +444,6 @@
   "que": "Formato y fechas en español (`fN`, `fT`, `fP`, `fR`, `fD`, `fH`, `fdS`, `lc`), `iso`, `wkOf`, `dayKey` y `RUN`. Se incrusta al principio del script del dashboard y es lo primero que carga `exportar_app.js`: los textos de las dos apps salen con el mismo formato (spec 0034).",
   "cuando": "En cada generación"
  },
- "ui/mobile.css": {
-  "grupo": "Dashboard",
-  "que": "Estilos para móvil: navbar fijo, densidad de tarjetas, tablas desplazables. Se incrusta en el HTML (web y APK).",
-  "cuando": "En cada generación"
- },
- "ui/mobile.js": {
-  "grupo": "Dashboard",
-  "que": "Tablas desplazables, versiones de `bars()`/`line()` al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML.",
-  "cuando": "En cada generación"
- },
  "ui/nutricion.js": {
   "grupo": "Dashboard",
   "que": "Sección Nutrición (spec 0034): `nutricionVista()` con el gasto, la proyección de peso, los tipos de día, la semana, los menús y las reglas, con los textos ya formateados. Lo usan el dashboard y la app nativa.",
@@ -818,5 +808,990 @@
   "grupo": "Claude",
   "que": "Manifiesto de la integración `codex` de Spec Kit (spec 0082): los skills de `.agents/skills/` y su huella.",
   "cuando": "Con `specify integration`"
+ },
+ "backend/README.md": {
+  "grupo": "Backend",
+  "que": "Arranque, privacidad, capas y pruebas del backend.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete `backend/app`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete `backend/app/api`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/app.py": {
+  "grupo": "Backend",
+  "que": "Documentación de la API (spec 0089, T041): OpenAPI generado y Swagger local en /api/v1/docs.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/compat.py": {
+  "grupo": "Backend",
+  "que": "Rutas antiguas sobre los mismos casos de uso (spec 0089, T042; contracts/api-v1.md «Compatibilidad»).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/errors.py": {
+  "grupo": "Backend",
+  "que": "Errores de la API (spec 0089, T006). Sin dependencias de FastAPI: los manejadores se registran aparte.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/router.py": {
+  "grupo": "Backend",
+  "que": "Router raíz /api/v1 (spec 0089, T017).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/security.py": {
+  "grupo": "Backend",
+  "que": "Defensas de la API local (spec 0089, T006): loopback, host, origen y cabecera. Sin login ni cookies.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/v1/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete `backend/app/api/v1`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/v1/comidas.py": {
+  "grupo": "Backend",
+  "que": "Agenda de comidas (spec 0089, T017). El texto nunca se escribe en el registro.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/v1/dashboard.py": {
+  "grupo": "Backend",
+  "que": "GET /api/v1/dashboard y /health (spec 0089, T017).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/v1/notas.py": {
+  "grupo": "Backend",
+  "que": "Notas (spec 0089, T017). El texto nunca se escribe en el registro.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/v1/plan.py": {
+  "grupo": "Backend",
+  "que": "Plan de entrenamiento (spec 0089, T028). El contenido nunca se escribe en el registro.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/v1/sync.py": {
+  "grupo": "Backend",
+  "que": "Sincronizar con Garmin (spec 0089, T028): lanza la política fija del dashboard.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/v1/vistas.py": {
+  "grupo": "Backend",
+  "que": "GET /api/v1/vistas y /comparacion (spec 0089, T057). Solo lectura: no escriben ni llaman fuera.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/config/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete `backend/app/config`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/config/logging.py": {
+  "grupo": "Backend",
+  "que": "Registro del backend sin secretos (spec 0089, T005). Oculta cadenas de conexión aunque se intenten escribir.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/config/settings.py": {
+  "grupo": "Backend",
+  "que": "Configuración del backend (spec 0089, T005). Solo lee el entorno; no guarda ni muestra secretos.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete `backend/app/domain`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete `backend/app/domain/calculations`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/actividad.py": {
+  "grupo": "Backend",
+  "que": "Sección Actividad (spec 0089, T015). Traslado de ui/actividad.js.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/agenda.py": {
+  "grupo": "Backend",
+  "que": "Agenda (spec 0089, T015). Traslado de ui/agenda.js: valoración de cada día y datos de días, semanas y actividades.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/articulos.py": {
+  "grupo": "Backend",
+  "que": "Pestaña Artículos (spec 0089, T015). Traslado de ui/articulos.js: los bloques «fechas» se resuelven contra el calendario del plan. Sin cambios de lógica. Solo stdlib. Equivalencia probada con casos_articulos.json.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/bascula.py": {
+  "grupo": "Backend",
+  "que": "Pestaña Peso: mediciones de la báscula y próxima revisión (spec 0089, T015). Traslado de ui/peso.js.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/coherencia.py": {
+  "grupo": "Backend",
+  "que": "Contradicciones entre pestañas (spec 0063). Traslado de coherencia() de ui/plan.js (spec 0089, T015), sin cambios de lógica ni de frases. Solo stdlib. Equivalencia probada con casos_plan_resto.json.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/comparar.py": {
+  "grupo": "Backend",
+  "que": "Comparar entrenamientos (spec 0081, T015). Traslado de ui/comparar.js: métricas por deporte, diferencias, colores, avisos, resumen por reglas y texto para copiar en Claude.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/datos_garmin.py": {
+  "grupo": "Backend",
+  "que": "Transformaciones de lo guardado de Garmin a los datos del dashboard (spec 0089, T015). Traslado de datos_dashboard.construir(), sin cambios de lógica. Solo stdlib.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/entrenamiento.py": {
+  "grupo": "Backend",
+  "que": "Cálculos de las actividades para el entrenador (spec 0089, T015d). Traslado literal de coach.py.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/forma.py": {
+  "grupo": "Backend",
+  "que": "Cálculos de recuperación y forma (spec 0089, T015c). Traslado literal de coach.py: los textos se quedan allí.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/forma_datos.py": {
+  "grupo": "Backend",
+  "que": "Datos de la sección Forma (spec 0089, T015). Traslado de ui/forma.js.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/formato_es.py": {
+  "grupo": "Backend",
+  "que": "Formato de números y fechas en español (spec 0089, T015e). Traslado de ui/formato.js y de toLocaleString('es-ES').",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/instantanea.py": {
+  "grupo": "Backend",
+  "que": "Cifras derivadas de la instantánea de las apps (spec 0089, T037): lo que antes calculaba la app nativa.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/nutricion.py": {
+  "grupo": "Backend",
+  "que": "Sección Nutrición (spec 0089, T015e): traslado de nutricionVista() de ui/nutricion.js.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/peso.py": {
+  "grupo": "Backend",
+  "que": "Cálculos del peso (spec 0089, T015d). Traslado de la parte numérica de coach.py; el texto se queda allí.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/plan.py": {
+  "grupo": "Backend",
+  "que": "Cálculos del plan y de las carreras (spec 0089, T015b). Única implementación: coach.py los importa de aquí.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/plan_diario.py": {
+  "grupo": "Backend",
+  "que": "Plan de cada día y su nutrición (spec 0089, T015e). Traslado de dayPlan() y nutDay() de ui/plan.js.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/plan_pasos.py": {
+  "grupo": "Backend",
+  "que": "Qué hacer en cada sesión (spec 0089, T015). Traslado de steps(), pasosBase() y huecosDelCalendario() de ui/plan.js, sin cambios de lógica. Solo stdlib. Equivalencia probada con casos_plan_resto.json.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/plan_semana.py": {
+  "grupo": "Backend",
+  "que": "Tarjeta de Hoy, semanas, fases y cumplimiento (spec 0089, T015). Traslado de ui/plan.js, sin cambios de lógica ni de textos. Solo stdlib. Equivalencia probada con casos_plan_resto.json.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/resumen.py": {
+  "grupo": "Backend",
+  "que": "Pestaña Resumen (spec 0089, T015). Traslado de ui/resumen.js: barras del volumen semanal. Sin cambios de lógica. Solo stdlib. Equivalencia probada con casos_articulos.json.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/salud.py": {
+  "grupo": "Backend",
+  "que": "Recuperación, sincronización y pasos de la sección Hoy (spec 0089, T015). Traslado de ui/salud.js.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/textos_nutricion.py": {
+  "grupo": "Backend",
+  "que": "Textos fijos de la sección Nutrición (spec 0089, T015e). Traslado literal de ui/nutricion.js.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/tipos_actividad.py": {
+  "grupo": "Backend",
+  "que": "Tipos de actividad de Garmin: nombre, icono y color (spec 0089, T015). Traslado de ui/tipos.js. Solo datos.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/util.py": {
+  "grupo": "Backend",
+  "que": "Utilidades numéricas de los cálculos (spec 0089, T015c). Solo stdlib.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/entities.py": {
+  "grupo": "Backend",
+  "que": "Entidades del dominio (spec 0089, T009; data-model.md). Sin credenciales, SQL ni HTTP.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/errors.py": {
+  "grupo": "Backend",
+  "que": "Errores del dominio (spec 0089). Sus mensajes se pueden enseñar: nunca llevan la cadena de conexión.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/plan_formato.py": {
+  "grupo": "Backend",
+  "que": "La forma del plan de entrenamiento (spec 0089, T027): montar, resolver y cambiar. Sin base ni red.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/ports.py": {
+  "grupo": "Backend",
+  "que": "Puertos del dominio (spec 0089, T007). Interfaces que implementan repositorios e integraciones.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/integrations/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete `backend/app/integrations`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/integrations/garmin_auth.py": {
+  "grupo": "Backend",
+  "que": "Credenciales de Garmin Connect (spec 0089, T025). El único sitio que sabe dónde están los tokens.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/integrations/garmin_client.py": {
+  "grupo": "Backend",
+  "que": "Conexión con Garmin Connect con los tokens guardados (spec 0089, T025).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/integrations/mcp_boundary.py": {
+  "grupo": "Backend",
+  "que": "Frontera para una futura integración MCP (spec 0089, T044; FR-018). No hay ninguna herramienta MCP.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/integrations/snapshot_files.py": {
+  "grupo": "Backend",
+  "que": "Escribe las instantáneas en los ficheros de las apps (spec 0089, T034). Todos están fuera de git.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/integrations/sync_runner.py": {
+  "grupo": "Backend",
+  "que": "Lanza los programas de la sincronización (spec 0089, T028): siempre estos dos, sin ningún argumento.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/main.py": {
+  "grupo": "Backend",
+  "que": "API local (spec 0089, T017; decisiones §1, §4 y §5). Solo en 127.0.0.1:5182.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/repositories/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete `backend/app/repositories`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/repositories/comidas.py": {
+  "grupo": "Backend",
+  "que": "Agenda de comidas (spec 0089, T017). Mismo SQL que operar_comidas() de notas_local.py, filtrado por usuario.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/repositories/connection.py": {
+  "grupo": "Backend",
+  "que": "Conexión a la base elegida en .env y usuario activo (spec 0089, T029): lo que hacía plan_bd.py.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/repositories/garmin_data.py": {
+  "grupo": "Backend",
+  "que": "Los datos de Garmin en la base (spec 0089, T014 y T029): lo que hacía datos_bd.py. Siempre del usuario activo y con upsert.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/repositories/notas.py": {
+  "grupo": "Backend",
+  "que": "Notas del usuario (spec 0089, T017). Mismo SQL que operar() de notas_local.py, siempre filtrado por usuario.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/repositories/training_plan.py": {
+  "grupo": "Backend",
+  "que": "El plan en la base (spec 0089, T014 y T029): lo que hacía plan_bd.py. El historial lo escribe la base sola.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/repositories/user_context.py": {
+  "grupo": "Backend",
+  "que": "Contexto del usuario activo (spec 0089, T008): el mismo criterio que connection.usuario_actual().",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete `backend/app/schemas`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/apuntes.py": {
+  "grupo": "Backend",
+  "que": "Esquemas de notas y comidas (spec 0089, T017; contracts/api-v1.md). Campos desconocidos: 422.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/common.py": {
+  "grupo": "Backend",
+  "que": "Base común de los esquemas (spec 0089, T009). Entradas estrictas: campos desconocidos dan 422.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/dashboard.py": {
+  "grupo": "Backend",
+  "que": "Respuesta de /api/v1/dashboard (spec 0089, T013; decisiones §5). Forma fija: version, generated_at, data, details, plan, sync y capabilities. data/details/plan conservan la forma semántica de api/datos (D, X, PL).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/errors.py": {
+  "grupo": "Backend",
+  "que": "Forma única de error de la API (spec 0089, T006 y decisiones §5).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/plan.py": {
+  "grupo": "Backend",
+  "que": "Plan (spec 0089, T028). Un cambio lleva siempre la versión que se leyó; la API no borra entradas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/sync.py": {
+  "grupo": "Backend",
+  "que": "Sincronización (spec 0089, T028): no admite ningún dato de entrada y devuelve solo recuentos y estado.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/vistas.py": {
+  "grupo": "Backend",
+  "que": "Vistas calculadas y comparación (spec 0089, T057; contracts/api-v1.md).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete `backend/app/services`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/apuntes_service.py": {
+  "grupo": "Backend",
+  "que": "Reglas de notas y comidas (spec 0089, T017): las mismas y con los mismos mensajes que notas_local.py.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/dashboard_service.py": {
+  "grupo": "Backend",
+  "que": "Caso de uso del dashboard (spec 0089, T016): lee, calcula y compone la respuesta. Sin presentación.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/plan_service.py": {
+  "grupo": "Backend",
+  "que": "El plan como caso de uso (spec 0089, T027): leerlo resuelto y cambiar una entrada con control de versión.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/snapshot_service.py": {
+  "grupo": "Backend",
+  "que": "Instantánea sin conexión de las apps (spec 0089, T034): OfflineSnapshot.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/sync_launcher.py": {
+  "grupo": "Backend",
+  "que": "Sincronizar desde la API (spec 0089, T028; spec 0058): una sola a la vez, con límite de tiempo y devolviendo solo recuentos. Nunca borra actividades ni escribe en Garmin.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/sync_service.py": {
+  "grupo": "Backend",
+  "que": "Sincronización con Garmin Connect (spec 0089, T026): lo que hacían garmin_sync.py y garmin_details.py.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/vistas_service.py": {
+  "grupo": "Backend",
+  "que": "Vistas calculadas de la web (spec 0089, T057): la página solo pinta. No lee nada: recibe (D, X, PL).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/watch_snapshot.py": {
+  "grupo": "Backend",
+  "que": "Instantánea reducida del reloj (spec 0089, T034; spec 0059): WatchSnapshot.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/constraints.txt": {
+  "grupo": "Backend",
+  "que": "Límites de versión de las dependencias del backend.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/pyproject.toml": {
+  "grupo": "Backend",
+  "que": "Proyecto Python del backend y sus dependencias.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/requirements.lock": {
+  "grupo": "Backend",
+  "que": "Dependencias del backend con versiones y hashes fijados.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/tests/__init__.py": {
+  "grupo": "Pruebas",
+  "que": "Paquete `backend/tests`.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/contract/__init__.py": {
+  "grupo": "Pruebas",
+  "que": "Paquete `backend/tests/contract`.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/contract/test_dashboard.py": {
+  "grupo": "Pruebas",
+  "que": "T022: contrato de dashboard, health, notas y comidas. Sin red, sin base y sin datos reales.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/contract/test_openapi.py": {
+  "grupo": "Pruebas",
+  "que": "T045 y SC-002: el OpenAPI generado coincide con el contrato y cada ruta tiene éxito, validación y error.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/contract/test_plan_sync.py": {
+  "grupo": "Pruebas",
+  "que": "T032: contrato de /plan y /sync. Sin red, sin base y sin Garmin: plan en memoria y ejecutor falso.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/fixtures/README.md": {
+  "grupo": "Pruebas",
+  "que": "Qué son los datos sintéticos de las pruebas.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/fixtures/actividades.json": {
+  "grupo": "Pruebas",
+  "que": "Datos sintéticos para las pruebas del backend.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/fixtures/comidas.json": {
+  "grupo": "Pruebas",
+  "que": "Datos sintéticos para las pruebas del backend.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/fixtures/dashboard.json": {
+  "grupo": "Pruebas",
+  "que": "Datos sintéticos para las pruebas del backend.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/fixtures/notas.json": {
+  "grupo": "Pruebas",
+  "que": "Datos sintéticos para las pruebas del backend.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/fixtures/plan.json": {
+  "grupo": "Pruebas",
+  "que": "Datos sintéticos para las pruebas del backend.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/fixtures/sincronizacion.json": {
+  "grupo": "Pruebas",
+  "que": "Datos sintéticos para las pruebas del backend.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/fixtures/snapshots.json": {
+  "grupo": "Pruebas",
+  "que": "Datos sintéticos para las pruebas del backend.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/__init__.py": {
+  "grupo": "Pruebas",
+  "que": "Paquete `backend/tests/golden`.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_actividad.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de ui/actividad.js (spec 0089, T015, paso 8). El reloj se fija a 2026-12-08 12:00. node backend/tests/golden/capturar_actividad.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_agenda.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de la Agenda de ui/agenda.js (spec 0089, T015, paso 9). Plan y salud sintéticos en 2026. node backend/tests/golden/capturar_agenda.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_articulos.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de ui/articulos.js y ui/resumen.js (spec 0089, T015, paso 11). node backend/tests/golden/capturar_articulos.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_bascula.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de basculaDatos() y proximaRevision() de ui/peso.js (spec 0089, T015, paso 6). node backend/tests/golden/capturar_bascula.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_calendario.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de comidaDelDia() y calendarioNutricion() de ui/nutricion.js (spec 0089, T015e, paso 4). node backend/tests/golden/capturar_calendario.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_coach.py": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de coach() con variantes de la forma, la recuperación y la última carrera (spec 0089, T015c). Se ejecuta antes de extraer los cálculos; el test compara después.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_comparar.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de ui/comparar.js (spec 0089, T015, paso 10): todas las parejas de un conjunto de actividades sintéticas, con su resumen y su texto para Claude, y la selección. node backend/tests/golden/capturar_comparar.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_datos.py": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de las transformaciones de datos_dashboard.construir() con huecos y casos límite (spec 0089, T015). DATOS SINTÉTICOS. Se ejecuta antes del traslado; el test compara después.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_dia.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de dayPlan() y nutDay() de ui/plan.js (spec 0089, T015e, paso 2). Parte de la referencia sintética (referencia.json) y cambia solo lo que cada variante prueba. Guarda, por variante, el plan de entrada y la salida de Node. node backend/tests/golden/capturar_dia.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_forma.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de ui/forma.js (spec 0089, T015). El reloj se fija a 2026-12-08 12:00. node backend/tests/golden/capturar_forma.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_nutricion.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de la sección Nutrición (spec 0089, T015e). Evalúa ui/*.js como hace exportar_app.js y guarda nutricionVista() con la referencia sintética. Sin DOM ni red. node backend/tests/golden/capturar_nutricion.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_plan.py": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de las funciones de plan de coach.py (spec 0089, T015b, paso 2).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_plan_resto.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia del resto de ui/plan.js (spec 0089, T015): qué hacer, tarjeta de Hoy, semanas y fases, cumplimiento y coherencia. DATOS SINTÉTICOS. Se ejecuta antes del traslado. node backend/tests/golden/capturar_plan_resto.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/capturar_salud.js": {
+  "grupo": "Pruebas",
+  "que": "Captura de referencia de recuperacionDatos(), sincronizacionDatos() y pasosDatos() de ui/salud.js (spec 0089, T015, paso 7). node backend/tests/golden/capturar_salud.js",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_actividad.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_agenda.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_articulos.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_bascula.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_calendario.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_coach.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_comparar.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_datos.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_dia.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_forma.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_nutricion.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_plan.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_plan_resto.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/casos_salud.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/referencia.json": {
+  "grupo": "Pruebas",
+  "que": "Salida de referencia capturada con datos sintéticos para las pruebas de equivalencia.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/referencia.py": {
+  "grupo": "Pruebas",
+  "que": "Referencia de equivalencia del dashboard (spec 0089, T015a). DATOS SINTÉTICOS, sin base ni Garmin.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/golden/test_referencia.py": {
+  "grupo": "Pruebas",
+  "que": "T015a: la salida de construir() con datos sintéticos no cambia sin querer (spec 0089, decisión §6).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/integration/__init__.py": {
+  "grupo": "Pruebas",
+  "que": "Paquete `backend/tests/integration`.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/integration/pg_efimero.py": {
+  "grupo": "Pruebas",
+  "que": "Un PostgreSQL desechable para las pruebas de integración (spec 0089, T030).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/integration/test_repositories.py": {
+  "grupo": "Pruebas",
+  "que": "T030: lecturas y escrituras en la base, con un PostgreSQL desechable y datos inventados.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/integration/test_snapshots.py": {
+  "grupo": "Pruebas",
+  "que": "T039: la instantánea de las apps es la misma que escribía ui/exportar_app.js, y la del reloj no lleva nulos.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/integration/test_sync.py": {
+  "grupo": "Pruebas",
+  "que": "T031: la sincronización completa con un Garmin falso y un PostgreSQL desechable.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/integration/test_vistas.py": {
+  "grupo": "Pruebas",
+  "que": "T057: las vistas de la API dan lo mismo que los cálculos de ui/*.js que van a sustituir. DATOS INVENTADOS.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/__init__.py": {
+  "grupo": "Pruebas",
+  "que": "Paquete `backend/tests/unit`.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_actividad.py": {
+  "grupo": "Pruebas",
+  "que": "T015: la sección Actividad del dominio da lo mismo que ui/actividad.js (casos_actividad.json, capturados con Node y el reloj fijado a 2026-12-08 12:00).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_agenda.py": {
+  "grupo": "Pruebas",
+  "que": "T015: la Agenda del dominio da lo mismo que ui/agenda.js (casos_agenda.json, capturados con Node y un plan y salud sintéticos en 2026).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_architecture.py": {
+  "grupo": "Pruebas",
+  "que": "T011: dependencias entre capas (decisiones §3). Lee el código con ast; no importa nada.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_articulos_resumen.py": {
+  "grupo": "Pruebas",
+  "que": "T015: artículos y barras del resumen del dominio dan lo mismo que ui/articulos.js y ui/resumen.js (casos_articulos.json, capturados con Node sobre el plan sintético).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_bascula.py": {
+  "grupo": "Pruebas",
+  "que": "T015: la pestaña Peso del dominio da lo mismo que basculaDatos() de ui/peso.js (casos_bascula.json, capturados con Node antes del traslado).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_calc_forma.py": {
+  "grupo": "Pruebas",
+  "que": "T015c: casos límite de recuperación y forma (listas vacías, una sola medición).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_calc_peso.py": {
+  "grupo": "Pruebas",
+  "que": "T015d: casos del peso (límite de meta, umbral de cambio y referencia de 21 días).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_calc_plan.py": {
+  "grupo": "Pruebas",
+  "que": "T015b: el cálculo del plan del dominio da lo mismo que el código anterior (casos_plan.json, capturados antes del traslado).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_calendario_nutricion.py": {
+  "grupo": "Pruebas",
+  "que": "T015e: el calendario de comidas y la comida de cada día del dominio dan lo mismo que las de ui/nutricion.js (casos_calendario.json, capturados con Node antes del traslado).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_coach_equivalencia.py": {
+  "grupo": "Pruebas",
+  "que": "T015c: coach() con las variantes de forma, recuperación y predicción da lo mismo que antes del traslado.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_comparar.py": {
+  "grupo": "Pruebas",
+  "que": "T015: la comparación de entrenamientos del dominio da lo mismo que ui/comparar.js (casos_comparar.json, capturados con Node sobre actividades sintéticas).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_compat.py": {
+  "grupo": "Pruebas",
+  "que": "T045: las rutas antiguas delegan en los mismos casos de uso y la frontera MCP sigue aislada.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_config.py": {
+  "grupo": "Pruebas",
+  "que": "T010: configuración y registro sin secretos. Sin servicios reales.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_dashboard_service.py": {
+  "grupo": "Pruebas",
+  "que": "T016: el servicio compone lo mismo que datos_dashboard.construir(), sin base ni Garmin.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_datos_garmin.py": {
+  "grupo": "Pruebas",
+  "que": "T015: las transformaciones del dominio dan lo mismo que datos_dashboard.construir() (referencia.json y casos_datos.json, capturados antes del traslado).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_entrenamiento.py": {
+  "grupo": "Pruebas",
+  "que": "T015d: los cálculos de actividades del dominio (ventanas, kilómetros, zonas y serie de volumen).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_errors.py": {
+  "grupo": "Pruebas",
+  "que": "T010: errores y defensas de la API. Sin FastAPI ni servicios reales.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_forma_datos.py": {
+  "grupo": "Pruebas",
+  "que": "T015: los datos de Forma del dominio dan lo mismo que ui/forma.js (casos_forma.json, capturados con Node antes del traslado, con el reloj en 2026-12-08).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_nutricion.py": {
+  "grupo": "Pruebas",
+  "que": "T015e: la vista de Nutrición del dominio da lo mismo que nutricionVista() de ui/nutricion.js (casos_nutricion.json, capturados con Node antes del traslado). También prueba el formato en español.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_plan_diario.py": {
+  "grupo": "Pruebas",
+  "que": "T015e: el plan diario y la nutrición del dominio dan lo mismo que dayPlan() y nutDay() de ui/plan.js (casos_dia.json, capturados con Node antes del traslado).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_plan_resto.py": {
+  "grupo": "Pruebas",
+  "que": "T015: qué hacer, tarjeta de Hoy, semanas, cumplimiento y coherencia dan lo mismo que ui/plan.js (casos_plan_resto.json, capturados con Node antes del traslado).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_salud.py": {
+  "grupo": "Pruebas",
+  "que": "T015: recuperación, sincronización y pasos del dominio dan lo mismo que ui/salud.js (casos_salud.json, capturados con Node antes del traslado).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_schemas_dashboard.py": {
+  "grupo": "Pruebas",
+  "que": "T013: el esquema de /api/v1/dashboard acepta el fixture sintético y rechaza campos desconocidos.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_topologia.py": {
+  "grupo": "Pruebas",
+  "que": "T012: comprobar.py topologia detecta capas que faltan y un frontend que toca datos.",
+  "cuando": "Al probar"
+ },
+ "docs/openapi-v1.json": {
+  "grupo": "Documentación",
+  "que": "OpenAPI de `/api/v1/` generado por la API; `comprobar.py contrato` lo compara.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/ensamblar.py": {
+  "grupo": "Frontend",
+  "que": "Monta la página del dashboard a partir de frontend/src/ y ui/*.js (spec 0089, T019). Solo une ficheros: no calcula ni lee datos.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/.gitkeep": {
+  "grupo": "Frontend",
+  "que": "Marcador de la carpeta de la página.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/app.js": {
+  "grupo": "Frontend",
+  "que": "Arranque del frontend conectado (spec 0089, T020). Pide el dashboard a la API, lo deja donde la página lo lee y carga la página. No calcula nada: solo da formato a la hora de lectura.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/base.js": {
+  "grupo": "Frontend",
+  "que": "Arranque de la página: datos incrustados, estado `st` y utilidades.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/detalle.js": {
+  "grupo": "Frontend",
+  "que": "Cajón con el detalle de una actividad.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/graficos.js": {
+  "grupo": "Frontend",
+  "que": "Gráficas de barras y de líneas en SVG.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/mobile.js": {
+  "grupo": "Frontend",
+  "que": "Comportamiento móvil: tablas desplazables, gráficas al ancho real y botón atrás.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/navegacion.js": {
+  "grupo": "Frontend",
+  "que": "Pestañas, filtros, tema, aviso de coherencia y botón de sincronizar.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/vistas.js": {
+  "grupo": "Frontend",
+  "que": "Vistas calculadas por el backend (spec 0089, T058): la página las busca y las pinta, no calcula nada. Solo decide, con la fecha del dispositivo, cuál enseña.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/http/api.js": {
+  "grupo": "Frontend",
+  "que": "Operaciones de la API v1 que usa el frontend (spec 0089, T018; contracts/api-v1.md). Se carga después de client.js. No calcula nada: pide, guarda y devuelve lo que diga el backend. Sin DOM.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/http/client.js": {
+  "grupo": "Frontend",
+  "que": "Cliente HTTP del frontend (spec 0089, T018). Solo habla con la API /api/v1/ del backend local: ni base de datos, ni Garmin, ni credenciales. Script clásico (se puede incrustar en un HTML) y también módulo de Node para las pruebas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/actividad.js": {
+  "grupo": "Frontend",
+  "que": "Pestaña Actividad.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/agenda.js": {
+  "grupo": "Frontend",
+  "que": "Pestaña Agenda.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/apuntes.js": {
+  "grupo": "Frontend",
+  "que": "Pestaña Notas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/articulos.js": {
+  "grupo": "Frontend",
+  "que": "Pestaña Artículos.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/comidas.js": {
+  "grupo": "Frontend",
+  "que": "Agenda de comidas en el frontend conectado (spec 0089, T020): la página pide igual que siempre y aquí se contesta con la API v1.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/comparar.js": {
+  "grupo": "Frontend",
+  "que": "Comparar dos entrenamientos: por la API o, sin conexión, con `ui/comparar.js`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/dashboard.js": {
+  "grupo": "Frontend",
+  "que": "Dashboard conectado (spec 0089, T020): vuelve a pedir los datos al cambiar de pestaña, como la web actual (notas_local.py), y enseña solo lo que la API dice que puede hacer.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/forma.js": {
+  "grupo": "Frontend",
+  "que": "Pestaña Forma.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/hoy.js": {
+  "grupo": "Frontend",
+  "que": "Recuperación de la pestaña Hoy y sus gráficas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/notas.js": {
+  "grupo": "Frontend",
+  "que": "Pestaña Notas en el frontend conectado (spec 0089, T020): la página pide igual que siempre y aquí se contesta con la API v1.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/nutricion-calendario.js": {
+  "grupo": "Frontend",
+  "que": "Calendario de comidas de Nutrición.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/nutricion.js": {
+  "grupo": "Frontend",
+  "que": "Pestaña Nutrición y agenda de comidas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/peso.js": {
+  "grupo": "Frontend",
+  "que": "Pestaña Peso.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/plan.js": {
+  "grupo": "Frontend",
+  "que": "Pestaña Plan, ficha del día y calendario.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/plantilla.html": {
+  "grupo": "Frontend",
+  "que": "Marcado de la página, con las marcas que rellena el montaje.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/pages/resumen.js": {
+  "grupo": "Frontend",
+  "que": "Portada de Hoy, umbral, pasos y pestaña Resumen.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/styles/dashboard.css": {
+  "grupo": "Frontend",
+  "que": "Estilos de la página.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/styles/mobile.css": {
+  "grupo": "Frontend",
+  "que": "Diseño móvil del dashboard (web y APK).",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/tests/README.md": {
+  "grupo": "Pruebas",
+  "que": "Qué comprueba cada prueba del frontend.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/dashboard-regression.js": {
+  "grupo": "Pruebas",
+  "que": "Regresión del dashboard conectado (spec 0089, T023). Con datos inventados: ni base, ni Garmin, ni .env.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/http-client.test.js": {
+  "grupo": "Pruebas",
+  "que": "Pruebas del cliente HTTP (spec 0089, T018). Con un fetch de mentira: sin red, sin base y sin datos reales. Se ejecutan con: node --test frontend/tests/http-client.test.js",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/offline-regression.js": {
+  "grupo": "Pruebas",
+  "que": "Las salidas sin conexión (spec 0089, T039). Con datos inventados: ni base, ni Garmin, ni .env.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/pagina_offline.py": {
+  "grupo": "Pruebas",
+  "que": "Las salidas sin conexión con DATOS INVENTADOS, para offline-regression.js (spec 0089, T039).",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/servidor_prueba.py": {
+  "grupo": "Pruebas",
+  "que": "Servidores de la regresión del dashboard (spec 0089, T023). DATOS INVENTADOS: sin base, sin Garmin y sin .env.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/test_ensamblar.py": {
+  "grupo": "Pruebas",
+  "que": "Montaje de la página (spec 0089, T019 y T020). Sin red, sin base y sin datos.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/test_lanzador.py": {
+  "grupo": "Pruebas",
+  "que": "Arranque y cierre del frontend y el backend separados (spec 0089, T021). Con piezas falsas: sin puertos ni base.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/performance/__init__.py": {
+  "grupo": "Pruebas",
+  "que": "Paquete `backend/tests/performance`.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/performance/test_local_latency.py": {
+  "grupo": "Pruebas",
+  "que": "Latencia local de la API con datos inventados (spec 0089, SC-011).",
+  "cuando": "Al probar"
  }
 }

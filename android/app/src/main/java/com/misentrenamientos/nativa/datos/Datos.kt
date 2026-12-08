@@ -7,7 +7,7 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 /** Versión del formato de assets/datos.json que entiende esta app. Debe coincidir con VERSION de ui/exportar_app.js. */
-const val VERSION_DATOS = 15
+const val VERSION_DATOS = 16
 
 @Serializable
 data class Datos(
@@ -27,6 +27,8 @@ data class Datos(
     val semanas: List<Semana> = emptyList(),
     val carreras: List<Carrera> = emptyList(),
     val resumen: Resumen? = null,
+    /** Km de carrera previstos y hechos de cada semana, por su lunes: los calcula el backend (spec 0089). */
+    val kmSemanas: Map<String, KmSemana> = emptyMap(),
 ) {
     private val porFecha by lazy { agenda.associateBy { it.fecha } }
     fun dia(fecha: String): Dia? = porFecha[fecha]
@@ -42,10 +44,10 @@ data class Datos(
     fun semanaDe(fecha: String): Semana? =
         semanas.filter { it.lunes <= fecha }.maxByOrNull { it.lunes }
             ?.takeIf { LocalDate.parse(it.lunes).plusDays(6).toString() >= fecha }
-
-    fun diasDeSemana(s: Semana): List<String> =
-        (0L..6L).map { LocalDate.parse(s.lunes).plusDays(it).toString() }
 }
+
+@Serializable
+data class KmSemana(val plan: Double = 0.0, val hecho: Double = 0.0)
 
 @Serializable
 data class Dia(
@@ -55,6 +57,8 @@ data class Dia(
     val km: Double = 0.0,
     val semana: Int = 0,
     val fase: String = "",
+    /** Qué día enseña la tarjeta Hoy cuando hoy es este: él mismo o el siguiente. */
+    val tarjeta: String = "",
     val color: String = "#94a3b8",
     val icono: String = "",
     val pendiente: Boolean = false,
@@ -252,7 +256,7 @@ data class Salud30(val fecha: String, val sueno_h: Double? = null, val sueno_pts
                    val vfc: Double? = null, val fc_reposo: Double? = null)
 
 @Serializable
-data class Pasos30(val fecha: String, val pasos: Double, val objetivo: Double, val kcal: Double, val kcal_activas: Double)
+data class Pasos30(val fecha: String, val pasos: Double, val objetivo: Double, val kcal: Double, val kcal_activas: Double, val pct: Double? = null)
 
 // ---- Actividad (spec 0034): cada periodo y tipo lo calcula ui/actividad.js, igual que en el dashboard
 
@@ -309,6 +313,7 @@ data class ActLista(
 @Serializable
 data class Detalle(
     val kpis: List<KpiAct> = emptyList(), val wx: List<Double>? = null, val zonas: List<List<Double>> = emptyList(),
+    val zonasPct: List<Double?> = emptyList(),
     val s: SerieDet? = null, val vueltas: List<List<Double?>> = emptyList(), val series: List<List<kotlinx.serialization.json.JsonElement?>> = emptyList(),
 )
 

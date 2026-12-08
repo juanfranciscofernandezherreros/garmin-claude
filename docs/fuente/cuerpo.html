@@ -124,6 +124,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
  <div class="tarjeta"><h4>Generación</h4><p><code>build_dashboard.py</code> une datos, plan y Resumen (<code>coach.py</code>) y escribe <code>dashboard.html</code>.</p></div>
  <div class="tarjeta"><h4>Comprobación</h4><p>Cada generación se comprueba sola, también en un navegador sin ventana. Si algo falla, se para y lo enseña.</p></div>
 </div>
+<p><b>Backend y frontend separados (spec 0089).</b> Los cálculos, la base, Garmin y la API local (<code>/api/v1/</code>, solo en 127.0.0.1) están en <code>backend/</code>; la página, en <code>frontend/</code>, solo pinta las vistas que calcula Python. Por defecto sigue el camino de siempre; con <code>GARMIN_LEGACY_DASHBOARD=0</code> la web pide los datos a la API. <code>ui/*.js</code> queda para la app nativa y las comprobaciones.</p>
 </section>
 
 <section id="ficheros">
@@ -173,7 +174,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
  <li><b>Peso, umbral, pasos y recuperación</b>: listas de objetos con nombre (<code>{fecha, kg}</code>, <code>{fecha, velocidad, fc, potencia}</code>, <code>{fecha, pasos, kcal…}</code>, <code>{fecha, sueno_h, vfc…}</code>).</li>
  <li><b>Forma</b>: <code>PL.vo2</code> = <code>{fecha, valor}</code>, <code>PL.pred</code> = <code>{fecha, t5k, t10k, media, maraton}</code> en segundos.</li>
  <li><b>Resumen</b>: <code>coach(rows, DET, PL)</code>. Si fallara, el dashboard se genera igualmente con un aviso.</li>
- <li><b>Plantilla</b>: sustituye <code>__DATA__</code>, <code>__DET__</code> y <code>__PLAN__</code> por JSON (con <code>&lt;/</code> escapado para no cerrar el <code>&lt;script&gt;</code>), e incrusta <code>ui/mobile.css</code> y <code>ui/mobile.js</code>.</li>
+ <li><b>Plantilla</b>: sustituye <code>__DATA__</code>, <code>__DET__</code>, <code>__PLAN__</code> y <code>__VISTAS__</code> (los resultados calculados en Python) por JSON (con <code>&lt;/</code> escapado para no cerrar el <code>&lt;script&gt;</code>), e incrusta <code>frontend/src/styles/mobile.css</code> y <code>frontend/src/components/mobile.js</code>.</li>
  <li><b>Escribe</b> <code>dashboard.html</code> y ejecuta <code>comprobar.py dashboard</code> y, si pasa, <code>comprobar.py navegador</code>. Sale con 1 si algo falla, para que el <code>.bat</code> se pare.</li>
 </ol>
 <h3>Lo que llega al navegador</h3>
@@ -258,8 +259,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 <h3>Piezas reutilizables</h3>
 <div class="grid2">
  <div class="tarjeta"><h4>Navbar superior · <code>navMenu(abrir)</code></h4><p>Único menú, fijo arriba en todos los anchos (specs 0026 a 0028). Enlaces solo con texto; desde 1100 px en línea con la activa subrayada, y por debajo un botón ☰ que despliega las secciones y se cierra al elegir, con clic fuera o con Escape. Sin barra inferior.</p></div>
- <div class="tarjeta"><h4><code>bars(el, datos, op)</code></h4><p>Barras en SVG con tooltip. Opciones <code>paso</code> y <code>tfmt</code> para marcas redondas (eje de sueño). <code>ui/mobile.js</code> la sustituye por una versión al ancho real: un cambio va en las dos.</p></div>
- <div class="tarjeta"><h4><code>line(el, xs, series, op)</code></h4><p>Líneas en SVG con cursor y tooltip; cada serie con su escala. También la sustituye <code>ui/mobile.js</code>.</p></div>
+ <div class="tarjeta"><h4><code>bars(el, datos, op)</code></h4><p>Barras en SVG con tooltip. Opciones <code>paso</code> y <code>tfmt</code> para marcas redondas (eje de sueño). <code>frontend/src/components/mobile.js</code> la sustituye por una versión al ancho real: un cambio va en las dos.</p></div>
+ <div class="tarjeta"><h4><code>line(el, xs, series, op)</code></h4><p>Líneas en SVG con cursor y tooltip; cada serie con su escala. También la sustituye <code>frontend/src/components/mobile.js</code>.</p></div>
  <div class="tarjeta"><h4><code>openAct(id)</code> · <code>openSession(fecha)</code></h4><p>Cajones con el detalle de una actividad (vueltas, zonas, series, clima) o la sesión de un día (Qué hacer, alimentación, lo hecho).</p></div>
  <div class="tarjeta"><h4><code>agVerdict()</code></h4><p>Valoración de cada día de la Agenda: Cumplido (85–120 % de los km), Más corto/largo, Cambiado por…, No hecho, Extra en día de descanso, Hecho, más intenso (límites de FC leídos del plan).</p></div>
 </div>
@@ -268,7 +269,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
  <li><b>Colores de estado</b> con variables: <code>--ok</code>, <code>--warn</code>, <code>--bad</code>, <code>--neutral</code>, con versión clara y oscura. Los colores de tipo de actividad y de series de gráficas son fijos.</li>
  <li><b>Decimales con coma</b> en todo lo visible (<code>fN</code>, <code>fR</code>); los datos internos y las coordenadas SVG siguen con punto.</li>
  <li><b>Tema</b> claro u oscuro según el sistema o el botón; atributo <code>data-theme</code> en <code>&lt;html&gt;</code>.</li>
- <li><b>Móvil</b> (≤ 860 px, <code>ui/mobile.*</code>): barra inferior con iconos, tablas desplazables, gráficas al ancho real, tarjetas compactas y cajón que se cierra con un gesto.</li>
+ <li><b>Móvil</b> (≤ 860 px, <code>frontend/src/**/mobile.*</code>): barra inferior con iconos, tablas desplazables, gráficas al ancho real, tarjetas compactas y cajón que se cierra con un gesto.</li>
 </ul>
 </section>
 
@@ -347,13 +348,13 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <tr><td>Cambiar qué toca cada día de la semana tipo</td><td><code>dayPlan()</code> en <code>build_dashboard.py</code></td><td>spec SDD</td></tr>
 <tr><td>Hacer el Resumen más exigente o más suave</td><td><code>coach.py</code></td><td>regla <code>resumen.md</code></td></tr>
 <tr><td>Enviar un entrenamiento al reloj</td><td>script nuevo en <code>scripts/entrenamientos/</code></td><td><code>scripts/entrenamientos/README.md</code></td></tr>
-<tr><td>Cambiar el aspecto en móvil</td><td><code>ui/mobile.css</code> / <code>ui/mobile.js</code></td><td>spec SDD y revisión en el navegador</td></tr>
+<tr><td>Cambiar el aspecto en móvil</td><td><code>frontend/src/styles/mobile.css</code> / <code>components/mobile.js</code></td><td>spec SDD y revisión en el navegador</td></tr>
 <tr><td>Arreglar una sincronización que falla</td><td>tokens, logs, scripts de descarga</td><td>skill <code>dashboard-al-dia</code> y <code>sync.log</code></td></tr>
 </tbody></table></div>
 <h3>Puntos frágiles</h3>
 <ul class="compacta">
  <li><b>Desestructurar un objeto como lista</b>: en Python, <code>a, b = semana</code> coge los nombres de los campos sin dar error (pasó en la spec 0014).</li>
- <li><b>Dos versiones de <code>bars()</code> y <code>line()</code></b>: la del generador y la de <code>ui/mobile.js</code>, que es la que se ve.</li>
+ <li><b>Dos versiones de <code>bars()</code> y <code>line()</code></b>: la del generador y la de <code>frontend/src/components/mobile.js</code>, que es la que se ve.</li>
  <li><b><code>stats</code>, <code>sleep</code> y <code>hrv</code></b> deben tener las mismas fechas: un día que falte en una carpeta se pierde en la recuperación.</li>
  <li><b>Fechas en el navegador</b>: la Agenda y el plan usan la zona horaria local.</li>
  <li><b>Sesiones por fecha</b> (<code>dias</code>): son lo que más cambia; hay que revisarlas cada semana.</li>

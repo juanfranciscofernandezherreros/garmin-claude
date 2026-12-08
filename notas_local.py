@@ -7,6 +7,10 @@ ningún otro fichero del proyecto.
 Cada vez que se abre la página, mira si algo ha cambiado en Supabase; si no, usa lo que ya tiene en memoria.
 Con ?fresco=1 vuelve a leerlo todo.
 La conexión sale de .env, como en el resto del programa; el navegador no recibe ninguna credencial.
+
+Frontend y backend separados (spec 0089): con la variable de entorno GARMIN_LEGACY_DASHBOARD=0 no atiende nada él;
+arranca la API (127.0.0.1:5182) y el frontend (127.0.0.1:5180) y cierra los dos al terminar. Sin la variable, o con 1,
+funciona como siempre. El camino nuevo no será el de siempre hasta que sepa sincronizar (T028).
 """
 import argparse
 import contextlib
@@ -18,6 +22,7 @@ import threading
 import time
 import json
 import re
+import socket
 import sys
 import webbrowser
 from datetime import date
@@ -25,11 +30,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import build_dashboard
+import serve
 from datos_dashboard import ErrorDatos, construir
+from frontend import ensamblar
+from app.services.sync_launcher import motivo  # noqa: E402  (spec 0089: backend/ ya está en la ruta)
 from plan_bd import PlanError, conectar, usuario_actual
 
 ROOT = Path(__file__).parent
 PUERTO = 5182
+PUERTO_WEB = 5180  # frontend separado (spec 0089)
 MAXIMO = 2000
 # El navegador ha cortado mientras se le contestaba (recargar, cambiar de página): no hay a quién responder (spec 0075)
 CORTADA = (ConnectionAbortedError, ConnectionResetError, BrokenPipeError)
@@ -96,7 +105,9 @@ def huella():
 
 def huella_codigo():
     """Qué versión de los ficheros del programa hay en el disco (spec 0063)."""
-    ficheros = sorted([*ROOT.glob("*.py"), *(p for p in (ROOT / "ui").glob("*") if p.is_file())])
+    ficheros = sorted([*ROOT.glob("*.py"), *(p for p in (ROOT / "ui").glob("*") if p.is_file()),
+                       *(p for p in (ROOT / "frontend" / "src").rglob("*") if p.is_file()),
+                       *(ROOT / "backend" / "app").rglob("*.py")])
     return tuple((p.name, p.stat().st_mtime_ns) for p in ficheros)
 
 
@@ -132,9 +143,8 @@ ACTUALIZACION_WEB = b"""<script>
    if(!r.ok)throw Error('HTTP '+r.status);
    const d=await r.json();
    if(turno!==solicitud)return;
-   if(!Array.isArray(d.D)||!d.PL||!d.X)throw Error('Formato de datos incorrecto');
-   D=d.D;X=d.X;PL=d.PL;
-   actualizarTextosPlan();actualizarTextosNutricion();
+   if(!Array.isArray(d.D)||!d.PL||!d.X||!d.V)throw Error('Formato de datos incorrecto');
+   D=d.D;X=d.X;PL=d.PL;ponerVistas(d.V);
    if(st.tab==='ls')renderChips();
    pintar();
    aviso.hidden=true;
@@ -189,18 +199,6 @@ def _ejecutar(script, segundos):
     return r.returncode, r.stdout, r.stderr
 
 
-def _motivo(errores):
-    """Mensaje fijo para un fallo: la salida de error no se envía (puede llevar detalles de la conexión)."""
-    e = errores.lower()
-    if "no hay tokens" in e:
-        return "No hay sesión de Garmin: ejecuta garmin_login.py en la terminal y vuelve a intentarlo."
-    if any(x in e for x in ("401", "403", "unauthorized", "authentication", "oauth", "token")):
-        return "La sesión de Garmin ha caducado: ejecuta garmin_login.py en la terminal y vuelve a intentarlo."
-    if any(x in e for x in ("supabase", "la base", "conectar con")):
-        return "No se puede guardar en la base: comprueba la conexión y vuelve a intentarlo."
-    return "Garmin no ha respondido bien. Vuelve a intentarlo en unos minutos."
-
-
 def sincronizar(ejecutar=None):
     """garmin_sync.py y después garmin_details.py, una sola vez a la vez. Devuelve solo el resumen de recuentos."""
     ejecutar = ejecutar or _ejecutar  # las comprobaciones cambian _ejecutar por uno falso, sin Garmin
@@ -217,7 +215,7 @@ def sincronizar(ejecutar=None):
             except subprocess.TimeoutExpired:
                 raise Mala(504, "La sincronización ha tardado más de 10 minutos y se ha cortado. Vuelve a intentarlo.") from None
             if codigo:
-                raise Mala(502, _motivo(errores))
+                raise Mala(502, motivo(errores))
             if resumen is None:
                 # La línea «Sync OK (...)» solo lleva recuentos: días, actividades y huecos
                 resumen = next((l.strip() for l in salida.splitlines() if l.startswith("Sync OK")), None)
@@ -373,7 +371,8 @@ class Manejador(BaseHTTPRequestHandler):
             if self.headers.get("X-Notas") != "1":
                 raise Mala(403, "Petición no permitida.")
             try:
-                return self._responder(200, datos_actuales(fresco, solo_datos=True)[0])
+                datos = datos_actuales(fresco, solo_datos=True)[0]
+                return self._responder(200, {**datos, "V": build_dashboard.vistas_pagina(datos)})
             except ErrorDatos as e:
                 raise Mala(503, str(e)) from None
         if metodo == "GET" and ruta == "/api/docs":
@@ -437,11 +436,58 @@ class Servidor(ThreadingHTTPServer):
         super().handle_error(request, client_address)
 
 
+def separado():
+    """True si se ha pedido el frontend y el backend nuevos (spec 0089)."""
+    return os.environ.get("GARMIN_LEGACY_DASHBOARD") == "0"
+
+
+def _ocupado(puerto):
+    with socket.socket() as s:
+        s.settimeout(1)
+        return s.connect_ex(("127.0.0.1", puerto)) == 0
+
+
+def orden_api():
+    """La API nueva, solo en 127.0.0.1 y sin registro de direcciones."""
+    return [sys.executable, "-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--host", "127.0.0.1",
+            "--port", str(PUERTO), "--log-level", "warning", "--no-access-log"]
+
+
+def abrir_separado(abrir, lanzar=subprocess.Popen, ocupado=_ocupado, servidor=serve.crear, montar=ensamblar.construir_dist):
+    """Arranca la API y el servidor del frontend y espera; al terminar cierra los dos. Las pruebas cambian las piezas."""
+    direccion = f"http://127.0.0.1:{PUERTO_WEB}/"
+    ocupados = [p for p in (PUERTO_WEB, PUERTO) if ocupado(p)]
+    if ocupados:
+        print(f"El puerto {ocupados[0]} ya está en uso: cierra el dashboard que esté abierto y vuelve a intentarlo.")
+        return 1
+    estatico = servidor(PUERTO_WEB, montar(origen_api=os.environ.get("GARMIN_API_ORIGIN")))
+    api = None
+    try:
+        api = lanzar(orden_api(), cwd=ROOT)
+        threading.Thread(target=estatico.serve_forever, daemon=True).start()
+        print(f"Dashboard en {direccion}  (deja esta ventana abierta; ciérrala para terminar)", flush=True)
+        if abrir:
+            webbrowser.open(direccion)
+        codigo = api.wait()
+        print("La API se ha cerrado.")
+        return codigo
+    except KeyboardInterrupt:
+        return 0
+    finally:
+        if api is not None and api.poll() is None:
+            api.terminate()
+            api.wait()
+        estatico.shutdown()
+        estatico.server_close()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--abrir", action="store_true", help="abrir el dashboard en el navegador")
     ap.add_argument("--puerto", type=int, default=PUERTO)
     args = ap.parse_args()
+    if separado():
+        return abrir_separado(args.abrir)  # puertos fijos: la API solo admite el frontend de 5180
     direccion = f"http://127.0.0.1:{args.puerto}/"
     try:
         servidor = Servidor(("127.0.0.1", args.puerto), Manejador)

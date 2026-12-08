@@ -1,0 +1,87 @@
+"""API local (spec 0089, T017; decisiones §1, §4 y §5). Solo en 127.0.0.1:5182.
+
+Arranque: .venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 5182
+Aquí se unen las piezas: los routers no conocen la base.
+"""
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException
+
+from app.api import compat
+from app.api.app import SIN_CABECERA, documentar
+from app.api.errors import ApiErrorException, registrar_manejadores
+from app.api.router import router
+from app.api.security import validar_peticion
+from app.config import settings as s
+from app.config.logging import configurar
+from app.domain.errors import (Conflicto, ErrorDashboard, ErrorLectura, ErrorSincronizacion, NoExiste,
+                               ReglaIncumplida)
+from app.repositories import comidas as repo_comidas
+from app.repositories import notas as repo_notas
+from app.services import dashboard_service, plan_service
+from app.services.apuntes_service import Comidas, Notas
+from app.services.sync_launcher import Sincronizador
+from app.schemas.errors import ApiError
+
+
+def _error(estado, codigo, mensaje, ruta="/api/v1"):
+    if ruta.startswith("/api/") and not ruta.startswith("/api/v1"):  # las rutas antiguas contestan como siempre
+        return compat.error(estado, mensaje)
+    return JSONResponse(status_code=estado, content=ApiError(code=codigo, message=mensaje).model_dump())
+
+
+def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=repo_comidas, plan=plan_service,
+              sincronizar=None):
+    log = configurar(s.Ajustes.desde_entorno().nivel_log)
+    app = FastAPI(title="API local del dashboard", version="1", docs_url=None, redoc_url=None,
+                  openapi_url="/api/v1/openapi.json")
+    app.state.dashboard = dashboard
+    app.state.notas = Notas(notas)
+    app.state.comidas = Comidas(comidas)
+    app.state.plan = plan
+    app.state.sincronizar = sincronizar or Sincronizador()
+
+    @app.middleware("http")
+    async def defensas(request: Request, call_next):
+        try:
+            validar_peticion(request.headers.get("host"), request.headers.get("origin"),
+                             request.headers.get(s.CABECERA_LOCAL),
+                             exigir_cabecera=request.url.path not in SIN_CABECERA)
+        except ApiErrorException as e:
+            return _error(e.status, e.code, e.message, request.url.path)
+        if request.method in ("POST", "PATCH") and len(await request.body()) > s.MAXIMO_CUERPO_BYTES:
+            return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.", request.url.path)
+        try:
+            respuesta = await call_next(request)
+        except Exception as e:  # noqa: BLE001 — el detalle puede llevar datos: solo el tipo
+            log.error("Error interno (%s)", type(e).__name__)
+            respuesta = _error(500, "interno", "No se ha podido completar.", request.url.path)
+        respuesta.headers["Cache-Control"] = "no-store"
+        respuesta.headers["X-Content-Type-Options"] = "nosniff"
+        return respuesta
+
+    # El último añadido es el de fuera: así también los errores llevan las cabeceras CORS
+    app.add_middleware(CORSMiddleware, allow_origins=sorted(s.ORIGENES_PERMITIDOS),
+                       allow_methods=["GET", "POST", "PATCH", "DELETE"],
+                       allow_headers=[s.CABECERA_LOCAL, "Content-Type"])
+    registrar_manejadores(app)
+
+    for clase, estado, codigo in ((ReglaIncumplida, 400, "regla"), (NoExiste, 404, "no_existe"),
+                                  (Conflicto, 409, "conflicto"), (ErrorSincronizacion, 503, "sin_sincronizar"),
+                                  (ErrorDashboard, 503, "sin_datos"), (ErrorLectura, 503, "sin_base")):
+        def manejar(request, exc, estado=estado, codigo=codigo):
+            return _error(estado, codigo, str(exc))
+        app.add_exception_handler(clase, manejar)
+
+    @app.exception_handler(HTTPException)
+    async def _http(request: Request, exc: HTTPException):
+        mensaje = {404: "No existe.", 405: "Operación no válida."}.get(exc.status_code, "Petición no válida.")
+        return _error(exc.status_code, "peticion", mensaje, request.url.path)
+
+    app.include_router(router)
+    app.include_router(compat.router)
+    return documentar(app)
+
+
+app = crear_app()

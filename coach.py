@@ -3,21 +3,29 @@
 Se ejecuta en cada build_dashboard.py, así que los consejos se actualizan con la sincronización diaria.
 Devuelve solo datos (textos ya redactados); el HTML lo pinta renderRs() en el dashboard.
 """
+import sys as _sys
 from datetime import date, datetime, timedelta
+from pathlib import Path as _Path
 
-RUN_TYPES = ("running", "track_running", "trail_running", "treadmill_running", "street_running")
-STRENGTH_TYPES = ("strength_training", "hiit", "pilates", "yoga", "indoor_cardio")
+# Los cálculos del plan viven en backend/app/domain/calculations (spec 0089, T015b): una sola implementación.
+_sys.path.insert(0, str(_Path(__file__).resolve().parent / "backend"))
+from app.domain.calculations.plan import (  # noqa: E402
+    fecha_de as _d,
+    km_de_carrera as _race_km,
+    dia_de_tirada_larga as _fecha_larga,
+    sesion_clave as _sesion_clave,
+)
+from app.domain.calculations.forma import (  # noqa: E402
+    pulso_reposo, prediccion_media, sueno_recientes, tendencia_vo2, vfc_reciente,
+)
+from app.domain.calculations.util import media  # noqa: E402
+from app.domain.calculations.entrenamiento import (  # noqa: E402
+    STRENGTH_TYPES, dentro_de, es_carrera, km_desde, km_entre, serie_volumen, zonas_en_ventana,
+)
+from app.domain.calculations.peso import cambio_de_peso, limite_de_peso  # noqa: E402
+
 # El objetivo de la media y la meta de peso vienen del plan (textos.objetivo, spec 0063)
 DIAS_SEMANA = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
-PREFIJOS = ("Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom")
-
-
-def _is_run(t):
-    return t in RUN_TYPES or "running" in t
-
-
-def _d(s):
-    return date.fromisoformat(s[:10])
 
 
 def _fmt_t(s):
@@ -33,9 +41,7 @@ def _pace(mps):
     return f"{s // 60}:{s % 60:02d} /km"
 
 
-def _avg(v):
-    v = [x for x in v if x is not None]
-    return sum(v) / len(v) if v else None
+_avg = media  # el cálculo de la media vive en el dominio (spec 0089, T015c)
 
 
 def _n(x, d=1):
@@ -47,49 +53,17 @@ def _km(x):
     return f"{x:.0f}" if x >= 10 else f"{_n(x)}"
 
 
-def _race_km(label):
-    try:
-        return float(label.upper().replace("K", "").replace(",", "."))
-    except ValueError:
-        return None
-
-
-def _fecha_larga(w, plan):
-    """El día de la tirada larga de una semana: el que marque «dias» como larga o, si no hay, el sábado."""
-    lunes = _d(w["lunes"])
-    for i in range(7):
-        d = lunes + timedelta(days=i)
-        if (plan.get("dias") or {}).get(d.isoformat(), {}).get("t") == "l":
-            return d
-    return lunes + timedelta(days=5)
-
-
-def _sesion_clave(w, plan):
-    """(día de la semana 0–6 o None, texto) de la sesión clave: el día es el que tiene en el calendario (spec 0063)."""
-    texto = w["clave"]
-    prefijo = next((i for i, p in enumerate(PREFIJOS) if texto.startswith(p + ": ")), None)
-    if prefijo is not None:
-        texto = texto[len(PREFIJOS[prefijo]) + 2:]
-    lunes = _d(w["lunes"])
-    calidad = [i for i in range(7)
-               if (plan.get("dias") or {}).get((lunes + timedelta(days=i)).isoformat(), {}).get("t") == "q"]
-    if calidad:
-        return (prefijo if prefijo in calidad else calidad[0]), texto
-    return prefijo, texto
-
-
 def coach(rows, det, plan, today=None, lthr=None):
     today = today or date.today()
-    runs = [r for r in rows if _is_run(r["type"]) and (r.get("distance") or 0) > 500]
+    runs = [r for r in rows if es_carrera(r["type"]) and (r.get("distance") or 0) > 500]
 
     def within(lst, days):
-        a = today - timedelta(days=days - 1)
-        return [r for r in lst if a <= _d(r["startTimeLocal"]) <= today]
+        return dentro_de(lst, today, days)
 
     good, watch, info = [], [], []
     objetivo = plan["textos"]["objetivo"]
     meta_peso = float(objetivo["peso_kg"])
-    limite_peso = -int(-meta_peso // 1)
+    limite_peso = limite_de_peso(meta_peso)
 
     # ---------------- semana del plan ----------------
     weeks = plan.get("weeks", [])
@@ -104,10 +78,10 @@ def coach(rows, det, plan, today=None, lthr=None):
 
     # ---------------- volumen y constancia ----------------
     wk_start = today - timedelta(days=today.weekday())
-    km_week = sum(r["distance"] for r in runs if _d(r["startTimeLocal"]) >= wk_start) / 1000
-    km28 = sum(r["distance"] for r in within(runs, 28)) / 1000
+    km_week = km_desde(runs, wk_start)
+    km28 = km_desde(within(runs, 28), today - timedelta(days=27))
     avg4 = km28 / 4
-    km_prev = sum(r["distance"] for r in runs if today - timedelta(days=83) <= _d(r["startTimeLocal"]) < today - timedelta(days=27)) / 1000 / 8
+    km_prev = km_entre(runs, today - timedelta(days=83), today - timedelta(days=27)) / 8
     n14 = len(within(runs, 14))
     strength14 = len([r for r in within(rows, 14) if r["type"] in STRENGTH_TYPES])
     last_run = runs[0] if runs else None
@@ -152,12 +126,7 @@ def coach(rows, det, plan, today=None, lthr=None):
             good.append(["🛣️", "Tiradas largas", f"Has hecho {_km(long21)} km seguidos; la próxima larga del plan es de {L} km."])
 
     # ---------------- intensidad (zonas de FC) ----------------
-    zs, ztot = [0] * 5, 0
-    for r in within(runs, 28):
-        for z in (det.get(r["activityId"]) or {}).get("zones") or []:
-            if 1 <= z[0] <= 5:
-                zs[z[0] - 1] += z[1]
-                ztot += z[1]
+    zs, ztot = zonas_en_ventana(within(runs, 28), det)
     easy = (zs[0] + zs[1]) / ztot if ztot else None
     if ztot > 3 * 3600 and easy is not None:
         hard = (zs[3] + zs[4]) / ztot
@@ -172,11 +141,12 @@ def coach(rows, det, plan, today=None, lthr=None):
     # ---------------- recuperación ----------------
     H = [h for h in plan.get("health", []) if _d(h["fecha"]) <= today]
     H14 = [h for h in H if _d(h["fecha"]) > today - timedelta(days=14)]
-    sl = [h["sueno_h"] for h in H14 if h["sueno_h"]]
-    no_watch = len([h for h in H14 if not h["sueno_h"]])
+    S = sueno_recientes(H14)
+    sl = S["horas"]
+    no_watch = S["sin_datos"]
     if sl:
-        s_avg, short = sum(sl) / len(sl), len([x for x in sl if x < 6])
-        sc = _avg([h["sueno_pts"] for h in H14])
+        s_avg, short = S["media"], S["cortas"]
+        sc = S["puntos"]
         txt = (f"{_n(s_avg)} h de media en 2 semanas" + (f" (puntuación {sc:.0f}/100)" if sc else "")
                + (f", {short} noches por debajo de 6 h" if short else ""))
         if s_avg < 6.5:
@@ -189,15 +159,14 @@ def coach(rows, det, plan, today=None, lthr=None):
             info.append(["⌚", "Noches sin datos", f"{no_watch} de las últimas 14 noches sin registro de sueño. "
                                                   "Duerme con el reloj para que la valoración diaria sea fiable."])
 
-    hv = next((h for h in reversed(H) if h["vfc_estado"]), None)
+    hv = vfc_reciente(H)
     if hv:
         if hv["vfc_estado"] == "BALANCED":
             good.append(["💓", "VFC equilibrada", f"Media semanal {hv["vfc_7d"]} ms, dentro de tu rango ({hv["vfc_baja"]}–{hv["vfc_alta"]} ms). Asimilas bien la carga."])
         else:
             watch.append(["💓", "VFC fuera de tu rango", f"Estado «{hv["vfc_estado"].lower()}» (media semanal {hv["vfc_7d"]} ms). "
                                                        "Prioriza sueño y rodajes suaves hasta que vuelva a equilibrada."])
-    rhr7 = _avg([h["fc_reposo"] for h in H[-7:]])
-    rhr28 = _avg([h["fc_reposo"] for h in H[-35:-7]])
+    rhr7, rhr28 = pulso_reposo(H)
     if rhr7 and rhr28:
         if rhr7 >= rhr28 + 3:
             watch.append(["🫀", "Pulso en reposo al alza", f"{rhr7:.0f} ppm esta semana vs {rhr28:.0f} antes: posible fatiga, estrés o algo de catarro."])
@@ -206,19 +175,18 @@ def coach(rows, det, plan, today=None, lthr=None):
 
     # ---------------- forma: VO2 y predicciones ----------------
     vo2 = plan.get("vo2") or []
-    if len(vo2) >= 2:
-        ref = next((v for v in reversed(vo2) if _d(v["fecha"]) <= today - timedelta(days=56)), vo2[0])
-        d = vo2[-1]["valor"] - ref["valor"]
+    tv = tendencia_vo2(vo2, today)
+    if tv:
+        d = tv["diferencia"]
         (good if d >= -0.5 else watch).append(
             ["🫁", "VO2 máx", f"{_n(vo2[-1]['valor'])} ({'+' if d >= 0 else '−'}{_n(abs(d))} en 8 semanas)."
              + ("" if d >= -0.5 else " Normal si has bajado volumen; vuelve a subir con la base.")])
-    pred = [p for p in (plan.get("pred") or []) if p["media"]]
+    # «hace 3 meses» = 90 días, igual que Forma (ago(P, 90) en ui/forma.js; spec 0070)
+    pm = prediccion_media(plan.get("pred") or [], today)
     half = None
-    if pred:
-        half = pred[-1]["media"]
-        # «hace 3 meses» = 90 días, igual que Forma (ago(P, 90) en ui/forma.js; spec 0070)
-        ref = next((p for p in reversed(pred) if _d(p["fecha"]) <= today - timedelta(days=90)), pred[0])
-        d = ref["media"] - half
+    if pm:
+        half = pm["media"]
+        d = pm["diferencia"]
         txt = f"Garmin te da {_fmt_t(half)} en la media ({_pace(21097.5 / half)})"
         if d > 30:
             txt += f", {_fmt_t(d)} mejor que hace 3 meses"
@@ -261,11 +229,12 @@ def coach(rows, det, plan, today=None, lthr=None):
     # ---------------- peso ----------------
     ws = (plan.get("weight") or {}).get("series") or []
     if ws:
-        w = ws[-1]["kg"]
-        old = next((x for x in reversed(ws) if _d(x["fecha"]) <= _d(ws[-1]["fecha"]) - timedelta(days=21)), None)
+        cp = cambio_de_peso(ws)
+        w = cp["actual"]
         trend = ""
-        if old and abs(old["kg"] - w) >= 0.2:
-            gap = (_d(ws[-1]["fecha"]) - _d(old["fecha"])).days
+        if cp["cambio"] is not None:
+            old = cp["anterior"]
+            gap = cp["dias"]
             when = f"en {round(gap / 7)} semanas" if gap <= 49 else f"desde el {_d(old['fecha']).strftime('%d/%m')}"
             trend = f" ({'−' if old['kg'] > w else '+'}{_n(abs(w - old['kg']))} kg {when})"
         if w >= limite_peso:
@@ -342,11 +311,7 @@ def coach(rows, det, plan, today=None, lthr=None):
 
     # Volumen semanal: 8 semanas reales + 4 del plan [lunes, km reales, km plan]
     pw = {w["lunes"]: w["km"] for w in weeks}
-    vol = []
-    for i in range(-7, 5):
-        m = wk_start + timedelta(days=7 * i)
-        real = sum(r["distance"] for r in runs if m <= _d(r["startTimeLocal"]) < m + timedelta(days=7)) / 1000 if i <= 0 else None
-        vol.append([m.isoformat(), None if real is None else round(real, 1), pw.get(m.isoformat())])
+    vol = serie_volumen(runs, wk_start, pw)
 
     return {
         "vol": vol,

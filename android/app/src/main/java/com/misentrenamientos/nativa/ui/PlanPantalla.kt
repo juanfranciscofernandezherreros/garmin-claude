@@ -191,15 +191,12 @@ private fun CalendarioMes(d: Datos, p: PlanPestana, abrir: (String) -> Unit, abr
         while (true) {
             val ws = inicio.plusDays(7L * w)
             if (ws.isAfter(ym.atEndOfMonth())) break
-            // Como kmPlanSemana() de ui/plan.js (spec 0045): el total semanal del plan; fuera de él, la suma de los días
-            val semana = d.semanas.firstOrNull { it.lunes == ws.toString() }
-            var pk = semana?.km ?: 0.0; var ak = 0.0
+            val km = d.kmSemanas[ws.toString()]
+            val pk = km?.plan ?: 0.0; val ak = km?.hecho ?: 0.0
             Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 for (i in 0..6) {
                     val dia = ws.plusDays(i.toLong()); val k = dia.toString()
                     val plan = d.dia(k); val hecho = p.kmDia[k]
-                    if (plan != null && semana == null) pk += plan.km
-                    if (hecho != null) ak += hecho
                     val enMes = dia.monthValue == ym.monthValue
                     val borde = when { k == hoy -> MaterialTheme.colorScheme.primary; plan?.tipo == "r" -> Color(0xFFEF4444); else -> MaterialTheme.colorScheme.outline }
                     val club = plan?.club == true
@@ -219,8 +216,7 @@ private fun CalendarioMes(d: Datos, p: PlanPestana, abrir: (String) -> Unit, abr
                         Text("${dia.dayOfMonth}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         if (plan != null && plan.tipo != "rest") {
                             // En el móvil el dashboard oculta el texto de la sesión y deja icono y km
-                            Text((if (club) "CLUB
-" else "") + plan.icono + if (plan.km > 0) " ${num(plan.km)} km" else "", fontSize = 10.sp,
+                            Text((if (club) "CLUB\n" else "") + plan.icono + if (plan.km > 0) " ${num(plan.km)} km" else "", fontSize = 10.sp,
                                 fontWeight = if (club) FontWeight.ExtraBold else FontWeight.SemiBold, color = if (club) Color.White else Color.Unspecified,
                                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(if (club) LILA_CLUB_OSCURO else plan.colorUi.copy(alpha = 0.12f)).padding(2.dp))
                         }

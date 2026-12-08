@@ -289,10 +289,10 @@ private fun Pasos30Tarjeta(d: Datos, f: Forma) {
             0 -> {
                 Fila(listOf("Fecha", "Pasos", "%", "Kcal", "Activas", "Act."), cabecera = true, pesos = listOf(1.3f, 1f, .7f, 1f, .9f, .9f))
                 S.reversed().forEach { r ->
-                    val pct = Math.round(r.pasos / r.objetivo * 100)
+                    val pct = r.pct?.let { "${fR(it)}%" } ?: "–"
                     val ok = r.pasos >= r.objetivo
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-                    Fila(listOf(fdS(r.fecha), nf(r.pasos), "$pct%", nf(r.kcal), nf(r.kcal_activas),
+                    Fila(listOf(fdS(r.fecha), nf(r.pasos), pct, nf(r.kcal), nf(r.kcal_activas),
                         d.hechasDe(r.fecha).joinToString(" ") { tipoActividad(it.tipo).second }),
                         colores = listOf(null, null, if (ok) colorEstado("ok") else null),
                         pesos = listOf(1.3f, 1f, .7f, 1f, .9f, .9f))

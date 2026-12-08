@@ -25,6 +25,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 import plan_bd  # noqa: E402
+from app.repositories import connection as conexion  # noqa: E402  (spec 0089: aquí vive ahora la conexión)
 
 TABLAS = ("actividades", "bascula", "cargas", "comidas", "diario", "metricas", "notas", "pesos", "plan",
           "plan_historial", "roles", "users", "users_roles")
@@ -61,8 +62,8 @@ def con_env(contenido, entorno=None):
     temporales.append(d)
     if contenido is not None:
         (d / ".env").write_text(contenido, encoding="utf-8")
-    plan_bd.ROOT = d
-    plan_bd.CERTIFICADO = d / "sin-certificado.crt"
+    conexion.ROOT = d
+    conexion.CERTIFICADO = d / "sin-certificado.crt"
     for v in VARIABLES:
         os.environ.pop(v, None)
     os.environ.update(entorno or {})
@@ -86,7 +87,7 @@ def aisladas():
     print("Pruebas aisladas de la selección de base (sin red y sin el .env real)")
     pg = types.ModuleType("pg8000")
     pg.native = PgFalso
-    guardado = (plan_bd.ROOT, plan_bd.CERTIFICADO, {v: os.environ.get(v) for v in VARIABLES},
+    guardado = (conexion.ROOT, conexion.CERTIFICADO, {v: os.environ.get(v) for v in VARIABLES},
                 sys.modules.get("pg8000"), sys.modules.get("pg8000.native"))
     sys.modules["pg8000"], sys.modules["pg8000.native"] = pg, PgFalso
     try:
@@ -132,7 +133,7 @@ def aisladas():
         caso("el aviso de TLS no lleva la cadena", limpio(aviso.getvalue()))
         PgFalso.fallar = False
     finally:
-        plan_bd.ROOT, plan_bd.CERTIFICADO = guardado[0], guardado[1]
+        conexion.ROOT, conexion.CERTIFICADO = guardado[0], guardado[1]
         for k, v in guardado[2].items():
             os.environ.pop(k, None)
             if v is not None:

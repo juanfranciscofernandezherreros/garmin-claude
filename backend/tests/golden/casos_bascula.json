@@ -1,0 +1,1517 @@
+[
+ {
+  "variante": "vacia",
+  "hoy": "2026-12-08",
+  "salida": {
+   "vacio": true,
+   "aviso": "Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python datos_bd.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.",
+   "proxima": "2026-12-14"
+  }
+ },
+ {
+  "variante": "vacia",
+  "hoy": "2026-12-06",
+  "salida": {
+   "vacio": true,
+   "aviso": "Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python datos_bd.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.",
+   "proxima": "2026-12-07"
+  }
+ },
+ {
+  "variante": "vacia",
+  "hoy": "2026-11-20",
+  "salida": {
+   "vacio": true,
+   "aviso": "Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python datos_bd.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.",
+   "proxima": "2026-11-23"
+  }
+ },
+ {
+  "variante": "una",
+  "hoy": "2026-12-08",
+  "salida": {
+   "vacio": false,
+   "fecha": "2026-12-01",
+   "mediciones": 1,
+   "campos": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 78.4,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1,
+     "valor": 20.1,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    }
+   ],
+   "proxima": "2026-12-14",
+   "series": {
+    "peso": [
+     {
+      "fecha": "2026-12-01",
+      "y": 78.4
+     }
+    ],
+    "musculo": [],
+    "grasa": [
+     {
+      "fecha": "2026-12-01",
+      "y": 20.1
+     }
+    ],
+    "agua": []
+   },
+   "columnas": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "grasa_perder",
+     "nombre": "Grasa a perder",
+     "unidad": "kg",
+     "dec": 1
+    },
+    {
+     "clave": "agua",
+     "nombre": "Agua",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "proteina",
+     "nombre": "Proteína",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0
+    }
+   ],
+   "historial": [
+    {
+     "fecha": "2026-12-01",
+     "peso": 78.4,
+     "grasa": 20.1
+    }
+   ]
+  }
+ },
+ {
+  "variante": "una",
+  "hoy": "2026-12-06",
+  "salida": {
+   "vacio": false,
+   "fecha": "2026-12-01",
+   "mediciones": 1,
+   "campos": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 78.4,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1,
+     "valor": 20.1,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    }
+   ],
+   "proxima": "2026-12-07",
+   "series": {
+    "peso": [
+     {
+      "fecha": "2026-12-01",
+      "y": 78.4
+     }
+    ],
+    "musculo": [],
+    "grasa": [
+     {
+      "fecha": "2026-12-01",
+      "y": 20.1
+     }
+    ],
+    "agua": []
+   },
+   "columnas": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "grasa_perder",
+     "nombre": "Grasa a perder",
+     "unidad": "kg",
+     "dec": 1
+    },
+    {
+     "clave": "agua",
+     "nombre": "Agua",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "proteina",
+     "nombre": "Proteína",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0
+    }
+   ],
+   "historial": [
+    {
+     "fecha": "2026-12-01",
+     "peso": 78.4,
+     "grasa": 20.1
+    }
+   ]
+  }
+ },
+ {
+  "variante": "una",
+  "hoy": "2026-11-20",
+  "salida": {
+   "vacio": false,
+   "fecha": "2026-12-01",
+   "mediciones": 1,
+   "campos": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 78.4,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1,
+     "valor": 20.1,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    }
+   ],
+   "proxima": "2026-12-07",
+   "series": {
+    "peso": [
+     {
+      "fecha": "2026-12-01",
+      "y": 78.4
+     }
+    ],
+    "musculo": [],
+    "grasa": [
+     {
+      "fecha": "2026-12-01",
+      "y": 20.1
+     }
+    ],
+    "agua": []
+   },
+   "columnas": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "grasa_perder",
+     "nombre": "Grasa a perder",
+     "unidad": "kg",
+     "dec": 1
+    },
+    {
+     "clave": "agua",
+     "nombre": "Agua",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "proteina",
+     "nombre": "Proteína",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0
+    }
+   ],
+   "historial": [
+    {
+     "fecha": "2026-12-01",
+     "peso": 78.4,
+     "grasa": 20.1
+    }
+   ]
+  }
+ },
+ {
+  "variante": "varias",
+  "hoy": "2026-12-08",
+  "salida": {
+   "vacio": false,
+   "fecha": "2026-12-01",
+   "mediciones": 4,
+   "campos": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 77.9,
+     "dif": -0.5,
+     "desde": "2026-11-17",
+     "estado": "ok"
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0,
+     "valor": 68,
+     "dif": -2,
+     "desde": "2026-11-17",
+     "estado": "bad"
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1,
+     "valor": 20.2,
+     "dif": -0.3,
+     "desde": "2026-11-10",
+     "estado": "ok"
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0,
+     "valor": 6,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 3.1,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 35.2,
+     "dif": 0,
+     "desde": "2026-11-03",
+     "estado": null
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0,
+     "valor": 30,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    }
+   ],
+   "proxima": "2026-12-14",
+   "series": {
+    "peso": [
+     {
+      "fecha": "2026-11-03",
+      "y": 79
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 78.4
+     },
+     {
+      "fecha": "2026-11-17",
+      "y": 78.4
+     },
+     {
+      "fecha": "2026-12-01",
+      "y": 77.9
+     }
+    ],
+    "musculo": [
+     {
+      "fecha": "2026-11-03",
+      "y": 35.2
+     },
+     {
+      "fecha": "2026-12-01",
+      "y": 35.2
+     }
+    ],
+    "grasa": [
+     {
+      "fecha": "2026-11-03",
+      "y": 21
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 20.5
+     },
+     {
+      "fecha": "2026-12-01",
+      "y": 20.2
+     }
+    ],
+    "agua": [
+     {
+      "fecha": "2026-11-03",
+      "y": 55
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 55
+     }
+    ]
+   },
+   "columnas": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "grasa_perder",
+     "nombre": "Grasa a perder",
+     "unidad": "kg",
+     "dec": 1
+    },
+    {
+     "clave": "agua",
+     "nombre": "Agua",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "proteina",
+     "nombre": "Proteína",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0
+    }
+   ],
+   "historial": [
+    {
+     "fecha": "2026-12-01",
+     "peso": 77.9,
+     "grasa": 20.2,
+     "musculo": 35.2,
+     "puntuacion": 68,
+     "osea": 3.1,
+     "visceral": 6,
+     "edad": 30
+    },
+    {
+     "fecha": "2026-11-17",
+     "peso": 78.4,
+     "grasa": null,
+     "puntuacion": 70,
+     "basal": 1700
+    },
+    {
+     "fecha": "2026-11-10",
+     "peso": 78.4,
+     "grasa": 20.5,
+     "agua": 55
+    },
+    {
+     "fecha": "2026-11-03",
+     "peso": 79,
+     "grasa": 21,
+     "musculo": 35.2,
+     "agua": 55
+    }
+   ]
+  }
+ },
+ {
+  "variante": "varias",
+  "hoy": "2026-12-06",
+  "salida": {
+   "vacio": false,
+   "fecha": "2026-12-01",
+   "mediciones": 4,
+   "campos": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 77.9,
+     "dif": -0.5,
+     "desde": "2026-11-17",
+     "estado": "ok"
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0,
+     "valor": 68,
+     "dif": -2,
+     "desde": "2026-11-17",
+     "estado": "bad"
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1,
+     "valor": 20.2,
+     "dif": -0.3,
+     "desde": "2026-11-10",
+     "estado": "ok"
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0,
+     "valor": 6,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 3.1,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 35.2,
+     "dif": 0,
+     "desde": "2026-11-03",
+     "estado": null
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0,
+     "valor": 30,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    }
+   ],
+   "proxima": "2026-12-07",
+   "series": {
+    "peso": [
+     {
+      "fecha": "2026-11-03",
+      "y": 79
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 78.4
+     },
+     {
+      "fecha": "2026-11-17",
+      "y": 78.4
+     },
+     {
+      "fecha": "2026-12-01",
+      "y": 77.9
+     }
+    ],
+    "musculo": [
+     {
+      "fecha": "2026-11-03",
+      "y": 35.2
+     },
+     {
+      "fecha": "2026-12-01",
+      "y": 35.2
+     }
+    ],
+    "grasa": [
+     {
+      "fecha": "2026-11-03",
+      "y": 21
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 20.5
+     },
+     {
+      "fecha": "2026-12-01",
+      "y": 20.2
+     }
+    ],
+    "agua": [
+     {
+      "fecha": "2026-11-03",
+      "y": 55
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 55
+     }
+    ]
+   },
+   "columnas": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "grasa_perder",
+     "nombre": "Grasa a perder",
+     "unidad": "kg",
+     "dec": 1
+    },
+    {
+     "clave": "agua",
+     "nombre": "Agua",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "proteina",
+     "nombre": "Proteína",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0
+    }
+   ],
+   "historial": [
+    {
+     "fecha": "2026-12-01",
+     "peso": 77.9,
+     "grasa": 20.2,
+     "musculo": 35.2,
+     "puntuacion": 68,
+     "osea": 3.1,
+     "visceral": 6,
+     "edad": 30
+    },
+    {
+     "fecha": "2026-11-17",
+     "peso": 78.4,
+     "grasa": null,
+     "puntuacion": 70,
+     "basal": 1700
+    },
+    {
+     "fecha": "2026-11-10",
+     "peso": 78.4,
+     "grasa": 20.5,
+     "agua": 55
+    },
+    {
+     "fecha": "2026-11-03",
+     "peso": 79,
+     "grasa": 21,
+     "musculo": 35.2,
+     "agua": 55
+    }
+   ]
+  }
+ },
+ {
+  "variante": "varias",
+  "hoy": "2026-11-20",
+  "salida": {
+   "vacio": false,
+   "fecha": "2026-12-01",
+   "mediciones": 4,
+   "campos": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 77.9,
+     "dif": -0.5,
+     "desde": "2026-11-17",
+     "estado": "ok"
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0,
+     "valor": 68,
+     "dif": -2,
+     "desde": "2026-11-17",
+     "estado": "bad"
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1,
+     "valor": 20.2,
+     "dif": -0.3,
+     "desde": "2026-11-10",
+     "estado": "ok"
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0,
+     "valor": 6,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 3.1,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 35.2,
+     "dif": 0,
+     "desde": "2026-11-03",
+     "estado": null
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0,
+     "valor": 30,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    }
+   ],
+   "proxima": "2026-12-07",
+   "series": {
+    "peso": [
+     {
+      "fecha": "2026-11-03",
+      "y": 79
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 78.4
+     },
+     {
+      "fecha": "2026-11-17",
+      "y": 78.4
+     },
+     {
+      "fecha": "2026-12-01",
+      "y": 77.9
+     }
+    ],
+    "musculo": [
+     {
+      "fecha": "2026-11-03",
+      "y": 35.2
+     },
+     {
+      "fecha": "2026-12-01",
+      "y": 35.2
+     }
+    ],
+    "grasa": [
+     {
+      "fecha": "2026-11-03",
+      "y": 21
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 20.5
+     },
+     {
+      "fecha": "2026-12-01",
+      "y": 20.2
+     }
+    ],
+    "agua": [
+     {
+      "fecha": "2026-11-03",
+      "y": 55
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 55
+     }
+    ]
+   },
+   "columnas": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "grasa_perder",
+     "nombre": "Grasa a perder",
+     "unidad": "kg",
+     "dec": 1
+    },
+    {
+     "clave": "agua",
+     "nombre": "Agua",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "proteina",
+     "nombre": "Proteína",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0
+    }
+   ],
+   "historial": [
+    {
+     "fecha": "2026-12-01",
+     "peso": 77.9,
+     "grasa": 20.2,
+     "musculo": 35.2,
+     "puntuacion": 68,
+     "osea": 3.1,
+     "visceral": 6,
+     "edad": 30
+    },
+    {
+     "fecha": "2026-11-17",
+     "peso": 78.4,
+     "grasa": null,
+     "puntuacion": 70,
+     "basal": 1700
+    },
+    {
+     "fecha": "2026-11-10",
+     "peso": 78.4,
+     "grasa": 20.5,
+     "agua": 55
+    },
+    {
+     "fecha": "2026-11-03",
+     "peso": 79,
+     "grasa": 21,
+     "musculo": 35.2,
+     "agua": 55
+    }
+   ]
+  }
+ },
+ {
+  "variante": "sinAnterior",
+  "hoy": "2026-12-08",
+  "salida": {
+   "vacio": false,
+   "fecha": "2026-11-10",
+   "mediciones": 2,
+   "campos": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 79,
+     "dif": 0,
+     "desde": "2026-11-03",
+     "estado": null
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 3.1,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0,
+     "valor": 1650,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    }
+   ],
+   "proxima": "2026-12-14",
+   "series": {
+    "peso": [
+     {
+      "fecha": "2026-11-03",
+      "y": 79
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 79
+     }
+    ],
+    "musculo": [],
+    "grasa": [],
+    "agua": []
+   },
+   "columnas": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "grasa_perder",
+     "nombre": "Grasa a perder",
+     "unidad": "kg",
+     "dec": 1
+    },
+    {
+     "clave": "agua",
+     "nombre": "Agua",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "proteina",
+     "nombre": "Proteína",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0
+    }
+   ],
+   "historial": [
+    {
+     "fecha": "2026-11-10",
+     "peso": 79,
+     "osea": 3.1,
+     "basal": 1650
+    },
+    {
+     "fecha": "2026-11-03",
+     "peso": 79
+    }
+   ]
+  }
+ },
+ {
+  "variante": "sinAnterior",
+  "hoy": "2026-12-06",
+  "salida": {
+   "vacio": false,
+   "fecha": "2026-11-10",
+   "mediciones": 2,
+   "campos": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 79,
+     "dif": 0,
+     "desde": "2026-11-03",
+     "estado": null
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 3.1,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0,
+     "valor": 1650,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    }
+   ],
+   "proxima": "2026-12-07",
+   "series": {
+    "peso": [
+     {
+      "fecha": "2026-11-03",
+      "y": 79
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 79
+     }
+    ],
+    "musculo": [],
+    "grasa": [],
+    "agua": []
+   },
+   "columnas": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "grasa_perder",
+     "nombre": "Grasa a perder",
+     "unidad": "kg",
+     "dec": 1
+    },
+    {
+     "clave": "agua",
+     "nombre": "Agua",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "proteina",
+     "nombre": "Proteína",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0
+    }
+   ],
+   "historial": [
+    {
+     "fecha": "2026-11-10",
+     "peso": 79,
+     "osea": 3.1,
+     "basal": 1650
+    },
+    {
+     "fecha": "2026-11-03",
+     "peso": 79
+    }
+   ]
+  }
+ },
+ {
+  "variante": "sinAnterior",
+  "hoy": "2026-11-20",
+  "salida": {
+   "vacio": false,
+   "fecha": "2026-11-10",
+   "mediciones": 2,
+   "campos": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 79,
+     "dif": 0,
+     "desde": "2026-11-03",
+     "estado": null
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2,
+     "valor": 3.1,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0,
+     "valor": 1650,
+     "dif": null,
+     "desde": null,
+     "estado": null
+    }
+   ],
+   "proxima": "2026-11-23",
+   "series": {
+    "peso": [
+     {
+      "fecha": "2026-11-03",
+      "y": 79
+     },
+     {
+      "fecha": "2026-11-10",
+      "y": 79
+     }
+    ],
+    "musculo": [],
+    "grasa": [],
+    "agua": []
+   },
+   "columnas": [
+    {
+     "clave": "peso",
+     "nombre": "Peso",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "puntuacion",
+     "nombre": "Puntuación corporal",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "grasa",
+     "nombre": "Grasa corporal",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "grasa_perder",
+     "nombre": "Grasa a perder",
+     "unidad": "kg",
+     "dec": 1
+    },
+    {
+     "clave": "agua",
+     "nombre": "Agua",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "visceral",
+     "nombre": "Grasa visceral",
+     "unidad": "",
+     "dec": 0
+    },
+    {
+     "clave": "osea",
+     "nombre": "Masa ósea",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "musculo",
+     "nombre": "Músculo",
+     "unidad": "kg",
+     "dec": 2
+    },
+    {
+     "clave": "proteina",
+     "nombre": "Proteína",
+     "unidad": "%",
+     "dec": 1
+    },
+    {
+     "clave": "basal",
+     "nombre": "Metabolismo basal",
+     "unidad": "kcal",
+     "dec": 0
+    },
+    {
+     "clave": "edad",
+     "nombre": "Edad corporal",
+     "unidad": "años",
+     "dec": 0
+    }
+   ],
+   "historial": [
+    {
+     "fecha": "2026-11-10",
+     "peso": 79,
+     "osea": 3.1,
+     "basal": 1650
+    },
+    {
+     "fecha": "2026-11-03",
+     "peso": 79
+    }
+   ]
+  }
+ }
+]

@@ -130,7 +130,6 @@ private val TIPOS = mapOf(
 )
 /** Nombre e icono de un tipo de actividad de Garmin (mismo mapa T del dashboard). */
 fun tipoActividad(t: String): Pair<String, String> = TIPOS[t] ?: (t.replace('_', ' ').replaceFirstChar { it.uppercase(ES) } to "🏅")
-fun esCarrera(t: String) = t == "running" || t == "treadmill_running"
 
 /** Color escrito como en el CSS del dashboard: «var(--ok)» (colores de estado) o «#94a3b8». */
 @Composable

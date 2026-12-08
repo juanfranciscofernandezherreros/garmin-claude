@@ -11,12 +11,12 @@ Se aplica siempre (spec 0071). Cuando el usuario diga **«pásalo»** (o algo eq
 4. En la carpeta principal, `C:\Develop\garmin-claude`: `git pull --ff-only` y `.\.venv\Scripts\python.exe build_dashboard.py`, **sin sincronizar**, con todo en OK.
 4b. Etiqueta anotada `vAAAA.MM.DD-N` sobre el merge y su subida (`git push origin <etiqueta>`), según `git.md`.
 4c. `.\.venv\Scripts\python.exe comprobar.py git` en la carpeta principal, en OK: hooks activos (`core.hooksPath` = `.githooks`; si no, `git config core.hooksPath .githooks`) y el merge con su etiqueta (spec 0080).
-5. Si el cambio toca código (`notas_local.py`, `datos_dashboard.py`, `build_dashboard.py`, `coach.py`, `ui/` o los scripts de sincronización), reiniciar el programa del dashboard: cerrar `notas_local.py` y abrir `Abrir dashboard.bat`. Comprobar que `http://127.0.0.1:5182` sirve lo nuevo.
+5. Si el cambio toca código (`notas_local.py`, `datos_dashboard.py`, `build_dashboard.py`, `coach.py`, `ui/`, `frontend/`, `backend/` o los scripts de sincronización), reiniciar el programa del dashboard: cerrar `notas_local.py` y abrir `Abrir dashboard.bat`. Comprobar que `http://127.0.0.1:5182` sirve lo nuevo.
 6. Decir en una frase que **ya está en su dashboard**, con el enlace a la PR, la etiqueta y si hay que recargar la página. Sin hablar de «worktree».
 
 ## Antes de pasarlo
 
-- Si el cambio toca la **sincronización** (`garmin_sync.py`, `garmin_details.py`, `datos_bd.py`), no se sincroniza desde el dashboard ni desde la carpeta principal hasta que esté en main: el código antiguo guardaría los datos a su manera. Avisar al usuario de esto mientras no esté pasado.
+- Si el cambio toca la **sincronización** (`garmin_sync.py`, `garmin_details.py`, `datos_bd.py` o, desde la spec 0089, `backend/app/services/sync_service.py`, `backend/app/repositories/` y `backend/app/integrations/`), no se sincroniza desde el dashboard ni desde la carpeta principal hasta que esté en main: el código antiguo guardaría los datos a su manera. Avisar al usuario de esto mientras no esté pasado.
 - La spec del cambio tiene que estar cerrada y documentada (regla `sdd.md`).
 
 ## Límites

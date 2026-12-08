@@ -17,6 +17,7 @@ Uso:
   python comprobar.py transferencia [handoff]  valida un handoff.md entre agentes contra la copia y la rama activas (spec 0084)
   python comprobar.py ci                       la matriz de CI: obligatorias en OK, ERROR u OMITIDA y resumen (spec 0085)
   python comprobar.py auditoria <audit.md> [commit]  valida un informe de auditoría y si permite integrar (spec 0086)
+  python comprobar.py topologia [carpeta]      comprueba la separación entre backend/ y frontend/ (spec 0089)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -1152,6 +1153,118 @@ def auditoria(ruta=None, objetivo=None):
     return _informe("auditoria", errores)
 
 
+# ----------------------------------------------------------------------------- topologia (spec 0089)
+
+CAPAS_BACKEND = ("api", "config", "domain", "integrations", "repositories", "schemas", "services")
+# Lo que el frontend no puede nombrar: la base, Garmin y las puertas de datos (FR-008 y FR-009)
+PROHIBIDO_EN_FRONTEND = re.compile(r"pg8000|garminconnect|datos_bd|plan_bd|garmin_tokens|SUPABASE_DB_URL|GARMIN_DB_URL|postgres(?:ql)?://")
+
+
+# Lo único de ui/ que puede ir en la página (spec 0089, T058): formato, nombres de los tipos, lo que apunta el usuario
+# y comparar sin conexión. El resto son cálculos y los entrega el backend.
+UI_DE_PRESENTACION = ("formato", "tipos", "notas", "comidas", "comparar")
+UI_CON_CALCULOS = ("plan", "salud", "forma", "actividad", "agenda", "nutricion", "articulos", "peso", "resumen")
+# Cálculos de la comparación: solo pages/comparar.js los llama, y solo sin la API (excepción de T056)
+SOLO_SIN_CONEXION = ("compararActividades", "resumenComparacion", "textoParaClaude")
+FUNCION_JS = re.compile(r"^(?:async\s+)?function\s+(\w+)|^const\s+(\w+)\s*=\s*(?:\([^()\n]*\)|\w+)\s*=>", re.M)
+
+
+def _calculos_en_frontend(base, ficheros):
+    """El frontend no ensambla ni llama a los cálculos de ui/*.js."""
+    def funciones(ruta):
+        return {a or b for a, b in FUNCION_JS.findall(ruta.read_text(encoding="utf-8"))}
+
+    errores = []
+    ensamblador = base / "frontend" / "ensamblar.py"
+    if ensamblador.is_file():
+        m = re.search(r"^LOGICA_UI = \(([^)]*)\)", ensamblador.read_text(encoding="utf-8"), re.M)
+        for nombre in re.findall(r'"(\w+)"', m.group(1) if m else ""):
+            if nombre not in UI_DE_PRESENTACION:
+                errores.append(f"frontend/ensamblar.py mete ui/{nombre}.js en la página: esos cálculos son del backend")
+    codigo = [f for f in ficheros if f.suffix in (".js", ".html")]
+    propias = set().union(*(funciones(f) for f in codigo)) if codigo else set()
+    prohibidas = set()
+    for nombre in UI_CON_CALCULOS:
+        ruta = base / "ui" / f"{nombre}.js"
+        if ruta.is_file():
+            prohibidas |= funciones(ruta)
+    prohibidas -= propias  # presentación que el frontend define por su cuenta
+    for f in codigo:
+        texto = f.read_text(encoding="utf-8", errors="replace")
+        donde = f.relative_to(base).as_posix()
+        for marca in re.findall(r"/\*__(\w+?)_JS__\*/", texto):
+            if marca != "PAGINA" and marca.lower() not in UI_DE_PRESENTACION:
+                errores.append(f"{donde} incluye ui/{marca.lower()}.js, que tiene cálculos")
+        for nombre in sorted(prohibidas):
+            if re.search(rf"(?<![.\w]){nombre}\(", texto):
+                errores.append(f"{donde} llama a {nombre}() de ui/: la página solo pinta las vistas del backend")
+        if f.name != "comparar.js":
+            for nombre in SOLO_SIN_CONEXION:
+                if re.search(rf"(?<![.\w]){nombre}\(", texto):
+                    errores.append(f"{donde} compara con {nombre}(): solo la página sin conexión, en pages/comparar.js")
+    return errores
+
+
+def topologia(raiz=None):
+    """Estructura de backend/ y frontend/, y que el frontend no toque la base ni Garmin ni calcule."""
+    base = Path(raiz) if raiz else ROOT
+    print("Comprobando la topología de backend y frontend")
+    errores = [f"falta la carpeta backend/app/{c}" for c in CAPAS_BACKEND if not (base / "backend" / "app" / c).is_dir()]
+    errores += [f"falta {f}" for f in ("backend/pyproject.toml", "backend/requirements.lock")
+                if not (base / f).is_file()]
+    fuentes = base / "frontend" / "src"
+    if not fuentes.is_dir():
+        errores.append("falta la carpeta frontend/src")
+    ficheros = [f for f in fuentes.rglob("*") if f.suffix in (".js", ".html", ".css", ".json")] if fuentes.is_dir() else []
+    for f in ficheros:
+        m = PROHIBIDO_EN_FRONTEND.search(f.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            errores.append(f"{f.relative_to(base).as_posix()} nombra «{m.group(0)}»: el frontend solo usa la API")
+    errores += _calculos_en_frontend(base, ficheros)
+    print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend")
+    return _informe("topologia", errores)
+
+
+# ----------------------------------------------------------------------------- contrato de la API v1 (spec 0089)
+
+OPENAPI_V1 = ROOT / "docs" / "openapi-v1.json"
+
+
+def _api_generada():
+    """(aplicación, texto del OpenAPI que genera). No abre la base ni la red."""
+    for carpeta in (str(ROOT / "backend"), str(ROOT)):
+        if carpeta not in sys.path:
+            sys.path.insert(0, carpeta)
+    from app.main import crear_app
+    app = crear_app()
+    return app, json.dumps(app.openapi(), ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+
+
+def contrato(accion=None):
+    """docs/openapi-v1.json es lo que genera la API y las rutas de siempre siguen cubiertas (T043).
+    «actualizar» lo reescribe."""
+    print("Comprobando el contrato generado de la API v1")
+    if accion not in (None, "actualizar"):
+        return _informe("contrato", [f"opción desconocida «{accion}» (solo «actualizar»)"])
+    import notas_local
+    app, texto = _api_generada()
+    errores = []
+    if accion == "actualizar":
+        OPENAPI_V1.write_text(texto, encoding="utf-8", newline="\n")
+    elif not OPENAPI_V1.is_file() or OPENAPI_V1.read_text(encoding="utf-8") != texto:
+        errores.append("docs/openapi-v1.json no es el que genera la API: ejecuta «comprobar.py contrato actualizar»")
+    antiguas = {}
+    from app.api import compat
+    for ruta in compat.router.routes:
+        antiguas.setdefault(ruta.path, set()).update(m.lower() for m in ruta.methods)
+    propias = [r for r in notas_local.RUTAS if r.startswith("/api/") and not r.startswith("/api/docs/")]
+    for ruta in propias:
+        for metodo in sorted(notas_local.RUTAS[ruta] - antiguas.get(ruta, set())):
+            errores.append(f"la API nueva no cubre {metodo.upper()} {ruta}")
+    print(f"  {len(app.openapi()['paths'])} rutas v1; {len(propias)} rutas de siempre cubiertas por compatibilidad")
+    return _informe("contrato", errores)
+
+
 # ----------------------------------------------------------------------------- ci (spec 0085)
 
 CHECK_CI = "CI / calidad obligatoria"   # workflow «CI», job «calidad obligatoria»: el nombre que verá el ruleset de main
@@ -1216,6 +1329,30 @@ def _ci_pruebas(script):
     return r.returncode
 
 
+def _ci_backend(_=None):
+    print("Pruebas del backend (sin base real, sin Garmin y sin .env)")
+    entorno = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONPATH": os.pathsep.join([str(ROOT), str(ROOT / "backend")])}
+    r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=ROOT / "backend",
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", env=entorno, timeout=900)
+    salida = r.stderr.strip().splitlines()
+    print("\n".join(salida[-40:] if r.returncode else salida[-3:]))   # unittest informa por la salida de error
+    return r.returncode
+
+
+def _ci_frontend(_=None):
+    print("Pruebas del frontend sin navegador")
+    entorno = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    codigo = 0
+    for orden in ([sys.executable, "-m", "unittest", "discover", "-s", "frontend/tests"],
+                  [shutil.which("node"), "--test", "frontend/tests/http-client.test.js"]):
+        r = subprocess.run(orden, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env=entorno, timeout=600)
+        if r.returncode:
+            print((r.stdout + r.stderr).strip()[-2000:])
+        codigo = codigo or r.returncode
+    return codigo
+
+
 def _matriz_ci():
     """La matriz de CI: (id, qué comprueba, obligatoria, requisitos, función o motivo de la omisión).
 
@@ -1240,6 +1377,13 @@ def _matriz_ci():
          _ci_auditoria),
         ("conexion", "selección de base, TLS y errores sin la cadena", True, [("fichero", PRUEBAS_CONEXION)],
          _ci_conexion),
+        ("topologia", "estructura de backend y frontend", True, [], topologia),
+        ("backend", "unitarias, integración con dobles y contratos del backend", True,
+         [("modulo", "fastapi"), ("modulo", "pg8000"), ("programa", "node")], _ci_backend),
+        ("contrato-api", "OpenAPI generado y rutas de compatibilidad", True, [("modulo", "fastapi")], contrato),
+        ("frontend", "pruebas del frontend sin navegador", True, [("programa", "node")], _ci_frontend),
+        ("regresion", "regresión de la web en el navegador", False, [],
+         "necesita Edge o Chrome y los puertos 5180–5182: se ejecuta en local (frontend/tests/*-regression.js)"),
         ("dashboard", "dashboard.html", False, [], "necesita dashboard.html, que se genera con el plan de la base"),
         ("plan", "plan de la base", False, [], "lee el plan de la base: CI no tiene credenciales"),
         ("navegador", "pestañas en Edge o Chrome", False, [], "necesita dashboard.html y Edge o Chrome"),
@@ -1556,7 +1700,7 @@ def docs(ruta=None):
     cp = (ROOT / "comprobar.py").read_text(encoding="utf-8")
     modos = re.findall(r'"(\w+)"\s*:', re.search(r"modos = \{([^}]*)\}", cp)[1])
     for m in faltan("modo", modos, codigos): errores.append(f"falta el modo «{m}» de comprobar.py")
-    tabs = re.findall(r'<button data-t="(\w+)"', (ROOT / "build_dashboard.py").read_text(encoding="utf-8"))
+    tabs = re.findall(r'<button data-t="(\w+)"', (ROOT / "frontend" / "src" / "pages" / "plantilla.html").read_text(encoding="utf-8"))
     for t in faltan("pestaña", tabs, codigos): errores.append(f"falta la pestaña «{t}»")
     skills = sorted(p.name for p in (ROOT / ".claude" / "skills").iterdir() if p.is_dir())
     for s in faltan("skill", skills, texto): errores.append(f"falta el skill «{s}»")
@@ -1633,6 +1777,11 @@ def apk(ruta=None):
         errores.append("cordova.js debe aparecer una vez")
     if 'name="viewport"' not in h:
         errores.append("falta la etiqueta viewport para móvil")
+    # Sin red ni base (spec 0089): la APK no habla con la API ni lleva cadenas de conexión
+    if "/api/v1/" in h:
+        errores.append("la APK lleva el cliente de la API (/api/v1/): tiene que funcionar sin conexión")
+    if re.search(r"postgres(?:ql)?://[^\s\"'<]+@", h):
+        errores.append("la APK lleva una cadena de conexión a la base")
     ext = re.findall(r"<(?:script|link|img|iframe)[^>]+(?:src|href)=[\"'](?:https?:)?//[^\"']+", h, re.I)
     for m in ext:
         errores.append(f"recurso externo (la app debe funcionar sin conexión): {m[:80]}")
@@ -1647,6 +1796,12 @@ def apk(ruta=None):
 
 
 # ----------------------------------------------------------------------------- android (spec 0033)
+
+def _version_de(fichero):
+    """El número de «VERSION = N» de un fichero del proyecto, o None."""
+    m = re.search(r"^VERSION = (\d+)", (ROOT / fichero).read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else None
+
 
 def android(ruta=None):
     """Comprueba android/app/src/main/assets/datos.json: versión que espera la app, apartados completos,
@@ -1671,6 +1826,8 @@ def android(ruta=None):
         errores.append("la versión de ui/exportar_app.js (VERSION) y la de Datos.kt (VERSION_DATOS) no coinciden")
     elif d.get("version") != int(v_js.group(1)):
         errores.append(f"datos.json es de la versión {d.get('version')}; la app espera {v_js.group(1)}: vuelve a generar")
+    if v_js and _version_de("backend/app/services/snapshot_service.py") != v_js.group(1):
+        errores.append("la versión de backend/app/services/snapshot_service.py y la de ui/exportar_app.js no coinciden")
     for k in ("generado", "hoy", "agenda", "hechas", "semanas", "carreras", "resumen"):
         if k not in d:
             errores.append(f"falta el apartado «{k}»")
@@ -1701,10 +1858,11 @@ def android(ruta=None):
 
 
 def tarjetas_dashboard(raiz=None):
-    """[(función, título)] de cada tarjeta del dashboard: <h2> con texto fijo, en build_dashboard.py y ui/*.js (spec 0034)."""
+    """[(función, título)] de cada tarjeta del dashboard: <h2> con texto fijo, en build_dashboard.py, frontend/src/ y ui/*.js (specs 0034 y 0089)."""
     raiz = Path(raiz) if raiz else ROOT
     src = (raiz / "build_dashboard.py").read_text(encoding="utf-8")
-    src += "\n" + "\n".join(p.read_text(encoding="utf-8") for p in sorted((raiz / "ui").glob("*.js")))
+    codigo = [*sorted((raiz / "frontend" / "src").rglob("*.js")), *sorted((raiz / "ui").glob("*.js"))]
+    src += "\n" + "\n".join(p.read_text(encoding="utf-8") for p in codigo)
     fn, pares = None, []
     for linea in src.split("\n"):
         m = re.match(r"\s*(?:async\s+)?function (\w+)\(", linea)
@@ -1823,6 +1981,8 @@ def connectiq(carpeta=None):
             errores.append("hoy.json sin «l» o «d»")
         elif nombre_base == "reloj" and [k for k in ("v", "gen", "l", "sem", "car", "forma") if k not in d]:
             errores.append("reloj.json sin " + ", ".join(k for k in ("v", "gen", "l", "sem", "car", "forma") if k not in d))
+        elif nombre_base == "reloj" and str(d["v"]) != _version_de("backend/app/services/watch_snapshot.py"):
+            errores.append(f"reloj.json es de la versión {d['v']}: vuelve a generar")
         elif nombre_base.startswith("sem"):
             for dia in d.get("dias", []):
                 falta = [k for k in ("f", "t", "ti", "km", "w", "h", "c", "p") if k not in dia]
@@ -1846,7 +2006,7 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci, "auditoria": auditoria}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci, "auditoria": auditoria, "topologia": topologia, "contrato": contrato}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     args = sys.argv[2:4] if sys.argv[1] == "auditoria" else sys.argv[2:3]   # auditoria admite el commit objetivo

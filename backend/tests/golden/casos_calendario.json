@@ -1,0 +1,4943 @@
+{
+ "2026-12-08": {
+  "calendario": {
+   "meses": [
+    {
+     "mes": "2099-03",
+     "titulo": "Marzo 2099",
+     "semanas": [
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       {
+        "fecha": "2099-03-01",
+        "dia": 1,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "domingo, 1 de marzo: fuera del plan"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-02",
+        "dia": 2,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "lunes, 2 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-03",
+        "dia": 3,
+        "col": "#eab308",
+        "tipo": "Medio",
+        "etiqueta": "martes, 3 de marzo: día medio"
+       },
+       {
+        "fecha": "2099-03-04",
+        "dia": 4,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "miércoles, 4 de marzo: día duro"
+       },
+       {
+        "fecha": "2099-03-05",
+        "dia": 5,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "jueves, 5 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-06",
+        "dia": 6,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "viernes, 6 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-07",
+        "dia": 7,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "sábado, 7 de marzo: día duro"
+       },
+       {
+        "fecha": "2099-03-08",
+        "dia": 8,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "domingo, 8 de marzo: día suave"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-09",
+        "dia": 9,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "lunes, 9 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-10",
+        "dia": 10,
+        "col": "#eab308",
+        "tipo": "Medio",
+        "etiqueta": "martes, 10 de marzo: día medio"
+       },
+       {
+        "fecha": "2099-03-11",
+        "dia": 11,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "miércoles, 11 de marzo: día duro"
+       },
+       {
+        "fecha": "2099-03-12",
+        "dia": 12,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "jueves, 12 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-13",
+        "dia": 13,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "viernes, 13 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-14",
+        "dia": 14,
+        "col": "#eab308",
+        "tipo": "Medio",
+        "etiqueta": "sábado, 14 de marzo: día medio"
+       },
+       {
+        "fecha": "2099-03-15",
+        "dia": 15,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "domingo, 15 de marzo: día duro"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-16",
+        "dia": 16,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "lunes, 16 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-17",
+        "dia": 17,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "martes, 17 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-18",
+        "dia": 18,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "miércoles, 18 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-19",
+        "dia": 19,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "jueves, 19 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-20",
+        "dia": 20,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "viernes, 20 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-21",
+        "dia": 21,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "sábado, 21 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-22",
+        "dia": 22,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "domingo, 22 de marzo: fuera del plan"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-23",
+        "dia": 23,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "lunes, 23 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-24",
+        "dia": 24,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "martes, 24 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-25",
+        "dia": 25,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "miércoles, 25 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-26",
+        "dia": 26,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "jueves, 26 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-27",
+        "dia": 27,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "viernes, 27 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-28",
+        "dia": 28,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "sábado, 28 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-29",
+        "dia": 29,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "domingo, 29 de marzo: fuera del plan"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-30",
+        "dia": 30,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "lunes, 30 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-31",
+        "dia": 31,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "martes, 31 de marzo: fuera del plan"
+       },
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   ],
+   "dias": {
+    "2099-03-02": {
+     "titulo": "Lunes, 2 de marzo",
+     "sesion": "Descanso",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-03": {
+     "titulo": "Martes, 3 de marzo",
+     "sesion": "Rodaje fácil + rectas",
+     "comida": {
+      "tipo": "Día medio",
+      "col": "#eab308",
+      "kp": [
+       [
+        "~2100 kcal",
+        "Calorías"
+       ],
+       [
+        "~240 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "60 g de avena con leche, una fruta y 2 huevos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un café con leche, o un yogur natural"
+       ],
+       [
+        "Comida",
+        "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Merienda",
+        "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+       ],
+       [
+        "Cena",
+        "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-04": {
+     "titulo": "Miércoles, 4 de marzo",
+     "sesion": "series ficticias",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2400–2500 kcal",
+        "Calorías"
+       ],
+       [
+        "300–330 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-05": {
+     "titulo": "Jueves, 5 de marzo",
+     "sesion": "Descanso (semana de carrera)",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-06": {
+     "titulo": "Viernes, 6 de marzo",
+     "sesion": "Pilates",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-07": {
+     "titulo": "Sábado, 7 de marzo",
+     "sesion": "Tirada larga",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2400–2500 kcal",
+        "Calorías"
+       ],
+       [
+        "300–330 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-08": {
+     "titulo": "Domingo, 8 de marzo",
+     "sesion": "Libre: senderismo, bici o descanso",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-09": {
+     "titulo": "Lunes, 9 de marzo",
+     "sesion": "Descanso / movilidad (vienes de carrera)",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "2100–2200 kcal",
+        "Calorías"
+       ],
+       [
+        "~255 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-10": {
+     "titulo": "Martes, 10 de marzo",
+     "sesion": "Rodaje fácil + rectas",
+     "comida": {
+      "tipo": "Día medio",
+      "col": "#eab308",
+      "kp": [
+       [
+        "~2400 kcal",
+        "Calorías"
+       ],
+       [
+        "~315 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "60 g de avena con leche, una fruta y 2 huevos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un café con leche, o un yogur natural"
+       ],
+       [
+        "Comida",
+        "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Merienda",
+        "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+       ],
+       [
+        "Cena",
+        "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-11": {
+     "titulo": "Miércoles, 11 de marzo",
+     "sesion": "ritmo ficticio",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2700–2800 kcal",
+        "Calorías"
+       ],
+       [
+        "375–405 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-12": {
+     "titulo": "Jueves, 12 de marzo",
+     "sesion": "Descanso (semana de recuperación)",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "2100–2200 kcal",
+        "Calorías"
+       ],
+       [
+        "~255 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-13": {
+     "titulo": "Viernes, 13 de marzo",
+     "sesion": "Pilates",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "2100–2200 kcal",
+        "Calorías"
+       ],
+       [
+        "~255 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-14": {
+     "titulo": "Sábado, 14 de marzo",
+     "sesion": "Activación: rodaje corto + rectas",
+     "comida": {
+      "tipo": "Día medio",
+      "col": "#eab308",
+      "kp": [
+       [
+        "~2400 kcal",
+        "Calorías"
+       ],
+       [
+        "~315 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "60 g de avena con leche, una fruta y 2 huevos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un café con leche, o un yogur natural"
+       ],
+       [
+        "Comida",
+        "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Merienda",
+        "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+       ],
+       [
+        "Cena",
+        "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-15": {
+     "titulo": "Domingo, 15 de marzo",
+     "sesion": "Carrera ficticia 10K",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2700–2800 kcal",
+        "Calorías"
+       ],
+       [
+        "375–405 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    }
+   },
+   "inicial": "2099-03-02",
+   "leyenda": [
+    [
+     "#f97316",
+     "Duro"
+    ],
+    [
+     "#eab308",
+     "Medio"
+    ],
+    [
+     "#14b8a6",
+     "Suave"
+    ]
+   ]
+  },
+  "comidas": {
+   "2099-03-02": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-03": {
+    "tipo": "Día medio",
+    "col": "#eab308",
+    "kp": [
+     [
+      "~2100 kcal",
+      "Calorías"
+     ],
+     [
+      "~240 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "60 g de avena con leche, una fruta y 2 huevos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un café con leche, o un yogur natural"
+     ],
+     [
+      "Comida",
+      "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Merienda",
+      "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+     ],
+     [
+      "Cena",
+      "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-04": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2400–2500 kcal",
+      "Calorías"
+     ],
+     [
+      "300–330 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-05": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-06": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-07": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2400–2500 kcal",
+      "Calorías"
+     ],
+     [
+      "300–330 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-08": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-09": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "2100–2200 kcal",
+      "Calorías"
+     ],
+     [
+      "~255 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-10": {
+    "tipo": "Día medio",
+    "col": "#eab308",
+    "kp": [
+     [
+      "~2400 kcal",
+      "Calorías"
+     ],
+     [
+      "~315 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "60 g de avena con leche, una fruta y 2 huevos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un café con leche, o un yogur natural"
+     ],
+     [
+      "Comida",
+      "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Merienda",
+      "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+     ],
+     [
+      "Cena",
+      "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-11": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2700–2800 kcal",
+      "Calorías"
+     ],
+     [
+      "375–405 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-12": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "2100–2200 kcal",
+      "Calorías"
+     ],
+     [
+      "~255 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-13": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "2100–2200 kcal",
+      "Calorías"
+     ],
+     [
+      "~255 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-14": {
+    "tipo": "Día medio",
+    "col": "#eab308",
+    "kp": [
+     [
+      "~2400 kcal",
+      "Calorías"
+     ],
+     [
+      "~315 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "60 g de avena con leche, una fruta y 2 huevos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un café con leche, o un yogur natural"
+     ],
+     [
+      "Comida",
+      "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Merienda",
+      "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+     ],
+     [
+      "Cena",
+      "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-15": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2700–2800 kcal",
+      "Calorías"
+     ],
+     [
+      "375–405 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   }
+  }
+ },
+ "2026-11-28": {
+  "calendario": {
+   "meses": [
+    {
+     "mes": "2099-03",
+     "titulo": "Marzo 2099",
+     "semanas": [
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       {
+        "fecha": "2099-03-01",
+        "dia": 1,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "domingo, 1 de marzo: fuera del plan"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-02",
+        "dia": 2,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "lunes, 2 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-03",
+        "dia": 3,
+        "col": "#eab308",
+        "tipo": "Medio",
+        "etiqueta": "martes, 3 de marzo: día medio"
+       },
+       {
+        "fecha": "2099-03-04",
+        "dia": 4,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "miércoles, 4 de marzo: día duro"
+       },
+       {
+        "fecha": "2099-03-05",
+        "dia": 5,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "jueves, 5 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-06",
+        "dia": 6,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "viernes, 6 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-07",
+        "dia": 7,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "sábado, 7 de marzo: día duro"
+       },
+       {
+        "fecha": "2099-03-08",
+        "dia": 8,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "domingo, 8 de marzo: día suave"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-09",
+        "dia": 9,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "lunes, 9 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-10",
+        "dia": 10,
+        "col": "#eab308",
+        "tipo": "Medio",
+        "etiqueta": "martes, 10 de marzo: día medio"
+       },
+       {
+        "fecha": "2099-03-11",
+        "dia": 11,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "miércoles, 11 de marzo: día duro"
+       },
+       {
+        "fecha": "2099-03-12",
+        "dia": 12,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "jueves, 12 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-13",
+        "dia": 13,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "viernes, 13 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-14",
+        "dia": 14,
+        "col": "#eab308",
+        "tipo": "Medio",
+        "etiqueta": "sábado, 14 de marzo: día medio"
+       },
+       {
+        "fecha": "2099-03-15",
+        "dia": 15,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "domingo, 15 de marzo: día duro"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-16",
+        "dia": 16,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "lunes, 16 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-17",
+        "dia": 17,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "martes, 17 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-18",
+        "dia": 18,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "miércoles, 18 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-19",
+        "dia": 19,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "jueves, 19 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-20",
+        "dia": 20,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "viernes, 20 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-21",
+        "dia": 21,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "sábado, 21 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-22",
+        "dia": 22,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "domingo, 22 de marzo: fuera del plan"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-23",
+        "dia": 23,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "lunes, 23 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-24",
+        "dia": 24,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "martes, 24 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-25",
+        "dia": 25,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "miércoles, 25 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-26",
+        "dia": 26,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "jueves, 26 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-27",
+        "dia": 27,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "viernes, 27 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-28",
+        "dia": 28,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "sábado, 28 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-29",
+        "dia": 29,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "domingo, 29 de marzo: fuera del plan"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-30",
+        "dia": 30,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "lunes, 30 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-31",
+        "dia": 31,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "martes, 31 de marzo: fuera del plan"
+       },
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   ],
+   "dias": {
+    "2099-03-02": {
+     "titulo": "Lunes, 2 de marzo",
+     "sesion": "Descanso",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-03": {
+     "titulo": "Martes, 3 de marzo",
+     "sesion": "Rodaje fácil + rectas",
+     "comida": {
+      "tipo": "Día medio",
+      "col": "#eab308",
+      "kp": [
+       [
+        "~2100 kcal",
+        "Calorías"
+       ],
+       [
+        "~240 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "60 g de avena con leche, una fruta y 2 huevos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un café con leche, o un yogur natural"
+       ],
+       [
+        "Comida",
+        "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Merienda",
+        "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+       ],
+       [
+        "Cena",
+        "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-04": {
+     "titulo": "Miércoles, 4 de marzo",
+     "sesion": "series ficticias",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2400–2500 kcal",
+        "Calorías"
+       ],
+       [
+        "300–330 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-05": {
+     "titulo": "Jueves, 5 de marzo",
+     "sesion": "Descanso (semana de carrera)",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-06": {
+     "titulo": "Viernes, 6 de marzo",
+     "sesion": "Pilates",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-07": {
+     "titulo": "Sábado, 7 de marzo",
+     "sesion": "Tirada larga",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2400–2500 kcal",
+        "Calorías"
+       ],
+       [
+        "300–330 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-08": {
+     "titulo": "Domingo, 8 de marzo",
+     "sesion": "Libre: senderismo, bici o descanso",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-09": {
+     "titulo": "Lunes, 9 de marzo",
+     "sesion": "Descanso / movilidad (vienes de carrera)",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "2100–2200 kcal",
+        "Calorías"
+       ],
+       [
+        "~255 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-10": {
+     "titulo": "Martes, 10 de marzo",
+     "sesion": "Rodaje fácil + rectas",
+     "comida": {
+      "tipo": "Día medio",
+      "col": "#eab308",
+      "kp": [
+       [
+        "~2400 kcal",
+        "Calorías"
+       ],
+       [
+        "~315 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "60 g de avena con leche, una fruta y 2 huevos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un café con leche, o un yogur natural"
+       ],
+       [
+        "Comida",
+        "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Merienda",
+        "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+       ],
+       [
+        "Cena",
+        "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-11": {
+     "titulo": "Miércoles, 11 de marzo",
+     "sesion": "ritmo ficticio",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2700–2800 kcal",
+        "Calorías"
+       ],
+       [
+        "375–405 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-12": {
+     "titulo": "Jueves, 12 de marzo",
+     "sesion": "Descanso (semana de recuperación)",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "2100–2200 kcal",
+        "Calorías"
+       ],
+       [
+        "~255 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-13": {
+     "titulo": "Viernes, 13 de marzo",
+     "sesion": "Pilates",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "2100–2200 kcal",
+        "Calorías"
+       ],
+       [
+        "~255 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-14": {
+     "titulo": "Sábado, 14 de marzo",
+     "sesion": "Activación: rodaje corto + rectas",
+     "comida": {
+      "tipo": "Día medio",
+      "col": "#eab308",
+      "kp": [
+       [
+        "~2400 kcal",
+        "Calorías"
+       ],
+       [
+        "~315 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "60 g de avena con leche, una fruta y 2 huevos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un café con leche, o un yogur natural"
+       ],
+       [
+        "Comida",
+        "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Merienda",
+        "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+       ],
+       [
+        "Cena",
+        "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-15": {
+     "titulo": "Domingo, 15 de marzo",
+     "sesion": "Carrera ficticia 10K",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2700–2800 kcal",
+        "Calorías"
+       ],
+       [
+        "375–405 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    }
+   },
+   "inicial": "2099-03-02",
+   "leyenda": [
+    [
+     "#f97316",
+     "Duro"
+    ],
+    [
+     "#eab308",
+     "Medio"
+    ],
+    [
+     "#14b8a6",
+     "Suave"
+    ]
+   ]
+  },
+  "comidas": {
+   "2099-03-02": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-03": {
+    "tipo": "Día medio",
+    "col": "#eab308",
+    "kp": [
+     [
+      "~2100 kcal",
+      "Calorías"
+     ],
+     [
+      "~240 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "60 g de avena con leche, una fruta y 2 huevos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un café con leche, o un yogur natural"
+     ],
+     [
+      "Comida",
+      "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Merienda",
+      "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+     ],
+     [
+      "Cena",
+      "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-04": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2400–2500 kcal",
+      "Calorías"
+     ],
+     [
+      "300–330 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-05": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-06": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-07": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2400–2500 kcal",
+      "Calorías"
+     ],
+     [
+      "300–330 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-08": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-09": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "2100–2200 kcal",
+      "Calorías"
+     ],
+     [
+      "~255 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-10": {
+    "tipo": "Día medio",
+    "col": "#eab308",
+    "kp": [
+     [
+      "~2400 kcal",
+      "Calorías"
+     ],
+     [
+      "~315 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "60 g de avena con leche, una fruta y 2 huevos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un café con leche, o un yogur natural"
+     ],
+     [
+      "Comida",
+      "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Merienda",
+      "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+     ],
+     [
+      "Cena",
+      "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-11": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2700–2800 kcal",
+      "Calorías"
+     ],
+     [
+      "375–405 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-12": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "2100–2200 kcal",
+      "Calorías"
+     ],
+     [
+      "~255 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-13": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "2100–2200 kcal",
+      "Calorías"
+     ],
+     [
+      "~255 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-14": {
+    "tipo": "Día medio",
+    "col": "#eab308",
+    "kp": [
+     [
+      "~2400 kcal",
+      "Calorías"
+     ],
+     [
+      "~315 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "60 g de avena con leche, una fruta y 2 huevos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un café con leche, o un yogur natural"
+     ],
+     [
+      "Comida",
+      "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Merienda",
+      "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+     ],
+     [
+      "Cena",
+      "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-15": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2700–2800 kcal",
+      "Calorías"
+     ],
+     [
+      "375–405 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   }
+  }
+ },
+ "2027-02-10": {
+  "calendario": {
+   "meses": [
+    {
+     "mes": "2099-03",
+     "titulo": "Marzo 2099",
+     "semanas": [
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       {
+        "fecha": "2099-03-01",
+        "dia": 1,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "domingo, 1 de marzo: fuera del plan"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-02",
+        "dia": 2,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "lunes, 2 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-03",
+        "dia": 3,
+        "col": "#eab308",
+        "tipo": "Medio",
+        "etiqueta": "martes, 3 de marzo: día medio"
+       },
+       {
+        "fecha": "2099-03-04",
+        "dia": 4,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "miércoles, 4 de marzo: día duro"
+       },
+       {
+        "fecha": "2099-03-05",
+        "dia": 5,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "jueves, 5 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-06",
+        "dia": 6,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "viernes, 6 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-07",
+        "dia": 7,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "sábado, 7 de marzo: día duro"
+       },
+       {
+        "fecha": "2099-03-08",
+        "dia": 8,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "domingo, 8 de marzo: día suave"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-09",
+        "dia": 9,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "lunes, 9 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-10",
+        "dia": 10,
+        "col": "#eab308",
+        "tipo": "Medio",
+        "etiqueta": "martes, 10 de marzo: día medio"
+       },
+       {
+        "fecha": "2099-03-11",
+        "dia": 11,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "miércoles, 11 de marzo: día duro"
+       },
+       {
+        "fecha": "2099-03-12",
+        "dia": 12,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "jueves, 12 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-13",
+        "dia": 13,
+        "col": "#14b8a6",
+        "tipo": "Suave",
+        "etiqueta": "viernes, 13 de marzo: día suave"
+       },
+       {
+        "fecha": "2099-03-14",
+        "dia": 14,
+        "col": "#eab308",
+        "tipo": "Medio",
+        "etiqueta": "sábado, 14 de marzo: día medio"
+       },
+       {
+        "fecha": "2099-03-15",
+        "dia": 15,
+        "col": "#f97316",
+        "tipo": "Duro",
+        "etiqueta": "domingo, 15 de marzo: día duro"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-16",
+        "dia": 16,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "lunes, 16 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-17",
+        "dia": 17,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "martes, 17 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-18",
+        "dia": 18,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "miércoles, 18 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-19",
+        "dia": 19,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "jueves, 19 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-20",
+        "dia": 20,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "viernes, 20 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-21",
+        "dia": 21,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "sábado, 21 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-22",
+        "dia": 22,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "domingo, 22 de marzo: fuera del plan"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-23",
+        "dia": 23,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "lunes, 23 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-24",
+        "dia": 24,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "martes, 24 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-25",
+        "dia": 25,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "miércoles, 25 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-26",
+        "dia": 26,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "jueves, 26 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-27",
+        "dia": 27,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "viernes, 27 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-28",
+        "dia": 28,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "sábado, 28 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-29",
+        "dia": 29,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "domingo, 29 de marzo: fuera del plan"
+       }
+      ],
+      [
+       {
+        "fecha": "2099-03-30",
+        "dia": 30,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "lunes, 30 de marzo: fuera del plan"
+       },
+       {
+        "fecha": "2099-03-31",
+        "dia": 31,
+        "col": null,
+        "tipo": null,
+        "etiqueta": "martes, 31 de marzo: fuera del plan"
+       },
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   ],
+   "dias": {
+    "2099-03-02": {
+     "titulo": "Lunes, 2 de marzo",
+     "sesion": "Descanso",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-03": {
+     "titulo": "Martes, 3 de marzo",
+     "sesion": "Rodaje fácil + rectas",
+     "comida": {
+      "tipo": "Día medio",
+      "col": "#eab308",
+      "kp": [
+       [
+        "~2100 kcal",
+        "Calorías"
+       ],
+       [
+        "~240 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "60 g de avena con leche, una fruta y 2 huevos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un café con leche, o un yogur natural"
+       ],
+       [
+        "Comida",
+        "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Merienda",
+        "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+       ],
+       [
+        "Cena",
+        "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-04": {
+     "titulo": "Miércoles, 4 de marzo",
+     "sesion": "series ficticias",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2400–2500 kcal",
+        "Calorías"
+       ],
+       [
+        "300–330 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-05": {
+     "titulo": "Jueves, 5 de marzo",
+     "sesion": "Descanso (semana de carrera)",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-06": {
+     "titulo": "Viernes, 6 de marzo",
+     "sesion": "Pilates",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-07": {
+     "titulo": "Sábado, 7 de marzo",
+     "sesion": "Tirada larga",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2400–2500 kcal",
+        "Calorías"
+       ],
+       [
+        "300–330 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-08": {
+     "titulo": "Domingo, 8 de marzo",
+     "sesion": "Libre: senderismo, bici o descanso",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "1800–1900 kcal",
+        "Calorías"
+       ],
+       [
+        "~180 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": null,
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-09": {
+     "titulo": "Lunes, 9 de marzo",
+     "sesion": "Descanso / movilidad (vienes de carrera)",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "2100–2200 kcal",
+        "Calorías"
+       ],
+       [
+        "~255 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-10": {
+     "titulo": "Martes, 10 de marzo",
+     "sesion": "Rodaje fácil + rectas",
+     "comida": {
+      "tipo": "Día medio",
+      "col": "#eab308",
+      "kp": [
+       [
+        "~2400 kcal",
+        "Calorías"
+       ],
+       [
+        "~315 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "60 g de avena con leche, una fruta y 2 huevos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un café con leche, o un yogur natural"
+       ],
+       [
+        "Comida",
+        "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Merienda",
+        "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+       ],
+       [
+        "Cena",
+        "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-11": {
+     "titulo": "Miércoles, 11 de marzo",
+     "sesion": "ritmo ficticio",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2700–2800 kcal",
+        "Calorías"
+       ],
+       [
+        "375–405 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-12": {
+     "titulo": "Jueves, 12 de marzo",
+     "sesion": "Descanso (semana de recuperación)",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "2100–2200 kcal",
+        "Calorías"
+       ],
+       [
+        "~255 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-13": {
+     "titulo": "Viernes, 13 de marzo",
+     "sesion": "Pilates",
+     "comida": {
+      "tipo": "Día suave",
+      "col": "#14b8a6",
+      "kp": [
+       [
+        "2100–2200 kcal",
+        "Calorías"
+       ],
+       [
+        "~255 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-14": {
+     "titulo": "Sábado, 14 de marzo",
+     "sesion": "Activación: rodaje corto + rectas",
+     "comida": {
+      "tipo": "Día medio",
+      "col": "#eab308",
+      "kp": [
+       [
+        "~2400 kcal",
+        "Calorías"
+       ],
+       [
+        "~315 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "60 g de avena con leche, una fruta y 2 huevos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un café con leche, o un yogur natural"
+       ],
+       [
+        "Comida",
+        "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Merienda",
+        "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+       ],
+       [
+        "Cena",
+        "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    },
+    "2099-03-15": {
+     "titulo": "Domingo, 15 de marzo",
+     "sesion": "Carrera ficticia 10K",
+     "comida": {
+      "tipo": "Día duro",
+      "col": "#f97316",
+      "kp": [
+       [
+        "2700–2800 kcal",
+        "Calorías"
+       ],
+       [
+        "375–405 g",
+        "Carbohidratos"
+       ],
+       [
+        "~140 g",
+        "Proteína"
+       ],
+       [
+        "~65 g",
+        "Grasa"
+       ]
+      ],
+      "menu": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ],
+      "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+      "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+     }
+    }
+   },
+   "inicial": "2099-03-02",
+   "leyenda": [
+    [
+     "#f97316",
+     "Duro"
+    ],
+    [
+     "#eab308",
+     "Medio"
+    ],
+    [
+     "#14b8a6",
+     "Suave"
+    ]
+   ]
+  },
+  "comidas": {
+   "2099-03-02": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-03": {
+    "tipo": "Día medio",
+    "col": "#eab308",
+    "kp": [
+     [
+      "~2100 kcal",
+      "Calorías"
+     ],
+     [
+      "~240 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "60 g de avena con leche, una fruta y 2 huevos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un café con leche, o un yogur natural"
+     ],
+     [
+      "Comida",
+      "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Merienda",
+      "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+     ],
+     [
+      "Cena",
+      "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-04": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2400–2500 kcal",
+      "Calorías"
+     ],
+     [
+      "300–330 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-05": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-06": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-07": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2400–2500 kcal",
+      "Calorías"
+     ],
+     [
+      "300–330 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-08": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "1800–1900 kcal",
+      "Calorías"
+     ],
+     [
+      "~180 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": null,
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-09": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "2100–2200 kcal",
+      "Calorías"
+     ],
+     [
+      "~255 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-10": {
+    "tipo": "Día medio",
+    "col": "#eab308",
+    "kp": [
+     [
+      "~2400 kcal",
+      "Calorías"
+     ],
+     [
+      "~315 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "60 g de avena con leche, una fruta y 2 huevos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un café con leche, o un yogur natural"
+     ],
+     [
+      "Comida",
+      "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Merienda",
+      "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+     ],
+     [
+      "Cena",
+      "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-11": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2700–2800 kcal",
+      "Calorías"
+     ],
+     [
+      "375–405 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-12": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "2100–2200 kcal",
+      "Calorías"
+     ],
+     [
+      "~255 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-13": {
+    "tipo": "Día suave",
+    "col": "#14b8a6",
+    "kp": [
+     [
+      "2100–2200 kcal",
+      "Calorías"
+     ],
+     [
+      "~255 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+     ],
+     [
+      "Media mañana",
+      "Una fruta o un puñado pequeño de frutos secos"
+     ],
+     [
+      "Comida",
+      "Legumbres con verduras y 150 g de pollo o atún"
+     ],
+     [
+      "Merienda",
+      "Skyr o queso fresco batido con frutos rojos"
+     ],
+     [
+      "Cena",
+      "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-14": {
+    "tipo": "Día medio",
+    "col": "#eab308",
+    "kp": [
+     [
+      "~2400 kcal",
+      "Calorías"
+     ],
+     [
+      "~315 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "60 g de avena con leche, una fruta y 2 huevos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un café con leche, o un yogur natural"
+     ],
+     [
+      "Comida",
+      "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Merienda",
+      "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+     ],
+     [
+      "Cena",
+      "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "2099-03-15": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2700–2800 kcal",
+      "Calorías"
+     ],
+     [
+      "375–405 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": "Sin déficit (semana de carrera). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   }
+  }
+ }
+}

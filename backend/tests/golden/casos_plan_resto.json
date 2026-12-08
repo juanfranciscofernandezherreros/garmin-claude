@@ -1,0 +1,3212 @@
+{
+ "plan": {
+  "textos": {
+   "sesiones": {
+    "end": [
+     [
+      "end",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "gym_L": [
+     [
+      "gym_L",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "gym_intro": [
+     [
+      "gym_intro",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "gym_alarma": [
+     [
+      "gym_alarma",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "px": [
+     [
+      "px",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "px_zara": [
+     [
+      "px_zara",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "bk_dif": [
+     [
+      "bk_dif",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "bk_cycling": [
+     [
+      "bk_cycling",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "hx_endurance": [
+     [
+      "hx_endurance",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "x_caminata": [
+     [
+      "x_caminata",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "x": [
+     [
+      "x",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "e_regenerativo": [
+     [
+      "e_regenerativo",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "e_regenerativo_core": [
+     [
+      "e_regenerativo_core",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "e_activacion_opcional": [
+     [
+      "e_activacion_opcional",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "e_activacion": [
+     [
+      "e_activacion",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "q_pendiente": [
+     [
+      "q_pendiente",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "q_sin_detalle": [
+     [
+      "q_sin_detalle",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "e_rodaje": [
+     [
+      "e_rodaje",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "e_rectas": [
+     [
+      "e_rectas",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "e_fuerza": [
+     [
+      "e_fuerza",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "e_funcional": [
+     [
+      "e_funcional",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "l_tirada": [
+     [
+      "l_tirada",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "l_bloque": [
+     [
+      "l_bloque",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "l_ondulado": [
+     [
+      "l_ondulado",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "l_bajadas": [
+     [
+      "l_bajadas",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "l_hidratacion": [
+     [
+      "l_hidratacion",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "hx_strong19": [
+     [
+      "hx_strong19",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "hx_gap": [
+     [
+      "hx_gap",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "hx_up": [
+     [
+      "hx_up",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "hx_soft": [
+     [
+      "hx_soft",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "hx_full": [
+     [
+      "hx_full",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "str_semana": [
+     [
+      "str_semana",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "r_otra": [
+     [
+      "r_otra",
+      "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+     ]
+    ],
+    "descanso": [
+     [
+      "descanso",
+      "Mañana: {manana}. Miércoles: {miercoles}. Jueves: {jueves}. Sábado: {sabado}."
+     ]
+    ]
+   },
+   "frases": {
+    "gym_lite": "ligero",
+    "rectas_defecto": "4 x 80",
+    "hx_soft_descarga": "descarga",
+    "hx_soft_carrera": "carrera",
+    "hx_soft_carga": "carga",
+    "hx_full_dif": "dif: {clase}",
+    "hx_full": "completa"
+   },
+   "gimnasio": {
+    "A": [
+     [
+      "Press",
+      "3x8"
+     ]
+    ],
+    "B": [
+     [
+      "Remo",
+      "4x8"
+     ]
+    ],
+    "L": [
+     [
+      "Plancha",
+      "3x30s"
+     ]
+    ]
+   },
+   "fuerza_casa": [
+    [
+     "Sentadilla",
+     "3x10"
+    ],
+    [
+     "Puente",
+     "2x12"
+    ]
+   ],
+   "carreras": {
+    "Zara ficticia": [
+     [
+      "Zara",
+      "estrategia"
+     ]
+    ]
+   },
+   "zara_km": [
+    [
+     "5:30",
+     "0:00",
+     "objetivo 1:11"
+    ]
+   ],
+   "objetivo": {
+    "media": "1:59",
+    "texto": "Objetivo ficticio.",
+    "retiradas": [
+     "Carrera retirada"
+    ]
+   },
+   "bloques": [
+    {
+     "desde": "2099-03-02",
+     "hasta": "2099-03-08",
+     "nombre": "base",
+     "texto": "Base inventada."
+    },
+    {
+     "desde": "2099-03-09",
+     "hasta": "2099-03-22",
+     "nombre": "carrera",
+     "texto": "Carrera inventada."
+    }
+   ],
+   "semana_tipo": "Semana tipo ficticia.",
+   "sin_deficit": []
+  },
+  "races": [
+   {
+    "fecha": "2099-03-15",
+    "nombre": "Carrera ficticia",
+    "distancia": "10",
+    "provisional": 0
+   }
+  ],
+  "weeks": [
+   {
+    "n": 6,
+    "lunes": "2099-03-02",
+    "fase": "Base",
+    "km": 30,
+    "larga": 12,
+    "clave": "Mié: series",
+    "cuestas": "Sin cuestas",
+    "carrera": ""
+   },
+   {
+    "n": 3,
+    "lunes": "2099-03-09",
+    "fase": "Competición",
+    "km": 30,
+    "larga": 0,
+    "clave": "Mié: series",
+    "cuestas": "Sin cuestas",
+    "carrera": "Carrera ficticia"
+   },
+   {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   }
+  ],
+  "detail": {
+   "6": [
+    [
+     "Calentamiento",
+     "10 min"
+    ]
+   ]
+  },
+  "dias": {}
+ },
+ "D": [
+  {
+   "startTimeLocal": "2099-03-03 19:00:00",
+   "type": "running",
+   "distance": 8000,
+   "duration": 1800,
+   "activityName": "Rodaje"
+  },
+  {
+   "startTimeLocal": "2099-03-03 07:00:00",
+   "type": "strength_training",
+   "distance": 0,
+   "duration": null,
+   "activityName": ""
+  },
+  {
+   "startTimeLocal": "2099-03-04 19:00:00",
+   "type": "treadmill_running",
+   "distance": 3000,
+   "duration": 1800,
+   "activityName": ""
+  },
+  {
+   "startTimeLocal": "2099-03-07 09:00:00",
+   "type": "running",
+   "distance": 11000,
+   "duration": 1800,
+   "activityName": ""
+  },
+  {
+   "startTimeLocal": "2099-03-09 19:00:00",
+   "type": "tipo_desconocido",
+   "distance": null,
+   "duration": 1800,
+   "activityName": ""
+  },
+  {
+   "startTimeLocal": "2099-03-15 09:00:00",
+   "type": "running",
+   "distance": 10050,
+   "duration": 3300,
+   "activityName": ""
+  },
+  {
+   "startTimeLocal": "2099-03-15 12:00:00",
+   "type": "running",
+   "distance": 1000,
+   "duration": 1800,
+   "activityName": ""
+  },
+  {
+   "startTimeLocal": "2099-03-21 09:00:00",
+   "type": "running",
+   "distance": 6000,
+   "duration": 1800,
+   "activityName": ""
+  }
+ ],
+ "pasos": [
+  {
+   "p": {
+    "t": "end",
+    "label": "Resistencia"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "end",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "q",
+    "label": "Propio",
+    "st": [
+     [
+      "A",
+      "b {km}"
+     ]
+    ]
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "A",
+     "b {km}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "q",
+    "label": "Lista vacia",
+    "st": []
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": []
+  },
+  {
+   "p": {
+    "t": "gym",
+    "label": "Fuerza",
+    "v": "A",
+    "lite": true
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "gym_intro",
+     "{km}|A|ligero|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "Press",
+     "2x8"
+    ],
+    [
+     "gym_alarma",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "gym",
+    "label": "Fuerza",
+    "v": "A",
+    "lite": false
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "gym_intro",
+     "{km}|A||{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "Press",
+     "3x8"
+    ],
+    [
+     "gym_alarma",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "gym",
+    "label": "Fuerza",
+    "v": "B",
+    "lite": true
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "gym_intro",
+     "{km}|B|ligero|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "Remo",
+     "4x8"
+    ],
+    [
+     "gym_alarma",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "gym",
+    "label": "Fuerza",
+    "v": "B",
+    "lite": false
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "gym_intro",
+     "{km}|B||{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "Remo",
+     "4x8"
+    ],
+    [
+     "gym_alarma",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "gym",
+    "label": "Fuerza",
+    "v": "L",
+    "lite": true
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "gym_L",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "Plancha",
+     "2x30s"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "gym",
+    "label": "Fuerza",
+    "v": "L",
+    "lite": false
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "gym_L",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "Plancha",
+     "3x30s"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "px",
+    "label": "Pilates Zara"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "px_zara",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "px",
+    "label": "Pilates"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "px",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "bk",
+    "label": "DIF suave"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "bk_dif",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "bk",
+    "label": "Cycling"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "bk_cycling",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "hx",
+    "label": "Endurance",
+    "fv": "soft"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "hx_endurance",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "x",
+    "label": "Caminata larga"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "x_caminata",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "x",
+    "label": "Libre"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "x",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "e",
+    "label": "Rodaje regenerativo"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "e_regenerativo",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "e",
+    "label": "Rodaje regenerativo + Core"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "e_regenerativo",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "e_regenerativo_core",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "e",
+    "label": "Activación opcional"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "e_activacion_opcional",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "e",
+    "label": "Activación corta"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "e_activacion",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "q",
+    "label": "Series",
+    "locked": true
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "q_pendiente",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "q",
+    "label": "Series"
+   },
+   "wk": {
+    "n": 6,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "Calentamiento",
+     "10 min"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "q",
+    "label": "Series sin detalle"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "q_sin_detalle",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|Series sin detalle|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "e",
+    "label": "Rodaje fácil + rectas",
+    "km": 8.5,
+    "w": 9
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "e_rodaje",
+     "8.5|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "e_rectas",
+     "{km}|{rutina}|{lite}|6 x 100|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "e_funcional",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "e",
+    "label": "Rodaje fácil + rectas y fuerza",
+    "km": 8,
+    "w": 4
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "e_rodaje",
+     "8|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "e_rectas",
+     "{km}|{rutina}|{lite}|6 x 100|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "e_fuerza",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "e",
+    "label": "Rodaje suave rectas",
+    "km": 5
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Nada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "e_rodaje",
+     "5|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "e_rectas",
+     "{km}|{rutina}|{lite}|4 x 80|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "l",
+    "label": "Tirada",
+    "km": 18
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "l_tirada",
+     "18|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "l_bloque",
+     "5|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "l_ondulado",
+     "{km}|{rutina}|{lite}|{rectas}|200|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "l_bajadas",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ],
+    [
+     "l_hidratacion",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "l",
+    "label": "Tirada",
+    "km": 12
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Llana",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "l_tirada",
+     "12|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "hx",
+    "label": "Strong",
+    "fv": "strong19"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "hx_strong19",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "hx",
+    "label": "GAP",
+    "fv": "gap"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "hx_gap",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "hx",
+    "label": "Superior",
+    "fv": "up"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "hx_up",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "hx",
+    "label": "Funcional suave",
+    "fv": "soft",
+    "w": 8
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "hx_soft",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|descarga|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "hx",
+    "label": "Funcional suave",
+    "fv": "soft",
+    "w": 3
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "hx_soft",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|carrera|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "hx",
+    "label": "Funcional suave",
+    "fv": "soft",
+    "w": 5
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "hx_soft",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|carga|{clase}|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "hx",
+    "label": "Funcional DIF: fuerte"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "hx_full",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|dif: Clase DIF: fuerte|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "hx",
+    "label": "Funcional completo"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "hx_full",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|completa|{cuestas}|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "str",
+    "label": "Fuerza en casa"
+   },
+   "wk": {
+    "n": 4,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "Sentadilla",
+     "2x10"
+    ],
+    [
+     "Puente",
+     "2x12"
+    ],
+    [
+     "str_semana",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "str",
+    "label": "Fuerza en casa"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "Sentadilla",
+     "3x10"
+    ],
+    [
+     "Puente",
+     "2x12"
+    ],
+    [
+     "str_semana",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada|{label}|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "r",
+    "label": "10K Zara ficticia"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "Zara",
+     "estrategia"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "r",
+    "label": "Otra carrera"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "r_otra",
+     "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|Otra carrera|{otro}"
+    ]
+   ]
+  },
+  {
+   "p": {
+    "t": "rest",
+    "label": "Descanso"
+   },
+   "wk": {
+    "n": 9,
+    "lunes": "2099-03-16",
+    "fase": "Base",
+    "km": 40,
+    "larga": 18,
+    "clave": "Mié: series",
+    "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+    "carrera": ""
+   },
+   "salida": [
+    [
+     "descanso",
+     "Mañana: {manana}. Miércoles: {miercoles}. Jueves: {jueves}. Sábado: {sabado}."
+    ]
+   ]
+  }
+ ],
+ "huecos": [
+  {
+   "fecha": "2099-03-02",
+   "huecos": {
+    "manana": "Rodaje fácil + rectas",
+    "miercoles": "series",
+    "jueves": "Funcional de fuerza",
+    "sabado": "Tirada larga"
+   },
+   "salida": [
+    [
+     "descanso",
+     "Mañana: Rodaje fácil + rectas. Miércoles: series. Jueves: Funcional de fuerza. Sábado: Tirada larga."
+    ]
+   ]
+  },
+  {
+   "fecha": "2099-03-03",
+   "huecos": {
+    "manana": "series",
+    "miercoles": "series",
+    "jueves": "Funcional de fuerza",
+    "sabado": "Tirada larga"
+   },
+   "salida": [
+    [
+     "descanso",
+     "Mañana: series. Miércoles: series. Jueves: Funcional de fuerza. Sábado: Tirada larga."
+    ]
+   ]
+  },
+  {
+   "fecha": "2099-03-07",
+   "huecos": {
+    "manana": "Libre: senderismo, bici o descanso",
+    "miercoles": "series",
+    "jueves": "Descanso (semana de carrera)",
+    "sabado": "Activación: rodaje corto + rectas"
+   },
+   "salida": [
+    [
+     "descanso",
+     "Mañana: Libre: senderismo, bici o descanso. Miércoles: series. Jueves: Descanso (semana de carrera). Sábado: Activación: rodaje corto + rectas."
+    ]
+   ]
+  },
+  {
+   "fecha": "2099-03-08",
+   "huecos": {
+    "manana": "Funcional suave",
+    "miercoles": "series",
+    "jueves": "Descanso (semana de carrera)",
+    "sabado": "Activación: rodaje corto + rectas"
+   },
+   "salida": [
+    [
+     "descanso",
+     "Mañana: Funcional suave. Miércoles: series. Jueves: Descanso (semana de carrera). Sábado: Activación: rodaje corto + rectas."
+    ]
+   ]
+  },
+  {
+   "fecha": "2099-03-22",
+   "huecos": {
+    "manana": "fuera del plan",
+    "miercoles": "fuera del plan",
+    "jueves": "fuera del plan",
+    "sabado": "fuera del plan"
+   },
+   "salida": [
+    [
+     "descanso",
+     "Mañana: fuera del plan. Miércoles: fuera del plan. Jueves: fuera del plan. Sábado: fuera del plan."
+    ]
+   ]
+  }
+ ],
+ "tarjeta": [
+  {
+   "hoy": "2099-03-02",
+   "salida": {
+    "fecha": "2099-03-02",
+    "hecho": false
+   },
+   "hechas": [],
+   "textos": [],
+   "hecha": false
+  },
+  {
+   "hoy": "2099-03-03",
+   "salida": {
+    "fecha": "2099-03-04",
+    "hecho": true
+   },
+   "hechas": [
+    {
+     "startTimeLocal": "2099-03-03 07:00:00",
+     "type": "strength_training",
+     "distance": 0,
+     "duration": null,
+     "activityName": ""
+    },
+    {
+     "startTimeLocal": "2099-03-03 19:00:00",
+     "type": "running",
+     "distance": 8000,
+     "duration": 1800,
+     "activityName": "Rodaje"
+    }
+   ],
+   "textos": [
+    "Fuerza · 0:00",
+    "Rodaje · 30:00"
+   ],
+   "hecha": true
+  },
+  {
+   "hoy": "2099-03-05",
+   "salida": {
+    "fecha": "2099-03-05",
+    "hecho": false
+   },
+   "hechas": [],
+   "textos": [],
+   "hecha": false
+  },
+  {
+   "hoy": "2099-03-15",
+   "salida": {
+    "fecha": "2099-03-16",
+    "hecho": true
+   },
+   "hechas": [
+    {
+     "startTimeLocal": "2099-03-15 09:00:00",
+     "type": "running",
+     "distance": 10050,
+     "duration": 3300,
+     "activityName": ""
+    },
+    {
+     "startTimeLocal": "2099-03-15 12:00:00",
+     "type": "running",
+     "distance": 1000,
+     "duration": 1800,
+     "activityName": ""
+    }
+   ],
+   "textos": [
+    "Carrera · 55:00",
+    "Carrera · 30:00"
+   ],
+   "hecha": true
+  },
+  {
+   "hoy": "2099-03-22",
+   "salida": {
+    "fecha": "2099-03-22",
+    "hecho": false
+   },
+   "hechas": [],
+   "textos": [],
+   "hecha": false
+  }
+ ],
+ "cumplimiento": [
+  {
+   "hoy": "2099-03-01",
+   "salida": []
+  },
+  {
+   "hoy": "2099-03-04",
+   "salida": [
+    {
+     "n": 6,
+     "lunes": "2099-03-02",
+     "fase": "Base",
+     "live": true,
+     "ak": 22,
+     "pk": 30,
+     "pct": 73,
+     "col": "warn",
+     "q": true,
+     "l": {
+      "estado": "ok",
+      "mx": 11,
+      "km": 12
+     },
+     "rc": null,
+     "plan": 4,
+     "done": 3
+    }
+   ]
+  },
+  {
+   "hoy": "2099-03-08",
+   "salida": [
+    {
+     "n": 6,
+     "lunes": "2099-03-02",
+     "fase": "Base",
+     "live": true,
+     "ak": 22,
+     "pk": 30,
+     "pct": 73,
+     "col": "warn",
+     "q": true,
+     "l": {
+      "estado": "ok",
+      "mx": 11,
+      "km": 12
+     },
+     "rc": null,
+     "plan": 6,
+     "done": 3
+    }
+   ]
+  },
+  {
+   "hoy": "2099-03-16",
+   "salida": [
+    {
+     "n": 9,
+     "lunes": "2099-03-16",
+     "fase": "Base",
+     "live": true,
+     "ak": 6,
+     "pk": 40,
+     "pct": 15,
+     "col": "bad",
+     "q": null,
+     "l": {
+      "estado": "warn",
+      "mx": 6,
+      "km": 18
+     },
+     "rc": null,
+     "plan": 1,
+     "done": 1
+    },
+    {
+     "n": 3,
+     "lunes": "2099-03-09",
+     "fase": "Competición",
+     "live": false,
+     "ak": 11.05,
+     "pk": 30,
+     "pct": 37,
+     "col": "bad",
+     "q": false,
+     "l": null,
+     "rc": {
+      "ok": true,
+      "dur": 3300
+     },
+     "plan": 6,
+     "done": 2
+    },
+    {
+     "n": 6,
+     "lunes": "2099-03-02",
+     "fase": "Base",
+     "live": false,
+     "ak": 22,
+     "pk": 30,
+     "pct": 73,
+     "col": "warn",
+     "q": true,
+     "l": {
+      "estado": "ok",
+      "mx": 11,
+      "km": 12
+     },
+     "rc": null,
+     "plan": 6,
+     "done": 3
+    }
+   ]
+  },
+  {
+   "hoy": "2099-03-30",
+   "salida": [
+    {
+     "n": 9,
+     "lunes": "2099-03-16",
+     "fase": "Base",
+     "live": false,
+     "ak": 6,
+     "pk": 40,
+     "pct": 15,
+     "col": "bad",
+     "q": false,
+     "l": {
+      "estado": "warn",
+      "mx": 6,
+      "km": 18
+     },
+     "rc": null,
+     "plan": 6,
+     "done": 1
+    },
+    {
+     "n": 3,
+     "lunes": "2099-03-09",
+     "fase": "Competición",
+     "live": false,
+     "ak": 11.05,
+     "pk": 30,
+     "pct": 37,
+     "col": "bad",
+     "q": false,
+     "l": null,
+     "rc": {
+      "ok": true,
+      "dur": 3300
+     },
+     "plan": 6,
+     "done": 2
+    },
+    {
+     "n": 6,
+     "lunes": "2099-03-02",
+     "fase": "Base",
+     "live": false,
+     "ak": 22,
+     "pk": 30,
+     "pct": 73,
+     "col": "warn",
+     "q": true,
+     "l": {
+      "estado": "ok",
+      "mx": 11,
+      "km": 12
+     },
+     "rc": null,
+     "plan": 6,
+     "done": 3
+    }
+   ]
+  }
+ ],
+ "carreras": {
+  "2099-03-03": [
+   {
+    "startTimeLocal": "2099-03-03 19:00:00",
+    "type": "running",
+    "distance": 8000,
+    "duration": 1800,
+    "activityName": "Rodaje"
+   }
+  ],
+  "2099-03-04": [
+   {
+    "startTimeLocal": "2099-03-04 19:00:00",
+    "type": "treadmill_running",
+    "distance": 3000,
+    "duration": 1800,
+    "activityName": ""
+   }
+  ],
+  "2099-03-07": [
+   {
+    "startTimeLocal": "2099-03-07 09:00:00",
+    "type": "running",
+    "distance": 11000,
+    "duration": 1800,
+    "activityName": ""
+   }
+  ],
+  "2099-03-15": [
+   {
+    "startTimeLocal": "2099-03-15 09:00:00",
+    "type": "running",
+    "distance": 10050,
+    "duration": 3300,
+    "activityName": ""
+   },
+   {
+    "startTimeLocal": "2099-03-15 12:00:00",
+    "type": "running",
+    "distance": 1000,
+    "duration": 1800,
+    "activityName": ""
+   }
+  ],
+  "2099-03-21": [
+   {
+    "startTimeLocal": "2099-03-21 09:00:00",
+    "type": "running",
+    "distance": 6000,
+    "duration": 1800,
+    "activityName": ""
+   }
+  ]
+ },
+ "semanas": [
+  {
+   "hoy": "2099-03-02",
+   "salida": {
+    "n": 6,
+    "fase": "Base",
+    "bloque": "base",
+    "km": 30,
+    "dias": [
+     {
+      "d": "Lun",
+      "label": "Funcional suave",
+      "km": 0
+     },
+     {
+      "d": "Mar",
+      "label": "Rodaje fácil + rectas",
+      "km": 7
+     },
+     {
+      "d": "Mié",
+      "label": "series",
+      "km": 6
+     },
+     {
+      "d": "Jue",
+      "label": "Funcional de fuerza",
+      "km": 0
+     },
+     {
+      "d": "Vie",
+      "label": "Rodaje suave",
+      "km": 5
+     },
+     {
+      "d": "Sáb",
+      "label": "Tirada larga",
+      "km": 12
+     },
+     {
+      "d": "Dom",
+      "label": "Libre: senderismo, bici o descanso",
+      "km": 0
+     }
+    ]
+   },
+   "macro": "base",
+   "subtitulo": "fase Base · bloque base",
+   "sinSemana": "bloque base",
+   "diaMes": "2 mar"
+  },
+  {
+   "hoy": "2099-03-08",
+   "salida": {
+    "n": 6,
+    "fase": "Base",
+    "bloque": "base",
+    "km": 30,
+    "dias": [
+     {
+      "d": "Lun",
+      "label": "Funcional suave",
+      "km": 0
+     },
+     {
+      "d": "Mar",
+      "label": "Rodaje fácil + rectas",
+      "km": 7
+     },
+     {
+      "d": "Mié",
+      "label": "series",
+      "km": 6
+     },
+     {
+      "d": "Jue",
+      "label": "Funcional de fuerza",
+      "km": 0
+     },
+     {
+      "d": "Vie",
+      "label": "Rodaje suave",
+      "km": 5
+     },
+     {
+      "d": "Sáb",
+      "label": "Tirada larga",
+      "km": 12
+     },
+     {
+      "d": "Dom",
+      "label": "Libre: senderismo, bici o descanso",
+      "km": 0
+     }
+    ]
+   },
+   "macro": "base",
+   "subtitulo": "fase Base · bloque base",
+   "sinSemana": "bloque base",
+   "diaMes": "8 mar"
+  },
+  {
+   "hoy": "2099-03-11",
+   "salida": {
+    "n": 3,
+    "fase": "Competición",
+    "bloque": "carrera",
+    "km": 30,
+    "dias": [
+     {
+      "d": "Lun",
+      "label": "Funcional suave",
+      "km": 0
+     },
+     {
+      "d": "Mar",
+      "label": "Rodaje fácil + rectas",
+      "km": 8
+     },
+     {
+      "d": "Mié",
+      "label": "series",
+      "km": 9
+     },
+     {
+      "d": "Jue",
+      "label": "Descanso (semana de carrera)",
+      "km": 0
+     },
+     {
+      "d": "Vie",
+      "label": "Pilates",
+      "km": 0
+     },
+     {
+      "d": "Sáb",
+      "label": "Activación: rodaje corto + rectas",
+      "km": 3
+     },
+     {
+      "d": "Dom",
+      "label": "Carrera ficticia",
+      "km": 10
+     }
+    ]
+   },
+   "macro": "carrera",
+   "subtitulo": "fase Base · bloque carrera",
+   "sinSemana": "bloque carrera",
+   "diaMes": "11 mar"
+  },
+  {
+   "hoy": "2099-03-22",
+   "salida": {
+    "n": 9,
+    "fase": "Base",
+    "bloque": "carrera",
+    "km": 40,
+    "dias": [
+     {
+      "d": "Lun",
+      "label": "Funcional suave",
+      "km": 0
+     },
+     {
+      "d": "Mar",
+      "label": "Rodaje fácil + rectas",
+      "km": 8
+     },
+     {
+      "d": "Mié",
+      "label": "series",
+      "km": 8
+     },
+     {
+      "d": "Jue",
+      "label": "Funcional de fuerza",
+      "km": 0
+     },
+     {
+      "d": "Vie",
+      "label": "Rodaje suave",
+      "km": 6
+     },
+     {
+      "d": "Sáb",
+      "label": "Tirada larga",
+      "km": 18
+     },
+     {
+      "d": "Dom",
+      "label": "Descanso total (semana de carga)",
+      "km": 0
+     }
+    ]
+   },
+   "macro": "carrera",
+   "subtitulo": "fase Base · bloque carrera",
+   "sinSemana": "bloque carrera",
+   "diaMes": "22 mar"
+  },
+  {
+   "hoy": "2099-03-23",
+   "salida": null,
+   "macro": "",
+   "subtitulo": "fase Base",
+   "sinSemana": "",
+   "diaMes": "23 mar"
+  },
+  {
+   "hoy": "2099-02-01",
+   "salida": null,
+   "macro": "",
+   "subtitulo": "fase Base",
+   "sinSemana": "",
+   "diaMes": "1 feb"
+  }
+ ],
+ "km": [
+  {
+   "lunes": "2099-03-02",
+   "salida": 30
+  },
+  {
+   "lunes": "2099-03-09",
+   "salida": 30
+  },
+  {
+   "lunes": "2099-03-23",
+   "salida": 0
+  },
+  {
+   "lunes": "2099-09-07",
+   "salida": 0
+  }
+ ],
+ "etiquetas": [
+  "",
+  " · semana de carrera",
+  ""
+ ],
+ "textos": {
+  "fases": [
+   [
+    "2 mar – 8 mar",
+    "base",
+    "Base inventada."
+   ],
+   [
+    "9 mar – 22 mar",
+    "carrera",
+    "Carrera inventada."
+   ]
+  ],
+  "objetivo": "Objetivo ficticio.",
+  "semanaTipo": "Semana tipo ficticia. Pulsa cualquier día del calendario para ver qué hacer y qué comer.",
+  "meses": [
+   "2099-03",
+   "2099-03"
+  ]
+ },
+ "sesiones": [
+  {
+   "p": null,
+   "club": false,
+   "kmAKm": null
+  },
+  {
+   "p": {
+    "t": "q",
+    "label": "Series con el Club"
+   },
+   "club": true,
+   "kmAKm": false
+  },
+  {
+   "p": {
+    "t": "r",
+    "label": "Carrera Zara"
+   },
+   "club": false,
+   "kmAKm": true
+  },
+  {
+   "p": {
+    "t": "e",
+    "label": "Clubman"
+   },
+   "club": false,
+   "kmAKm": false
+  }
+ ],
+ "coherencia": [
+  {
+   "nombre": "base",
+   "PL": {
+    "textos": {
+     "sesiones": {
+      "end": [
+       [
+        "end",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "gym_L": [
+       [
+        "gym_L",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "gym_intro": [
+       [
+        "gym_intro",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "gym_alarma": [
+       [
+        "gym_alarma",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "px": [
+       [
+        "px",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "px_zara": [
+       [
+        "px_zara",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "bk_dif": [
+       [
+        "bk_dif",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "bk_cycling": [
+       [
+        "bk_cycling",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_endurance": [
+       [
+        "hx_endurance",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "x_caminata": [
+       [
+        "x_caminata",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "x": [
+       [
+        "x",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_regenerativo": [
+       [
+        "e_regenerativo",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_regenerativo_core": [
+       [
+        "e_regenerativo_core",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_activacion_opcional": [
+       [
+        "e_activacion_opcional",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_activacion": [
+       [
+        "e_activacion",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "q_pendiente": [
+       [
+        "q_pendiente",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "q_sin_detalle": [
+       [
+        "q_sin_detalle",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_rodaje": [
+       [
+        "e_rodaje",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_rectas": [
+       [
+        "e_rectas",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_fuerza": [
+       [
+        "e_fuerza",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_funcional": [
+       [
+        "e_funcional",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_tirada": [
+       [
+        "l_tirada",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_bloque": [
+       [
+        "l_bloque",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_ondulado": [
+       [
+        "l_ondulado",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_bajadas": [
+       [
+        "l_bajadas",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_hidratacion": [
+       [
+        "l_hidratacion",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_strong19": [
+       [
+        "hx_strong19",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_gap": [
+       [
+        "hx_gap",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_up": [
+       [
+        "hx_up",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_soft": [
+       [
+        "hx_soft",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_full": [
+       [
+        "hx_full",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "str_semana": [
+       [
+        "str_semana",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "r_otra": [
+       [
+        "r_otra",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "descanso": [
+       [
+        "descanso",
+        "Mañana: {manana}. Miércoles: {miercoles}. Jueves: {jueves}. Sábado: {sabado}."
+       ]
+      ]
+     },
+     "frases": {
+      "gym_lite": "ligero",
+      "rectas_defecto": "4 x 80",
+      "hx_soft_descarga": "descarga",
+      "hx_soft_carrera": "carrera",
+      "hx_soft_carga": "carga",
+      "hx_full_dif": "dif: {clase}",
+      "hx_full": "completa"
+     },
+     "gimnasio": {
+      "A": [
+       [
+        "Press",
+        "3x8"
+       ]
+      ],
+      "B": [
+       [
+        "Remo",
+        "4x8"
+       ]
+      ],
+      "L": [
+       [
+        "Plancha",
+        "3x30s"
+       ]
+      ]
+     },
+     "fuerza_casa": [
+      [
+       "Sentadilla",
+       "3x10"
+      ],
+      [
+       "Puente",
+       "2x12"
+      ]
+     ],
+     "carreras": {
+      "Zara ficticia": [
+       [
+        "Zara",
+        "estrategia"
+       ]
+      ]
+     },
+     "zara_km": [
+      [
+       "5:30",
+       "0:00",
+       "objetivo 1:11"
+      ]
+     ],
+     "objetivo": {
+      "media": "1:59",
+      "texto": "Objetivo ficticio.",
+      "retiradas": [
+       "Carrera retirada"
+      ]
+     },
+     "bloques": [
+      {
+       "desde": "2099-03-02",
+       "hasta": "2099-03-08",
+       "nombre": "base",
+       "texto": "Base inventada."
+      },
+      {
+       "desde": "2099-03-09",
+       "hasta": "2099-03-22",
+       "nombre": "carrera",
+       "texto": "Carrera inventada."
+      }
+     ],
+     "semana_tipo": "Semana tipo ficticia.",
+     "sin_deficit": []
+    },
+    "races": [
+     {
+      "fecha": "2099-03-15",
+      "nombre": "Carrera ficticia",
+      "distancia": "10",
+      "provisional": 0
+     }
+    ],
+    "weeks": [
+     {
+      "n": 6,
+      "lunes": "2099-03-02",
+      "fase": "Base",
+      "km": 30,
+      "larga": 12,
+      "clave": "Mié: series",
+      "cuestas": "Sin cuestas",
+      "carrera": ""
+     },
+     {
+      "n": 3,
+      "lunes": "2099-03-09",
+      "fase": "Competición",
+      "km": 30,
+      "larga": 0,
+      "clave": "Mié: series",
+      "cuestas": "Sin cuestas",
+      "carrera": "Carrera ficticia"
+     },
+     {
+      "n": 9,
+      "lunes": "2099-03-16",
+      "fase": "Base",
+      "km": 40,
+      "larga": 18,
+      "clave": "Mié: series",
+      "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+      "carrera": ""
+     }
+    ],
+    "detail": {
+     "6": [
+      [
+       "Calentamiento",
+       "10 min"
+      ]
+     ]
+    },
+    "dias": {}
+   },
+   "salida": [
+    {
+     "hoy": "2099-03-01",
+     "errores": []
+    },
+    {
+     "hoy": "2099-03-17",
+     "errores": []
+    },
+    {
+     "hoy": "2099-04-01",
+     "errores": []
+    }
+   ]
+  },
+  {
+   "nombre": "rota",
+   "PL": {
+    "textos": {
+     "sesiones": {
+      "end": [
+       [
+        "end",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "gym_L": [
+       [
+        "gym_L",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "gym_intro": [
+       [
+        "gym_intro",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "gym_alarma": [
+       [
+        "gym_alarma",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "px": [
+       [
+        "px",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "px_zara": [
+       [
+        "px_zara",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "bk_dif": [
+       [
+        "bk_dif",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "bk_cycling": [
+       [
+        "bk_cycling",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_endurance": [
+       [
+        "hx_endurance",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "x_caminata": [
+       [
+        "x_caminata",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "x": [
+       [
+        "x",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_regenerativo": [
+       [
+        "e_regenerativo",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_regenerativo_core": [
+       [
+        "e_regenerativo_core",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_activacion_opcional": [
+       [
+        "e_activacion_opcional",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_activacion": [
+       [
+        "e_activacion",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "q_pendiente": [
+       [
+        "q_pendiente",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "q_sin_detalle": [
+       [
+        "q_sin_detalle",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_rodaje": [
+       [
+        "e_rodaje",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_rectas": [
+       [
+        "e_rectas",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_fuerza": [
+       [
+        "e_fuerza",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_funcional": [
+       [
+        "e_funcional",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_tirada": [
+       [
+        "l_tirada",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_bloque": [
+       [
+        "l_bloque",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_ondulado": [
+       [
+        "l_ondulado",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_bajadas": [
+       [
+        "l_bajadas",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_hidratacion": [
+       [
+        "l_hidratacion",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_strong19": [
+       [
+        "hx_strong19",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_gap": [
+       [
+        "hx_gap",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_up": [
+       [
+        "hx_up",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_soft": [
+       [
+        "hx_soft",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_full": [
+       [
+        "hx_full",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "str_semana": [
+       [
+        "str_semana",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "r_otra": [
+       [
+        "r_otra",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "descanso": [
+       [
+        "descanso",
+        "Mañana: {manana}. Miércoles: {miercoles}. Jueves: {jueves}. Sábado: {sabado}."
+       ]
+      ]
+     },
+     "frases": {
+      "gym_lite": "ligero",
+      "rectas_defecto": "4 x 80",
+      "hx_soft_descarga": "descarga",
+      "hx_soft_carrera": "carrera",
+      "hx_soft_carga": "carga",
+      "hx_full_dif": "dif: {clase}",
+      "hx_full": "completa"
+     },
+     "gimnasio": {
+      "A": [
+       [
+        "Press",
+        "3x8"
+       ]
+      ],
+      "B": [
+       [
+        "Remo",
+        "4x8"
+       ]
+      ],
+      "L": [
+       [
+        "Plancha",
+        "3x30s"
+       ]
+      ]
+     },
+     "fuerza_casa": [
+      [
+       "Sentadilla",
+       "3x10"
+      ],
+      [
+       "Puente",
+       "2x12"
+      ]
+     ],
+     "carreras": {
+      "Zara ficticia": [
+       [
+        "Zara",
+        "estrategia"
+       ]
+      ]
+     },
+     "zara_km": [
+      [
+       "5:30",
+       "0:00",
+       "objetivo 1:11"
+      ]
+     ],
+     "objetivo": {
+      "media": "1:59",
+      "texto": "El objetivo es 2:05; el objetivo 1:59 vale.",
+      "retiradas": [
+       "Carrera retirada"
+      ]
+     },
+     "bloques": [
+      {
+       "desde": "2099-03-04",
+       "hasta": "2099-03-06",
+       "nombre": "uno",
+       "texto": ""
+      },
+      {
+       "desde": "2099-03-10",
+       "hasta": "2099-03-12",
+       "nombre": "dos",
+       "texto": "Va la CARRERA RETIRADA con objetivo de 1:45"
+      }
+     ],
+     "semana_tipo": "Semana tipo ficticia.",
+     "sin_deficit": []
+    },
+    "races": [
+     {
+      "fecha": "2099-03-15",
+      "nombre": "Carrera ficticia",
+      "distancia": "10",
+      "provisional": 0
+     }
+    ],
+    "weeks": [
+     {
+      "n": 6,
+      "lunes": "2099-03-02",
+      "fase": "Fase inventada",
+      "km": 30,
+      "larga": 12,
+      "clave": "Mié: series",
+      "cuestas": "Sin cuestas",
+      "carrera": ""
+     },
+     {
+      "n": 3,
+      "lunes": "2099-03-09",
+      "fase": "Competición",
+      "km": 99,
+      "larga": 0,
+      "clave": "Mié: series",
+      "cuestas": "Sin cuestas",
+      "carrera": "Carrera ficticia"
+     },
+     {
+      "n": 9,
+      "lunes": "2099-03-16",
+      "fase": "Base",
+      "km": 40,
+      "larga": 5,
+      "clave": "Mié: objetivo 1:50",
+      "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+      "carrera": ""
+     }
+    ],
+    "detail": {
+     "6": [
+      [
+       "Calentamiento",
+       "10 min"
+      ]
+     ]
+    },
+    "dias": {
+     "2099-03-17": {
+      "t": "q",
+      "label": "Ensayo de la carrera retirada",
+      "km": 0,
+      "st": [
+       [
+        "a",
+        "objetivo en 1:55"
+       ]
+      ]
+     }
+    }
+   },
+   "salida": [
+    {
+     "hoy": "2099-03-01",
+     "errores": [
+      "Semana del 02/03: la fase «Fase inventada» no tiene color",
+      "Semana del 16/03: los días suman 27,0 km y la semana dice 40,0",
+      "Bloques «uno» y «dos»: hay un hueco o se solapan",
+      "Los bloques no cubren todas las semanas del plan",
+      "Texto de objetivo: objetivo 2:05 y el vigente es 1:59",
+      "Texto de semana tipo y textos: nombra «Carrera retirada», que ya no está en el plan",
+      "Texto de semana tipo y textos: objetivo 1:45 y el vigente es 1:59",
+      "Texto de semana del 16/03: objetivo 1:50 y el vigente es 1:59",
+      "Texto de día 17/03: nombra «Carrera retirada», que ya no está en el plan",
+      "Texto de día 17/03: objetivo 1:55 y el vigente es 1:59",
+      "Texto de día 18/03: objetivo 1:50 y el vigente es 1:59"
+     ]
+    },
+    {
+     "hoy": "2099-03-17",
+     "errores": [
+      "Semana del 02/03: la fase «Fase inventada» no tiene color",
+      "Semana del 16/03: los días suman 27,0 km y la semana dice 40,0",
+      "Bloques «uno» y «dos»: hay un hueco o se solapan",
+      "Los bloques no cubren todas las semanas del plan",
+      "Texto de objetivo: objetivo 2:05 y el vigente es 1:59",
+      "Texto de semana tipo y textos: nombra «Carrera retirada», que ya no está en el plan",
+      "Texto de semana tipo y textos: objetivo 1:45 y el vigente es 1:59",
+      "Texto de semana del 16/03: objetivo 1:50 y el vigente es 1:59",
+      "Texto de día 17/03: nombra «Carrera retirada», que ya no está en el plan",
+      "Texto de día 17/03: objetivo 1:55 y el vigente es 1:59",
+      "Texto de día 18/03: objetivo 1:50 y el vigente es 1:59"
+     ]
+    },
+    {
+     "hoy": "2099-04-01",
+     "errores": [
+      "Semana del 02/03: la fase «Fase inventada» no tiene color",
+      "Bloques «uno» y «dos»: hay un hueco o se solapan",
+      "Los bloques no cubren todas las semanas del plan",
+      "Texto de objetivo: objetivo 2:05 y el vigente es 1:59",
+      "Texto de semana tipo y textos: nombra «Carrera retirada», que ya no está en el plan",
+      "Texto de semana tipo y textos: objetivo 1:45 y el vigente es 1:59"
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "sin_bloques",
+   "PL": {
+    "textos": {
+     "sesiones": {
+      "end": [
+       [
+        "end",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "gym_L": [
+       [
+        "gym_L",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "gym_intro": [
+       [
+        "gym_intro",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "gym_alarma": [
+       [
+        "gym_alarma",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "px": [
+       [
+        "px",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "px_zara": [
+       [
+        "px_zara",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "bk_dif": [
+       [
+        "bk_dif",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "bk_cycling": [
+       [
+        "bk_cycling",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_endurance": [
+       [
+        "hx_endurance",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "x_caminata": [
+       [
+        "x_caminata",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "x": [
+       [
+        "x",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_regenerativo": [
+       [
+        "e_regenerativo",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_regenerativo_core": [
+       [
+        "e_regenerativo_core",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_activacion_opcional": [
+       [
+        "e_activacion_opcional",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_activacion": [
+       [
+        "e_activacion",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "q_pendiente": [
+       [
+        "q_pendiente",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "q_sin_detalle": [
+       [
+        "q_sin_detalle",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_rodaje": [
+       [
+        "e_rodaje",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_rectas": [
+       [
+        "e_rectas",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_fuerza": [
+       [
+        "e_fuerza",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "e_funcional": [
+       [
+        "e_funcional",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_tirada": [
+       [
+        "l_tirada",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_bloque": [
+       [
+        "l_bloque",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_ondulado": [
+       [
+        "l_ondulado",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_bajadas": [
+       [
+        "l_bajadas",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "l_hidratacion": [
+       [
+        "l_hidratacion",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_strong19": [
+       [
+        "hx_strong19",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_gap": [
+       [
+        "hx_gap",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_up": [
+       [
+        "hx_up",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_soft": [
+       [
+        "hx_soft",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "hx_full": [
+       [
+        "hx_full",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "str_semana": [
+       [
+        "str_semana",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "r_otra": [
+       [
+        "r_otra",
+        "{km}|{rutina}|{lite}|{rectas}|{m}|{porque}|{clase}|{cuestas}|{label}|{otro}"
+       ]
+      ],
+      "descanso": [
+       [
+        "descanso",
+        "Mañana: {manana}. Miércoles: {miercoles}. Jueves: {jueves}. Sábado: {sabado}."
+       ]
+      ]
+     },
+     "frases": {
+      "gym_lite": "ligero",
+      "rectas_defecto": "4 x 80",
+      "hx_soft_descarga": "descarga",
+      "hx_soft_carrera": "carrera",
+      "hx_soft_carga": "carga",
+      "hx_full_dif": "dif: {clase}",
+      "hx_full": "completa"
+     },
+     "gimnasio": {
+      "A": [
+       [
+        "Press",
+        "3x8"
+       ]
+      ],
+      "B": [
+       [
+        "Remo",
+        "4x8"
+       ]
+      ],
+      "L": [
+       [
+        "Plancha",
+        "3x30s"
+       ]
+      ]
+     },
+     "fuerza_casa": [
+      [
+       "Sentadilla",
+       "3x10"
+      ],
+      [
+       "Puente",
+       "2x12"
+      ]
+     ],
+     "carreras": {
+      "Zara ficticia": [
+       [
+        "Zara",
+        "estrategia"
+       ]
+      ]
+     },
+     "zara_km": [
+      [
+       "5:30",
+       "0:00",
+       "objetivo 1:11"
+      ]
+     ],
+     "objetivo": {
+      "media": "1:59",
+      "texto": "Objetivo ficticio.",
+      "retiradas": [
+       "Carrera retirada"
+      ]
+     },
+     "bloques": [],
+     "semana_tipo": "Semana tipo ficticia.",
+     "sin_deficit": []
+    },
+    "races": [
+     {
+      "fecha": "2099-03-15",
+      "nombre": "Carrera ficticia",
+      "distancia": "10",
+      "provisional": 0
+     }
+    ],
+    "weeks": [
+     {
+      "n": 6,
+      "lunes": "2099-03-02",
+      "fase": "Base",
+      "km": 30,
+      "larga": 12,
+      "clave": "Mié: series",
+      "cuestas": "Sin cuestas",
+      "carrera": ""
+     },
+     {
+      "n": 3,
+      "lunes": "2099-03-09",
+      "fase": "Competición",
+      "km": 30,
+      "larga": 0,
+      "clave": "Mié: series",
+      "cuestas": "Sin cuestas",
+      "carrera": "Carrera ficticia"
+     },
+     {
+      "n": 9,
+      "lunes": "2099-03-16",
+      "fase": "Base",
+      "km": 40,
+      "larga": 18,
+      "clave": "Mié: series",
+      "cuestas": "Mar: 6 x 100. 5 km a ritmo de media, +200 m y bajada controlada",
+      "carrera": ""
+     }
+    ],
+    "detail": {
+     "6": [
+      [
+       "Calentamiento",
+       "10 min"
+      ]
+     ]
+    },
+    "dias": {}
+   },
+   "salida": [
+    {
+     "hoy": "2099-03-01",
+     "errores": [
+      "El plan no tiene bloques"
+     ]
+    },
+    {
+     "hoy": "2099-03-17",
+     "errores": [
+      "El plan no tiene bloques"
+     ]
+    },
+    {
+     "hoy": "2099-04-01",
+     "errores": [
+      "El plan no tiene bloques"
+     ]
+    }
+   ]
+  }
+ ]
+}

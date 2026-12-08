@@ -71,9 +71,8 @@ private fun UltimaSincronizacion(s: Sincronizacion) {
 
 /** La sesión que enseña la tarjeta Hoy: la de mañana si la de hoy está hecha (tarjetaHoy() de ui/plan.js). */
 private fun sesionVisible(d: Datos, hoy: String): Pair<com.misentrenamientos.nativa.datos.Dia?, Boolean> {
-    val deHoy = d.dia(hoy)
-    val manana = if (deHoy?.hecho == true) d.dia(java.time.LocalDate.parse(hoy).plusDays(1).toString()) else null
-    return (manana ?: deHoy) to (manana != null)
+    val visible = d.dia(hoy)?.let { d.dia(it.tarjeta) ?: it }
+    return visible to (visible != null && visible.fecha != hoy)
 }
 
 /** «Qué hacer»: los pasos de esa sesión, como en la ficha del día (spec 0052). */
@@ -185,11 +184,10 @@ private fun EstaSemana(d: Datos, hoy: String, modifier: Modifier) {
     Tarjeta(modifier) {
         Etiqueta("Esta semana")
         if (s == null) { Secundario("Fuera del plan"); return@Tarjeta }
-        // Igual que hero() del dashboard: km de carrera hechos frente a los previstos de la semana
-        val fechas = d.diasDeSemana(s)
-        val hecho = fechas.flatMap { d.hechasDe(it) }.filter { esCarrera(it.tipo) }.sumOf { it.km }
-        // Como kmPlanSemana() de ui/plan.js (spec 0045): el total semanal del plan
-        val plan = d.semanas.firstOrNull { it.lunes == fechas.first() }?.km ?: fechas.sumOf { d.dia(it)?.km ?: 0.0 }
+        // Como hero() del dashboard: km de carrera hechos frente a los previstos de la semana
+        val km = d.kmSemanas[s.lunes]
+        val hecho = km?.hecho ?: 0.0
+        val plan = km?.plan ?: 0.0
         Text("${String.format(ES, "%.1f", hecho)} de ${Math.round(plan)} km", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         LinearProgressIndicator(
             progress = { if (plan > 0) (hecho / plan).toFloat().coerceIn(0f, 1f) else 0f },

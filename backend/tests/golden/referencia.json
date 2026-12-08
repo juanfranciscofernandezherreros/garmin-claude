@@ -1,0 +1,1478 @@
+{
+ "D": [
+  {
+   "activityId": "1004",
+   "activityName": "Carrera sintética 4",
+   "activityTrainingLoad": 120,
+   "aerobicTrainingEffect": 3.6,
+   "averageHR": 148,
+   "averageSpeed": 2.73,
+   "avgGroundContactTime": 245.0,
+   "avgStrideLength": 110.5,
+   "avgVerticalOscillation": 8.2,
+   "avgVerticalRatio": 7.4,
+   "calories": 470,
+   "distance": 9020,
+   "duration": 3300,
+   "elevationGain": 12,
+   "fs": [
+    312,
+    498,
+    1380
+   ],
+   "locationName": "Sintético",
+   "maxHR": 165,
+   "startTimeLocal": "2026-12-05 10:10:35",
+   "type": "running",
+   "vO2MaxValue": 50
+  },
+  {
+   "activityId": "1003",
+   "activityName": "Carrera sintética 3",
+   "activityTrainingLoad": 120,
+   "aerobicTrainingEffect": 3.0,
+   "averageHR": 152,
+   "averageSpeed": 2.8,
+   "avgGroundContactTime": 245.0,
+   "avgStrideLength": 110.5,
+   "avgVerticalOscillation": 8.2,
+   "avgVerticalRatio": 7.4,
+   "calories": 430,
+   "distance": 6300,
+   "duration": 2250,
+   "elevationGain": 12,
+   "fs": [
+    308,
+    492,
+    1370
+   ],
+   "locationName": "Sintético",
+   "maxHR": 174,
+   "startTimeLocal": "2026-12-04 19:09:09",
+   "type": "running",
+   "vO2MaxValue": 50
+  },
+  {
+   "activityId": "1002",
+   "activityName": "Carrera sintética 2",
+   "activityTrainingLoad": 120,
+   "aerobicTrainingEffect": 3.4,
+   "averageHR": 158,
+   "averageSpeed": 2.91,
+   "avgGroundContactTime": 245.0,
+   "avgStrideLength": 110.5,
+   "avgVerticalOscillation": 8.2,
+   "avgVerticalRatio": 7.4,
+   "calories": 390,
+   "distance": 6110,
+   "duration": 2100,
+   "elevationGain": 12,
+   "fs": [
+    304,
+    486,
+    1360
+   ],
+   "locationName": "Sintético",
+   "maxHR": 178,
+   "startTimeLocal": "2026-12-02 20:02:24",
+   "type": "running",
+   "vO2MaxValue": 50
+  },
+  {
+   "activityId": "1001",
+   "activityName": "Carrera sintética 1",
+   "activityTrainingLoad": 120,
+   "aerobicTrainingEffect": 3.1,
+   "averageHR": 150,
+   "averageSpeed": 2.98,
+   "avgGroundContactTime": 245.0,
+   "avgStrideLength": 110.5,
+   "avgVerticalOscillation": 8.2,
+   "avgVerticalRatio": 7.4,
+   "calories": 350,
+   "distance": 4470,
+   "duration": 1500,
+   "elevationGain": 12,
+   "fs": [
+    300,
+    480,
+    1350
+   ],
+   "locationName": "Sintético",
+   "maxHR": 170,
+   "startTimeLocal": "2026-11-30 18:36:21",
+   "type": "running",
+   "vO2MaxValue": 50
+  }
+ ],
+ "PL": {
+  "bascula": [],
+  "coach": {
+   "actions": [
+    [
+     "📉",
+     "Volumen por debajo del plan",
+     "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
+    ]
+   ],
+   "date": "2026-12-08",
+   "days_since_run": 3,
+   "good": [
+    [
+     "🛣️",
+     "Tiradas largas",
+     "Has hecho 9,0 km seguidos; la próxima larga del plan es de 12 km."
+    ],
+    [
+     "😴",
+     "Sueño suficiente",
+     "7,7 h de media en 2 semanas (puntuación 77/100)."
+    ],
+    [
+     "💓",
+     "VFC equilibrada",
+     "Media semanal 58 ms, dentro de tu rango (50–70 ms). Asimilas bien la carga."
+    ],
+    [
+     "🫀",
+     "Pulso en reposo estable",
+     "49 ppm de media esta semana (49 el mes anterior)."
+    ],
+    [
+     "🎯",
+     "Predicción de media maratón",
+     "Garmin te da 1:43:20 en la media (4:54 /km). Garmin suele ser optimista: el objetivo del plan es 1:59."
+    ]
+   ],
+   "info": [
+    [
+     "⚖️",
+     "Peso",
+     "70,4 kg. Objetivo < 70 kg: faltan 0,4 kg (hasta 70,0). Déficit moderado los días suaves y comer bien los días de series y tirada larga."
+    ]
+   ],
+   "kpi": [
+    [
+     "0,0 km",
+     "Esta semana"
+    ],
+    [
+     "6,5 km",
+     "Media semanal (4 sem.)"
+    ],
+    [
+     "4",
+     "Salidas a correr (14 días)"
+    ],
+    [
+     "9,0 km",
+     "Más larga (21 días)"
+    ],
+    [
+     "20%",
+     "Tiempo suave Z1–Z2 (28 días)"
+    ],
+    [
+     "1:43:20",
+     "Predicción media"
+    ]
+   ],
+   "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+   "msg_partes": [
+    "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
+    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
+   ],
+   "verdict": [
+    "#d97706",
+    "Bien, con cosas que ajustar"
+   ],
+   "vol": [
+    [
+     "2026-10-19",
+     0.0,
+     null
+    ],
+    [
+     "2026-10-26",
+     0.0,
+     null
+    ],
+    [
+     "2026-11-02",
+     0.0,
+     null
+    ],
+    [
+     "2026-11-09",
+     0.0,
+     null
+    ],
+    [
+     "2026-11-16",
+     0.0,
+     null
+    ],
+    [
+     "2026-11-23",
+     0.0,
+     null
+    ],
+    [
+     "2026-11-30",
+     25.9,
+     null
+    ],
+    [
+     "2026-12-07",
+     0.0,
+     null
+    ],
+    [
+     "2026-12-14",
+     null,
+     null
+    ],
+    [
+     "2026-12-21",
+     null,
+     null
+    ],
+    [
+     "2026-12-28",
+     null,
+     null
+    ],
+    [
+     "2027-01-04",
+     null,
+     null
+    ]
+   ],
+   "watch": [
+    [
+     "📉",
+     "Volumen por debajo del plan",
+     "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
+    ],
+    [
+     "🏋️",
+     "Sin fuerza en 2 semanas",
+     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
+    ]
+   ]
+  },
+  "detail": {},
+  "dias": {},
+  "equilibrio": null,
+  "estado": null,
+  "health": [
+   {
+    "bb_despertar": 60,
+    "bb_max": 90,
+    "bb_min": 20,
+    "estres": 25,
+    "fc_reposo": 48,
+    "fecha": "2026-11-25",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 7.22,
+    "sueno_pts": 75,
+    "vfc": 55,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 61,
+    "bb_max": 90,
+    "bb_min": 21,
+    "estres": 26,
+    "fc_reposo": 49,
+    "fecha": "2026-11-26",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 7.31,
+    "sueno_pts": 76,
+    "vfc": 56,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 62,
+    "bb_max": 90,
+    "bb_min": 22,
+    "estres": 27,
+    "fc_reposo": 50,
+    "fecha": "2026-11-27",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 7.39,
+    "sueno_pts": 77,
+    "vfc": 57,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 63,
+    "bb_max": 90,
+    "bb_min": 23,
+    "estres": 28,
+    "fc_reposo": 48,
+    "fecha": "2026-11-28",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 7.47,
+    "sueno_pts": 78,
+    "vfc": 58,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 64,
+    "bb_max": 90,
+    "bb_min": 24,
+    "estres": 29,
+    "fc_reposo": 49,
+    "fecha": "2026-11-29",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 7.56,
+    "sueno_pts": 79,
+    "vfc": 59,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 65,
+    "bb_max": 90,
+    "bb_min": 25,
+    "estres": 25,
+    "fc_reposo": 50,
+    "fecha": "2026-11-30",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 7.64,
+    "sueno_pts": 80,
+    "vfc": 60,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 66,
+    "bb_max": 90,
+    "bb_min": 26,
+    "estres": 26,
+    "fc_reposo": 48,
+    "fecha": "2026-12-01",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 7.72,
+    "sueno_pts": 75,
+    "vfc": 61,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 67,
+    "bb_max": 90,
+    "bb_min": 27,
+    "estres": 27,
+    "fc_reposo": 49,
+    "fecha": "2026-12-02",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 7.81,
+    "sueno_pts": 76,
+    "vfc": 62,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 68,
+    "bb_max": 90,
+    "bb_min": 28,
+    "estres": 28,
+    "fc_reposo": 50,
+    "fecha": "2026-12-03",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 7.89,
+    "sueno_pts": 77,
+    "vfc": 63,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 69,
+    "bb_max": 90,
+    "bb_min": 29,
+    "estres": 29,
+    "fc_reposo": 48,
+    "fecha": "2026-12-04",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 7.97,
+    "sueno_pts": 78,
+    "vfc": 64,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 70,
+    "bb_max": 90,
+    "bb_min": 30,
+    "estres": 25,
+    "fc_reposo": 49,
+    "fecha": "2026-12-05",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 8.06,
+    "sueno_pts": 79,
+    "vfc": 65,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 71,
+    "bb_max": 90,
+    "bb_min": 31,
+    "estres": 26,
+    "fc_reposo": 50,
+    "fecha": "2026-12-06",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 8.14,
+    "sueno_pts": 80,
+    "vfc": 66,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   },
+   {
+    "bb_despertar": 72,
+    "bb_max": 90,
+    "bb_min": 32,
+    "estres": 27,
+    "fc_reposo": 48,
+    "fecha": "2026-12-07",
+    "profundo_h": 1.11,
+    "rem_h": 1.39,
+    "sueno_h": 8.22,
+    "sueno_pts": 75,
+    "vfc": 67,
+    "vfc_7d": 58,
+    "vfc_alta": 70,
+    "vfc_baja": 50,
+    "vfc_estado": "BALANCED"
+   }
+  ],
+  "lt": [
+   {
+    "fc": 168,
+    "fecha": "2026-11-20",
+    "potencia": 290,
+    "velocidad": 355.0
+   }
+  ],
+  "material": null,
+  "pred": [
+   {
+    "fecha": "2026-12-01",
+    "maraton": 13200,
+    "media": 6200,
+    "t10k": 2800,
+    "t5k": 1320
+   }
+  ],
+  "races": [
+   {
+    "distancia": "10",
+    "fecha": "2099-03-15",
+    "nombre": "Carrera ficticia 10K",
+    "provisional": 0
+   }
+  ],
+  "stats": [
+   {
+    "fecha": "2026-11-25",
+    "kcal": 2400,
+    "kcal_activas": 500,
+    "objetivo": 10000,
+    "pasos": 8000
+   },
+   {
+    "fecha": "2026-11-26",
+    "kcal": 2410,
+    "kcal_activas": 505,
+    "objetivo": 10000,
+    "pasos": 8300
+   },
+   {
+    "fecha": "2026-11-27",
+    "kcal": 2420,
+    "kcal_activas": 510,
+    "objetivo": 10000,
+    "pasos": 8600
+   },
+   {
+    "fecha": "2026-11-28",
+    "kcal": 2430,
+    "kcal_activas": 515,
+    "objetivo": 10000,
+    "pasos": 8900
+   },
+   {
+    "fecha": "2026-11-29",
+    "kcal": 2440,
+    "kcal_activas": 520,
+    "objetivo": 10000,
+    "pasos": 9200
+   },
+   {
+    "fecha": "2026-11-30",
+    "kcal": 2450,
+    "kcal_activas": 525,
+    "objetivo": 10000,
+    "pasos": 9500
+   },
+   {
+    "fecha": "2026-12-01",
+    "kcal": 2460,
+    "kcal_activas": 530,
+    "objetivo": 10000,
+    "pasos": 9800
+   },
+   {
+    "fecha": "2026-12-02",
+    "kcal": 2470,
+    "kcal_activas": 535,
+    "objetivo": 10000,
+    "pasos": 10100
+   },
+   {
+    "fecha": "2026-12-03",
+    "kcal": 2480,
+    "kcal_activas": 540,
+    "objetivo": 10000,
+    "pasos": 10400
+   },
+   {
+    "fecha": "2026-12-04",
+    "kcal": 2490,
+    "kcal_activas": 545,
+    "objetivo": 10000,
+    "pasos": 10700
+   },
+   {
+    "fecha": "2026-12-05",
+    "kcal": 2500,
+    "kcal_activas": 550,
+    "objetivo": 10000,
+    "pasos": 11000
+   },
+   {
+    "fecha": "2026-12-06",
+    "kcal": 2510,
+    "kcal_activas": 555,
+    "objetivo": 10000,
+    "pasos": 11300
+   },
+   {
+    "fecha": "2026-12-07",
+    "kcal": 2520,
+    "kcal_activas": 560,
+    "objetivo": 10000,
+    "pasos": 11600
+   }
+  ],
+  "sync": null,
+  "textos": {
+   "bloques": [
+    {
+     "desde": "2099-03-02",
+     "hasta": "2099-03-08",
+     "nombre": "Bloque ficticio de base",
+     "texto": "Base inventada."
+    },
+    {
+     "desde": "2099-03-09",
+     "hasta": "2099-03-15",
+     "nombre": "Bloque ficticio de carrera",
+     "texto": "Carrera inventada."
+    }
+   ],
+   "carreras": {},
+   "claves": [
+    [
+     "Clave",
+     "Texto sintético."
+    ]
+   ],
+   "frases": {
+    "gym_lite": "Frase sintética.",
+    "hx_full": "Frase sintética.",
+    "hx_full_dif": "Frase sintética.",
+    "hx_soft_carga": "Frase sintética.",
+    "hx_soft_carrera": "Frase sintética.",
+    "hx_soft_descarga": "Frase sintética.",
+    "rectas_defecto": "Frase sintética."
+   },
+   "fuerza_casa": [
+    [
+     "Sentadilla",
+     "3x10"
+    ]
+   ],
+   "gimnasio": {
+    "A": [
+     [
+      "Press",
+      "3x8"
+     ]
+    ],
+    "B": [
+     [
+      "Remo",
+      "3x8"
+     ]
+    ],
+    "L": [
+     [
+      "Plancha",
+      "3x30s"
+     ]
+    ]
+   },
+   "objetivo": {
+    "media": "1:59",
+    "peso_kg": 70,
+    "peso_plazo": "Plazo sintético.",
+    "peso_ritmo": "Ritmo sintético.",
+    "retiradas": [
+     "Carrera retirada ficticia"
+    ],
+    "revision": "Revisión sintética.",
+    "texto": "Objetivo ficticio de 1:59 a 5:38/km."
+   },
+   "ritmos": [
+    [
+     "Media",
+     "5:30 /km"
+    ]
+   ],
+   "ritmos_nota": "Nota sintética.",
+   "semana_tipo": "Semana tipo ficticia.",
+   "sesiones": {
+    "bk_cycling": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "bk_dif": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "descanso": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "e_activacion": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "e_activacion_opcional": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "e_fuerza": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "e_funcional": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "e_rectas": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "e_regenerativo": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "e_regenerativo_core": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "e_rodaje": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "end": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "gym_L": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "gym_alarma": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "gym_intro": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "hx_endurance": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "hx_full": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "hx_gap": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "hx_soft": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "hx_strong19": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "hx_up": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "l_bajadas": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "l_bloque": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "l_hidratacion": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "l_ondulado": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "l_tirada": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "px": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "px_zara": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "q_pendiente": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "q_sin_detalle": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "r_otra": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "str_semana": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "x": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ],
+    "x_caminata": [
+     [
+      "Título sintético",
+      "Texto sintético."
+     ]
+    ]
+   },
+   "sin_deficit": [],
+   "zara_km": [
+    [
+     "5:30",
+     "0:00",
+     "0-5"
+    ]
+   ]
+  },
+  "vo2": [
+   {
+    "fecha": "2026-12-01",
+    "valor": 50.2
+   }
+  ],
+  "weeks": [
+   {
+    "carrera": "",
+    "clave": "Mié: series ficticias",
+    "cuestas": "Sin cuestas",
+    "fase": "Base",
+    "km": 30,
+    "larga": 12,
+    "lunes": "2099-03-02",
+    "n": 0
+   },
+   {
+    "carrera": "Carrera ficticia 10K",
+    "clave": "Mié: ritmo ficticio",
+    "cuestas": "Sin cuestas",
+    "fase": "Competición",
+    "km": 30,
+    "larga": 0,
+    "lunes": "2099-03-09",
+    "n": 1
+   }
+  ],
+  "weight": {
+   "profile": 70.5,
+   "series": [
+    {
+     "fecha": "2026-11-25",
+     "kg": 71.0
+    },
+    {
+     "fecha": "2026-12-01",
+     "kg": 70.6
+    },
+    {
+     "fecha": "2026-12-03",
+     "kg": 70.4
+    }
+   ]
+  }
+ },
+ "X": {
+  "1001": {
+   "laps": [
+    [
+     1000,
+     301,
+     151,
+     163,
+     3.322,
+     2,
+     170,
+     240
+    ],
+    [
+     1000,
+     302,
+     152,
+     164,
+     3.311,
+     2,
+     170,
+     240
+    ],
+    [
+     1000,
+     303,
+     153,
+     165,
+     3.3,
+     2,
+     170,
+     240
+    ],
+    [
+     1000,
+     304,
+     154,
+     166,
+     3.289,
+     2,
+     170,
+     240
+    ]
+   ],
+   "s": {
+    "hr": [
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189
+    ],
+    "sp": [
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1
+    ],
+    "t": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100,
+     110,
+     120,
+     130,
+     140,
+     150,
+     160,
+     170,
+     180,
+     190,
+     200,
+     210,
+     220,
+     230,
+     240,
+     250,
+     260,
+     270,
+     280,
+     290,
+     300,
+     310,
+     320,
+     330,
+     340,
+     350,
+     360,
+     370,
+     380,
+     390,
+     400,
+     410,
+     420,
+     430,
+     440,
+     450,
+     460,
+     470,
+     480,
+     490,
+     500,
+     510,
+     520,
+     530,
+     540,
+     550,
+     560,
+     570,
+     580,
+     590
+    ]
+   },
+   "wx": [
+    10,
+    70,
+    9
+   ],
+   "zones": [
+    [
+     1,
+     300,
+     120
+    ],
+    [
+     2,
+     600,
+     130
+    ],
+    [
+     3,
+     900,
+     140
+    ],
+    [
+     4,
+     1200,
+     150
+    ],
+    [
+     5,
+     1500,
+     160
+    ]
+   ]
+  },
+  "1002": {
+   "laps": [
+    [
+     1000,
+     301,
+     151,
+     163,
+     3.322,
+     2,
+     170,
+     240
+    ],
+    [
+     1000,
+     302,
+     152,
+     164,
+     3.311,
+     2,
+     170,
+     240
+    ],
+    [
+     1000,
+     303,
+     153,
+     165,
+     3.3,
+     2,
+     170,
+     240
+    ],
+    [
+     1000,
+     304,
+     154,
+     166,
+     3.289,
+     2,
+     170,
+     240
+    ]
+   ],
+   "s": {
+    "hr": [
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189
+    ],
+    "sp": [
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     2.8,
+     2.9,
+     3.0,
+     3.1
+    ],
+    "t": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100,
+     110,
+     120,
+     130,
+     140,
+     150,
+     160,
+     170,
+     180,
+     190,
+     200,
+     210,
+     220,
+     230,
+     240,
+     250,
+     260,
+     270,
+     280,
+     290,
+     300,
+     310,
+     320,
+     330,
+     340,
+     350,
+     360,
+     370,
+     380,
+     390,
+     400,
+     410,
+     420,
+     430,
+     440,
+     450,
+     460,
+     470,
+     480,
+     490,
+     500,
+     510,
+     520,
+     530,
+     540,
+     550,
+     560,
+     570,
+     580,
+     590
+    ]
+   },
+   "wx": [
+    10,
+    70,
+    9
+   ],
+   "zones": [
+    [
+     1,
+     300,
+     120
+    ],
+    [
+     2,
+     600,
+     130
+    ],
+    [
+     3,
+     900,
+     140
+    ],
+    [
+     4,
+     1200,
+     150
+    ],
+    [
+     5,
+     1500,
+     160
+    ]
+   ]
+  }
+ }
+}

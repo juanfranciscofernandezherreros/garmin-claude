@@ -105,6 +105,18 @@ La sincronización también recoge lo que cambia (últimos 30 días de actividad
 
 El detalle de cada fallo queda en `sync.log`.
 
+## Backend y frontend separados (spec 0089)
+
+El código está repartido en `backend/` (cálculos, base, Garmin y API local) y `frontend/` (la página). Para ti no cambia nada: se abre y se actualiza igual.
+
+La web nueva, que pide los datos a la API, se prueba así (cierra antes el dashboard abierto):
+
+```powershell
+$env:GARMIN_LEGACY_DASHBOARD = "0"; .\.venv\Scripts\python.exe notas_local.py --abrir
+```
+
+Abre `http://127.0.0.1:5180`; la documentación de la API está en `http://127.0.0.1:5182/api/v1/docs`. Para volver a la de siempre, cierra la ventana y abre `Abrir dashboard.bat` en una sin esa variable. Instalar o actualizar sus dependencias: `.\.venv\Scripts\python.exe -m pip install -r backend\requirements.lock`.
+
 ## Otras tareas
 
 - **Báscula (spec 0060):** `python datos_bd.py bascula AAAA-MM-DD campo=valor …` apunta o corrige una medición (campos: `peso`, `puntuacion`, `grasa`, `grasa_perder`, `agua`, `visceral`, `osea`, `musculo`, `proteina`, `basal`, `edad`); el peso se apunta también como pesaje a mano. `basculas` las lista y `quitar-bascula AAAA-MM-DD` borra una.
@@ -131,7 +143,8 @@ El detalle de cada fallo queda en `sync.log`.
 | `plan_bd.py` | Lee y guarda el plan de entrenamiento (carreras, semanas, series y sesiones por fecha) en Supabase. |
 | `build_dashboard.py` | Genera `dashboard.html` a partir de los datos y del plan. |
 | `coach.py` | Motor del Resumen. |
-| `ui/mobile.css`, `ui/mobile.js` | Estilos y comportamiento móvil; se incrustan en el HTML. |
+| `backend/` | Cálculos, base de datos, Garmin y API local (spec 0089). |
+| `frontend/` | La página: pinta lo que calcula el backend; `frontend/ensamblar.py` la monta. |
 | `serve.py` | Servidor local sin caché. |
 | `comprobar.py` | Comprobación automática del formato del plan, del dashboard (también en un navegador sin ventana) y de las specs. |
 | `comprobar_navegador.js` | Lo usa `comprobar.py navegador` para pulsar cada pestaña en Edge o Chrome sin ventana. |

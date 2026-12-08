@@ -1,0 +1,4354 @@
+{
+ "vacio": {
+  "bd": {
+   "actividades": [
+    {
+     "activityId": "1",
+     "activityName": "Sintética 1",
+     "startTimeLocal": "2026-12-01 10:00:00",
+     "activityType": {
+      "typeKey": "strength_training"
+     }
+    }
+   ],
+   "detalles": {},
+   "diario": {
+    "stats": {},
+    "sleep": {},
+    "hrv": {}
+   },
+   "metricas": {},
+   "pesos": {
+    "garmin": {},
+    "manual": {}
+   },
+   "bascula": [],
+   "sync": null
+  },
+  "salida": {
+   "D": [
+    {
+     "activityId": "1",
+     "activityName": "Sintética 1",
+     "startTimeLocal": "2026-12-01 10:00:00",
+     "distance": null,
+     "duration": null,
+     "calories": null,
+     "averageHR": null,
+     "maxHR": null,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": null,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": null,
+     "locationName": null,
+     "avgStrideLength": null,
+     "avgGroundContactTime": null,
+     "avgVerticalOscillation": null,
+     "avgVerticalRatio": null,
+     "type": "strength_training",
+     "fs": [
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "X": {},
+   "PL": {
+    "races": [
+     {
+      "fecha": "2099-03-15",
+      "nombre": "Carrera ficticia 10K",
+      "distancia": "10",
+      "provisional": 0
+     }
+    ],
+    "weeks": [
+     {
+      "n": 0,
+      "lunes": "2099-03-02",
+      "fase": "Base",
+      "km": 30,
+      "larga": 12,
+      "clave": "Mié: series ficticias",
+      "cuestas": "Sin cuestas",
+      "carrera": ""
+     },
+     {
+      "n": 1,
+      "lunes": "2099-03-09",
+      "fase": "Competición",
+      "km": 30,
+      "larga": 0,
+      "clave": "Mié: ritmo ficticio",
+      "cuestas": "Sin cuestas",
+      "carrera": "Carrera ficticia 10K"
+     }
+    ],
+    "detail": {},
+    "dias": {},
+    "textos": {
+     "objetivo": {
+      "media": "1:59",
+      "peso_kg": 70,
+      "texto": "Objetivo ficticio de 1:59 a 5:38/km.",
+      "retiradas": [
+       "Carrera retirada ficticia"
+      ],
+      "revision": "Revisión sintética.",
+      "peso_plazo": "Plazo sintético.",
+      "peso_ritmo": "Ritmo sintético."
+     },
+     "bloques": [
+      {
+       "desde": "2099-03-02",
+       "hasta": "2099-03-08",
+       "nombre": "Bloque ficticio de base",
+       "texto": "Base inventada."
+      },
+      {
+       "desde": "2099-03-09",
+       "hasta": "2099-03-15",
+       "nombre": "Bloque ficticio de carrera",
+       "texto": "Carrera inventada."
+      }
+     ],
+     "semana_tipo": "Semana tipo ficticia.",
+     "sin_deficit": [],
+     "sesiones": {
+      "bk_cycling": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "bk_dif": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "descanso": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_activacion": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_activacion_opcional": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_fuerza": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_funcional": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_rectas": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_regenerativo": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_regenerativo_core": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_rodaje": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "end": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "gym_L": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "gym_alarma": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "gym_intro": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_endurance": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_full": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_gap": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_soft": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_strong19": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_up": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "l_bajadas": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "l_bloque": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "l_hidratacion": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "l_ondulado": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "l_tirada": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "px": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "px_zara": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "q_pendiente": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "q_sin_detalle": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "r_otra": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "str_semana": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "x": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "x_caminata": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ]
+     },
+     "frases": {
+      "gym_lite": "Frase sintética.",
+      "hx_full": "Frase sintética.",
+      "hx_full_dif": "Frase sintética.",
+      "hx_soft_carga": "Frase sintética.",
+      "hx_soft_carrera": "Frase sintética.",
+      "hx_soft_descarga": "Frase sintética.",
+      "rectas_defecto": "Frase sintética."
+     },
+     "carreras": {},
+     "fuerza_casa": [
+      [
+       "Sentadilla",
+       "3x10"
+      ]
+     ],
+     "gimnasio": {
+      "A": [
+       [
+        "Press",
+        "3x8"
+       ]
+      ],
+      "B": [
+       [
+        "Remo",
+        "3x8"
+       ]
+      ],
+      "L": [
+       [
+        "Plancha",
+        "3x30s"
+       ]
+      ]
+     },
+     "zara_km": [
+      [
+       "5:30",
+       "0:00",
+       "0-5"
+      ]
+     ],
+     "ritmos": [
+      [
+       "Media",
+       "5:30 /km"
+      ]
+     ],
+     "ritmos_nota": "Nota sintética.",
+     "claves": [
+      [
+       "Clave",
+       "Texto sintético."
+      ]
+     ]
+    },
+    "weight": {
+     "profile": null,
+     "series": []
+    },
+    "bascula": [],
+    "lt": [],
+    "stats": [],
+    "sync": null,
+    "health": [],
+    "vo2": [],
+    "pred": [],
+    "material": null,
+    "estado": null,
+    "equilibrio": null
+   }
+  }
+ },
+ "huecos": {
+  "bd": {
+   "actividades": [
+    {
+     "activityId": "1",
+     "activityName": "Sintética 1",
+     "startTimeLocal": "2026-12-01 10:00:00",
+     "activityType": {
+      "typeKey": "strength_training"
+     }
+    },
+    {
+     "activityId": "2",
+     "activityName": "Sintética 2",
+     "startTimeLocal": "2026-12-03 10:00:00",
+     "activityType": {
+      "typeKey": "strength_training"
+     },
+     "distance": 5000.126,
+     "duration": 1500.555,
+     "averageSpeed": 3.3325,
+     "fastestSplit_1000": 299.5,
+     "fastestSplit_1609": null,
+     "avgStrideLength": 101.005
+    },
+    {
+     "activityId": "3",
+     "activityName": "Sintética 3",
+     "startTimeLocal": "2026-12-02 10:00:00",
+     "activityType": {
+      "typeKey": "strength_training"
+     }
+    }
+   ],
+   "detalles": {
+    "1": {
+     "splits": null,
+     "hr_zones": null,
+     "weather": {
+      "temp": null
+     },
+     "series": null,
+     "exercise_sets": {
+      "exerciseSets": [
+       {
+        "setType": "REST",
+        "duration": 60
+       },
+       {
+        "setType": "ACTIVE",
+        "exercises": [
+         {
+          "name": null,
+          "category": "SQUAT"
+         }
+        ],
+        "repetitionCount": 10,
+        "weight": 20000,
+        "duration": 41.6
+       },
+       {
+        "setType": "ACTIVE",
+        "exercises": [],
+        "repetitionCount": null,
+        "weight": null,
+        "duration": null
+       }
+      ]
+     }
+    },
+    "2": {
+     "splits": {
+      "lapDTOs": [
+       {}
+      ]
+     },
+     "weather": {
+      "temp": 14,
+      "windSpeed": 3
+     },
+     "series": {
+      "metricDescriptors": [
+       {
+        "key": "directHeartRate",
+        "metricsIndex": 0
+       },
+       {
+        "key": "directSpeed",
+        "metricsIndex": 1
+       }
+      ],
+      "activityDetailMetrics": [
+       {
+        "metrics": [
+         100,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         101,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         102,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         103,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         104,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         105,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         106,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         107,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         108,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         109,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         110,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         111,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         112,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         113,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         114,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         115,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         116,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         117,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         118,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         119,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         120,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         121,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         122,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         123,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         124,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         125,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         126,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         127,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         128,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         129,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         130,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         131,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         132,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         133,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         134,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         135,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         136,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         137,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         138,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         139,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         140,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         141,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         142,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         143,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         144,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         145,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         146,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         147,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         148,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         149,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         100,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         101,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         102,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         103,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         104,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         105,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         106,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         107,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         108,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         109,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         110,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         111,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         112,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         113,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         114,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         115,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         116,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         117,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         118,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         119,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         120,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         121,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         122,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         123,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         124,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         125,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         126,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         127,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         128,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         129,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         130,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         131,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         132,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         133,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         134,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         135,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         136,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         137,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         138,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         139,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         140,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         141,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         142,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         143,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         144,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         145,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         146,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         147,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         148,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         149,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         100,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         101,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         102,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         103,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         104,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         105,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         106,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         107,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         108,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         109,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         110,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         111,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         112,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         113,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         114,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         115,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         116,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         117,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         118,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         119,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         120,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         121,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         122,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         123,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         124,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         125,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         126,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         127,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         128,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         129,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         130,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         131,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         132,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         133,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         134,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         135,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         136,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         137,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         138,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         139,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         140,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         141,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         142,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         143,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         144,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         145,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         146,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         147,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         148,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         149,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         100,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         101,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         102,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         103,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         104,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         105,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         106,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         107,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         108,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         109,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         110,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         111,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         112,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         113,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         114,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         115,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         116,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         117,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         118,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         119,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         120,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         121,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         122,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         123,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         124,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         125,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         126,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         127,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         128,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         129,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         130,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         131,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         132,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         133,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         134,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         135,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         136,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         137,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         138,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         139,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         140,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         141,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         142,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         143,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         144,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         145,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         146,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         147,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         148,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         149,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         100,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         101,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         102,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         103,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         104,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         105,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         106,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         107,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         108,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         109,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         110,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         111,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         112,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         113,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         114,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         115,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         116,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         117,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         118,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         119,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         120,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         121,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         122,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         123,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         124,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         125,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         126,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         127,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         128,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         129,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         130,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         131,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         132,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         133,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         134,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         135,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         136,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         137,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         138,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         139,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         140,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         141,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         142,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         143,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         144,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         145,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         146,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         147,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         148,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         149,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         100,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         101,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         102,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         103,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         104,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         105,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         106,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         107,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         108,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         109,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         110,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         111,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         112,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         113,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         114,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         115,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         116,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         117,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         118,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         119,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         120,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         121,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         122,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         123,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         124,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         125,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         126,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         127,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         128,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         129,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         130,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         131,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         132,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         133,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         134,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         135,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         136,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         137,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         138,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         139,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         140,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         141,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         142,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         143,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         144,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         145,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         146,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         147,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         148,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         149,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         100,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         101,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         102,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         103,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         104,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         105,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         106,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         107,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         108,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         109,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         110,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         111,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         112,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         113,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         114,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         115,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         116,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         117,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         118,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         119,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         120,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         121,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         122,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         123,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         124,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         125,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         126,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         127,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         128,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         129,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         130,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         131,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         132,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         133,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         134,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         135,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         136,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         137,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         138,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         139,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         140,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         141,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         142,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         143,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         144,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         145,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         146,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         147,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         148,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         149,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         100,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         101,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         102,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         103,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         104,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         105,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         106,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         107,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         108,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         109,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         110,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         111,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         112,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         113,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         114,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         115,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         116,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         117,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         118,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         119,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         120,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         121,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         122,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         123,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         124,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         125,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         126,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         127,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         128,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         129,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         130,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         131,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         132,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         133,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         134,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         135,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         136,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         137,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         138,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         139,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         140,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         141,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         142,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         143,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         144,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         145,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         146,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         147,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         148,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         149,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         100,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         101,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         102,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         103,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         104,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         105,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         106,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         107,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         108,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         109,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         110,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         111,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         112,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         113,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         114,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         115,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         116,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         117,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         118,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         119,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         120,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         121,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         122,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         123,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         124,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         125,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         126,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         127,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         128,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         129,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         130,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         131,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         132,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         133,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         134,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         135,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         136,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         137,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         138,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         139,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         140,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         141,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         142,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         143,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         144,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         145,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         146,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         147,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         148,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         149,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         100,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         101,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         102,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         103,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         104,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         105,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         106,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         107,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         108,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         109,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         110,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         111,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         112,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         113,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         114,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         115,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         116,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         117,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         118,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         119,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         120,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         121,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         122,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         123,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         124,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         125,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         126,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         127,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         128,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         129,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         130,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         131,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         132,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         133,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         134,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         135,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         136,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         137,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         138,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         139,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         140,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         141,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         142,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         143,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         144,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         145,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         146,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         147,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         148,
+         null
+        ]
+       },
+       {
+        "metrics": [
+         149,
+         null
+        ]
+       }
+      ]
+     },
+     "exercise_sets": {
+      "exerciseSets": null
+     }
+    }
+   },
+   "diario": {
+    "stats": {
+     "2026-12-02": null,
+     "2026-12-01": {
+      "totalSteps": 0,
+      "averageStressLevel": -1
+     },
+     "2026-12-03": {
+      "totalKilocalories": 1999.6,
+      "averageStressLevel": 0
+     },
+     "2026-12-04": {
+      "restingHeartRate": 50
+     }
+    },
+    "sleep": {
+     "2026-12-01": {
+      "dailySleepDTO": {
+       "sleepTimeSeconds": 0,
+       "sleepScores": null
+      }
+     },
+     "2026-12-03": null
+    },
+    "hrv": {
+     "2026-12-01": {
+      "hrvSummary": null
+     }
+    }
+   },
+   "metricas": {
+    "perfil": {
+     "userData": {}
+    },
+    "lactato": {
+     "speed": [
+      {
+       "from": "2026-11-20",
+       "value": null
+      },
+      {
+       "from": "2026-10-01",
+       "value": 31.23456
+      }
+     ],
+     "heart_rate": [
+      {
+       "from": "2026-11-20",
+       "value": 167.5
+      }
+     ],
+     "power": null
+    },
+    "vo2max": [
+     null,
+     {
+      "generic": null
+     },
+     {
+      "generic": {
+       "calendarDate": "2026-11-02",
+       "vo2MaxValue": 49
+      }
+     },
+     {
+      "generic": {
+       "calendarDate": "2026-11-01",
+       "vo2MaxPreciseValue": 0,
+       "vo2MaxValue": 0
+      }
+     }
+    ],
+    "predicciones": [
+     null,
+     {
+      "calendarDate": "2026-11-02",
+      "time5K": 1400
+     },
+     {
+      "calendarDate": "2026-11-02",
+      "time5K": 1390
+     },
+     {
+      "calendarDate": null
+     }
+    ],
+    "material": {
+     "zapatillas": []
+    }
+   },
+   "pesos": {
+    "garmin": {
+     "2026-12-02": 70.0,
+     "2026-12-01": 70.2
+    },
+    "manual": {
+     "2026-12-02": 69.8
+    }
+   },
+   "bascula": null,
+   "sync": null
+  },
+  "salida": {
+   "D": [
+    {
+     "activityId": "2",
+     "activityName": "Sintética 2",
+     "startTimeLocal": "2026-12-03 10:00:00",
+     "distance": 5000.13,
+     "duration": 1500.56,
+     "calories": null,
+     "averageHR": null,
+     "maxHR": null,
+     "elevationGain": null,
+     "averageSpeed": 3.33,
+     "aerobicTrainingEffect": null,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": null,
+     "locationName": null,
+     "avgStrideLength": 101.0,
+     "avgGroundContactTime": null,
+     "avgVerticalOscillation": null,
+     "avgVerticalRatio": null,
+     "type": "strength_training",
+     "fs": [
+      300.0,
+      null,
+      null
+     ]
+    },
+    {
+     "activityId": "3",
+     "activityName": "Sintética 3",
+     "startTimeLocal": "2026-12-02 10:00:00",
+     "distance": null,
+     "duration": null,
+     "calories": null,
+     "averageHR": null,
+     "maxHR": null,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": null,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": null,
+     "locationName": null,
+     "avgStrideLength": null,
+     "avgGroundContactTime": null,
+     "avgVerticalOscillation": null,
+     "avgVerticalRatio": null,
+     "type": "strength_training",
+     "fs": [
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "activityId": "1",
+     "activityName": "Sintética 1",
+     "startTimeLocal": "2026-12-01 10:00:00",
+     "distance": null,
+     "duration": null,
+     "calories": null,
+     "averageHR": null,
+     "maxHR": null,
+     "elevationGain": null,
+     "averageSpeed": null,
+     "aerobicTrainingEffect": null,
+     "vO2MaxValue": null,
+     "activityTrainingLoad": null,
+     "locationName": null,
+     "avgStrideLength": null,
+     "avgGroundContactTime": null,
+     "avgVerticalOscillation": null,
+     "avgVerticalRatio": null,
+     "type": "strength_training",
+     "fs": [
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "X": {
+    "2": {
+     "laps": [
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "zones": [],
+     "wx": [
+      -10,
+      null,
+      3
+     ],
+     "s": {
+      "hr": [
+       100,
+       103,
+       106,
+       109,
+       112,
+       115,
+       118,
+       121,
+       124,
+       127,
+       130,
+       133,
+       136,
+       139,
+       142,
+       145,
+       148,
+       101,
+       104,
+       107,
+       110,
+       113,
+       116,
+       119,
+       122,
+       125,
+       128,
+       131,
+       134,
+       137,
+       140,
+       143,
+       146,
+       149,
+       102,
+       105,
+       108,
+       111,
+       114,
+       117,
+       120,
+       123,
+       126,
+       129,
+       132,
+       135,
+       138,
+       141,
+       144,
+       147,
+       100,
+       103,
+       106,
+       109,
+       112,
+       115,
+       118,
+       121,
+       124,
+       127,
+       130,
+       133,
+       136,
+       139,
+       142,
+       145,
+       148,
+       101,
+       104,
+       107,
+       110,
+       113,
+       116,
+       119,
+       122,
+       125,
+       128,
+       131,
+       134,
+       137,
+       140,
+       143,
+       146,
+       149,
+       102,
+       105,
+       108,
+       111,
+       114,
+       117,
+       120,
+       123,
+       126,
+       129,
+       132,
+       135,
+       138,
+       141,
+       144,
+       147,
+       100,
+       103,
+       106,
+       109,
+       112,
+       115,
+       118,
+       121,
+       124,
+       127,
+       130,
+       133,
+       136,
+       139,
+       142,
+       145,
+       148,
+       101,
+       104,
+       107,
+       110,
+       113,
+       116,
+       119,
+       122,
+       125,
+       128,
+       131,
+       134,
+       137,
+       140,
+       143,
+       146,
+       149,
+       102,
+       105,
+       108,
+       111,
+       114,
+       117,
+       120,
+       123,
+       126,
+       129,
+       132,
+       135,
+       138,
+       141,
+       144,
+       147,
+       100,
+       103,
+       106,
+       109,
+       112,
+       115,
+       118,
+       121,
+       124,
+       127,
+       130,
+       133,
+       136,
+       139,
+       142,
+       145,
+       148
+      ]
+     }
+    },
+    "1": {
+     "laps": [],
+     "zones": [],
+     "sets": [
+      [
+       "SQUAT",
+       10,
+       20000,
+       42
+      ],
+      [
+       null,
+       null,
+       null,
+       0
+      ]
+     ]
+    }
+   },
+   "PL": {
+    "races": [
+     {
+      "fecha": "2099-03-15",
+      "nombre": "Carrera ficticia 10K",
+      "distancia": "10",
+      "provisional": 0
+     }
+    ],
+    "weeks": [
+     {
+      "n": 0,
+      "lunes": "2099-03-02",
+      "fase": "Base",
+      "km": 30,
+      "larga": 12,
+      "clave": "Mié: series ficticias",
+      "cuestas": "Sin cuestas",
+      "carrera": ""
+     },
+     {
+      "n": 1,
+      "lunes": "2099-03-09",
+      "fase": "Competición",
+      "km": 30,
+      "larga": 0,
+      "clave": "Mié: ritmo ficticio",
+      "cuestas": "Sin cuestas",
+      "carrera": "Carrera ficticia 10K"
+     }
+    ],
+    "detail": {},
+    "dias": {},
+    "textos": {
+     "objetivo": {
+      "media": "1:59",
+      "peso_kg": 70,
+      "texto": "Objetivo ficticio de 1:59 a 5:38/km.",
+      "retiradas": [
+       "Carrera retirada ficticia"
+      ],
+      "revision": "Revisión sintética.",
+      "peso_plazo": "Plazo sintético.",
+      "peso_ritmo": "Ritmo sintético."
+     },
+     "bloques": [
+      {
+       "desde": "2099-03-02",
+       "hasta": "2099-03-08",
+       "nombre": "Bloque ficticio de base",
+       "texto": "Base inventada."
+      },
+      {
+       "desde": "2099-03-09",
+       "hasta": "2099-03-15",
+       "nombre": "Bloque ficticio de carrera",
+       "texto": "Carrera inventada."
+      }
+     ],
+     "semana_tipo": "Semana tipo ficticia.",
+     "sin_deficit": [],
+     "sesiones": {
+      "bk_cycling": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "bk_dif": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "descanso": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_activacion": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_activacion_opcional": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_fuerza": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_funcional": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_rectas": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_regenerativo": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_regenerativo_core": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "e_rodaje": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "end": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "gym_L": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "gym_alarma": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "gym_intro": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_endurance": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_full": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_gap": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_soft": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_strong19": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "hx_up": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "l_bajadas": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "l_bloque": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "l_hidratacion": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "l_ondulado": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "l_tirada": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "px": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "px_zara": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "q_pendiente": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "q_sin_detalle": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "r_otra": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "str_semana": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "x": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ],
+      "x_caminata": [
+       [
+        "Título sintético",
+        "Texto sintético."
+       ]
+      ]
+     },
+     "frases": {
+      "gym_lite": "Frase sintética.",
+      "hx_full": "Frase sintética.",
+      "hx_full_dif": "Frase sintética.",
+      "hx_soft_carga": "Frase sintética.",
+      "hx_soft_carrera": "Frase sintética.",
+      "hx_soft_descarga": "Frase sintética.",
+      "rectas_defecto": "Frase sintética."
+     },
+     "carreras": {},
+     "fuerza_casa": [
+      [
+       "Sentadilla",
+       "3x10"
+      ]
+     ],
+     "gimnasio": {
+      "A": [
+       [
+        "Press",
+        "3x8"
+       ]
+      ],
+      "B": [
+       [
+        "Remo",
+        "3x8"
+       ]
+      ],
+      "L": [
+       [
+        "Plancha",
+        "3x30s"
+       ]
+      ]
+     },
+     "zara_km": [
+      [
+       "5:30",
+       "0:00",
+       "0-5"
+      ]
+     ],
+     "ritmos": [
+      [
+       "Media",
+       "5:30 /km"
+      ]
+     ],
+     "ritmos_nota": "Nota sintética.",
+     "claves": [
+      [
+       "Clave",
+       "Texto sintético."
+      ]
+     ]
+    },
+    "weight": {
+     "profile": null,
+     "series": [
+      {
+       "fecha": "2026-12-01",
+       "kg": 70.2
+      },
+      {
+       "fecha": "2026-12-02",
+       "kg": 69.8
+      }
+     ]
+    },
+    "bascula": [],
+    "lt": [
+     {
+      "fecha": "2026-10-01",
+      "velocidad": 312.346,
+      "fc": null,
+      "potencia": null
+     },
+     {
+      "fecha": "2026-11-20",
+      "velocidad": null,
+      "fc": 168,
+      "potencia": null
+     }
+    ],
+    "stats": [
+     {
+      "fecha": "2026-12-01",
+      "pasos": 0,
+      "objetivo": 10000,
+      "kcal": 0,
+      "kcal_activas": 0
+     },
+     {
+      "fecha": "2026-12-03",
+      "pasos": 0,
+      "objetivo": 10000,
+      "kcal": 2000,
+      "kcal_activas": 0
+     }
+    ],
+    "sync": null,
+    "health": [
+     {
+      "fecha": "2026-12-01",
+      "sueno_h": null,
+      "sueno_pts": null,
+      "profundo_h": null,
+      "rem_h": null,
+      "vfc": null,
+      "vfc_7d": null,
+      "vfc_estado": null,
+      "vfc_baja": null,
+      "vfc_alta": null,
+      "fc_reposo": null,
+      "bb_despertar": null,
+      "bb_max": null,
+      "bb_min": null,
+      "estres": null
+     },
+     {
+      "fecha": "2026-12-02",
+      "sueno_h": null,
+      "sueno_pts": null,
+      "profundo_h": null,
+      "rem_h": null,
+      "vfc": null,
+      "vfc_7d": null,
+      "vfc_estado": null,
+      "vfc_baja": null,
+      "vfc_alta": null,
+      "fc_reposo": null,
+      "bb_despertar": null,
+      "bb_max": null,
+      "bb_min": null,
+      "estres": null
+     },
+     {
+      "fecha": "2026-12-03",
+      "sueno_h": null,
+      "sueno_pts": null,
+      "profundo_h": null,
+      "rem_h": null,
+      "vfc": null,
+      "vfc_7d": null,
+      "vfc_estado": null,
+      "vfc_baja": null,
+      "vfc_alta": null,
+      "fc_reposo": null,
+      "bb_despertar": null,
+      "bb_max": null,
+      "bb_min": null,
+      "estres": 0
+     },
+     {
+      "fecha": "2026-12-04",
+      "sueno_h": null,
+      "sueno_pts": null,
+      "profundo_h": null,
+      "rem_h": null,
+      "vfc": null,
+      "vfc_7d": null,
+      "vfc_estado": null,
+      "vfc_baja": null,
+      "vfc_alta": null,
+      "fc_reposo": 50,
+      "bb_despertar": null,
+      "bb_max": null,
+      "bb_min": null,
+      "estres": null
+     }
+    ],
+    "vo2": [
+     {
+      "fecha": "2026-11-02",
+      "valor": 49
+     }
+    ],
+    "pred": [
+     {
+      "fecha": "2026-11-02",
+      "t5k": 1390,
+      "t10k": null,
+      "media": null,
+      "maraton": null
+     }
+    ],
+    "material": {
+     "zapatillas": []
+    },
+    "estado": null,
+    "equilibrio": null
+   }
+  }
+ }
+}

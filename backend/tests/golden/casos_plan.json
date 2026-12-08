@@ -1,0 +1,245 @@
+{
+ "clave": [
+  {
+   "dia": null,
+   "semana": "series",
+   "texto": "series",
+   "zona": 0
+  },
+  {
+   "dia": 2,
+   "semana": "Mié: series de 1000",
+   "texto": "series de 1000",
+   "zona": 0
+  },
+  {
+   "dia": 0,
+   "semana": "Lun: rodaje",
+   "texto": "rodaje",
+   "zona": 0
+  },
+  {
+   "dia": 4,
+   "semana": "Vie: tempo",
+   "texto": "tempo",
+   "zona": 0
+  },
+  {
+   "dia": 6,
+   "semana": "Dom: fondo",
+   "texto": "fondo",
+   "zona": 0
+  },
+  {
+   "dia": null,
+   "semana": "series",
+   "texto": "series",
+   "zona": 1
+  },
+  {
+   "dia": 2,
+   "semana": "Mié: series de 1000",
+   "texto": "series de 1000",
+   "zona": 1
+  },
+  {
+   "dia": 0,
+   "semana": "Lun: rodaje",
+   "texto": "rodaje",
+   "zona": 1
+  },
+  {
+   "dia": 4,
+   "semana": "Vie: tempo",
+   "texto": "tempo",
+   "zona": 1
+  },
+  {
+   "dia": 6,
+   "semana": "Dom: fondo",
+   "texto": "fondo",
+   "zona": 1
+  },
+  {
+   "dia": 2,
+   "semana": "series",
+   "texto": "series",
+   "zona": 2
+  },
+  {
+   "dia": 2,
+   "semana": "Mié: series de 1000",
+   "texto": "series de 1000",
+   "zona": 2
+  },
+  {
+   "dia": 2,
+   "semana": "Lun: rodaje",
+   "texto": "rodaje",
+   "zona": 2
+  },
+  {
+   "dia": 2,
+   "semana": "Vie: tempo",
+   "texto": "tempo",
+   "zona": 2
+  },
+  {
+   "dia": 6,
+   "semana": "Dom: fondo",
+   "texto": "fondo",
+   "zona": 2
+  },
+  {
+   "dia": 3,
+   "semana": "series",
+   "texto": "series",
+   "zona": 3
+  },
+  {
+   "dia": 3,
+   "semana": "Mié: series de 1000",
+   "texto": "series de 1000",
+   "zona": 3
+  },
+  {
+   "dia": 3,
+   "semana": "Lun: rodaje",
+   "texto": "rodaje",
+   "zona": 3
+  },
+  {
+   "dia": 4,
+   "semana": "Vie: tempo",
+   "texto": "tempo",
+   "zona": 3
+  },
+  {
+   "dia": 6,
+   "semana": "Dom: fondo",
+   "texto": "fondo",
+   "zona": 3
+  }
+ ],
+ "fecha": {
+  "2026-12-01": "2026-12-01",
+  "2026-12-01 18:36:21": "2026-12-01",
+  "2026-12-01T18:00:00Z": "2026-12-01",
+  "2027-03-07": "2027-03-07"
+ },
+ "km": {
+  "": null,
+  "10": 10.0,
+  "10K": 10.0,
+  "21,1": 21.1,
+  "21.1": 21.1,
+  "21K": 21.0,
+  "42,195": 42.195,
+  "5k": 5.0,
+  "6,5K": 6.5,
+  "8 K": 8.0,
+  "xx": null
+ },
+ "larga": [
+  {
+   "resultado": "2026-12-05",
+   "semana": "2026-11-30",
+   "zona": 0
+  },
+  {
+   "resultado": "2026-12-05",
+   "semana": "2026-11-30",
+   "zona": 0
+  },
+  {
+   "resultado": "2026-12-05",
+   "semana": "2026-11-30",
+   "zona": 0
+  },
+  {
+   "resultado": "2026-12-05",
+   "semana": "2026-11-30",
+   "zona": 0
+  },
+  {
+   "resultado": "2026-12-12",
+   "semana": "2026-12-07",
+   "zona": 0
+  },
+  {
+   "resultado": "2026-12-02",
+   "semana": "2026-11-30",
+   "zona": 1
+  },
+  {
+   "resultado": "2026-12-02",
+   "semana": "2026-11-30",
+   "zona": 1
+  },
+  {
+   "resultado": "2026-12-02",
+   "semana": "2026-11-30",
+   "zona": 1
+  },
+  {
+   "resultado": "2026-12-02",
+   "semana": "2026-11-30",
+   "zona": 1
+  },
+  {
+   "resultado": "2026-12-12",
+   "semana": "2026-12-07",
+   "zona": 1
+  },
+  {
+   "resultado": "2026-12-05",
+   "semana": "2026-11-30",
+   "zona": 2
+  },
+  {
+   "resultado": "2026-12-05",
+   "semana": "2026-11-30",
+   "zona": 2
+  },
+  {
+   "resultado": "2026-12-05",
+   "semana": "2026-11-30",
+   "zona": 2
+  },
+  {
+   "resultado": "2026-12-05",
+   "semana": "2026-11-30",
+   "zona": 2
+  },
+  {
+   "resultado": "2026-12-12",
+   "semana": "2026-12-07",
+   "zona": 2
+  },
+  {
+   "resultado": "2026-12-06",
+   "semana": "2026-11-30",
+   "zona": 3
+  },
+  {
+   "resultado": "2026-12-06",
+   "semana": "2026-11-30",
+   "zona": 3
+  },
+  {
+   "resultado": "2026-12-06",
+   "semana": "2026-11-30",
+   "zona": 3
+  },
+  {
+   "resultado": "2026-12-06",
+   "semana": "2026-11-30",
+   "zona": 3
+  },
+  {
+   "resultado": "2026-12-12",
+   "semana": "2026-12-07",
+   "zona": 3
+  }
+ ]
+}

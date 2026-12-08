@@ -1,0 +1,672 @@
+{
+ "ARTICULOS": [
+  {
+   "id": "a-tiradas",
+   "titulo": "Tiradas largas",
+   "fecha": "2026-11-20",
+   "resumen": "Cómo hacer la tirada larga.",
+   "bloques": [
+    {
+     "tipo": "apartado",
+     "texto": "Qué es"
+    },
+    {
+     "tipo": "parrafo",
+     "texto": "Una tirada larga a ritmo cómodo."
+    },
+    {
+     "tipo": "lista",
+     "elementos": [
+      "Calentar",
+      "Ritmo suave"
+     ]
+    },
+    {
+     "tipo": "tabla",
+     "cabecera": [
+      "Semana",
+      "Km"
+     ],
+     "filas": [
+      [
+       "1",
+       "10"
+      ],
+      [
+       "2",
+       "12"
+      ]
+     ]
+    },
+    {
+     "tipo": "fechas",
+     "titulo": "Tiradas previstas",
+     "buscar": "Tirada larga"
+    }
+   ]
+  },
+  {
+   "id": "a-calidad",
+   "titulo": "Series",
+   "fecha": "2026-12-01",
+   "resumen": "Series de calidad.",
+   "bloques": [
+    {
+     "tipo": "fechas",
+     "titulo": "Series",
+     "buscar": "Series|Tempo",
+     "desde": "2099-03-10"
+    },
+    {
+     "tipo": "parrafo",
+     "texto": "Texto."
+    }
+   ]
+  },
+  {
+   "id": "a-empate",
+   "titulo": "Empate primero",
+   "fecha": "2026-11-20",
+   "resumen": "Mismo día.",
+   "bloques": [
+    {
+     "tipo": "parrafo",
+     "texto": "x"
+    }
+   ]
+  },
+  {
+   "id": "a-sin-fechas",
+   "titulo": "Sin fechas",
+   "fecha": "2026-10-01",
+   "resumen": "Nada.",
+   "bloques": [
+    {
+     "tipo": "fechas",
+     "titulo": "Vacío",
+     "buscar": "zzz_no_existe"
+    }
+   ]
+  }
+ ],
+ "VOLS": {
+  "enCurso": [
+   [
+    "2026-10-05",
+    20,
+    22
+   ],
+   [
+    "2026-10-12",
+    25,
+    25
+   ],
+   [
+    "2026-10-19",
+    30,
+    28
+   ],
+   [
+    "2026-10-26",
+    18,
+    30
+   ],
+   [
+    "2026-11-02",
+    35,
+    35
+   ],
+   [
+    "2026-11-09",
+    40,
+    36
+   ],
+   [
+    "2026-11-16",
+    38,
+    38
+   ],
+   [
+    "2026-11-23",
+    41,
+    40
+   ],
+   [
+    "2026-11-30",
+    12,
+    42
+   ],
+   [
+    "2026-12-07",
+    null,
+    30
+   ],
+   [
+    "2026-12-14",
+    null,
+    33
+   ],
+   [
+    "2026-12-21",
+    null,
+    null
+   ]
+  ],
+  "cursoSuperado": [
+   [
+    "2026-10-05",
+    20,
+    22
+   ],
+   [
+    "2026-10-12",
+    25,
+    25
+   ],
+   [
+    "2026-10-19",
+    30,
+    28
+   ],
+   [
+    "2026-10-26",
+    18,
+    30
+   ],
+   [
+    "2026-11-02",
+    35,
+    35
+   ],
+   [
+    "2026-11-09",
+    40,
+    36
+   ],
+   [
+    "2026-11-16",
+    38,
+    38
+   ],
+   [
+    "2026-11-23",
+    41,
+    40
+   ],
+   [
+    "2026-11-30",
+    45,
+    42
+   ],
+   [
+    "2026-12-07",
+    null,
+    30
+   ],
+   [
+    "2026-12-14",
+    null,
+    null
+   ],
+   [
+    "2026-12-21",
+    null,
+    30
+   ]
+  ],
+  "sinPlanCurso": [
+   [
+    "2026-11-30",
+    12,
+    null
+   ],
+   [
+    "2026-12-07",
+    null,
+    30
+   ],
+   [
+    "2026-12-14",
+    null,
+    null
+   ]
+  ],
+  "todasNulas": [
+   [
+    "2026-12-07",
+    null,
+    null
+   ],
+   [
+    "2026-12-14",
+    null,
+    33
+   ]
+  ]
+ },
+ "salida": {
+  "articulos": [
+   {
+    "id": "a-calidad",
+    "titulo": "Series",
+    "fecha": "2026-12-01",
+    "resumen": "Series de calidad.",
+    "bloques": [
+     {
+      "tipo": "fechas",
+      "titulo": "Series",
+      "buscar": "Series|Tempo",
+      "desde": "2099-03-10"
+     },
+     {
+      "tipo": "parrafo",
+      "texto": "Texto."
+     }
+    ]
+   },
+   {
+    "id": "a-tiradas",
+    "titulo": "Tiradas largas",
+    "fecha": "2026-11-20",
+    "resumen": "Cómo hacer la tirada larga.",
+    "bloques": [
+     {
+      "tipo": "apartado",
+      "texto": "Qué es"
+     },
+     {
+      "tipo": "parrafo",
+      "texto": "Una tirada larga a ritmo cómodo."
+     },
+     {
+      "tipo": "lista",
+      "elementos": [
+       "Calentar",
+       "Ritmo suave"
+      ]
+     },
+     {
+      "tipo": "tabla",
+      "cabecera": [
+       "Semana",
+       "Km"
+      ],
+      "filas": [
+       [
+        "1",
+        "10"
+       ],
+       [
+        "2",
+        "12"
+       ]
+      ]
+     },
+     {
+      "tipo": "fechas",
+      "titulo": "Tiradas previstas",
+      "buscar": "Tirada larga"
+     }
+    ]
+   },
+   {
+    "id": "a-empate",
+    "titulo": "Empate primero",
+    "fecha": "2026-11-20",
+    "resumen": "Mismo día.",
+    "bloques": [
+     {
+      "tipo": "parrafo",
+      "texto": "x"
+     }
+    ]
+   },
+   {
+    "id": "a-sin-fechas",
+    "titulo": "Sin fechas",
+    "fecha": "2026-10-01",
+    "resumen": "Nada.",
+    "bloques": [
+     {
+      "tipo": "fechas",
+      "titulo": "Vacío",
+      "buscar": "zzz_no_existe"
+     }
+    ]
+   }
+  ],
+  "vistas": {
+   "a-tiradas": {
+    "id": "a-tiradas",
+    "titulo": "Tiradas largas",
+    "fecha": "2026-11-20",
+    "resumen": "Cómo hacer la tirada larga.",
+    "bloques": [
+     {
+      "tipo": "apartado",
+      "texto": "Qué es"
+     },
+     {
+      "tipo": "parrafo",
+      "texto": "Una tirada larga a ritmo cómodo."
+     },
+     {
+      "tipo": "lista",
+      "elementos": [
+       "Calentar",
+       "Ritmo suave"
+      ]
+     },
+     {
+      "tipo": "tabla",
+      "cabecera": [
+       "Semana",
+       "Km"
+      ],
+      "filas": [
+       [
+        "1",
+        "10"
+       ],
+       [
+        "2",
+        "12"
+       ]
+      ]
+     },
+     {
+      "tipo": "fechas",
+      "titulo": "Tiradas previstas",
+      "buscar": "Tirada larga",
+      "dias": [
+       {
+        "fecha": "2099-03-03",
+        "label": "Tirada larga de prueba"
+       },
+       {
+        "fecha": "2099-03-07",
+        "label": "Tirada larga"
+       }
+      ]
+     }
+    ]
+   },
+   "a-calidad": {
+    "id": "a-calidad",
+    "titulo": "Series",
+    "fecha": "2026-12-01",
+    "resumen": "Series de calidad.",
+    "bloques": [
+     {
+      "tipo": "fechas",
+      "titulo": "Series",
+      "buscar": "Series|Tempo",
+      "desde": "2099-03-10",
+      "dias": [
+       {
+        "fecha": "2099-03-11",
+        "label": "Series de prueba"
+       }
+      ]
+     },
+     {
+      "tipo": "parrafo",
+      "texto": "Texto."
+     }
+    ]
+   },
+   "a-empate": {
+    "id": "a-empate",
+    "titulo": "Empate primero",
+    "fecha": "2026-11-20",
+    "resumen": "Mismo día.",
+    "bloques": [
+     {
+      "tipo": "parrafo",
+      "texto": "x"
+     }
+    ]
+   },
+   "a-sin-fechas": {
+    "id": "a-sin-fechas",
+    "titulo": "Sin fechas",
+    "fecha": "2026-10-01",
+    "resumen": "Nada.",
+    "bloques": [
+     {
+      "tipo": "fechas",
+      "titulo": "Vacío",
+      "buscar": "zzz_no_existe",
+      "dias": []
+     }
+    ]
+   },
+   "no-existe": null
+  },
+  "diasQueEncajan": {
+   "tirada": [
+    {
+     "fecha": "2099-03-03",
+     "label": "Tirada larga de prueba"
+    },
+    {
+     "fecha": "2099-03-07",
+     "label": "Tirada larga"
+    }
+   ]
+  },
+  "volBarras": {
+   "enCurso": [
+    {
+     "lunes": "2026-10-05",
+     "real": 20,
+     "plan": 22,
+     "valor": 20,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-10-12",
+     "real": 25,
+     "plan": 25,
+     "valor": 25,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-10-19",
+     "real": 30,
+     "plan": 28,
+     "valor": 30,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-10-26",
+     "real": 18,
+     "plan": 30,
+     "valor": 18,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-11-02",
+     "real": 35,
+     "plan": 35,
+     "valor": 35,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-11-09",
+     "real": 40,
+     "plan": 36,
+     "valor": 40,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-11-16",
+     "real": 38,
+     "plan": 38,
+     "valor": 38,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-11-23",
+     "real": 41,
+     "plan": 40,
+     "valor": 41,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-11-30",
+     "real": 12,
+     "plan": 42,
+     "valor": 42,
+     "tipo": "curso"
+    },
+    {
+     "lunes": "2026-12-07",
+     "real": null,
+     "plan": 30,
+     "valor": 30,
+     "tipo": "plan"
+    },
+    {
+     "lunes": "2026-12-14",
+     "real": null,
+     "plan": 33,
+     "valor": 33,
+     "tipo": "plan"
+    },
+    {
+     "lunes": "2026-12-21",
+     "real": null,
+     "plan": null,
+     "valor": 0,
+     "tipo": "plan"
+    }
+   ],
+   "cursoSuperado": [
+    {
+     "lunes": "2026-10-05",
+     "real": 20,
+     "plan": 22,
+     "valor": 20,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-10-12",
+     "real": 25,
+     "plan": 25,
+     "valor": 25,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-10-19",
+     "real": 30,
+     "plan": 28,
+     "valor": 30,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-10-26",
+     "real": 18,
+     "plan": 30,
+     "valor": 18,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-11-02",
+     "real": 35,
+     "plan": 35,
+     "valor": 35,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-11-09",
+     "real": 40,
+     "plan": 36,
+     "valor": 40,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-11-16",
+     "real": 38,
+     "plan": 38,
+     "valor": 38,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-11-23",
+     "real": 41,
+     "plan": 40,
+     "valor": 41,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-11-30",
+     "real": 45,
+     "plan": 42,
+     "valor": 45,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-12-07",
+     "real": null,
+     "plan": 30,
+     "valor": 30,
+     "tipo": "plan"
+    },
+    {
+     "lunes": "2026-12-14",
+     "real": null,
+     "plan": null,
+     "valor": 0,
+     "tipo": "plan"
+    },
+    {
+     "lunes": "2026-12-21",
+     "real": null,
+     "plan": 30,
+     "valor": 30,
+     "tipo": "plan"
+    }
+   ],
+   "sinPlanCurso": [
+    {
+     "lunes": "2026-11-30",
+     "real": 12,
+     "plan": null,
+     "valor": 12,
+     "tipo": "real"
+    },
+    {
+     "lunes": "2026-12-07",
+     "real": null,
+     "plan": 30,
+     "valor": 30,
+     "tipo": "plan"
+    },
+    {
+     "lunes": "2026-12-14",
+     "real": null,
+     "plan": null,
+     "valor": 0,
+     "tipo": "plan"
+    }
+   ],
+   "todasNulas": [
+    {
+     "lunes": "2026-12-07",
+     "real": null,
+     "plan": null,
+     "valor": 0,
+     "tipo": "plan"
+    },
+    {
+     "lunes": "2026-12-14",
+     "real": null,
+     "plan": 33,
+     "valor": 33,
+     "tipo": "plan"
+    }
+   ]
+  }
+ }
+}

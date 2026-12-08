@@ -1,0 +1,8 @@
+{
+  "_aviso": "Plan SINTETICO (spec 0089, T002).",
+  "carreras": [{"fecha": "2027-04-04", "nombre": "Carrera de prueba", "distancia": "21,1", "provisional": 1}],
+  "semanas": [{"n": 1, "lunes": "2026-11-30", "fase": "base", "km": 30, "larga": 12, "clave": "series", "cuestas": "no", "carrera": null}],
+  "detalle": {"1": [[1, "calentamiento"]]},
+  "dias": {"2026-12-02": {"t": "s", "label": "Series de prueba", "km": 6.1, "w": 1}},
+  "textos": {"objetivo": {"media": "1:45:00", "peso_kg": 70, "revision": "2027-03-13"}}
+}

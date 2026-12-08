@@ -595,6 +595,17 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0088 | SC-002 | Las operaciones locales de lectura y escritura funcionan contra las 13 tablas del esquema `garmin`. | Cumple | `pruebas_conexion.py --local`: 13 tablas leídas, permiso de escritura y escritura en transacción deshecha; dashboard generado desde la base local |
 | 0088 | SC-003 | TLS solo se desactiva para loopback y permanece activo para otros hosts. | Cumple | `pruebas_conexion.py`: sin TLS en `localhost`, `127.0.0.1` y `::1`; con TLS en hosts remotos, `127.0.0.2` y `localhost.example.com` |
 | 0088 | SC-004 | Ningún error ni registro contiene la cadena completa o credenciales. | Cumple | `pruebas_conexion.py`: cadena ausente, inválida e inaccesible (local y remota) y el aviso de TLS, sin contraseña ni host |
+| 0089 | SC-001 | Las diez pestañas pasan la regresión en escritorio y 375 px, claro y oscuro, sin errores de consola ni scroll horizontal. | Cumple | `frontend/tests/dashboard-regression.js` y `offline-regression.js` con datos inventados |
+| 0089 | SC-002 | Las rutas del contrato coinciden con la documentación y tienen pruebas de éxito, validación y error. | Cumple | `comprobar.py contrato` y `backend/tests/contract/` |
+| 0089 | SC-003 | PostgreSQL local y Supabase dan los mismos agregados sin cambiar plan ni datos. | No cumple → backlog | 0089/P8: repositorios probados en un PostgreSQL efímero; Supabase sin probar |
+| 0089 | SC-004 | La instantánea anterior y la nueva no difieren sin justificación. | Cumple | `backend/tests/golden/`, `integration/test_snapshots.py` y `test_vistas.py`; única diferencia, anchos de barras de zonas redondeados |
+| 0089 | SC-005 | La sincronización conserva idempotencia, reintentos y protección de borrado. | Cumple | `backend/tests/integration/test_sync.py`, sin Garmin real |
+| 0089 | SC-006 | Todas las pruebas quedan en OK u OMITIDA con motivo. | No cumple → backlog | 0089/P9: `comprobar.py ci` en local, 18/18 obligatorias en OK; CI sin ejecutar en GitHub |
+| 0089 | SC-007 | Siguen utilizables los comandos de arranque, regeneración, sincronización, comprobación y empaquetado. | No cumple → backlog | 0089/P11: APK de Cordova y reloj sin compilar; sincronización real sin ejecutar |
+| 0089 | SC-008 | Si cae el backend, la web lo explica y conserva lo que había sin revelar secretos. | Cumple | `frontend/tests/dashboard-regression.js` y `http-client.test.js` |
+| 0089 | SC-009 | Se puede volver al camino anterior sin modificar plan ni datos. | Cumple | Generación con `GARMIN_LEGACY_DASHBOARD` sin poner, a 1 y a 0, con datos inventados; para los cálculos de la página, la etiqueta anterior |
+| 0089 | SC-010 | Se puede añadir una ruta o integración sin tocar la presentación ni duplicar cálculos. | No cumple → backlog | 0089/P12: `comprobar.py topologia` lo vigila, pero `ui/*.js` sigue duplicando cálculos para la app nativa |
+| 0089 | SC-011 | `health` por debajo de 100 ms y `dashboard` por debajo de 2 s con datos de prueba. | Cumple | `backend/tests/performance/test_local_latency.py`: medianas de 6 y 7 ms, la referencia para el límite del 20 % |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

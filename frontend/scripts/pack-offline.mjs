@@ -32,7 +32,8 @@ export function empaquetar({ html, js, css, snapshot }) {
   return sinEnlaces
     .replace(
       /<head>/,
-      () => `<head>\n<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<style>${escaparEstilo(css)}</style>`,
+      () =>
+        `<head>\n<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<style>${escaparEstilo(css)}</style>`,
     )
     .replace(/<\/body>/, () => `${datos}<script>${escaparScript(js)}</script>\n</body>`);
 }

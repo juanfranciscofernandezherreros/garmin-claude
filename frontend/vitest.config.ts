@@ -9,6 +9,8 @@ export default mergeConfig(
       setupFiles: ['./src/test/setup.ts'],
       include: ['tests/unit/**/*.test.{ts,tsx}', 'tests/integration/**/*.test.{ts,tsx}'],
       restoreMocks: true,
+      // La prueba de contraste lee las hojas de estilo
+      css: true,
     },
   }),
 );

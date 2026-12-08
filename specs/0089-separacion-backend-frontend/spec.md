@@ -220,6 +220,7 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 | P4 | Rediseño visual o cambio del plan deportivo | Fuera del objetivo de separación | baja | descartado (se conserva la interfaz y el plan) |
 | P5 | Nuevas pantallas o funciones de Connect IQ | Fuera del alcance; debe seguir independiente | baja | pendiente |
 | P6 | En la predicción de carrera, si falta el tiempo actual de una distancia, la diferencia se calcula como si fuera 0 (`predDatos` de `ui/forma.js` y su traslado) | Visto en T015; se conserva igual porque el traslado no cambia la lógica | media | pendiente |
+| P7 | La pestaña Plan no se pinta si el plan no tiene una carrera cuyo nombre empiece por «Media» (`renderPl`) | Visto en T020 con un plan inventado; ya pasaba antes del traslado | baja | pendiente |
 
 ## Registro de cambios de la spec
 

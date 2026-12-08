@@ -6,6 +6,7 @@ Pruebas de presentación del frontend. No calculan nada de negocio y no abren Po
 |---|---|---|
 | `http-client.test.js` | T018 | Cliente HTTP: rutas de `/api/v1/`, cabecera local, errores en español. `node --test frontend/tests/http-client.test.js` |
 | `test_ensamblar.py` | T019–T020 | La página conectada se monta sin datos dentro, con todos sus ficheros, y solo admite una API del propio ordenador. `python -m unittest discover -s frontend/tests` |
+| `test_lanzador.py` | T021 | Con `GARMIN_LEGACY_DASHBOARD=0` arrancan la API y el frontend y se cierran los dos; sin la variable, el programa de siempre |
 | `dashboard-regression.js` (se crea en T023) | T023 | Diez pestañas en escritorio, 375 px, claro y oscuro; consola sin errores; sin scroll horizontal |
 | `offline-regression.js` (se crea en T039) | T039 | Lectura del snapshot sin red y sin llamadas a la API |
 

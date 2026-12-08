@@ -4,6 +4,7 @@ La plantilla de la página vive en frontend/src/ (spec 0089) y la monta frontend
 notas_local.py usa las dos cosas para servir el dashboard al día sin generar nada.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -146,10 +147,25 @@ def _escribir_reloj(ruta, obj):
         print(f"Aviso: {ruta.name} ocupa {len(t.encode('utf-8'))} bytes; puede no caber en la memoria del reloj")
 
 
+def leer_datos():
+    """Los datos del dashboard. Con GARMIN_LEGACY_DASHBOARD=0 los compone el backend nuevo (spec 0089)."""
+    if os.environ.get("GARMIN_LEGACY_DASHBOARD") != "0":
+        return construir()
+    from datetime import datetime
+    sys.path.insert(0, str(ROOT / "backend"))
+    from app.domain.errors import ErrorDashboard
+    from app.services import dashboard_service
+    try:
+        filas, detalle, pl = dashboard_service.construir()
+    except ErrorDashboard as e:
+        raise ErrorDatos(str(e)) from None
+    return {"D": filas, "X": detalle, "PL": pl, "leido": datetime.now().strftime("%d/%m/%Y %H:%M")}
+
+
 def main():
     from datetime import datetime
     try:
-        datos = construir()
+        datos = leer_datos()
     except ErrorDatos as e:
         sys.exit(str(e))
     rows, DET, PLAN = datos["D"], datos["X"], datos["PL"]

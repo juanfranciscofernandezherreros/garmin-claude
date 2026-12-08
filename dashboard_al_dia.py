@@ -22,7 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PUERTO = 5182
-URL = f"http://127.0.0.1:{PUERTO}"
+# Con el frontend separado (spec 0089) la página está en 5180 y la API sigue en 5182
+URL = f"http://127.0.0.1:{5180 if os.environ.get('GARMIN_LEGACY_DASHBOARD') == '0' else PUERTO}"
 # Código que sirve notas_local.py: si el pull lo cambia, hay que reiniciarlo
 CODIGO_DASHBOARD = ("notas_local.py", "datos_dashboard.py", "build_dashboard.py", "coach.py", "ui/", "frontend/")
 COMPROBACIONES = ("dashboard.html generado", "dashboard: OK", "navegador: OK")

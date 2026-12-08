@@ -1,0 +1,126 @@
+# Tareas: Separacion de backend y frontend
+
+**Entrada**: documentos de diseno de `specs/0089-separacion-backend-frontend/`
+
+**Requisitos previos**: `plan.md`, `spec.md`, `research.md`, `data-model.md`, `contracts/` y `quickstart.md`.
+
+**Pruebas**: unitarias, integracion, contratos HTTP, regresion visual y las comprobaciones de `comprobar.py`.
+
+**Organizacion**: tareas agrupadas por historia. Se marcan `[X]` solo despues de verificarlas.
+
+## Fase 1: Preparacion
+
+- [ ] T001 Crear `backend/pyproject.toml`, `backend/app/` y `frontend/src/` con dependencias fijadas para Python 3.14, FastAPI, Pydantic, Uvicorn y pruebas.
+- [ ] T002 [P] Crear fixtures anonimizados en `backend/tests/fixtures/` para dashboard, plan, actividades, notas, comidas, sincronizacion y snapshots.
+- [ ] T003 [P] Crear la matriz de salidas y contratos de referencia en `backend/tests/fixtures/README.md` y `frontend/tests/README.md`, enlazando FR-017 y SC-004.
+- [ ] T004 [P] Documentar en `backend/README.md` el arranque local, privacidad y ausencia de acceso directo desde frontend.
+
+## Fase 2: Base (bloquea las historias)
+
+- [ ] T005 Crear `backend/app/config/settings.py` y `backend/app/config/logging.py` para entorno, loopback/TLS, limites y logs sin secretos.
+- [ ] T006 Crear `backend/app/schemas/errors.py`, `backend/app/api/errors.py` y `backend/app/api/security.py` para `ApiError`, validacion uniforme, host/origen y respuestas seguras.
+- [ ] T007 Crear `backend/app/domain/ports.py` con puertos de repositorio, Garmin, reloj y snapshots; el dominio no importara FastAPI, pg8000 ni frontend.
+- [ ] T008 Crear `backend/app/repositories/connection.py` y `backend/app/repositories/user_context.py` reutilizando `plan_bd.py`/`datos_bd.py` y `ContextoUsuario.user_id` (ver `data-model.md`).
+- [ ] T009 Crear `backend/app/domain/entities.py` y `backend/app/schemas/common.py` para las entidades de `data-model.md`: Actividad, RegistroDiario, Metrica, PesoBascula, Plan, Nota, Comida, Sincronizacion y Snapshot.
+- [ ] T010 [P] Crear pruebas unitarias de configuracion y errores en `backend/tests/unit/test_config.py` y `backend/tests/unit/test_errors.py` sin servicios reales.
+- [ ] T011 Crear pruebas de aislamiento de dependencias en `backend/tests/unit/test_architecture.py` y deteccion de ciclos.
+- [ ] T012 Ejecutar el quickstart estatico y adaptar `comprobar.py` solo para detectar la nueva topologia.
+
+**Punto de control**: base lista; empiezan las historias.
+
+## Fase 3: Historia 1 - Dashboard conectado y mismo comportamiento (Prioridad: P1) - MVP
+
+**Objetivo**: entregar `/api/v1/dashboard` y el frontend independiente con las diez pestanas.
+
+**Prueba independiente**: fixtures, contrato HTTP y recorrido en escritorio/375 px, claro/oscuro, comparado con la referencia.
+
+- [ ] T013 [P] [US1] Crear `backend/app/schemas/dashboard.py` con `DashboardResponse`, `Snapshot` y metadatos de sincronizacion (ver `data-model.md`, `Snapshot.version`, `Snapshot.fecha de generacion`).
+- [ ] T014 [P] [US1] Crear `backend/app/repositories/garmin_data.py` y `backend/app/repositories/training_plan.py` trasladando lecturas actuales sin cambiar SQL, usuario ni upserts.
+- [ ] T015 [US1] Crear `backend/app/domain/calculations/` para trasladar calculos de `datos_dashboard.py`, `coach.py`, `ui/*.js` y cubrir entidades de `data-model.md` con pruebas unitarias.
+- [ ] T016 [US1] Crear `backend/app/services/dashboard_service.py` para componer datos, plan y calculos en `DashboardResponse` sin importar presentacion.
+- [ ] T017 [US1] Crear `backend/app/api/v1/dashboard.py` y `backend/app/api/router.py` con `GET /api/v1/dashboard`, `GET /api/v1/health` y errores del contrato `contracts/api-v1.md`.
+- [ ] T018 [P] [US1] Crear `frontend/src/http/client.js` y `frontend/src/http/api.js` para consumir exclusivamente `/api/v1/` y normalizar errores.
+- [ ] T019 [P] [US1] Trasladar `ui/mobile.css`, `ui/mobile.js` y la plantilla de `build_dashboard.py` a `frontend/src/styles/`, `frontend/src/components/` y `frontend/src/pages/` conservando pestanas y tema.
+- [ ] T020 [US1] Crear `frontend/src/app.js` y `frontend/src/pages/dashboard.js` para renderizar `DashboardResponse` sin calculos de negocio ni acceso a base/Garmin.
+- [ ] T021 [US1] Adaptar `notas_local.py` y `build_dashboard.py` como fachadas que sirvan frontend y deleguen en el servicio nuevo, con rollback.
+- [ ] T022 [US1] Crear `backend/tests/contract/test_dashboard.py` para rutas, errores, ausencia de secretos y equivalencia con fixtures.
+- [ ] T023 [US1] Crear `frontend/tests/dashboard-regression.js` y adaptar `comprobar_navegador.js` para diez pestanas, escritorio, 375 px, claro/oscuro, consola y scroll.
+- [ ] T024 [US1] Ejecutar SC-001, SC-002, SC-004 y SC-008; no cerrar US1 hasta conservar rollback.
+
+## Fase 4: Historia 2 - Sincronizacion y plan centralizados (Prioridad: P1)
+
+**Objetivo**: mover Garmin, persistencia y plan a servicios manteniendo comandos y reglas.
+
+**Prueba independiente**: Garmin falso, PostgreSQL aislado, dos sincronizaciones repetidas y operaciones de plan con historial.
+
+- [ ] T025 [P] [US2] Crear `backend/app/integrations/garmin_client.py` y `backend/app/integrations/garmin_auth.py` encapsulando `garminconnect` y `.garmin_tokens` sin exponerlos a HTTP.
+- [ ] T026 [US2] Crear `backend/app/services/sync_service.py` trasladando `garmin_sync.py` y `garmin_details.py`, incluidas pausas, huecos, errores parciales, idempotencia y borrado protegido.
+- [ ] T027 [US2] Crear `backend/app/services/plan_service.py` trasladando validacion, resolucion e historial de `plan_bd.py` (ver `data-model.md`, `Plan.carreras`, `Plan.semanas`, `Plan.detalle`, `Plan.dias`, `Plan.textos`).
+- [ ] T028 [US2] Crear `backend/app/api/v1/plan.py` y `backend/app/api/v1/sync.py` sin permitir borrados o escrituras Garmin no confirmadas.
+- [ ] T029 [P] [US2] Adaptar `datos_bd.py`, `plan_bd.py`, `garmin_sync.py`, `garmin_details.py` y `garmin_login.py` para delegar conservando CLI, mensajes y codigos.
+- [ ] T030 [US2] Crear `backend/tests/integration/test_repositories.py` con PostgreSQL aislado o doble para usuario, upserts, plan, notas, comidas, peso y transacciones (ver `data-model.md`, `Nota.texto`, `Comida.texto`, `Peso/bascula.fecha`).
+- [ ] T031 [US2] Crear `backend/tests/integration/test_sync.py` con Garmin falso para nuevas, cambiadas, repasadas, huecos, errores y borrados protegidos.
+- [ ] T032 [US2] Crear `backend/tests/contract/test_plan_sync.py` para rutas, codigos, validacion, concurrencia y ausencia de secretos.
+- [ ] T033 [US2] Ejecutar SC-003 y SC-005 contra PostgreSQL local y doble de Supabase sin leer datos reales; documentar omisiones.
+
+## Fase 5: Historia 3 - Offline, Cordova, Android y Connect IQ (Prioridad: P1)
+
+**Objetivo**: derivar snapshots desde backend y conservar paridad y restricciones offline.
+
+**Prueba independiente**: snapshots de fixtures, web/Cordova/Android sin red y Connect IQ sin permisos de red.
+
+- [ ] T034 [US3] Crear `backend/app/services/snapshot_service.py` y exportadores para `OfflineSnapshot` y `WatchSnapshot` (ver `data-model.md`, `Snapshot.version` y `WatchSnapshot`).
+- [ ] T035 [US3] Adaptar `build_dashboard.py` y `ui/exportar_app.js` para consumir snapshots y mantener artefactos generados ignorados.
+- [ ] T036 [P] [US3] Adaptar `apk/compilar.ps1`, `apk/config.xml` y comprobaciones sin introducir red ni rutas de base de datos.
+- [ ] T037 [P] [US3] Adaptar `android/app/src/main/java/.../Datos.kt`, pantallas y `android/paridad.json` para pintar snapshots sin recalcular el plan ni añadir Internet.
+- [ ] T038 [P] [US3] Adaptar `connectiq/source/`, `connectiq/manifest.xml` y `connectiq/compilar.ps1` para snapshot reducido, permisos vacios y limites de tamano.
+- [ ] T039 [US3] Crear `backend/tests/integration/test_snapshots.py` y `frontend/tests/offline-regression.js` para version, secretos, nulos, offline y compatibilidad.
+- [ ] T040 [US3] Ejecutar `comprobar.py apk`, `android`, `connectiq`, `dashboard` y `navegador`, y demostrar SC-007/SC-008.
+
+## Fase 6: Historia 4 - API evolutiva y futuras integraciones (Prioridad: P2)
+
+**Objetivo**: consolidar OpenAPI generado, compatibilidad temporal, limites MCP y mantenibilidad.
+
+**Prueba independiente**: generar OpenAPI, comparar rutas antiguas/nuevas y verificar la frontera de integraciones.
+
+- [ ] T041 [P] [US4] Configurar `backend/app/api/app.py` para OpenAPI/Swagger, tags, versionado y rutas documentadas.
+- [ ] T042 [US4] Crear `backend/app/api/compat.py` para delegar rutas antiguas sin duplicar logica.
+- [ ] T043 [US4] Sustituir gradualmente `docs/openapi.json` y rutas manuales de `notas_local.py` por contrato generado, manteniendo comparacion.
+- [ ] T044 [P] [US4] Crear `backend/app/integrations/mcp_boundary.py` como puerto documentado, sin implementar herramientas MCP.
+- [ ] T045 [US4] Crear `backend/tests/contract/test_openapi.py` y `backend/tests/unit/test_compat.py` para rutas, esquemas, errores y aislamiento.
+- [ ] T046 [US4] Adaptar `.github/workflows/ci.yml`, `ci/requirements.txt` y `comprobar.py ci` para backend, contratos y regresion sin credenciales, datos reales, sincronizacion ni Docker.
+- [ ] T047 [US4] Ejecutar SC-002, SC-006 y SC-010 y documentar resultados antes de retirar duplicidades.
+
+## Fase 7: Pulido y cierre transversal
+
+- [ ] T048 [P] Actualizar `ARQUITECTURA.md`, `README.md` y `docs/fuente/`; regenerar HTML solo mediante `docs/generar.py`.
+- [ ] T049 [P] Actualizar `CHANGELOG.md` y `docs/criterios.md` con FR/SC, ficheros, pruebas y resultados sin datos personales.
+- [ ] T050 Ejecutar prueba de rollback documentada en `quickstart.md` y comprobar fachadas antiguas.
+- [ ] T051 Ejecutar `comprobar.py coherencia`, `plan`, `dashboard`, `servidor`, `docs`, `specs`, `reglas`, `git` y `ci`; dejar cada resultado como OK u OMITIDA con motivo.
+- [ ] T052 Regenerar dashboard con `build_dashboard.py` sin sincronizar Garmin y revisar diez pestanas en escritorio, 375 px, claro/oscuro y consola.
+- [ ] T053 Revisar pendientes en `spec.md`, actualizar backlogs citados y preparar `handoff.md` para Claude Code.
+- [ ] T054 Cambiar `spec.md` a `cerrada` solo despues de implementar, verificar y documentar todas las tareas; no se ejecuta en planificacion.
+
+## Dependencias y orden
+
+- T001 primero; T002-T004 pueden ir en paralelo.
+- T005-T012 siguen a preparacion y bloquean historias.
+- US1 T013-T024 es el MVP y depende de la base.
+- US2 T025-T033 depende de la base; T025 y T027 pueden empezar en paralelo con US1.
+- US3 T034-T040 depende de DTOs US1 y servicios de plan US2.
+- US4 T041-T047 depende de routers y contratos US1/US2.
+- T048-T054 siguen a todas las historias.
+
+## Paralelizacion
+
+- Preparacion: T002, T003 y T004.
+- Base: T010 y T011 despues de T005-T009.
+- US1: T013/T014, T018/T019 y T022/T023.
+- US2: T025 y T027; despues T030 y T031.
+- US3: T036, T037 y T038 despues de T034-T035.
+- US4: T041, T044 y pruebas iniciales.
+- Pulido: T048 y T049 antes de T051-T054.
+
+## Estrategia de implementacion
+
+El MVP es US1: backend de lectura, `/api/v1/dashboard`, frontend conectado y regresion de diez pestanas, manteniendo rollback. Despues se incorporan sincronizacion/plan, snapshots offline, contrato evolutivo y retirada de duplicidades. Cada fase se verifica y commitea; push, PR, merge y despliegue requieren el "pasalo" del usuario.

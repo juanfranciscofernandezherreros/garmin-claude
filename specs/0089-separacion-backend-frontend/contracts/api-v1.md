@@ -52,7 +52,7 @@ El plan usa `expected_version` en las modificaciones y devuelve `409` si la vers
 |---|---|---|---|
 | GET | `/api/v1/dashboard` | Snapshot conectado de diez pestanas | `/api/datos` |
 | GET | `/api/v1/plan` | Leer plan resuelto/validado | Lectura interna de `plan_bd.py` |
-| PUT/PATCH | `/api/v1/plan` | Cambio limitado y validado | CLI/fachada de `plan_bd.py` |
+| PATCH | `/api/v1/plan` | Cambio limitado y validado | CLI/fachada de `plan_bd.py` |
 | GET/POST | `/api/v1/notas` | Listar/crear notas | `/api/notas` |
 | PATCH/DELETE | `/api/v1/notas/{id}` | Cambiar/borrar nota | `/api/notas/{id}` |
 | GET/POST | `/api/v1/comidas` | Listar/crear comidas | `/api/comidas` |

@@ -233,3 +233,4 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 - 2026-12-08 — preparada la propuesta de T056 (vistas calculadas y tres decisiones) en `contracts/api-v1.md` e `implementation-decisions.md` §5; pendiente de aprobación del propietario. T057 no empieza antes.
 - 2026-12-08 — el propietario aprueba la propuesta de T056 con las tres opciones recomendadas (FR-007 con la excepción de comparar sin conexión; `implementation-decisions.md` §5, §6 y §9).
 - 2026-12-08 — pendiente de confirmar por el propietario: `avisoComparar` (aviso de la lista al elegir qué comparar) se queda en el frontend como parte de la selección, en vez de venir en `/api/v1/comparacion`.
+- 2026-12-08 — el propietario confirma que `avisoComparar` se queda en el frontend; T058 implementada y verificada con datos inventados.

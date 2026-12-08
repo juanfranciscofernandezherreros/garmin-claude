@@ -97,7 +97,7 @@
 
 - [X] T056 [US1] Inventariar los calculos de `ui/*.js` que usa el frontend y ampliar `contracts/api-v1.md` e `implementation-decisions.md` §5 con las vistas calculadas y las consultas de filtros y comparacion; requiere la aprobacion del propietario antes de T057. Hecho el 2026-12-08: aprobado por el propietario con las tres opciones recomendadas.
 - [X] T057 [US1] Entregar esas vistas desde `backend/app/services/` y `backend/app/api/v1/` con pruebas de equivalencia y de contrato. Hecho el 2026-12-08: `GET /api/v1/vistas` y `/comparacion` sobre los calculos que ya habia; Peso, Articulos, coherencia y todas las parejas de comparacion, iguales que `ui/*.js` con datos inventados. De paso, un bloque de articulo sin `tipo` ya no falla. Por confirmar antes de T058: `avisoComparar` depende de la lista filtrada y no de la pareja, asi que no va en `/comparacion`.
-- [ ] T058 [US1] Hacer que el frontend pinte las vistas de la API, quitar el uso de calculos de `ui/*.js`, hacer que `comprobar.py topologia` lo impida y repetir T023-T024.
+- [X] T058 [US1] Hacer que el frontend pinte las vistas de la API, quitar el uso de calculos de `ui/*.js`, hacer que `comprobar.py topologia` lo impida y repetir T023-T024. Hecho el 2026-12-08 con datos inventados: la pagina predeterminada, la de la APK y la conectada pintan las vistas; de `ui/` solo van formato, tipos, notas, comidas y comparar (sin conexion). Pantallas, fichas, calendarios y comparaciones con el mismo texto que antes (337 pasos; cambian solo los anchos de las barras de zonas, ahora redondeados). Regresiones conectada y sin conexion en OK, 195 pruebas del backend. Sin probar con datos reales ni en un dispositivo.
 
 ## Fase 7: Pulido y cierre transversal
 

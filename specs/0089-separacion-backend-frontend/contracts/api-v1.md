@@ -94,9 +94,9 @@ Todas esas funciones tienen ya su equivalente probado en `backend/app/domain/cal
 
 Los filtros de Actividad no necesitan consulta: `actividad` trae calculada cada combinacion de periodo, tipo y orden.
 
-`/api/v1/comparacion` devuelve las filas por metrica, los avisos, el resumen por reglas y el texto para copiar, como `compararActividades`, `resumenComparacion`, `textoParaClaude` y `avisoComparar`. `404` si una actividad no existe; `422` si faltan o son la misma. No escribe nada ni llama a servicios externos.
+`/api/v1/comparacion` devuelve las filas por metrica, los avisos, el resumen por reglas y el texto para copiar, como `compararActividades`, `resumenComparacion` y `textoParaClaude`. `404` si una actividad no existe; `422` si faltan o son la misma. No escribe nada ni llama a servicios externos.
 
 ### Lo que sigue en el frontend, por ser presentacion
 
-Formato de numeros, fechas y ritmos (`ui/formato.js`); nombre, icono y color de cada tipo; escalas de graficas; busqueda por texto; seleccion de las dos actividades a comparar (`marcarComparar`); agrupar y ordenar las notas y comidas que apunta el usuario (`agruparNotas` y funciones de `ui/comidas.js`); y, a partir de la fecha del dispositivo, dias que faltan, proxima carrera, semana en curso y que dia ya calculado se ensena (igual que la app nativa tras T037).
+Formato de numeros, fechas y ritmos (`ui/formato.js`); nombre, icono y color de cada tipo; escalas de graficas; busqueda por texto; seleccion de las dos actividades a comparar y sus avisos (`marcarComparar` y `avisoComparar`, por eso la web conectada sigue cargando `ui/comparar.js`, sin usar sus calculos); agrupar y ordenar las notas y comidas que apunta el usuario (`agruparNotas` y funciones de `ui/comidas.js`); y, a partir de la fecha del dispositivo, dias que faltan, proxima carrera, semana en curso y que dia ya calculado se ensena (igual que la app nativa tras T037).
 

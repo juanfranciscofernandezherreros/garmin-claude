@@ -17,13 +17,13 @@
 
 ## Fase 2: Base (bloquea las historias)
 
-- [ ] T005 Crear `backend/app/config/settings.py` y `backend/app/config/logging.py` para entorno, loopback/TLS, limites y logs sin secretos.
-- [ ] T006 Crear `backend/app/schemas/errors.py`, `backend/app/api/errors.py` y `backend/app/api/security.py` para `ApiError`, validacion uniforme, host/origen y respuestas seguras.
-- [ ] T007 Crear `backend/app/domain/ports.py` con puertos de repositorio, Garmin, reloj y snapshots; el dominio no importara FastAPI, pg8000 ni frontend.
-- [ ] T008 Crear `backend/app/repositories/connection.py` y `backend/app/repositories/user_context.py` reutilizando `plan_bd.py`/`datos_bd.py` y filtrando por `ContextoUsuario.user_id` (ver `data-model.md`, campo canonico `ContextoUsuario.user_id`).
-- [ ] T009 Crear `backend/app/domain/entities.py` y `backend/app/schemas/common.py` para las entidades de `data-model.md`: Actividad, RegistroDiario, Metrica, PesoBascula, Plan, Nota, Comida, Sincronizacion y Snapshot.
-- [ ] T010 [P] Crear pruebas unitarias de configuracion y errores en `backend/tests/unit/test_config.py` y `backend/tests/unit/test_errors.py` sin servicios reales.
-- [ ] T011 Crear pruebas de aislamiento de dependencias en `backend/tests/unit/test_architecture.py` y deteccion de ciclos.
+- [X] T005 Crear `backend/app/config/settings.py` y `backend/app/config/logging.py` para entorno, loopback/TLS, limites y logs sin secretos.
+- [X] T006 Crear `backend/app/schemas/errors.py`, `backend/app/api/errors.py` y `backend/app/api/security.py` para `ApiError`, validacion uniforme, host/origen y respuestas seguras.
+- [X] T007 Crear `backend/app/domain/ports.py` con puertos de repositorio, Garmin, reloj y snapshots; el dominio no importara FastAPI, pg8000 ni frontend.
+- [X] T008 Crear `backend/app/repositories/connection.py` y `backend/app/repositories/user_context.py` reutilizando `plan_bd.py`/`datos_bd.py` y filtrando por `ContextoUsuario.user_id` (ver `data-model.md`, campo canonico `ContextoUsuario.user_id`).
+- [X] T009 Crear `backend/app/domain/entities.py` y `backend/app/schemas/common.py` para las entidades de `data-model.md`: Actividad, RegistroDiario, Metrica, PesoBascula, Plan, Nota, Comida, Sincronizacion y Snapshot.
+- [X] T010 [P] Crear pruebas unitarias de configuracion y errores en `backend/tests/unit/test_config.py` y `backend/tests/unit/test_errors.py` sin servicios reales.
+- [X] T011 Crear pruebas de aislamiento de dependencias en `backend/tests/unit/test_architecture.py` y deteccion de ciclos.
 - [ ] T012 Ejecutar el quickstart estatico y adaptar `comprobar.py` solo para detectar la nueva topologia.
 
 **Punto de control**: base lista; empiezan las historias.

@@ -1248,6 +1248,83 @@ def _calculos_en_frontend(base, ficheros):
     return errores
 
 
+# Web de React (spec 0093): lo que cada carpeta de src/ no puede importar
+CAPAS_REACT_PROHIBIDAS = {"api": ("app", "components", "features"), "data": ("app", "components", "features"),
+                          "utils": ("api", "app", "components", "data", "features"),
+                          "components/ui": ("api", "app", "data", "features")}
+IMPORTACION_TS = re.compile(r"""(?:\bfrom\s+|\bimport\s*\(\s*|^\s*import\s+)['"]([^'"]+)['"]""", re.M)
+
+
+def _modulo_ts(fuentes, desde, ruta):
+    """El fichero de src/ al que apunta una importación, o None si es un paquete o no es código."""
+    if ruta.startswith("@/"):
+        destino = fuentes / ruta[2:]
+    elif ruta.startswith("."):
+        destino = desde.parent / ruta
+    else:
+        return None
+    for candidato in (destino, *(destino.parent / (destino.name + s) for s in (".ts", ".tsx", ".d.ts")),
+                      destino / "index.ts", destino / "index.tsx"):
+        if candidato.is_file() and candidato.suffix in (".ts", ".tsx"):
+            return candidato.resolve()
+    return None
+
+
+def _arquitectura_react(base):
+    """Capas, ciclos, un solo cliente de la API, ECharts en un solo sitio, nada externo ni HTML sin escapar."""
+    fuentes = (base / "frontend" / "src").resolve()
+    ficheros = sorted(f for f in fuentes.rglob("*") if f.suffix in (".ts", ".tsx") and f.is_file()) \
+        if fuentes.is_dir() else []
+    errores, grafo = [], {}
+    for f in ficheros:
+        texto = f.read_text(encoding="utf-8", errors="replace")
+        rel = f.relative_to(fuentes).as_posix()
+        donde = f"frontend/src/{rel}"
+        generado = rel.startswith("api/generated/")
+        m = PROHIBIDO_EN_FRONTEND.search(texto)
+        if m and not generado:
+            errores.append(f"{donde} nombra «{m.group(0)}»: el frontend solo usa la API")
+        if "dangerouslySetInnerHTML" in texto or re.search(r"\.innerHTML\s*=", texto):
+            errores.append(f"{donde} mete HTML sin escapar")
+        externo = re.search(r"""['"`]https?://(?!127\.0\.0\.1|localhost|www\.w3\.org)[^'"`\s]+""", texto)
+        if externo and not generado:
+            errores.append(f"{donde} nombra una dirección externa: la web funciona sin internet")
+        if not rel.startswith("api/") and re.search(r"(?<![.\w])fetch\(|XMLHttpRequest|new WebSocket", texto):
+            errores.append(f"{donde} hace peticiones por su cuenta: van por src/api/")
+        importadas = IMPORTACION_TS.findall(texto)
+        if not rel.startswith("components/charts/") and any(r == "echarts" or r.startswith("echarts/")
+                                                            for r in importadas):
+            errores.append(f"{donde} importa ECharts: las gráficas van en src/components/charts/")
+        grafo[f] = []
+        for ruta in importadas:
+            destino = _modulo_ts(fuentes, f, ruta)
+            if destino is None:
+                continue
+            grafo[f].append(destino)
+            otro = destino.relative_to(fuentes).as_posix()
+            for capa, prohibidas in CAPAS_REACT_PROHIBIDAS.items():
+                if rel.startswith(capa + "/") and otro.split("/")[0] in prohibidas:
+                    errores.append(f"{donde} importa {otro}: {capa}/ no depende de {otro.split('/')[0]}/")
+    visto, camino = {}, []
+
+    def recorrer(f):
+        visto[f] = "en curso"
+        camino.append(f)
+        for otro in grafo.get(f, []):
+            if visto.get(otro) == "en curso":
+                ciclo = camino[camino.index(otro):] + [otro]
+                errores.append("dependencia circular: " + " → ".join(x.relative_to(fuentes).as_posix() for x in ciclo))
+            elif otro not in visto:
+                recorrer(otro)
+        camino.pop()
+        visto[f] = "hecho"
+
+    for f in grafo:
+        if f not in visto:
+            recorrer(f)
+    return errores, len(ficheros)
+
+
 def topologia(raiz=None):
     """Estructura de backend/ y frontend/, y que el frontend no toque la base ni Garmin ni calcule."""
     base = Path(raiz) if raiz else ROOT
@@ -1270,7 +1347,9 @@ def topologia(raiz=None):
     activos = [*(base / "backend" / "app").rglob("*.py"), *base.glob("*.bat"), base / ".env.example"]
     errores += [f"{f.relative_to(base).as_posix()} nombra la base remota anterior" for f in activos
                 if f.is_file() and re.search(r"(?i)supabase", f.read_text(encoding="utf-8", errors="replace"))]
-    print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend")
+    de_react, modulos = _arquitectura_react(base)
+    errores += de_react
+    print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend y {modulos} módulos de React")
     return _informe("topologia", errores)
 
 

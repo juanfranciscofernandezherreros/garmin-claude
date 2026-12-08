@@ -182,7 +182,7 @@ def auditoria(lista, reg):
     # el código del dashboard está en build_dashboard.py y, desde la spec 0034, en los ficheros comunes de ui/
     bd = leer("build_dashboard.py") + "\n" + leer("datos_dashboard.py") + "\n" + "\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "ui").glob("*.js")))
     co, cp, nav = leer("coach.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
-    plan, arq, chg = leer("plan_bd.py"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
+    plan, arq, chg = leer("plan_bd.py") + leer("backend/app/domain/plan_formato.py"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
     mob, pymd, sdd = leer("ui/mobile.js"), leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")
     citadas = {n for t in _git("log", "--format=%s").splitlines() for n in specs_citadas(t)}
     prueba = {  # una prueba concreta en el código de lo que entregó cada spec; para las nuevas basta su registro de criterios
@@ -312,7 +312,7 @@ def construir(ref=None):
     cp = _leer("comprobar.py")
     modos = re.findall(r'"(\w+)"\s*:', re.search(r"modos = \{([^}]*)\}", cp)[1])
     huecos = sorted(re.search(r"HUECOS = \{([^}]*)\}", cp)[1].replace('"', "").replace(" ", "").split(","))
-    forma = _leer("plan_bd.py")
+    forma = _leer("backend/app/domain/plan_formato.py")
     secciones, textos_plan = (re.findall(r'"(\w+)"', re.search(nombre + r" = \(([^)]*)\)", forma)[1])
                               for nombre in ("SECCIONES", "TEXTOS"))
     skills = sorted(p.name for p in (ROOT / ".claude/skills").iterdir() if p.is_dir())

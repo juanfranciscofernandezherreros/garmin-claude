@@ -19,3 +19,11 @@ class NoExiste(Exception):
 
 class PlanError(ErrorLectura):
     """Fallo de la base o del plan que se puede enseñar al usuario (lo que plan_bd y datos_bd llaman así)."""
+
+
+class PlanInvalido(ReglaIncumplida, PlanError):
+    """Un cambio que el plan no admite: no se escribe nada."""
+
+
+class Conflicto(Exception):
+    """El recurso ha cambiado desde que se leyó: no se escribe nada."""

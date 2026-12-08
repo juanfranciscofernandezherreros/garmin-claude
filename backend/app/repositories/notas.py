@@ -1,5 +1,4 @@
 """Notas del usuario (spec 0089, T017). Mismo SQL que operar() de notas_local.py, siempre filtrado por usuario."""
-from app.domain.errors import ErrorLectura
 from app.repositories import connection
 
 CAMPOS = "id, fecha, texto"
@@ -10,16 +9,12 @@ def _fila(f):
 
 
 def _ejecutar(sql, **parametros):
-    import plan_bd
+    con = connection.conectar()
     try:
-        con = connection.abrir()
-        try:
-            usuario = plan_bd.usuario_actual(con)
-            return [_fila(f) for f in con.run(sql, u=usuario, **parametros)]
-        finally:
-            con.close()
-    except plan_bd.PlanError as e:
-        raise ErrorLectura(str(e)) from None
+        usuario = connection.usuario_actual(con)
+        return [_fila(f) for f in con.run(sql, u=usuario, **parametros)]
+    finally:
+        con.close()
 
 
 def listar():

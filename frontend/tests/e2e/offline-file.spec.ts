@@ -31,16 +31,26 @@ test('file://: diez pestañas, sin peticiones, sin errores y sin escrituras', as
   const visto = vigilar(page);
   await page.goto(pathToFileURL(destino).href);
   await expect(page.getByText(/sin conexión/i).first()).toBeVisible();
+  await expect(page.getByText(/datos guardados el 08\/12\/2026/)).toBeVisible();
   for (const ruta of RUTAS) {
     await ir(page, ruta);
     expect(await sobrante(page), `${ruta} se desborda`).toBeLessThanOrEqual(0);
   }
+  await ir(page, 'forma');
+  await expect(page.locator('main svg path').first()).toBeAttached();
   await ir(page, 'notas');
   await expect(page.getByText('Requiere conexión')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Añadir nota' })).toHaveCount(0);
   await ir(page, 'actividad');
   await expect(page.getByRole('button', { name: /Requiere conexión/ })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Sincronizar con Garmin' })).toHaveCount(0);
+  // GARMIN_EVIDENCIA=carpeta guarda la captura y el registro (datos inventados)
+  const evidencia = process.env.GARMIN_EVIDENCIA;
+  if (evidencia) {
+    await ir(page, 'hoy');
+    await page.screenshot({ path: path.join(evidencia, 'offline-us4-movil.png') });
+    console.log(JSON.stringify({ errores: visto.errores, peticionesAjenas: visto.ajenas, pestanas: RUTAS.length }));
+  }
   expect(visto.errores).toEqual([]);
   expect(visto.ajenas).toEqual([]);
 });

@@ -11,3 +11,13 @@ Pruebas de presentación del frontend. No calculan nada de negocio y no abren la
 | `offline-regression.js` | T039 | Lectura del snapshot sin red y sin llamadas a la API |
 
 Datos de entrada: inventados (`backend/tests/`), servidos por la API de prueba de `servidor_prueba.py`. Referencia de salida (SC-004): la página con los datos dentro, generada por `build_dashboard.pagina()` con los mismos datos.
+
+## De la web de React (spec 0093)
+
+| Prueba | Qué comprueba |
+|---|---|
+| `unit/`, `integration/` | Componentes, pestañas, fuentes de datos, errores y empaquetado. `npm run test` |
+| `e2e/` | Navegador: diez pestañas, temas, tamaños, escrituras, errores, accesibilidad y fichero sin conexión. `npm run test:e2e` |
+| `test_montaje.py`, `test_arquitectura.py` | Compilación solo cuando cambia el código y reglas de `comprobar.py topologia` |
+| `test_lanzadores_bat.py` | Los `.bat`, con órdenes de mentira en una carpeta temporal (solo Windows) |
+| `test_arranque_real.py` | Arranque con procesos reales en puertos libres: Swagger, defensas, puertos ocupados y cierre |

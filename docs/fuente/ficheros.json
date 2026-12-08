@@ -2583,5 +2583,55 @@
   "grupo": "Pruebas",
   "que": "El HTML abierto como fichero: sin peticiones, errores ni escrituras.",
   "cuando": "Al probar"
+ },
+ "frontend/README.md": {
+  "grupo": "Documentación",
+  "que": "Guía de la web: versiones, órdenes, pruebas, sin conexión y límites.",
+  "cuando": "Al trabajar en la web"
+ },
+ "frontend/tests/e2e/full-regression.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Recorrido en navegador: tamaños, temas, datos parciales, sin base, validación, conflicto y recuperación.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/api/errores.test.ts": {
+  "grupo": "Pruebas",
+  "que": "Cada respuesta de error de la API tiene su clase y su mensaje.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/features/parciales.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Las pestañas con respuestas vacías o a medias.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/test_arranque_real.py": {
+  "grupo": "Pruebas",
+  "que": "Arranque y cierre del programa local con procesos reales en puertos libres.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/test_lanzadores_bat.py": {
+  "grupo": "Pruebas",
+  "que": "Qué hacen los `.bat`, con órdenes de mentira.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/unit/components/charts/graficas.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Gráficas: huecos, tema, tamaño y liberación al desmontar.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/unit/components/estados.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Cifras, estados y aviso sin conexión.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/unit/features/actividad/filtros.test.ts": {
+  "grupo": "Pruebas",
+  "que": "Filtros, orden y búsqueda de actividades.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/unit/offline/snapshot.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Snapshot válido, antiguo, roto y ausente.",
+  "cuando": "Al probar"
  }
 }

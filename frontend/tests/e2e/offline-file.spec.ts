@@ -23,6 +23,7 @@ function generar(destino: string) {
 }
 
 test('file://: diez pestañas, sin peticiones, sin errores y sin escrituras', async ({ page }, info) => {
+  test.slow();
   expect(existsSync(path.join(raiz, 'dist-offline', 'index.html')), 'falta npm run build:offline').toBe(true);
   const destino = info.outputPath('offline.html');
   generar(destino);
@@ -44,6 +45,18 @@ test('file://: diez pestañas, sin peticiones, sin errores y sin escrituras', as
   await ir(page, 'actividad');
   await expect(page.getByRole('button', { name: /Requiere conexión/ })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Sincronizar con Garmin' })).toHaveCount(0);
+  for (const width of [375, 768, 1280]) {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.emulateMedia({ colorScheme });
+      for (const ruta of RUTAS) {
+        await ir(page, ruta);
+        expect(await sobrante(page), `${ruta} a ${width} px, ${colorScheme}`).toBeLessThanOrEqual(0);
+      }
+    }
+  }
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ colorScheme: 'light' });
   // GARMIN_EVIDENCIA=carpeta guarda la captura y el registro (datos inventados)
   const evidencia = process.env.GARMIN_EVIDENCIA;
   if (evidencia) {

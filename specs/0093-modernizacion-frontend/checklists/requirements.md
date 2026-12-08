@@ -32,5 +32,5 @@
 ## Notas
 
 - La lista de stack aparece porque el usuario la fijó como restricción obligatoria; no es una decisión inventada durante el análisis. Revisar su ubicación en la spec o moverla al plan al aprobar la arquitectura.
-- El umbral de rendimiento de +10 % es una propuesta revisable pendiente de aprobación; se basa en cinco ejecuciones comparables con datos sintéticos.
+- El umbral de rendimiento de +10 % quedó aclarado y aceptado por el propietario; se basa en cinco ejecuciones comparables con datos sintéticos.
 - No se usaron datos reales ni artefactos generados con información personal.

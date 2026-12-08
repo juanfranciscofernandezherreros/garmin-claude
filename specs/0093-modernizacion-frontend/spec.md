@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: migrar el frontend web Vanilla a React y TypeScript, conservando todas las funciones del producto y sus salidas conectadas y offline, con FastAPI como único backend.
 
@@ -250,3 +250,5 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 - 2026-12-08 — aclaración aceptada: el presupuesto comparativo de rendimiento permite como máximo un 10 % de regresión en la mediana de cinco ejecuciones comparables por flujo principal (SC-007).
 - 2026-12-08 — el propietario aprueba la spec 0093; se autoriza iniciar la planificación técnica. El plan requiere aprobación independiente antes de generar tareas o implementar.
 - 2026-12-08 — el propietario aprueba `plan.md`; se autoriza generar tareas y realizar el análisis de coherencia. La implementación permanece pendiente de autorización correspondiente.
+- 2026-12-08 — tras informar de que la checklist de calidad conserva 15/16 criterios marcados porque el criterio restante excluye detalles técnicos requeridos por la spec, el propietario autoriza continuar con la spec aprobada. Se mantiene la casilla sin marcar y no se cambia el alcance.
+- 2026-12-08 — comienza la implementación en la rama aprobada; se registran spec y plan aprobados, análisis de coherencia completado y checklist con la excepción autorizada.

@@ -83,13 +83,13 @@
 
 **Prueba independiente**: generar OpenAPI, comparar rutas antiguas/nuevas y verificar la frontera de integraciones.
 
-- [ ] T041 [P] [US4] Configurar `backend/app/api/app.py` para OpenAPI/Swagger, tags, versionado y rutas documentadas.
-- [ ] T042 [US4] Crear `backend/app/api/compat.py` para delegar rutas antiguas sin duplicar logica.
-- [ ] T043 [US4] Sustituir gradualmente `docs/openapi.json` y rutas manuales de `notas_local.py` por contrato generado, manteniendo comparacion.
-- [ ] T044 [P] [US4] Crear `backend/app/integrations/mcp_boundary.py` como puerto documentado, sin implementar herramientas MCP.
-- [ ] T045 [US4] Crear `backend/tests/contract/test_openapi.py` y `backend/tests/unit/test_compat.py` para rutas, esquemas, errores y aislamiento.
-- [ ] T046 [US4] Adaptar `.github/workflows/ci.yml`, `ci/requirements.txt` y `comprobar.py ci` para backend, contratos y regresion sin credenciales, datos reales, sincronizacion ni Docker.
-- [ ] T047 [US4] Ejecutar SC-002, SC-006 y SC-010 y documentar resultados antes de retirar duplicidades.
+- [X] T041 [P] [US4] Configurar `backend/app/api/app.py` para OpenAPI/Swagger, tags, versionado y rutas documentadas. Hecho el 2026-12-08: `api/app.py` describe la API (la aplicacion la sigue creando `main.py`, decisiones §3); Swagger local en `/api/v1/docs` y todos los errores como `ApiError`. La pagina no pide `X-Notas` (no lleva datos) y desde ella no se puede escribir (origen no permitido). Vista en el navegador, escritorio y 375 px, sin errores.
+- [X] T042 [US4] Crear `backend/app/api/compat.py` para delegar rutas antiguas sin duplicar logica. Hecho el 2026-12-08: `/api/datos`, `notas`, `comidas`, `sincronizar`, `openapi.json` y `docs` con las formas de siempre y las defensas nuevas; la sincronizacion responde 503 donde la antigua daba 502 o 504.
+- [ ] T043 [US4] Sustituir gradualmente `docs/openapi.json` y rutas manuales de `notas_local.py` por contrato generado, manteniendo comparacion. PARCIAL (2026-12-08): contrato generado en `docs/openapi-v1.json` y `comprobar.py contrato` lo compara con la API y con las rutas de `notas_local.py`. `docs/openapi.json` y las rutas manuales siguen: son las del camino predeterminado y su retirada necesita la aprobacion del propietario (decisiones §9).
+- [X] T044 [P] [US4] Crear `backend/app/integrations/mcp_boundary.py` como puerto documentado, sin implementar herramientas MCP. Hecho el 2026-12-08: protocolo de solo lectura; nada lo importa.
+- [X] T045 [US4] Crear `backend/tests/contract/test_openapi.py` y `backend/tests/unit/test_compat.py` para rutas, esquemas, errores y aislamiento. Hecho el 2026-12-08.
+- [X] T046 [US4] Adaptar `.github/workflows/ci.yml`, `ci/requirements.txt` y `comprobar.py ci` para backend, contratos y regresion sin credenciales, datos reales, sincronizacion ni Docker. Hecho el 2026-12-08: matriz con `topologia`, `backend`, `contrato-api` y `frontend` obligatorias y `regresion` omitida con motivo; `ci/requirements.txt` instala `backend/requirements.lock`; `ci.yml` sin cambios. Probada en un clon limpio en Windows; no ejecutada en GitHub ni instalado el lock en Linux.
+- [X] T047 [US4] Ejecutar SC-002, SC-006 y SC-010 y documentar resultados antes de retirar duplicidades. Ejecutado el 2026-12-08. SC-002 OK: las rutas del contrato coinciden con el OpenAPI generado y las 13 operaciones tienen exito, proteccion o validacion y error. SC-006 PARCIAL: en un clon limpio, 17 de 18 obligatorias en OK y las opcionales OMITIDAS con motivo; falla `docs` hasta T048 y la CI de GitHub no se ha ejecutado. SC-010 OK en la estructura: rutas e integracion nuevas sin tocar `frontend/`; la duplicidad transitoria con `ui/*.js` dura hasta T058.
 
 ## Fase 6b: El frontend deja de calcular (segundo paso del traslado)
 

@@ -6,17 +6,17 @@
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Claude Code
 - **Estado**: implementación
-- **Fase completada**: base, historia 1 (SC-002 parcial), historia 2 (SC-003 parcial) y de la historia 3 T034–T039; queda T040 (APK de Cordova y reloj sin compilar)
-- **Siguiente tarea autorizada**: T041
-- **Commit base**: 839a558
+- **Fase completada**: base, historias 1 a 4 salvo T040 (APK de Cordova y reloj sin compilar) y T043 (retirada de las rutas antiguas, pendiente de aprobación); SC-002 OK, SC-003 y SC-006 parciales
+- **Siguiente tarea autorizada**: T056 (requiere que el propietario apruebe la ampliación del contrato antes de T057)
+- **Commit base**: a1e0b45
 - **Aprobaciones**: spec y plan aprobados por el propietario (registro de la spec)
-- **Comprobaciones**: 167 pruebas de `backend/tests`, 7 del cliente HTTP y 7 de `frontend/tests/test_*.py`; `offline-regression.js` en OK; `android`, `reglas`, `servidor` y `topologia` en OK; app nativa compilada con datos inventados (versión 16), sin instalar. `docs` con el desfase conocido hasta T048 y `git` (también dentro de `specs`) por el `core.hooksPath` del worktree. Sin ejecutar: la app en un dispositivo, APK de Cordova, reloj, Garmin real, base y datos reales, Supabase y CI en GitHub
+- **Comprobaciones**: 185 pruebas de `backend/tests`; `comprobar.py ci` en un clon limpio con 17 de 18 obligatorias en OK (falla `docs`, desfase conocido hasta T048); `contrato` en OK; Swagger visto en el navegador. En el worktree, `git` falla además por el `core.hooksPath`. Sin ejecutar: CI en GitHub, la app en un dispositivo, APK de Cordova, reloj, Garmin real, base y datos reales y Supabase
 - **Bloqueos**: ninguno
 - **Fecha**: 2026-12-08
 
 ## Instrucciones al agente receptor
 
-- Seguir por T041 y marcar `[X]` solo lo verificado. El camino nuevo se activa con `GARMIN_LEGACY_DASHBOARD=0`.
+- Seguir por T056 y marcar `[X]` solo lo verificado. El camino nuevo se activa con `GARMIN_LEGACY_DASHBOARD=0`.
 - Leer `implementation-decisions.md` antes de crear código; sus decisiones son normativas.
 - La rama está abierta en el worktree de la copia oficial; la carpeta principal quedó en `main`.
 - La API nueva usa el puerto 5182, el mismo que `notas_local.py`: no arrancar las dos a la vez.

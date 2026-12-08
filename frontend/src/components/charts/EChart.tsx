@@ -20,7 +20,7 @@ export function EChart({
     if (!nodo || !nodo.clientWidth) return;
     const grafica = echarts.init(nodo, undefined, { renderer: 'svg' });
     grafica.setOption({
-      animation: !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+      animation: false, // en un móvil modesto, animar duplica lo que tarda en cambiar de pestaña
       textStyle: { color: color('var(--mut)'), fontFamily: 'inherit' },
       ...(opciones() as object),
     });

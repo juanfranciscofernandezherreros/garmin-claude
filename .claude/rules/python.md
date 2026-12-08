@@ -82,6 +82,9 @@ paths:
   - "backend/tests/unit/test_articulos_resumen.py"
   - "backend/app/domain/calculations/forma_datos.py"
   - "backend/tests/unit/test_forma_datos.py"
+  - "backend/app/domain/calculations/datos_garmin.py"
+  - "backend/tests/golden/capturar_datos.py"
+  - "backend/tests/unit/test_datos_garmin.py"
 ---
 
 <!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->

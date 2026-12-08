@@ -59,6 +59,8 @@ El plan usa `expected_version` en las modificaciones y devuelve `409` si la vers
 | PATCH/DELETE | `/api/v1/comidas/{id}` | Cambiar/borrar comida | `/api/comidas/{id}` |
 | POST | `/api/v1/sync` | Lanzar sincronizacion centralizada | `/api/sincronizar` |
 | GET | `/api/v1/health` | Estado sin datos personales | Nuevo |
+| GET | `/api/v1/vistas` | Resultados calculados de las pestanas | Calculos de `ui/*.js` en la web |
+| GET | `/api/v1/comparacion` | Comparar dos actividades (`?a={id}&b={id}`) | `ui/comparar.js` en la web conectada |
 | GET | `/api/v1/openapi.json` | Contrato generado | `/api/openapi.json` |
 | GET | `/api/v1/docs` | Swagger local | `/api/docs` |
 
@@ -70,14 +72,7 @@ Las rutas antiguas delegaran en los mismos casos de uso hasta completar equivale
 
 No hay endpoint para credenciales Garmin, SQL arbitrario, acceso directo a tablas, borrado masivo, escritura Garmin sin confirmacion ni datos Connect IQ en tiempo real.
 
-## Propuesta T056: vistas calculadas (PENDIENTE DE APROBACION; no implementada)
-
-Nada de esta seccion forma parte del contrato hasta que el propietario la apruebe; al aprobarla, sus rutas pasan a «Recursos».
-
-| Metodo | Ruta | Uso |
-|---|---|---|
-| GET | `/api/v1/vistas` | Resultados calculados de las pestanas, para que la pagina solo pinte |
-| GET | `/api/v1/comparacion?a={id}&b={id}` | Comparar dos actividades (spec 0081) |
+## Vistas calculadas (T056, aprobada el 2026-12-08)
 
 `/api/v1/vistas` no admite parametros y usa la fecha del ordenador. Devuelve exactamente `version`, `generated_at`, `today` y `views`. `views` es la misma estructura que `OfflineSnapshot` (misma `version`, mismo codigo: `services/snapshot_service.py`) mas lo que solo tiene la web:
 

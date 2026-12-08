@@ -70,13 +70,13 @@ Regla de dependencias: `api -> services -> domain/ports`; `repositories` e `inte
 - `ApiError` tiene `{ "code": string, "message": string, "request_id": string|null, "field_errors": object|null }`.
 - Codigos: `400` regla de negocio, `403` host/origen/cabecera, `404` id inexistente, `409` version/conflicto, `422` esquema, `503` dependencia y `500` error interno saneado.
 
-### Propuesta T056 (PENDIENTE DE APROBACION; todavia no es normativa)
+### Vistas calculadas (T056, aprobado por el propietario el 2026-12-08)
 
-Rutas y formas en `contracts/api-v1.md`, «Propuesta T056». `DashboardResponse` no cambia. Tres decisiones del propietario, con la opcion recomendada:
+Rutas y formas en `contracts/api-v1.md`, «Vistas calculadas». `DashboardResponse` no cambia. Decisiones:
 
-1. **Comparar sin conexion.** La pagina suelta y la APK no pueden pedir la comparacion y no es viable precalcular todas las parejas. Recomendado: solo ellas siguen usando `ui/comparar.js` (la web conectada usa la API), como excepcion escrita en FR-007 y §6. Alternativa: quitar Comparar sin conexion, lo que rompe la paridad de FR-011.
-2. **Pagina abierta otro dia.** Los resultados quedan calculados en la fecha de generacion. Recomendado: si la fecha del dispositivo es otra, la pagina escribe la fecha en lugar de «hoy» o «anoche», sin recalcular recuperacion, tendencias ni cumplimiento (la app nativa ya los deja como se generaron, aunque conserva «anoche»).
-3. **Vuelta atras.** `frontend/src/` monta tambien la pagina predeterminada, que pasara a recibir las vistas calculadas por Python (incrustadas al generar y en `api/datos`). Recomendado: aceptarlo; para estos calculos la vuelta atras deja de ser `GARMIN_LEGACY_DASHBOARD=1` y es la etiqueta anterior (cambia §9). Alternativa: mantener dos paginas, duplicando el frontend.
+1. **Comparar sin conexion.** La pagina suelta y la APK siguen comparando con `ui/comparar.js`; la web conectada usa la API. Es la unica excepcion permanente (FR-007 y §6).
+2. **Pagina abierta otro dia.** Los resultados son los de la fecha de generacion. Si la fecha del dispositivo es otra, la pagina escribe la fecha en lugar de «hoy» o «anoche», sin recalcular recuperacion, tendencias ni cumplimiento.
+3. **Vuelta atras.** La pagina predeterminada recibe las vistas calculadas por Python (incrustadas al generar y en `api/datos`). Para estos calculos la vuelta atras es la etiqueta anterior, no `GARMIN_LEGACY_DASHBOARD=1` (§9).
 
 `ui/*.js` no se borra en T058: la usan todavia `ui/exportar_app.js` y las comprobaciones, hasta la retirada de §9.
 
@@ -87,6 +87,7 @@ Rutas y formas en `contracts/api-v1.md`, «Propuesta T056». `DashboardResponse`
 - Kotlin y Monkey C solo deserializan y pintan snapshots; no recalculan plan ni metricas.
 - Durante la migracion se conservan copias antiguas solo para comparar fixtures. Se eliminan despues de dos ciclos completos de equivalencia y rollback probado.
 - Transitorio (traslado por fases): hasta completar T056-T058, el frontend web puede llamar a los calculos existentes de `ui/*.js`. No se copian dentro de `frontend/` (el generador o el servidor estatico los toma de `ui/`), no se modifican para el frontend nuevo y no se añade ningun calculo en JavaScript. La respuesta de §5 no cambia en este paso.
+- Excepcion permanente (T056): la pagina sin conexion y la APK comparan dos actividades con `ui/comparar.js`.
 
 ## 7. Offline y snapshots
 
@@ -114,6 +115,8 @@ Rutas y formas en `contracts/api-v1.md`, «Propuesta T056». `DashboardResponse`
 6. Retirada: eliminar duplicidades y rutas solo despues de dos ciclos equivalentes, pruebas verdes y aprobacion.
 
 Rollback de cada fase: activar `GARMIN_LEGACY_DASHBOARD=1`, detener procesos nuevos, abrir la fachada anterior y repetir servidor/dashboard/navegador. No se usa `reset`, no se borran datos y no se sincroniza Garmin durante rollback.
+
+Excepcion (T056): el paso de los calculos del frontend a Python (T058) no se deshace con el interruptor, sino volviendo a la etiqueta anterior.
 
 ## 10. CI y observabilidad
 

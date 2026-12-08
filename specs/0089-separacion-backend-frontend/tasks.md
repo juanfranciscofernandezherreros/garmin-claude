@@ -102,12 +102,12 @@
 ## Fase 7: Pulido y cierre transversal
 
 - [X] T048 [P] Actualizar `ARQUITECTURA.md`, `README.md`, `.claude/rules/privacidad.md` y `docs/fuente/`; regenerar HTML solo mediante `docs/generar.py`.
-- [ ] T049 [P] Actualizar `CHANGELOG.md` y `docs/criterios.md` con FR/SC, ficheros, pruebas y resultados sin datos personales.
-- [ ] T050 Ejecutar prueba de rollback documentada en `quickstart.md` y comprobar fachadas antiguas.
-- [ ] T051 Ejecutar `comprobar.py coherencia`, `plan`, `dashboard`, `servidor`, `docs`, `specs`, `reglas`, `git` y `ci`; dejar cada resultado como OK u OMITIDA con motivo.
-- [ ] T052 Regenerar dashboard con `build_dashboard.py` sin sincronizar Garmin y revisar diez pestanas en escritorio, 375 px, claro/oscuro y consola.
-- [ ] T053 Revisar pendientes en `spec.md`, actualizar backlogs citados y preparar `handoff.md` para Claude Code.
-- [ ] T054 Crear `backend/tests/performance/test_local_latency.py` para verificar SC-011: `GET /api/v1/health` por debajo de 100 ms y `GET /api/v1/dashboard` por debajo de 2 s con fixtures; bloquear la retirada si hay una regresion superior al 20 por ciento.
+- [X] T049 [P] Actualizar `CHANGELOG.md` y `docs/criterios.md` con FR/SC, ficheros, pruebas y resultados sin datos personales.
+- [X] T050 Ejecutar prueba de rollback documentada en `quickstart.md` y comprobar fachadas antiguas.
+- [ ] T051 Ejecutar `comprobar.py coherencia`, `plan`, `dashboard`, `servidor`, `docs`, `specs`, `reglas`, `git` y `ci`; dejar cada resultado como OK u OMITIDA con motivo. PARCIAL (2026-12-08): `dashboard`, `servidor`, `docs`, `specs`, `reglas`, `topologia` y `contrato` en OK; `coherencia` en OK dentro de `ci` con el plan ficticio; `plan` OMITIDA (la copia de trabajo no tiene `.env`); `git` en ERROR por el `core.hooksPath` absoluto de la copia (0089/P9), también dentro de `ci`.
+- [ ] T052 Regenerar dashboard con `build_dashboard.py` sin sincronizar Garmin y revisar diez pestanas en escritorio, 375 px, claro/oscuro y consola. PARCIAL (2026-12-08): las diez pestañas revisadas en escritorio, 375 px, claro, oscuro y consola con datos inventados; falta regenerar con los datos reales, que solo puede hacerse en la carpeta principal tras el «pásalo».
+- [X] T053 Revisar pendientes en `spec.md`, actualizar backlogs citados y preparar `handoff.md` para Claude Code.
+- [X] T054 Crear `backend/tests/performance/test_local_latency.py` para verificar SC-011: `GET /api/v1/health` por debajo de 100 ms y `GET /api/v1/dashboard` por debajo de 2 s con fixtures; bloquear la retirada si hay una regresion superior al 20 por ciento.
 - [ ] T055 Cambiar `spec.md` a `cerrada` solo despues de implementar, verificar y documentar todas las tareas; no se ejecuta en planificacion.
 
 ## Dependencias y orden

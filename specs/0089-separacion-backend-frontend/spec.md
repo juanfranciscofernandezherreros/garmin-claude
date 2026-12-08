@@ -221,6 +221,9 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 | P5 | Nuevas pantallas o funciones de Connect IQ | Fuera del alcance; debe seguir independiente | baja | pendiente |
 | P6 | En la predicción de carrera, si falta el tiempo actual de una distancia, la diferencia se calcula como si fuera 0 (`predDatos` de `ui/forma.js` y su traslado) | Visto en T015; se conserva igual porque el traslado no cambia la lógica | media | pendiente |
 | P7 | La pestaña Plan no se pinta si el plan no tiene una carrera cuyo nombre empiece por «Media» (`renderPl`) | Visto en T020 con un plan inventado; ya pasaba antes del traslado | baja | pendiente |
+| P8 | Comparar los agregados de PostgreSQL local y Supabase (SC-003) | Cierre: no se usan bases ni datos reales en la implementación | media | pendiente |
+| P9 | `comprobar.py git` falla en la copia de trabajo por la ruta absoluta de `core.hooksPath`; CI sin ejecutar en GitHub (SC-006) | Cierre | media | pendiente |
+| P10 | Medir con datos reales el tiempo y el tamaño de la página, que ahora lleva las vistas dentro | T058 y T054 solo miden con datos inventados | media | pendiente |
 
 ## Registro de cambios de la spec
 
@@ -234,3 +237,4 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 - 2026-12-08 — el propietario aprueba la propuesta de T056 con las tres opciones recomendadas (FR-007 con la excepción de comparar sin conexión; `implementation-decisions.md` §5, §6 y §9).
 - 2026-12-08 — pendiente de confirmar por el propietario: `avisoComparar` (aviso de la lista al elegir qué comparar) se queda en el frontend como parte de la selección, en vez de venir en `/api/v1/comparacion`.
 - 2026-12-08 — el propietario confirma que `avisoComparar` se queda en el frontend; T058 implementada y verificada con datos inventados.
+- 2026-12-08 — documentación, registro, vuelta atrás y rendimiento (T048–T050, T053, T054); quedan T040, T043, T051, T052 y T055. La spec sigue en curso.

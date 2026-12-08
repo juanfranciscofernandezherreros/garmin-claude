@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-08 — Backend y frontend separados (spec 0089, en curso)
+- **Qué:** los cálculos, la base, Garmin y una API local `/api/v1/` (solo en 127.0.0.1) pasan a `backend/`; la página pasa a `frontend/` y pinta las vistas calculadas en Python. El camino de siempre sigue siendo el predeterminado; `GARMIN_LEGACY_DASHBOARD=0` arranca la API (5182) y la web conectada (5180). `datos_bd.py`, `plan_bd.py`, `garmin_sync.py`, `garmin_details.py` y `notas_local.py` conservan sus órdenes. Nuevos modos `comprobar.py topologia` y `contrato`.
+- **Por qué:** separar presentación, cálculos, datos e integraciones para cambiar una sin tocar las demás.
+- **Ficheros:** `backend/`, `frontend/`, `docs/openapi-v1.json`, `build_dashboard.py`, `datos_dashboard.py`, `notas_local.py`, `datos_bd.py`, `plan_bd.py`, `garmin_sync.py`, `garmin_details.py`, `dashboard_al_dia.py`, `comprobar.py`, `android/`, `ARQUITECTURA.md`, `README.md`, `CLAUDE.md`, `.claude/rules/`, `docs/`, `specs/0089-separacion-backend-frontend/`. `ui/mobile.css` y `ui/mobile.js` pasan a `frontend/src/`.
+- **Verificación:** con datos inventados: 196 pruebas del backend y 15 del frontend en OK; diez pestañas en escritorio y móvil, claro y oscuro, sin errores de consola y con el mismo texto que la página anterior; vuelta atrás con la variable sin poner, a 1 y a 0 (dashboard, navegador y servidor en OK); `apk`, `android` y `connectiq` en OK. Sin probar: datos reales, Supabase, Garmin real, móvil, APK de Cordova, reloj y CI en GitHub. Pendiente: T040, T043, T051, T052 y el cierre.
+- **Commit:** rama `refactor/0089-separacion-backend-frontend`.
+
 ## 2026-12-07 — Base de datos elegida en .env: Supabase o PostgreSQL local (spec 0088)
 - **Qué:** `GARMIN_DB_URL` (entorno o `.env`) elige la base y manda sobre `SUPABASE_DB_URL`: dashboard, plan, notas, comidas y sincronización usan la misma, sin tocar código. Vale el PostgreSQL 19 local (`127.0.0.1:5432`, base `garmin`, esquema `garmin`). Sin TLS solo en `localhost`, `127.0.0.1` y `::1`; si la base falla no se prueba otra, y los errores dicen «la base local» o «Supabase» sin la cadena. El pie del dashboard dice de qué base se leyó. Pruebas en `pruebas_conexion.py` (aisladas, nueva entrada `conexion` en `comprobar.py ci`; con `--local`, contra la base local sin cambiar datos). Constitución 2.3.0.
 - **Por qué:** trabajar con la base local, la misma que consulta el MCP `garmin-local`, y volver a Supabase cambiando solo `.env`.

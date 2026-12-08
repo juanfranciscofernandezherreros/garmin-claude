@@ -69,3 +69,39 @@ Las rutas antiguas delegaran en los mismos casos de uso hasta completar equivale
 ## Fuera del contrato
 
 No hay endpoint para credenciales Garmin, SQL arbitrario, acceso directo a tablas, borrado masivo, escritura Garmin sin confirmacion ni datos Connect IQ en tiempo real.
+
+## Propuesta T056: vistas calculadas (PENDIENTE DE APROBACION; no implementada)
+
+Nada de esta seccion forma parte del contrato hasta que el propietario la apruebe; al aprobarla, sus rutas pasan a «Recursos».
+
+| Metodo | Ruta | Uso |
+|---|---|---|
+| GET | `/api/v1/vistas` | Resultados calculados de las pestanas, para que la pagina solo pinte |
+| GET | `/api/v1/comparacion?a={id}&b={id}` | Comparar dos actividades (spec 0081) |
+
+`/api/v1/vistas` no admite parametros y usa la fecha del ordenador. Devuelve exactamente `version`, `generated_at`, `today` y `views`. `views` es la misma estructura que `OfflineSnapshot` (misma `version`, mismo codigo: `services/snapshot_service.py`) mas lo que solo tiene la web:
+
+| Clave | Pestana | Sustituye a (`ui/*.js`) | Ya en la instantanea |
+|---|---|---|---|
+| `salud` | Hoy y Resumen | `recuperacionDatos`, `sincronizacionDatos`, `pasosDatos`, `nivelSueno` | si |
+| `agenda`, `hechas`, `kmSemanas` | Resumen y Plan | `dayPlan`, `steps`, `tarjetaHoy`, `kmPlanSemana`, `carrerasPorDia`, `hechasDelDia`, `textoHecha`, `subtituloFase`, `wkTag`, `esClub`, `kmAKm` | si |
+| `planPestana` | Plan | `semanaActualPlan`, `cumplimientoDatos`, textos del plan | si |
+| `agendaDias` | Agenda | `agendaDatos`, `agendaSemana`, `lineaActividad`, `saludDia` | si |
+| `forma` | Forma y Resumen | `umbralDatos`, `zapatillasDatos`, `estadoDatos`, `equilibrioDatos`, `vo2Datos`, `predDatos`, `carrerasSeries`, `marcasDatos` | si |
+| `actividad` | Actividad y ficha | `filtrarActividades`, `tiposPeriodo`, `totalesActividades`, `volumenSemanalAct`, `porTipoAct`, `calendarioAct`, `opacidadCal`, `ordenarActividades`, `kpisActividad`, `ritmoDetalle`, `RUN` | si |
+| `nutricion`, `comidaHoy`, `calendarioComidas` | Nutricion y Resumen | `nutricionVista`, `comidaDeHoy`, `calendarioNutricion`, `nutDay` | si |
+| `resumen` | Resumen | `volBarras` | si |
+| `peso` | Peso | `basculaDatos` | no |
+| `articulos` | Articulos | `articulos`, `articuloVista` | no |
+| `coherencia` | aviso de cabecera | `coherencia` | no |
+
+Todas esas funciones tienen ya su equivalente probado en `backend/app/domain/calculations/`; T057 las compone, no escribe calculos nuevos.
+
+Los filtros de Actividad no necesitan consulta: `actividad` trae calculada cada combinacion de periodo, tipo y orden.
+
+`/api/v1/comparacion` devuelve las filas por metrica, los avisos, el resumen por reglas y el texto para copiar, como `compararActividades`, `resumenComparacion`, `textoParaClaude` y `avisoComparar`. `404` si una actividad no existe; `422` si faltan o son la misma. No escribe nada ni llama a servicios externos.
+
+### Lo que sigue en el frontend, por ser presentacion
+
+Formato de numeros, fechas y ritmos (`ui/formato.js`); nombre, icono y color de cada tipo; escalas de graficas; busqueda por texto; seleccion de las dos actividades a comparar (`marcarComparar`); agrupar y ordenar las notas y comidas que apunta el usuario (`agruparNotas` y funciones de `ui/comidas.js`); y, a partir de la fecha del dispositivo, dias que faltan, proxima carrera, semana en curso y que dia ya calculado se ensena (igual que la app nativa tras T037).
+

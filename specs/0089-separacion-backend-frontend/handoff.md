@@ -7,16 +7,16 @@
 - **Agente receptor**: Claude Code
 - **Estado**: implementación
 - **Fase completada**: base, historias 1 a 4 salvo T040 (APK de Cordova y reloj sin compilar) y T043 (retirada de las rutas antiguas, pendiente de aprobación); SC-002 OK, SC-003 y SC-006 parciales
-- **Siguiente tarea autorizada**: T056 (requiere que el propietario apruebe la ampliación del contrato antes de T057)
+- **Siguiente tarea autorizada**: ninguna hasta que el propietario apruebe la propuesta de T056; después, T057
 - **Commit base**: a1e0b45
 - **Aprobaciones**: spec y plan aprobados por el propietario (registro de la spec)
 - **Comprobaciones**: 185 pruebas de `backend/tests`; `comprobar.py ci` en un clon limpio con 17 de 18 obligatorias en OK (falla `docs`, desfase conocido hasta T048); `contrato` en OK; Swagger visto en el navegador. En el worktree, `git` falla además por el `core.hooksPath`. Sin ejecutar: CI en GitHub, la app en un dispositivo, APK de Cordova, reloj, Garmin real, base y datos reales y Supabase
-- **Bloqueos**: ninguno
+- **Bloqueos**: aprobación de la propuesta de T056
 - **Fecha**: 2026-12-08
 
 ## Instrucciones al agente receptor
 
-- Seguir por T056 y marcar `[X]` solo lo verificado. El camino nuevo se activa con `GARMIN_LEGACY_DASHBOARD=0`.
+- La propuesta de T056 está escrita; T056 se marca `[X]` al aprobarla. El camino nuevo se activa con `GARMIN_LEGACY_DASHBOARD=0`.
 - Leer `implementation-decisions.md` antes de crear código; sus decisiones son normativas.
 - La rama está abierta en el worktree de la copia oficial; la carpeta principal quedó en `main`.
 - La API nueva usa el puerto 5182, el mismo que `notas_local.py`: no arrancar las dos a la vez.

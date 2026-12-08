@@ -230,3 +230,4 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 - 2026-12-08 — implementación en curso con Claude Code; T001–T015 verificadas. Nuevo pendiente P6.
 - 2026-12-08 — el propietario elige trasladar el frontend por fases (Clarificaciones y FR-007; tareas T019–T021 y T056–T058). Cambio de spec y plan pendiente de su aprobación; T019–T021 no empiezan antes.
 - 2026-12-08 — el propietario aprueba el cambio de spec y plan del traslado por fases.
+- 2026-12-08 — preparada la propuesta de T056 (vistas calculadas y tres decisiones) en `contracts/api-v1.md` e `implementation-decisions.md` §5; pendiente de aprobación del propietario. T057 no empieza antes.

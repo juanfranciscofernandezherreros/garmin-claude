@@ -3,7 +3,7 @@
     <name>Mis entrenamientos</name>
     <description>Dashboard de entrenamiento de Garmin, disponible sin conexión (spec 0032).</description>
     <author>garmin-claude</author>
-    <!-- www/index.html lo escribe build_dashboard.py en cada generación: dashboard.html + cordova.js. No se sube a git. -->
+    <!-- www/index.html lo escribe generar_dashboard.py en cada generación: dashboard.html + cordova.js. No se sube a git. -->
     <content src="index.html" />
     <access origin="*" />
     <allow-intent href="http://*/*" />

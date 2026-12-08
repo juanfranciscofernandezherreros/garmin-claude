@@ -7,7 +7,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-// Mismos colores que el dashboard (variables --bg, --card, --tx, --mut, --bd y --ac de build_dashboard.py).
+// Mismos colores que el dashboard (variables --bg, --card, --tx, --mut, --bd y --ac de generar_dashboard.py).
 // Sin color dinámico de Android, para que la app y la web se parezcan.
 private val Claro = lightColorScheme(
     primary = Color(0xFF2563EB), onPrimary = Color.White,

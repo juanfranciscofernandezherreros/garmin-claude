@@ -7,6 +7,7 @@
 Lo lanza dashboard-regression.js. Escribe una línea JSON cuando está listo y se cierra al cerrarse su entrada.
 """
 import json
+import os
 import sys
 import tempfile
 import threading
@@ -23,6 +24,7 @@ import uvicorn  # noqa: E402
 
 import comprobar  # noqa: E402
 from app.cli import generar_dashboard  # noqa: E402
+from app.config import settings  # noqa: E402
 from app.main import crear_app  # noqa: E402
 from app.services import dashboard_service  # noqa: E402
 from app.services.sync_launcher import Sincronizador  # noqa: E402
@@ -33,6 +35,9 @@ from frontend import ensamblar, serve  # noqa: E402
 
 HOY = date(2026, 12, 8)  # el día que la regresión le dice al navegador que es
 PUERTO_SIN_API = 5199
+# Otro primer puerto si el dashboard del usuario está abierto: frontend, referencia y API
+BASE = int(os.environ.get("GARMIN_PRUEBA_BASE") or settings.PUERTO_FRONTEND)
+WEB, REFERENCIA, API = BASE, BASE + 1, BASE + 2
 
 
 def plan():
@@ -88,16 +93,17 @@ def main():
     (carpeta / "referencia" / "index.html").write_text(
         con_apuntes(generar_dashboard.pagina({"D": filas, "X": detalle, "PL": pl, "leido": "08/12/2026 10:00"}),
                     notas, comidas), encoding="utf-8")
-    ensamblar.construir_dist(carpeta / "dist")
+    ensamblar.construir_dist(carpeta / "dist", origen_api=f"http://127.0.0.1:{API}")
+    settings.ORIGENES_PERMITIDOS = frozenset({f"http://127.0.0.1:{WEB}"})  # solo en esta prueba
     ensamblar.construir_dist(carpeta / "dist" / "sin-api", origen_api=f"http://127.0.0.1:{PUERTO_SIN_API}")
 
-    servir(5180, Callado, carpeta / "dist")
-    servir(5181, Callado, carpeta / "referencia")
+    servir(WEB, Callado, carpeta / "dist")
+    servir(REFERENCIA, Callado, carpeta / "referencia")
     # La sincronización es siempre falsa: la regresión pulsa el botón y no puede llegar a Garmin
     falsa = Sincronizador(lambda script, segundos: (0, "Sync OK (7 días): datos inventados", ""))
     app = crear_app(dashboard=lambda: dashboard_service.respuesta(**deps), notas=notas, comidas=comidas,
-                    sincronizar=falsa)
-    api = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=5182, log_level="critical", access_log=False))
+                    sincronizar=falsa, huella=lambda: 1)  # con marca: cambiar de pestaña recibe 304
+    api = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=API, log_level="critical", access_log=False))
     hilo = threading.Thread(target=api.run, daemon=True)
     hilo.start()
     while not api.started:

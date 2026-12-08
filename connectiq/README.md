@@ -18,7 +18,7 @@ Botones: **START** abre, **arriba/abajo** se mueven o desplazan el texto, **BACK
 
 ## Cómo se actualizan los datos
 
-`python build_dashboard.py` (o `Actualizar dashboard.bat`) escribe `resources/jsonData/` a partir de los mismos datos de la app nativa:
+`python generar_dashboard.py` (o `Actualizar dashboard.bat`) escribe `resources/jsonData/` a partir de los mismos datos de la app nativa:
 
 | Fichero | Qué lleva |
 |---|---|

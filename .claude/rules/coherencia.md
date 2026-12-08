@@ -16,7 +16,7 @@ Se aplica siempre (spec 0063). Después de cambiar el **plan, las carreras, el o
 ## Al terminar cualquier cambio
 
 1. Pasa `comprobar.py coherencia`. En un cambio de varios pasos, al final.
-2. Regenera con `build_dashboard.py` (**sin sincronizar Garmin**). La generación también la pasa y la enseña.
+2. Regenera con `backend\app\cli\generar_dashboard.py` (**sin sincronizar Garmin**). La generación también la pasa y la enseña.
 3. Revisa en el navegador las pestañas a las que afecte: **Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas y Peso**. La comprobación no ve todo: lee los textos.
 4. Si has tocado código, el programa del dashboard del usuario hay que reiniciarlo (enseña un aviso). Comprueba que lo que se ve es lo nuevo.
 

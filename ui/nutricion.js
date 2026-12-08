@@ -1,5 +1,5 @@
 /* Sección Nutrición (spec 0034) y comida del día en Hoy (spec 0053): cálculos y textos, ya formateados. Fuente única para el dashboard y la app nativa.
-   build_dashboard.py lo incrusta antes de renderNu() y ui/exportar_app.js lo ejecuta con Node.
+   generar_dashboard.py lo incrusta antes de renderNu() y ui/exportar_app.js lo ejecuta con Node.
    Necesita PL, dayPlan(), nutDay(), NUT y ui/formato.js. Sin DOM. */
 // La meta de peso viene del plan (textos.objetivo, spec 0063)
 let META_NUT=PL.textos.objetivo.peso_kg,META_TXT=fR(META_NUT),LIMITE_NUT=Math.ceil(META_NUT);

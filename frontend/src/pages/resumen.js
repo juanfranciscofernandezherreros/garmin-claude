@@ -71,7 +71,7 @@ function dailyChart(){const el=$('#dg');if(!el)return;
  if(!st.dm)return dailyTable(el);
  const S=(PL.stats||[]).slice(-30),m=st.dm===3?'kcal':'pasos';
  bars(el,S.map(r=>[r.fecha,r[m],r.fecha.slice(8)+'/'+r.fecha.slice(5,7),fD(r.fecha+' 00:00')+(m==='pasos'?` · objetivo ${r.objetivo.toLocaleString('es-ES')}`:` · ${r.kcal_activas} activas`)]),{fmt:v=>Math.round(v).toLocaleString('es-ES')+(m==='pasos'?' pasos':' kcal'),colors:S.map(r=>m==='pasos'?(r.pasos>=r.objetivo?'var(--ok)':'var(--neutral)'):'#f97316')})}
-/* ---------- RESUMEN: entrenador personal (datos de coach.py) ---------- */
+/* ---------- RESUMEN: entrenador personal (datos de resumen.py) ---------- */
 function renderRs(){const C=PL.coach;
  if(!C){$('#rs').innerHTML='<div class="card" style="margin-top:16px"><div class="empty">No hay resumen disponible.</div></div>';return}
  const li=(a,emp)=>a.length?`<div class="cl">${a.map(x=>`<div><div class="e">${x[0]}</div><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div>`:`<div class="sm">${emp}</div>`;

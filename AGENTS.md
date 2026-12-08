@@ -72,5 +72,5 @@ Cuándo se exige, según el riesgo: `data-model.md` de esa spec. Una auditoría 
 ## 6. Verificar y contar lo verificado
 
 - Python siempre con `.\.venv\Scripts\python.exe` (Windows 11, PowerShell).
-- Las comprobaciones de `CLAUDE.md` y de la fase de cierre de `tasks.md` (`comprobar.py`, `build_dashboard.py` sin sincronizar, navegador).
+- Las comprobaciones de `CLAUDE.md` y de la fase de cierre de `tasks.md` (`comprobar.py`, `backend/app/cli/generar_dashboard.py` sin sincronizar, navegador).
 - Al terminar, di qué comprobaciones has ejecutado, cuáles no y por qué. Lo no ejecutado queda «pendiente», nunca «superado». Una tarea se marca `[X]` solo después de verificarla.

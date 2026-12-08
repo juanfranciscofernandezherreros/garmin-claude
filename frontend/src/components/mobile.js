@@ -1,5 +1,5 @@
 /* Comportamiento móvil del dashboard (web y APK): tablas desplazables, gráficos al ancho real
-   con exploración táctil y botón "atrás" de Android. build_dashboard.py lo incrusta en dashboard.html. */
+   con exploración táctil y botón "atrás" de Android. generar_dashboard.py lo incrusta en dashboard.html. */
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };

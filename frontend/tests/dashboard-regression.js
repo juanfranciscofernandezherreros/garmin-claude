@@ -2,10 +2,11 @@
 //
 //   node frontend/tests/dashboard-regression.js
 //
-// Arranca servidor_prueba.py (API en 5182, frontend en 5180 y página de siempre en 5181) y un Edge o Chrome sin
+// Arranca servidor_prueba.py (API en 5182, frontend en 5180 y página con datos dentro en 5181) y un Edge o Chrome sin
 // ventana, y le pasa comprobar_navegador.js: diez pestañas en escritorio y 375 px, claro y oscuro, consola, scroll,
 // mismos textos que la página de siempre, notas y comidas, y qué se ve cuando la API no responde.
 // PYTHON: el intérprete con las dependencias; por defecto, el de .venv.
+// GARMIN_PRUEBA_BASE: otro primer puerto (usa base, base+1 y base+2) si el dashboard está abierto.
 'use strict';
 const {spawn, execFile} = require('node:child_process');
 const fs = require('node:fs');
@@ -16,8 +17,9 @@ const readline = require('node:readline');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const PYTHON = process.env.PYTHON || path.join(ROOT, '.venv', 'Scripts', 'python.exe');
-const OPCIONES = {conectado: true, hoy: '2026-12-08T10:00:00', referencia: 'http://127.0.0.1:5181/',
-                  sinApi: 'http://127.0.0.1:5180/sin-api/index.html'};
+const BASE = Number(process.env.GARMIN_PRUEBA_BASE || 5180);
+const OPCIONES = {conectado: true, hoy: '2026-12-08T10:00:00', referencia: `http://127.0.0.1:${BASE + 1}/`,
+                  sinApi: `http://127.0.0.1:${BASE}/sin-api/index.html`};
 
 const libre = (puerto) => new Promise(ok => {
   const s = net.createServer().once('error', () => ok(false)).once('listening', () => s.close(() => ok(true)));
@@ -26,7 +28,7 @@ const libre = (puerto) => new Promise(ok => {
 const espera = (ms) => new Promise(r => setTimeout(r, ms));
 
 async function principal() {
-  for (const p of [5180, 5181, 5182]) {
+  for (const p of [BASE, BASE + 1, BASE + 2]) {
     if (!await libre(p)) throw new Error(`el puerto ${p} está ocupado: cierra el dashboard y repite`);
   }
   const servidor = spawn(PYTHON, [path.join(__dirname, 'servidor_prueba.py')],
@@ -50,7 +52,7 @@ async function principal() {
       catch (e) { if (i > 100) throw new Error('el navegador no ha arrancado'); await espera(100); }
     }
     const salida = await new Promise(ok => execFile(process.execPath,
-      [path.join(ROOT, 'comprobar_navegador.js'), String(puerto), 'http://127.0.0.1:5180/', JSON.stringify(OPCIONES)],
+      [path.join(ROOT, 'comprobar_navegador.js'), String(puerto), `http://127.0.0.1:${BASE}/`, JSON.stringify(OPCIONES)],
       {encoding: 'utf8', timeout: 180000, maxBuffer: 1 << 24}, (e, stdout, stderr) => ok(stdout || stderr)));
     return JSON.parse(salida);
   } finally {

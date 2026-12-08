@@ -33,7 +33,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion_en_segundos)  # sube, program
 | Pieza | Qué hace |
 |---|---|
 | `proteger(doc, fichero)` | Sale sin tocar Garmin salvo que se lance con `--ejecutar`. Va siempre antes de `conectar()`. |
-| `conectar()` | Crea el cliente de Garmin con la sesión de `.garmin_tokens` (la crea `garmin_login.py`). |
+| `conectar()` | Crea el cliente de Garmin con la sesión de `.garmin_tokens` (la crea `backend/app/cli/garmin_login.py`). |
 | `ritmo((m, s), (m, s))` | Ritmo objetivo entre un ritmo lento y uno rápido, por km. |
 | `rango(m, s, d=5)` | Ritmo objetivo centrado en `m:s` /km, ±`d` segundos. |
 | `borrar(api, ids)` | Borra entrenamientos por id; si uno falla, avisa y sigue. |

@@ -1,15 +1,18 @@
-# Backend de garmin-claude (spec 0089)
+# Backend de garmin-claude (specs 0089 y 0091)
 
-API local que lee y escribe los datos del panel, calcula todo lo deportivo y sirve el frontend a través de `/api/v1/`.
+Todo el producto Python: la API local `/api/v1/`, los cálculos, la base y las órdenes (`app/cli/`).
 
 ## Arranque local
+
+Para usar el dashboard, `Abrir dashboard.bat` (`app/cli/servidor_local.py`: API en 5182 y página en 5180). Solo la API:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 5182
 ```
 
 - Solo escucha en `127.0.0.1`. Health y Swagger: `http://127.0.0.1:5182/api/v1/health` y `/api/v1/docs`.
-- Requiere `.env` con la base elegida (`GARMIN_DB_URL` o `SUPABASE_DB_URL`, spec 0088). No se lee ni se muestra su contenido.
+- Requiere `GARMIN_DB_URL` en `.env`, con el PostgreSQL local (spec 0091). No hay base remota ni de reserva, y su contenido no se muestra.
+- Esquema y migraciones: `db/` (ver su README).
 - Dependencias: instalar con `requirements.lock` (versiones y hashes fijados). No hay instalación global.
 
 ## Privacidad

@@ -1,6 +1,6 @@
 /* Cálculos de salud de la sección Hoy (spec 0034): recuperación («¿entreno como está previsto?» y «Cómo estás»)
    pasos y calorías y última sincronización. Fuente única para el dashboard y la app nativa: devuelven datos, no HTML.
-   build_dashboard.py lo incrusta donde estaban (marca de salud) y ui/exportar_app.js lo ejecuta con Node.
+   generar_dashboard.py lo incrusta donde estaban (marca de salud) y ui/exportar_app.js lo ejecuta con Node.
    Necesita PL e iso() globales. No uses el DOM aquí. */
 const HV={BALANCED:'equilibrada',UNBALANCED:'desequilibrada',LOW:'baja',POOR:'muy baja'};
 const avgK=(a,k)=>{const v=a.map(r=>r[k]).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};

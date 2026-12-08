@@ -24,7 +24,7 @@ Se aplica siempre (spec 0078), a **todo** cambio de ficheros del proyecto, sea d
 
   Sin seguimiento de `main`, un `git push` sin argumentos nunca apunta a `main`. La primera subida, con `git push -u origin <rama>`.
 - Un cambio por rama: si aparece otro, va en otra rama (y en otra spec).
-- Los apuntes de peso y los cambios del plan dictados en el chat se guardan en Supabase, no en ficheros: no necesitan rama. Si tocan ficheros, sí.
+- Los apuntes de peso y los cambios del plan dictados en el chat se guardan en la base local, no en ficheros: no necesitan rama. Si tocan ficheros, sí.
 - Con spec, la rama la crea la extensión `git` de Spec Kit al empezar `/speckit-specify` (spec 0080): no se crea otra. Antes, desde `origin/main` y con el nombre exacto:
 
   ```powershell

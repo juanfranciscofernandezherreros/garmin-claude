@@ -54,7 +54,7 @@ description: "Plantilla de tareas de garmin-claude (spec 0076)"
 **Prueba independiente**: [cómo se comprueba sola]
 
 - [ ] T003 [P] [US1] [Cambio en ui/….js]
-- [ ] T004 [US1] [Cambio en build_dashboard.py] (depende de T003)
+- [ ] T004 [US1] [Cambio en backend/app/services/…] (depende de T003)
 - [ ] T005 [US1] [Si cambia una tarjeta: llevarla a android/ y a android/paridad.json]
 
 **Punto de control**: la historia 1 funciona y se puede comprobar sola
@@ -82,7 +82,7 @@ description: "Plantilla de tareas de garmin-claude (spec 0076)"
 **Objetivo**: proceso SDD y coherencia (reglas `sdd.md` y `coherencia.md`)
 
 - [ ] TXXX `comprobar.py coherencia` y las comprobaciones que toque el cambio, en OK
-- [ ] TXXX Regenerar con `build_dashboard.py`, **sin sincronizar Garmin**, con todo en OK
+- [ ] TXXX Regenerar con `backend/app/cli/generar_dashboard.py`, **sin sincronizar Garmin**, con todo en OK
 - [ ] TXXX Revisar en el navegador las pestañas afectadas, en escritorio y a 375 px: consola sin errores y sin scroll horizontal
 - [ ] TXXX `ARQUITECTURA.md` (y el README si cambia el uso) con cada fichero, función, pestaña o tarea nueva
 - [ ] TXXX `CHANGELOG.md`: entrada con la spec, ficheros y verificación

@@ -11,5 +11,5 @@ Scripts que **escriben en Garmin Connect** para gestionar el material (spec 0021
 .\.venv\Scripts\python.exe scripts\material\assign_novablast.py --ejecutar   # escribe en Garmin
 ```
 
-- Usa la sesión de `.garmin_tokens` de la raíz (la crea `garmin_login.py`).
+- Usa la sesión de `.garmin_tokens` de la raíz (la crea `backend/app/cli/garmin_login.py`).
 - Con Claude: no se ejecuta con `--ejecutar` sin la confirmación explícita del usuario (regla `python.md`).

@@ -1228,6 +1228,12 @@ def topologia(raiz=None):
         if m:
             errores.append(f"{f.relative_to(base).as_posix()} nombra «{m.group(0)}»: el frontend solo usa la API")
     errores += _calculos_en_frontend(base, ficheros)
+    # Spec 0091: el Python de producto vive en backend/ y no queda ninguna conexión a una base remota
+    errores += [f"{f.name} está en la raíz: el Python de producto va en backend/" for f in sorted(base.glob("*.py"))
+                if f.name != "comprobar.py"]
+    activos = [*(base / "backend" / "app").rglob("*.py"), *base.glob("*.bat"), base / ".env.example"]
+    errores += [f"{f.relative_to(base).as_posix()} nombra la base remota anterior" for f in activos
+                if f.is_file() and re.search(r"(?i)supabase", f.read_text(encoding="utf-8", errors="replace"))]
     print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend")
     return _informe("topologia", errores)
 

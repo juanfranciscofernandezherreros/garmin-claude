@@ -1,7 +1,7 @@
 ﻿# Compila la app nativa en Kotlin con los datos actuales y, si hay un móvil conectado por USB, la instala (spec 0033).
 # Uso: powershell -NoProfile -ExecutionPolicy Bypass -File android\compilar.ps1 [-SinInstalar]
 # Códigos de salida: 0 bien · 3 faltan herramientas (no se ha compilado) · 1 error al compilar.
-# assets\datos.json lo escribe build_dashboard.py; aquí solo se comprueba.
+# assets\datos.json lo escribe generar_dashboard.py; aquí solo se comprueba.
 param([switch]$SinInstalar)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot

@@ -25,7 +25,7 @@ def proteger(doc, fichero):
 
 
 def conectar():
-    """Cliente de Garmin con la sesión guardada en ROOT/.garmin_tokens (la crea garmin_login.py)."""
+    """Cliente de Garmin con la sesión guardada en ROOT/.garmin_tokens (la crea backend/app/cli/garmin_login.py)."""
     from garminconnect import Garmin
     api = Garmin()
     api.login(str(ROOT / ".garmin_tokens"))

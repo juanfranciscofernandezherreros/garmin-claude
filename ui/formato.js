@@ -1,5 +1,5 @@
 /* Formato y fechas (spec 0034): números, tiempos, ritmos y fechas en español, como se ven en el dashboard.
-   Fuente única para el dashboard y la app nativa: build_dashboard.py lo incrusta al principio del script y
+   Fuente única para el dashboard y la app nativa: generar_dashboard.py lo incrusta al principio del script y
    ui/exportar_app.js lo carga antes que el resto, así los textos exportados salen con el mismo formato. Sin DOM. */
 const RUN=t=>t==='running'||t==='treadmill_running';
 const pad=n=>String(n).padStart(2,'0');

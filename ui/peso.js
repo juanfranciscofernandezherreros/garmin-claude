@@ -1,5 +1,5 @@
 /* Cálculos de la pestaña Peso (spec 0060): mediciones de la báscula (composición corporal).
-   build_dashboard.py lo incrusta antes de renderPs(). Devuelve datos, no HTML. Necesita PL e iso() globales. Sin DOM.
+   generar_dashboard.py lo incrusta antes de renderPs(). Devuelve datos, no HTML. Necesita PL e iso() globales. Sin DOM.
    PL.bascula: [{fecha, peso, puntuacion, grasa, grasa_perder, agua, visceral, osea, musculo, proteina, basal, edad}],
    de la más antigua a la más nueva; un campo sin medir es null. */
 // [clave, nombre, unidad, decimales, mejor]: mejor = 'menos' (bajar es bueno), 'mas' (subir es bueno) o null (neutro)
@@ -15,7 +15,7 @@ const CAMPOS_PESO=[
  ['proteina','Proteína','%',1,'mas'],
  ['basal','Metabolismo basal','kcal',0,null],
  ['edad','Edad corporal','años',0,'menos']];
-const SIN_BASCULA='Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python datos_bd.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.';
+const SIN_BASCULA='Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python backend/app/cli/datos.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.';
 // El primer lunes desde una fecha (ella misma si es lunes)
 function proximoLunes(dia){const d=new Date(dia+'T00:00');d.setDate(d.getDate()+((8-d.getDay())%7));return iso(d)}
 // Próxima revisión: el primer lunes después de la última medición, y nunca antes de hoy

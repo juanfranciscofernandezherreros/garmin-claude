@@ -61,6 +61,18 @@ class TopologiaTest(unittest.TestCase):
         self.assertEqual(self.comprobar(js="const diaLargo=k=>k;\ndiaLargo(hoy)",
                                         ui={"agenda": "function diaLargo(k){}"})[0], 0)
 
+    def test_python_de_producto_en_la_raiz_o_base_remota(self):
+        with tempfile.TemporaryDirectory() as carpeta:
+            raiz = Path(carpeta)
+            (raiz / "backend" / "app").mkdir(parents=True)
+            (raiz / "otro_programa.py").write_text("", encoding="utf-8")
+            (raiz / ".env.example").write_text("SUPABASE_DB_URL=x", encoding="utf-8")
+            salida = io.StringIO()
+            with contextlib.redirect_stdout(salida):
+                self.assertEqual(comprobar.topologia(raiz), 1)
+        self.assertIn("otro_programa.py está en la raíz", salida.getvalue())
+        self.assertIn(".env.example nombra la base remota", salida.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

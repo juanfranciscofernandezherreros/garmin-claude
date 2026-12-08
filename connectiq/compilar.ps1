@@ -2,7 +2,7 @@
 # Uso: powershell -NoProfile -ExecutionPolicy Bypass -File connectiq\compilar.ps1 [-Probar] [-Producto fr255m]
 #   -Probar   abre el simulador de Connect IQ y carga la app en él.
 # Códigos de salida: 0 bien · 3 falta algo (SDK, Java, clave o datos; no se ha compilado) · 1 error al compilar.
-# Los datos (resources\jsonData\*.json) los escribe build_dashboard.py; aquí solo se comprueba que están.
+# Los datos (resources\jsonData\*.json) los escribe generar_dashboard.py; aquí solo se comprueba que están.
 # No pide contraseñas ni datos, no usa la red y no escribe nada en Garmin Connect.
 param([switch]$Probar, [string]$Producto = "fr255")
 $ErrorActionPreference = "Stop"
@@ -39,12 +39,12 @@ if (-not (Test-Path $clave)) {
     Falta "no se encuentra la clave de desarrollador en $clave"
 }
 
-# 3. Datos del reloj: los escribe build_dashboard.py
+# 3. Datos del reloj: los escribe generar_dashboard.py
 $faltan = @("hoy", "reloj", "sem0", "sem1", "sem2", "sem3", "sem4") | Where-Object { -not (Test-Path "resources\jsonData\$_.json") }
-if ($faltan) { Falta "faltan los datos del reloj ($($faltan -join ', ')): genera antes el dashboard con build_dashboard.py" }
+if ($faltan) { Falta "faltan los datos del reloj ($($faltan -join ', ')): genera antes el dashboard con generar_dashboard.py" }
 
 $version = (Get-Content "resources\jsonData\reloj.json" -Raw -Encoding UTF8 | ConvertFrom-Json).v
-if ($version -ne 1) { Falta "los datos del reloj son de otra version ($version; la app espera 1): vuelve a generar con build_dashboard.py" }
+if ($version -ne 1) { Falta "los datos del reloj son de otra version ($version; la app espera 1): vuelve a generar con generar_dashboard.py" }
 
 # 4. Compilar
 try {

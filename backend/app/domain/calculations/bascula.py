@@ -20,7 +20,7 @@ CAMPOS = [
     ("basal", "Metabolismo basal", "kcal", 0, None),
     ("edad", "Edad corporal", "años", 0, "menos"),
 ]
-SIN_BASCULA = ("Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python datos_bd.py "
+SIN_BASCULA = ("Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python backend/app/cli/datos.py "
                "bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.")
 
 

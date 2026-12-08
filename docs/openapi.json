@@ -109,7 +109,7 @@
      "Dashboard"
     ],
     "summary": "Datos del dashboard",
-    "description": "Los mismos datos que la página lleva dentro: actividades, detalle, plan y hora de lectura. Contiene datos de salud.",
+    "description": "Los mismos datos que la página lleva dentro: actividades, detalle, plan, hora de lectura y vistas. Contiene datos de salud. La respuesta lleva en `ETag` una marca al azar de la versión; si se envía en `If-None-Match` y sigue vigente, se contesta 304 sin cuerpo (spec 0090). Con `fresco=1` se vuelve a leer y se envía todo.",
     "operationId": "datos",
     "parameters": [
      {
@@ -117,11 +117,31 @@
      },
      {
       "$ref": "#/components/parameters/Fresco"
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "required": false,
+      "description": "El `ETag` de la última respuesta aplicada.",
+      "schema": {
+       "type": "string"
+      }
      }
     ],
     "responses": {
+     "304": {
+      "description": "Sin cambios desde esa versión: sin cuerpo."
+     },
      "200": {
       "description": "Datos leídos de Supabase.",
+      "headers": {
+       "ETag": {
+        "description": "Marca al azar de la versión de los datos.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
       "content": {
        "application/json": {
         "schema": {

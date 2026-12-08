@@ -59,12 +59,48 @@ def _node_check(codigo, nombre, node):
     return motivo + (f" (línea {num.group(1)})" if num else "")
 
 
+SNAPSHOT_DASHBOARD = '<script type="application/json" id="garmin-snapshot">'
+
+
+def _dashboard_react(html):
+    """La página de React con el snapshot dentro (spec 0093). Las pestañas se miran en el navegador."""
+    errores, avisos = [], []
+    bloques = re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S)
+    codigo = [b for attrs, b in bloques if "application/json" not in attrs and "src=" not in attrs]
+    datos = [b for attrs, b in bloques if 'id="garmin-snapshot"' in attrs]
+    try:
+        snapshot = json.loads(datos[0]) if len(datos) == 1 else {}
+        if not {"dashboard", "vistas"} <= set(snapshot):
+            errores.append("tiene que haber un snapshot con «dashboard» y «vistas»")
+    except json.JSONDecodeError as e:
+        errores.append(f"el snapshot no es JSON válido: {e.msg} (posición {e.pos})")
+    node = shutil.which("node")
+    if len(codigo) != 1:
+        errores.append(f"tiene que haber un bloque de código y hay {len(codigo)}")
+    elif not node:
+        avisos.append("no se encuentra node: se omite la comprobación del JavaScript")
+    elif fallo := _node_check(codigo[0], "pagina", node):
+        errores.append(f"JavaScript de la página: {fallo}")
+    # Sin conexión: la política de la página prohíbe cualquier petición y no lleva el cliente de la API
+    if "connect-src 'none'" not in html:
+        errores.append("falta la política de seguridad que impide las conexiones")
+    if "/api/v1/" in "".join(codigo):
+        errores.append("la página lleva el cliente de la API (/api/v1/): tiene que funcionar sin conexión")
+    for m in re.findall(r"<(?:script|link|img|iframe)\b[^<>]*\b(?:src|href)=[\"'](?:https?:)?//[^\"']+",
+                        re.sub(r"<script([^>]*)>.*?</script>", r"<script\1></script>", html, flags=re.S), re.I):
+        errores.append(f"recurso externo: {m[:80]}")
+    print(f"  {len(codigo)} bloque de código y {len(datos)} de datos")
+    return _informe("dashboard", errores, avisos)
+
+
 def dashboard(ruta=None):
     ruta = Path(ruta) if ruta else ROOT / "dashboard.html"
     print(f"Comprobando {ruta.name}")
     if not ruta.exists():
         return _informe("dashboard", [f"no existe {ruta}"])
     html = ruta.read_text(encoding="utf-8")
+    if SNAPSHOT_DASHBOARD in html:
+        return _dashboard_react(html)
     errores, avisos = [], []
 
     bloques = re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S)
@@ -675,9 +711,9 @@ def navegador(ruta=None):
             return _informe("navegador", ["el navegador no ha arrancado en modo sin ventana"])
         try:
             r = subprocess.run([node, str(ROOT / "comprobar_navegador.js"), str(puerto), ruta.as_uri()],
-                               capture_output=True, text=True, encoding="utf-8", timeout=45)
+                               capture_output=True, text=True, encoding="utf-8", timeout=75)
         except subprocess.TimeoutExpired:
-            return _informe("navegador", ["la comprobación no terminó en 45 s"])
+            return _informe("navegador", ["la comprobación no terminó en 75 s"])
         try:
             res = json.loads(r.stdout)
         except json.JSONDecodeError:

@@ -1,5 +1,5 @@
 // Mete el script clásico, los estilos y (si se da) el snapshot dentro de un único HTML sin referencias externas.
-//   node scripts/pack-offline.mjs --salida RUTA [--snapshot RUTA.json] [--dist dist-offline]
+//   node scripts/pack-offline.mjs --salida RUTA|- [--snapshot RUTA.json|-] [--dist dist-offline]   («-»: entrada o salida)
 // El snapshot es {"dashboard": respuesta de /dashboard, "vistas": respuesta de /vistas}. No registra su contenido.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -7,9 +7,10 @@ import { pathToFileURL } from 'node:url';
 
 export const ID_SNAPSHOT = 'garmin-snapshot';
 
-// Sin conexiones de ninguna clase: el navegador las rechaza aunque alguien las intentara
+// Sin conexiones de ninguna clase: el navegador las rechaza aunque alguien las intentara.
+// «'self'» solo lo usa la APK, para cargar su cordova.js
 const CSP =
-  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'";
+  "default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'";
 
 /** Nada dentro del script puede cerrarlo ni abrir un comentario de HTML. */
 export const escaparScript = (js) => js.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
@@ -29,13 +30,16 @@ export function empaquetar({ html, js, css, snapshot }) {
     ? `<script type="application/json" id="${ID_SNAPSHOT}">${escaparJson(snapshot)}</script>\n`
     : '';
   // Funciones como segundo argumento: un «$&» dentro del código no se interpreta
-  return sinEnlaces
-    .replace(
-      /<head>/,
-      () =>
-        `<head>\n<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<style>${escaparEstilo(css)}</style>`,
-    )
-    .replace(/<\/body>/, () => `${datos}<script>${escaparScript(js)}</script>\n</body>`);
+  return (
+    sinEnlaces
+      .replace(
+        /<head>/,
+        () =>
+          `<head>\n<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<style>${escaparEstilo(css)}</style>`,
+      )
+      // Termina en «</body></html>»: la APK añade ahí su cordova.js
+      .replace(/<\/body>\s*<\/html>\s*$/, () => `${datos}<script>${escaparScript(js)}</script>\n</body></html>`)
+  );
 }
 
 function leerSalida(dist) {
@@ -57,8 +61,9 @@ function principal(args) {
   if (!salida) throw new Error('falta --salida RUTA');
   const dist = opcion('dist') ?? path.join(import.meta.dirname, '..', 'dist-offline');
   const ruta = opcion('snapshot');
-  const snapshot = ruta ? JSON.parse(readFileSync(ruta, 'utf8')) : undefined;
+  const snapshot = ruta ? JSON.parse(readFileSync(ruta === '-' ? 0 : ruta, 'utf8')) : undefined;
   const html = empaquetar({ ...leerSalida(dist), snapshot });
+  if (salida === '-') return void process.stdout.write(html);
   mkdirSync(path.dirname(path.resolve(salida)), { recursive: true });
   writeFileSync(salida, html, 'utf8');
   console.log(`HTML sin conexión: ${(Buffer.byteLength(html) / 1024).toFixed(0)} KiB`);

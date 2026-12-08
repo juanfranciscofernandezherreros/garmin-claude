@@ -5,7 +5,9 @@ import { empaquetar, escaparJson, escaparScript } from '../../../scripts/pack-of
 const html = `<!doctype html><html><head><title>x</title>
 <script type="module" crossorigin src="./assets/a.js"></script>
 <link rel="stylesheet" crossorigin href="./assets/a.css">
-</head><body><div id="raiz"></div></body></html>`;
+</head><body><div id="raiz"></div></body>
+</html>
+`;
 
 describe('empaquetado sin conexión', () => {
   const salida = empaquetar({
@@ -25,6 +27,10 @@ describe('empaquetado sin conexión', () => {
     expect(salida).not.toContain('type="module"');
     expect(salida.indexOf('const a=')).toBeGreaterThan(salida.indexOf('id="raiz"'));
     expect(salida).toContain('const b="$&"');
+  });
+
+  it('termina donde la APK añade su cordova.js', () => {
+    expect(salida.endsWith('</body></html>')).toBe(true);
   });
 
   it('ni el código ni los datos pueden cerrar el script', () => {

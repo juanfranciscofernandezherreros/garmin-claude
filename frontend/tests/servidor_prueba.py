@@ -2,7 +2,7 @@
 
 - 127.0.0.1:5182  la API v1 de verdad, con repositorios en memoria.
 - 127.0.0.1:5180  el frontend conectado; en /sin-api/ la misma página apuntando a una API que no existe.
-- 127.0.0.1:5181  la página con los datos dentro (generar_dashboard.pagina), con los mismos datos: la referencia.
+- 127.0.0.1:5181  la página con los datos dentro (la web anterior, ensamblar.pagina), con los mismos datos: la referencia.
 
 Lo lanza dashboard-regression.js. Escribe una línea JSON cuando está listo y se cierra al cerrarse su entrada.
 """
@@ -71,6 +71,11 @@ def con_apuntes(html, notas, comidas):
     return antes + guion + cierre + despues
 
 
+def pagina_clasica(datos):
+    """La página anterior con los datos dentro; el generador monta ya la de React (spec 0093)."""
+    return ensamblar.pagina({**datos, "V": generar_dashboard.vistas_pagina(datos)})
+
+
 class Callado(serve.NoCache):
     def log_message(self, *_):
         pass
@@ -91,7 +96,7 @@ def main():
     notas, comidas = apuntes()
     (carpeta / "referencia").mkdir()
     (carpeta / "referencia" / "index.html").write_text(
-        con_apuntes(generar_dashboard.pagina({"D": filas, "X": detalle, "PL": pl, "leido": "08/12/2026 10:00"}),
+        con_apuntes(pagina_clasica({"D": filas, "X": detalle, "PL": pl, "leido": "08/12/2026 10:00"}),
                     notas, comidas), encoding="utf-8")
     ensamblar.construir_dist(carpeta / "dist", origen_api=f"http://127.0.0.1:{API}")
     settings.ORIGENES_PERMITIDOS = frozenset({f"http://127.0.0.1:{WEB}"})  # solo en esta prueba

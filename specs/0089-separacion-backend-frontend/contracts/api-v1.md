@@ -9,6 +9,43 @@ El OpenAPI ejecutable se generara desde los esquemas del backend y se comprobara
 - Ninguna respuesta contiene cadena de conexion, token, contrasena ni texto sensible en logs.
 - Se mantienen proteccion local y autorizacion por contexto de usuario.
 
+## Esquemas normativos
+
+`GET /api/v1/health` devuelve exactamente:
+
+```json
+{"status":"ok","api_version":"v1"}
+```
+
+`GET /api/v1/dashboard` devuelve exactamente estas claves de primer nivel:
+
+```json
+{
+  "version": "string",
+  "generated_at": "datetime ISO-8601",
+  "data": "objeto D equivalente a api/datos",
+  "details": "objeto X equivalente a api/datos",
+  "plan": "objeto PL equivalente a api/datos",
+  "sync": "estado y recuentos agregados",
+  "capabilities": "capacidades del cliente"
+}
+```
+
+Las respuestas de notas y comidas tienen la forma `{ "items": [...] }`. Cada elemento conserva los campos actuales: nota (`id`, `fecha`, `texto`) y comida (`id`, `fecha`, `momento`, `texto`). Las mutaciones devuelven el recurso afectado.
+
+Todos los errores tienen exactamente esta forma:
+
+```json
+{
+  "code": "string",
+  "message": "mensaje seguro en espanol",
+  "request_id": "string o null",
+  "field_errors": "objeto o null"
+}
+```
+
+El plan usa `expected_version` en las modificaciones y devuelve `409` si la version recibida no coincide. La sincronizacion no acepta tokens, comandos, fechas arbitrarias ni la opcion de borrado masivo.
+
 ## Recursos
 
 | Metodo | Ruta | Uso | Sustituye |

@@ -8,6 +8,7 @@ export default tseslint.config(
     ignores: [
       'dist',
       'dist-react',
+      'dist-offline',
       'node_modules',
       'src/api/generated',
       'src/components/*.js',

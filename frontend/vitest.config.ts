@@ -2,7 +2,7 @@ import { defineConfig, mergeConfig } from 'vitest/config';
 import vite from './vite.config';
 
 export default mergeConfig(
-  vite,
+  vite({ mode: 'test', command: 'serve' }),
   defineConfig({
     test: {
       environment: 'jsdom',

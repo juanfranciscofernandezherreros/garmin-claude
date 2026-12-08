@@ -12,6 +12,7 @@ dashboard.html
 # Página del frontend conectado (spec 0089): se genera al abrirlo
 frontend/dist/
 frontend/dist-react/
+frontend/dist-offline/
 frontend/node_modules/
 frontend/.vite/
 frontend/coverage/

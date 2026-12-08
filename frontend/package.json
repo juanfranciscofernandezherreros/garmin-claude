@@ -51,11 +51,13 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint .",
-    "format:check": "prettier --check src tests *.ts *.js",
-    "format": "prettier --write src tests *.ts *.js",
+    "format:check": "prettier --check src tests scripts *.ts *.js",
+    "format": "prettier --write src tests scripts *.ts *.js",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "api:types": "openapi-typescript ../docs/openapi-v1.json -o src/api/generated/schema.d.ts --default-non-nullable=false",
-    "api:check": "openapi-typescript ../docs/openapi-v1.json -o src/api/generated/schema.d.ts --default-non-nullable=false --check"
+    "api:check": "openapi-typescript ../docs/openapi-v1.json -o src/api/generated/schema.d.ts --default-non-nullable=false --check",
+    "build:offline": "tsc -b && vite build --mode offline",
+    "pack:offline": "node scripts/pack-offline.mjs"
   }
 }

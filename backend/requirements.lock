@@ -556,10 +556,12 @@ tzdata==2026.6 \
     # via
     #   garminconnect
     #   python-dateutil
-ua-generator==2.1.10 \
-    --hash=sha256:1f6144b7dbe676e94768c29ef0adddef877f10603b8ddbdb83dd1c1f3e2365a7 \
-    --hash=sha256:7b89fa92ad10cff441d8be6af9eb29af1c4620242dd3be6ea294325fab36e4f3
-    # via garminconnect
+ua-generator==2.1.9 \
+    --hash=sha256:b374201f7ee01ca694b1fa333f5c684c863cc377db223cbf87f96ef9a2058bfe \
+    --hash=sha256:c16108880cfe0f9fa6addc36b017b23e1262c04bc01ca01f6e991cfb606beb8e
+    # via
+    #   -c constraints.txt
+    #   garminconnect
 urllib3==2.8.0 \
     --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3 \
     --hash=sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63

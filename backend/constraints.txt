@@ -1,3 +1,4 @@
 # Versiones ya verificadas en el proyecto (ci/requirements.txt y .venv); no se duplican con otras.
 pydantic==2.14.3
 pg8000==1.31.6
+ua-generator==2.1.9

@@ -19,16 +19,13 @@ from app.domain.calculations.forma import (  # noqa: E402
     pulso_reposo, prediccion_media, sueno_recientes, tendencia_vo2, vfc_reciente,
 )
 from app.domain.calculations.util import media  # noqa: E402
+from app.domain.calculations.entrenamiento import (  # noqa: E402
+    STRENGTH_TYPES, dentro_de, es_carrera, km_desde, km_entre, serie_volumen, zonas_en_ventana,
+)
 from app.domain.calculations.peso import cambio_de_peso, limite_de_peso  # noqa: E402
 
-RUN_TYPES = ("running", "track_running", "trail_running", "treadmill_running", "street_running")
-STRENGTH_TYPES = ("strength_training", "hiit", "pilates", "yoga", "indoor_cardio")
 # El objetivo de la media y la meta de peso vienen del plan (textos.objetivo, spec 0063)
 DIAS_SEMANA = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
-
-
-def _is_run(t):
-    return t in RUN_TYPES or "running" in t
 
 
 def _fmt_t(s):
@@ -58,11 +55,10 @@ def _km(x):
 
 def coach(rows, det, plan, today=None, lthr=None):
     today = today or date.today()
-    runs = [r for r in rows if _is_run(r["type"]) and (r.get("distance") or 0) > 500]
+    runs = [r for r in rows if es_carrera(r["type"]) and (r.get("distance") or 0) > 500]
 
     def within(lst, days):
-        a = today - timedelta(days=days - 1)
-        return [r for r in lst if a <= _d(r["startTimeLocal"]) <= today]
+        return dentro_de(lst, today, days)
 
     good, watch, info = [], [], []
     objetivo = plan["textos"]["objetivo"]
@@ -82,10 +78,10 @@ def coach(rows, det, plan, today=None, lthr=None):
 
     # ---------------- volumen y constancia ----------------
     wk_start = today - timedelta(days=today.weekday())
-    km_week = sum(r["distance"] for r in runs if _d(r["startTimeLocal"]) >= wk_start) / 1000
-    km28 = sum(r["distance"] for r in within(runs, 28)) / 1000
+    km_week = km_desde(runs, wk_start)
+    km28 = km_desde(within(runs, 28), today - timedelta(days=27))
     avg4 = km28 / 4
-    km_prev = sum(r["distance"] for r in runs if today - timedelta(days=83) <= _d(r["startTimeLocal"]) < today - timedelta(days=27)) / 1000 / 8
+    km_prev = km_entre(runs, today - timedelta(days=83), today - timedelta(days=27)) / 8
     n14 = len(within(runs, 14))
     strength14 = len([r for r in within(rows, 14) if r["type"] in STRENGTH_TYPES])
     last_run = runs[0] if runs else None
@@ -130,12 +126,7 @@ def coach(rows, det, plan, today=None, lthr=None):
             good.append(["🛣️", "Tiradas largas", f"Has hecho {_km(long21)} km seguidos; la próxima larga del plan es de {L} km."])
 
     # ---------------- intensidad (zonas de FC) ----------------
-    zs, ztot = [0] * 5, 0
-    for r in within(runs, 28):
-        for z in (det.get(r["activityId"]) or {}).get("zones") or []:
-            if 1 <= z[0] <= 5:
-                zs[z[0] - 1] += z[1]
-                ztot += z[1]
+    zs, ztot = zonas_en_ventana(within(runs, 28), det)
     easy = (zs[0] + zs[1]) / ztot if ztot else None
     if ztot > 3 * 3600 and easy is not None:
         hard = (zs[3] + zs[4]) / ztot
@@ -320,11 +311,7 @@ def coach(rows, det, plan, today=None, lthr=None):
 
     # Volumen semanal: 8 semanas reales + 4 del plan [lunes, km reales, km plan]
     pw = {w["lunes"]: w["km"] for w in weeks}
-    vol = []
-    for i in range(-7, 5):
-        m = wk_start + timedelta(days=7 * i)
-        real = sum(r["distance"] for r in runs if m <= _d(r["startTimeLocal"]) < m + timedelta(days=7)) / 1000 if i <= 0 else None
-        vol.append([m.isoformat(), None if real is None else round(real, 1), pw.get(m.isoformat())])
+    vol = serie_volumen(runs, wk_start, pw)
 
     return {
         "vol": vol,

@@ -219,8 +219,7 @@ private fun CalendarioMes(d: Datos, p: PlanPestana, abrir: (String) -> Unit, abr
                         Text("${dia.dayOfMonth}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         if (plan != null && plan.tipo != "rest") {
                             // En el móvil el dashboard oculta el texto de la sesión y deja icono y km
-                            Text((if (club) "CLUB
-" else "") + plan.icono + if (plan.km > 0) " ${num(plan.km)} km" else "", fontSize = 10.sp,
+                            Text((if (club) "CLUB\n" else "") + plan.icono + if (plan.km > 0) " ${num(plan.km)} km" else "", fontSize = 10.sp,
                                 fontWeight = if (club) FontWeight.ExtraBold else FontWeight.SemiBold, color = if (club) Color.White else Color.Unspecified,
                                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(if (club) LILA_CLUB_OSCURO else plan.colorUi.copy(alpha = 0.12f)).padding(2.dp))
                         }

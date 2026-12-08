@@ -59,6 +59,10 @@ paths:
   - "backend/tests/unit/test_calc_peso.py"
   - "backend/app/domain/calculations/plan_diario.py"
   - "backend/tests/unit/test_plan_diario.py"
+  - "backend/app/domain/calculations/nutricion.py"
+  - "backend/app/domain/calculations/formato_es.py"
+  - "backend/app/domain/calculations/textos_nutricion.py"
+  - "backend/tests/unit/test_nutricion.py"
 ---
 
 <!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->

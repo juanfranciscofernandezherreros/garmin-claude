@@ -45,6 +45,13 @@ def variantes():
     con("pred_sin_media", {"pred": [{"fecha": "2026-12-01", "t5k": 1300, "t10k": 2750, "media": None, "maraton": 13000}]})
     con("pred_mejora", {"pred": [{"fecha": "2026-08-01", "t5k": 1400, "t10k": 2950, "media": 6600, "maraton": 14000},
                                  {"fecha": "2026-12-01", "t5k": 1320, "t10k": 2800, "media": 6200, "maraton": 13200}]})
+    con("peso_vacio", {"weight": {"series": []}})
+    con("peso_bajo_meta", {"weight": {"series": [{"fecha": "2026-12-01", "kg": 69.8}]}})
+    con("peso_sin_cambio", {"weight": {"series": [{"fecha": "2026-11-25", "kg": 70.6}, {"fecha": "2026-12-07", "kg": 70.7}]}})
+    con("peso_baja", {"weight": {"series": [{"fecha": "2026-11-20", "kg": 72.4}, {"fecha": "2026-11-30", "kg": 71.6},
+                                            {"fecha": "2026-12-07", "kg": 71.0}]}})
+    con("peso_sube", {"weight": {"series": [{"fecha": "2026-11-20", "kg": 70.0}, {"fecha": "2026-12-07", "kg": 70.9}]}})
+    con("peso_hace_meses", {"weight": {"series": [{"fecha": "2026-05-01", "kg": 76.2}, {"fecha": "2026-12-07", "kg": 70.4}]}})
     con("pred_tres", {"pred": [{"fecha": "2026-08-01", "t5k": 1400, "t10k": 2950, "media": 6600, "maraton": 14000},
                                {"fecha": "2026-10-20", "t5k": 1350, "t10k": 2850, "media": 6400, "maraton": 13600},
                                {"fecha": "2026-12-01", "t5k": 1320, "t10k": 2800, "media": 6200, "maraton": 13200}]})

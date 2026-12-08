@@ -153,6 +153,923 @@
    ]
   ]
  },
+ "peso_baja": {
+  "actions": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
+   ]
+  ],
+  "date": "2026-12-08",
+  "days_since_run": 3,
+  "good": [
+   [
+    "🛣️",
+    "Tiradas largas",
+    "Has hecho 9,0 km seguidos; la próxima larga del plan es de 12 km."
+   ],
+   [
+    "😴",
+    "Sueño suficiente",
+    "7,7 h de media en 2 semanas (puntuación 77/100)."
+   ],
+   [
+    "💓",
+    "VFC equilibrada",
+    "Media semanal 58 ms, dentro de tu rango (50–70 ms). Asimilas bien la carga."
+   ],
+   [
+    "🫀",
+    "Pulso en reposo estable",
+    "49 ppm de media esta semana (49 el mes anterior)."
+   ],
+   [
+    "🎯",
+    "Predicción de media maratón",
+    "Garmin te da 1:43:20 en la media (4:54 /km). Garmin suele ser optimista: el objetivo del plan es 1:59."
+   ]
+  ],
+  "info": [
+   [
+    "⚖️",
+    "Peso",
+    "71,0 kg. Objetivo < 70 kg: faltan 1,0 kg (hasta 70,0). Déficit moderado los días suaves y comer bien los días de series y tirada larga."
+   ]
+  ],
+  "kpi": [
+   [
+    "0,0 km",
+    "Esta semana"
+   ],
+   [
+    "6,5 km",
+    "Media semanal (4 sem.)"
+   ],
+   [
+    "4",
+    "Salidas a correr (14 días)"
+   ],
+   [
+    "9,0 km",
+    "Más larga (21 días)"
+   ],
+   [
+    "20%",
+    "Tiempo suave Z1–Z2 (28 días)"
+   ],
+   [
+    "1:43:20",
+    "Predicción media"
+   ]
+  ],
+  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg_partes": [
+   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
+   "Próximo objetivo: Carrera ficticia 10K en 26395 días."
+  ],
+  "verdict": [
+   "#d97706",
+   "Bien, con cosas que ajustar"
+  ],
+  "vol": [
+   [
+    "2026-10-19",
+    0.0,
+    null
+   ],
+   [
+    "2026-10-26",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-02",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-09",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-16",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-23",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-30",
+    25.9,
+    null
+   ],
+   [
+    "2026-12-07",
+    0.0,
+    null
+   ],
+   [
+    "2026-12-14",
+    null,
+    null
+   ],
+   [
+    "2026-12-21",
+    null,
+    null
+   ],
+   [
+    "2026-12-28",
+    null,
+    null
+   ],
+   [
+    "2027-01-04",
+    null,
+    null
+   ]
+  ],
+  "watch": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
+   ],
+   [
+    "🏋️",
+    "Sin fuerza en 2 semanas",
+    "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
+   ]
+  ]
+ },
+ "peso_bajo_meta": {
+  "actions": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
+   ]
+  ],
+  "date": "2026-12-08",
+  "days_since_run": 3,
+  "good": [
+   [
+    "🛣️",
+    "Tiradas largas",
+    "Has hecho 9,0 km seguidos; la próxima larga del plan es de 12 km."
+   ],
+   [
+    "😴",
+    "Sueño suficiente",
+    "7,7 h de media en 2 semanas (puntuación 77/100)."
+   ],
+   [
+    "💓",
+    "VFC equilibrada",
+    "Media semanal 58 ms, dentro de tu rango (50–70 ms). Asimilas bien la carga."
+   ],
+   [
+    "🫀",
+    "Pulso en reposo estable",
+    "49 ppm de media esta semana (49 el mes anterior)."
+   ],
+   [
+    "🎯",
+    "Predicción de media maratón",
+    "Garmin te da 1:43:20 en la media (4:54 /km). Garmin suele ser optimista: el objetivo del plan es 1:59."
+   ],
+   [
+    "⚖️",
+    "Peso objetivo alcanzado",
+    "69,8 kg. Ahora toca mantener."
+   ]
+  ],
+  "info": [],
+  "kpi": [
+   [
+    "0,0 km",
+    "Esta semana"
+   ],
+   [
+    "6,5 km",
+    "Media semanal (4 sem.)"
+   ],
+   [
+    "4",
+    "Salidas a correr (14 días)"
+   ],
+   [
+    "9,0 km",
+    "Más larga (21 días)"
+   ],
+   [
+    "20%",
+    "Tiempo suave Z1–Z2 (28 días)"
+   ],
+   [
+    "1:43:20",
+    "Predicción media"
+   ]
+  ],
+  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg_partes": [
+   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
+   "Próximo objetivo: Carrera ficticia 10K en 26395 días."
+  ],
+  "verdict": [
+   "#d97706",
+   "Bien, con cosas que ajustar"
+  ],
+  "vol": [
+   [
+    "2026-10-19",
+    0.0,
+    null
+   ],
+   [
+    "2026-10-26",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-02",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-09",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-16",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-23",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-30",
+    25.9,
+    null
+   ],
+   [
+    "2026-12-07",
+    0.0,
+    null
+   ],
+   [
+    "2026-12-14",
+    null,
+    null
+   ],
+   [
+    "2026-12-21",
+    null,
+    null
+   ],
+   [
+    "2026-12-28",
+    null,
+    null
+   ],
+   [
+    "2027-01-04",
+    null,
+    null
+   ]
+  ],
+  "watch": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
+   ],
+   [
+    "🏋️",
+    "Sin fuerza en 2 semanas",
+    "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
+   ]
+  ]
+ },
+ "peso_hace_meses": {
+  "actions": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
+   ]
+  ],
+  "date": "2026-12-08",
+  "days_since_run": 3,
+  "good": [
+   [
+    "🛣️",
+    "Tiradas largas",
+    "Has hecho 9,0 km seguidos; la próxima larga del plan es de 12 km."
+   ],
+   [
+    "😴",
+    "Sueño suficiente",
+    "7,7 h de media en 2 semanas (puntuación 77/100)."
+   ],
+   [
+    "💓",
+    "VFC equilibrada",
+    "Media semanal 58 ms, dentro de tu rango (50–70 ms). Asimilas bien la carga."
+   ],
+   [
+    "🫀",
+    "Pulso en reposo estable",
+    "49 ppm de media esta semana (49 el mes anterior)."
+   ],
+   [
+    "🎯",
+    "Predicción de media maratón",
+    "Garmin te da 1:43:20 en la media (4:54 /km). Garmin suele ser optimista: el objetivo del plan es 1:59."
+   ]
+  ],
+  "info": [
+   [
+    "⚖️",
+    "Peso",
+    "70,4 kg (−5,8 kg desde el 01/05). Objetivo < 70 kg: faltan 0,4 kg (hasta 70,0). Déficit moderado los días suaves y comer bien los días de series y tirada larga."
+   ]
+  ],
+  "kpi": [
+   [
+    "0,0 km",
+    "Esta semana"
+   ],
+   [
+    "6,5 km",
+    "Media semanal (4 sem.)"
+   ],
+   [
+    "4",
+    "Salidas a correr (14 días)"
+   ],
+   [
+    "9,0 km",
+    "Más larga (21 días)"
+   ],
+   [
+    "20%",
+    "Tiempo suave Z1–Z2 (28 días)"
+   ],
+   [
+    "1:43:20",
+    "Predicción media"
+   ]
+  ],
+  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg_partes": [
+   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
+   "Próximo objetivo: Carrera ficticia 10K en 26395 días."
+  ],
+  "verdict": [
+   "#d97706",
+   "Bien, con cosas que ajustar"
+  ],
+  "vol": [
+   [
+    "2026-10-19",
+    0.0,
+    null
+   ],
+   [
+    "2026-10-26",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-02",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-09",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-16",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-23",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-30",
+    25.9,
+    null
+   ],
+   [
+    "2026-12-07",
+    0.0,
+    null
+   ],
+   [
+    "2026-12-14",
+    null,
+    null
+   ],
+   [
+    "2026-12-21",
+    null,
+    null
+   ],
+   [
+    "2026-12-28",
+    null,
+    null
+   ],
+   [
+    "2027-01-04",
+    null,
+    null
+   ]
+  ],
+  "watch": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
+   ],
+   [
+    "🏋️",
+    "Sin fuerza en 2 semanas",
+    "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
+   ]
+  ]
+ },
+ "peso_sin_cambio": {
+  "actions": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
+   ]
+  ],
+  "date": "2026-12-08",
+  "days_since_run": 3,
+  "good": [
+   [
+    "🛣️",
+    "Tiradas largas",
+    "Has hecho 9,0 km seguidos; la próxima larga del plan es de 12 km."
+   ],
+   [
+    "😴",
+    "Sueño suficiente",
+    "7,7 h de media en 2 semanas (puntuación 77/100)."
+   ],
+   [
+    "💓",
+    "VFC equilibrada",
+    "Media semanal 58 ms, dentro de tu rango (50–70 ms). Asimilas bien la carga."
+   ],
+   [
+    "🫀",
+    "Pulso en reposo estable",
+    "49 ppm de media esta semana (49 el mes anterior)."
+   ],
+   [
+    "🎯",
+    "Predicción de media maratón",
+    "Garmin te da 1:43:20 en la media (4:54 /km). Garmin suele ser optimista: el objetivo del plan es 1:59."
+   ]
+  ],
+  "info": [
+   [
+    "⚖️",
+    "Peso",
+    "70,7 kg. Objetivo < 70 kg: faltan 0,7 kg (hasta 70,0). Déficit moderado los días suaves y comer bien los días de series y tirada larga."
+   ]
+  ],
+  "kpi": [
+   [
+    "0,0 km",
+    "Esta semana"
+   ],
+   [
+    "6,5 km",
+    "Media semanal (4 sem.)"
+   ],
+   [
+    "4",
+    "Salidas a correr (14 días)"
+   ],
+   [
+    "9,0 km",
+    "Más larga (21 días)"
+   ],
+   [
+    "20%",
+    "Tiempo suave Z1–Z2 (28 días)"
+   ],
+   [
+    "1:43:20",
+    "Predicción media"
+   ]
+  ],
+  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg_partes": [
+   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
+   "Próximo objetivo: Carrera ficticia 10K en 26395 días."
+  ],
+  "verdict": [
+   "#d97706",
+   "Bien, con cosas que ajustar"
+  ],
+  "vol": [
+   [
+    "2026-10-19",
+    0.0,
+    null
+   ],
+   [
+    "2026-10-26",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-02",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-09",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-16",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-23",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-30",
+    25.9,
+    null
+   ],
+   [
+    "2026-12-07",
+    0.0,
+    null
+   ],
+   [
+    "2026-12-14",
+    null,
+    null
+   ],
+   [
+    "2026-12-21",
+    null,
+    null
+   ],
+   [
+    "2026-12-28",
+    null,
+    null
+   ],
+   [
+    "2027-01-04",
+    null,
+    null
+   ]
+  ],
+  "watch": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
+   ],
+   [
+    "🏋️",
+    "Sin fuerza en 2 semanas",
+    "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
+   ]
+  ]
+ },
+ "peso_sube": {
+  "actions": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
+   ]
+  ],
+  "date": "2026-12-08",
+  "days_since_run": 3,
+  "good": [
+   [
+    "🛣️",
+    "Tiradas largas",
+    "Has hecho 9,0 km seguidos; la próxima larga del plan es de 12 km."
+   ],
+   [
+    "😴",
+    "Sueño suficiente",
+    "7,7 h de media en 2 semanas (puntuación 77/100)."
+   ],
+   [
+    "💓",
+    "VFC equilibrada",
+    "Media semanal 58 ms, dentro de tu rango (50–70 ms). Asimilas bien la carga."
+   ],
+   [
+    "🫀",
+    "Pulso en reposo estable",
+    "49 ppm de media esta semana (49 el mes anterior)."
+   ],
+   [
+    "🎯",
+    "Predicción de media maratón",
+    "Garmin te da 1:43:20 en la media (4:54 /km). Garmin suele ser optimista: el objetivo del plan es 1:59."
+   ]
+  ],
+  "info": [
+   [
+    "⚖️",
+    "Peso",
+    "70,9 kg. Objetivo < 70 kg: faltan 0,9 kg (hasta 70,0). Déficit moderado los días suaves y comer bien los días de series y tirada larga."
+   ]
+  ],
+  "kpi": [
+   [
+    "0,0 km",
+    "Esta semana"
+   ],
+   [
+    "6,5 km",
+    "Media semanal (4 sem.)"
+   ],
+   [
+    "4",
+    "Salidas a correr (14 días)"
+   ],
+   [
+    "9,0 km",
+    "Más larga (21 días)"
+   ],
+   [
+    "20%",
+    "Tiempo suave Z1–Z2 (28 días)"
+   ],
+   [
+    "1:43:20",
+    "Predicción media"
+   ]
+  ],
+  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg_partes": [
+   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
+   "Próximo objetivo: Carrera ficticia 10K en 26395 días."
+  ],
+  "verdict": [
+   "#d97706",
+   "Bien, con cosas que ajustar"
+  ],
+  "vol": [
+   [
+    "2026-10-19",
+    0.0,
+    null
+   ],
+   [
+    "2026-10-26",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-02",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-09",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-16",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-23",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-30",
+    25.9,
+    null
+   ],
+   [
+    "2026-12-07",
+    0.0,
+    null
+   ],
+   [
+    "2026-12-14",
+    null,
+    null
+   ],
+   [
+    "2026-12-21",
+    null,
+    null
+   ],
+   [
+    "2026-12-28",
+    null,
+    null
+   ],
+   [
+    "2027-01-04",
+    null,
+    null
+   ]
+  ],
+  "watch": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
+   ],
+   [
+    "🏋️",
+    "Sin fuerza en 2 semanas",
+    "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
+   ]
+  ]
+ },
+ "peso_vacio": {
+  "actions": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
+   ]
+  ],
+  "date": "2026-12-08",
+  "days_since_run": 3,
+  "good": [
+   [
+    "🛣️",
+    "Tiradas largas",
+    "Has hecho 9,0 km seguidos; la próxima larga del plan es de 12 km."
+   ],
+   [
+    "😴",
+    "Sueño suficiente",
+    "7,7 h de media en 2 semanas (puntuación 77/100)."
+   ],
+   [
+    "💓",
+    "VFC equilibrada",
+    "Media semanal 58 ms, dentro de tu rango (50–70 ms). Asimilas bien la carga."
+   ],
+   [
+    "🫀",
+    "Pulso en reposo estable",
+    "49 ppm de media esta semana (49 el mes anterior)."
+   ],
+   [
+    "🎯",
+    "Predicción de media maratón",
+    "Garmin te da 1:43:20 en la media (4:54 /km). Garmin suele ser optimista: el objetivo del plan es 1:59."
+   ]
+  ],
+  "info": [],
+  "kpi": [
+   [
+    "0,0 km",
+    "Esta semana"
+   ],
+   [
+    "6,5 km",
+    "Media semanal (4 sem.)"
+   ],
+   [
+    "4",
+    "Salidas a correr (14 días)"
+   ],
+   [
+    "9,0 km",
+    "Más larga (21 días)"
+   ],
+   [
+    "20%",
+    "Tiempo suave Z1–Z2 (28 días)"
+   ],
+   [
+    "1:43:20",
+    "Predicción media"
+   ]
+  ],
+  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg_partes": [
+   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
+   "Próximo objetivo: Carrera ficticia 10K en 26395 días."
+  ],
+  "verdict": [
+   "#d97706",
+   "Bien, con cosas que ajustar"
+  ],
+  "vol": [
+   [
+    "2026-10-19",
+    0.0,
+    null
+   ],
+   [
+    "2026-10-26",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-02",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-09",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-16",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-23",
+    0.0,
+    null
+   ],
+   [
+    "2026-11-30",
+    25.9,
+    null
+   ],
+   [
+    "2026-12-07",
+    0.0,
+    null
+   ],
+   [
+    "2026-12-14",
+    null,
+    null
+   ],
+   [
+    "2026-12-21",
+    null,
+    null
+   ],
+   [
+    "2026-12-28",
+    null,
+    null
+   ],
+   [
+    "2027-01-04",
+    null,
+    null
+   ]
+  ],
+  "watch": [
+   [
+    "📉",
+    "Volumen por debajo del plan",
+    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
+   ],
+   [
+    "🏋️",
+    "Sin fuerza en 2 semanas",
+    "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
+   ]
+  ]
+ },
  "pred_mejora": {
   "actions": [
    [

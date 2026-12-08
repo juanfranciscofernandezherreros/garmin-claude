@@ -55,6 +55,8 @@ paths:
   - "backend/tests/golden/capturar_coach.py"
   - "backend/tests/unit/test_calc_forma.py"
   - "backend/tests/unit/test_coach_equivalencia.py"
+  - "backend/app/domain/calculations/peso.py"
+  - "backend/tests/unit/test_calc_peso.py"
 ---
 
 <!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->

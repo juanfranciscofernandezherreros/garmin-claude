@@ -80,6 +80,8 @@ paths:
   - "backend/app/domain/calculations/articulos.py"
   - "backend/app/domain/calculations/resumen.py"
   - "backend/tests/unit/test_articulos_resumen.py"
+  - "backend/app/domain/calculations/forma_datos.py"
+  - "backend/tests/unit/test_forma_datos.py"
 ---
 
 <!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->

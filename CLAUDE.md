@@ -9,8 +9,9 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en Supabase y g
   la sincronización en `backend/app/services/` y esos scripts delegan; esquema `garmin`, `pg8000`, upsert, RLS).
   La base la elige `.env` (spec 0088): `GARMIN_DB_URL` (PostgreSQL 19 local o Supabase) o, si no está,
   `SUPABASE_DB_URL`. Sin TLS solo en loopback.
-- `build_dashboard.py` + `datos_dashboard.py` + `coach.py`: un solo HTML sin recursos externos;
-  lógica común en `ui/*.js` sin DOM.
+- `build_dashboard.py` + `datos_dashboard.py` + `coach.py`: un solo HTML sin recursos externos.
+- Spec 0089: cálculos y API en `backend/`, página en `frontend/` (solo pinta); `ui/*.js` queda para
+  la app nativa y las comprobaciones. `comprobar.py topologia` y `contrato` lo vigilan.
 - `notas_local.py`: programa local en 127.0.0.1:5182 (dashboard al día, notas, comidas, sincronizar).
 - `apk/` (Cordova), `android/` (Kotlin + Compose, paridad en `android/paridad.json`),
   `connectiq/` (Monkey C, Forerunner 255).

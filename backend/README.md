@@ -25,4 +25,5 @@ API local que lee y escribe los datos del panel, calcula todo lo deportivo y sir
 ## Pruebas
 
 - `tests/fixtures/`: datos sintéticos (ver su README).
-- `tests/unit`, `tests/integration`, `tests/contract`, `tests/performance`: se añaden en sus tareas.
+- `tests/unit`, `tests/integration`, `tests/contract` y `tests/performance`, con `tests/golden/` (equivalencia con `ui/*.js`).
+- Ejecutar desde `backend/`, con la raíz y `backend/` en `PYTHONPATH`: `python -m unittest discover -s tests -t .`

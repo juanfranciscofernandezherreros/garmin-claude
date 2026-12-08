@@ -180,10 +180,11 @@ def tipo_veredicto(v):
 def auditoria(lista, reg):
     leer = _leer
     # el código del dashboard está en build_dashboard.py y, desde la spec 0034, en los ficheros comunes de ui/
-    bd = leer("build_dashboard.py") + "\n" + leer("datos_dashboard.py") + "\n" + "\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "ui").glob("*.js")))
+    bd = leer("build_dashboard.py") + "\n" + leer("datos_dashboard.py") + "\n" + "\n".join(
+        p.read_text(encoding="utf-8") for p in [*sorted((ROOT / "ui").glob("*.js")), *sorted((ROOT / "frontend" / "src").rglob("*.*"))])
     co, cp, nav = leer("coach.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
     plan, arq, chg = leer("plan_bd.py") + leer("backend/app/domain/plan_formato.py"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
-    mob, pymd, sdd = leer("ui/mobile.js"), leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")
+    mob, pymd, sdd = leer("frontend/src/components/mobile.js"), leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")
     citadas = {n for t in _git("log", "--format=%s").splitlines() for n in specs_citadas(t)}
     prueba = {  # una prueba concreta en el código de lo que entregó cada spec; para las nuevas basta su registro de criterios
      "0001": ("al menos 7 reglas en .claude/rules", lambda: len(list((ROOT / ".claude/rules").glob("*.md"))) >= 7),
@@ -261,7 +262,7 @@ def construir(ref=None):
     falta = [f for f in proyecto if f not in que]
     if falta:
         raise FaltaDato("falta la descripción de " + ", ".join(falta) + " en docs/fuente/ficheros.json")
-    orden = ["Descarga", "Base de datos", "Plan", "Dashboard", "APK", "App nativa", "Reloj", "Comprobación", "Escritura en Garmin", "Lanzador", "Claude", "Documentación", "Configuración"]
+    orden = ["Descarga", "Base de datos", "Plan", "Backend", "Frontend", "Dashboard", "APK", "App nativa", "Reloj", "Comprobación", "Pruebas", "Escritura en Garmin", "Lanzador", "Claude", "Documentación", "Configuración"]
     filas_mapa = sorted(((que[f]["grupo"], f) for f in proyecto), key=lambda x: (orden.index(x[0]), x[1]))
     mapa = tabla(["Grupo", "Fichero", "Qué hace", "Cuándo"],
                  [[g, f"<code>{_e(f)}</code>", que[f]["que"], que[f]["cuando"]] for g, f in filas_mapa])
@@ -329,7 +330,7 @@ def construir(ref=None):
         raise FaltaDato("falta la descripción de la regla " + ", ".join(falta) + " en docs/fuente/reglas.json")
     tab_reglas = tabla(["Regla", "Se aplica a", "Qué cubre"], [[f"`{p.name}`", paths_regla(p), desc_rg[p.stem]] for p in reglas])
     tab_skills = tabla(["Skill", "Para qué"], [[f"`{s}`", desc_sk[s] + "."] for s in skills])
-    tabs = re.findall(r'<button data-t="(\w+)"[^>]*>([^<]+)</button>', _leer("build_dashboard.py"))
+    tabs = re.findall(r'<button data-t="(\w+)"[^>]*>([^<]+)</button>', _leer("frontend/src/pages/plantilla.html"))
     render = json.loads((FUENTE / "pestanas.json").read_text(encoding="utf-8"))
     falta = [t for t, _ in tabs if t not in render]
     if falta:

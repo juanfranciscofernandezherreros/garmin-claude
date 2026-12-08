@@ -101,7 +101,7 @@
 
 ## Fase 7: Pulido y cierre transversal
 
-- [ ] T048 [P] Actualizar `ARQUITECTURA.md`, `README.md`, `.claude/rules/privacidad.md` y `docs/fuente/`; regenerar HTML solo mediante `docs/generar.py`.
+- [X] T048 [P] Actualizar `ARQUITECTURA.md`, `README.md`, `.claude/rules/privacidad.md` y `docs/fuente/`; regenerar HTML solo mediante `docs/generar.py`.
 - [ ] T049 [P] Actualizar `CHANGELOG.md` y `docs/criterios.md` con FR/SC, ficheros, pruebas y resultados sin datos personales.
 - [ ] T050 Ejecutar prueba de rollback documentada en `quickstart.md` y comprobar fachadas antiguas.
 - [ ] T051 Ejecutar `comprobar.py coherencia`, `plan`, `dashboard`, `servidor`, `docs`, `specs`, `reglas`, `git` y `ci`; dejar cada resultado como OK u OMITIDA con motivo.

@@ -28,4 +28,4 @@ Esta regla alinea lo que **se enseña**. Los kilómetros, las series, los descan
 
 ## Ampliar la comprobación
 
-La comprobación es `coherencia()` de `ui/plan.js`. Si aparece una contradicción que no detecta, corrígela y propón añadir el caso (con su spec).
+La comprobación es `coherencia()` de `ui/plan.js` y, desde la spec 0089, el aviso de la página sale de su traslado en `backend/app/domain/calculations/coherencia.py`: los casos nuevos van en los dos. Si aparece una contradicción que no detecta, corrígela y propón añadir el caso (con su spec).

@@ -13,11 +13,11 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
-## 2026-12-08 — Backend y frontend separados (spec 0089, en curso)
+## 2026-12-08 — Backend y frontend separados (spec 0089)
 - **Qué:** los cálculos, la base, Garmin y una API local `/api/v1/` (solo en 127.0.0.1) pasan a `backend/`; la página pasa a `frontend/` y pinta las vistas calculadas en Python. El camino de siempre sigue siendo el predeterminado; `GARMIN_LEGACY_DASHBOARD=0` arranca la API (5182) y la web conectada (5180). `datos_bd.py`, `plan_bd.py`, `garmin_sync.py`, `garmin_details.py` y `notas_local.py` conservan sus órdenes. Nuevos modos `comprobar.py topologia` y `contrato`.
 - **Por qué:** separar presentación, cálculos, datos e integraciones para cambiar una sin tocar las demás.
 - **Ficheros:** `backend/`, `frontend/`, `docs/openapi-v1.json`, `build_dashboard.py`, `datos_dashboard.py`, `notas_local.py`, `datos_bd.py`, `plan_bd.py`, `garmin_sync.py`, `garmin_details.py`, `dashboard_al_dia.py`, `comprobar.py`, `android/`, `ARQUITECTURA.md`, `README.md`, `CLAUDE.md`, `.claude/rules/`, `docs/`, `specs/0089-separacion-backend-frontend/`. `ui/mobile.css` y `ui/mobile.js` pasan a `frontend/src/`.
-- **Verificación:** con datos inventados: 196 pruebas del backend y 15 del frontend en OK; diez pestañas en escritorio y móvil, claro y oscuro, sin errores de consola y con el mismo texto que la página anterior; vuelta atrás con la variable sin poner, a 1 y a 0 (dashboard, navegador y servidor en OK); `apk`, `android` y `connectiq` en OK. Sin probar: datos reales, Supabase, Garmin real, móvil, APK de Cordova, reloj y CI en GitHub. Pendiente: T040, T043, T051, T052 y el cierre.
+- **Verificación:** con datos inventados: 196 pruebas del backend y 15 del frontend en OK; diez pestañas en escritorio y móvil, claro y oscuro, sin errores de consola y con el mismo texto que la página anterior; vuelta atrás con la variable sin poner, a 1 y a 0 (dashboard, navegador y servidor en OK); `apk`, `android` y `connectiq` en OK. Sin probar: datos reales, Supabase, Garmin real, móvil, APK de Cordova, reloj y CI en GitHub. Spec cerrada con pendientes: P11 (APK de Cordova y reloj), P12 (retirar el camino anterior) y P13 (revisar con datos reales).
 - **Commit:** rama `refactor/0089-separacion-backend-frontend`.
 
 ## 2026-12-07 — Base de datos elegida en .env: Supabase o PostgreSQL local (spec 0088)

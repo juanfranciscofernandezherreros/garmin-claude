@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: refactorizar integralmente garmin-claude para disponer de un backend y un frontend independientes, bien organizados y mantenidos dentro del mismo repositorio (monorepo), conservando la interfaz, las funciones actuales, la privacidad, la compatibilidad operativa y la paridad entre salidas.
 
@@ -224,6 +224,9 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 | P8 | Comparar los agregados de PostgreSQL local y Supabase (SC-003) | Cierre: no se usan bases ni datos reales en la implementación | media | pendiente |
 | P9 | `comprobar.py git` falla en la copia de trabajo por la ruta absoluta de `core.hooksPath`; CI sin ejecutar en GitHub (SC-006) | Cierre | media | pendiente |
 | P10 | Medir con datos reales el tiempo y el tamaño de la página, que ahora lleva las vistas dentro | T058 y T054 solo miden con datos inventados | media | pendiente |
+| P11 | Compilar la APK de Cordova y la app del reloj y completar SC-007 (era T040) | El propietario la saca de la spec; no hay SDK de Connect IQ en este equipo | media | pendiente |
+| P12 | Retirar `docs/openapi.json`, las rutas manuales de `notas_local.py` y la duplicidad de cálculos de `ui/*.js` (era T043; SC-010) | El propietario la saca de la spec; antes hay que usar el camino nuevo con datos reales | media | pendiente |
+| P13 | Regenerar con los datos reales, `comprobar.py plan` y `coherencia`, y revisar las diez pestañas (resto de T052) | Solo puede hacerse en la carpeta principal tras el «pásalo» | alta | pendiente |
 
 ## Registro de cambios de la spec
 
@@ -238,3 +241,5 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 - 2026-12-08 — pendiente de confirmar por el propietario: `avisoComparar` (aviso de la lista al elegir qué comparar) se queda en el frontend como parte de la selección, en vez de venir en `/api/v1/comparacion`.
 - 2026-12-08 — el propietario confirma que `avisoComparar` se queda en el frontend; T058 implementada y verificada con datos inventados.
 - 2026-12-08 — documentación, registro, vuelta atrás y rendimiento (T048–T050, T053, T054); quedan T040, T043, T051, T052 y T055. La spec sigue en curso.
+- 2026-12-08 — el propietario saca T040 y T043 a pendientes (P11 y P12) y deja la revisión con datos reales para después del paso a `main` (P13). Verificado solo con datos inventados; sin auditoría independiente todavía.
+- 2026-12-08 — cerrada.

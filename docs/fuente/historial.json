@@ -82,5 +82,5 @@
  "0086": "Auditoría independiente: Codex revisa en solo lectura y emite `audit.md`; `comprobar.py auditoria` valida hallazgos, veredicto, riesgo, ciclos y vigencia del commit, con pruebas en un repositorio temporal dentro de la matriz de CI.",
  "0087": "Base de datos local configurable: sustituida por la 0088 antes de implementarse (alcance, motor y TLS sin decidir).",
  "0088": "Base seleccionable en `.env`: `GARMIN_DB_URL` (PostgreSQL 19 local o Supabase) manda sobre `SUPABASE_DB_URL` para dashboard, plan, notas y sincronización; sin TLS solo en loopback, sin respaldo a otra base y errores sin la cadena; pruebas en `pruebas_conexion.py` dentro de la matriz de CI.",
- "0089": "Backend y frontend separados: cálculos, base, Garmin y API local `/api/v1/` en `backend/`; la página en `frontend/` pinta vistas calculadas en Python. El camino anterior sigue por defecto y la web conectada se activa con `GARMIN_LEGACY_DASHBOARD=0`. En curso."
+ "0089": "Backend y frontend separados: cálculos, base, Garmin y API local `/api/v1/` en `backend/`; la página en `frontend/` pinta vistas calculadas en Python. El camino anterior sigue por defecto y la web conectada se activa con `GARMIN_LEGACY_DASHBOARD=0`."
 }

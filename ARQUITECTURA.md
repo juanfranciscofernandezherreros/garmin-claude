@@ -54,7 +54,7 @@ Capas: `api → services → domain`; el backend no importa `frontend/` ni `ui/`
 
 **Pruebas:** `backend/tests/` (`python -m unittest discover -s tests -t .` desde `backend/`, con la raíz y `backend/` en `PYTHONPATH`) y `frontend/tests/`, todas con datos inventados.
 
-**Fixtures del frontend React (spec 0093, en curso):** `frontend/tests/fixtures/generar.py` guarda en `completo/`, `minimo/` y `errores.json` las respuestas de la API v1 con repositorios en memoria y fecha fija; `test_fixtures.py` comprueba que son las del generador y que no llevan nada sensible.
+**Fixtures del frontend React (spec 0093, en curso):** `frontend/tests/fixtures/generar.py` guarda en `completo/`, `minimo/` y `errores.json` las respuestas de la API v1 con repositorios en memoria y fecha fija; `test_fixtures.py` comprueba que son las del generador y que no llevan nada sensible. Con ellos, `frontend/tests/lib/` (servidor y navegador por CDP, sin dependencias) mueve `visual/capturar.cjs` (referencia visual de la web anterior en `visual/referencias/`) y `performance/benchmark.cjs` (cinco ejecuciones por flujo; referencia en `performance/referencia.json`).
 
 ---
 

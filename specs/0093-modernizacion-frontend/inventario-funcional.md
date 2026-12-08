@@ -96,3 +96,39 @@ No se ejecutaron capturas ni mediciones de referencia en esta auditoría estáti
 ## Criterio de aceptación acordado
 
 La comparación de actividades funciona conectada; en snapshot debe mostrar «Requiere conexión» y no emitir solicitudes. Esta decisión se probará con datos sintéticos. Antes de retirar `ui/comparar.js`, se migrarán o conservarán explícitamente sus referencias de pruebas golden y herramientas.
+
+## Flujos reales de compilación, servidor, API, snapshot y Cordova (T006)
+
+**Revisado**: 2026-12-08, leyendo `frontend/ensamblar.py`, `frontend/serve.py`, `backend/app/cli/generar_dashboard.py`, `backend/app/cli/servidor_local.py`, `backend/app/api/`, `backend/app/config/settings.py` y `docs/openapi-v1.json`. No se abrió ningún snapshot, dashboard ni la base.
+
+### Web conectada
+
+1. `Abrir dashboard.bat` ejecuta `servidor_local.py --abrir` (no sincroniza).
+2. Si 5180 y 5182 están ocupados, solo abre el navegador; si lo está uno, sale con error.
+3. `ensamblar.py dist` escribe `frontend/dist/`: `index.html` sin datos, `pagina.js` (los 17 trozos de `PAGINA_JS` con `ui/{formato,notas,comidas,tipos,comparar}.js` insertados), `config.js` y las copias `client.js`, `api.js`, `app.js`, `notas.js`, `comidas.js`, `dashboard.js` y `mobile.js`. Los estilos van dentro de `index.html`. No hay otra «compilación».
+4. Arranca `serve.py` (5180, `frontend/dist/`, `no-store`) y `uvicorn app.main:app` (5182, 127.0.0.1, sin registro de accesos). Al cerrarse la API o la ventana, cierra los dos.
+5. `app.js` pide `dashboard` (con `If-None-Match`) y, si no es 304, `vistas`; deja los datos en la página y carga el resto de guiones. Marca `body[data-lista="1"]`.
+6. Al cambiar de pestaña repite la petición condicional. **Solo `/dashboard` contesta 304**; `/vistas` lleva `ETag` pero no admite revalidación, y la página solo la pide cuando el dashboard ha cambiado.
+
+### Página con los datos dentro y Cordova
+
+1. `generar_dashboard.py` lee la base (`dashboard_service.construir`), calcula las vistas y las recorta con `vistas_service.para_pagina` (sin la lista ni las series de actividad; deja `kpis`, `zonasPct` y `sp`).
+2. Pasa `{D, X, PL, V, leido}` por la entrada de `ensamblar.py pagina`, que devuelve un solo HTML con cuatro bloques `application/json` (`dj`, `xj`, `pj`, `vj`), escapando `</`.
+3. Escribe `dashboard.html` y, si existe `apk/config.xml`, `apk/www/index.html` = el mismo HTML con `<script src="cordova.js">` (`comprobar.html_apk`).
+4. Escribe `android/app/src/main/assets/datos.json` (`snapshot_service.offline`) y, desde él, `connectiq/resources/jsonData/` (`watch_snapshot.reloj`).
+5. Termina con `comprobar.py` `coherencia`, `dashboard` y `navegador`. `apk/compilar.ps1` exige antes `comprobar.py apk`.
+
+La página suelta no lleva el cliente HTTP, notas ni comidas: las explica sin llamar a nada.
+
+### Contrato local real
+
+- OpenAPI 3.1.0, base `http://127.0.0.1:5182`, 23 operaciones bajo `/api/v1/`.
+- Toda petición exige host `127.0.0.1` o `localhost`, `X-Notas: 1` (salvo la documentación) y, si llega, `Origin` de 5180. Cuerpo máximo 20 000 bytes; textos, 2000 caracteres. Todas las respuestas llevan `no-store`.
+- Errores con la forma `{code, message, request_id, field_errors}`. Códigos: `sin_base` (503, la base no responde), `sin_datos` (503), `sin_sincronizar` (503), `validacion` (422), `regla` (400), `demasiado_grande` (400), `no_existe` (404), `conflicto` (409), `no_permitido` (403), `peticion` e `interno` (500). Hay un ejemplo de los principales en `frontend/tests/fixtures/errores.json`.
+- La base caída da `sin_base` porque la caché mira primero la huella de la base. La página de hoy no usa el código: enseña `message`.
+
+### Hallazgos que afectan a tareas posteriores
+
+1. **El contrato no describe los datos principales (afecta a FR-004, SC-008 y T011–T014).** En OpenAPI, `DashboardResponse.data`, `details` y `plan`, `VistasResponse.views`, `PlanResponse.plan` y `ref`, `nueva` y `filas` de la comparación son `array` u `object` sin forma. `openapi-typescript` solo podrá tiparlos como desconocidos. La spec pide tipos generados sin definiciones manuales paralelas: hace falta decidir antes de T011 si se amplían los schemas del backend (cambio de contrato, con aprobación) o si se admite otra solución.
+2. **La web de hoy no escribe peso, báscula ni plan.** El cliente HTTP no tiene esas operaciones y los únicos formularios son notas, comidas, búsqueda y orden de actividad y el texto para copiar de la comparación. Según su propio enunciado («solo si la auditoría confirma» y «solo si la UI y contrato actual las ofrecen»), T039 y T040 no tienen nada que migrar.
+3. **Fallo de la ficha de carrera (spec, pendiente P6).** La página conectada no abre la ficha de una carrera con serie de ritmo: espera `sp` (la forma recortada de la página suelta) y la API da `s.sp`.

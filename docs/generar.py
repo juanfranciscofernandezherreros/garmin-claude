@@ -254,6 +254,8 @@ def construir(ref=None):
     for f in proyecto:
         if f.startswith(".claude/rules/"):
             que[f] = {"grupo": "Claude", "que": f"Regla `{Path(f).stem}` (ver la sección 11).", "cuando": "Automática"}
+        if f.startswith("frontend/tests/visual/referencias/"):
+            que[f] = {"grupo": "Pruebas", "que": f"Captura de referencia `{Path(f).stem}` con datos inventados (spec 0093).", "cuando": "Al comparar la interfaz"}
         if f.startswith(".claude/skills/"):
             que[f] = {"grupo": "Claude", "que": f"Skill `{Path(f).parent.name}` (ver la sección 11).", "cuando": "Cuando encaja la petición"}
         # Spec Kit (spec 0076): lo que trae de serie se describe solo; lo que cambia el proyecto va en ficheros.json

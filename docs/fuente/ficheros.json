@@ -1774,6 +1774,36 @@
   "que": "Los fixtures son los que da el generador y no llevan credenciales, identidad ni posición (spec 0093).",
   "cuando": "Al probar"
  },
+ "frontend/tests/lib/navegador.cjs": {
+  "grupo": "Pruebas",
+  "que": "Arranca el servidor de fixtures y Edge o Chrome sin ventana y lo maneja por CDP, sin dependencias (spec 0093).",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/lib/servidor_fixtures.py": {
+  "grupo": "Pruebas",
+  "que": "Sirve la web conectada y contesta como la API con los fixtures, solo en 127.0.0.1 (spec 0093).",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/performance/benchmark.cjs": {
+  "grupo": "Pruebas",
+  "que": "Mide cinco veces arranque, carga, cambio de pestaña, gráfica, filtrado, memoria y compilación (spec 0093, SC-007).",
+  "cuando": "Tras cada fase de la migración"
+ },
+ "frontend/tests/performance/referencia.json": {
+  "grupo": "Pruebas",
+  "que": "Medición de referencia de la web anterior a la migración (spec 0093).",
+  "cuando": "Al comparar rendimiento"
+ },
+ "frontend/tests/visual/README.md": {
+  "grupo": "Pruebas",
+  "que": "Catálogo y procedimiento de las capturas de referencia (spec 0093).",
+  "cuando": "Al consultar"
+ },
+ "frontend/tests/visual/capturar.cjs": {
+  "grupo": "Pruebas",
+  "que": "Captura la referencia visual de la web con los fixtures (spec 0093).",
+  "cuando": "Al renovar la referencia"
+ },
  "frontend/tests/test_lanzador.py": {
   "grupo": "Pruebas",
   "que": "Arranque y cierre del frontend y el backend separados (spec 0089, T021). Con piezas falsas: sin puertos ni base.",

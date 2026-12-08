@@ -28,7 +28,7 @@ La persona abre el dashboard y consulta las pestañas actuales. Las acciones de 
 
 ### Historia 2 - Mantener todos los datos únicamente en PostgreSQL local (Prioridad: P1)
 
-La persona utiliza una única base PostgreSQL instalada en el ordenador. La aplicación no intenta conectarse a Supabase ni a otra base remota, no mantiene un fallback remoto y no envía datos del producto a servicios externos.
+La persona utiliza una única base PostgreSQL instalada en el ordenador. La aplicación no intenta conectarse a otra base remota ni mantiene un fallback. La integración con Garmin Connect solo consulta e importa datos; el sistema no envía datos personales a servicios externos.
 
 **Por qué esta prioridad**: Supabase ya no existe en el producto y la base local es la única fuente de verdad.
 

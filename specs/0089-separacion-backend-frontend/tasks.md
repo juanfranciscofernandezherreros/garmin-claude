@@ -24,7 +24,7 @@
 - [X] T009 Crear `backend/app/domain/entities.py` y `backend/app/schemas/common.py` para las entidades de `data-model.md`: Actividad, RegistroDiario, Metrica, PesoBascula, Plan, Nota, Comida, Sincronizacion y Snapshot.
 - [X] T010 [P] Crear pruebas unitarias de configuracion y errores en `backend/tests/unit/test_config.py` y `backend/tests/unit/test_errors.py` sin servicios reales.
 - [X] T011 Crear pruebas de aislamiento de dependencias en `backend/tests/unit/test_architecture.py` y deteccion de ciclos.
-- [ ] T012 Ejecutar el quickstart estatico y adaptar `comprobar.py` solo para detectar la nueva topologia.
+- [X] T012 Ejecutar el quickstart estatico y adaptar `comprobar.py` solo para detectar la nueva topologia. Hecho el 2026-12-08: `specs`, `reglas`, `topologia` y `git diff --check` en OK; `git` falla solo por el `core.hooksPath` que impone el worktree y `docs` queda con el desfase conocido hasta T048.
 
 **Punto de control**: base lista; empiezan las historias.
 

@@ -17,6 +17,7 @@ Uso:
   python comprobar.py transferencia [handoff]  valida un handoff.md entre agentes contra la copia y la rama activas (spec 0084)
   python comprobar.py ci                       la matriz de CI: obligatorias en OK, ERROR u OMITIDA y resumen (spec 0085)
   python comprobar.py auditoria <audit.md> [commit]  valida un informe de auditoría y si permite integrar (spec 0086)
+  python comprobar.py topologia [carpeta]      comprueba la separación entre backend/ y frontend/ (spec 0089)
 
 Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
 """
@@ -1152,6 +1153,32 @@ def auditoria(ruta=None, objetivo=None):
     return _informe("auditoria", errores)
 
 
+# ----------------------------------------------------------------------------- topologia (spec 0089)
+
+CAPAS_BACKEND = ("api", "config", "domain", "integrations", "repositories", "schemas", "services")
+# Lo que el frontend no puede nombrar: la base, Garmin y las puertas de datos (FR-008 y FR-009)
+PROHIBIDO_EN_FRONTEND = re.compile(r"pg8000|garminconnect|datos_bd|plan_bd|garmin_tokens|SUPABASE_DB_URL|GARMIN_DB_URL|postgres(?:ql)?://")
+
+
+def topologia(raiz=None):
+    """Estructura de backend/ y frontend/ y que el frontend no toque la base ni Garmin."""
+    base = Path(raiz) if raiz else ROOT
+    print("Comprobando la topología de backend y frontend")
+    errores = [f"falta la carpeta backend/app/{c}" for c in CAPAS_BACKEND if not (base / "backend" / "app" / c).is_dir()]
+    errores += [f"falta {f}" for f in ("backend/pyproject.toml", "backend/requirements.lock")
+                if not (base / f).is_file()]
+    fuentes = base / "frontend" / "src"
+    if not fuentes.is_dir():
+        errores.append("falta la carpeta frontend/src")
+    ficheros = [f for f in fuentes.rglob("*") if f.suffix in (".js", ".html", ".css", ".json")] if fuentes.is_dir() else []
+    for f in ficheros:
+        m = PROHIBIDO_EN_FRONTEND.search(f.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            errores.append(f"{f.relative_to(base).as_posix()} nombra «{m.group(0)}»: el frontend solo usa la API")
+    print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend")
+    return _informe("topologia", errores)
+
+
 # ----------------------------------------------------------------------------- ci (spec 0085)
 
 CHECK_CI = "CI / calidad obligatoria"   # workflow «CI», job «calidad obligatoria»: el nombre que verá el ruleset de main
@@ -1846,7 +1873,7 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci, "auditoria": auditoria}
+    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci, "auditoria": auditoria, "topologia": topologia}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     args = sys.argv[2:4] if sys.argv[1] == "auditoria" else sys.argv[2:3]   # auditoria admite el commit objetivo

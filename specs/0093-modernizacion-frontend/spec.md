@@ -19,6 +19,8 @@
 ### Session 2026-12-08
 
 - Q: ¿Qué margen máximo de regresión de rendimiento aceptas frente a la referencia sintética inicial? → A: Hasta +10 % en la mediana de cinco ejecuciones comparables por flujo principal.
+- Q: ¿Qué debe ocurrir con la comparación de actividades en el dashboard abierto desde un snapshot sin conexión? → A: La comparación requiere conexión; en modo snapshot se deshabilita y se muestra «Requiere conexión», sin llamar a la API ni calcularla en el frontend. El resto de datos del snapshot sigue disponible.
+- Q: ¿Qué debe ocurrir si FastAPI está disponible, pero PostgreSQL no responde? → A: Mostrar un error claro de base de datos no disponible. Es distinto del modo snapshot local, que muestra los últimos datos generados.
 
 ## Escenarios de uso y pruebas *(obligatorio)*
 
@@ -49,7 +51,7 @@ La persona explora actividades, detalles, vueltas, series, zonas cardíacas, cli
 
 **Escenarios de aceptación**:
 
-1. **Dado** actividades con datos parciales, **cuando** se buscan, filtran, ordenan o comparan, **entonces** la lista y el detalle conservan las opciones disponibles y representan los valores ausentes sin inventar resultados.
+1. **Dado** actividades con datos parciales y conexión con FastAPI, **cuando** se buscan, filtran, ordenan o comparan, **entonces** la lista, el detalle y la comparación conservan las opciones disponibles y representan los valores ausentes sin inventar resultados; el resultado de comparar procede de la API.
 2. **Dado** una actividad seleccionada, **cuando** se abre su detalle, **entonces** se pueden consultar sus métricas, vueltas, series, zonas y clima que estén disponibles.
 3. **Dado** series temporales y categorías devueltas por la API, **cuando** se muestran, **entonces** las gráficas ofrecen unidades, leyendas y alternativas textuales accesibles y no recalculan métricas de negocio.
 
@@ -82,9 +84,10 @@ La persona puede abrir `dashboard.html` directamente como fichero, consultar el 
 **Escenarios de aceptación**:
 
 1. **Dado** el HTML generado y sus datos sintéticos, **cuando** se abre directamente con `file://` sin backend ni internet, **entonces** se ven la última fecha de snapshot y los datos disponibles, y la navegación y gráficas no realizan peticiones externas.
-2. **Dado** que el snapshot no permite escrituras, **cuando** se muestran notas, comidas, sincronización u otra operación que requiere conexión, **entonces** se explica y deshabilita claramente esa operación.
-3. **Dado** la aplicación Cordova, **cuando** se empaqueta la nueva interfaz, **entonces** usa los mismos recursos locales y no necesita CDN, localhost del ordenador ni un servidor Node en producción.
-4. **Dado** Android nativo o Connect IQ, **cuando** se genera el snapshot, **entonces** se mantienen formato, contenido, funcionamiento offline y reglas de privacidad vigentes.
+2. **Dado** el modo snapshot sin conexión, **cuando** se ofrece comparar actividades, **entonces** la acción se deshabilita con el mensaje «Requiere conexión» y no realiza ninguna petición ni cálculo de comparación.
+3. **Dado** que el snapshot no permite escrituras, **cuando** se muestran notas, comidas, sincronización u otra operación que requiere conexión, **entonces** se explica y deshabilita claramente esa operación.
+4. **Dado** la aplicación Cordova, **cuando** se empaqueta la nueva interfaz, **entonces** usa los mismos recursos locales y no necesita CDN, localhost del ordenador ni un servidor Node en producción.
+5. **Dado** Android nativo o Connect IQ, **cuando** se genera el snapshot, **entonces** se mantienen formato, contenido, funcionamiento offline y reglas de privacidad vigentes.
 
 ---
 
@@ -105,9 +108,10 @@ La persona mantenedora instala dependencias de forma reproducible, genera contra
 ### Casos límite
 
 - Backend apagado, PostgreSQL local no disponible, API accesible sin datos sincronizados, sincronización en curso, timeout, error de red y respuesta parcial.
+- PostgreSQL no disponible mediante la API produce un error claro; el modo snapshot local muestra los últimos datos generados y deshabilita acciones que requieren conexión.
 - Respuesta HTTP 304 con caché vacía, caché válida, caché obsoleta o cambio concurrente; error 409 de versión y validaciones 4xx.
 - Actividad, métrica, vuelta, serie, día del plan, nota, comida o medición ausente, nula, extensa o con contenido malformado.
-- Snapshot antiguo, incompleto o incompatible; apertura como `file://`; navegador sin red; Cordova sin acceso a los puertos del ordenador.
+- Snapshot antiguo, incompleto o incompatible; apertura como `file://`; navegador sin red; comparación deshabilitada con «Requiere conexión»; Cordova sin acceso a los puertos del ordenador.
 - Cambio rápido entre pestañas, consultas obsoletas, componente gráfico desmontado durante una petición y redimensionado repetido.
 - Tema oscuro, movimiento reducido, teclado/lector de pantalla, zoom y tamaños de pantalla de móvil, tableta y escritorio.
 - Contenido de artículos o texto que intenta introducir HTML o scripts.
@@ -126,7 +130,7 @@ Auditoría estática de los ficheros versionados en la rama base, sin abrir `.en
 | Resumen | Veredicto del entrenador, avisos, indicadores, progreso y cumplimiento semanal, evolución, volumen y pasos/calorías | `features/resumen` y componentes de métricas y evolución | Mantener cifras y textos entregados por FastAPI |
 | Agenda | Calendario, navegación por fecha/semana, actividad y recuperación, resumen y detalle del día | `features/agenda`, calendario y ficha diaria | Mantener colores y significado de fases/tipos |
 | Forma | VO2 máx., VFC, estado y equilibrio de carga, predicciones, umbral de lactato, zapatillas/desgaste, recuperación y peso relacionado | `features/forma` y gráficas deportivas | Sin reglas de negocio duplicadas |
-| Actividad | Listado, búsqueda, filtro por periodo/tipo, ordenación, KPIs, detalle, ritmo, FC, vueltas, series, zonas y clima | `features/actividad`, tabla/filtros, detalle y comparador | Preservar el comparador offline de `ui/comparar.js` si sigue siendo necesario para salidas locales |
+| Actividad | Listado, búsqueda, filtro por periodo/tipo, ordenación, KPIs, detalle, ritmo, FC, vueltas, series, zonas y clima | `features/actividad`, tabla/filtros, detalle y comparador | La comparación usa FastAPI; en snapshot se deshabilita y muestra «Requiere conexión» |
 | Plan | Calendario semanal, sesiones, pasos, competiciones, objetivos y cumplimiento | `features/plan` | El plan y sus cálculos provienen del backend; no copiar valores personales al código |
 | Nutrición y comidas | Calendario, calorías, carbohidratos, menús y CRUD de agenda de comidas/anotaciones | `features/nutricion` y `features/comidas` dentro del dominio funcional de nutrición | Las escrituras solo por API local; textos privados fuera de logs y fixtures |
 | Notas | Consulta por fecha y CRUD de notas con validación | `features/notas` | En offline solo lectura del snapshot; API local en modo conectado |
@@ -158,7 +162,7 @@ Auditoría estática de los ficheros versionados en la rama base, sin abrir `.en
 | Resumen | Veredicto y avisos, recomendación, cumplimiento y volumen semanal planificado/real, pasos y calorías con alternancia tabla/gráfica, evolución de umbral | Volumen semanal; pasos/calorías; evolución de lactato |
 | Agenda | Cambiar semana y avanzar 30 días, elegir un día, abrir ficha de sesión/actividad, leer recuperación, resumen y estado de cumplimiento | Calendario semanal/diario con estados semánticos; resumen de actividad del día |
 | Forma | Cambiar periodo de recuperación, abrir actividades relacionadas, consultar métricas de Garmin, material y desgaste | VO2 máx.; predicciones; sueño/recuperación y pasos/calorías; series de ritmo, FC y eficiencia de actividad |
-| Actividad | Buscar por nombre/tipo/lugar; seleccionar periodo y tipo; ordenar por fecha, distancia, duración o calorías; elegir unidad de volumen; cargar más; abrir ficha; seleccionar dos actividades y salir del modo comparación | Volumen por periodo; calendario de actividad; ritmo y otras series disponibles en detalle; comparativa con valores/diferencias y resumen copiable |
+| Actividad | Buscar por nombre/tipo/lugar; seleccionar periodo y tipo; ordenar por fecha, distancia, duración o calorías; elegir unidad de volumen; cargar más; abrir ficha; seleccionar dos actividades conectada y salir del modo comparación | Volumen por periodo; calendario de actividad; ritmo y otras series disponibles en detalle; comparación con valores/diferencias y resumen copiable desde FastAPI |
 | Detalle de actividad | Volver/cerrar con botón, fondo o Escape; consultar resumen, distancia, tiempo, ritmo, FC, zonas, vueltas, series, clima y series de ritmo/FC/cadencia/potencia/elevación si existen | Series temporales y tablas de vueltas/series; valores nulos diferenciados de cero |
 | Plan | Navegar calendario, semana y competición, abrir día/actividad/sesión, consultar pasos, cumplimiento y objetivos existentes | Calendario y volumen planificado/real; sin recalcular el plan en el cliente |
 | Nutrición | Consultar menús, calorías y carbohidratos; cambiar fecha/calendario; crear comida por fecha y momento; guardar borrador durante la edición; validar; guardar, cancelar, editar y borrar | Evolución nutricional que ya se muestra; cualquier objetivo se presenta según el dato del backend |
@@ -196,7 +200,7 @@ Las gráficas a revisar individualmente incluyen sueño, VFC/FC en reposo, volum
 ### Datos implicados *(si el cambio toca datos)*
 
 - **Dashboard y vistas**: datos preparados por `dashboard_service.py` y servicios de vistas de FastAPI; no se convierten en reglas del cliente.
-- **Actividad y comparación**: respuestas y detalles de actividad expuestos por la API; la comparación offline existente se conserva según el contrato de presentación que se confirme en el plan.
+- **Actividad y comparación**: respuestas y detalles de actividad expuestos por la API; la comparación se obtiene mediante FastAPI y requiere conexión. El snapshot no incluye resultados de comparación y la interfaz comunica su indisponibilidad offline.
 - **Nota, Comida, Peso, Medición de báscula y Plan**: modelos Pydantic/OpenAPI y API v1 existentes; sus persistencias no cambian de propietario ni se escriben directamente desde la SPA.
 - **Snapshot offline**: salida JSON/HTML generada por el backend, con marca temporal y datos disponibles; el frontend la representa y no deriva métricas deportivas.
 - **Contratos TypeScript**: artefactos generados de OpenAPI, sin definición manual paralela de esquemas del backend.
@@ -207,7 +211,7 @@ Las gráficas a revisar individualmente incluyen sueño, VFC/FC en reposo, volum
 
 - **SC-001**: La matriz de trazabilidad cubre el 100 % de las funcionalidades actuales detectadas en las diez pestañas, sus vistas, formularios, filtros, gráficas, peticiones, salidas offline y consumidores móviles; cada fila apunta a una capacidad React o a una excepción aprobada.
 - **SC-002**: Con fixtures sintéticos, las diez pestañas y sus flujos principales tienen pruebas de paridad; las cifras y recomendaciones coinciden con las respuestas de referencia del backend y no aparecen errores inesperados de consola ni de red.
-- **SC-003**: El HTML offline abre mediante `file://` en navegador real sin servidor, backend ni internet; toda navegación y gráfica prevista funciona, el snapshot muestra su fecha y las escrituras quedan deshabilitadas. La prueba registra cero solicitudes a dominios externos.
+- **SC-003**: El HTML offline abre mediante `file://` en navegador real sin servidor, backend ni internet; la navegación y las gráficas disponibles funcionan, el snapshot muestra su fecha, las escrituras quedan deshabilitadas y la comparación muestra «Requiere conexión» sin solicitudes. La prueba registra cero solicitudes a dominios externos.
 - **SC-004**: Las respuestas 200, 304, errores de red, validación y conflicto conservan los datos válidos y presentan el estado correcto; la prueba cubre caché vacía y poblada.
 - **SC-005**: En anchos de 375 px, tableta y escritorio, ninguna pestaña genera desbordamiento horizontal involuntario; tema claro y oscuro tienen pruebas visuales reproducibles con datos sintéticos.
 - **SC-006**: La validación automatizada de accesibilidad no reporta infracciones críticas o graves en las páginas principales y existe una revisión manual documentada de teclado, foco, contraste y gráficas para el objetivo WCAG 2.2 AA.
@@ -224,9 +228,10 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 
 - El backend FastAPI de la spec 0091 es la fuente de verdad y no requiere ampliaciones salvo que el inventario de capacidades demuestre que una función actual no puede servirse con su contrato existente; cualquier extensión mínima se documentará y aprobará en el plan.
 - “Un solo frontend web” permite generar desde React un HTML offline autocontenido, con bibliotecas empaquetadas localmente, además de los archivos estáticos conectados; no se mantiene la interfaz Vanilla como aplicación alternativa.
-- La excepción de rol pedida por el usuario para esta spec habilita a Codex a implementar después de las aprobaciones de spec y plan; no altera los demás controles del proceso ni la autoridad de la constitución.
+- La colaboración sigue el principio IX de la constitución: Codex analiza y planifica; Claude Code implementa y verifica. La aprobación del usuario no modifica ese reparto.
 - La revisión de rendimiento usará fixtures locales sintéticos representativos, el mismo equipo/navegador y repeticiones comparables; los umbrales se definirán con la evidencia de referencia, no con cifras inventadas.
 - El propietario acepta un máximo de 10 % de regresión en la mediana de cinco ejecuciones comparables de cada flujo principal frente a la referencia sintética.
+- La comparación de actividades es una operación conectada de FastAPI. En un snapshot offline se deshabilita con «Requiere conexión»; esto no impide consultar el resto del snapshot.
 - No se añadirá persistencia en IndexedDB ni Service Worker salvo que el diseño demuestre una necesidad compatible con `file://` y Cordova.
 
 ## Datos sensibles *(obligatorio)*
@@ -251,4 +256,5 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 - 2026-12-08 — el propietario aprueba la spec 0093; se autoriza iniciar la planificación técnica. El plan requiere aprobación independiente antes de generar tareas o implementar.
 - 2026-12-08 — el propietario aprueba `plan.md`; se autoriza generar tareas y realizar el análisis de coherencia. La implementación permanece pendiente de autorización correspondiente.
 - 2026-12-08 — tras informar de que la checklist de calidad conserva 15/16 criterios marcados porque el criterio restante excluye detalles técnicos requeridos por la spec, el propietario autoriza continuar con la spec aprobada. Se mantiene la casilla sin marcar y no se cambia el alcance.
-- 2026-12-08 — comienza la implementación en la rama aprobada; se registran spec y plan aprobados, análisis de coherencia completado y checklist con la excepción autorizada.
+- 2026-12-08 — comienza la preparación de tareas aprobadas en la rama del cambio. Codex completa T001 y T002 como auditoría e inventario; Claude Code será responsable de la implementación conforme al principio IX.
+- 2026-12-08 — el propietario aclara que la comparación de actividades requiere conexión; el snapshot la deshabilita con «Requiere conexión» y conserva la consulta offline del resto de los datos. Si FastAPI no puede conectar con PostgreSQL, se muestra un error claro de base de datos no disponible.

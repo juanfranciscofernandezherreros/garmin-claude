@@ -72,7 +72,7 @@
 - [ ] T034 [US3] Crear `backend/app/services/snapshot_service.py` y exportadores para `OfflineSnapshot` y `WatchSnapshot` (ver `data-model.md`, campos canonicos `Snapshot.version`, `OfflineSnapshot.version` y `WatchSnapshot.version`).
 - [ ] T035 [US3] Adaptar `build_dashboard.py` y `ui/exportar_app.js` para consumir snapshots y mantener artefactos generados ignorados.
 - [ ] T036 [P] [US3] Adaptar `apk/compilar.ps1`, `apk/config.xml` y la comprobacion `comprobar.py apk` para empaquetar el snapshot sin introducir red ni rutas de base de datos.
-- [ ] T037 [P] [US3] Adaptar `android/app/src/main/java/com/misentrenamientos/nativa/datos/Datos.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/App.kt`, `ActividadPantalla.kt`, `AgendaPantalla.kt`, `Comun.kt`, `FichaActividad.kt`, `FichaDia.kt`, `FormaPantalla.kt`, `Graficas.kt`, `HoyPantalla.kt`, `NotasPantalla.kt`, `NutricionPantalla.kt`, `PlanPantalla.kt`, `ResumenPantalla.kt`, `Tema.kt` y `android/paridad.json` para pintar snapshots sin recalcular el plan ni añadir Internet.
+- [ ] T037 [P] [US3] Adaptar `android/app/src/main/java/com/misentrenamientos/nativa/datos/Datos.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/App.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/ActividadPantalla.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/AgendaPantalla.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/Comun.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/FichaActividad.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/FichaDia.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/FormaPantalla.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/Graficas.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/HoyPantalla.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/NotasPantalla.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/NutricionPantalla.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/PlanPantalla.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/ResumenPantalla.kt`, `android/app/src/main/java/com/misentrenamientos/nativa/ui/Tema.kt` y `android/paridad.json` para pintar snapshots sin recalcular el plan ni añadir Internet.
 - [ ] T038 [P] [US3] Adaptar `connectiq/source/App.mc`, `Datos.mc`, `Fechas.mc`, `Pantallas.mc`, `VistaRapida.mc`, `VistaTexto.mc`, `connectiq/manifest.xml` y `connectiq/compilar.ps1` para snapshot reducido, permisos vacios y limites de tamano.
 - [ ] T039 [US3] Crear `backend/tests/integration/test_snapshots.py` y `frontend/tests/offline-regression.js` para version, secretos, nulos, offline y compatibilidad.
 - [ ] T040 [US3] Ejecutar `comprobar.py apk`, `android`, `connectiq`, `dashboard` y `navegador`, y demostrar SC-007/SC-008.
@@ -93,13 +93,13 @@
 
 ## Fase 7: Pulido y cierre transversal
 
-- [ ] T048 [P] Actualizar `ARQUITECTURA.md`, `README.md` y `docs/fuente/`; regenerar HTML solo mediante `docs/generar.py`.
+- [ ] T048 [P] Actualizar `ARQUITECTURA.md`, `README.md`, `.claude/rules/privacidad.md` y `docs/fuente/`; regenerar HTML solo mediante `docs/generar.py`.
 - [ ] T049 [P] Actualizar `CHANGELOG.md` y `docs/criterios.md` con FR/SC, ficheros, pruebas y resultados sin datos personales.
 - [ ] T050 Ejecutar prueba de rollback documentada en `quickstart.md` y comprobar fachadas antiguas.
 - [ ] T051 Ejecutar `comprobar.py coherencia`, `plan`, `dashboard`, `servidor`, `docs`, `specs`, `reglas`, `git` y `ci`; dejar cada resultado como OK u OMITIDA con motivo.
 - [ ] T052 Regenerar dashboard con `build_dashboard.py` sin sincronizar Garmin y revisar diez pestanas en escritorio, 375 px, claro/oscuro y consola.
 - [ ] T053 Revisar pendientes en `spec.md`, actualizar backlogs citados y preparar `handoff.md` para Claude Code.
-- [ ] T054 Crear `backend/tests/performance/test_local_latency.py` para medir `GET /api/v1/health` por debajo de 100 ms y `GET /api/v1/dashboard` por debajo de 2 s con fixtures; bloquear la retirada si hay una regresion superior al 20 por ciento.
+- [ ] T054 Crear `backend/tests/performance/test_local_latency.py` para verificar SC-011: `GET /api/v1/health` por debajo de 100 ms y `GET /api/v1/dashboard` por debajo de 2 s con fixtures; bloquear la retirada si hay una regresion superior al 20 por ciento.
 - [ ] T055 Cambiar `spec.md` a `cerrada` solo despues de implementar, verificar y documentar todas las tareas; no se ejecuta en planificacion.
 
 ## Dependencias y orden

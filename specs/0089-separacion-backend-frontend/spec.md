@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: refactorizar integralmente garmin-claude para disponer de un backend y un frontend independientes, bien organizados y mantenidos dentro del mismo repositorio (monorepo), conservando la interfaz, las funciones actuales, la privacidad, la compatibilidad operativa y la paridad entre salidas.
 
@@ -218,9 +218,11 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 | P3 | Docker, Kubernetes o microservicios | Expresamente fuera de requisitos obligatorios | baja | descartado (no es requisito de esta refactorización) |
 | P4 | Rediseño visual o cambio del plan deportivo | Fuera del objetivo de separación | baja | descartado (se conserva la interfaz y el plan) |
 | P5 | Nuevas pantallas o funciones de Connect IQ | Fuera del alcance; debe seguir independiente | baja | pendiente |
+| P6 | En la predicción de carrera, si falta el tiempo actual de una distancia, la diferencia se calcula como si fuera 0 (`predDatos` de `ui/forma.js` y su traslado) | Visto en T015; se conserva igual porque el traslado no cambia la lógica | media | pendiente |
 
 ## Registro de cambios de la spec
 
 - 2026-12-08 — creada en estado `borrador` tras auditoría del repositorio; rama `refactor/0089-separacion-backend-frontend`.
 - 2026-12-08 — el propietario aprueba la spec al solicitar la ejecución de `$speckit-plan`.
 - 2026-12-08 — el propietario aprueba el plan al solicitar la ejecución de `$speckit-tasks`.
+- 2026-12-08 — implementación en curso con Claude Code; T001–T015 verificadas. Nuevo pendiente P6.

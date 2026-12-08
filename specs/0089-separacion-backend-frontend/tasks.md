@@ -36,7 +36,7 @@
 
 - [X] T013 [P] [US1] Crear `backend/app/schemas/dashboard.py` con `DashboardResponse`, `Snapshot` y metadatos de sincronizacion (ver `data-model.md`, campos canonicos `Snapshot.version` y `Snapshot.generated_at`).
 - [X] T014 [P] [US1] Crear `backend/app/repositories/garmin_data.py` y `backend/app/repositories/training_plan.py` trasladando lecturas actuales sin cambiar SQL, usuario ni upserts.
-- [ ] T015 [US1] Crear `backend/app/domain/calculations/` para trasladar calculos de `datos_dashboard.py`, `coach.py`, `ui/plan.js`, `ui/agenda.js`, `ui/forma.js`, `ui/salud.js`, `ui/actividad.js`, `ui/nutricion.js`, `ui/peso.js`, `ui/resumen.js`, `ui/comparar.js` y `ui/articulos.js`, cubriendo entidades de `data-model.md` con pruebas unitarias.
+- [X] T015 [US1] Crear `backend/app/domain/calculations/` para trasladar calculos de `datos_dashboard.py`, `coach.py`, `ui/plan.js`, `ui/agenda.js`, `ui/forma.js`, `ui/salud.js`, `ui/actividad.js`, `ui/nutricion.js`, `ui/peso.js`, `ui/resumen.js`, `ui/comparar.js` y `ui/articulos.js`, cubriendo entidades de `data-model.md` con pruebas unitarias. Hecho el 2026-12-08 con equivalencia contra el código original; los textos del entrenador siguen en `coach.py`.
 - [ ] T016 [US1] Crear `backend/app/services/dashboard_service.py` para componer datos, plan y calculos en `DashboardResponse` sin importar presentacion.
 - [ ] T017 [US1] Crear `backend/app/api/v1/dashboard.py`, `notas.py`, `comidas.py` y `backend/app/api/router.py` con dashboard, health, notas y comidas de `contracts/api-v1.md`.
 - [ ] T018 [P] [US1] Crear `frontend/src/http/client.js` y `frontend/src/http/api.js` para consumir exclusivamente `/api/v1/`, normalizar errores y soportar operaciones de notas y comidas.

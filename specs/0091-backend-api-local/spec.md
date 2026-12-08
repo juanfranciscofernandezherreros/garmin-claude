@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: «Quiero que me pongas todo lo que sea funcionalidad en el backend con una API en ese directorio; organiza todo el directorio. Todo va contra la base de datos en local. Supabase no existe más».
 
@@ -149,6 +149,8 @@ La persona mantiene el backend, los comandos de producto, el frontend y las herr
 |---|---|---|---|---|
 | P1 | Añadir autenticación web multiusuario | El producto sigue siendo local y de un usuario configurado | baja | pendiente |
 | P2 | Sincronizar cambios hacia Garmin Connect desde la API | Requiere flujo explícito de confirmación, fuera de esta reorganización | baja | pendiente |
+| P3 | Probar con la base y los datos reales: `.env` con `GARMIN_DB_URL`, los `.bat`, las diez pestañas y una sincronización | SC-006; no se lee la base ni `.env` durante la implementación | alta | pendiente |
+| P4 | Compilar e instalar la APK, la app nativa y la del reloj con datos reales | SC-005; solo se piden aparte | media | pendiente |
 
 ## Registro de cambios de la spec
 
@@ -157,3 +159,4 @@ La persona mantiene el backend, los comandos de producto, el frontend y las herr
 
 - 2026-12-08 — plan, modelo, contrato, guía y tareas preparados; el propietario autoriza continuar sin preguntas y se registra la aprobación del plan.
 - 2026-12-08 — implementación iniciada por Claude Code en `refactor/0091-backend-api-local-cont`, a petición del propietario («Sí, impleméntala») tras avisarle de que la base local pasa a ser la única.
+- 2026-12-08 — cerrada por Claude Code: tareas verificadas con datos inventados y base desechable; SC-006 queda como no cumplido hasta probar la instalación real (P3).

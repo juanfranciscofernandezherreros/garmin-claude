@@ -611,6 +611,13 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0090 | SC-003 | Un cambio de pestaña sin cambios tarda al menos 0,5 s menos. | No cumple → backlog | 0090/P4: sin medir con datos reales hasta pasarlo a `main` |
 | 0090 | SC-004 | Los cambios de datos y de día aparecen al cambiar de pestaña. | Cumple | `test_pestanas.py` y navegador con datos inventados |
 | 0090 | SC-005 | `ci` y la generación en OK y las diez pestañas sin errores. | Cumple | `comprobar.py ci`, generación y navegador con datos inventados; con datos reales, 0090/P4 |
+| 0091 | SC-001 | Todas las funciones de producto se completan desde la web mediante la API local. | Cumple | Contrato `docs/openapi-v1.json`, `backend/tests/contract/` y `frontend/tests/dashboard-regression.js`, con datos inventados; con datos reales, 0091/P3 |
+| 0091 | SC-002 | Ni la configuración ni el código activo admiten Supabase ni una base remota. | Cumple | `backend/tests/unit/test_conexion.py` y `comprobar.py topologia` |
+| 0091 | SC-003 | Notas y comidas tienen un solo flujo en el backend y funcionan con PostgreSQL local. | Cumple | `backend/tests/integration/test_repositories.py` y `contract/test_dashboard.py`; sin `compat.py` ni `notas_local.py` |
+| 0091 | SC-004 | Ningún módulo de presentación consulta SQL ni conecta con Garmin. | Cumple | `comprobar.py topologia` |
+| 0091 | SC-005 | Cordova, Android y Connect IQ se generan desde la base local con la misma paridad. | Cumple | Generación desde un PostgreSQL desechable con datos inventados: `apk`, `android` y `connectiq` en OK; sin compilar ni instalar, 0091/P4 |
+| 0091 | SC-006 | Los lanzadores siguen funcionando y las comprobaciones aplicables terminan en OK. | No cumple → backlog | 0091/P3: `comprobar.py ci` en OK y lanzador probado con procesos falsos; los `.bat` no se han ejecutado sobre la instalación real |
+| 0091 | SC-007 | Se rechaza una configuración remota y, si la base falla, no se cambia de destino ni se muestran secretos. | Cumple | `backend/tests/unit/test_conexion.py` y pruebas de errores de la API |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

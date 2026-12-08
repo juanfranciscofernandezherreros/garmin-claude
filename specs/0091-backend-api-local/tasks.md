@@ -48,15 +48,15 @@
 
 **Prueba independiente**: pruebas CRUD, errores, seguridad local y aislamiento usando repositorios sintéticos y PostgreSQL efímero.
 
-- [ ] T012 [P] [US2] Completar plan en backend/app/api/v1/plan.py y backend/app/services/plan_service.py para leer, crear, reemplazar y borrar entradas con control de versión; cubrir PlanEntry.seccion, PlanEntry.clave, PlanEntry.datos y PlanHistory.operacion de data-model.md.
-- [ ] T013 [P] [US2] Añadir API de peso en backend/app/api/v1/peso.py, backend/app/services/peso_service.py, backend/app/repositories/garmin_data.py y backend/app/schemas/peso.py; cubrir Weight.fecha, Weight.origen, Weight.kg y Weight.user_id de data-model.md.
-- [ ] T014 [US2] Añadir API de báscula en backend/app/api/v1/bascula.py, backend/app/services/bascula_service.py, backend/app/repositories/garmin_data.py y backend/app/schemas/bascula.py; cubrir ScaleMeasurement.fecha, ScaleMeasurement.user_id, ScaleMeasurement.peso, ScaleMeasurement.puntuacion, ScaleMeasurement.grasa, ScaleMeasurement.grasa_perder, ScaleMeasurement.agua, ScaleMeasurement.visceral, ScaleMeasurement.osea, ScaleMeasurement.musculo, ScaleMeasurement.proteina, ScaleMeasurement.basal y ScaleMeasurement.edad de data-model.md.
-- [ ] T015 [US2] Consolidar Notas en backend/app/api/v1/notas.py, backend/app/services/apuntes_service.py, backend/app/repositories/notas.py y backend/app/schemas/apuntes.py; cubrir Nota.id, Nota.user_id, Nota.fecha, Nota.texto, Nota.creada y Nota.modificada de data-model.md.
-- [ ] T016 [US2] Consolidar Comidas en backend/app/api/v1/comidas.py, backend/app/services/apuntes_service.py, backend/app/repositories/comidas.py y backend/app/schemas/apuntes.py; cubrir Comida.id, Comida.user_id, Comida.fecha, Comida.momento, Comida.texto, Comida.creada y Comida.modificada de data-model.md.
-- [ ] T017 [US2] Registrar dashboard, vistas, comparación, plan, notas, comidas, peso, báscula y sync en backend/app/api/router.py, backend/app/api/v1/dashboard.py, backend/app/api/v1/vistas.py, backend/app/api/v1/plan.py, backend/app/api/v1/notas.py, backend/app/api/v1/comidas.py, backend/app/api/v1/peso.py, backend/app/api/v1/bascula.py y backend/app/api/v1/sync.py; aplicar contracts/api-v1.md.
-- [ ] T018 [US2] Actualizar backend/app/schemas/apuntes.py, plan.py, dashboard.py, backend/app/api/app.py, docs/openapi-v1.json y backend/tests/contract/test_dashboard.py; comprobar límites, errores, privacidad, cabeceras locales y ausencia de rutas SQL/remotas.
-- [ ] T019 [US2] Actualizar frontend/src/http/client.js, frontend/src/http/api.js y frontend/src/pages/notas.js para que las operaciones de producto llamen solo la API versionada; probar Notas y Comidas en frontend/tests/http-client.test.js.
-- [ ] T020 [US2] Retirar backend/app/api/compat.py cuando ningún cliente consuma /api/*; comprobar que las pantallas usan /api/v1/notas y /api/v1/comidas, sin duplicar validación ni exponer sus textos en logs.
+- [X] T012 [P] [US2] Completar plan en backend/app/api/v1/plan.py y backend/app/services/plan_service.py para leer, crear, reemplazar y borrar entradas con control de versión; cubrir PlanEntry.seccion, PlanEntry.clave, PlanEntry.datos y PlanHistory.operacion de data-model.md.
+- [X] T013 [P] [US2] Añadir API de peso en backend/app/api/v1/peso.py, backend/app/services/peso_service.py, backend/app/repositories/garmin_data.py y backend/app/schemas/peso.py; cubrir Weight.fecha, Weight.origen, Weight.kg y Weight.user_id de data-model.md.
+- [X] T014 [US2] Añadir API de báscula en backend/app/api/v1/bascula.py, backend/app/services/bascula_service.py, backend/app/repositories/garmin_data.py y backend/app/schemas/bascula.py; cubrir ScaleMeasurement.fecha, ScaleMeasurement.user_id, ScaleMeasurement.peso, ScaleMeasurement.puntuacion, ScaleMeasurement.grasa, ScaleMeasurement.grasa_perder, ScaleMeasurement.agua, ScaleMeasurement.visceral, ScaleMeasurement.osea, ScaleMeasurement.musculo, ScaleMeasurement.proteina, ScaleMeasurement.basal y ScaleMeasurement.edad de data-model.md.
+- [X] T015 [US2] Consolidar Notas en backend/app/api/v1/notas.py, backend/app/services/apuntes_service.py, backend/app/repositories/notas.py y backend/app/schemas/apuntes.py; cubrir Nota.id, Nota.user_id, Nota.fecha, Nota.texto, Nota.creada y Nota.modificada de data-model.md.
+- [X] T016 [US2] Consolidar Comidas en backend/app/api/v1/comidas.py, backend/app/services/apuntes_service.py, backend/app/repositories/comidas.py y backend/app/schemas/apuntes.py; cubrir Comida.id, Comida.user_id, Comida.fecha, Comida.momento, Comida.texto, Comida.creada y Comida.modificada de data-model.md.
+- [X] T017 [US2] Registrar dashboard, vistas, comparación, plan, notas, comidas, peso, báscula y sync en backend/app/api/router.py, backend/app/api/v1/dashboard.py, backend/app/api/v1/vistas.py, backend/app/api/v1/plan.py, backend/app/api/v1/notas.py, backend/app/api/v1/comidas.py, backend/app/api/v1/peso.py, backend/app/api/v1/bascula.py y backend/app/api/v1/sync.py; aplicar contracts/api-v1.md.
+- [X] T018 [US2] Actualizar backend/app/schemas/apuntes.py, plan.py, dashboard.py, backend/app/api/app.py, docs/openapi-v1.json y backend/tests/contract/test_dashboard.py; comprobar límites, errores, privacidad, cabeceras locales y ausencia de rutas SQL/remotas.
+- [X] T019 [US2] Actualizar frontend/src/http/client.js, frontend/src/http/api.js y frontend/src/pages/notas.js para que las operaciones de producto llamen solo la API versionada; probar Notas y Comidas en frontend/tests/http-client.test.js.
+- [X] T020 [US2] Retirar backend/app/api/compat.py cuando ningún cliente consuma /api/*; comprobar que las pantallas usan /api/v1/notas y /api/v1/comidas, sin duplicar validación ni exponer sus textos en logs.
 
 **Punto de control**: la interfaz usa API versionada y Notas no tiene ruta de persistencia paralela.
 
@@ -68,15 +68,15 @@
 
 **Prueba independiente**: búsqueda de imports fuera de backend, ejecución de comandos desde lanzadores y comprobación de topología.
 
-- [ ] T021 [US3] Trasladar datos_bd.py a backend/app/cli/datos.py y actualizar imports consumidores y documentación de comandos.
-- [ ] T022 [US3] Trasladar plan_bd.py a backend/app/cli/plan.py y asegurar que usa los mismos servicios/repositorios que la API.
-- [ ] T023 [US3] Trasladar garmin_login.py y backfill_stats.py a backend/app/cli/garmin_login.py y backend/app/cli/backfill_stats.py; mantener inicio de sesión y backfill como comandos locales.
-- [ ] T024 [US3] Trasladar garmin_sync.py y garmin_details.py a backend/app/cli/garmin_sync.py y backend/app/cli/garmin_details.py; integrar backend/app/integrations/garmin_client.py, backend/app/services/sync_service.py y probar persistencia local en backend/tests/integration/test_sync.py.
-- [ ] T025 [US3] Integrar coach.py y datos_dashboard.py en backend/app/domain/calculations/resumen.py y backend/app/services/dashboard_service.py; probar equivalencia en backend/tests/golden/test_referencia.py.
-- [ ] T026 [US3] Dividir build_dashboard.py entre datos/snapshots en backend/app/services/ y ensamblado/presentación en frontend/; conservar frontend/ensamblar.py en su área.
-- [ ] T027 [US3] Sustituir notas_local.py por backend/app/cli/servidor_local.py como launcher de API y frontend estático; eliminar el servidor legacy con SQL directo.
-- [ ] T028 [US3] Trasladar dashboard_al_dia.py a backend/app/cli/dashboard_al_dia.py y actualizar invocaciones para usar comandos backend sin operaciones destructivas de Git.
-- [ ] T029 [US3] Actualizar imports de comprobar.py, backend/tests/, frontend/tests/, Actualizar dashboard.bat, Abrir dashboard.bat y run_sync.bat; retirar backfill_stats.py, build_dashboard.py, coach.py, datos_bd.py, datos_dashboard.py, garmin_details.py, garmin_login.py, garmin_sync.py, notas_local.py, plan_bd.py y dashboard_al_dia.py de la raíz.
+- [X] T021 [US3] Trasladar datos_bd.py a backend/app/cli/datos.py y actualizar imports consumidores y documentación de comandos.
+- [X] T022 [US3] Trasladar plan_bd.py a backend/app/cli/plan.py y asegurar que usa los mismos servicios/repositorios que la API.
+- [X] T023 [US3] Trasladar garmin_login.py y backfill_stats.py a backend/app/cli/garmin_login.py y backend/app/cli/backfill_stats.py; mantener inicio de sesión y backfill como comandos locales.
+- [X] T024 [US3] Trasladar garmin_sync.py y garmin_details.py a backend/app/cli/garmin_sync.py y backend/app/cli/garmin_details.py; integrar backend/app/integrations/garmin_client.py, backend/app/services/sync_service.py y probar persistencia local en backend/tests/integration/test_sync.py.
+- [X] T025 [US3] Integrar coach.py y datos_dashboard.py en backend/app/domain/calculations/resumen.py y backend/app/services/dashboard_service.py; probar equivalencia en backend/tests/golden/test_referencia.py.
+- [X] T026 [US3] Dividir build_dashboard.py entre datos/snapshots en backend/app/services/ y ensamblado/presentación en frontend/; conservar frontend/ensamblar.py en su área.
+- [X] T027 [US3] Sustituir notas_local.py por backend/app/cli/servidor_local.py como launcher de API y frontend estático; eliminar el servidor legacy con SQL directo.
+- [X] T028 [US3] Trasladar dashboard_al_dia.py a backend/app/cli/dashboard_al_dia.py y actualizar invocaciones para usar comandos backend sin operaciones destructivas de Git.
+- [X] T029 [US3] Actualizar imports de comprobar.py, backend/tests/, frontend/tests/, Actualizar dashboard.bat, Abrir dashboard.bat y run_sync.bat; retirar backfill_stats.py, build_dashboard.py, coach.py, datos_bd.py, datos_dashboard.py, garmin_details.py, garmin_login.py, garmin_sync.py, notas_local.py, plan_bd.py y dashboard_al_dia.py de la raíz.
 
 **Punto de control**: la raíz ya no contiene implementación Python de producto.
 
@@ -88,14 +88,14 @@
 
 **Prueba independiente**: arranque cotidiano, navegación web en escritorio/móvil y lectura de snapshots sintéticos.
 
-- [ ] T030 [P] [US4] Actualizar frontend/src/app.js, frontend/src/http/client.js, frontend/src/http/api.js y frontend/serve.py para operar con backend en 5182 y frontend en 5180, sin SQL ni cálculos de producción.
-- [ ] T031 [US4] Actualizar backend/app/services/snapshot_service.py, backend/app/services/watch_snapshot.py y backend/app/integrations/snapshot_files.py para derivar OfflineSnapshot.version, OfflineSnapshot.generated_at, WatchSnapshot.version y WatchSnapshot.generated_at de datos locales.
-- [ ] T032 [US4] Actualizar pruebas de paridad de Cordova, Android y Connect IQ en backend/tests/integration/test_snapshots.py, frontend/tests/ y android/paridad.json con fixtures locales.
-- [ ] T033 [US4] Actualizar Abrir dashboard.bat, Actualizar dashboard.bat y run_sync.bat para llamar backend/app/cli y conservar el arranque/parada documentado.
-- [ ] T034 [US4] Actualizar README.md, CLAUDE.md, AGENTS.md, ARQUITECTURA.md y reglas activas para describir solo PostgreSQL local, la API y las ubicaciones nuevas; conservar specs cerradas como historial.
-- [ ] T035 [US4] Actualizar docs/fuente/ficheros.json, docs/fuente/historial.json, docs/criterios.md y CHANGELOG.md; regenerar docs/ingenieria-inversa.html con docs/generar.py.
-- [ ] T036 [US4] Actualizar comprobar.py, .github/workflows/ci.yml, backend/tests/unit/test_architecture.py y backend/tests/unit/test_topologia.py para validar ubicación, API y ausencia de conexión remota activa.
-- [ ] T037 [US4] Actualizar specs/README.md al cerrar la spec 0091 con el estado del producto y la nueva arquitectura.
+- [X] T030 [P] [US4] Actualizar frontend/src/app.js, frontend/src/http/client.js, frontend/src/http/api.js y frontend/serve.py para operar con backend en 5182 y frontend en 5180, sin SQL ni cálculos de producción.
+- [X] T031 [US4] Actualizar backend/app/services/snapshot_service.py, backend/app/services/watch_snapshot.py y backend/app/integrations/snapshot_files.py para derivar OfflineSnapshot.version, OfflineSnapshot.generated_at, WatchSnapshot.version y WatchSnapshot.generated_at de datos locales.
+- [X] T032 [US4] Actualizar pruebas de paridad de Cordova, Android y Connect IQ en backend/tests/integration/test_snapshots.py, frontend/tests/ y android/paridad.json con fixtures locales.
+- [X] T033 [US4] Actualizar Abrir dashboard.bat, Actualizar dashboard.bat y run_sync.bat para llamar backend/app/cli y conservar el arranque/parada documentado.
+- [X] T034 [US4] Actualizar README.md, CLAUDE.md, AGENTS.md, ARQUITECTURA.md y reglas activas para describir solo PostgreSQL local, la API y las ubicaciones nuevas; conservar specs cerradas como historial.
+- [X] T035 [US4] Actualizar docs/fuente/ficheros.json, docs/fuente/historial.json, docs/criterios.md y CHANGELOG.md; regenerar docs/ingenieria-inversa.html con docs/generar.py.
+- [X] T036 [US4] Actualizar comprobar.py, .github/workflows/ci.yml, backend/tests/unit/test_architecture.py y backend/tests/unit/test_topologia.py para validar ubicación, API y ausencia de conexión remota activa.
+- [X] T037 [US4] Actualizar specs/README.md al cerrar la spec 0091 con el estado del producto y la nueva arquitectura.
 
 **Punto de control**: los lanzadores siguen funcionando y todas las salidas usan datos de la base local.
 
@@ -105,13 +105,13 @@
 
 **Objetivo**: verificar el cambio, actualizar documentación y cerrar la spec.
 
-- [ ] T038 Ejecutar comprobar.py coherencia, contrato, topologia, reglas, servidor y CI; las pruebas omitidas deben llevar motivo.
-- [ ] T039 Ejecutar backend/app/cli/generar_dashboard.py para regenerar dashboard y snapshots sin sincronizar con Garmin real; usar solo base temporal o fixtures.
-- [ ] T040 Revisar frontend/tests/dashboard-regression.js y frontend/tests/offline-regression.js en navegador de escritorio y 375 px, tema claro/oscuro, consola sin errores ni scroll horizontal.
-- [ ] T041 Ejecutar backend/tests/unit/test_config.py, backend/tests/integration/test_repositories.py, backend/tests/integration/test_sync.py, backend/tests/contract/test_dashboard.py, backend/tests/contract/test_openapi.py, backend/tests/golden/test_referencia.py, backend/tests/performance/test_local_latency.py y frontend/tests/dashboard-regression.js, offline-regression.js y http-client.test.js con fixtures; no marcar no ejecutado como superado.
-- [ ] T042 Actualizar ARQUITECTURA.md con el mapa final de procesos, módulos, rutas, API, lanzadores y flujos de datos.
-- [ ] T043 Verificar docs/fuente/ficheros.json, docs/fuente/historial.json y docs/ingenieria-inversa.html con comprobar.py docs después de la regeneración.
-- [ ] T044 Revisar pendientes de specs/0091-backend-api-local/spec.md; no reescribir specs históricas cerradas.
+- [X] T038 Ejecutar comprobar.py coherencia, contrato, topologia, reglas, servidor y CI; las pruebas omitidas deben llevar motivo.
+- [X] T039 Ejecutar backend/app/cli/generar_dashboard.py para regenerar dashboard y snapshots sin sincronizar con Garmin real; usar solo base temporal o fixtures.
+- [X] T040 Revisar frontend/tests/dashboard-regression.js y frontend/tests/offline-regression.js en navegador de escritorio y 375 px, tema claro/oscuro, consola sin errores ni scroll horizontal.
+- [X] T041 Ejecutar backend/tests/unit/test_config.py, backend/tests/integration/test_repositories.py, backend/tests/integration/test_sync.py, backend/tests/contract/test_dashboard.py, backend/tests/contract/test_openapi.py, backend/tests/golden/test_referencia.py, backend/tests/performance/test_local_latency.py y frontend/tests/dashboard-regression.js, offline-regression.js y http-client.test.js con fixtures; no marcar no ejecutado como superado.
+- [X] T042 Actualizar ARQUITECTURA.md con el mapa final de procesos, módulos, rutas, API, lanzadores y flujos de datos.
+- [X] T043 Verificar docs/fuente/ficheros.json, docs/fuente/historial.json y docs/ingenieria-inversa.html con comprobar.py docs después de la regeneración.
+- [X] T044 Revisar pendientes de specs/0091-backend-api-local/spec.md; no reescribir specs históricas cerradas.
 - [ ] T045 Confirmar spec cerrada, todas las tareas verificadas, aprobaciones registradas y cierre válido con comprobar.py specs.
 - [ ] T046 Comprobar git status, git diff --check, core.hooksPath y rama; entregar lista de cambios, commits y verificaciones.
 

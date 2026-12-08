@@ -12,7 +12,7 @@ export function Table({
   className?: string;
 }) {
   return (
-    <div className={cn('max-h-[420px] overflow-auto', className)} tabIndex={0} role="region" aria-label={etiqueta}>
+    <div className={cn('relative max-h-[420px] overflow-auto', className)} tabIndex={0} role="region" aria-label={etiqueta}>
       <table className="w-full border-collapse text-[13px] whitespace-nowrap">{children}</table>
     </div>
   );

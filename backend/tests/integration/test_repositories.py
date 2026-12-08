@@ -71,6 +71,12 @@ class DatosTest(BaseEfimera):
                          [["70.55", "20.0"]])
         self.assertEqual(self.sql("SELECT count(*) FROM garmin.pesos WHERE fecha BETWEEN '2026-10-01' AND '2026-10-31'")[0][0], 1)
 
+    def test_si_se_cae_la_conexion_se_rehace_una_vez(self):
+        with datos_bd.BD() as bd:
+            bd.con.close()
+            bd.guardar_metrica("tras-el-corte", {"a": 1})
+        self.assertEqual(self.sql("SELECT count(*) FROM garmin.metricas WHERE nombre = 'tras-el-corte'")[0][0], 1)
+
     def test_leer_todo(self):
         with datos_bd.BD() as bd:
             bd.guardar_actividad(actividad(4), detalle={"splits": []})

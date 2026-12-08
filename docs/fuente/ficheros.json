@@ -2633,5 +2633,10 @@
   "grupo": "Pruebas",
   "que": "Snapshot válido, antiguo, roto y ausente.",
   "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/charts.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Cada gráfica se dibuja y tiene su tabla; capturas de las pestañas.",
+  "cuando": "Al probar"
  }
 }

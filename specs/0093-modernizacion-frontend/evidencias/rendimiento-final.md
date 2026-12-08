@@ -41,3 +41,19 @@ Las diferencias son mucho mayores que el ruido anotado en `rendimiento-inicial.m
 ## Qué queda
 
 El propietario ha aceptado estas cifras. Si más adelante se quiere optimizar, por dónde empezar (reutilizar las gráficas entre pestañas, dibujarlas por turnos, separar ECharts de la carga inicial y revisar el filtrado). No se ha medido en un móvil real ni sin frenar la CPU.
+
+## Después: ECharts con la primera gráfica (T030, 2026-12-09)
+
+La web conectada carga ECharts cuando va a dibujar; el HTML sin conexión lo lleva dentro. Medido con la misma orden `--react`, en otra sesión:
+
+| Dato | Antes | Después |
+|---|---|---|
+| Arranque | 169,4 ms | 120,6 ms |
+| Carga | 628,3 ms | 496,6 ms |
+| Bytes en la carga | 1 181 360 | 606 653 |
+| Cambio de pestaña | 737,2 ms | 772,6 ms |
+| Gráfica | 1 734 ms | 1 557,6 ms |
+| Filtrado | 261,5 ms | 224,6 ms |
+| Memoria | 7,5 MB | 7,6 MB |
+
+Arranque, carga y bytes mejoran; el resto está dentro del ruido. SC-007 sigue sin cumplirse.

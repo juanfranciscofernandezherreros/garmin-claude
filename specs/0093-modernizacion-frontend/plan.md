@@ -4,7 +4,7 @@
 
 **Rama**: `refactor/0093-modernizacion-frontend`
 
-**Estado del plan**: aprobado por el propietario el 2026-12-08. La implementación continúa pendiente de autorización de su fase conforme al proceso del proyecto.
+**Estado del plan**: aprobado por el propietario el 2026-12-08. Conforme a `AGENTS.md`, la aprobación registrada de la spec y este plan habilita la implementación tras completar tareas y análisis; integración en `main` sigue requiriendo «pásalo».
 
 ## Resumen
 

@@ -12,6 +12,11 @@ const ROOT = path.resolve(__dirname, '..', '..', '..');
 const PYTHON = process.env.PYTHON || path.join(ROOT, '.venv', 'Scripts', 'python.exe');
 const BASE = Number(process.env.GARMIN_PRUEBA_BASE || 5280);
 const HOY = '2026-12-08T10:30:00';  // el «hoy» de los fixtures
+const REACT = process.argv.includes('--react');  // mide o captura la web nueva
+// Cuándo está la página con sus datos pintados, en cada interfaz
+const LISTA = REACT
+  ? `!!document.querySelector('main h2') && !document.querySelector('main [role="status"] .sr-only')`
+  : 'document.body.dataset.lista === "1"';
 
 const espera = (ms) => new Promise(r => setTimeout(r, ms));
 const libre = (puerto) => new Promise(ok => {
@@ -28,7 +33,7 @@ async function conNavegador(trabajo) {
   for (const p of [BASE, BASE + 1, BASE + 2]) {
     if (!await libre(p)) throw new Error(`el puerto ${p} está ocupado: usa GARMIN_PRUEBA_BASE`);
   }
-  const servidor = spawn(PYTHON, [path.join(__dirname, 'servidor_fixtures.py'), String(BASE)],
+  const servidor = spawn(PYTHON, [path.join(__dirname, 'servidor_fixtures.py'), String(BASE), ...(REACT ? ['react'] : [])],
     {cwd: ROOT, env: {...process.env, PYTHONIOENCODING: 'utf-8'}, stdio: ['pipe', 'pipe', 'inherit']});
   let navegador, perfil, ws;
   try {
@@ -96,7 +101,7 @@ async function conNavegador(trabajo) {
       }
       throw new Error(`no ocurre a tiempo: ${expresion}`);
     };
-    const abrir = async (ruta, lista = 'document.body.dataset.lista === "1"') => {
+    const abrir = async (ruta, lista = LISTA) => {
       let quitar;
       const cargada = new Promise(ok => { quitar = m => { if (m.method === 'Page.loadEventFired') ok(); }; oyentes.add(quitar); });
       await cdp('Page.navigate', {url: `http://127.0.0.1:${BASE}/${ruta}`});
@@ -115,4 +120,4 @@ async function conNavegador(trabajo) {
   }
 }
 
-module.exports = {conNavegador, espera, ROOT, PYTHON, BASE};
+module.exports = {conNavegador, espera, ROOT, PYTHON, BASE, REACT, LISTA};

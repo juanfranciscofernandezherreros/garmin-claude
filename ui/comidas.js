@@ -12,14 +12,5 @@ function momentoPropuesto(hora,delDia){
  const porHora=hora<11?1:hora<13?2:hora<16?3:hora<20?4:5;
  return delDia.some(c=>c.momento===porHora)?6:porHora}
 const COMIDAS_AVISO='La agenda de comidas se escribe y se lee en el ordenador: abre el dashboard con «Abrir dashboard.bat». Si abres el fichero suelto o usas el móvil, no puede guardar.';
-async function comidasApi(metodo,ruta,cuerpo){
- if(!location.protocol.startsWith('http'))throw new Error(COMIDAS_AVISO);
- let r,d;
- try{r=await fetch('api/comidas'+ruta,{method:metodo,headers:{'X-Notas':'1','Content-Type':'application/json'},body:cuerpo?JSON.stringify(cuerpo):undefined})}
- catch(e){throw new Error('No responde el programa del dashboard. Vuelve a abrirlo con «Abrir dashboard.bat».')}
- // Sin el programa (otro servidor o la app del móvil) no llega JSON
- if(!(r.headers.get('content-type')||'').includes('application/json'))throw new Error(COMIDAS_AVISO);
- try{d=await r.json()}catch(e){throw new Error('Respuesta no válida.')}
- if(!r.ok)throw new Error(d.error||'No se ha podido completar.');
- return d;
-}
+// La página conectada la sustituye por la API local (pages/comidas.js); con los datos dentro no se puede guardar
+async function comidasApi(){throw new Error(COMIDAS_AVISO)}

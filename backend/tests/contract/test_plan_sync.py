@@ -52,6 +52,9 @@ class ServicioPlan:
     def cambiar(self, *args):
         return plan_service.cambiar(*args, repo=self.repo)
 
+    def borrar(self, *args):
+        return plan_service.borrar(*args, repo=self.repo)
+
 
 def correcto(script, segundos):
     return 0, "Sync OK (7 días): 1 actividades nuevas\nActividad actualizada: 123 (nombre)\n", ""

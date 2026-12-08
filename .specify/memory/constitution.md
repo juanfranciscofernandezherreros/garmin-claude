@@ -1,7 +1,9 @@
 <!--
 Informe de sincronización
-- Versión: 2.2.0 → 2.3.0 (menor: la base la elige `.env`, spec 0088)
-- Principios II y III: los datos viven en la base que elige `.env` (Supabase o PostgreSQL local en loopback); sin TLS solo en loopback; la cadena nunca se muestra.
+- Versión: 2.3.0 → 3.0.0 (mayor: cambia el principio II; la única base es PostgreSQL local, spec 0091)
+- Principio II: los datos viven solo en el PostgreSQL de este ordenador, en loopback; ni base remota ni de reserva; la API local es la puerta de la interfaz.
+- Principios I, III, V y VI y restricciones técnicas: las órdenes de producto pasan a `backend/app/cli/` y los cálculos son del backend.
+- Anterior, 2.2.0 → 2.3.0 (spec 0088): la base la elegía `.env`.
 - Anterior, 2.1.0 → 2.2.0 (spec 0082). Principio IX: colaboración entre agentes. Codex analiza y planifica, Claude Code implementa y verifica, el usuario aprueba; contrato común en AGENTS.md; transferencia manual por la rama y los artefactos de la spec; un solo agente escribiendo por cambio; si no hay Codex, Claude hace el flujo completo como hasta ahora.
 - Principio III: los skills de Spec Kit para Codex (.agents/skills/) los genera Spec Kit y no cuentan como skills propios; «nada programado» vale para cualquier agente.
 - Gobierno: la constitución manda también sobre AGENTS.md.
@@ -18,7 +20,7 @@ Panel personal de entrenamiento a partir de Garmin Connect. **Aquí viven las re
 
 ### I. La media maratón manda
 
-Todo el entrenamiento va pensado para la media maratón objetivo de la temporada. El objetivo de tiempo y su ritmo salen **solo** de `textos.objetivo` del plan (`plan_bd.resolver()`).
+Todo el entrenamiento va pensado para la media maratón objetivo de la temporada. El objetivo de tiempo y su ritmo salen **solo** de `textos.objetivo` del plan (`resolver()` de `backend/app/domain/plan_formato.py`).
 
 - Cada spec DEBE decir qué aporta a la media: ritmo de media, umbral, tiradas largas o volumen. Si no aporta, lo DEBE decir.
 - Al explicar una sesión, análisis o propuesta, se dice qué aporta a la media; si no aporta, también.
@@ -30,8 +32,8 @@ Todo el entrenamiento va pensado para la media maratón objetivo de la temporada
 - NUNCA van datos personales concretos (peso, salud, resultados con nombre) a commits, specs, backlog, changelog, README ni servicios externos. Se habla de lógica y de números agregados.
 - NUNCA se suben a git `data/`, `.garmin_tokens`, `.env`, `dashboard.html`, logs, `connectiq/resources/jsonData/` ni ficheros con credenciales.
 - La contraseña de Garmin no se pide, no se lee y no se guarda.
-- Los datos viven en la base que elige `.env` (spec 0088): Supabase o PostgreSQL local, solo en loopback; siempre esquema `garmin`. Sin TLS solo en `localhost`, `127.0.0.1` y `::1`; la cadena de conexión nunca se muestra. En Supabase, RLS sin políticas y sin exponerlo en la API. Toda lectura o escritura nueva filtra por `usuario_actual()`.
-- `notas_local.py` solo escucha en `127.0.0.1`, con rutas fijas, y no registra el texto de las notas ni de las comidas.
+- Los datos viven **solo** en el PostgreSQL de este ordenador (spec 0091), esquema `garmin`. La cadena va en `GARMIN_DB_URL` y solo se admite `localhost`, `127.0.0.1` o `::1`: cualquier otro host se rechaza antes de conectar. No hay base remota ni de reserva. La cadena de conexión nunca se muestra y el servidor de la base no se abre a la red. Toda lectura o escritura nueva filtra por `usuario_actual()`.
+- La API local (`backend/`) solo escucha en `127.0.0.1`, con rutas fijas, valida host, origen y cabecera local, y no registra el texto de las notas ni de las comidas. La interfaz llega a los datos solo por ella.
 
 ### III. Decide el usuario
 
@@ -39,7 +41,7 @@ Todo el entrenamiento va pensado para la media maratón objetivo de la temporada
 - Los cambios del plan de entrenamiento (kilómetros, series, descansos, objetivos) se proponen; NO se cambian por cuenta propia.
 - Commits solo en la rama del cambio; push, PR, merge, etiquetas y despliegues, solo con su autorización (principio VIII). Para pasar a main, la regla `pasar-a-main.md`.
 - NADA se escribe en Garmin Connect (entrenamientos, material) sin confirmación explícita (`--ejecutar`).
-- Los datos de Garmin de la base elegida se escriben solo con la sincronización y `datos_bd.py`.
+- Los datos de Garmin de la base se escriben solo con la sincronización; el peso y la báscula, con la API local o `backend/app/cli/datos.py`.
 - Todo se ejecuta a mano, cuando el usuario lo pide; no hay nada programado que dependa de un agente. El proyecto tiene un solo skill propio, `dashboard-al-dia`; los `/speckit-*` de Claude son del usuario y los `$speckit-*` de Codex (`.agents/skills/`) los genera Spec Kit y no se editan a mano. Si solo pide ver o regenerar el dashboard, NO se sincroniza con Garmin.
 - NO se toca sin preguntar: la zapatilla y los entrenamientos ya cargados en Garmin; la carpeta antigua `C:\Develop\garmin-apk` (spec 0032); la carpeta `data/`, que ya no se usa.
 
@@ -54,12 +56,12 @@ Cada dato vive en un sitio (carreras, objetivo, fases, bloques, semana tipo, art
 ### VI. Una interfaz, todas las salidas
 
 - El dashboard es un único HTML sin recursos externos (librerías, fuentes, scripts), con tema claro y oscuro y usable a 375 px sin scroll horizontal.
-- Web y APK de Cordova son el mismo HTML. La app nativa replica cada tarjeta en el mismo cambio (`android/paridad.json`); la única diferencia querida es el menú. La lógica común va en `ui/*.js` sin DOM.
+- Web y APK de Cordova son el mismo HTML. La app nativa replica cada tarjeta en el mismo cambio (`android/paridad.json`); la única diferencia querida es el menú. Los cálculos de producto son del backend; `ui/*.js`, sin DOM, queda para la app nativa y las comprobaciones.
 - El reloj no calcula nada del plan, no usa red ni permisos y se compila solo cuando se pide.
 
 ### VII. Verificado y documentado
 
-- Nada se da por hecho sin verificarlo: las comprobaciones de `comprobar.py` que toquen en OK, la regeneración (`build_dashboard.py`, sin sincronizar) en OK y revisión en el navegador, en escritorio y a 375 px, con la consola sin errores.
+- Nada se da por hecho sin verificarlo: las comprobaciones de `comprobar.py` que toquen en OK, la regeneración (`backend/app/cli/generar_dashboard.py`, sin sincronizar) en OK y revisión en el navegador, en escritorio y a 375 px, con la consola sin errores.
 - Cada cambio se documenta en la misma sesión: `ARQUITECTURA.md` (cada fichero, función, pestaña o tarea nueva; y `docs/fuente/` + `python docs/generar.py` si afecta a la arquitectura; `docs/ingenieria-inversa.html` NUNCA a mano), `CHANGELOG.md`, `docs/criterios.md` y el README si cambia el uso.
 
 ### VIII. Control de versiones con Git
@@ -92,7 +94,7 @@ Codex y Claude Code trabajan con **un solo proceso SDD**, esta constitución y l
 ## Restricciones técnicas
 
 - Python siempre con `.venv\Scripts\python.exe`; JSON con `encoding="utf-8"` y `ensure_ascii=False`.
-- `plan_bd.py` es el único que lee y escribe el plan, y `datos_bd.py` la única puerta a los datos de Garmin (`pg8000`, escrituras *upsert*).
+- Todo el SQL está en `backend/app/repositories/` (`pg8000`, escrituras *upsert*): `training_plan.py` es el único que lee y escribe el plan y `garmin_data.py` la única puerta a los datos de Garmin. El código de producto en Python vive en `backend/`.
 - Entre llamadas a la API de Garmin en bucle se mantiene la pausa existente.
 - Windows 11, PowerShell y Git Bash (rutas con `\` en PowerShell y `/c/...` en Git Bash); los `.bat` con CRLF y rutas relativas.
 
@@ -117,4 +119,4 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 2.3.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-07
+**Versión**: 3.0.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-08

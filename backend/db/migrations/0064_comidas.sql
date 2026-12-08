@@ -1,5 +1,5 @@
--- Spec 0064: agenda de comidas del día. La lee y escribe notas_local.py.
--- Idempotente. Sin políticas de RLS: la clave pública no lee ni escribe nada.
+-- Spec 0064: agenda de comidas del día. La lee y escribe app/repositories/comidas.py.
+-- Idempotente.
 CREATE TABLE IF NOT EXISTS garmin.comidas (
     user_id BIGINT NOT NULL REFERENCES garmin.users (id),
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -11,5 +11,3 @@ CREATE TABLE IF NOT EXISTS garmin.comidas (
 );
 CREATE INDEX IF NOT EXISTS comidas_usuario ON garmin.comidas (user_id, fecha);
 ALTER TABLE garmin.comidas ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON garmin.comidas FROM anon, authenticated;
-REVOKE ALL ON ALL SEQUENCES IN SCHEMA garmin FROM anon, authenticated;

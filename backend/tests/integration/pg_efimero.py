@@ -14,7 +14,7 @@ from pathlib import Path
 from unittest import mock
 
 RAIZ = Path(__file__).resolve().parents[3]
-ESQUEMA = RAIZ / "db" / "esquema_supabase.sql"
+ESQUEMA = RAIZ / "backend" / "db" / "schema.sql"
 USUARIO, OTRO = "prueba", "otro"
 
 
@@ -51,8 +51,8 @@ class BaseEfimera(unittest.TestCase):
         cls.addClassCleanup(_orden, pg_ctl, "-D", str(datos), "-m", "immediate", "-w", "stop")
         base = (psql, "-h", "127.0.0.1", "-p", str(puerto), "-U", "postgres", "-v", "ON_ERROR_STOP=1")
         _orden(*base, "-d", "postgres", "-c", "CREATE DATABASE garmin")
-        _orden(*base, "-d", "garmin", "-c", "CREATE ROLE anon; CREATE ROLE authenticated")
         _orden(*base, "-d", "garmin", "-f", str(ESQUEMA))
+        cls.psql = (*base, "-d", "garmin")
         _orden(*base, "-d", "garmin", "-c",
                f"INSERT INTO garmin.users (username) VALUES ('{USUARIO}'), ('{OTRO}')")
         entorno = mock.patch.dict(os.environ, {
@@ -61,12 +61,16 @@ class BaseEfimera(unittest.TestCase):
         cls.addClassCleanup(entorno.stop)
 
     def sql(self, consulta, **parametros):
-        import plan_bd
-        con = plan_bd.conectar()
+        from app.repositories import connection
+        con = connection.conectar()
         try:
             return con.run(consulta, **parametros)
         finally:
             con.close()
+
+    def aplicar(self, fichero):
+        """Aplica un .sql a la base de prueba, como lo haría quien instala."""
+        _orden(*self.psql, "-f", str(fichero))
 
     def como(self, usuario):
         """Durante el bloque, el usuario activo es otro."""

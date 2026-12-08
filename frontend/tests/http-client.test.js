@@ -110,3 +110,17 @@ test('el origen de la API se puede configurar',async()=>{
  try{assert.strictEqual(crearCliente().origen,'http://127.0.0.1:6001')}
  finally{delete globalThis.GARMIN_API_ORIGIN}
 });
+
+test('el dashboard condicional manda la marca y sin cambios no trae nada (spec 0090)',async()=>{
+ const con=(estado,marca)=>({ok:estado<300,status:estado,
+  headers:{get:n=>n.toLowerCase()==='etag'?marca:'application/json'},json:async()=>({version:'1'})});
+ let siguiente=con(200,'"a1"');
+ const {llamadas,api}=falso(()=>siguiente);
+ assert.deepStrictEqual(await api.dashboardSiCambia(null),{datos:{version:'1'},marca:'"a1"'});
+ siguiente=con(304,'"a1"');
+ assert.strictEqual(await api.dashboardSiCambia('"a1"'),null);
+ siguiente=con(200,'"b2"');
+ await api.dashboardSiCambia(null,true);
+ assert.deepStrictEqual(llamadas.map(l=>[l.url.split('/api/v1/')[1],l.init.headers['If-None-Match']]),
+  [['dashboard',undefined],['dashboard','"a1"'],['dashboard?fresco=true',undefined]]);
+});

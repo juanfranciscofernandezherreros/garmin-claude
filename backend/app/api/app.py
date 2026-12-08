@@ -17,14 +17,16 @@ VERSION_API = "1"
 SWAGGER = Path(__file__).resolve().parents[3] / "ui" / "vendor" / "swagger-ui"
 RUTA_DOCS = "/api/v1/docs"
 # La página y sus dos ficheros no llevan datos: el navegador no puede ponerles la cabecera local
-SIN_CABECERA = frozenset({RUTA_DOCS, RUTA_DOCS + "/swagger-ui-bundle.js", RUTA_DOCS + "/swagger-ui.css", "/api/docs"})
+SIN_CABECERA = frozenset({RUTA_DOCS, RUTA_DOCS + "/swagger-ui-bundle.js", RUTA_DOCS + "/swagger-ui.css"})
 ETIQUETAS = [
     {"name": "estado", "description": "Si la API responde, sin datos personales."},
     {"name": "dashboard", "description": "Los datos de las diez pestañas."},
     {"name": "vistas", "description": "Resultados calculados que la página solo pinta."},
     {"name": "notas", "description": "Notas del usuario."},
     {"name": "comidas", "description": "Agenda de comidas."},
-    {"name": "plan", "description": "Plan de entrenamiento, con control de versión. No borra."},
+    {"name": "peso", "description": "Pesajes de Garmin y apuntados a mano."},
+    {"name": "bascula", "description": "Mediciones de composición corporal."},
+    {"name": "plan", "description": "Plan de entrenamiento, con control de versión e historial."},
     {"name": "sync", "description": "Sincronización con Garmin: solo lectura de Garmin y sin parámetros."},
 ]
 _DESCRIPCION_ERROR = {400: "Petición o regla no válida", 403: "Origen, host o cabecera no permitidos",

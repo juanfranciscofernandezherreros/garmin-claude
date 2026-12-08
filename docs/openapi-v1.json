@@ -43,6 +43,181 @@
     "title": "ApiError",
     "type": "object"
    },
+   "BasculaCambio": {
+    "additionalProperties": false,
+    "properties": {
+     "agua": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Agua"
+     },
+     "basal": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Basal"
+     },
+     "edad": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Edad"
+     },
+     "grasa": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grasa"
+     },
+     "grasa_perder": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grasa Perder"
+     },
+     "musculo": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Musculo"
+     },
+     "osea": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Osea"
+     },
+     "peso": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Peso"
+     },
+     "proteina": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proteina"
+     },
+     "puntuacion": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Puntuacion"
+     },
+     "visceral": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Visceral"
+     }
+    },
+    "title": "BasculaCambio",
+    "type": "object"
+   },
+   "Borrado": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fecha"
+    ],
+    "title": "Borrado",
+    "type": "object"
+   },
    "Comida": {
     "additionalProperties": false,
     "properties": {
@@ -312,6 +487,158 @@
     "title": "HealthResponse",
     "type": "object"
    },
+   "Medicion": {
+    "additionalProperties": false,
+    "properties": {
+     "agua": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Agua"
+     },
+     "basal": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Basal"
+     },
+     "edad": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Edad"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "grasa": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grasa"
+     },
+     "grasa_perder": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grasa Perder"
+     },
+     "musculo": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Musculo"
+     },
+     "osea": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Osea"
+     },
+     "peso": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Peso"
+     },
+     "proteina": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proteina"
+     },
+     "puntuacion": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Puntuacion"
+     },
+     "visceral": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Visceral"
+     }
+    },
+    "required": [
+     "fecha"
+    ],
+    "title": "Medicion",
+    "type": "object"
+   },
+   "Mediciones": {
+    "additionalProperties": false,
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/Medicion"
+      },
+      "title": "Items",
+      "type": "array"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Mediciones",
+    "type": "object"
+   },
    "Nota": {
     "additionalProperties": false,
     "properties": {
@@ -386,6 +713,68 @@
     "title": "Notas",
     "type": "object"
    },
+   "Peso": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "kg": {
+      "title": "Kg",
+      "type": "number"
+     },
+     "origen": {
+      "title": "Origen",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fecha",
+     "origen",
+     "kg"
+    ],
+    "title": "Peso",
+    "type": "object"
+   },
+   "PesoNuevo": {
+    "additionalProperties": false,
+    "properties": {
+     "kg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "title": "Kg"
+     }
+    },
+    "required": [
+     "kg"
+    ],
+    "title": "PesoNuevo",
+    "type": "object"
+   },
+   "Pesos": {
+    "additionalProperties": false,
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/Peso"
+      },
+      "title": "Items",
+      "type": "array"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Pesos",
+    "type": "object"
+   },
    "PlanCambio": {
     "additionalProperties": false,
     "properties": {
@@ -436,6 +825,39 @@
      "datos"
     ],
     "title": "PlanCambio",
+    "type": "object"
+   },
+   "PlanEntrada": {
+    "additionalProperties": false,
+    "properties": {
+     "datos": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "items": {},
+        "type": "array"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Datos"
+     },
+     "expected_version": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Expected Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "expected_version",
+     "datos"
+    ],
+    "title": "PlanEntrada",
     "type": "object"
    },
    "PlanResponse": {
@@ -568,6 +990,259 @@
  },
  "openapi": "3.1.0",
  "paths": {
+  "/api/v1/bascula": {
+   "get": {
+    "operationId": "listar_api_v1_bascula_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Mediciones"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Listar",
+    "tags": [
+     "bascula"
+    ]
+   }
+  },
+  "/api/v1/bascula/{fecha}": {
+   "delete": {
+    "operationId": "borrar_api_v1_bascula__fecha__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "fecha",
+      "required": true,
+      "schema": {
+       "title": "Fecha",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Borrado"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Borrar",
+    "tags": [
+     "bascula"
+    ]
+   },
+   "put": {
+    "operationId": "poner_api_v1_bascula__fecha__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "fecha",
+      "required": true,
+      "schema": {
+       "title": "Fecha",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BasculaCambio"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Medicion"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Poner",
+    "tags": [
+     "bascula"
+    ]
+   }
+  },
   "/api/v1/comidas": {
    "get": {
     "operationId": "listar_api_v1_comidas_get",
@@ -1012,6 +1687,34 @@
   "/api/v1/dashboard": {
    "get": {
     "operationId": "dashboard_api_v1_dashboard_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "fresco",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Fresco",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-none-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-None-Match"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "content": {
@@ -1023,6 +1726,9 @@
       },
       "description": "Successful Response"
      },
+     "304": {
+      "description": "Sin cambios desde la marca de If-None-Match"
+     },
      "403": {
       "content": {
        "application/json": {
@@ -1032,6 +1738,16 @@
        }
       },
       "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
      },
      "500": {
       "content": {
@@ -1083,6 +1799,16 @@
        }
       },
       "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
      },
      "500": {
       "content": {
@@ -1457,6 +2183,259 @@
     ]
    }
   },
+  "/api/v1/peso": {
+   "get": {
+    "operationId": "listar_api_v1_peso_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Pesos"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Listar",
+    "tags": [
+     "peso"
+    ]
+   }
+  },
+  "/api/v1/peso/{fecha}": {
+   "delete": {
+    "operationId": "borrar_api_v1_peso__fecha__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "fecha",
+      "required": true,
+      "schema": {
+       "title": "Fecha",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Borrado"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Borrar",
+    "tags": [
+     "peso"
+    ]
+   },
+   "put": {
+    "operationId": "poner_api_v1_peso__fecha__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "fecha",
+      "required": true,
+      "schema": {
+       "title": "Fecha",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PesoNuevo"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Peso"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Poner",
+    "tags": [
+     "peso"
+    ]
+   }
+  },
   "/api/v1/plan": {
    "get": {
     "operationId": "leer_api_v1_plan_get",
@@ -1622,6 +2601,255 @@
      }
     },
     "summary": "Cambiar",
+    "tags": [
+     "plan"
+    ]
+   }
+  },
+  "/api/v1/plan/{seccion}/{clave}": {
+   "delete": {
+    "operationId": "borrar_api_v1_plan__seccion___clave__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "seccion",
+      "required": true,
+      "schema": {
+       "enum": [
+        "carreras",
+        "semanas",
+        "detalle",
+        "dias",
+        "textos"
+       ],
+       "title": "Seccion",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "clave",
+      "required": true,
+      "schema": {
+       "maxLength": 200,
+       "minLength": 1,
+       "title": "Clave",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "expected_version",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "title": "Expected Version",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PlanVersion"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Borrar",
+    "tags": [
+     "plan"
+    ]
+   },
+   "put": {
+    "operationId": "poner_api_v1_plan__seccion___clave__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "seccion",
+      "required": true,
+      "schema": {
+       "enum": [
+        "carreras",
+        "semanas",
+        "detalle",
+        "dias",
+        "textos"
+       ],
+       "title": "Seccion",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "clave",
+      "required": true,
+      "schema": {
+       "maxLength": 200,
+       "minLength": 1,
+       "title": "Clave",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanEntrada"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PlanVersion"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Poner",
     "tags": [
      "plan"
     ]
@@ -1809,7 +3037,15 @@
    "name": "comidas"
   },
   {
-   "description": "Plan de entrenamiento, con control de versión. No borra.",
+   "description": "Pesajes de Garmin y apuntados a mano.",
+   "name": "peso"
+  },
+  {
+   "description": "Mediciones de composición corporal.",
+   "name": "bascula"
+  },
+  {
+   "description": "Plan de entrenamiento, con control de versión e historial.",
    "name": "plan"
   },
   {

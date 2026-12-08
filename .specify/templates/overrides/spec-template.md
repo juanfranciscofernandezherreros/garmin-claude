@@ -58,7 +58,7 @@
 
 ### Casos límite
 
-- ¿Qué pasa con [límite: sin datos de Garmin, Supabase sin conexión, semana sin plan, móvil a 375 px, tema oscuro]?
+- ¿Qué pasa con [límite: sin datos de Garmin, base local apagada, semana sin plan, móvil a 375 px, tema oscuro]?
 - ¿Cómo se comporta ante [error]?
 
 ## Requisitos *(obligatorio)*
@@ -75,7 +75,7 @@
 
 ### Datos implicados *(si el cambio toca datos)*
 
-- **[Dato]**: qué representa y de dónde sale (tabla de `garmin`, sección del plan, `datos_dashboard.py`…), sin detalles de implementación
+- **[Dato]**: qué representa y de dónde sale (tabla de `garmin`, sección del plan, `dashboard_service.py`…), sin detalles de implementación
 
 ## Criterios de éxito *(obligatorio)*
 
@@ -85,7 +85,7 @@
 
 - **SC-001**: [resultado comprobable, por ejemplo «la pestaña Plan enseña X en escritorio y a 375 px sin scroll horizontal»]
 - **SC-002**: [por ejemplo «`comprobar.py coherencia` sale en OK»]
-- **SC-003**: [por ejemplo «la generación (`build_dashboard.py`, sin sincronizar) termina con todo en OK»]
+- **SC-003**: [por ejemplo «la generación (`generar_dashboard.py`, sin sincronizar) termina con todo en OK»]
 
 ## Supuestos
 
@@ -93,7 +93,7 @@
 
 ## Datos sensibles *(obligatorio)*
 
-<!-- Regla privacidad.md: ¿toca datos de salud, peso, credenciales o Supabase? ¿Qué no puede salir del ordenador ni ir a git? -->
+<!-- Regla privacidad.md: ¿toca datos de salud, peso, credenciales o la base? ¿Qué no puede salir del ordenador ni ir a git? -->
 
 - [Qué datos toca y cómo se protegen, o «No toca datos personales»]
 

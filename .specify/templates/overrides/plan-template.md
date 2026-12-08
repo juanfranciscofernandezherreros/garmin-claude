@@ -16,15 +16,15 @@
 
 **Lenguaje/versión**: Python 3 del `.venv` (nunca el global); JavaScript sin dependencias externas en `ui/`; Kotlin y Compose en `android/`; Monkey C en `connectiq/`
 
-**Dependencias principales**: `pg8000` (Supabase), `garminconnect`; sin recursos externos en el HTML
+**Dependencias principales**: `fastapi`, `pg8000`, `garminconnect`; sin recursos externos en el HTML
 
-**Almacenamiento**: Supabase, esquema `garmin` (`datos_bd.py` y `plan_bd.py` son las únicas puertas; RLS sin políticas; todo filtrado por `usuario_actual()`)
+**Almacenamiento**: PostgreSQL local, esquema `garmin` (`backend/app/repositories/` es la única puerta; RLS sin políticas; todo filtrado por `usuario_actual()`)
 
 **Pruebas**: `comprobar.py` (`plan`, `coherencia`, `dashboard`, `navegador`, `servidor`, `specs`, `docs`, `reglas`, `android`, `connectiq`, `entrenamientos`) y revisión en el navegador en escritorio y a 375 px
 
-**Plataforma**: Windows 11 (PowerShell y Git Bash); dashboard servido por `notas_local.py` en `127.0.0.1:5182`; APK de Cordova; app nativa; reloj Forerunner 255
+**Plataforma**: Windows 11 (PowerShell y Git Bash); API en `127.0.0.1:5182` y página en `127.0.0.1:5180`; APK de Cordova; app nativa; reloj Forerunner 255
 
-**Tipo de proyecto**: panel personal de entrenamiento (generador de HTML + programa local + apps)
+**Tipo de proyecto**: panel personal de entrenamiento (backend local + frontend + apps)
 
 **Objetivos de rendimiento**: [si aplica, o N/A]
 
@@ -49,7 +49,7 @@ specs/[NNNN-nombre-corto]/
 ├── research.md          # fase 0 (/speckit-plan), si hace falta
 ├── data-model.md        # fase 1 (/speckit-plan), si cambian datos
 ├── quickstart.md        # fase 1 (/speckit-plan), cómo comprobarlo
-├── contracts/           # fase 1 (/speckit-plan), si cambia la API de notas_local.py (docs/openapi.json)
+├── contracts/           # fase 1 (/speckit-plan), si cambia la API local (docs/openapi-v1.json)
 └── tasks.md             # fase 2 (/speckit-tasks, no /speckit-plan)
 ```
 
@@ -58,11 +58,11 @@ specs/[NNNN-nombre-corto]/
 <!-- Deja solo lo que toque este cambio, con rutas reales. -->
 
 ```text
-build_dashboard.py      # plantilla del HTML y generación (web, APK y apps)
-datos_dashboard.py      # cálculo de los datos
-notas_local.py          # programa local: dashboard, notas, comidas, sincronizar
-coach.py                # textos y umbrales del Resumen
-plan_bd.py / datos_bd.py  # Supabase (plan y datos)
+backend/app/api|services|domain|repositories|integrations/  # API, casos de uso, cálculos y base
+backend/app/cli/        # órdenes: sincronizar, datos, plan, generar y abrir el dashboard
+backend/db/             # esquema y migraciones
+backend/tests/          # pruebas del backend
+frontend/               # la página (solo pinta)
 comprobar.py            # comprobaciones
 ui/                     # JavaScript y CSS incrustados (plan.js común con la app nativa)
 android/                # app nativa (paridad.json)

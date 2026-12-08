@@ -1,22 +1,13 @@
-/* ---------- NOTAS (spec 0042): agenda de notas guardada en Supabase ---------- */
+/* ---------- NOTAS (spec 0042): agenda de notas guardada en la base local ---------- */
 /*__NOTAS_JS__*/
 /*__COMIDAS_JS__*/
 const escN=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Las guarda notas_local.py, el programa que sirve el dashboard en el ordenador («Abrir dashboard.bat»)
+// Se guardan por la API local: la página conectada sustituye notasApi (pages/notas.js)
 let notasTurno=0;
 const NOTAS_AVISO='Las notas se escriben y se leen en el ordenador: abre el dashboard con «Abrir dashboard.bat». Si abres el fichero suelto o usas el móvil, esta pestaña no puede guardarlas.';
 class NotasError extends Error{constructor(texto,sinPrograma){super(texto);this.sinPrograma=!!sinPrograma}}
-async function notasApi(metodo,ruta,cuerpo){
- if(!location.protocol.startsWith('http'))throw new NotasError(NOTAS_AVISO,true);
- let r,d;
- try{r=await fetch('api/notas'+ruta,{method:metodo,headers:{'X-Notas':'1','Content-Type':'application/json'},body:cuerpo?JSON.stringify(cuerpo):undefined})}
- catch(e){throw new NotasError('No responde el programa del dashboard. Vuelve a abrirlo con «Abrir dashboard.bat».',true)}
- // Sin el programa (otro servidor o la app del móvil) no llega JSON
- if(!(r.headers.get('content-type')||'').includes('application/json'))throw new NotasError(NOTAS_AVISO,true);
- try{d=await r.json()}catch(e){throw new NotasError('Respuesta no válida.')}
- if(!r.ok)throw new NotasError(d.error||'No se ha podido completar.');
- return d;
-}
+// La página con los datos dentro (fichero suelto y apps) no puede guardarlas
+async function notasApi(){throw new NotasError(NOTAS_AVISO,true)}
 function notasDia(d){
  return `<div class="card c12" style="border-left:4px solid ${d.hoy?'var(--ac)':d.futuro?'var(--neutral)':'var(--bd)'}"><b>${diaLargo(d.fecha)}</b>${d.hoy?' <span class="sm">· hoy</span>':''}`+
   d.notas.map(n=>`<div class="nota" data-id="${Number(n.id)}"><span class="nt">${escN(n.texto)}</span><span class="nbs"><button class="btn sec" data-ed="${Number(n.id)}">Editar</button><button class="btn sec" data-del="${Number(n.id)}">Borrar</button></span></div>`).join('')+`</div>`;

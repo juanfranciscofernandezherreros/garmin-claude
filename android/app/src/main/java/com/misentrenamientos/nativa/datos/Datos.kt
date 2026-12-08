@@ -121,7 +121,7 @@ data class Resumen(
     val volumen: List<BarraVol> = emptyList(),
 )
 
-/** Un punto de la lista del entrenador: [emoji, título, texto] de coach.py. */
+/** Un punto de la lista del entrenador: [emoji, título, texto] de resumen.py. */
 @Serializable
 data class Punto(val icono: String, val titulo: String, val texto: String)
 

@@ -6,7 +6,7 @@
  },
  ".env.example": {
   "grupo": "Base de datos",
-  "que": "Ejemplo de `SUPABASE_DB_URL`; la cadena real va en `.env`.",
+  "que": "Ejemplo de `GARMIN_DB_URL` (base local); la cadena real va en `.env`.",
   "cuando": "Al preparar el equipo"
  },
  ".gitignore": {
@@ -234,21 +234,6 @@
   "que": "Hace que la APK se llame siempre `GarminAPK.apk`.",
   "cuando": "Al compilar"
  },
- "backfill_stats.py": {
-  "grupo": "Descarga",
-  "que": "Rellena días antiguos de estadísticas, sueño o VFC en Supabase.",
-  "cuando": "A mano, para rellenar huecos"
- },
- "build_dashboard.py": {
-  "grupo": "Dashboard",
-  "que": "Plantilla de la página (`pagina()`) y generación: escribe `dashboard.html`, su copia para la APK en `apk/www/index.html` y, con `ui/exportar_app.js`, los datos de la app nativa. Los datos salen de `datos_dashboard.py`. Al final ejecuta las comprobaciones.",
-  "cuando": "Para las apps y como copia sin conexión"
- },
- "coach.py": {
-  "grupo": "Dashboard",
-  "que": "Motor del **Resumen**: veredicto, mensaje, avisos, consejos, KPI y volumen de 12 semanas. Devuelve textos ya redactados; no pinta nada.",
-  "cuando": "Lo llama `build_dashboard.py`"
- },
  "comprobar.py": {
   "grupo": "Comprobación",
   "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git, `comparar` (spec 0081) prueba la lógica de comparar entrenamientos, `transferencia` (spec 0084) valida el `handoff.md` entre agentes antes de editar y `ci` (spec 0085) ejecuta la matriz de CI, la misma en local y en GitHub Actions. `auditoria` (spec 0086) valida un informe de auditoría y si permite integrar.",
@@ -261,23 +246,18 @@
  },
  "ci/requirements.txt": {
   "grupo": "Comprobación",
-  "que": "Dependencias de la matriz de CI con versiones exactas (spec 0085): `garminconnect` y las suyas, para `comprobar.py entrenamientos` sin red ni cuenta. Sin `pg8000`: CI no abre Supabase.",
+  "que": "Dependencias de la matriz de CI con versiones exactas (spec 0085): `garminconnect` y las suyas, para `comprobar.py entrenamientos` sin red ni cuenta. Sin `pg8000`: CI no abre ninguna base real.",
   "cuando": "Las instala el workflow de CI"
  },
  "ci/plan_ficticio.json": {
   "grupo": "Comprobación",
-  "que": "Plan inventado (spec 0085): dos semanas de 2099 con una tirada larga y una carrera ficticia, que cuadran con la semana tipo de `ui/plan.js`. Con él, `coherencia` es obligatoria en CI sin el plan de Supabase.",
+  "que": "Plan inventado (spec 0085): dos semanas de 2099 con una tirada larga y una carrera ficticia, que cuadran con la semana tipo de `ui/plan.js`. Con él, `coherencia` es obligatoria en CI sin el plan de la base.",
   "cuando": "Lo lee `comprobar.py ci` (entrada `coherencia`)"
  },
  "comprobar_navegador.js": {
   "grupo": "Comprobación",
   "que": "Maneja Edge o Chrome sin ventana por su protocolo de depuración (WebSocket de Node, sin dependencias) y pulsa cada pestaña en tres vistas.",
   "cuando": "Lo lanza `comprobar.py navegador`"
- },
- "dashboard_al_dia.py": {
-  "grupo": "Lanzador",
-  "que": "Los pasos del skill `dashboard-al-dia` en un comando (spec 0073): `git pull --ff-only`, `garmin_sync.py` y `garmin_details.py`, `build_dashboard.py` con sus comprobaciones y abrir (o reiniciar) el dashboard en `127.0.0.1:5182`. Opciones `--solo-regenerar`, `--sin-pull` y `--no-abrir`. No compila las apps.",
-  "cuando": "Cuando el usuario quiere el dashboard al día, a mano o desde el skill"
  },
  "docs/criterios.md": {
   "grupo": "Documentación",
@@ -323,21 +303,6 @@
   "grupo": "Documentación",
   "que": "Este documento: la ingeniería inversa del proyecto y la auditoría del SDD (specs 0022–0024). Lo escribe `docs/generar.py`; no se edita a mano.",
   "cuando": "Se actualiza con los cambios de arquitectura"
- },
- "garmin_details.py": {
-  "grupo": "Descarga",
-  "que": "Baja los apartados que falten en el detalle de cada actividad y los guarda en Supabase.",
-  "cuando": "Justo después de `garmin_sync.py`"
- },
- "garmin_login.py": {
-  "grupo": "Descarga",
-  "que": "Pide email, contraseña y código MFA en la terminal y guarda **solo los tokens** en `.garmin_tokens`. La contraseña no se guarda.",
-  "cuando": "Una vez, o cuando caducan los tokens"
- },
- "garmin_sync.py": {
-  "grupo": "Descarga",
-  "que": "Descarga los datos diarios (por defecto, desde el último día guardado hasta hoy, mínimo 7 días; la primera vez 90), rellena huecos, las actividades nuevas y cambiadas (avisa de las borradas), el perfil, la báscula, el umbral de lactato, el VO2 máx. y las predicciones, y lo guarda en Supabase.",
-  "cuando": "A mano o desde los `.bat`"
  },
  "run_sync.bat": {
   "grupo": "Lanzador",
@@ -414,11 +379,6 @@
   "que": "Crea la zapatilla si no existe, la asigna a las carreras desde su estreno y la pone por defecto. No duplica si se repite.",
   "cuando": "Solo con `--ejecutar` y confirmación"
  },
- "serve.py": {
-  "grupo": "Dashboard",
-  "que": "Servidor HTTP local sin caché (`no-store`), por defecto en el puerto 5180.",
-  "cuando": "Opcional, para verlo en el navegador"
- },
  "ui/actividad.js": {
   "grupo": "Dashboard",
   "que": "Cálculo de la sección Actividad (spec 0034): filtro por periodo y tipo, botones de tipo, totales, volumen semanal, tiempo por tipo, calendario, orden, búsqueda, datos de cabecera del detalle y serie de ritmo. Lo usan el dashboard y la app nativa.",
@@ -432,7 +392,7 @@
  "ui/exportar_app.js": {
   "grupo": "App nativa",
   "que": "Ejecuta los ficheros comunes de `ui/` (`formato`, `tipos`, `plan`, `salud`, `resumen`, `forma`, `actividad`, `agenda` y `nutricion`) con Node sobre los datos del dashboard y escribe `android/app/src/main/assets/datos.json`.",
-  "cuando": "Lo llama `build_dashboard.py`"
+  "cuando": "Lo llama `generar_dashboard.py`"
  },
  "ui/forma.js": {
   "grupo": "Dashboard",
@@ -479,36 +439,6 @@
   "que": "Tabla de tipos de actividad de Garmin (`T`: nombre, icono y color) y `ti()`. Fuente única para el dashboard y la app nativa (spec 0034).",
   "cuando": "En cada generación"
  },
- "plan_bd.py": {
-  "grupo": "Plan",
-  "que": "El plan de entrenamiento en Supabase: lee (con copia local sin conexión) y guarda validando antes.",
-  "cuando": "Al generar y al cambiar el plan"
- },
- "db/esquema_supabase.sql": {
-  "grupo": "Base de datos",
-  "que": "Esquema `garmin` de Supabase: usuarios y roles, tablas de Garmin, `plan` y `plan_historial`, con RLS.",
-  "cuando": "Al crear o cambiar el esquema"
- },
- "db/0057_usuarios.sql": {
-  "grupo": "Base de datos",
-  "que": "Migración de la spec 0057: crea usuarios y roles y asigna todos los datos a un usuario.",
-  "cuando": "Una sola vez, a mano"
- },
- "db/0057_deshacer.sql": {
-  "grupo": "Base de datos",
-  "que": "Vuelve al esquema anterior a la spec 0057; solo con un único usuario.",
-  "cuando": "Una sola vez, a mano"
- },
- "db/0060_bascula.sql": {
-  "grupo": "Base de datos",
-  "que": "Migración de la spec 0060: tabla `bascula` (composición corporal por día) con RLS y sin permisos para la clave pública. Idempotente.",
-  "cuando": "Una sola vez, a mano"
- },
- "db/0064_comidas.sql": {
-  "grupo": "Base de datos",
-  "que": "Migración de la spec 0064: tabla `comidas` (agenda de comidas) con RLS y sin permisos para la clave pública. Idempotente.",
-  "cuando": "Una sola vez, a mano"
- },
  "ui/articulos.js": {
   "grupo": "Dashboard",
   "que": "Pestaña Artículos (spec 0065): prepara `textos.articulos` y saca del calendario las fechas de los bloques «fechas». Sin DOM.",
@@ -518,16 +448,6 @@
   "grupo": "Dashboard",
   "que": "Agenda de comidas (spec 0064): orden por momento, últimos días con apuntes y llamadas a `api/comidas`. Sin DOM.",
   "cuando": "En cada generación"
- },
- "datos_bd.py": {
-  "grupo": "Base de datos",
-  "que": "Los datos de Garmin en Supabase: guarda (upsert) y lee actividades, datos diarios, pesos y métricas; pesajes a mano y mediciones de la báscula (`bascula`, `basculas`, `quitar-bascula`; spec 0060).",
-  "cuando": "Al sincronizar y al generar"
- },
- "notas_local.py": {
-  "grupo": "Dashboard",
-  "que": "Sirve el dashboard al día en el ordenador (lo vuelve a calcular si algo cambió en Supabase), `api/datos`, las notas, la sincronización con Garmin (`api/sincronizar`, spec 0058) y la documentación de la API (`api/docs`); solo `127.0.0.1`.",
-  "cuando": "Al abrir el dashboard"
  },
  "Abrir dashboard.bat": {
   "grupo": "Lanzador",
@@ -543,16 +463,6 @@
   "grupo": "App nativa",
   "que": "Pestaña Notas: explica que se usan en el ordenador.",
   "cuando": "Al abrir la pestaña"
- },
- "datos_dashboard.py": {
-  "grupo": "Dashboard",
-  "que": "Calcula los datos del dashboard desde Supabase (`construir()`): actividades, detalle, plan, salud, forma y Resumen de `coach.py`.",
-  "cuando": "Al generar y al abrir el dashboard"
- },
- "docs/openapi.json": {
-  "grupo": "Documentación",
-  "que": "Descripción OpenAPI 3.1 de la API local; `comprobar.py docs` exige que coincida con las rutas de `notas_local.py`.",
-  "cuando": "Al cambiar una ruta"
  },
  "ui/vendor/swagger-ui/LICENSE": {
   "grupo": "Dashboard",
@@ -829,11 +739,6 @@
   "que": "Documentación de la API (spec 0089, T041): OpenAPI generado y Swagger local en /api/v1/docs.",
   "cuando": "Al usar el dashboard"
  },
- "backend/app/api/compat.py": {
-  "grupo": "Backend",
-  "que": "Rutas antiguas sobre los mismos casos de uso (spec 0089, T042; contracts/api-v1.md «Compatibilidad»).",
-  "cuando": "Al usar el dashboard"
- },
  "backend/app/api/errors.py": {
   "grupo": "Backend",
   "que": "Errores de la API (spec 0089, T006). Sin dependencias de FastAPI: los manejadores se registran aparte.",
@@ -941,17 +846,17 @@
  },
  "backend/app/domain/calculations/datos_garmin.py": {
   "grupo": "Backend",
-  "que": "Transformaciones de lo guardado de Garmin a los datos del dashboard (spec 0089, T015). Traslado de datos_dashboard.construir(), sin cambios de lógica. Solo stdlib.",
+  "que": "Transformaciones de lo guardado de Garmin a los datos del dashboard (spec 0089, T015). Traslado del antiguo generador, sin cambios de lógica. Solo stdlib.",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/domain/calculations/entrenamiento.py": {
   "grupo": "Backend",
-  "que": "Cálculos de las actividades para el entrenador (spec 0089, T015d). Traslado literal de coach.py.",
+  "que": "Cálculos de las actividades para el entrenador (spec 0089, T015d). Traslado literal del antiguo entrenador.",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/domain/calculations/forma.py": {
   "grupo": "Backend",
-  "que": "Cálculos de recuperación y forma (spec 0089, T015c). Traslado literal de coach.py: los textos se quedan allí.",
+  "que": "Cálculos de recuperación y forma (spec 0089, T015c). Traslado literal del antiguo entrenador.",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/domain/calculations/forma_datos.py": {
@@ -976,12 +881,12 @@
  },
  "backend/app/domain/calculations/peso.py": {
   "grupo": "Backend",
-  "que": "Cálculos del peso (spec 0089, T015d). Traslado de la parte numérica de coach.py; el texto se queda allí.",
+  "que": "Cálculos del peso (spec 0089, T015d). Traslado de la parte numérica del antiguo entrenador.",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/domain/calculations/plan.py": {
   "grupo": "Backend",
-  "que": "Cálculos del plan y de las carreras (spec 0089, T015b). Única implementación: coach.py los importa de aquí.",
+  "que": "Cálculos del plan y de las carreras (spec 0089, T015b). Única implementación.",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/domain/calculations/plan_diario.py": {
@@ -1086,27 +991,27 @@
  },
  "backend/app/repositories/comidas.py": {
   "grupo": "Backend",
-  "que": "Agenda de comidas (spec 0089, T017). Mismo SQL que operar_comidas() de notas_local.py, filtrado por usuario.",
+  "que": "Agenda de comidas (spec 0089, T017). Filtrada por usuario.",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/repositories/connection.py": {
   "grupo": "Backend",
-  "que": "Conexión a la base elegida en .env y usuario activo (spec 0089, T029): lo que hacía plan_bd.py.",
+  "que": "Conexión a la base local (solo loopback) y usuario activo (specs 0089 y 0091).",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/repositories/garmin_data.py": {
   "grupo": "Backend",
-  "que": "Los datos de Garmin en la base (spec 0089, T014 y T029): lo que hacía datos_bd.py. Siempre del usuario activo y con upsert.",
+  "que": "Los datos de Garmin en la base (spec 0089, T014 y T029). Siempre del usuario activo y con upsert.",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/repositories/notas.py": {
   "grupo": "Backend",
-  "que": "Notas del usuario (spec 0089, T017). Mismo SQL que operar() de notas_local.py, siempre filtrado por usuario.",
+  "que": "Notas del usuario (spec 0089, T017). Siempre filtradas por usuario.",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/repositories/training_plan.py": {
   "grupo": "Backend",
-  "que": "El plan en la base (spec 0089, T014 y T029): lo que hacía plan_bd.py. El historial lo escribe la base sola.",
+  "que": "El plan en la base (spec 0089, T014 y T029). El historial lo escribe la base sola.",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/repositories/user_context.py": {
@@ -1161,7 +1066,7 @@
  },
  "backend/app/services/apuntes_service.py": {
   "grupo": "Backend",
-  "que": "Reglas de notas y comidas (spec 0089, T017): las mismas y con los mismos mensajes que notas_local.py.",
+  "que": "Reglas de notas y comidas (spec 0089, T017).",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/services/dashboard_service.py": {
@@ -1186,7 +1091,7 @@
  },
  "backend/app/services/sync_service.py": {
   "grupo": "Backend",
-  "que": "Sincronización con Garmin Connect (spec 0089, T026): lo que hacían garmin_sync.py y garmin_details.py.",
+  "que": "Sincronización con Garmin Connect (spec 0089, T026).",
   "cuando": "Al usar el dashboard"
  },
  "backend/app/services/vistas_service.py": {
@@ -1319,11 +1224,6 @@
   "que": "Captura de referencia de ui/comparar.js (spec 0089, T015, paso 10): todas las parejas de un conjunto de actividades sintéticas, con su resumen y su texto para Claude, y la selección. node backend/tests/golden/capturar_comparar.js",
   "cuando": "Al probar"
  },
- "backend/tests/golden/capturar_datos.py": {
-  "grupo": "Pruebas",
-  "que": "Captura de referencia de las transformaciones de datos_dashboard.construir() con huecos y casos límite (spec 0089, T015). DATOS SINTÉTICOS. Se ejecuta antes del traslado; el test compara después.",
-  "cuando": "Al probar"
- },
  "backend/tests/golden/capturar_dia.js": {
   "grupo": "Pruebas",
   "que": "Captura de referencia de dayPlan() y nutDay() de ui/plan.js (spec 0089, T015e, paso 2). Parte de la referencia sintética (referencia.json) y cambia solo lo que cada variante prueba. Guarda, por variante, el plan de entrada y la salida de Node. node backend/tests/golden/capturar_dia.js",
@@ -1337,11 +1237,6 @@
  "backend/tests/golden/capturar_nutricion.js": {
   "grupo": "Pruebas",
   "que": "Captura de referencia de la sección Nutrición (spec 0089, T015e). Evalúa ui/*.js como hace exportar_app.js y guarda nutricionVista() con la referencia sintética. Sin DOM ni red. node backend/tests/golden/capturar_nutricion.js",
-  "cuando": "Al probar"
- },
- "backend/tests/golden/capturar_plan.py": {
-  "grupo": "Pruebas",
-  "que": "Captura de referencia de las funciones de plan de coach.py (spec 0089, T015b, paso 2).",
   "cuando": "Al probar"
  },
  "backend/tests/golden/capturar_plan_resto.js": {
@@ -1529,11 +1424,6 @@
   "que": "T015: la comparación de entrenamientos del dominio da lo mismo que ui/comparar.js (casos_comparar.json, capturados con Node sobre actividades sintéticas).",
   "cuando": "Al probar"
  },
- "backend/tests/unit/test_compat.py": {
-  "grupo": "Pruebas",
-  "que": "T045: las rutas antiguas delegan en los mismos casos de uso y la frontera MCP sigue aislada.",
-  "cuando": "Al probar"
- },
  "backend/tests/unit/test_config.py": {
   "grupo": "Pruebas",
   "que": "T010: configuración y registro sin secretos. Sin servicios reales.",
@@ -1541,12 +1431,12 @@
  },
  "backend/tests/unit/test_dashboard_service.py": {
   "grupo": "Pruebas",
-  "que": "T016: el servicio compone lo mismo que datos_dashboard.construir(), sin base ni Garmin.",
+  "que": "T016: el servicio compone lo mismo que el antiguo generador, sin base ni Garmin.",
   "cuando": "Al probar"
  },
  "backend/tests/unit/test_datos_garmin.py": {
   "grupo": "Pruebas",
-  "que": "T015: las transformaciones del dominio dan lo mismo que datos_dashboard.construir() (referencia.json y casos_datos.json, capturados antes del traslado).",
+  "que": "T015: las transformaciones del dominio dan lo mismo que el antiguo generador (referencia.json y casos_datos.json, capturados antes del traslado).",
   "cuando": "Al probar"
  },
  "backend/tests/unit/test_entrenamiento.py": {
@@ -1686,7 +1576,7 @@
  },
  "frontend/src/pages/dashboard.js": {
   "grupo": "Frontend",
-  "que": "Dashboard conectado (spec 0089, T020): vuelve a pedir los datos al cambiar de pestaña, como la web actual (notas_local.py), y enseña solo lo que la API dice que puede hacer.",
+  "que": "Dashboard conectado (spec 0089, T020): vuelve a pedir los datos al cambiar de pestaña, y enseña solo lo que la API dice que puede hacer.",
   "cuando": "Al usar el dashboard"
  },
  "frontend/src/pages/forma.js": {
@@ -1798,5 +1688,145 @@
   "grupo": "Pruebas",
   "que": "Cambiar de pestaña sin recalcular ni reenviar si nada ha cambiado (spec 0090), con datos inventados.",
   "cuando": "Al probar"
+ },
+ "backend/app/api/v1/bascula.py": {
+  "grupo": "Backend",
+  "que": "Rutas de la báscula (spec 0091). Los valores no van al registro.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/v1/peso.py": {
+  "grupo": "Backend",
+  "que": "Rutas de los pesajes (spec 0091): solo se escriben y borran los apuntados a mano.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/cli/__init__.py": {
+  "grupo": "Backend",
+  "que": "Paquete de las órdenes de producto: lo que no tiene sentido pedir por HTTP (spec 0091).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/cli/backfill_stats.py": {
+  "grupo": "Descarga",
+  "que": "Rellena datos diarios de Garmin (estadísticas, sueño, VFC…) desde una fecha; salta los días ya guardados salvo los 3 últimos.",
+  "cuando": "A mano"
+ },
+ "backend/app/cli/dashboard_al_dia.py": {
+  "grupo": "Lanzador",
+  "que": "Los pasos del skill `dashboard-al-dia` en un comando: código de main, sincronizar, regenerar, reiniciar el programa y abrir.",
+  "cuando": "Al pedir el dashboard al día"
+ },
+ "backend/app/cli/datos.py": {
+  "grupo": "Base de datos",
+  "que": "Órdenes de los datos: pesajes a mano y báscula (`pesos`, `peso`, `bascula`, `basculas`) y usuarios.",
+  "cuando": "A mano"
+ },
+ "backend/app/cli/garmin_details.py": {
+  "grupo": "Descarga",
+  "que": "Descarga el detalle de cada actividad que falte (vueltas, zonas, series, gráficas) y lo guarda en la base local.",
+  "cuando": "Al sincronizar"
+ },
+ "backend/app/cli/garmin_login.py": {
+  "grupo": "Descarga",
+  "que": "Inicio de sesión interactivo en Garmin; guarda solo los tokens en `.garmin_tokens`.",
+  "cuando": "La primera vez o si caduca"
+ },
+ "backend/app/cli/garmin_sync.py": {
+  "grupo": "Descarga",
+  "que": "Descarga incremental de Garmin Connect a la base local. Borrar lo eliminado en Garmin solo con `--borrar-eliminadas`.",
+  "cuando": "Al sincronizar"
+ },
+ "backend/app/cli/generar_dashboard.py": {
+  "grupo": "Dashboard",
+  "que": "Genera `dashboard.html` y los datos de la APK, la app nativa y el reloj con lo guardado en la base local, y lo comprueba.",
+  "cuando": "Tras sincronizar o cambiar datos"
+ },
+ "backend/app/cli/plan.py": {
+  "grupo": "Plan",
+  "que": "Órdenes del plan: ver, cambiar, borrar e historial de `garmin.plan`.",
+  "cuando": "Al cambiar el plan"
+ },
+ "backend/app/cli/servidor_local.py": {
+  "grupo": "Dashboard",
+  "que": "Abre el dashboard: arranca la API (127.0.0.1:5182) y el frontend (127.0.0.1:5180) sobre `frontend/dist/`.",
+  "cuando": "Lo lanza `Abrir dashboard.bat`"
+ },
+ "backend/app/repositories/huella.py": {
+  "grupo": "Backend",
+  "que": "Algo que cambia cuando cambia cualquier dato del dashboard: filas y última modificación de cada tabla (spec 0090).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/repositories/peso.py": {
+  "grupo": "Backend",
+  "que": "Pesajes y báscula del usuario activo para la API (spec 0091).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/bascula.py": {
+  "grupo": "Backend",
+  "que": "Esquema de las mediciones de la báscula: todos los campos opcionales; lo que no llega se conserva.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/peso.py": {
+  "grupo": "Backend",
+  "que": "Esquema de los pesajes; las fechas van en la ruta.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/bascula_service.py": {
+  "grupo": "Backend",
+  "que": "Reglas de la báscula (límites de la tabla); el peso queda también como pesaje a mano.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/dashboard_cache.py": {
+  "grupo": "Backend",
+  "que": "Lo último leído, para no recalcular ni reenviar si nada ha cambiado (specs 0090 y 0091); avisa si el programa se ha quedado antiguo.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/peso_service.py": {
+  "grupo": "Backend",
+  "que": "Reglas de los pesajes a mano, comunes a la API y a `backend/app/cli/datos.py`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/db/README.md": {
+  "grupo": "Base de datos",
+  "que": "Cómo instalar y actualizar la base PostgreSQL local, la única del producto.",
+  "cuando": "Al preparar el equipo"
+ },
+ "backend/db/schema.sql": {
+  "grupo": "Base de datos",
+  "que": "Esquema `garmin` completo e idempotente: no borra ni recrea tablas.",
+  "cuando": "Al preparar o actualizar la base"
+ },
+ "backend/db/migrations/0057_usuarios.sql": {
+  "grupo": "Base de datos",
+  "que": "Migración de la spec 0057: usuarios y roles. Se aplica una sola vez.",
+  "cuando": "Historial"
+ },
+ "backend/db/migrations/0057_deshacer.sql": {
+  "grupo": "Base de datos",
+  "que": "Vuelta atrás de la migración 0057, solo con un único usuario.",
+  "cuando": "Historial"
+ },
+ "backend/db/migrations/0060_bascula.sql": {
+  "grupo": "Base de datos",
+  "que": "Migración de la spec 0060: mediciones de la báscula.",
+  "cuando": "Historial"
+ },
+ "backend/db/migrations/0064_comidas.sql": {
+  "grupo": "Base de datos",
+  "que": "Migración de la spec 0064: agenda de comidas.",
+  "cuando": "Historial"
+ },
+ "backend/tests/contract/test_peso_plan.py": {
+  "grupo": "Pruebas",
+  "que": "Spec 0091: reglas de las rutas de peso, báscula y entradas del plan, con datos inventados en memoria.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_conexion.py": {
+  "grupo": "Pruebas",
+  "que": "La conexión solo admite la base local (specs 0088 y 0091), con `.env` ficticio y sin red.",
+  "cuando": "Al probar"
+ },
+ "frontend/serve.py": {
+  "grupo": "Frontend",
+  "que": "Servidor local de ficheros sin caché, solo en 127.0.0.1; sirve `frontend/dist/`.",
+  "cuando": "Lo lanza `servidor_local.py`"
  }
 }

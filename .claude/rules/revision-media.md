@@ -11,9 +11,9 @@ Se aplica siempre (spec 0066). Cuando el usuario diga **«haz la revisión de la
 
 ## 1. Datos
 
-1. Pedir la revisión incluye sincronizar: `garmin_sync.py` y después `garmin_details.py`, desde la carpeta principal, con `.venv`. **Nunca `--borrar-eliminadas`.** Si falla, sigue con lo guardado y dilo, con la fecha de la última sincronización.
-2. El objetivo vigente y su ritmo salen del plan (`textos.objetivo`, `plan_bd.resolver()`): no los des por sabidos.
-3. Lee, desde la revisión anterior (o desde el 30/11 en la primera): actividades y **parciales** (`datos_bd.leer_todo()`: `actividades` y `detalles`), recuperación (`diario`), las **Notas** y el plan.
+1. Pedir la revisión incluye sincronizar: `backend\app\cli\garmin_sync.py` y después `backend\app\cli\garmin_details.py`, desde la carpeta principal, con `.venv`. **Nunca `--borrar-eliminadas`.** Si falla, sigue con lo guardado y dilo, con la fecha de la última sincronización.
+2. El objetivo vigente y su ritmo salen del plan (`textos.objetivo`, `training_plan.resolver()` del backend): no los des por sabidos.
+3. Lee, desde la revisión anterior (o desde el 30/11 en la primera): actividades y **parciales** (`garmin_data.leer_todo()` del backend: `actividades` y `detalles`), recuperación (`diario`), las **Notas** y el plan.
 
 ## 2. Preguntas
 

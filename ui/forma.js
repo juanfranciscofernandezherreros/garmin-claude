@@ -1,5 +1,5 @@
 /* Cálculos de la sección Forma (spec 0034). Fuente única para el dashboard y la app nativa: devuelven datos, no HTML.
-   build_dashboard.py lo incrusta antes de ltCard() y ui/exportar_app.js lo ejecuta con Node.
+   generar_dashboard.py lo incrusta antes de ltCard() y ui/exportar_app.js lo ejecuta con Node.
    Necesita PL, D (actividades), RUN() e iso() globales. Sin DOM. */
 const LTS=[['Ritmo','velocidad','#f97316',1],['FC','fc','#ef4444',2],['Potencia','potencia','#8b5cf6',3]];
 function ltPts(k){return (PL.lt||[]).filter(r=>r[k]!=null)}

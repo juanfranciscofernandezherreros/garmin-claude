@@ -1,6 +1,6 @@
 # Pruebas del frontend (spec 0089)
 
-Pruebas de presentación del frontend. No calculan nada de negocio y no abren PostgreSQL, Supabase ni Garmin.
+Pruebas de presentación del frontend. No calculan nada de negocio y no abren la base ni Garmin.
 
 | Prueba | Tarea | Qué comprueba |
 |---|---|---|

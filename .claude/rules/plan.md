@@ -1,12 +1,12 @@
 ---
 paths:
-  - "plan_bd.py"
-  - "build_dashboard.py"
+  - "backend/app/cli/plan.py"
+  - "ui/plan.js"
 ---
 
 # Reglas para el plan de entrenamiento
 
-Los **datos** del plan viven en Supabase, tabla `garmin.plan` (spec 0040), y se leen y escriben solo con `plan_bd.py`. No hay `plan.json`. La **semana tipo** (qué toca cada día según la semana) es lógica y sigue en `dayPlan()` de `build_dashboard.py`.
+Los **datos** del plan viven en la base local, tabla `garmin.plan` (spec 0040), y se leen y escriben solo con `backend/app/cli/plan.py`. No hay `plan.json`. La **semana tipo** (qué toca cada día según la semana) es lógica y sigue en `dayPlan()` de `ui/plan.js` (y su traslado en `backend/app/domain/calculations/`).
 
 | Sección del plan | Qué es | Formato |
 |---|---|---|
@@ -22,21 +22,21 @@ Las claves de `textos.sesiones` las usa `steps()` como `TS.nombre`; no las renom
 
 `textos.objetivo` (`media`, `peso_kg`, `revision`, `texto`, `peso_plazo`, `peso_ritmo`, `retiradas`), `textos.bloques` y `textos.sin_deficit` (listas con `desde`, `hasta` y `nombre`/`texto` o `motivo`) y `textos.semana_tipo`. En cualquier texto del plan, `{objetivo_media}`, `{ritmo_media}`, `{peso_meta}` y `{peso_limite}` se rellenan solos (`plan_bd.resolver()`). Las semanas sin déficit salen de `carreras`. Tras cambiar el plan, sigue la regla `coherencia.md`.
 
-`textos.articulos` (spec 0065, opcional) son los artículos de la pestaña Artículos: `id`, `titulo`, `fecha`, `resumen` y `bloques` (`apartado`/`parrafo` con `texto`; `lista` con `elementos`; `tabla` con `cabecera` y `filas`; `fechas` con `titulo`, `buscar` y `desde`). Un artículo nuevo se añade ahí con `plan_bd.py`, sin tocar código.
+`textos.articulos` (spec 0065, opcional) son los artículos de la pestaña Artículos: `id`, `titulo`, `fecha`, `resumen` y `bloques` (`apartado`/`parrafo` con `texto`; `lista` con `elementos`; `tabla` con `cabecera` y `filas`; `fechas` con `titulo`, `buscar` y `desde`). Un artículo nuevo se añade ahí con `backend/app/cli/plan.py`, sin tocar código.
 
 ## Cuando el usuario cuente una sesión
 
 Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no basta con aconsejarle en el chat**: hay que reflejarlo en el dashboard.
 
-1. Cambio puntual: guarda la fecha en `dias` con `plan_bd.py poner`. Si ya existe, se actualiza.
+1. Cambio puntual: guarda la fecha en `dias` con `backend/app/cli/plan.py poner`. Si ya existe, se actualiza.
 2. Cambio de semana: `semanas` y `detalle`.
 3. Añade en `st` los consejos del entrenador para esa sesión. `nota` es un comentario interno que no se muestra.
-4. Mira antes lo que hay con `plan_bd.py ver dias AAAA-MM-DD`, guarda la entrada desde un fichero temporal fuera del proyecto (`plan_bd.py poner dias AAAA-MM-DD fichero.json`; claves: `semanas` su `n`, `carreras` «fecha nombre», `detalle` n.º de semana, `textos` la parte entera) y regenera con el skill `dashboard-al-dia` (solo generación). Anótalo en `CHANGELOG.md` como «sin spec». Antes de generar, `comprobar.py plan` valida el formato (spec 0010); con errores la generación se para y dice sección, entrada y motivo. Los tipos de día válidos son las claves de `COL` en `build_dashboard.py`; las variantes `fv` válidas están en `VARIANTES_FV` de `comprobar.py` (si añades una en el código, añádela también ahí).
+4. Mira antes lo que hay con `backend/app/cli/plan.py ver dias AAAA-MM-DD`, guarda la entrada desde un fichero temporal fuera del proyecto (`backend/app/cli/plan.py poner dias AAAA-MM-DD fichero.json`; claves: `semanas` su `n`, `carreras` «fecha nombre», `detalle` n.º de semana, `textos` la parte entera) y regenera con el skill `dashboard-al-dia` (solo generación). Anótalo en `CHANGELOG.md` como «sin spec». Antes de generar, `comprobar.py plan` valida el formato (spec 0010); con errores la generación se para y dice sección, entrada y motivo. Los tipos de día válidos son las claves de `COL` en `build_dashboard.py`; las variantes `fv` válidas están en `VARIANTES_FV` de `comprobar.py` (si añades una en el código, añádela también ahí).
 
 ## Formato
 
 - Cada entrada es JSON estricto: comillas dobles, sin comas finales, sin comentarios (usa `nota`).
-- `plan_bd.py` valida el plan entero antes de escribir; con errores no escribe nada. No escribas en `garmin.plan` con SQL directo: te saltas la validación.
+- `backend/app/cli/plan.py` valida el plan entero antes de escribir; con errores no escribe nada. No escribas en `garmin.plan` con SQL directo: te saltas la validación.
 - El valor anterior de cada fila cambiada o borrada queda en `garmin.plan_historial`.
 - No hay copia local del plan (spec 0041): sin conexión no se puede leer ni cambiar.
 - Fechas siempre `AAAA-MM-DD`.
@@ -48,7 +48,7 @@ Si dice qué sesión hace un día (p. ej. «hoy toca Strong + Spinning»), **no 
 ## Índices posicionales
 
 - `PL.health` y `PL.stats` son objetos con nombre (`h.bb_despertar`, `s.kcal`; spec 0007). No vuelvas a leerlos por posición. Los nombres están en `ARQUITECTURA.md` §4.1.
-- `semanas` y `carreras` son objetos con nombre (spec 0014): en el JS `w.lunes`, `r.fecha`; en `coach.py` `w["km"]`, `r["nombre"]`. No vuelvas a escribirlas como listas: `comprobar.py plan` lo rechaza. Si añades un campo, añádelo también a `comprobar.py` (si no, da aviso de campo desconocido) y a `ARQUITECTURA.md` §4.1.
+- `semanas` y `carreras` son objetos con nombre (spec 0014): en el JS `w.lunes`, `r.fecha`; en `resumen.py` `w["km"]`, `r["nombre"]`. No vuelvas a escribirlas como listas: `comprobar.py plan` lo rechaza. Si añades un campo, añádelo también a `comprobar.py` (si no, da aviso de campo desconocido) y a `ARQUITECTURA.md` §4.1.
 - Ojo con desestructurar un objeto como si fuera una lista: en Python, `a, b = semana` coge los **nombres** de los campos sin dar error. Usa siempre la clave.
 - `PL.lt`, `PL.vo2`, `PL.pred` y `PL.weight.series` también son objetos (spec 0015). Ya no queda ningún dato de `PL` leído por posición: un dato nuevo se añade con nombres.
 

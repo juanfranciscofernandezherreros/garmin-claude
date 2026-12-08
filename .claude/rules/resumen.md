@@ -1,6 +1,6 @@
 ---
 paths:
-  - "coach.py"
+  - "backend/app/domain/calculations/resumen.py"
 ---
 
 # Reglas para el Resumen del entrenador

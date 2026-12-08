@@ -13,6 +13,14 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-08 — Backend único con API y base de datos local (spec 0091)
+- **Qué:** el PostgreSQL local (`GARMIN_DB_URL`, solo loopback) es la única base: se retiran Supabase, `SUPABASE_DB_URL` y cualquier base alternativa. Todo el Python de producto pasa a `backend/` (órdenes en `backend/app/cli/`, esquema y migraciones en `backend/db/`); en la raíz solo queda `comprobar.py`. La web lee y escribe solo por `/api/v1/` (rutas nuevas de peso, báscula y entradas del plan) en 127.0.0.1:5182 y se sirve en 127.0.0.1:5180. Se retiran `notas_local.py`, las rutas `/api/*` antiguas, `docs/openapi.json` y `GARMIN_LEGACY_DASHBOARD`.
+- **Por qué:** una sola base y un solo sitio para la lógica del producto.
+- **Ficheros:** `backend/`, `frontend/`, `ui/`, `comprobar.py`, los `.bat`, `android/`, `apk/`, `connectiq/`, `docs/`, `.claude/`, `.specify/templates/overrides/`, `README.md`, `ARQUITECTURA.md`, `CLAUDE.md`, `AGENTS.md`, `specs/0091-backend-api-local/`.
+- **Verificación:** con datos inventados: pruebas del backend (212) y del frontend en OK; `comprobar.py ci`; regresiones del navegador (diez pestañas en escritorio y móvil, claro y oscuro) y salidas sin conexión; generación desde un PostgreSQL desechable con `dashboard`, `navegador`, `apk`, `android` y `connectiq` en OK. Sin probar: la base y los datos reales, Garmin real, los `.bat` sobre la instalación, compilar o instalar las apps, el reloj y CI en GitHub (0091/P3 y P4).
+- **Antes de usarlo:** `.env` debe definir `GARMIN_DB_URL` con la base local; hay que cerrar el programa antiguo del dashboard. No se importan datos de Supabase.
+- **Commit:** rama `refactor/0091-backend-api-local-cont`.
+
 ## 2026-12-08 — Cambiar de pestaña sin recalcular cuando nada ha cambiado (spec 0090)
 - **Qué:** `notas_local.py` marca cada lectura de datos, calcula las vistas una sola vez y responde «sin cambios» (`304`, sin cuerpo) cuando la página ya tiene la versión vigente. El botón de recargar vuelve a leer y a traerlo todo.
 - **Por qué:** desde la 0089, cada cambio de pestaña recalculaba las vistas y reenviaba todos los datos aunque no hubiera nada nuevo.

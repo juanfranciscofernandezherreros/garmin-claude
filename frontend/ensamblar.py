@@ -1,12 +1,17 @@
 """Monta la página del dashboard a partir de frontend/src/ y ui/*.js (spec 0089, T019). Solo une ficheros: no calcula
 ni lee datos.
 
-Lo usan build_dashboard.py (la página de siempre, con los datos dentro) y el frontend conectado
-(construir_dist(), que deja en frontend/dist/ una página vacía que pide los datos a la API).
+Dos salidas: pagina() (con los datos dentro: dashboard.html y la APK) y construir_dist() (el frontend conectado:
+una página vacía en frontend/dist/ que pide los datos a la API). El backend no importa este módulo: lo ejecuta.
+
+  python frontend/ensamblar.py dist                 escribe frontend/dist/ (GARMIN_API_ORIGIN si la API está en otro puerto)
+  python frontend/ensamblar.py pagina < datos.json  la página con esos datos, por la salida estándar
 """
 import json
+import os
 import re
 import shutil
+import sys
 from pathlib import Path
 
 SRC = Path(__file__).parent / "src"
@@ -56,6 +61,19 @@ def con_diseno_movil(html):
     return html[: -len("</body></html>")] + "<script>" + _leer(SRC / "components" / "mobile.js") + "</script></body></html>"
 
 
+def _js(o, **kw):
+    return json.dumps(o, separators=(",", ":"), **kw).replace("</", "<\\/")
+
+
+def pagina(datos):
+    """El HTML completo con los datos dentro. datos: D, X, PL, V (las vistas ya calculadas) y leido."""
+    html = (plantilla().replace("__ORIGEN__", "la base local").replace("__BUILT__", datos["leido"])
+            .replace("__NACT__", str(len(datos["D"]))).replace("__VISTAS__", _js(datos["V"], ensure_ascii=False))
+            .replace("__DATA__", _js(datos["D"], ensure_ascii=False)).replace("__DET__", _js(datos["X"]))
+            .replace("__PLAN__", _js(datos["PL"], ensure_ascii=False)))
+    return con_diseno_movil(con_logica(html))
+
+
 def construir_dist(destino=DIST, origen_api=None):
     """Deja en destino la página del frontend conectado, sin ningún dato dentro: la llena app.js pidiéndolos a la API.
 
@@ -82,5 +100,18 @@ def construir_dist(destino=DIST, origen_api=None):
     return destino
 
 
+def main(args):
+    if args == ["pagina"]:
+        for flujo in (sys.stdin, sys.stdout):
+            flujo.reconfigure(encoding="utf-8", newline="\n")
+        sys.stdout.write(pagina(json.load(sys.stdin)))
+        return 0
+    if args in ([], ["dist"]):
+        print("Frontend conectado en", construir_dist(origen_api=os.environ.get("GARMIN_API_ORIGIN")))
+        return 0
+    print(__doc__)
+    return 2
+
+
 if __name__ == "__main__":
-    print("Frontend conectado en", construir_dist())
+    sys.exit(main(sys.argv[1:]))

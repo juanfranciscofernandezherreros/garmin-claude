@@ -3,7 +3,7 @@ import json
 import sys
 
 from app.domain import plan_formato as formato
-from app.domain.errors import Conflicto, PlanError, PlanInvalido
+from app.domain.errors import Conflicto, NoExiste, PlanError, PlanInvalido
 from app.repositories import connection
 
 
@@ -63,7 +63,7 @@ def cambiar(seccion, clave, datos=None, borrar=False, validar=es_valido, antes=N
                     u=usuario, s=seccion, c=clave, d=json.dumps(datos, ensure_ascii=False))
         con.run("COMMIT")
         return nuevo
-    except (PlanError, Conflicto):
+    except (PlanError, Conflicto, NoExiste):
         raise
     except Exception as e:
         raise PlanError(f"no se ha podido guardar ({type(e).__name__}): no se ha escrito nada") from None

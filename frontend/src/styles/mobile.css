@@ -1,4 +1,4 @@
-/* Diseño móvil del dashboard (web y APK). build_dashboard.py lo incrusta en dashboard.html.
+/* Diseño móvil del dashboard (web y APK). generar_dashboard.py lo incrusta en dashboard.html.
    Por debajo de 860 px: navbar superior solo texto (spec 0027), cabecera compacta, tablas desplazables y detalle a pantalla completa.
    En ordenador solo se aplican los gráficos y el tooltip. */
 
@@ -25,7 +25,7 @@ svg.chx rect.bx{transition:opacity .12s}
   input,textarea{user-select:text;-webkit-user-select:text}
 
   /* ---------- Barra superior compacta y fija ---------- */
-  /* Navbar fijo con ☰ (spec 0026): la estructura está en build_dashboard.py; aquí solo los tamaños del móvil */
+  /* Navbar fijo con ☰ (spec 0026): la estructura está en generar_dashboard.py; aquí solo los tamaños del móvil */
   header.topbar{position:sticky!important;top:0;z-index:10;padding-top:var(--safe-t)}
   .brand{gap:10px}
   .logo{width:34px;height:34px;border-radius:10px;font-size:17px}

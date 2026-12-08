@@ -1,5 +1,5 @@
 -- Spec 0060: mediciones de la báscula (composición corporal), una fila por usuario y día.
--- Idempotente. Sin políticas de RLS: la clave pública no lee ni escribe nada.
+-- Idempotente.
 CREATE TABLE IF NOT EXISTS garmin.bascula (
     user_id BIGINT NOT NULL REFERENCES garmin.users (id),
     fecha DATE NOT NULL,
@@ -18,4 +18,3 @@ CREATE TABLE IF NOT EXISTS garmin.bascula (
     PRIMARY KEY (user_id, fecha)
 );
 ALTER TABLE garmin.bascula ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON garmin.bascula FROM anon, authenticated;

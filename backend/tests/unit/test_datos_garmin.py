@@ -1,11 +1,11 @@
-"""T015: las transformaciones del dominio dan lo mismo que datos_dashboard.construir()
+"""T015: las transformaciones del dominio dan lo mismo que la referencia guardada
 (referencia.json y casos_datos.json, capturados antes del traslado)."""
 import json
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-import plan_bd
+from app.domain import plan_formato
 
 from app.domain.calculations import datos_garmin as dg
 from backend.tests.golden import referencia
@@ -17,7 +17,7 @@ CASOS = json.loads((GOLDEN / "casos_datos.json").read_text(encoding="utf-8"))
 def calcular(bd):
     plan = referencia.plan_sintetico()
     dg.comprobar_textos(plan)
-    filas, detalle, pl = dg.componer(bd, dg.plan_interno(plan_bd.resolver(plan)))
+    filas, detalle, pl = dg.componer(bd, dg.plan_interno(plan_formato.resolver(plan)))
     return json.loads(json.dumps({"D": filas, "X": detalle, "PL": pl}, ensure_ascii=False, default=str))
 
 

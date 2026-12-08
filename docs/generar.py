@@ -5,7 +5,7 @@ Uso:  .venv\\Scripts\\python.exe docs\\generar.py
 - Texto y diagramas escritos a mano: docs/fuente/cuerpo.html y docs/fuente/diagramas.svg.
 - Descripción de cada fichero: docs/fuente/ficheros.json. Resumen de cada spec: docs/fuente/historial.json.
 - Veredicto de cada criterio de cada spec: docs/criterios.md (registro vivo; cada spec nueva añade los suyos al cerrar).
-- Lo demás sale del propio repositorio: git (ficheros y commits), specs/, comprobar.py, build_dashboard.py, plan.json,
+- Lo demás sale del propio repositorio: git (ficheros y commits), specs/, comprobar.py, backend/, plan.json,
   .claude/skills y .claude/rules.
 
 Es determinista: con el mismo repositorio da el mismo fichero byte a byte. `comprobar.py docs` llama a construir() y
@@ -179,11 +179,11 @@ def tipo_veredicto(v):
 
 def auditoria(lista, reg):
     leer = _leer
-    # el código del dashboard está en build_dashboard.py y, desde la spec 0034, en los ficheros comunes de ui/
-    bd = leer("build_dashboard.py") + "\n" + leer("datos_dashboard.py") + "\n" + "\n".join(
-        p.read_text(encoding="utf-8") for p in [*sorted((ROOT / "ui").glob("*.js")), *sorted((ROOT / "frontend" / "src").rglob("*.*"))])
-    co, cp, nav = leer("coach.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
-    plan, arq, chg = leer("plan_bd.py") + leer("backend/app/domain/plan_formato.py"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
+    # el código del dashboard: la página, ui/ y, desde la spec 0091, todo el backend
+    bd = "\n".join(p.read_text(encoding="utf-8") for p in [*sorted((ROOT / "ui").glob("*.js")),
+                   *sorted((ROOT / "frontend" / "src").rglob("*.*")), *sorted((ROOT / "backend" / "app").rglob("*.py"))])
+    co, cp, nav = leer("backend/app/domain/calculations/resumen.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
+    plan, arq, chg = leer("backend/app/domain/plan_formato.py"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
     mob, pymd, sdd = leer("frontend/src/components/mobile.js"), leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")
     citadas = {n for t in _git("log", "--format=%s").splitlines() for n in specs_citadas(t)}
     prueba = {  # una prueba concreta en el código de lo que entregó cada spec; para las nuevas basta su registro de criterios
@@ -192,12 +192,12 @@ def auditoria(lista, reg):
      "0003": ("sustituida por 0004 (sin entregable propio)", lambda: True),
      "0004": ("plantilla de tareas con columna Backlog", lambda: "| Backlog |" in leer("specs/_plantilla/tareas.md")),
      "0005": ("comprobar.py dashboard y specs", lambda: "def dashboard(" in cp and "def specs(" in cp),
-     "0006": ("plan como datos y cargar_plan()", lambda: bool(plan) and "def cargar_plan(" in bd),
+     "0006": ("plan como datos y cargar_plan()", lambda: bool(plan) and "def construir(" in bd),
      "0007": ("PL.health y PL.stats con nombre", lambda: "bb_despertar" in bd and "kcal_activas" in bd),
      "0008": ("variables --ok/--warn/--bad/--neutral", lambda: all(v in bd for v in ("--ok", "--warn", "--bad", "--neutral"))),
      "0009": ("fN/fR con coma y _n en coach.py", lambda: "const fN=" in bd and "def _n(" in co),
-     "0010": ("comprobar.py plan", lambda: "def plan(" in cp and "_validar_plan" in bd),
-     "0011": ("python.md lista ficheros por nombre", lambda: '"coach.py"' in pymd and '"**/*.py"' not in pymd.split("---")[1]),
+     "0010": ("comprobar.py plan", lambda: "def plan(" in cp and "def es_valido(" in bd),
+     "0011": ("python.md lista ficheros por nombre", lambda: '"backend/**/*.py"' in pymd and '"**/*.py"' not in pymd.split("---")[1]),
      "0012": ("garmin_comun.py usado por los scripts", lambda: (ROOT / "scripts/entrenamientos/garmin_comun.py").exists()),
      "0013": ("textos de sesión en el plan (TS)", lambda: '"sesiones"' in plan and "TS=TX.sesiones" in bd),
      "0014": ("semanas y carreras con nombre", lambda: '"lunes"' in plan and "w.lunes" in bd and 'w["lunes"]' in co),

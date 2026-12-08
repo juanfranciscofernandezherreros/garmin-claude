@@ -1,7 +1,7 @@
 ﻿# Compila la APK de Android con el dashboard actual y, si hay un móvil conectado por USB, la instala (spec 0032).
 # Uso: powershell -NoProfile -ExecutionPolicy Bypass -File apk\compilar.ps1 [-SinInstalar]
 # Códigos de salida: 0 bien · 3 faltan herramientas (no se ha compilado) · 1 error al compilar.
-# El www (apk\www\index.html) lo escribe build_dashboard.py; aquí solo se comprueba.
+# El www (apk\www\index.html) lo escribe generar_dashboard.py; aquí solo se comprueba.
 param([switch]$SinInstalar)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot

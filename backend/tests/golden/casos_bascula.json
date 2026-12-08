@@ -4,7 +4,7 @@
   "hoy": "2026-12-08",
   "salida": {
    "vacio": true,
-   "aviso": "Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python datos_bd.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.",
+   "aviso": "Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python backend/app/cli/datos.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.",
    "proxima": "2026-12-14"
   }
  },
@@ -13,7 +13,7 @@
   "hoy": "2026-12-06",
   "salida": {
    "vacio": true,
-   "aviso": "Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python datos_bd.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.",
+   "aviso": "Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python backend/app/cli/datos.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.",
    "proxima": "2026-12-07"
   }
  },
@@ -22,7 +22,7 @@
   "hoy": "2026-11-20",
   "salida": {
    "vacio": true,
-   "aviso": "Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python datos_bd.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.",
+   "aviso": "Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python backend/app/cli/datos.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.",
    "proxima": "2026-11-23"
   }
  },

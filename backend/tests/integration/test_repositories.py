@@ -1,19 +1,21 @@
 """T030: lecturas y escrituras en la base, con un PostgreSQL desechable y datos inventados.
 
-Usa los mismos nombres que usan los scripts (datos_bd, plan_bd) y los repositorios del backend, así que vale antes y
-después de mover el SQL.
+Repositorios y servicios del backend, los mismos que usan la API y app/cli.
 """
 import contextlib
 import io
+import os
 import unittest
+from unittest import mock
 
-import datos_bd
-import plan_bd
-from app.domain.errors import Conflicto
-from app.repositories import comidas, notas
+from app.domain import plan_formato
+from app.domain.errors import Conflicto, NoExiste, PlanError, ReglaIncumplida
+from app.repositories import comidas, garmin_data, notas, training_plan
 from app.services import plan_service
+from app.services.bascula_service import Bascula
+from app.services.peso_service import Pesos
 from backend.tests.golden import referencia
-from backend.tests.integration.pg_efimero import OTRO, BaseEfimera
+from backend.tests.integration.pg_efimero import ESQUEMA, OTRO, BaseEfimera
 
 
 def actividad(ident, **cambios):
@@ -23,7 +25,7 @@ def actividad(ident, **cambios):
 
 class DatosTest(BaseEfimera):
     def test_upsert_no_duplica(self):
-        with datos_bd.BD() as bd:
+        with garmin_data.BD() as bd:
             for _ in range(2):
                 bd.guardar_diario("2026-12-01", "stats", {"totalSteps": 1})
                 bd.guardar_actividad(actividad(1))
@@ -35,7 +37,7 @@ class DatosTest(BaseEfimera):
         self.assertEqual(self.sql("SELECT count(*) FROM garmin.actividades WHERE id = 1")[0][0], 1)
 
     def test_el_detalle_se_completa_y_se_conserva(self):
-        with datos_bd.BD() as bd:
+        with garmin_data.BD() as bd:
             bd.guardar_actividad(actividad(2), detalle={"splits": 1, "exercise_sets": 2})
             bd.guardar_actividad(actividad(2, activityName="Otra"))
             bd.guardar_detalle(2, {"weather": 3}, quitar="exercise_sets")
@@ -43,9 +45,9 @@ class DatosTest(BaseEfimera):
         self.assertEqual(claves[2], {"splits", "weather"})
 
     def test_cada_usuario_ve_y_toca_solo_lo_suyo(self):
-        with datos_bd.BD() as bd:
+        with garmin_data.BD() as bd:
             bd.guardar_actividad(actividad(3))
-        with self.como(OTRO), datos_bd.BD() as bd:
+        with self.como(OTRO), garmin_data.BD() as bd:
             self.assertNotIn(3, bd.ids_actividades())
             with self.assertRaises(ValueError):
                 bd.guardar_actividad(actividad(3, activityName="Ajena"))
@@ -54,7 +56,7 @@ class DatosTest(BaseEfimera):
 
     def test_pesos_de_garmin_y_a_mano(self):
         composicion = lambda dias: {"startDate": "2026-11-01", "dateWeightList": [{"calendarDate": d, "weight": 70000} for d in dias]}
-        with datos_bd.BD() as bd:
+        with garmin_data.BD() as bd:
             bd.poner_peso("2026-11-10", 69.5)
             bd.guardar_composicion(composicion(["2026-11-02", "2026-11-03"]))
             bd.guardar_composicion(composicion(["2026-11-03"]))
@@ -62,7 +64,7 @@ class DatosTest(BaseEfimera):
         self.assertEqual(filas, [["2026-11-03", "garmin"], ["2026-11-10", "manual"]])
 
     def test_bascula_completa_y_no_escribe_a_medias(self):
-        with datos_bd.BD() as bd:
+        with garmin_data.BD() as bd:
             bd.poner_bascula("2026-10-05", {"peso": 70.55})
             bd.poner_bascula("2026-10-05", {"grasa": 20.0})
             with self.assertRaises(Exception):
@@ -72,21 +74,78 @@ class DatosTest(BaseEfimera):
         self.assertEqual(self.sql("SELECT count(*) FROM garmin.pesos WHERE fecha BETWEEN '2026-10-01' AND '2026-10-31'")[0][0], 1)
 
     def test_si_se_cae_la_conexion_se_rehace_una_vez(self):
-        with datos_bd.BD() as bd:
+        with garmin_data.BD() as bd:
             bd.con.close()
             bd.guardar_metrica("tras-el-corte", {"a": 1})
         self.assertEqual(self.sql("SELECT count(*) FROM garmin.metricas WHERE nombre = 'tras-el-corte'")[0][0], 1)
 
     def test_leer_todo(self):
-        with datos_bd.BD() as bd:
+        with garmin_data.BD() as bd:
             bd.guardar_actividad(actividad(4), detalle={"splits": []})
             bd.registrar_carga({"diario": 1}, 1.234)
-        todo = datos_bd.leer_todo()
+        todo = garmin_data.leer_todo()
         self.assertEqual(set(todo), {"actividades", "detalles", "diario", "metricas", "pesos", "bascula", "sync"})
         self.assertEqual(todo["detalles"][4], {"splits": []})
         self.assertIsNotNone(todo["sync"])
         with self.como(OTRO):
-            self.assertEqual(datos_bd.leer_todo()["actividades"], [])
+            self.assertEqual(garmin_data.leer_todo()["actividades"], [])
+
+
+class PesoTest(BaseEfimera):
+    def test_pesos_y_bascula_por_usuario(self):
+        pesos, bascula = Pesos(), Bascula()
+        pesos.poner("2026-08-01", 70.44)
+        self.assertEqual(pesos.listar(), [{"fecha": "2026-08-01", "origen": "manual", "kg": 70.4}])
+        bascula.poner("2026-08-02", {"peso": 70.55})
+        medida = bascula.poner("2026-08-02", {"grasa": 20})
+        self.assertEqual((medida["peso"], medida["grasa"], medida["agua"]), (70.55, 20.0, None))
+        self.assertEqual(len(pesos.listar()), 2)
+        with self.como(OTRO):
+            self.assertEqual((Pesos().listar(), Bascula().listar()), ([], []))
+            with self.assertRaises(NoExiste):
+                Pesos().borrar("2026-08-01")
+        bascula.borrar("2026-08-02")
+        self.assertEqual(len(pesos.listar()), 2)  # el pesaje a mano se conserva
+        pesos.borrar("2026-08-01")
+        pesos.borrar("2026-08-02")
+        for mala in (lambda: pesos.poner("2099-01-01", 70), lambda: pesos.poner("2026-08-01", 5),
+                     lambda: bascula.poner("2026-08-01", {}), lambda: bascula.poner("2026-08-01", {"grasa": 99})):
+            self.assertRaises(ReglaIncumplida, mala)
+        self.assertEqual(pesos.listar(), [])
+
+
+class EsquemaTest(BaseEfimera):
+    def test_volver_a_aplicar_el_esquema_conserva_las_filas(self):
+        with garmin_data.BD() as bd:
+            bd.guardar_actividad(actividad(10))
+            bd.poner_bascula("2026-09-01", {"peso": 70.0})
+        nota = notas.crear("2026-09-01", "Texto inventado")[0]
+        tablas = ("actividades", "bascula", "pesos", "notas", "users")
+        antes = {t: self.sql(f"SELECT count(*) FROM garmin.{t}")[0][0] for t in tablas}
+        self.aplicar(ESQUEMA)
+        for migracion in ("0060_bascula.sql", "0064_comidas.sql"):
+            self.aplicar(ESQUEMA.parent / "migrations" / migracion)
+        self.assertEqual({t: self.sql(f"SELECT count(*) FROM garmin.{t}")[0][0] for t in tablas}, antes)
+        notas.borrar(nota["id"])
+
+    def test_el_esquema_no_pide_roles_externos(self):
+        for fichero in [ESQUEMA, *(ESQUEMA.parent / "migrations").glob("*.sql")]:
+            texto = fichero.read_text(encoding="utf-8")
+            self.assertNotRegex(texto, r"\b(anon|authenticated)\b", fichero.name)
+
+
+class SinBaseTest(unittest.TestCase):
+    def test_si_la_base_no_responde_no_se_prueba_otra(self):
+        import socket
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            puerto = s.getsockname()[1]
+        entorno = {"GARMIN_DB_URL": f"postgresql://postgres:Secreta@127.0.0.1:{puerto}/garmin",
+                   "SUPABASE_DB_URL": "postgresql://x:Secreta@remoto.example.com:5432/postgres"}
+        with mock.patch.dict(os.environ, entorno), self.assertRaises(PlanError) as error:
+            garmin_data.leer_todo()
+        self.assertIn("base local", str(error.exception))
+        self.assertNotIn("Secreta", str(error.exception))
 
 
 class ApuntesTest(BaseEfimera):
@@ -105,8 +164,8 @@ class ApuntesTest(BaseEfimera):
 def sembrar(prueba, plan):
     """Escribe el plan inventado directamente, como filas (seccion, clave, datos)."""
     import json
-    filas = [("carreras", plan_bd.clave_de("carreras", c), c) for c in plan["carreras"]]
-    filas += [("semanas", plan_bd.clave_de("semanas", w), w) for w in plan["semanas"]]
+    filas = [("carreras", plan_formato.clave_de("carreras", c), c) for c in plan["carreras"]]
+    filas += [("semanas", plan_formato.clave_de("semanas", w), w) for w in plan["semanas"]]
     for seccion in ("detalle", "dias", "textos"):
         filas += [(seccion, k, v) for k, v in plan[seccion].items()]
     for seccion, clave, datos in filas:
@@ -133,18 +192,19 @@ class PlanTest(BaseEfimera):
     def test_cambiar_y_borrar_dejan_historial(self):
         dia = {"t": "e", "label": "Otro rodaje", "km": 7, "w": 0}
         with contextlib.redirect_stdout(io.StringIO()):
-            plan_bd.poner("dias", "2099-03-04", dia)
-            plan_bd.poner("dias", "2099-03-04", {**dia, "km": 8})
-            plan_bd.poner("dias", "2099-03-04", {**dia, "km": 8})  # igual: ni escribe ni deja historial
-            plan_bd.borrar("dias", "2099-03-04")
-        self.assertEqual(self.historial(), [["UPDATE", "dias", "2099-03-04"], ["DELETE", "dias", "2099-03-04"]])
-        self.assertNotIn("2099-03-04", plan_bd.leer()["dias"])
+            training_plan.cambiar("dias", "2099-03-04", dia)
+            training_plan.cambiar("dias", "2099-03-04", {**dia, "km": 8})
+            training_plan.cambiar("dias", "2099-03-04", {**dia, "km": 8})  # igual: ni escribe ni deja historial
+            training_plan.cambiar("dias", "2099-03-04", borrar=True)
+        suyo = [h for h in self.historial() if h[2] == "2099-03-04"]  # otras pruebas dejan el suyo
+        self.assertEqual(suyo, [["UPDATE", "dias", "2099-03-04"], ["DELETE", "dias", "2099-03-04"]])
+        self.assertNotIn("2099-03-04", training_plan.leer()["dias"])
 
     def test_un_plan_con_errores_no_se_escribe(self):
-        antes = plan_bd.leer()
-        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(plan_bd.PlanError):
-            plan_bd.poner("dias", "2099-03-05", {"t": "no-existe", "label": "x", "km": "mucho"})
-        self.assertEqual(plan_bd.leer(), antes)
+        antes = training_plan.leer()
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(PlanError):
+            training_plan.cambiar("dias", "2099-03-05", {"t": "no-existe", "label": "x", "km": "mucho"})
+        self.assertEqual(training_plan.leer(), antes)
 
     def test_dos_cambios_con_la_misma_version_solo_escriben_uno(self):
         leido = plan_service.leer()
@@ -153,11 +213,21 @@ class PlanTest(BaseEfimera):
         self.assertEqual(plan_service.leer()["version"], nueva)
         with self.assertRaises(Conflicto):
             plan_service.cambiar("dias", "2099-03-06", {**dia, "km": 9}, leido["version"])
-        self.assertEqual(plan_bd.leer()["dias"]["2099-03-06"]["km"], 6)
+        self.assertEqual(training_plan.leer()["dias"]["2099-03-06"]["km"], 6)
+
+    def test_borrar_con_version_y_una_entrada_que_no_existe(self):
+        dia = {"t": "e", "label": "Rodaje que se borra", "km": 6, "w": 0}
+        nueva = plan_service.cambiar("dias", "2099-03-07", dia, plan_service.leer()["version"])["version"]
+        with self.assertRaises(Conflicto):
+            plan_service.borrar("dias", "2099-03-07", "otra-version")
+        nueva = plan_service.borrar("dias", "2099-03-07", nueva)["version"]
+        self.assertNotIn("2099-03-07", training_plan.leer()["dias"])
+        with self.assertRaises(NoExiste):
+            plan_service.borrar("dias", "2099-03-07", nueva)
 
     def test_el_otro_usuario_no_tiene_plan(self):
-        with self.como(OTRO), self.assertRaises(plan_bd.PlanError):
-            plan_bd.leer()
+        with self.como(OTRO), self.assertRaises(PlanError):
+            training_plan.leer()
 
 
 if __name__ == "__main__":

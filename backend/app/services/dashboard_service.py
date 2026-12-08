@@ -8,6 +8,7 @@ import logging
 from datetime import datetime
 
 from app.domain.calculations import datos_garmin as dg
+from app.domain.calculations.resumen import coach
 from app.domain.errors import ErrorDashboard, ErrorLectura
 from app.repositories import garmin_data, training_plan
 from app.schemas.dashboard import DashboardResponse, SincronizacionResumen
@@ -18,7 +19,6 @@ log = logging.getLogger("garmin.api")
 
 
 def _entrenador(filas, detalle, pl, lthr):
-    from coach import coach
     return coach(filas, detalle, pl, lthr=lthr)
 
 
@@ -29,7 +29,7 @@ def construir(datos=garmin_data, plan=training_plan, entrenador=_entrenador):
     except ErrorLectura as e:
         raise ErrorDashboard(f"No se puede generar el dashboard: {e}.") from None
     if not bd["actividades"]:
-        raise ErrorDashboard("No hay actividades en la base: ejecuta antes garmin_sync.py.")
+        raise ErrorDashboard("No hay actividades en la base: sincroniza antes con Garmin.")
     try:
         leido = plan.leer()
     except ErrorLectura as e:
@@ -38,7 +38,7 @@ def construir(datos=garmin_data, plan=training_plan, entrenador=_entrenador):
     with contextlib.redirect_stdout(io.StringIO()):
         valido = plan.es_valido(leido)
     if not valido:
-        raise ErrorDashboard("El plan tiene errores de formato. Corrígelos con plan_bd.py y vuelve a intentarlo.")
+        raise ErrorDashboard("El plan tiene errores de formato. Corrígelos con backend\\app\\cli\\plan.py y vuelve a intentarlo.")
     try:
         dg.comprobar_textos(leido)
         interno = dg.plan_interno(plan.resolver(leido))

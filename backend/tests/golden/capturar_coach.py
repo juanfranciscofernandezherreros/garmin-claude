@@ -10,8 +10,9 @@ from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
-if str(RAIZ) not in sys.path:
-    sys.path.insert(0, str(RAIZ))
+for carpeta in (str(RAIZ), str(RAIZ / "backend")):
+    if carpeta not in sys.path:
+        sys.path.insert(0, carpeta)
 
 SALIDA = Path(__file__).with_name("casos_coach.json")
 HOY = date(2026, 12, 8)
@@ -59,12 +60,12 @@ def variantes():
 
 
 def ejecutar(cambio):
-    import coach
+    from app.domain.calculations.resumen import coach
     plan = copy.deepcopy(BASE["PL"])
     plan.update({k: v for k, v in cambio.items()})
     rows = copy.deepcopy(BASE["D"])
     det = copy.deepcopy(BASE["X"])
-    salida = coach.coach(rows, det, plan, today=HOY, lthr=170)
+    salida = coach(rows, det, plan, today=HOY, lthr=170)
     return json.loads(json.dumps(salida, ensure_ascii=False, sort_keys=True, default=str))
 
 

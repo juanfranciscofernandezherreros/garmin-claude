@@ -1,6 +1,6 @@
 # Swagger UI (spec 0050)
 
-Copia local de Swagger UI para la página `http://127.0.0.1:5182/api/docs` de `notas_local.py`. Se guarda aquí porque el proyecto no carga nada de internet.
+Copia local de Swagger UI para la página `http://127.0.0.1:5182/api/v1/docs` de la API local. Se guarda aquí porque el proyecto no carga nada de internet.
 
 - **Origen:** paquete oficial de npm `swagger-ui-dist`, versión **5.17.14**.
 - **Integridad del paquete (npm):** `sha512-CVbSfaLpstV65OnSjbXfVd6Sta3q3F7Cj/yYuvHMp1P90LztOLs6PfUnKEVAeiIVQt9u2SaPwv0LiH/OyMjHRw==`, comprobada al descargarlo.

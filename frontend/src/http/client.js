@@ -30,18 +30,21 @@
   const protocolo=op.protocolo||(raiz.location&&raiz.location.protocol)||'http:';
 
   // ruta: relativa a /api/v1/ («notas», «notas/3»). aviso: el texto de la pantalla que pide, si no hay programa
-  async function peticion(metodo,ruta,cuerpo,aviso){
+  // condicional ({marca}): devuelve null si nada ha cambiado desde esa marca, y {datos, marca} si ha cambiado
+  async function peticion(metodo,ruta,cuerpo,aviso,condicional){
    const texto=aviso||AVISO;
-   // La única consulta admitida es la de comparar, con dos números
-   if(!/^([a-z]+(\/[a-z0-9]+)*|comparacion\?a=\d{1,15}&b=\d{1,15})$/.test(ruta))throw new ApiError(NO_COMPLETADA,{code:'ruta'});
+   // Las únicas consultas admitidas: comparar, con dos números, y releer el dashboard
+   if(!/^([a-z]+(\/[a-z0-9]+)*|comparacion\?a=\d{1,15}&b=\d{1,15}|dashboard\?fresco=true)$/.test(ruta))throw new ApiError(NO_COMPLETADA,{code:'ruta'});
    // El fichero suelto y las apps del móvil no pueden hablar con el programa
    if(!/^https?:$/.test(protocolo))throw new ApiError(texto,{code:'sin_programa',sinPrograma:true});
    const cabeceras={'X-Notas':'1'};
    if(cuerpo!==undefined)cabeceras['Content-Type']='application/json';
+   if(condicional&&condicional.marca)cabeceras['If-None-Match']=condicional.marca;
    let r,d;
    try{r=await pedir(origen+'/api/v1/'+ruta,{method:metodo,headers:cabeceras,cache:'no-store',credentials:'omit',
     body:cuerpo===undefined?undefined:JSON.stringify(cuerpo)})}
    catch(e){throw new ApiError(SIN_PROGRAMA,{code:'sin_conexion',sinPrograma:true})}
+   if(condicional&&r.status===304)return null;
    // Sin el programa (otro servidor en ese puerto) no llega JSON
    if(!String(r.headers.get('content-type')||'').includes('application/json'))
     throw new ApiError(texto,{code:'sin_programa',status:r.status,sinPrograma:true});
@@ -51,7 +54,7 @@
     throw new ApiError(err.message||NO_COMPLETADA,
      {code:err.code,status:r.status,requestId:err.request_id,fieldErrors:err.field_errors});
    }
-   return d;
+   return condicional?{datos:d,marca:r.headers.get('etag')}:d;
   }
   return {origen,peticion};
  }

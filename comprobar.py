@@ -3,14 +3,14 @@
 Uso:
   python comprobar.py dashboard [ruta_html]    comprueba dashboard.html (o la ruta dada)
   python comprobar.py specs [carpeta_specs]    comprueba las specs cerradas de specs/ (o la carpeta dada)
-  python comprobar.py plan [ruta_plan]         comprueba el formato del plan de Supabase (o de un JSON dado)
+  python comprobar.py plan [ruta_plan]         comprueba el formato del plan de la base local (o de un JSON dado)
   python comprobar.py reglas                    comprueba que cada .py y .bat está en su regla y que ninguna regla coge .venv
   python comprobar.py entrenamientos [actualizar]  ejecuta los scripts de entrenamientos con un Garmin falso y compara huellas
   python comprobar.py docs [ruta_html]         comprueba que docs/ingenieria-inversa.html está al día con el código
   python comprobar.py navegador [ruta_html]    abre dashboard.html en Edge o Chrome sin ventana y pulsa cada pestaña
   python comprobar.py apk [ruta_html]          comprueba que apk/www/index.html es el dashboard actual + cordova.js (spec 0032)
   python comprobar.py android [ruta_json]      comprueba datos.json de la app nativa en Kotlin (spec 0033)
-  python comprobar.py servidor                 prueba las defensas de api/sincronizar de notas_local.py sin llamar a Garmin (spec 0058)
+  python comprobar.py servidor                 prueba las defensas de la API y de sincronizar sin llamar a Garmin (specs 0058 y 0091)
   python comprobar.py connectiq [carpeta]      comprueba la app del reloj: estructura, manifiesto y datos fuera de git (spec 0059)
   python comprobar.py git [carpeta]            comprueba la política de Git: hooks activos, rama, commits y etiquetas (spec 0080)
   python comprobar.py comparar                 prueba la lógica de comparar entrenamientos (ui/comparar.js) con Node (spec 0081)
@@ -253,19 +253,22 @@ def specs(carpeta=None, encadenar=True):
 
 # ----------------------------------------------------------------------------- plan (specs 0010 y 0040)
 
-# Variantes de clase funcional (`fv`). Se usan en `dayPlan()` y `steps()` de ui/plan.js (spec 0033; antes en build_dashboard.py).
+# Variantes de clase funcional (`fv`). Se usan en `dayPlan()` y `steps()` de ui/plan.js (spec 0033).
 VARIANTES_FV = {"full", "soft", "up", "gap", "strong19"}
 CAMPOS_DIA = {"t", "label", "km", "w", "st", "fv", "nota"}
 CAMPOS_CARRERA = ("fecha", "nombre", "distancia", "provisional")
 
 
 def _texto_codigo(codigo):
-    """Código del dashboard: el .py y, desde la spec 0033, la lógica del plan en ui/plan.js que se incrusta en él."""
-    texto = codigo.read_text(encoding="utf-8")
-    plan_js = codigo.parent / "ui" / "plan.js"
-    if codigo.name == "build_dashboard.py" and plan_js.exists():
-        texto += "\n" + plan_js.read_text(encoding="utf-8")
-    return texto
+    """Código que decide qué días y textos usa el dashboard: ui/plan.js (spec 0033)."""
+    return codigo.read_text(encoding="utf-8")
+
+
+def _backend():
+    """Deja backend/ en la ruta: el plan se lee y se resuelve con sus módulos (spec 0091)."""
+    carpeta = str(ROOT / "backend")
+    if carpeta not in sys.path:
+        sys.path.insert(0, carpeta)
 
 
 def _tipos_de_dia(codigo):
@@ -371,16 +374,18 @@ def _articulos(tx, errores):
 def coherencia(ruta=None, datos=None):
     """Contradicciones entre pestañas (spec 0063), con coherencia() de ui/plan.js: los mismos días que se ven.
 
-    datos: el PL ya montado por la generación; ruta: un plan en un fichero JSON; sin nada, el de Supabase."""
+    datos: el PL ya montado por la generación; ruta: un plan en un fichero JSON; sin nada, el de la base local."""
     import shutil
     import subprocess
     print("Comprobando la coherencia entre pestañas")
     if datos is None:
-        import plan_bd
+        _backend()
+        from app.domain.errors import PlanError
+        from app.repositories import training_plan
         try:
-            p = json.loads(Path(ruta).read_text(encoding="utf-8")) if ruta else plan_bd.leer()
-            p = plan_bd.resolver(p)
-        except (OSError, ValueError, KeyError, plan_bd.PlanError) as e:
+            p = json.loads(Path(ruta).read_text(encoding="utf-8")) if ruta else training_plan.leer()
+            p = training_plan.resolver(p)
+        except (OSError, ValueError, KeyError, PlanError) as e:
             return _informe("coherencia", [f"no se puede leer el plan: {e}"])
         datos = {"races": p["carreras"], "weeks": p["semanas"], "detail": p["detalle"], "dias": p["dias"], "textos": p["textos"]}
     node = shutil.which("node")
@@ -472,10 +477,9 @@ def _textos(tx, codigo, errores):
 
 
 def plan(ruta=None, codigo=None, datos=None):
-    """Valida el plan: el que se le pasa en datos, el de un fichero JSON (ruta) o, si no, el de Supabase."""
+    """Valida el plan: el que se le pasa en datos, el de un fichero JSON (ruta) o, si no, el de la base local."""
     from datetime import timedelta
-    import plan_bd
-    codigo = Path(codigo) if codigo else ROOT / "build_dashboard.py"
+    codigo = Path(codigo) if codigo else ROOT / "ui" / "plan.js"
     print(f"Comprobando {Path(ruta).name if ruta else 'el plan'}")
     errores, avisos = [], []
     if datos is not None:
@@ -488,9 +492,12 @@ def plan(ruta=None, codigo=None, datos=None):
         except json.JSONDecodeError as e:
             return _informe("plan", [f"no es JSON válido: {e.msg} (línea {e.lineno}, columna {e.colno})"])
     else:
+        _backend()
+        from app.domain.errors import PlanError
+        from app.repositories import training_plan
         try:
-            p = plan_bd.leer()
-        except plan_bd.PlanError as e:
+            p = training_plan.leer()
+        except PlanError as e:
             return _informe("plan", [str(e)])
     falta = [k for k in ("carreras", "semanas", "detalle", "dias", "textos") if k not in p]
     if falta:
@@ -1155,9 +1162,9 @@ def auditoria(ruta=None, objetivo=None):
 
 # ----------------------------------------------------------------------------- topologia (spec 0089)
 
-CAPAS_BACKEND = ("api", "config", "domain", "integrations", "repositories", "schemas", "services")
+CAPAS_BACKEND = ("api", "cli", "config", "domain", "integrations", "repositories", "schemas", "services")
 # Lo que el frontend no puede nombrar: la base, Garmin y las puertas de datos (FR-008 y FR-009)
-PROHIBIDO_EN_FRONTEND = re.compile(r"pg8000|garminconnect|datos_bd|plan_bd|garmin_tokens|SUPABASE_DB_URL|GARMIN_DB_URL|postgres(?:ql)?://")
+PROHIBIDO_EN_FRONTEND = re.compile(r"pg8000|garminconnect|datos_bd|plan_bd|app\.repositories|garmin_tokens|SUPABASE_DB_URL|GARMIN_DB_URL|postgres(?:ql)?://")
 
 
 # Lo único de ui/ que puede ir en la página (spec 0089, T058): formato, nombres de los tipos, lo que apunta el usuario
@@ -1221,6 +1228,12 @@ def topologia(raiz=None):
         if m:
             errores.append(f"{f.relative_to(base).as_posix()} nombra «{m.group(0)}»: el frontend solo usa la API")
     errores += _calculos_en_frontend(base, ficheros)
+    # Spec 0091: el Python de producto vive en backend/ y no queda ninguna conexión a una base remota
+    errores += [f"{f.name} está en la raíz: el Python de producto va en backend/" for f in sorted(base.glob("*.py"))
+                if f.name != "comprobar.py"]
+    activos = [*(base / "backend" / "app").rglob("*.py"), *base.glob("*.bat"), base / ".env.example"]
+    errores += [f"{f.relative_to(base).as_posix()} nombra la base remota anterior" for f in activos
+                if f.is_file() and re.search(r"(?i)supabase", f.read_text(encoding="utf-8", errors="replace"))]
     print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend")
     return _informe("topologia", errores)
 
@@ -1241,27 +1254,17 @@ def _api_generada():
 
 
 def contrato(accion=None):
-    """docs/openapi-v1.json es lo que genera la API y las rutas de siempre siguen cubiertas (T043).
-    «actualizar» lo reescribe."""
+    """docs/openapi-v1.json es lo que genera la API (spec 0089, T043). «actualizar» lo reescribe."""
     print("Comprobando el contrato generado de la API v1")
     if accion not in (None, "actualizar"):
         return _informe("contrato", [f"opción desconocida «{accion}» (solo «actualizar»)"])
-    import notas_local
     app, texto = _api_generada()
     errores = []
     if accion == "actualizar":
         OPENAPI_V1.write_text(texto, encoding="utf-8", newline="\n")
     elif not OPENAPI_V1.is_file() or OPENAPI_V1.read_text(encoding="utf-8") != texto:
         errores.append("docs/openapi-v1.json no es el que genera la API: ejecuta «comprobar.py contrato actualizar»")
-    antiguas = {}
-    from app.api import compat
-    for ruta in compat.router.routes:
-        antiguas.setdefault(ruta.path, set()).update(m.lower() for m in ruta.methods)
-    propias = [r for r in notas_local.RUTAS if r.startswith("/api/") and not r.startswith("/api/docs/")]
-    for ruta in propias:
-        for metodo in sorted(notas_local.RUTAS[ruta] - antiguas.get(ruta, set())):
-            errores.append(f"la API nueva no cubre {metodo.upper()} {ruta}")
-    print(f"  {len(app.openapi()['paths'])} rutas v1; {len(propias)} rutas de siempre cubiertas por compatibilidad")
+    print(f"  {len(app.openapi()['paths'])} rutas v1")
     return _informe("contrato", errores)
 
 
@@ -1271,7 +1274,7 @@ CHECK_CI = "CI / calidad obligatoria"   # workflow «CI», job «calidad obligat
 PLAN_FICTICIO = ROOT / "ci" / "plan_ficticio.json"
 PRUEBAS_TRANSFERENCIA = ROOT / "specs" / "0084-flujo-handoff" / "pruebas_transferencia.py"
 PRUEBAS_AUDITORIA = ROOT / "specs" / "0086-auditoria-independiente" / "pruebas_auditoria.py"
-PRUEBAS_CONEXION = ROOT / "specs" / "0088-base-datos-local" / "pruebas_conexion.py"
+PRUEBAS_CONEXION = ROOT / "backend" / "tests" / "unit" / "test_conexion.py"
 
 
 def _ficheros_git(*patrones):
@@ -1306,8 +1309,12 @@ def _ci_sintaxis_js(_=None):
 
 
 def _ci_conexion(_=None):
-    print("Pruebas aisladas de la selección de base (spec 0088: .env ficticio, sin red)")
-    return _ci_pruebas(PRUEBAS_CONEXION)
+    print("Pruebas aisladas de la conexión (specs 0088 y 0091: solo la base local; .env ficticio, sin red)")
+    entorno = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(ROOT / "backend")}
+    r = subprocess.run([sys.executable, "-m", "unittest", "tests.unit.test_conexion"], cwd=ROOT / "backend",
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", env=entorno, timeout=600)
+    print("\n".join(r.stderr.strip().splitlines()[-30 if r.returncode else -3:]))
+    return r.returncode
 
 
 def _ci_auditoria(_=None):
@@ -1367,7 +1374,7 @@ def _matriz_ci():
         ("git", "política de Git", True, [("programa", "git")], git),
         ("comparar", "lógica de comparar entrenamientos", True, [("programa", "node")], comparar),
         ("entrenamientos", "scripts de entrenamientos con Garmin falso", True, [("modulo", "garminconnect")], entrenamientos),
-        ("servidor", "defensas de api/sincronizar", True, [], servidor),
+        ("servidor", "defensas de la API y de sincronizar", True, [], servidor),
         ("coherencia", "coherencia con el plan ficticio", True, [("programa", "node"), ("fichero", PLAN_FICTICIO)],
          lambda: coherencia(PLAN_FICTICIO)),
         ("transferencia", "pruebas aisladas de la transferencia", True,
@@ -1375,12 +1382,12 @@ def _matriz_ci():
         ("contrato-ci", "contrato de resultados de la matriz", True, [], _ci_contrato),
         ("auditoria", "pruebas aisladas de la auditoría", True, [("programa", "git"), ("fichero", PRUEBAS_AUDITORIA)],
          _ci_auditoria),
-        ("conexion", "selección de base, TLS y errores sin la cadena", True, [("fichero", PRUEBAS_CONEXION)],
+        ("conexion", "solo la base local y errores sin la cadena", True, [("fichero", PRUEBAS_CONEXION)],
          _ci_conexion),
         ("topologia", "estructura de backend y frontend", True, [], topologia),
         ("backend", "unitarias, integración con dobles y contratos del backend", True,
          [("modulo", "fastapi"), ("modulo", "pg8000"), ("programa", "node")], _ci_backend),
-        ("contrato-api", "OpenAPI generado y rutas de compatibilidad", True, [("modulo", "fastapi")], contrato),
+        ("contrato-api", "OpenAPI generado", True, [("modulo", "fastapi")], contrato),
         ("frontend", "pruebas del frontend sin navegador", True, [("programa", "node")], _ci_frontend),
         ("regresion", "regresión de la web en el navegador", False, [],
          "necesita Edge o Chrome y los puertos 5180–5182: se ejecuta en local (frontend/tests/*-regression.js)"),
@@ -1537,143 +1544,23 @@ def entrenamientos(accion=None):
     return _informe("entrenamientos", errores, avisos)
 
 
-# ----------------------------------------------------------------------------- docs (spec 0023)
+# ----------------------------------------------------------------------------- servidor (specs 0058 y 0091)
 
-METODOS_HTTP = {"get", "put", "post", "delete", "options", "head", "patch", "trace"}
+PRUEBAS_SERVIDOR = ("tests.contract.test_plan_sync.SyncTest", "tests.contract.test_dashboard", "tests.contract.test_openapi")
 
-
-def rutas_openapi(ruta=None):
-    """Errores si docs/openapi.json no describe exactamente las rutas y métodos de notas_local.RUTAS."""
-    import notas_local
-    ruta = Path(ruta) if ruta else ROOT / "docs" / "openapi.json"
-    try:
-        api = json.loads(ruta.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as e:
-        return [f"no se puede leer {ruta.name}: {type(e).__name__}"]
-    errores = []
-    if not str(api.get("openapi", "")).startswith("3.1"):
-        errores.append(f"{ruta.name} no es OpenAPI 3.1")
-    if [s.get("url") for s in api.get("servers", [])] != [f"http://127.0.0.1:{notas_local.PUERTO}"]:
-        errores.append(f"{ruta.name}: el servidor debe ser http://127.0.0.1:{notas_local.PUERTO}")
-    descritas = {p: {m for m in ops if m in METODOS_HTTP} for p, ops in api.get("paths", {}).items()}
-    for p in sorted(set(notas_local.RUTAS) | set(descritas)):
-        a, b = notas_local.RUTAS.get(p, set()), descritas.get(p, set())
-        for m in sorted(a - b): errores.append(f"{ruta.name} no describe {m.upper()} {p}")
-        for m in sorted(b - a): errores.append(f"{ruta.name} describe {m.upper()} {p}, que notas_local.py no atiende")
-    return errores
-
-
-# ----------------------------------------------------------------------------- servidor (spec 0058)
 
 def servidor(_=None):
-    """Arranca notas_local.py en un puerto libre con una sincronización falsa y prueba api/sincronizar.
+    """Las defensas de la API local y de sincronizar: host, origen, cabecera, una sola a la vez y errores sin la salida
+    de los programas. Con repositorios en memoria y un ejecutor falso: ni Garmin ni la base."""
+    print("Comprobando las defensas de la API y de la sincronización (sin Garmin ni base)")
+    entorno = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONPATH": os.pathsep.join([str(ROOT), str(ROOT / "backend")])}
+    r = subprocess.run([sys.executable, "-m", "unittest", *PRUEBAS_SERVIDOR], cwd=ROOT / "backend",
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", env=entorno, timeout=600)
+    print("\n".join(r.stderr.strip().splitlines()[-30 if r.returncode else -3:]))
+    return _informe("servidor", ["fallan las pruebas de la API local"] if r.returncode else [])
 
-    No llama a Garmin ni a Supabase: _ejecutar se sustituye por uno que solo anota qué script se pidió.
-    """
-    import contextlib, http.client, inspect, io, socket, struct, threading, time
-    import notas_local as nl
-    print("Comprobando api/sincronizar de notas_local.py (sin llamar a Garmin)")
-    errores = []
-    if nl.SCRIPTS_SYNC != ("garmin_sync.py", "garmin_details.py"):
-        errores.append(f"SCRIPTS_SYNC debe ser garmin_sync.py y garmin_details.py, no {nl.SCRIPTS_SYNC}")
-    fuente = inspect.getsource(nl._ejecutar) + inspect.getsource(nl.sincronizar)
-    if "--borrar" in fuente or "--since" in fuente:
-        errores.append("la sincronización del dashboard no puede pasar --borrar-eliminadas ni --since")
-    if "/api/sincronizar" not in nl.RUTAS:
-        errores.append("falta /api/sincronizar en notas_local.RUTAS")
-    pedidos, modo = [], {"fallo": None, "espera": 0}
-    SECRETO = "postgresql://usuario:clave@servidor/bd"
 
-    def falso(script, segundos):
-        pedidos.append(script)
-        time.sleep(modo["espera"])
-        if modo["fallo"]:
-            return 1, "", modo["fallo"] + " " + SECRETO
-        return 0, "Sincronizando 7 días\nSync OK (7 días, desde 2026-01-01): 0 actividades nuevas\n", ""
-
-    original = nl._ejecutar
-    nl._ejecutar = falso
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0)); puerto = s.getsockname()[1]
-    srv = nl.Servidor(("127.0.0.1", puerto), nl.Manejador)
-    hilo = threading.Thread(target=srv.serve_forever, daemon=True); hilo.start()
-
-    def pedir(metodo="POST", cabeceras=None):
-        c = http.client.HTTPConnection("127.0.0.1", puerto, timeout=10)
-        cab = {"Host": f"127.0.0.1:{puerto}", "X-Notas": "1"}
-        cab.update(cabeceras or {})
-        c.request(metodo, "/api/sincronizar", headers={k: v for k, v in cab.items() if v is not None})
-        r = c.getresponse(); cuerpo = r.read().decode("utf-8"); c.close()
-        return r.status, cuerpo
-
-    def espera(que, estado, obtenido, llamadas):
-        if obtenido[0] != estado:
-            errores.append(f"{que}: responde {obtenido[0]}, se esperaba {estado}")
-        if len(pedidos) != llamadas:
-            errores.append(f"{que}: ha lanzado {len(pedidos)} scripts, se esperaban {llamadas}")
-        pedidos.clear()
-        return obtenido[1]
-
-    try:
-        espera("sin la cabecera X-Notas", 403, pedir(cabeceras={"X-Notas": None}), 0)
-        espera("con otro Host", 403, pedir(cabeceras={"Host": "otra.web:80"}), 0)
-        espera("con otro Origin", 403, pedir(cabeceras={"Origin": "http://otra.web"}), 0)
-        espera("con GET", 405, pedir("GET"), 0)
-        cuerpo = espera("petición correcta", 200, pedir(), 2)
-        try:
-            d = json.loads(cuerpo)
-            if not (d.get("ok") is True and str(d.get("resumen", "")).startswith("Sync OK")) or set(d) != {"ok", "resumen"}:
-                errores.append(f"petición correcta: la respuesta debe ser solo ok y el resumen, no {sorted(d)}")
-        except json.JSONDecodeError:
-            errores.append("petición correcta: la respuesta no es JSON")
-        # Dos a la vez: una sincroniza y la otra recibe 409
-        modo["espera"] = 0.5
-        res = []
-        hilos = [threading.Thread(target=lambda: res.append(pedir())) for _ in range(2)]
-        for h in hilos: h.start(); time.sleep(0.1)
-        for h in hilos: h.join()
-        if sorted(e for e, _ in res) != [200, 409]:
-            errores.append(f"dos a la vez: responden {sorted(e for e, _ in res)}, se esperaba 200 y 409")
-        pedidos.clear(); modo["espera"] = 0
-        # Sin tokens: mensaje fijo con garmin_login.py y nada de la salida de error
-        modo["fallo"] = "No hay tokens. Ejecuta primero garmin_login.py"
-        cuerpo = espera("sin tokens", 502, pedir(), 1)
-        if "garmin_login.py" not in cuerpo:
-            errores.append("sin tokens: el mensaje no dice que hay que ejecutar garmin_login.py")
-        if SECRETO in cuerpo or "clave" in cuerpo:
-            errores.append("sin tokens: la respuesta lleva la salida de error del script")
-        modo["fallo"] = "Traceback ConnectionError"
-        cuerpo = espera("fallo de Garmin", 502, pedir(), 1)
-        if SECRETO in cuerpo:
-            errores.append("fallo de Garmin: la respuesta lleva la salida de error del script")
-        modo["fallo"] = None
-        # Navegador que corta mientras se le envía el dashboard (spec 0075): ni traza ni servidor parado.
-        # La página es falsa y tarda medio segundo en «generarse», como la real; el navegador corta antes
-        # de que se envíe. No se toca Supabase.
-        def pagina_lenta(fresco=False, solo_datos=False):
-            time.sleep(0.5)
-            return {}, b"<html><body>" + b"x" * 1_000_000 + b"</body></html>"
-        datos_originales = nl.datos_actuales
-        nl.datos_actuales = pagina_lenta
-        salida_errores = io.StringIO()
-        try:
-            with contextlib.redirect_stderr(salida_errores):
-                for _ in range(3):
-                    with socket.create_connection(("127.0.0.1", puerto), timeout=10) as s:
-                        s.sendall(f"GET / HTTP/1.1\r\nHost: 127.0.0.1:{puerto}\r\n\r\n".encode())
-                        time.sleep(0.1)
-                        s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))  # corte inmediato
-                time.sleep(1.5)
-        finally:
-            nl.datos_actuales = datos_originales
-        if "Traceback" in salida_errores.getvalue() or "Exception occurred" in salida_errores.getvalue():
-            errores.append("conexión cortada por el navegador: el servidor escribe una traza")
-        espera("petición después de un corte", 200, pedir(), 2)
-    finally:
-        srv.shutdown(); srv.server_close(); nl._ejecutar = original
-    print("  defensas, una sola a la vez, sin tokens, respuesta sin datos y cortes del navegador sin traza")
-    return _informe("servidor", errores)
-
+# ----------------------------------------------------------------------------- docs (spec 0023)
 
 def docs(ruta=None):
     """Que docs/ingenieria-inversa.html (escrito a mano) mencione todo lo que hay en el código y las specs cerradas."""
@@ -1707,15 +1594,13 @@ def docs(ruta=None):
     reglas_md = sorted(p.name for p in (ROOT / ".claude" / "rules").glob("*.md"))
     for s in faltan("regla", reglas_md, texto): errores.append(f"falta la regla «{s}»")
 
-    # Plan: secciones y partes de textos (de plan_bd.py, sin red); huecos de plantillas
-    import plan_bd
-    for s in faltan("sección", plan_bd.SECCIONES, texto): errores.append(f"falta la sección «{s}» del plan")
-    for s in faltan("textos", plan_bd.TEXTOS, texto): errores.append(f"falta la parte «{s}» de los textos del plan")
+    # Plan: secciones y partes de textos (del backend, sin red); huecos de plantillas
+    _backend()
+    from app.domain import plan_formato
+    for s in faltan("sección", plan_formato.SECCIONES, texto): errores.append(f"falta la sección «{s}» del plan")
+    for s in faltan("textos", plan_formato.TEXTOS, texto): errores.append(f"falta la parte «{s}» de los textos del plan")
     for hc in sorted(HUECOS):
         if "{" + hc + "}" not in texto: errores.append(f"falta el hueco «{{{hc}}}» de las plantillas")
-
-    # Descripción OpenAPI (spec 0050): las mismas rutas y métodos que atiende notas_local.py
-    errores += rutas_openapi()
 
     # Specs cerradas: en el historial y en la auditoría
     hist = re.search(r'<ol class="hist">(.*?)</ol>', h, re.S)
@@ -1766,13 +1651,13 @@ def apk(ruta=None):
     if not (ROOT / "apk" / "config.xml").exists():
         errores.append("falta apk/config.xml (proyecto Cordova)")
     if not www.exists():
-        errores.append(f"no existe {www.name}: genera el dashboard con build_dashboard.py")
+        errores.append(f"no existe {www.name}: genera el dashboard con backend/app/cli/generar_dashboard.py")
         return _informe("apk", errores)
     h = www.read_text(encoding="utf-8")
     if not web.exists():
         errores.append("no existe dashboard.html")
     elif h != html_apk(web.read_text(encoding="utf-8")):
-        errores.append("apk/www/index.html no es el dashboard actual: vuelve a ejecutar build_dashboard.py")
+        errores.append("apk/www/index.html no es el dashboard actual: vuelve a ejecutar backend/app/cli/generar_dashboard.py")
     if h.count(CORDOVA_JS) != 1:
         errores.append("cordova.js debe aparecer una vez")
     if 'name="viewport"' not in h:
@@ -1812,7 +1697,7 @@ def android(ruta=None):
     if not (base / "app" / "build.gradle.kts").exists():
         errores.append("falta android/app/build.gradle.kts (proyecto de la app nativa)")
     if not f.exists():
-        errores.append("no existe datos.json: genera el dashboard con build_dashboard.py (necesita Node)")
+        errores.append("no existe datos.json: genera el dashboard con backend/app/cli/generar_dashboard.py (necesita Node)")
         return _informe("android", errores)
     try:
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -1858,11 +1743,10 @@ def android(ruta=None):
 
 
 def tarjetas_dashboard(raiz=None):
-    """[(función, título)] de cada tarjeta del dashboard: <h2> con texto fijo, en build_dashboard.py, frontend/src/ y ui/*.js (specs 0034 y 0089)."""
+    """[(función, título)] de cada tarjeta del dashboard: <h2> con texto fijo, en frontend/src/ y ui/*.js (specs 0034, 0089 y 0091)."""
     raiz = Path(raiz) if raiz else ROOT
-    src = (raiz / "build_dashboard.py").read_text(encoding="utf-8")
     codigo = [*sorted((raiz / "frontend" / "src").rglob("*.js")), *sorted((raiz / "ui").glob("*.js"))]
-    src += "\n" + "\n".join(p.read_text(encoding="utf-8") for p in codigo)
+    src = "\n".join(p.read_text(encoding="utf-8") for p in codigo)
     fn, pares = None, []
     for linea in src.split("\n"):
         m = re.match(r"\s*(?:async\s+)?function (\w+)\(", linea)
@@ -1905,7 +1789,7 @@ def _paridad(base, errores, avisos):
 
 # ----------------------------------------------------------------------------- connectiq (spec 0059)
 
-RELOJ_MAX_BYTES = 24_000  # tamaño máximo de cada JSON del reloj; build_dashboard.py avisa con el mismo límite
+RELOJ_MAX_BYTES = 24_000  # tamaño máximo de cada JSON del reloj; backend/app/cli/generar_dashboard.py avisa con el mismo límite
 RELOJ_FUENTES = ("App.mc", "Datos.mc", "Fechas.mc", "Pantallas.mc", "VistaRapida.mc", "VistaTexto.mc")
 RELOJ_CLAVES_PROHIBIDAS = {"peso", "weight", "kg", "actividades", "hechas", "lista", "detalle"}
 
@@ -1960,7 +1844,7 @@ def connectiq(carpeta=None):
     for nombre in ficheros:
         f = xml.parent / nombre
         if not f.exists():
-            avisos.append(f"falta {nombre}: genera el dashboard con build_dashboard.py antes de compilar el reloj")
+            avisos.append(f"falta {nombre}: genera el dashboard con backend/app/cli/generar_dashboard.py antes de compilar el reloj")
             continue
         texto = f.read_text(encoding="utf-8")
         total += len(texto.encode("utf-8"))

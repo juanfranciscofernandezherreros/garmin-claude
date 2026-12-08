@@ -1,4 +1,4 @@
-// Lectura de los datos del reloj (spec 0059). Los JSON los escribe datos_reloj() de build_dashboard.py:
+// Lectura de los datos del reloj (spec 0059). Los JSON los escribe datos_reloj() de generar_dashboard.py:
 // reloj.json (Resumen, semana, carreras y forma) y sem0…sem4.json (días con sus pasos), uno por semana
 // para cargar solo el que hace falta. El reloj no calcula nada del plan: solo busca y pinta.
 import Toybox.Lang;

@@ -1,6 +1,6 @@
 /* Comparar entrenamientos (spec 0081): métricas por deporte, diferencias respecto a la actividad más antigua, colores,
    avisos, resumen por reglas y texto para copiar en Claude. Devuelve datos y textos, no HTML. Sin DOM y sin red.
-   build_dashboard.py lo incrusta después de ui/actividad.js; comprobar.py comparar lo prueba con Node (ui/comparar_pruebas.js).
+   generar_dashboard.py lo incrusta después de ui/actividad.js; comprobar.py comparar lo prueba con Node (ui/comparar_pruebas.js).
    Necesita fN, fT y ti() globales (ui/formato.js y ui/tipos.js). */
 // Umbrales de la tabla de interpretación (supuestos de la spec 0081), en un solo sitio
 const CMP_U={dist:20,desnM:50,desnPct:30,igual:1,ritmoFc:3,barra:50};

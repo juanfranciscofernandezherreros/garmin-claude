@@ -1,5 +1,5 @@
 // Exporta los datos de la app nativa (spec 0033): ejecuta ui/plan.js, la misma lógica que el dashboard,
-// y escribe android/app/src/main/assets/datos.json. Lo llama build_dashboard.py en cada generación.
+// y escribe android/app/src/main/assets/datos.json. Lo llama generar_dashboard.py en cada generación.
 // Uso: node ui/exportar_app.js <entrada.json> <salida.json>
 //   entrada: {"PL": …, "D": [actividades], "generado": "AAAA-MM-DDTHH:MM", "hoy": "AAAA-MM-DD"}
 // No imprime datos: solo el número de días y de actividades.
@@ -151,7 +151,7 @@ const datos = {
   planPestana,
   semanas: PL.weeks.map(w => ({ n: w.n, lunes: w.lunes, fase: w.fase, km: w.km, larga: w.larga, clave: w.clave, cuestas: w.cuestas, carrera: w.carrera })),
   carreras: PL.races.map(r => ({ fecha: r.fecha, nombre: r.nombre, distancia: r.distancia, provisional: !!r.provisional })),
-  // Resumen completo (spec 0034): lo calcula coach.py; volBarras() es la misma que usa el dashboard
+  // Resumen completo (spec 0034): lo calcula resumen.py; volBarras() es la misma que usa el dashboard
   resumen: C ? {
     fecha: C.date, titulo: C.verdict[1], color: C.verdict[0], frases: C.msg_partes || [C.msg],
     kpi: (C.kpi || []).map(([v, t]) => ({ valor: v, texto: t })),

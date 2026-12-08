@@ -10,4 +10,6 @@ router = APIRouter(prefix="/sync", tags=["sync"])
 
 @router.post("", response_model=SyncResponse)
 def sincronizar(request: Request, peticion: Optional[SyncPeticion] = None):
-    return request.app.state.sincronizar()
+    resultado = request.app.state.sincronizar()
+    request.app.state.cache.olvidar()
+    return resultado

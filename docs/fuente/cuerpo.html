@@ -116,15 +116,15 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
  <div><b>7</b><span>modos de comprobación automática</span></div>
  <div><b>{{N_SKILLS}}</b> <span>skills y {{N_REGLAS}} reglas para Claude</span></div>
 </div>
-<p>La idea central: <b>todo se calcula en Python y se incrusta en el HTML</b>. El navegador no pide datos a nadie; solo pinta, filtra y responde a los clics. Por eso el dashboard se puede abrir con doble clic, sin servidor, y se abre sin conexión (generarlo sí la necesita).</p>
+<p>La idea central: <b>todo se calcula en Python, en el backend</b>. En el ordenador, la página pide los datos a la API local (<code>/api/v1/</code>) y solo pinta, filtra y responde a los clics; <code>dashboard.html</code>, la APK y las apps llevan los datos dentro y se abren sin conexión. La única base es el PostgreSQL de este ordenador (spec 0091).</p>
 {{SVG:ciclo}}
 <div class="grid2">
- <div class="tarjeta"><h4>Descarga</h4><p>Tres scripts hablan con la API de Garmin (biblioteca <code>garminconnect</code>) y lo guardan en Supabase.</p></div>
- <div class="tarjeta"><h4>Plan</h4><p>La tabla <code>garmin.plan</code> de Supabase tiene los datos del plan y todos sus textos. La lógica de la semana tipo está en el código.</p></div>
- <div class="tarjeta"><h4>Generación</h4><p><code>build_dashboard.py</code> une datos, plan y Resumen (<code>coach.py</code>) y escribe <code>dashboard.html</code>.</p></div>
+ <div class="tarjeta"><h4>Descarga</h4><p>Tres scripts hablan con la API de Garmin (biblioteca <code>garminconnect</code>) y lo guardan en la base local.</p></div>
+ <div class="tarjeta"><h4>Plan</h4><p>La tabla <code>garmin.plan</code> de la base local tiene los datos del plan y todos sus textos. La lógica de la semana tipo está en el código.</p></div>
+ <div class="tarjeta"><h4>Generación</h4><p><code>generar_dashboard.py</code> une datos, plan y Resumen y escribe <code>dashboard.html</code> y los datos de las apps.</p></div>
  <div class="tarjeta"><h4>Comprobación</h4><p>Cada generación se comprueba sola, también en un navegador sin ventana. Si algo falla, se para y lo enseña.</p></div>
 </div>
-<p><b>Backend y frontend separados (spec 0089).</b> Los cálculos, la base, Garmin y la API local (<code>/api/v1/</code>, solo en 127.0.0.1) están en <code>backend/</code>; la página, en <code>frontend/</code>, solo pinta las vistas que calcula Python. Por defecto sigue el camino de siempre; con <code>GARMIN_LEGACY_DASHBOARD=0</code> la web pide los datos a la API. <code>ui/*.js</code> queda para la app nativa y las comprobaciones.</p>
+<p><b>Backend único (specs 0089 y 0091).</b> Los cálculos, la base, Garmin, la API local (<code>/api/v1/</code>, solo en 127.0.0.1:5182) y las órdenes (<code>backend/app/cli/</code>) están en <code>backend/</code>; la página, en <code>frontend/</code> (127.0.0.1:5180), solo pinta las vistas que calcula Python. <code>ui/*.js</code> queda para la app nativa y las comprobaciones.</p>
 </section>
 
 <section id="ficheros">
@@ -133,7 +133,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 {{MAPA}}
 <h3>Fuera de git (a propósito)</h3>
 <ul class="compacta">
- <li><code>.env</code>: la conexión a Supabase, donde están los datos de salud. Es una credencial.</li>
+ <li><code>.env</code>: la cadena de la base local (<code>GARMIN_DB_URL</code>), donde están los datos de salud. Es una credencial.</li>
  <li><code>data/</code>: ficheros de antes de la spec 0041; ya no se usan.</li>
  <li><code>.garmin_tokens</code>: la sesión de Garmin. Es una credencial.</li>
  <li><code>dashboard.html</code>: el resultado; contiene los datos.</li>
@@ -147,33 +147,33 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 <p class="lead">De la API de Garmin a lo que ves en pantalla, en cuatro saltos.</p>
 {{SVG:flujo}}
 <h3>Qué descarga <code>garmin_sync.py</code></h3>
-<div class="tw"><table><thead><tr><th>Dato (tabla de Supabase)</th><th>Origen (API)</th><th>Una fila por</th><th>Se usa en</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th>Dato (tabla de la base local)</th><th>Origen (API)</th><th>Una fila por</th><th>Se usa en</th></tr></thead><tbody>
 <tr><td><code>actividades</code></td><td><code>get_activities_by_date</code> + <code>get_activity</code></td><td>actividad</td><td>Todo: lista, Agenda, Resumen</td></tr>
 <tr><td><code>diario</code> · <code>stats</code></td><td><code>get_stats</code></td><td>día</td><td>Pasos, calorías; es el índice de días de la recuperación</td></tr>
 <tr><td><code>diario</code> · <code>sleep</code></td><td><code>get_sleep_data</code></td><td>día</td><td>Sueño (horas, fases, puntuación)</td></tr>
 <tr><td><code>diario</code> · <code>hrv</code></td><td><code>get_hrv_data</code></td><td>día</td><td>VFC nocturna, media de 7 días, estado y rango</td></tr>
 <tr><td><code>pesos</code></td><td><code>get_body_composition</code> + pesajes a mano</td><td>día y origen</td><td>Peso; lo apuntado a mano manda sobre Garmin el mismo día</td></tr>
-<tr><td><code>bascula</code></td><td><code>datos_bd.py bascula</code> (a mano, spec 0060)</td><td>día</td><td>Composición corporal de la báscula: peso, grasa, agua, músculo, visceral, ósea, proteína, basal, edad y puntuación. El peso se copia como pesaje a mano</td></tr>
+<tr><td><code>bascula</code></td><td><code>datos.py bascula</code> o la API (a mano, spec 0060)</td><td>día</td><td>Composición corporal de la báscula: peso, grasa, agua, músculo, visceral, ósea, proteína, basal, edad y puntuación. El peso se copia como pesaje a mano</td></tr>
 <tr><td><code>metricas</code> · <code>lactato</code></td><td>umbral de lactato (tramos de 364 días)</td><td>nombre</td><td>Forma: ritmo, FC y potencia en umbral</td></tr>
 <tr><td><code>metricas</code> · <code>vo2max</code>, <code>predicciones</code></td><td>VO2 máx. y predicciones de carrera</td><td>nombre</td><td>Forma y Resumen</td></tr>
 <tr><td><code>metricas</code> · <code>perfil</code>, <code>dispositivos</code></td><td>perfil y dispositivos</td><td>nombre</td><td>Peso de respaldo y umbral de FC</td></tr>
 <tr><td><code>diario</code> · <code>heart_rate</code>, <code>stress</code>, <code>body_battery</code>, <code>spo2</code>, <code>respiration</code>, <code>steps</code>, <code>training_readiness</code></td><td>series diarias</td><td>día</td><td>Se guardan; aún no se usan</td></tr>
 </tbody></table></div>
-<p>Modo incremental (spec 0025): por defecto baja desde el último día con <code>stats</code> en Supabase hasta hoy, con un mínimo de 3 días (si no hay datos, 90), así que no quedan huecos aunque pasen días sin sincronizar. <code>--days N</code>, <code>--since FECHA</code> y <code>--activities-only</code> cambian el rango. Las actividades ya guardadas no se vuelven a pedir. Cada fallo se apunta en <code>sync.log</code> y no para el proceso.</p>
+<p>Modo incremental (spec 0025): por defecto baja desde el último día con <code>stats</code> en la base hasta hoy, con un mínimo de 3 días (si no hay datos, 90), así que no quedan huecos aunque pasen días sin sincronizar. <code>--days N</code>, <code>--since FECHA</code> y <code>--activities-only</code> cambian el rango. Las actividades ya guardadas no se vuelven a pedir. Cada fallo se apunta en <code>sync.log</code> y no para el proceso.</p>
 <h3>Qué añade <code>garmin_details.py</code></h3>
 <p>Para cada actividad guardada que aún no tiene detalle: <b>vueltas</b> (<code>splits</code>), <b>tiempo por zona de FC</b>, <b>series de gimnasio</b> (solo fuerza), <b>gráficas</b> (ritmo, FC, cadencia, potencia y altitud, hasta 300 puntos) y <b>clima</b>. Pausa de 0,3 s entre llamadas para no saturar la API.</p>
 </section>
 
 <section id="generacion">
 <h2>4. Generación del dashboard</h2>
-<p class="lead"><code>build_dashboard.py</code> es un script lineal: lee, transforma, incrusta y comprueba.</p>
+<p class="lead"><code>generar_dashboard.py</code> lee, calcula, incrusta y comprueba. La API usa los mismos servicios y cálculos.</p>
 <ol>
  <li><b>Actividades → <code>rows</code></b>: un registro por actividad (fecha, distancia, duración, FC, ritmo, carga, mejores parciales de 1 km, 1 milla y 5 km), de la más reciente a la más antigua.</li>
  <li><b>Detalle → <code>DET</code></b>: vueltas, zonas, clima, gráficas reducidas a 160 puntos y series de gimnasio.</li>
- <li><b>Plan</b>: <code>plan_bd.leer()</code> lo trae de Supabase y <code>comprobar.plan()</code> valida su formato. Con un error se para aquí, antes de leer nada más.</li>
+ <li><b>Plan</b>: se lee de la base local y <code>comprobar.plan()</code> valida su formato. Con un error se para aquí, antes de leer nada más.</li>
  <li><b>Peso, umbral, pasos y recuperación</b>: listas de objetos con nombre (<code>{fecha, kg}</code>, <code>{fecha, velocidad, fc, potencia}</code>, <code>{fecha, pasos, kcal…}</code>, <code>{fecha, sueno_h, vfc…}</code>).</li>
  <li><b>Forma</b>: <code>PL.vo2</code> = <code>{fecha, valor}</code>, <code>PL.pred</code> = <code>{fecha, t5k, t10k, media, maraton}</code> en segundos.</li>
- <li><b>Resumen</b>: <code>coach(rows, DET, PL)</code>. Si fallara, el dashboard se genera igualmente con un aviso.</li>
+ <li><b>Resumen</b>: lo calcula <code>backend/app/domain/</code>. Si fallara, el dashboard se genera igualmente con un aviso.</li>
  <li><b>Plantilla</b>: sustituye <code>__DATA__</code>, <code>__DET__</code>, <code>__PLAN__</code> y <code>__VISTAS__</code> (los resultados calculados en Python) por JSON (con <code>&lt;/</code> escapado para no cerrar el <code>&lt;script&gt;</code>), e incrusta <code>frontend/src/styles/mobile.css</code> y <code>frontend/src/components/mobile.js</code>.</li>
  <li><b>Escribe</b> <code>dashboard.html</code> y ejecuta <code>comprobar.py dashboard</code> y, si pasa, <code>comprobar.py navegador</code>. Sale con 1 si algo falla, para que el <code>.bat</code> se pare.</li>
 </ol>
@@ -199,7 +199,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 
 <section id="plan">
 <h2>5. Plan de entrenamiento</h2>
-<p class="lead">Los <b>datos y los textos</b> del plan están en Supabase (<code>garmin.plan</code>, spec 0040); la <b>lógica</b> (qué toca cada día de la semana según el número de semana) está en <code>dayPlan()</code> y <code>steps()</code>.</p>
+<p class="lead">Los <b>datos y los textos</b> del plan están en la base local (<code>garmin.plan</code>, spec 0040); la <b>lógica</b> (qué toca cada día de la semana según el número de semana) está en <code>dayPlan()</code> y <code>steps()</code>.</p>
 {{SVG:plan}}
 <h3>Secciones del plan</h3>
 <p>Secciones: {{SECCIONES_PLAN}}. Dentro de <code>textos</code>: {{TEXTOS}}.</p>
@@ -233,8 +233,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 </section>
 
 <section id="resumen">
-<h2>6. Resumen del entrenador (<code>coach.py</code>)</h2>
-<p class="lead"><code>coach(rows, det, plan, today, lthr)</code> devuelve textos ya redactados; el HTML solo los pinta (<code>renderRs()</code>).</p>
+<h2>6. Resumen del entrenador (<code>resumen.py</code>)</h2>
+<p class="lead">Los cálculos de <code>backend/app/domain/calculations/</code> devuelven textos ya redactados; la página solo los pinta.</p>
 <div class="tw"><table><thead><tr><th>Mide</th><th>Cómo</th><th>Aviso si…</th></tr></thead><tbody>
 <tr><td>Volumen</td><td>km de la semana y media de 4 semanas frente a las 4 próximas del plan</td><td>por debajo del 70 % (info por debajo del 90 %)</td></tr>
 <tr><td>Constancia</td><td>salidas a correr en 14 días</td><td>3 o menos</td></tr>
@@ -245,9 +245,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 <tr><td>VFC</td><td>estado del último día</td><td>distinto de «equilibrada»</td></tr>
 <tr><td>Pulso en reposo</td><td>7 días frente a los 28 anteriores</td><td>sube 3 ppm o más</td></tr>
 <tr><td>VO2 máx.</td><td>cambio en 8 semanas</td><td>baja más de 0,5</td></tr>
-<tr><td>Predicción de media</td><td>última predicción de Garmin frente a la de hace 3 meses, y frente al objetivo de la media (constante en <code>coach.py</code>)</td><td>— (siempre es informativa)</td></tr>
+<tr><td>Predicción de media</td><td>última predicción de Garmin frente a la de hace 3 meses, y frente al objetivo de la media (del plan, <code>textos.objetivo</code>)</td><td>— (siempre es informativa)</td></tr>
 <tr><td>Última carrera</td><td>carrera del plan en los últimos 10 días frente a la predicción</td><td>FC sospechosamente baja (posible fallo del sensor)</td></tr>
-<tr><td>Peso</td><td>tendencia de 21 días frente al objetivo (constante en <code>coach.py</code>)</td><td>—</td></tr>
+<tr><td>Peso</td><td>tendencia de 21 días frente al objetivo (del plan, <code>textos.objetivo</code>)</td><td>—</td></tr>
 </tbody></table></div>
 <p><b>Veredicto</b>: 0–1 avisos «En buen camino», 2–3 «Bien, con cosas que ajustar», 4 o más «Toca reajustar». Los decimales de los textos van con coma (<code>_n()</code>). Para cambiar un umbral: regla <code>resumen.md</code>.</p>
 </section>
@@ -303,7 +303,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <tr><td><code>git</code></td><td>La política de Git (spec 0080): hooks de <code>.githooks/</code> activos (<code>core.hooksPath</code>) y con las mismas expresiones que <code>git.md</code>, bloqueo de Claude Code registrado, la rama activa y sus commits, y una etiqueta <code>vAAAA.MM.DD-N</code> en cada paso a <code>main</code>.</td></tr>
 <tr><td><code>entrenamientos</code></td><td>Los scripts de entrenamientos siguen enviando lo mismo (Garmin falso, red bloqueada).</td></tr>
 <tr><td><code>docs</code></td><td>Este documento sigue al día: menciona cada fichero de git, modo, pestaña, skill, regla, sección del plan, hueco y spec cerrada, y no carga nada externo (spec 0023).</td></tr>
-<tr><td><code>servidor</code></td><td>Las defensas de <code>api/sincronizar</code> del programa local, con una sincronización falsa: 403 sin cabecera o desde otro origen, una sola a la vez, aviso de <code>garmin_login.py</code> sin tokens y respuesta sin la salida de error (spec 0058). No llama a Garmin.</td></tr>
+<tr><td><code>servidor</code></td><td>Las defensas de la API local y de <code>POST /api/v1/sync</code>, con una sincronización falsa: sin cabecera o desde otro origen se rechaza, una sola a la vez y respuesta sin la salida de error (specs 0058 y 0091). No llama a Garmin.</td></tr>
 </tbody></table></div>
 <div class="bien">La generación completa tarda unos 8 s: 1,4 s de generar y el resto de comprobar en el navegador las tres vistas.</div>
 </section>
@@ -316,11 +316,11 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
  <div class="tarjeta"><h4><code>run_sync.bat</code></h4><p>Lo mismo sin ventana ni pausas, con la salida en <code>sync_output.log</code> (no en <code>sync.log</code>, para evitar el bloqueo del fichero). Se conserva por si se programa.</p></div>
 </div>
 <h3>Ciclo completo a mano</h3>
-<pre><code>.\.venv\Scripts\python.exe garmin_login.py      # solo la primera vez (o si caduca)
-.\.venv\Scripts\python.exe garmin_sync.py
-.\.venv\Scripts\python.exe garmin_details.py
-.\.venv\Scripts\python.exe build_dashboard.py   # genera y comprueba
-.\.venv\Scripts\python.exe serve.py 5180 .      # opcional: http://127.0.0.1:5180/dashboard.html</code></pre>
+<pre><code>.\.venv\Scripts\python.exe backend\app\cli\garmin_login.py      # solo la primera vez (o si caduca)
+.\.venv\Scripts\python.exe backend\app\cli\garmin_sync.py
+.\.venv\Scripts\python.exe backend\app\cli\garmin_details.py
+.\.venv\Scripts\python.exe backend\app\cli\generar_dashboard.py   # genera y comprueba
+.\.venv\Scripts\python.exe backend\app\cli\servidor_local.py --abrir   # http://127.0.0.1:5180</code></pre>
 </section>
 
 <section id="claude">
@@ -345,8 +345,8 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <tr><td>Cambiar la sesión de un día</td><td><code>garmin.plan → dias</code></td><td>regla <code>plan.md</code></td></tr>
 <tr><td>Cambiar km, tirada o sesión clave de una semana</td><td><code>garmin.plan → semanas</code> / <code>detalle</code></td><td>regla <code>plan.md</code></td></tr>
 <tr><td>Cambiar un texto (rutina, carrera, rodaje…)</td><td><code>garmin.plan → textos</code> (sin cambiar los nombres de los huecos)</td><td>regla <code>plan.md</code></td></tr>
-<tr><td>Cambiar qué toca cada día de la semana tipo</td><td><code>dayPlan()</code> en <code>build_dashboard.py</code></td><td>spec SDD</td></tr>
-<tr><td>Hacer el Resumen más exigente o más suave</td><td><code>coach.py</code></td><td>regla <code>resumen.md</code></td></tr>
+<tr><td>Cambiar qué toca cada día de la semana tipo</td><td><code>dayPlan()</code> en <code>ui/plan.js</code> y su traslado en <code>backend/app/domain/</code></td><td>spec SDD</td></tr>
+<tr><td>Hacer el Resumen más exigente o más suave</td><td><code>backend/app/domain/</code></td><td>regla <code>resumen.md</code></td></tr>
 <tr><td>Enviar un entrenamiento al reloj</td><td>script nuevo en <code>scripts/entrenamientos/</code></td><td><code>scripts/entrenamientos/README.md</code></td></tr>
 <tr><td>Cambiar el aspecto en móvil</td><td><code>frontend/src/styles/mobile.css</code> / <code>components/mobile.js</code></td><td>spec SDD y revisión en el navegador</td></tr>
 <tr><td>Arreglar una sincronización que falla</td><td>tokens, logs, scripts de descarga</td><td>skill <code>dashboard-al-dia</code> y <code>sync.log</code></td></tr>
@@ -410,7 +410,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <h2>16. Qué sobra o no tiene interés</h2>
 <p class="lead">Lista para que decidas. <b>No se ha borrado nada</b>: cada eliminación sería una spec propia con tu aprobación (spec 0024).</p>
 <div class="tw"><table><thead><tr><th>Qué</th><th>Dónde está</th><th>Por qué sobra o no aporta</th><th>Recomendación</th></tr></thead><tbody>
-<tr><td>Datos diarios que se descargan y no se leen: <code>stress</code>, <code>spo2</code>, <code>respiration</code>, <code>steps</code>, <code>training_readiness</code>, <code>body_battery</code> y <code>heart_rate</code></td><td><code>garmin_sync.py</code> los guarda; el generador no los usa</td><td>Cada uno es una llamada a la API por día que hoy no aporta nada, y el generador además los descarga de Supabase.</td><td><b>Decidir.</b> Quitar la descarga si no los vas a usar, o dejarla si quieres tenerlos para más adelante.</td></tr>
+<tr><td>Datos diarios que se descargan y no se leen: <code>stress</code>, <code>spo2</code>, <code>respiration</code>, <code>steps</code>, <code>training_readiness</code>, <code>body_battery</code> y <code>heart_rate</code></td><td><code>garmin_sync.py</code> los guarda; el generador no los usa</td><td>Cada uno es una llamada a la API por día que hoy no aporta nada, y el generador además los lee de la base.</td><td><b>Decidir.</b> Quitar la descarga si no los vas a usar, o dejarla si quieres tenerlos para más adelante.</td></tr>
 <tr><td><code>run_sync.bat</code></td><td>Raíz; nombrado en ARQUITECTURA, CLAUDE.md, README, skills y reglas</td><td>Ya no está programado. Sigue documentado en seis sitios, y la regla <code>lanzadores.md</code> lo protege.</td><td><b>Mantener</b> si piensas programarlo algún día; si no, quitarlo y limpiar esas menciones.</td></tr>
 <tr><td>Carpeta antigua <code>C:\Develop\garmin-apk</code></td><td>Fuera de este repositorio, sin git</td><td>Desde la spec 0032 la APK vive en <code>apk/</code> y se compila al actualizar. La antigua ya no se usa.</td><td><b>Borrarla</b> cuando compruebes la nueva en el móvil (0032/B1).</td></tr>
 <tr><td>Identificadores <code>OBSOLETO</code> en cuatro scripts de entrenamientos</td><td><code>create_club_5x1000_progresivo.py</code>, <code>create_club_november.py</code>, <code>create_workout_300_800.py</code>, <code>create_zara_race.py</code></td><td>Son IDs de entrenamientos ya borrados en Garmin. Están marcados para que nadie los reutilice, pero ocupan líneas y ya no hacen nada.</td><td><b>Mantener</b> como registro, o quitarlos de los scripts y dejarlos en el changelog.</td></tr>

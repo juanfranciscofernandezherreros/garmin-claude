@@ -4,7 +4,7 @@ Se aplica siempre (spec 0071). Cuando el usuario diga **«revisa todas las pesta
 
 ## Dónde
 
-- El dashboard que sirve `notas_local.py`: `http://127.0.0.1:5182`, con los datos de ese momento. Si no está abierto, se abre con `Abrir dashboard.bat`.
+- El dashboard abierto en `http://127.0.0.1:5180` (la API está en 5182), con los datos de ese momento. Si no está abierto, se abre con `Abrir dashboard.bat`.
 - **No se sincroniza** con Garmin, salvo que el usuario lo pida.
 
 ## Qué

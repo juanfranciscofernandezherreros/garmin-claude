@@ -2,11 +2,12 @@
 
 - 127.0.0.1:5182  la API v1 de verdad, con repositorios en memoria.
 - 127.0.0.1:5180  el frontend conectado; en /sin-api/ la misma página apuntando a una API que no existe.
-- 127.0.0.1:5181  la página de siempre (build_dashboard.pagina) con los mismos datos: la referencia.
+- 127.0.0.1:5181  la página con los datos dentro (generar_dashboard.pagina), con los mismos datos: la referencia.
 
 Lo lanza dashboard-regression.js. Escribe una línea JSON cuando está listo y se cierra al cerrarse su entrada.
 """
 import json
+import os
 import sys
 import tempfile
 import threading
@@ -21,19 +22,22 @@ sys.dont_write_bytecode = True
 
 import uvicorn  # noqa: E402
 
-import build_dashboard  # noqa: E402
 import comprobar  # noqa: E402
-import serve  # noqa: E402
+from app.cli import generar_dashboard  # noqa: E402
+from app.config import settings  # noqa: E402
 from app.main import crear_app  # noqa: E402
 from app.services import dashboard_service  # noqa: E402
 from app.services.sync_launcher import Sincronizador  # noqa: E402
 from backend.tests.contract.test_dashboard import Memoria  # noqa: E402
 from backend.tests.golden import referencia  # noqa: E402
 from backend.tests.unit.test_dashboard_service import Plan, dependencias  # noqa: E402
-from frontend import ensamblar  # noqa: E402
+from frontend import ensamblar, serve  # noqa: E402
 
 HOY = date(2026, 12, 8)  # el día que la regresión le dice al navegador que es
 PUERTO_SIN_API = 5199
+# Otro primer puerto si el dashboard del usuario está abierto: frontend, referencia y API
+BASE = int(os.environ.get("GARMIN_PRUEBA_BASE") or settings.PUERTO_FRONTEND)
+WEB, REFERENCIA, API = BASE, BASE + 1, BASE + 2
 
 
 def plan():
@@ -59,23 +63,12 @@ def apuntes():
     return notas, comidas
 
 
-class Referencia(serve.NoCache):
-    """La página de siempre, con las mismas notas y comidas en api/notas y api/comidas."""
-    apuntes = {}
-
-    def log_message(self, *_):
-        pass
-
-    def do_GET(self):
-        ruta = self.path.split("?")[0]
-        if ruta not in self.apuntes:
-            return super().do_GET()
-        cuerpo = json.dumps(self.apuntes[ruta].listar(), ensure_ascii=False).encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(cuerpo)))
-        self.end_headers()
-        self.wfile.write(cuerpo)
+def con_apuntes(html, notas, comidas):
+    """La página con datos dentro no pide notas ni comidas (necesitan el programa): aquí se le dan las inventadas."""
+    datos = lambda repo: json.dumps(repo.listar(), ensure_ascii=False).replace("</", "<\\/")
+    guion = f"<script>notasApi=async()=>({datos(notas)});comidasApi=async()=>({datos(comidas)});</script>"
+    antes, cierre, despues = html.rpartition("</body>")
+    return antes + guion + cierre + despues
 
 
 class Callado(serve.NoCache):
@@ -95,22 +88,22 @@ def main():
     predicciones = deps["datos"].bd["metricas"]["predicciones"]
     predicciones.insert(0, {**predicciones[0], "calendarDate": "2026-11-01"})
     filas, detalle, pl = dashboard_service.construir(**deps)
-    build_dashboard.destino = lambda: "local"  # sin leer .env
+    notas, comidas = apuntes()
     (carpeta / "referencia").mkdir()
     (carpeta / "referencia" / "index.html").write_text(
-        build_dashboard.pagina({"D": filas, "X": detalle, "PL": pl, "leido": "08/12/2026 10:00"}), encoding="utf-8")
-    ensamblar.construir_dist(carpeta / "dist")
+        con_apuntes(generar_dashboard.pagina({"D": filas, "X": detalle, "PL": pl, "leido": "08/12/2026 10:00"}),
+                    notas, comidas), encoding="utf-8")
+    ensamblar.construir_dist(carpeta / "dist", origen_api=f"http://127.0.0.1:{API}")
+    settings.ORIGENES_PERMITIDOS = frozenset({f"http://127.0.0.1:{WEB}"})  # solo en esta prueba
     ensamblar.construir_dist(carpeta / "dist" / "sin-api", origen_api=f"http://127.0.0.1:{PUERTO_SIN_API}")
 
-    notas, comidas = apuntes()
-    Referencia.apuntes = {"/api/notas": notas, "/api/comidas": comidas}
-    servir(5180, Callado, carpeta / "dist")
-    servir(5181, Referencia, carpeta / "referencia")
+    servir(WEB, Callado, carpeta / "dist")
+    servir(REFERENCIA, Callado, carpeta / "referencia")
     # La sincronización es siempre falsa: la regresión pulsa el botón y no puede llegar a Garmin
     falsa = Sincronizador(lambda script, segundos: (0, "Sync OK (7 días): datos inventados", ""))
     app = crear_app(dashboard=lambda: dashboard_service.respuesta(**deps), notas=notas, comidas=comidas,
-                    sincronizar=falsa)
-    api = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=5182, log_level="critical", access_log=False))
+                    sincronizar=falsa, huella=lambda: 1)  # con marca: cambiar de pestaña recibe 304
+    api = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=API, log_level="critical", access_log=False))
     hilo = threading.Thread(target=api.run, daemon=True)
     hilo.start()
     while not api.started:

@@ -47,6 +47,33 @@ class Memoria:
         return [fila] if fila else []
 
 
+class MemoriaPeso:
+    """Pesajes a mano y báscula en memoria, con la misma forma que app.repositories.peso."""
+
+    def __init__(self):
+        self.pesos, self.basculas = {}, {}
+
+    def listar(self):
+        return [{"fecha": f, "origen": "manual", "kg": kg} for f, kg in sorted(self.pesos.items())]
+
+    def poner(self, fecha, kg):
+        self.pesos[fecha] = kg
+
+    def quitar(self, fecha):
+        return self.pesos.pop(fecha, None) is not None
+
+    def listar_bascula(self):
+        return [{"fecha": f, **v} for f, v in sorted(self.basculas.items())]
+
+    def poner_bascula(self, fecha, valores):
+        self.basculas.setdefault(fecha, {}).update(valores)
+        if "peso" in valores:
+            self.pesos[fecha] = valores["peso"]
+
+    def quitar_bascula(self, fecha):
+        return self.basculas.pop(fecha, None) is not None
+
+
 def llamar(app, metodo, ruta, cuerpo=None, **cabeceras):
     """(estado, cabeceras, JSON). Por defecto, una petición local válida."""
     base = {"host": "127.0.0.1:5182", "x-notas": "1", "content-type": "application/json"}
@@ -124,7 +151,9 @@ class LecturaTest(Base):
         self.assertEqual(set(cuerpo["paths"]), {"/api/v1/health", "/api/v1/dashboard", "/api/v1/notas",
                                                 "/api/v1/notas/{nota_id}", "/api/v1/comidas",
                                                 "/api/v1/comidas/{comida_id}", "/api/v1/plan", "/api/v1/sync",
-                                                "/api/v1/vistas", "/api/v1/comparacion"})
+                                                "/api/v1/vistas", "/api/v1/comparacion", "/api/v1/peso",
+                                                "/api/v1/peso/{fecha}", "/api/v1/bascula", "/api/v1/bascula/{fecha}",
+                                                "/api/v1/plan/{seccion}/{clave}"})
         self.error(self.pedir("GET", "/docs"), 404)
 
 

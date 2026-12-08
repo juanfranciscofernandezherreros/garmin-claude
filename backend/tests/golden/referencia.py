@@ -1,7 +1,6 @@
 r"""Referencia de equivalencia del dashboard (spec 0089, T015a). DATOS SINTÉTICOS, sin base ni Garmin.
 
-Llama a datos_dashboard.construir() tal como hoy, sustituyendo solo las dos lecturas (datos_bd.leer_todo y
-plan_bd.leer) por datos fabricados con la forma real y el plan ficticio de ci/plan_ficticio.json.
+Llama a dashboard_service.construir() sustituyendo solo las dos lecturas (datos y plan) por datos fabricados con la forma real y el plan ficticio de ci/plan_ficticio.json.
 La salida se guarda en referencia.json: es la prueba de que el cálculo no cambia al trasladarlo.
 
   .\.venv\Scripts\python.exe backend\tests\golden\referencia.py          regenera referencia.json
@@ -10,11 +9,12 @@ import copy
 import json
 import sys
 from pathlib import Path
-from unittest import mock
+from types import SimpleNamespace
 
 RAIZ = Path(__file__).resolve().parents[3]
-if str(RAIZ) not in sys.path:
-    sys.path.insert(0, str(RAIZ))
+for carpeta in (str(RAIZ), str(RAIZ / "backend")):
+    if carpeta not in sys.path:
+        sys.path.insert(0, carpeta)
 
 SALIDA = Path(__file__).with_name("referencia.json")
 PLAN_FICTICIO = RAIZ / "ci" / "plan_ficticio.json"
@@ -49,8 +49,8 @@ def plan_sintetico():
 
 
 def _diario():
-    import datos_bd
-    diario = {t: {} for t in datos_bd.DIARIOS}
+    from app.repositories.garmin_data import DIARIOS
+    diario = {t: {} for t in DIARIOS}
     for i, f in enumerate(DIAS):
         diario["stats"][f] = {"totalSteps": 8000 + 300 * i, "dailyStepGoal": 10000,
                               "totalKilocalories": 2400 + 10 * i, "activeKilocalories": 500 + 5 * i,
@@ -108,21 +108,22 @@ def _metricas():
             "equilibrio_carga": None}
 
 
-def construir_referencia():
-    """Devuelve la salida de construir() con datos sintéticos. Determinista: no depende de la hora ni de la base."""
-    import datos_bd
-    import datos_dashboard
-    import plan_bd
+def componer(bd, plan):
+    """La salida del servicio del dashboard ({D, X, PL}) con estas dos lecturas."""
+    from app.repositories import training_plan
+    from app.services import dashboard_service
+    filas, detalle, pl = dashboard_service.construir(
+        datos=SimpleNamespace(leer_todo=lambda: bd),
+        plan=SimpleNamespace(leer=lambda: plan, es_valido=training_plan.es_valido, resolver=training_plan.resolver))
+    return {"D": filas, "X": detalle, "PL": pl}
 
-    plan = plan_sintetico()
+
+def construir_referencia():
+    """Determinista: no depende de la hora ni de la base."""
     bd = {"actividades": _actividades(), "detalles": _detalles(), "diario": _diario(), "metricas": _metricas(),
           "pesos": {"garmin": {"2026-11-25": 71.0, "2026-12-01": 70.6}, "manual": {"2026-12-03": 70.4}},
           "bascula": [], "sync": None}
-    with mock.patch.object(datos_bd, "leer_todo", return_value=bd), \
-            mock.patch.object(plan_bd, "leer", return_value=plan):
-        salida = datos_dashboard.construir()
-    salida.pop("leido", None)   # hora de la lectura: la única parte que cambia entre ejecuciones
-    return json.loads(json.dumps(salida, ensure_ascii=False, sort_keys=True, default=str))
+    return json.loads(json.dumps(componer(bd, plan_sintetico()), ensure_ascii=False, sort_keys=True, default=str))
 
 
 if __name__ == "__main__":

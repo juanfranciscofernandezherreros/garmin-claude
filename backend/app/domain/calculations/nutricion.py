@@ -126,3 +126,62 @@ def nutricion_vista(hoy, pesos, perfil, stats, semanas, carreras, dias, textos):
         "menus": [{"titulo": tx.MENUS[t][0], "items": tx.MENUS[t][1]} for t in ("hard", "mid", "easy")],
         "reglas": [[titulo.replace("{limite}", str(limite)), texto] for titulo, texto in tx.REGLAS],
     }
+
+
+DIAS_LARGOS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def _mayus(s):
+    return s[0].upper() + s[1:]
+
+
+def comida_del_dia(k, M, hoy, ctx):
+    """Qué comer un día (comidaDelDia de nutricion.js). None si está fuera del plan. ctx: ver nut_dia."""
+    nd = nut_dia(k, M.get(k), *ctx)
+    if not nd:
+        return None
+    p = nd.get("personalizado")
+    if p:
+        return {"tipo": f"Día {nd['name'].lower()} · menú personalizado", "col": nd["col"],
+                "kp": [[f"{nd['kcal']} kcal", "Calorías"], [nd["hc"], "Carbohidratos"],
+                       [f"~{p['proteina']} g", "Proteína"], [f"~{p['grasa']} g", "Grasa"]],
+                "menu": p["menu"], "sinDeficit": None,
+                "aviso": "Menú personalizado. Calorías y macronutrientes orientativos; no añadir automáticamente las 300 kcal del menú genérico."}
+    return {"tipo": f"Día {nd['name'].lower()}", "col": nd["col"],
+            "kp": [[f"{nd['kcal']} kcal", "Calorías"], [nd["hc"], "Carbohidratos"], ["~140 g", "Proteína"], ["~65 g", "Grasa"]],
+            "menu": tx.MENUS[nd["type"]][1],
+            "sinDeficit": (f"{'Hoy sin' if k == hoy else 'Sin'} déficit ({nd['why']}). {tx.SIN_DEFICIT}") if nd["why"] else None,
+            "aviso": tx.AVISO_COMIDA}
+
+
+def calendario_nutricion(today, M, hoy, ctx):
+    """Calendario de comidas (calendarioNutricion de nutricion.js). None si no hay días con dieta."""
+    claves = sorted(k for k in M if nut_dia(k, M[k], *ctx))
+    if not claves:
+        return None
+    meses, dias = [], {}
+    fin = claves[-1][:7]
+    d = _fecha(claves[0][:7] + "-01")
+    while _iso(d)[:7] <= fin:
+        mes = _iso(d)[:7]
+        celdas = [None] * d.weekday()
+        titulo = _mayus(MESES_LARGOS[d.month - 1]) + " " + str(d.year)
+        while _iso(d)[:7] == mes:
+            k = _iso(d)
+            nd = nut_dia(k, M.get(k), *ctx)
+            largo = f"{DIAS_LARGOS[d.weekday()]}, {d.day} de {MESES_LARGOS[d.month - 1]}"
+            celdas.append({"fecha": k, "dia": d.day, "col": nd["col"] if nd else None,
+                           "tipo": nd["name"] if nd else None,
+                           "etiqueta": f"{largo}: {('día ' + nd['name'].lower()) if nd else 'fuera del plan'}"})
+            if nd:
+                dias[k] = {"titulo": _mayus(largo), "sesion": M[k]["label"], "comida": comida_del_dia(k, M, hoy, ctx)}
+            d += timedelta(days=1)
+        while len(celdas) % 7:
+            celdas.append(None)
+        meses.append({"mes": mes, "titulo": titulo,
+                      "semanas": [celdas[i:i + 7] for i in range(0, len(celdas), 7)]})
+    inicial = today if today in dias else (next((k for k in claves if k > today), None) or claves[-1])
+    return {"meses": meses, "dias": dias, "inicial": inicial,
+            "leyenda": [[NUT[t][1], NUT[t][0]] for t in ("hard", "mid", "easy")]}

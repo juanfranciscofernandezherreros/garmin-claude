@@ -19,6 +19,7 @@ from app.domain.calculations.forma import (  # noqa: E402
     pulso_reposo, prediccion_media, sueno_recientes, tendencia_vo2, vfc_reciente,
 )
 from app.domain.calculations.util import media  # noqa: E402
+from app.domain.calculations.peso import cambio_de_peso, limite_de_peso  # noqa: E402
 
 RUN_TYPES = ("running", "track_running", "trail_running", "treadmill_running", "street_running")
 STRENGTH_TYPES = ("strength_training", "hiit", "pilates", "yoga", "indoor_cardio")
@@ -66,7 +67,7 @@ def coach(rows, det, plan, today=None, lthr=None):
     good, watch, info = [], [], []
     objetivo = plan["textos"]["objetivo"]
     meta_peso = float(objetivo["peso_kg"])
-    limite_peso = -int(-meta_peso // 1)
+    limite_peso = limite_de_peso(meta_peso)
 
     # ---------------- semana del plan ----------------
     weeks = plan.get("weeks", [])
@@ -237,11 +238,12 @@ def coach(rows, det, plan, today=None, lthr=None):
     # ---------------- peso ----------------
     ws = (plan.get("weight") or {}).get("series") or []
     if ws:
-        w = ws[-1]["kg"]
-        old = next((x for x in reversed(ws) if _d(x["fecha"]) <= _d(ws[-1]["fecha"]) - timedelta(days=21)), None)
+        cp = cambio_de_peso(ws)
+        w = cp["actual"]
         trend = ""
-        if old and abs(old["kg"] - w) >= 0.2:
-            gap = (_d(ws[-1]["fecha"]) - _d(old["fecha"])).days
+        if cp["cambio"] is not None:
+            old = cp["anterior"]
+            gap = cp["dias"]
             when = f"en {round(gap / 7)} semanas" if gap <= 49 else f"desde el {_d(old['fecha']).strftime('%d/%m')}"
             trend = f" ({'−' if old['kg'] > w else '+'}{_n(abs(w - old['kg']))} kg {when})"
         if w >= limite_peso:

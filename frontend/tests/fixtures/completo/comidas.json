@@ -1,0 +1,20 @@
+{
+ "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
+ "estado": 200,
+ "cuerpo": {
+  "items": [
+   {
+    "id": 1,
+    "fecha": "2026-12-08",
+    "momento": 1,
+    "texto": "Desayuno inventado"
+   },
+   {
+    "id": 2,
+    "fecha": "2026-12-07",
+    "momento": 3,
+    "texto": "Comida inventada"
+   }
+  ]
+ }
+}

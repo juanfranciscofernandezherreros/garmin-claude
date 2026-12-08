@@ -39,6 +39,10 @@ paths:
   - "backend/tests/unit/test_architecture.py"
   - "backend/tests/unit/test_config.py"
   - "backend/tests/unit/test_errors.py"
+  - "backend/app/repositories/garmin_data.py"
+  - "backend/app/repositories/training_plan.py"
+  - "backend/app/schemas/dashboard.py"
+  - "backend/tests/unit/test_schemas_dashboard.py"
 ---
 
 <!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->

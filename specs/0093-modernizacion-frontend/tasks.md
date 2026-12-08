@@ -6,7 +6,7 @@
 
 **Pruebas**: requeridas por la spec y la constitución. Solo usar fixtures inventados, API simulada o infraestructura de pruebas controlada; no abrir datos personales, no sincronizar ni escribir en Garmin.
 
-**Aprobaciones**: spec y plan aprobados el 2026-12-08. Según `AGENTS.md`, ambas aprobaciones habilitan la implementación después de generar tareas y completar el análisis; la integración en `main` requiere «pásalo».
+**Aprobaciones**: spec aprobada el 2026-12-08 y aclaración de comparación offline respondida el 2026-12-08. El plan revisado queda pendiente de aprobación; conforme al principio IX, Codex analiza/planifica y Claude Code implementa/verifica. La integración en `main` requiere «pásalo».
 
 ## Formato
 
@@ -82,12 +82,12 @@
 - [ ] T030 [US2] Configurar imports selectivos de ECharts y carga diferida de módulos pesados sin romper la salida offline en `frontend/src/components/charts/` y `frontend/vite.config.ts`; medir bundle, render, cambio de vista y memoria y comparar con `specs/0093-modernizacion-frontend/evidencias/rendimiento-inicial.md`.
 - [ ] T031 [US2] Migrar listados de actividad, búsqueda, tipo/periodo, ordenación, unidad, paginación/carga adicional y estados en `frontend/src/features/actividad/ActivityListPage.tsx` y `frontend/src/features/actividad/hooks/`; probar filtros y orden con fixtures sintéticos en `frontend/tests/unit/features/actividad/`.
 - [ ] T032 [US2] Migrar detalle de actividad, métricas, series de ritmo/FC/cadencia/potencia/elevación, vueltas, intervalos, zonas cardíacas, clima y valores ausentes en `frontend/src/features/actividad/ActivityDetailPage.tsx`; probar series incompletas y 0 vs null en `frontend/tests/integration/features/actividad/`.
-- [ ] T033 [US2] Migrar comparación de dos actividades, diferencias y resumen copiable en `frontend/src/features/actividad/ActivityComparison.tsx`; conservar comparación offline según el contrato de presentación, sin duplicar métricas; probar selección/limpieza y equivalencia con referencia en `frontend/tests/e2e/activity-comparison.spec.ts`.
+- [ ] T033 [US2] Migrar comparación conectada de dos actividades, diferencias y resumen copiable en `frontend/src/features/actividad/ActivityComparison.tsx` usando el resultado de FastAPI; en snapshot deshabilitar la acción con «Requiere conexión» y no realizar petición ni cálculo; probar paridad conectada y estado offline en `frontend/tests/e2e/activity-comparison.spec.ts`.
 - [ ] T034 [P] [US2] Sustituir las gráficas manuales inventariadas de VO2, VFC, carga, volumen, kilometraje planificado/realizado, zonas, FC, ritmo, recuperación/sueño, peso, predicciones, umbral, vueltas/series y comparativas en `frontend/src/features/forma/FormaCharts.tsx`, `frontend/src/features/actividad/ActivityCharts.tsx`, `frontend/src/features/agenda/AgendaCharts.tsx` y `frontend/src/features/peso/WeightCharts.tsx`; generar cobertura visual en `frontend/tests/visual/charts.spec.ts`.
 - [ ] T035 [US2] Validar tooltips, leyendas, zoom/selección útil, unidades, es-ES, temas, valores nulos y tabla textual con Playwright/axe en `frontend/tests/e2e/charts-accessibility.spec.ts`; adjuntar revisión manual de teclado, lector de pantalla y contraste en `specs/0093-modernizacion-frontend/evidencias/accesibilidad-graficas.md`.
 - [ ] T036 [US2] Ejecutar pruebas de paridad de actividad y gráficas por fila de `specs/0093-modernizacion-frontend/inventario-funcional.md`; guardar resultados sintéticos, screenshots y rendimiento en `specs/0093-modernizacion-frontend/evidencias/paridad-us2.md`.
 
-**Punto de control**: gráficas y comparativas reflejan datos del backend/snapshot sin cálculo deportivo de frontend; instancia ECharts se libera y el bundle/rendimiento se mantiene dentro del presupuesto aprobado.
+**Punto de control**: gráficas reflejan datos del backend/snapshot y la comparación conectada refleja FastAPI; en snapshot se explica que la comparación requiere conexión. No hay cálculo deportivo en el frontend; ECharts se libera y el bundle/rendimiento se mantiene dentro del presupuesto aprobado.
 
 ---
 
@@ -123,7 +123,7 @@
 - [ ] T049 [US4] Adaptar empaquetado Apache Cordova para reutilizar HTML React autocontenido y recursos locales en la configuración existente de `android/`/Cordova; probar `file://`/WebView, ruta de snapshot y cero dependencias CDN sin migrar a Capacitor.
 - [ ] T050 [US4] Verificar paridad de tarjetas y artefactos de Android nativo Kotlin/Compose comparando `android/paridad.json` con la matriz de funcionalidades; modificar solo referencias rotas y añadir pruebas de snapshot nativo en `android/` y `backend/tests/integration/test_snapshots.py`.
 - [ ] T051 [US4] Verificar generación y contratos JSON existentes de Connect IQ/Forerunner 255; mantener cálculos fuera del reloj y demostrar que la retirada web no rompe scripts ni recursos fuente en `connectiq/` y pruebas de `comprobar.py`.
-- [ ] T052 [US4] Ejecutar Playwright offline con backend/red bloqueados contra el HTML de `file://`; comprobar todas las rutas, gráficas, fecha/antigüedad, escrituras deshabilitadas, cero peticiones externas y ausencia de errores en `frontend/tests/e2e/offline-file.spec.ts`; guardar captura sintética y log en `specs/0093-modernizacion-frontend/evidencias/offline-us4.md`.
+- [ ] T052 [US4] Ejecutar Playwright offline con backend/red bloqueados contra el HTML de `file://`; comprobar rutas, gráficas, fecha/antigüedad, escrituras deshabilitadas, aviso «Requiere conexión» en comparación, cero peticiones externas y ausencia de errores en `frontend/tests/e2e/offline-file.spec.ts`; guardar captura sintética y log en `specs/0093-modernizacion-frontend/evidencias/offline-us4.md`.
 - [ ] T053 [US4] Verificar inicio conectado, Swagger, Host/Origin, `X-Notas`, puerto ocupado, cierre y ausencia de procesos huérfanos con fixtures/control local en `frontend/tests/e2e/launcher-api.spec.ts` y las pruebas existentes del backend.
 
 **Punto de control**: la misma aplicación React funciona conectada y offline, dashboard offline abre desde `file://`, Cordova reutiliza su artefacto y Android/Connect IQ conservan el pipeline probado.

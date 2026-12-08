@@ -14,6 +14,12 @@
   Los cálculos de negocio y deportivos pertenecen al backend.
 -->
 
+## Clarificaciones
+
+### Session 2026-12-08
+
+- Q: ¿Qué margen máximo de regresión de rendimiento aceptas frente a la referencia sintética inicial? → A: Hasta +10 % en la mediana de cinco ejecuciones comparables por flujo principal.
+
 ## Escenarios de uso y pruebas *(obligatorio)*
 
 ### Historia 1 - Consultar el entrenamiento en una interfaz web moderna (Prioridad: P1)
@@ -205,7 +211,7 @@ Las gráficas a revisar individualmente incluyen sueño, VFC/FC en reposo, volum
 - **SC-004**: Las respuestas 200, 304, errores de red, validación y conflicto conservan los datos válidos y presentan el estado correcto; la prueba cubre caché vacía y poblada.
 - **SC-005**: En anchos de 375 px, tableta y escritorio, ninguna pestaña genera desbordamiento horizontal involuntario; tema claro y oscuro tienen pruebas visuales reproducibles con datos sintéticos.
 - **SC-006**: La validación automatizada de accesibilidad no reporta infracciones críticas o graves en las páginas principales y existe una revisión manual documentada de teclado, foco, contraste y gráficas para el objetivo WCAG 2.2 AA.
-- **SC-007**: Se registra antes de la migración y después de cada fase el mismo conjunto de métricas sintéticas de compilación, arranque, carga inicial, cambio de pestaña, gráficas, filtrado, solicitudes, tamaño de recursos y memoria en móvil. Como propuesta revisable, la mediana de cinco ejecuciones comparables de cada flujo principal no debe empeorar más del 10 % frente a la referencia; el plan justificará cualquier límite distinto con los resultados medidos. No se declara una mejora sin medición.
+- **SC-007**: Se registra antes de la migración y después de cada fase el mismo conjunto de métricas sintéticas de compilación, arranque, carga inicial, cambio de pestaña, gráficas, filtrado, solicitudes, tamaño de recursos y memoria en móvil. La mediana de cinco ejecuciones comparables de cada flujo principal no debe empeorar más del 10 % frente a la referencia. No se declara una mejora sin medición.
 - **SC-008**: `npm ci` seguido de generación OpenAPI, TypeScript strict, ESLint, formato, pruebas, build y controles offline funciona en CI; un cambio deliberadamente desactualizado en tipos generados hace fallar su control.
 - **SC-009**: Las comprobaciones de backend, OpenAPI, seguridad local, Cordova, Android nativo, Connect IQ, lanzadores, documentación y CI quedan en OK o como omitidas con motivo; ninguna omitida se presenta como superada.
 - **SC-010**: La retirada final deja una sola aplicación web React, sin ruta operativa del frontend Vanilla sustituido y sin romper consumidores nativos o pruebas que deban mantenerse.
@@ -220,7 +226,7 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 - “Un solo frontend web” permite generar desde React un HTML offline autocontenido, con bibliotecas empaquetadas localmente, además de los archivos estáticos conectados; no se mantiene la interfaz Vanilla como aplicación alternativa.
 - La excepción de rol pedida por el usuario para esta spec habilita a Codex a implementar después de las aprobaciones de spec y plan; no altera los demás controles del proceso ni la autoridad de la constitución.
 - La revisión de rendimiento usará fixtures locales sintéticos representativos, el mismo equipo/navegador y repeticiones comparables; los umbrales se definirán con la evidencia de referencia, no con cifras inventadas.
-- Propuesta de aceptación pendiente de revisión del propietario: hasta un 10 % de regresión en la mediana de cinco ejecuciones comparables de cada flujo principal frente a la referencia sintética.
+- El propietario acepta un máximo de 10 % de regresión en la mediana de cinco ejecuciones comparables de cada flujo principal frente a la referencia sintética.
 - No se añadirá persistencia en IndexedDB ni Service Worker salvo que el diseño demuestre una necesidad compatible con `file://` y Cordova.
 
 ## Datos sensibles *(obligatorio)*
@@ -241,3 +247,4 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 ## Registro de cambios de la spec
 
 - 2026-12-08 — creada en estado `borrador` en la rama `refactor/0093-modernizacion-frontend`, tras revisión de constitución, reglas, estado de Git, specs 0089–0092 y auditoría estática inicial del frontend y consumidores. Pendiente de revisión y aprobación del propietario.
+- 2026-12-08 — aclaración aceptada: el presupuesto comparativo de rendimiento permite como máximo un 10 % de regresión en la mediana de cinco ejecuciones comparables por flujo principal (SC-007).

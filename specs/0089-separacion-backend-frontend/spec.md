@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: refactorizar integralmente garmin-claude para disponer de un backend y un frontend independientes, bien organizados y mantenidos dentro del mismo repositorio (monorepo), conservando la interfaz, las funciones actuales, la privacidad, la compatibilidad operativa y la paridad entre salidas.
 
@@ -222,7 +222,7 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 | P6 | En la predicción de carrera, si falta el tiempo actual de una distancia, la diferencia se calcula como si fuera 0 (`predDatos` de `ui/forma.js` y su traslado) | Visto en T015; se conserva igual porque el traslado no cambia la lógica | media | pendiente |
 | P7 | La pestaña Plan no se pinta si el plan no tiene una carrera cuyo nombre empiece por «Media» (`renderPl`) | Visto en T020 con un plan inventado; ya pasaba antes del traslado | baja | pendiente |
 | P8 | Comparar los agregados de PostgreSQL local y Supabase (SC-003) | Cierre: no se usan bases ni datos reales en la implementación | media | pendiente |
-| P9 | `comprobar.py git` falla en la copia de trabajo por la ruta absoluta de `core.hooksPath`; CI sin ejecutar en GitHub (SC-006) | Cierre | media | pendiente |
+| P9 | Ejecutar CI en GitHub (SC-006). El fallo local de `core.hooksPath` en la copia de trabajo quedó resuelto el 2026-12-08 | Cierre | media | pendiente |
 | P10 | Medir con datos reales el tiempo y el tamaño de la página, que ahora lleva las vistas dentro | T058 y T054 solo miden con datos inventados | media | pendiente |
 | P11 | Compilar la APK de Cordova y la app del reloj y completar SC-007 (era T040) | El propietario la saca de la spec; no hay SDK de Connect IQ en este equipo | media | pendiente |
 | P12 | Retirar `docs/openapi.json`, las rutas manuales de `notas_local.py` y la duplicidad de cálculos de `ui/*.js` (era T043; SC-010) | El propietario la saca de la spec; antes hay que usar el camino nuevo con datos reales | media | pendiente |
@@ -244,3 +244,5 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 - 2026-12-08 — el propietario saca T040 y T043 a pendientes (P11 y P12) y deja la revisión con datos reales para después del paso a `main` (P13). Verificado solo con datos inventados; sin auditoría independiente todavía.
 - 2026-12-08 — cerrada.
 - 2026-12-08 — el propietario pide la auditoría independiente: la spec vuelve a «en curso» hasta que se apruebe (T055).
+- 2026-12-08 — auditoría independiente de Codex sobre 743d6b1: «APROBADA CON OBSERVACIONES» (A-001 y A-002, `audit.md`). Repetidas las comprobaciones que no completó: `comprobar.py ci` 18/18 obligatorias en OK y regresión sin conexión en OK.
+- 2026-12-08 — cerrada (T055). Falta la verificación corta del commit de cierre.

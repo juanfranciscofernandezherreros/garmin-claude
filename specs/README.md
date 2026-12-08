@@ -15,7 +15,6 @@ Cada cambio del proyecto es una carpeta en `specs/NNNN-nombre-corto/`, con **4 c
 | Spec | Estado |
 |---|---|
 | 0059-app-del-reloj-connectiq | en curso |
-| 0089-separacion-backend-frontend | en curso: pendiente de auditoría independiente, sin pasar a `main` |
 
 La spec 0088 (PostgreSQL local seleccionable por entorno) está cerrada e integrada; sus tareas, comprobaciones y auditoría independiente constan en su carpeta.
 

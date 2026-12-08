@@ -4,7 +4,7 @@
 
 **Rama**: `refactor/0093-modernizacion-frontend`
 
-**Estado del plan**: revisión pendiente tras la aclaración del propietario del 2026-12-08. El plan original fue aprobado el 2026-12-08; no implementar hasta que el propietario apruebe esta revisión. La integración en `main` sigue requiriendo «pásalo».
+**Estado del plan**: aprobado por el propietario el 2026-12-08, incluida la aclaración de que la comparación requiere conexión y la transferencia de implementación a Claude Code conforme al principio IX. La integración en `main` sigue requiriendo «pásalo».
 
 ## Resumen
 

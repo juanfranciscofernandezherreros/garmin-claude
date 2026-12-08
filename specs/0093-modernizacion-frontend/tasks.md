@@ -6,7 +6,7 @@
 
 **Pruebas**: requeridas por la spec y la constitución. Solo usar fixtures inventados, API simulada o infraestructura de pruebas controlada; no abrir datos personales, no sincronizar ni escribir en Garmin.
 
-**Aprobaciones**: spec aprobada el 2026-12-08 y aclaración de comparación offline respondida el 2026-12-08. El plan revisado queda pendiente de aprobación; conforme al principio IX, Codex analiza/planifica y Claude Code implementa/verifica. La integración en `main` requiere «pásalo».
+**Aprobaciones**: spec y plan revisado aprobados el 2026-12-08; comparación de actividades con conexión y mensaje offline «Requiere conexión» aclarados por el propietario. Conforme al principio IX, Codex analiza/planifica y Claude Code implementa/verifica. La integración en `main` requiere «pásalo».
 
 ## Formato
 

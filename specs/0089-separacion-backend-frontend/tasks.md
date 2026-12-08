@@ -106,7 +106,7 @@
 - [X] T052 Regenerar dashboard con `build_dashboard.py` sin sincronizar Garmin y revisar diez pestanas en escritorio, 375 px, claro/oscuro y consola. Hecho el 2026-12-08 con datos inventados; la regeneracion con los datos reales queda como pendiente en `spec.md` por decision del propietario.
 - [X] T053 Revisar pendientes en `spec.md`, actualizar backlogs citados y preparar `handoff.md` para Claude Code.
 - [X] T054 Crear `backend/tests/performance/test_local_latency.py` para verificar SC-011: `GET /api/v1/health` por debajo de 100 ms y `GET /api/v1/dashboard` por debajo de 2 s con fixtures; bloquear la retirada si hay una regresion superior al 20 por ciento.
-- [X] T055 Cambiar `spec.md` a `cerrada` solo despues de implementar, verificar y documentar todas las tareas; no se ejecuta en planificacion.
+- [ ] T055 Cambiar `spec.md` a `cerrada` solo despues de implementar, verificar y documentar todas las tareas; no se ejecuta en planificacion.
 
 ## Sacadas de la spec
 

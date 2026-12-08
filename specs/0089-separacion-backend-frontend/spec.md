@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: cerrada
+**Estado**: en curso
 
 **Petición**: refactorizar integralmente garmin-claude para disponer de un backend y un frontend independientes, bien organizados y mantenidos dentro del mismo repositorio (monorepo), conservando la interfaz, las funciones actuales, la privacidad, la compatibilidad operativa y la paridad entre salidas.
 
@@ -243,3 +243,4 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 - 2026-12-08 — documentación, registro, vuelta atrás y rendimiento (T048–T050, T053, T054); quedan T040, T043, T051, T052 y T055. La spec sigue en curso.
 - 2026-12-08 — el propietario saca T040 y T043 a pendientes (P11 y P12) y deja la revisión con datos reales para después del paso a `main` (P13). Verificado solo con datos inventados; sin auditoría independiente todavía.
 - 2026-12-08 — cerrada.
+- 2026-12-08 — el propietario pide la auditoría independiente: la spec vuelve a «en curso» hasta que se apruebe (T055).

@@ -21,6 +21,10 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).parent
+sys.path.insert(0, str(ROOT / "backend"))
+
+from app.domain.errors import PlanError  # noqa: E402
+
 CERTIFICADO = ROOT / "certs" / "supabase-ca.crt"
 
 # Forma del plan. comprobar.py docs y docs/generar.py la usan para no depender de la red.
@@ -28,10 +32,6 @@ SECCIONES = ("carreras", "semanas", "detalle", "dias", "textos")
 TEXTOS = ("fuerza_casa", "gimnasio", "carreras", "zara_km", "sesiones", "ritmos", "ritmos_nota", "claves", "frases",
           "objetivo", "bloques", "semana_tipo", "sin_deficit", "articulos")
 CAMPOS_SEMANA = ("n", "lunes", "fase", "km", "larga", "clave", "cuestas", "carrera")
-
-
-class PlanError(Exception):
-    """Fallo que se puede enseñar al usuario: el mensaje nunca lleva la cadena de conexión."""
 
 
 def _variable(nombre):

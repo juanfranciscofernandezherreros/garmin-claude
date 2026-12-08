@@ -15,3 +15,7 @@ class ReglaIncumplida(Exception):
 
 class NoExiste(Exception):
     """El recurso pedido no existe o no es del usuario."""
+
+
+class PlanError(ErrorLectura):
+    """Fallo de la base o del plan que se puede enseñar al usuario (lo que plan_bd y datos_bd llaman así)."""

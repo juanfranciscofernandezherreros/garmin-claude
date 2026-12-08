@@ -4,7 +4,7 @@
 
 **Rama**: `refactor/0093-modernizacion-frontend`
 
-**Estado del plan**: pendiente de aprobación del propietario. La especificación está aprobada; este plan no autoriza todavía la generación de tareas ni la implementación.
+**Estado del plan**: aprobado por el propietario el 2026-12-08. La implementación continúa pendiente de autorización de su fase conforme al proceso del proyecto.
 
 ## Resumen
 

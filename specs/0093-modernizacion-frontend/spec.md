@@ -249,3 +249,4 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 - 2026-12-08 — creada en estado `borrador` en la rama `refactor/0093-modernizacion-frontend`, tras revisión de constitución, reglas, estado de Git, specs 0089–0092 y auditoría estática inicial del frontend y consumidores. Pendiente de revisión y aprobación del propietario.
 - 2026-12-08 — aclaración aceptada: el presupuesto comparativo de rendimiento permite como máximo un 10 % de regresión en la mediana de cinco ejecuciones comparables por flujo principal (SC-007).
 - 2026-12-08 — el propietario aprueba la spec 0093; se autoriza iniciar la planificación técnica. El plan requiere aprobación independiente antes de generar tareas o implementar.
+- 2026-12-08 — el propietario aprueba `plan.md`; se autoriza generar tareas y realizar el análisis de coherencia. La implementación permanece pendiente de autorización correspondiente.

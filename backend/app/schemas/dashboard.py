@@ -13,7 +13,7 @@ class SincronizacionResumen(Salida):
 class DashboardResponse(Salida):
     version: str
     generated_at: str
-    data: dict
+    data: list
     details: dict
     plan: dict
     sync: SincronizacionResumen

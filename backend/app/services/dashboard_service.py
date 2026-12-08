@@ -1,0 +1,63 @@
+"""Caso de uso del dashboard (spec 0089, T016): lee, calcula y compone la respuesta. Sin presentación.
+
+Equivale a datos_dashboard.construir(). Las dependencias se pueden sustituir para probar sin base.
+"""
+import contextlib
+import io
+import logging
+from datetime import datetime
+
+from app.domain.calculations import datos_garmin as dg
+from app.domain.errors import ErrorDashboard, ErrorLectura
+from app.repositories import garmin_data, training_plan
+from app.schemas.dashboard import DashboardResponse, SincronizacionResumen
+
+VERSION = "1"
+CAPACIDADES = {"notas": True, "comidas": True, "sincronizar": False}
+log = logging.getLogger("garmin.api")
+
+
+def _entrenador(filas, detalle, pl, lthr):
+    from coach import coach
+    return coach(filas, detalle, pl, lthr=lthr)
+
+
+def construir(datos=garmin_data, plan=training_plan, entrenador=_entrenador):
+    """(D, X, PL) como los de api/datos. Lanza ErrorDashboard con un mensaje que se puede enseñar."""
+    try:
+        bd = datos.leer_todo()
+    except ErrorLectura as e:
+        raise ErrorDashboard(f"No se puede generar el dashboard: {e}.") from None
+    if not bd["actividades"]:
+        raise ErrorDashboard("No hay actividades en la base: ejecuta antes garmin_sync.py.")
+    try:
+        leido = plan.leer()
+    except ErrorLectura as e:
+        raise ErrorDashboard(f"No se puede leer el plan: {e}.") from None
+    # El detalle de la validación no se escribe en el registro de la API
+    with contextlib.redirect_stdout(io.StringIO()):
+        valido = plan.es_valido(leido)
+    if not valido:
+        raise ErrorDashboard("El plan tiene errores de formato. Corrígelos con plan_bd.py y vuelve a intentarlo.")
+    try:
+        dg.comprobar_textos(leido)
+        interno = dg.plan_interno(plan.resolver(leido))
+    except dg.PlanInvalido as e:
+        raise ErrorDashboard(str(e)) from None
+    filas, detalle, pl = dg.componer(bd, interno)
+    try:
+        lthr = (bd["metricas"].get("perfil") or {}).get("userData", {}).get("lactateThresholdHeartRate")
+        pl["coach"] = entrenador(filas, detalle, pl, lthr)
+    except Exception as e:  # el dashboard sale aunque falle el análisis
+        log.warning("No se pudo generar el resumen del entrenador (%s)", type(e).__name__)
+        pl["coach"] = None
+    return filas, detalle, pl
+
+
+def respuesta(ahora=None, **dependencias):
+    filas, detalle, pl = construir(**dependencias)
+    momento = ahora or datetime.now().astimezone()
+    return DashboardResponse(
+        version=VERSION, generated_at=momento.isoformat(timespec="seconds"), data=filas, details=detalle, plan=pl,
+        sync=SincronizacionResumen(ultima=pl["sync"], estado="disponible" if pl["sync"] else "desconocido"),
+        capabilities=dict(CAPACIDADES))

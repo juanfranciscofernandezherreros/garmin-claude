@@ -23,7 +23,11 @@ export default defineConfig(({ mode }) => ({
           cssCodeSplit: false,
           modulePreload: false,
           chunkSizeWarningLimit: 2000,
-          rolldownOptions: { output: { format: 'iife' as const, codeSplitting: false } },
+          // Un solo script: la ayuda de Vite para cargar trozos no tiene nada que cargar, y su import.meta sobra
+          rolldownOptions: {
+            transform: { define: { 'import.meta': '{}' } },
+            output: { format: 'iife' as const, codeSplitting: false },
+          },
         }
       : { outDir: 'dist-react', emptyOutDir: true, sourcemap: false },
 }));

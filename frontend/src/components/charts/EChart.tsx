@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { echarts, type Opciones } from './echarts';
+import type { Opciones } from './echarts';
 import { color, useVersionTema } from './useVersionTema';
 
 export function EChart({
@@ -18,17 +18,27 @@ export function EChart({
     const nodo = caja.current;
     // En un entorno sin tamaño (pruebas) no se dibuja: queda la tabla alternativa
     if (!nodo || !nodo.clientWidth) return;
-    const grafica = echarts.init(nodo, undefined, { renderer: 'svg' });
-    grafica.setOption({
-      animation: false, // en un móvil modesto, animar duplica lo que tarda en cambiar de pestaña
-      textStyle: { color: color('var(--mut)'), fontFamily: 'inherit' },
-      ...(opciones() as object),
+    let desmontada = false;
+    let liberar: (() => void) | undefined;
+    // ECharts es lo que más pesa: la web conectada lo carga con la primera gráfica. Sin conexión va dentro del HTML.
+    void import('./echarts').then(({ echarts }) => {
+      if (desmontada) return;
+      const grafica = echarts.init(nodo, undefined, { renderer: 'svg' });
+      grafica.setOption({
+        animation: false, // en un móvil modesto, animar duplica lo que tarda en cambiar de pestaña
+        textStyle: { color: color('var(--mut)'), fontFamily: 'inherit' },
+        ...(opciones() as object),
+      });
+      const observador = new ResizeObserver(() => grafica.resize());
+      observador.observe(nodo);
+      liberar = () => {
+        observador.disconnect();
+        grafica.dispose();
+      };
     });
-    const observador = new ResizeObserver(() => grafica.resize());
-    observador.observe(nodo);
     return () => {
-      observador.disconnect();
-      grafica.dispose();
+      desmontada = true;
+      liberar?.();
     };
   }, [opciones, tema]);
 

@@ -5,6 +5,7 @@ import { ir, RUTAS } from './comun';
 
 for (const tema of ['light', 'dark'] as const) {
   test(`sin infracciones de axe, tema ${tema}`, async ({ page }) => {
+    test.slow(); // veinte análisis de axe: con todo en paralelo pasa de 30 s
     await page.emulateMedia({ colorScheme: tema, reducedMotion: 'reduce' });
     await page.goto('/#/hoy');
     const fallos: string[] = [];

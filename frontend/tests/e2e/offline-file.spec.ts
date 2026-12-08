@@ -37,7 +37,7 @@ test('file://: diez pestañas, sin peticiones, sin errores y sin escrituras', as
     expect(await sobrante(page), `${ruta} se desborda`).toBeLessThanOrEqual(0);
   }
   await ir(page, 'forma');
-  await expect(page.locator('main svg path').first()).toBeAttached();
+  await expect(page.locator('main [role="img"] svg path').first()).toBeAttached();
   await ir(page, 'notas');
   await expect(page.getByText('Requiere conexión')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Añadir nota' })).toHaveCount(0);

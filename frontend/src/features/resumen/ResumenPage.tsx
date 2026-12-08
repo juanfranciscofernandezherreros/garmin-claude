@@ -4,7 +4,6 @@ import { Card, Grid } from '@/components/common/Card';
 import { Metric, Metrics } from '@/components/common/MetricCard';
 import { ConVistas } from '@/components/common/QueryView';
 import { EmptyState } from '@/components/common/States';
-import { UmbralLactato } from '@/features/forma/UmbralLactato';
 import { diaMes } from '@/utils/dates';
 import { fD, fR } from '@/utils/format';
 
@@ -96,7 +95,6 @@ function Resumen({ v }: { v: Vistas }) {
           </Card>
         )}
       </Grid>
-      {v.forma.umbral && <UmbralLactato u={v.forma.umbral} />}
       <p className="text-suave mt-3 text-xs">
         Orientación automática a partir de tus datos de Garmin y del plan. No sustituye a un entrenador ni a un médico.
       </p>

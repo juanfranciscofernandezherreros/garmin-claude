@@ -89,3 +89,11 @@ describe('Agenda', () => {
     await waitFor(() => expect(screen.getByText('Día inventado 40')).toBeInTheDocument());
   });
 });
+
+describe('Resumen', () => {
+  it('no repite el umbral de lactato, que es de Forma', async () => {
+    abrir('/resumen', fuenteFalsa());
+    await screen.findByText('A vigilar');
+    expect(screen.queryByText('Umbral de lactato')).toBeNull();
+  });
+});

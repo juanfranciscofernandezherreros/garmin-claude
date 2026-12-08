@@ -70,15 +70,16 @@ function Fila({
       <span className="flex flex-wrap gap-4 text-right">
         {a.distancia > 0 && <Cifra valor={fN(a.distancia / 1000, 2)} unidad="km" />}
         <Cifra valor={fT(a.duracion)} unidad="tiempo" />
-        {a.carrera && <Cifra valor={fP(a.velocidad)} unidad="/km" />}
-        {a.fc ? <Cifra valor={Math.round(a.fc)} unidad="bpm" /> : null}
+        {a.carrera && <Cifra valor={fP(a.velocidad)} unidad="/km" soloAncho />}
+        {a.fc ? <Cifra valor={Math.round(a.fc)} unidad="bpm" soloAncho /> : null}
       </span>
     </button>
   );
 }
 
-const Cifra = ({ valor, unidad }: { valor: string | number; unidad: string }) => (
-  <span>
+/** «soloAncho»: en el móvil no cabe y el nombre de la actividad se cortaba. */
+const Cifra = ({ valor, unidad, soloAncho }: { valor: string | number; unidad: string; soloAncho?: boolean }) => (
+  <span className={cn(soloAncho && 'max-sm:hidden')}>
     <b className="block">{valor}</b>
     <span className="text-suave text-xs">{unidad}</span>
   </span>

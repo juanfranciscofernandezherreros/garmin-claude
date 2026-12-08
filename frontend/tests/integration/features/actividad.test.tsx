@@ -22,6 +22,30 @@ describe('Actividad', () => {
     expect(filas()[0]).toHaveTextContent(primera?.nombre ?? '');
   });
 
+  it('enseña de veinte en veinte', async () => {
+    const usuario = userEvent.setup();
+    const f = fixtures();
+    const a = f.vistas.views.actividad;
+    const modelo = a.lista[0];
+    const combo = a.periodos.find((p) => p.dias === 0)?.combos.all;
+    if (!modelo || !combo) throw new Error('faltan los fixtures');
+    a.lista = Array.from({ length: 25 }, (_, i) => ({ ...modelo, id: 5000 + i, nombre: `Inventada ${i}` }));
+    const ids = a.lista.map((x) => x.id);
+    combo.orden = { date: ids, dist: ids, dur: ids, cal: ids }; // el orden elegido se recuerda entre pruebas
+    abrir('/actividad', fuenteFalsa({ vistas: () => Promise.resolve(f.vistas) }));
+    await waitFor(() => expect(filas().length).toBe(20));
+    await usuario.click(screen.getByRole('button', { name: 'Ver 5 más (quedan 5)' }));
+    expect(filas().length).toBe(25);
+  });
+
+  it('el volumen semanal cambia entre km, horas y sesiones', async () => {
+    const usuario = userEvent.setup();
+    abrir('/actividad');
+    await usuario.click(await screen.findByRole('button', { name: 'horas' }));
+    expect(screen.getByRole('button', { name: 'horas' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('img', { name: 'Volumen semanal en horas' })).toBeInTheDocument();
+  });
+
   it('abre la ficha en un diálogo y Escape la cierra', async () => {
     const usuario = userEvent.setup();
     abrir('/actividad');

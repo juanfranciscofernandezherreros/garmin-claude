@@ -3,6 +3,7 @@ paths:
   - "backfill_stats.py"
   - "build_dashboard.py"
   - "frontend/ensamblar.py"
+  - "frontend/tests/test_ensamblar.py"
   - "datos_bd.py"
   - "datos_dashboard.py"
   - "dashboard_al_dia.py"

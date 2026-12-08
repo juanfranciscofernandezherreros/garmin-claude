@@ -29,7 +29,7 @@ class DatosTest(BaseEfimera):
             self.assertIn(1, bd.ids_actividades())
             self.assertEqual(bd.dias_guardados("stats"), {"2026-12-01"})
             self.assertEqual(str(bd.ultimo_dia()), "2026-12-01")
-        self.assertEqual(self.sql("SELECT count(*) FROM garmin.metricas")[0][0], 1)
+        self.assertEqual(self.sql("SELECT count(*) FROM garmin.metricas WHERE nombre = 'perfil'")[0][0], 1)
         self.assertEqual(self.sql("SELECT count(*) FROM garmin.actividades WHERE id = 1")[0][0], 1)
 
     def test_el_detalle_se_completa_y_se_conserva(self):

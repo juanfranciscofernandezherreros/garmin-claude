@@ -75,6 +75,8 @@ paths:
   - "backend/app/domain/calculations/agenda.py"
   - "backend/app/domain/calculations/tipos_actividad.py"
   - "backend/tests/unit/test_agenda.py"
+  - "backend/app/domain/calculations/comparar.py"
+  - "backend/tests/unit/test_comparar.py"
 ---
 
 <!-- Ficheros por nombre para no coger los de .venv (spec 0011). Un .py nuevo en la raíz se añade aquí. -->

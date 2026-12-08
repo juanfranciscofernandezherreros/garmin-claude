@@ -3,21 +3,27 @@
 Se ejecuta en cada build_dashboard.py, así que los consejos se actualizan con la sincronización diaria.
 Devuelve solo datos (textos ya redactados); el HTML lo pinta renderRs() en el dashboard.
 """
+import sys as _sys
 from datetime import date, datetime, timedelta
+from pathlib import Path as _Path
+
+# Los cálculos del plan viven en backend/app/domain/calculations (spec 0089, T015b): una sola implementación.
+_sys.path.insert(0, str(_Path(__file__).resolve().parent / "backend"))
+from app.domain.calculations.plan import (  # noqa: E402
+    fecha_de as _d,
+    km_de_carrera as _race_km,
+    dia_de_tirada_larga as _fecha_larga,
+    sesion_clave as _sesion_clave,
+)
 
 RUN_TYPES = ("running", "track_running", "trail_running", "treadmill_running", "street_running")
 STRENGTH_TYPES = ("strength_training", "hiit", "pilates", "yoga", "indoor_cardio")
 # El objetivo de la media y la meta de peso vienen del plan (textos.objetivo, spec 0063)
 DIAS_SEMANA = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
-PREFIJOS = ("Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom")
 
 
 def _is_run(t):
     return t in RUN_TYPES or "running" in t
-
-
-def _d(s):
-    return date.fromisoformat(s[:10])
 
 
 def _fmt_t(s):
@@ -45,37 +51,6 @@ def _n(x, d=1):
 
 def _km(x):
     return f"{x:.0f}" if x >= 10 else f"{_n(x)}"
-
-
-def _race_km(label):
-    try:
-        return float(label.upper().replace("K", "").replace(",", "."))
-    except ValueError:
-        return None
-
-
-def _fecha_larga(w, plan):
-    """El día de la tirada larga de una semana: el que marque «dias» como larga o, si no hay, el sábado."""
-    lunes = _d(w["lunes"])
-    for i in range(7):
-        d = lunes + timedelta(days=i)
-        if (plan.get("dias") or {}).get(d.isoformat(), {}).get("t") == "l":
-            return d
-    return lunes + timedelta(days=5)
-
-
-def _sesion_clave(w, plan):
-    """(día de la semana 0–6 o None, texto) de la sesión clave: el día es el que tiene en el calendario (spec 0063)."""
-    texto = w["clave"]
-    prefijo = next((i for i, p in enumerate(PREFIJOS) if texto.startswith(p + ": ")), None)
-    if prefijo is not None:
-        texto = texto[len(PREFIJOS[prefijo]) + 2:]
-    lunes = _d(w["lunes"])
-    calidad = [i for i in range(7)
-               if (plan.get("dias") or {}).get((lunes + timedelta(days=i)).isoformat(), {}).get("t") == "q"]
-    if calidad:
-        return (prefijo if prefijo in calidad else calidad[0]), texto
-    return prefijo, texto
 
 
 def coach(rows, det, plan, today=None, lthr=None):

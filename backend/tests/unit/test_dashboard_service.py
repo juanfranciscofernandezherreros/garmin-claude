@@ -49,7 +49,8 @@ def dependencias(**cambios):
 class ServicioTest(unittest.TestCase):
     def test_igual_que_el_dashboard_actual(self):
         ahora = datetime(2026, 12, 8, 10, 0, tzinfo=timezone.utc)
-        r = ds.respuesta(ahora=ahora, **dependencias())
+        with referencia._hoy_fijo():  # el entrenador calcula con «hoy»: el mismo día que la referencia
+            r = ds.respuesta(ahora=ahora, **dependencias())
         salida = json.loads(r.model_dump_json())
         # referencia.construir_referencia() ejecuta hoy la referencia guardada con los mismos datos
         esperado = referencia.construir_referencia()

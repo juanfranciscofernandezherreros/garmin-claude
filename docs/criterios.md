@@ -637,7 +637,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0094 | SC-007 | Ningún dato inventado: lo que falta se omite o dice «Sin datos». | Cumple | `research.md` (mapeo y huecos) y `hoy.test.tsx` |
 | 0094 | SC-008 | Las verificaciones automatizadas (typecheck, lint, formato, Vitest, Playwright, axe, offline y `comprobar.py`) pasan. | Cumple | 106 pruebas y 42 e2e; `comprobar.py specs`, `topologia`, `contrato`, `docs` y `git` en OK; `comprobar.py ci` no se ejecutó |
 | 0094 | SC-009 | Comparación reproducible de rendimiento antes y después, sin regresión sin aprobación. | Cumple en parte | `evidencias/rendimiento.md`: mejoran arranque y navegación; carga (+88 %), bytes y filtrado empeoran y el propietario lo aceptó el 2026-12-09 |
-| 0094 | SC-010 | Accesibilidad automatizada sin incumplimientos críticos y revisión manual de teclado, foco y lector de pantalla. | Cumple en parte | axe sin infracciones y e2e de teclado; sin revisión con lector de pantalla (P6) |
+| 0094 | SC-010 | Accesibilidad automatizada sin incumplimientos críticos y revisión manual de teclado, foco y lector de pantalla. | Cumple | axe sin infracciones, revisión técnica con el navegador real y prueba con lector real (Narrador y Chrome, cinco puntos «bien», testimonio del propietario) en `evidencias/accesibilidad.md`; auditoría APROBADA |
 | 0094 | SC-011 | La web conectada y el HTML sin conexión se validan con fixtures y sin peticiones externas, sin tocar paquetes nativos. | Cumple | `offline-file.spec.ts`; `apk/`, `android/` y `connectiq/` sin cambios |
 | 0094 | SC-012 | CI en verde, arquitectura intacta y aprobación final del propietario. | Cumple en parte | Comprobaciones locales en OK; CI remoto, auditoría de Codex y «pásalo» pendientes (sin push) |
 

@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-09
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: transformar la interfaz de Garmin-Claude en una aplicación deportiva premium, con máxima fidelidad a la referencia visual aprobada, conservando la arquitectura y todas las capacidades existentes.
 
@@ -210,3 +210,4 @@ La persona conserva el dashboard React conectado y puede abrir su HTML autoconte
 - 2026-12-09 — el propietario confirma que ha hecho la prueba con lector de pantalla real (P6, T040), sin detallar el resultado de cada punto. Se marca T040; T046 y el cierre de la spec esperan a la reauditoría de Codex.
 - 2026-12-09 — segunda auditoría de Codex (commit 350bb48): BLOQUEADA, una confirmación general no basta. Se devuelven T040 y P6 a pendiente hasta registrar el resultado de cada punto del lector de pantalla; se alinean `informe-final.md` y `handoff.md` (A-02 y A-03). Ciclo de corrección 2.
 - 2026-12-09 — el propietario da el resultado de los cinco puntos de la prueba con lector real (Narrador y Chrome, todos «bien»). Se rellena la tabla de `evidencias/accesibilidad.md`, se marca T040 y se cierra P6. T046 y el cierre esperan a la reauditoría de Codex.
+- 2026-12-09 — cerrada de nuevo por Claude Code tras la auditoría APROBADA de Codex (`audit.md`, commit auditado 2818914, 0 hallazgos) y por decisión del propietario: T040 con prueba de lector real (Narrador y Chrome, cinco puntos «bien»), P6 hecho y T046 marcada. Solo cambia documentación desde el commit auditado; Codex confirma ese cierre.

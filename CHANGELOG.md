@@ -17,7 +17,7 @@ Formato de cada entrada:
 - **Qué:** revisión de accesibilidad con el navegador real (`evidencias/accesibilidad.md`, guion `revision-accesibilidad.mjs`) y correcciones: encabezados h2 en Hoy y Agenda, `aria-modal` y devolución del foco en las fichas, anillo de foco en campos de fecha y 24 px mínimos en enlaces y botones de texto. La spec vuelve a `en curso` y el handoff queda en `verificación` para Codex.
 - **Por qué:** la auditoría la bloqueó (A-01: revisión manual incompleta con T040 marcada hecha; A-02: handoff desactualizado).
 - **Ficheros:** `frontend/src/` (6 ficheros), `frontend/tests/e2e/accesibilidad-manual.spec.ts`, `frontend/tests/visual/revision-accesibilidad.mjs` y `specs/0094-diseno-premium/`. Sin backend, Cordova, Android ni Connect IQ.
-- **Verificación:** pruebas del frontend y e2e en OK; el lector de pantalla real NO se ha ejecutado (P6).
+- **Verificación:** pruebas del frontend y e2e en OK, `comprobar.py ci` 18/18, y prueba con lector de pantalla real (Narrador y Chrome) hecha por el propietario con los cinco puntos «bien». Auditoría de Codex APROBADA sobre 2818914 y spec cerrada de nuevo.
 - **Commit:** rama `fix/0094-auditoria-accesibilidad`, sin publicar.
 
 ## 2026-12-09 — El chequeo del navegador espera a que la pestaña quede activa (sin spec)

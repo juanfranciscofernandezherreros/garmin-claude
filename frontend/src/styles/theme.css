@@ -4,7 +4,7 @@
 /* Inter 4.1 variable, local (spec 0094): sin CDN; el build sin conexión la incrusta en el HTML */
 @font-face {
   font-family: 'Inter';
-  src: url('../assets/fonts/InterVariable.woff2') format('woff2');
+  src: url('../assets/fonts/InterLatin.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -40,9 +40,7 @@
   body {
     margin: 0;
     background:
-      radial-gradient(900px 480px at 0% 0%, color-mix(in srgb, var(--ac) 9%, transparent), transparent 70%),
-      var(--bg);
-    background-attachment: fixed;
+      radial-gradient(900px 480px at 0% 0%, color-mix(in srgb, var(--ac) 9%, transparent), transparent 70%), var(--bg);
     color: var(--tx);
     font:
       14px/1.45 var(--fuente),

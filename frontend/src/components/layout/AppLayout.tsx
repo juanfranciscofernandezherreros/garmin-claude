@@ -41,7 +41,7 @@ const enlace = ({ isActive }: { isActive: boolean }) =>
   cn(
     'flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors',
     isActive
-      ? 'bg-acento/15 text-acento shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ac)_35%,transparent)]'
+      ? 'bg-acento/15 text-texto [&_svg]:text-acento shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ac)_35%,transparent)]'
       : 'text-suave hover:bg-tarjeta2 hover:text-texto',
   );
 
@@ -85,7 +85,7 @@ export function AppLayout() {
       <a href="#contenido" className="bg-acento text-sobre-acento sr-only z-50 p-2 focus:not-sr-only focus:fixed">
         Saltar al contenido
       </a>
-      <aside className="border-borde bg-fondo2/70 sticky top-0 hidden h-screen flex-col gap-6 border-r px-3.5 py-5 backdrop-blur lg:flex">
+      <aside className="border-borde bg-fondo2 sticky top-0 hidden h-screen flex-col gap-6 border-r px-3.5 py-5 lg:flex">
         <Marca />
         <nav id="secciones" aria-label="Secciones">
           <ul className="flex flex-col gap-1">
@@ -115,7 +115,7 @@ export function AppLayout() {
       </aside>
 
       <div className="min-w-0">
-        <header className="bg-fondo/80 border-borde sticky top-0 z-20 flex items-center gap-3 border-b px-4 py-3 backdrop-blur lg:px-7">
+        <header className="bg-fondo border-borde sticky top-0 z-20 flex items-center gap-3 border-b px-4 py-3 lg:px-7">
           <div className="mr-auto min-w-0">
             <h1 className="truncate text-xl leading-tight font-bold lg:text-2xl">
               {seccion.nombre}
@@ -219,7 +219,7 @@ export function AppLayout() {
       )}
       <nav
         aria-label="Navegación móvil"
-        className="bg-fondo/95 border-borde fixed inset-x-0 bottom-0 z-30 border-t backdrop-blur lg:hidden"
+        className="bg-fondo border-borde fixed inset-x-0 bottom-0 z-30 border-t lg:hidden"
       >
         <ul className="mx-auto grid max-w-xl grid-cols-5 px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
           {RUTAS_BARRA_MOVIL.map((r) => {

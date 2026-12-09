@@ -99,7 +99,7 @@ description: "Tareas de la spec 0095"
 - [X] T032 Ejecutar `.venv\Scripts\python.exe comprobar.py ci`, `specs`, `docs`, `reglas`, `git`, topologÃ­a y contrato; corregir desajustes y registrar evidencia en `informe-final.md`.
 - [X] T033 Revisar en navegador Swagger local y React conectado, consola sin errores, navegaciÃ³n por diez pestaÃ±as, responsive y accesibilidad; no abrir el dashboard del usuario ni sincronizar Garmin real; registrar lÃ­mites manuales en `informe-final.md`.
 - [X] T034 Confirmar guardas anti-regresiÃ³n retiradas, revisar el diff completo, `git status`, dependencias y lockfiles; emitir `handoff.md` para auditorÃ­a independiente por Codex solo tras revisiÃ³n de Claude.
-- [ ] T035 Completar `docs/criterios.md` para SC-001â€¦SC-008, historial de docs, estados de pendientes y `spec.md`; cerrar la spec Ãºnicamente despuÃ©s de auditorÃ­a independiente aprobada y aprobaciÃ³n final del propietario.
+- [X] T035 Completar `docs/criterios.md` para SC-001â€¦SC-008, historial de docs, estados de pendientes y `spec.md`; cerrar la spec Ãºnicamente despuÃ©s de auditorÃ­a independiente aprobada y aprobaciÃ³n final del propietario.
 
 ## Dependencias y orden
 

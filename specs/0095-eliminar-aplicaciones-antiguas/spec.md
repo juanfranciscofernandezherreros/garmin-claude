@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-09
 
-**Estado**: aprobada
+**Estado**: cerrada
 
 **Petición**: eliminar Cordova, la aplicación Android Kotlin/Compose, Garmin Connect IQ y la distribución offline, manteniendo Garmin Connect, FastAPI/PostgreSQL y el frontend React conectado.
 
@@ -125,3 +125,4 @@ El propietario y los agentes encuentran solo procesos, verificaciones y document
 - 2026-12-09 — el propietario aprueba la especificación 0095; se autoriza preparar el plan, las tareas y el análisis, sin autorización de implementación.
 - 2026-12-09 — el propietario aprueba el plan 0095; se autoriza a Claude Code a iniciar T001 en la rama aprobada. Sin autorización de push, PR, merge ni publicación.
 - 2026-12-09 — Claude Code actualiza la constitución a 5.0.0 (T003), amparado en la aprobación de la spec (FR-013) y del plan: el principio VI pasa a «Una interfaz conectada» y el VII a verificación de API, React y CI, porque los dos obligaban a mantener las salidas que esta spec retira.
+- 2026-12-09 — cerrada por Claude Code tras la auditoría APROBADA de Codex (`audit.md`, commit auditado 35d7d3c, dos ciclos de corrección: A-01, A-02 y A-03) y por el «pásalo» del propietario. T035 hecha: criterios SC-001 a SC-008 en `docs/criterios.md` e historial actualizado.

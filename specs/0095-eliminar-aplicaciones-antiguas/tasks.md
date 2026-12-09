@@ -17,7 +17,7 @@ description: "Tareas de la spec 0095"
 **Objetivo**: establecer el inventario exacto, pruebas de referencia y reglas de alcance antes de borrar archivos.
 
 - [X] T001 Revisar y completar `matriz-trazabilidad.md` en `specs/0095-eliminar-aplicaciones-antiguas/`: incluye una fila por las 168 rutas de `inventario-candidatos.txt` con disposicion, FR/SC y prueba prevista. Validar consumidores en busquedas/imports, añadir rutas faltantes como `.gitattributes`, `.env.example` y `Abrir dashboard.bat`, registrar evidencia/decision final y distinguir Garmin Connect de Connect IQ. No borrar hasta cerrar y revisar la matriz.
-- [ ] T002 Registrar baseline de contratos OpenAPI, respuestas sintÃ©ticas de `/api/v1/dashboard` y `/api/v1/vistas`, ETag/cache y build React conectado en `specs/0095-eliminar-aplicaciones-antiguas/evidencias/baseline.md`, sin usar `.env`, `.garmin_tokens`, PostgreSQL real o datos personales.
+- [X] T002 Registrar baseline de contratos OpenAPI, respuestas sintÃ©ticas de `/api/v1/dashboard` y `/api/v1/vistas`, ETag/cache y build React conectado en `specs/0095-eliminar-aplicaciones-antiguas/evidencias/baseline.md`, sin usar `.env`, `.garmin_tokens`, PostgreSQL real o datos personales.
 - [ ] T003 Actualizar primero `.specify/memory/constitution.md` a v5.0.0 segÃºn FR-013: sustituir el principio VI de salidas mÃºltiples por React conectado Ãºnico y reformular VII hacia validaciÃ³n API/React; registrar aprobaciÃ³n y motivos antes de retirar cualquier consumidor legacy.
 
 ---

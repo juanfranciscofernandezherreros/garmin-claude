@@ -1,20 +1,21 @@
 # Handoff de la spec 0094
 
 - **Spec**: 0094-diseno-premium
-- **Rama**: feature/0094-diseno-premium
-- **Copia oficial**: C:\Develop\garmin-claude
-- **Agente emisor**: Codex
-- **Agente receptor**: Claude Code
-- **Estado**: implementación
-- **Fase completada**: spec y aclaraciones aprobadas; plan aprobado; tareas T001–T046 preparadas con T001 verificada; análisis de coherencia completado.
-- **Siguiente tarea autorizada**: T002, primera tarea pendiente de `tasks.md`; registrar el benchmark base de `main` con fixtures sintéticos antes de cambiar `frontend/`.
-- **Commit base**: 07dd800
-- **Aprobaciones**: el propietario aprobó `spec.md`, el plan (`plan.md`) y las excepciones limitadas a los principios VI y VII para cambiar solo `frontend/`; implementación autorizada tras esta transferencia. Después de T015, detener el rediseño global hasta aprobación visual expresa de Hoy.
-- **Comprobaciones**: rama correcta; hooks `.githooks` presentes y `core.hooksPath` activo; `git status` limpio; formato de 46 tareas válido; `git diff --check` OK; `comprobar.py specs` y `comprobar.py reglas` OK. El chequeo agregado informó `docs` con error: `docs/ingenieria-inversa.html` no alineado; su regeneración queda pendiente por el alcance aprobado. No se ejecutaron pruebas frontend ni generación de dashboard.
-- **Bloqueos**: ninguno para iniciar T002. No ejecutar el generador que lee PostgreSQL local ni modificar, regenerar, compilar o probar paquetes Cordova, Android y Connect IQ. La salida offline React se valida con fixtures; el generador y las comprobaciones nativas quedan pendientes.
+- **Rama**: fix/0094-auditoria-accesibilidad
+- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\admiring-brahmagupta-332174
+- **Agente emisor**: Claude Code
+- **Agente receptor**: Codex
+- **Estado**: verificación
+- **Fase completada**: corrección del primer ciclo tras la auditoría BLOQUEADA del commit 83baa3e (A-01 y A-02). La implementación de la spec ya está en `main` (PR #71 y #72, etiquetas `v2026.12.09-2` y `-3`); esta rama solo contiene la corrección. Ciclo de corrección 1 de 2.
+- **Siguiente tarea autorizada**: T040 (queda abierta: falta el lector de pantalla real, P6); T046 se vuelve a cerrar tras una auditoría APROBADA. Codex solo reaudita, no implementa.
+- **Commit base**: 930f22d
+- **Aprobaciones**: spec, plan y excepciones de los principios VI y VII aprobadas por el propietario (registro de `spec.md`); Hoy aprobado (T015) y en claro y móvil (T036 y T037); regresión de rendimiento aceptada (T041). Esta corrección no está publicada: sin push, PR ni merge sin el «pásalo» del propietario.
+- **Comprobaciones**: `typecheck`, `lint`, `format:check` (con fin de línea automático), 106 pruebas, 44 e2e con axe en claro y oscuro (incluye `accesibilidad-manual.spec.ts`), `build` y `build:offline` en OK; `comprobar.py specs`, `reglas` y `docs` en OK. No se ha ejecutado `comprobar.py ci`, el generador ni nada de Cordova, Android o Connect IQ.
+- **Bloqueos**: A-01 se resuelve en parte: `evidencias/accesibilidad.md` y `accesibilidad-datos.json` recogen la revisión técnica con el navegador real (teclado, foco, regiones, nombres, diálogo, gráficas, movimiento, reflujo y táctil) y las correcciones hechas (encabezados, anillo de foco en fechas, `aria-modal` y foco devuelto, 24 px). **No se ha probado con un lector de pantalla real**: T040 sigue sin marcar, la spec vuelve a `en curso` y P6 queda para el propietario con el guion de ese fichero. A-02: este handoff sustituye al anterior (receptor Codex, estado verificación, fase y siguiente tarea al día). La copia principal `C:\Develop\garmin-claude` tiene 258 cambios locales sin relación (saltos de línea y capturas sin versionar) y no se ha tocado: por eso la copia oficial es este worktree, limpio sobre `origin/main`. El archivo `audit.md` de Codex sigue sin versionar en la copia principal.
 - **Fecha**: 2026-12-09
 
-## Actualización (Claude Code, 2026-12-09)
-- **Hecho**: T001–T022, T024–T026, T028, T031, T033, T041–T044. Hoy aprobado (T015) y regresión de rendimiento aceptada (T041).
-- **Siguiente**: T023, T027, T029, T030, T032, T034–T040, T045 y T046; T036/T037 esperan la aprobación del propietario de las versiones clara y móvil.
-- **Para Codex**: auditar `informe-final.md`, `evidencias/rendimiento.md` y las capturas de Hoy; el resto de capturas están sin versionar por tamaño (se regeneran con `frontend/tests/visual/capturar-react.mjs`).
+## Qué debe reauditar Codex
+- `specs/0094-diseno-premium/evidencias/accesibilidad.md` y `accesibilidad-datos.json` (reproducible con `node frontend/tests/visual/revision-accesibilidad.mjs` tras `npm run build`).
+- El diff de `frontend/src/` entre 83baa3e y este commit: `KpiCard.tsx`, `AgendaPage.tsx`, `Drawer.tsx`, `AppLayout.tsx`, `theme.css`, `HoyPage.tsx` y `Marcas.tsx`; y las pruebas `accesibilidad-manual.spec.ts`.
+- Estado de `spec.md` (en curso), `tasks.md` (T040 y T046 sin marcar) y `informe-final.md`.
+- Decisión del propietario pendiente sobre cómo tratar que la implementación ya esté integrada en `main` antes de la auditoría.

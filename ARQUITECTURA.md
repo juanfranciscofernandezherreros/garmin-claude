@@ -37,7 +37,7 @@ Documentación completa del proyecto: qué hace cada fichero, de dónde salen lo
 | `backend/app/api/` | API local FastAPI en `127.0.0.1:5182`: `/api/v1/` con health, dashboard, vistas, comparacion, plan (leer, cambiar, crear y borrar entradas), notas, comidas, peso, báscula, sync, docs y openapi.json. Contrato generado: `docs/openapi-v1.json`. No hay rutas anteriores a `/api/v1/`. |
 | `backend/app/cli/` | Las órdenes: `garmin_login.py`, `garmin_sync.py`, `garmin_details.py`, `backfill_stats.py`, `datos.py`, `plan.py`, `servidor_local.py` y `dashboard_al_dia.py`. |
 | `backend/db/` | Esquema (`schema.sql`) y migraciones. |
-| `frontend/` | La web en React y TypeScript (`src/`, ver §1.2), `montaje.py` (la compila y deja `dist/` o la página con datos dentro) y `serve.py`. No calcula. La web anterior se retiró (spec 0093). |
+| `frontend/` | La web en React y TypeScript (`src/`, ver §1.2), `montaje.py` (compila React y deja en `frontend/dist/` una web que obtiene sus datos de la API local) y `serve.py` (la sirve). No calcula. |
 | `ui/*.js` | Ya no van en la página ni alimentan ninguna app: son solo la referencia de las pruebas de equivalencia del backend y del frontend (spec 0095). |
 
 Capas: `api → services → domain`; el backend no importa `frontend/` ni `ui/`. `comprobar.py topologia` impide que el frontend toque la base o Garmin o vuelva a calcular, que quede Python de producto en la raíz y que se nombre la base remota anterior; `comprobar.py contrato` comprueba el OpenAPI.
@@ -52,19 +52,17 @@ React 19, TypeScript estricto, Vite, Tailwind, TanStack Query, React Router con 
 
 | Carpeta de `frontend/src/` | Qué tiene |
 |---|---|
-| `app/` | Arranque, rutas de las diez pestañas y elección de la fuente de datos. |
+| `app/` | Arranque, proveedores y rutas de las diez pestañas; la fuente de datos es siempre la API local. |
 | `api/` | El único cliente de `/api/v1/`, con los tipos generados de `docs/openapi-v1.json`, ETag y escrituras. |
 | `data/` | La fuente conectada: la API local. |
 | `features/` | Una carpeta por pestaña, más las fichas. |
 | `components/` | Comunes, gráficas y disposición. |
 
-**Montaje.** `montaje.py` compila solo cuando cambia el código (huella de las entradas) y ejecuta `npm ci` si hace falta, así que **para abrir o generar el dashboard hace falta Node**; el servidor que entrega la página no lo usa.
+**Montaje.** `montaje.py` compila solo cuando cambia el código (huella de las entradas) y ejecuta `npm ci` si hace falta, así que **para abrir el dashboard hace falta Node**; el servidor que entrega la web no lo usa.
 
 - Conectada (`montaje.py dist`): `frontend/dist/` con `config.js`; la sirve `serve.py` en 5180 y pide a la API en 5182.
 
 **Comprobaciones.** `comprobar.py topologia` vigila capas, ciclos, que solo `api/` haga peticiones, que ECharts solo esté en `components/charts/`, que no haya direcciones externas ni HTML sin escapar. En `frontend/`: `npm run typecheck`, `lint`, `format:check`, `test` y `test:e2e`.
-
-**La web anterior** (Vanilla) se retiró en la spec 0093: ya no existen `frontend/ensamblar.py`, `frontend/src/{app.js,pages,http,styles/dashboard.css,styles/mobile.css}` ni los componentes `.js` de `src/`. Siguen los `ui/*.js` como referencia de las pruebas de equivalencia (spec 0095; solo se borraron `ui/notas.js` y `ui/comidas.js`). Rendimiento: la web nueva es más lenta en un móvil modesto (`specs/0093-modernizacion-frontend/evidencias/rendimiento-final.md`). Las §7 y §8 de este documento describen la web retirada y se conservan solo como historia.
 
 **Vistas.** `services/vistas_service.py` compone lo que pinta cada pestaña (proyección de `proyeccion_vistas.py`, más Peso, Artículos y coherencia); la web las pide a `/api/v1/vistas`.
 
@@ -257,9 +255,9 @@ Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado 
 
 ### Pestaña Notas (`no`, spec 0042)
 
-**Pie y botón de sincronizar.** En la web conectada el pie muestra «Volver a leer» (`?fresco=true`) y aparece el botón flotante «Sincronizar con Garmin» (`#sincro`, spec 0058): redondo, azul, abajo a la derecha y en todas las pestañas. Hace `POST /api/v1/sync`, se desactiva y gira mientras tanto, y al terminar vuelve a leer los datos sin recargar la página; el resumen sale 12 s en el globo `#sincmsg`. Si falla, el globo enseña el mensaje y la página se queda como estaba. La página con datos dentro no enseña ninguno de los dos.
+**Pie y botón de sincronizar.** El pie muestra «Volver a leer» (`?fresco=true`) y aparece el botón flotante «Sincronizar con Garmin» (`#sincro`, spec 0058): redondo, azul, abajo a la derecha y en todas las pestañas. Hace `POST /api/v1/sync`, se desactiva y gira mientras tanto, y al terminar vuelve a leer los datos sin recargar la página; el resumen sale 12 s en el globo `#sincmsg`. Si falla, el globo enseña el mensaje y la página se queda como estaba.
 
-La pinta `renderNo()` en el navegador; no sale de los datos generados. Pide `/api/v1/notas` (`notasApi`, en la web anterior), y cada día lo pinta `notasDia`. Hoy y próximos van primero y después los pasados. Sin la API, muestra un aviso. Para usarla se abre el dashboard con `Abrir dashboard.bat`.
+La web de React la pide a `/api/v1/notas`; no sale de datos generados. Hoy y próximos van primero y después los pasados. Sin la API, muestra un aviso. Para usarla se abre el dashboard con `Abrir dashboard.bat`.
 
 ---
 
@@ -484,6 +482,8 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 ## 7. Front-end
 
 *Histórico: describe la web anterior (Vanilla), retirada en la spec 0093; sus ficheros ya no existen y la actual está en §1.2.*
+
+**La web anterior** (Vanilla) se retiró en la spec 0093: ya no existen `frontend/ensamblar.py`, `frontend/src/{app.js,pages,http,styles/dashboard.css,styles/mobile.css}` ni los componentes `.js` de `src/`. Siguen los `ui/*.js` como referencia de las pruebas de equivalencia (spec 0095; solo se borraron `ui/notas.js` y `ui/comidas.js`). Rendimiento: la web nueva es más lenta en un móvil modesto (`specs/0093-modernizacion-frontend/evidencias/rendimiento-final.md`). Esta §7 y la §8 se conservan solo como historia.
 
 ### 7.1 Estado y arranque
 

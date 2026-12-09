@@ -44,3 +44,9 @@ Auditoría independiente de Codex y aprobación del propietario; después `docs/
 | A-03 | `comprobar.py coherencia` usa `backend/app/domain/calculations/coherencia.py` con el plan sintético, sin Node. Se retira `ui/comprobar_coherencia.js`; la regla `coherencia.md` y la matriz lo reflejan. Prueba nueva: `backend/tests/unit/test_comprobar_coherencia.py`. `ui/plan.js` y el resto de `ui/*.js` quedan como referencia de las pruebas de equivalencia. |
 
 Verificación tras las correcciones: `comprobar.py ci` 19/19 obligatorias en OK (backend 220 pruebas); `retirado`, `docs`, `reglas`, `specs`, `git` y `coherencia` en OK. El aviso de la auditoría sobre `test:e2e` (los 43 casos bien, pero el proceso sin terminar) no se reprodujo aquí: en esta copia `npm run test:e2e` termina con código 0. **No verificado de nuevo:** Playwright tras estos cambios (solo tocan Python, documentación y reglas, ningún fichero de `frontend/`).
+
+## Segunda corrección de A-01 (reauditoría)
+
+La reauditoría dejó A-01 abierto por dos filas vigentes de `ARQUITECTURA.md`. Corregidas: la fila `frontend/` dice que `montaje.py` compila React en `frontend/dist/` y que la web obtiene los datos de la API local (se sirve con `serve.py`); la fila `app/` habla de proveedores y rutas de las diez pestañas con la API local como única fuente. Además, la frase «para abrir o generar el dashboard hace falta Node» pasa a «abrir», se quitaron las menciones a la «página con datos dentro» del pie y de Notas, y el párrafo de la web anterior se movió de §1.2 al encabezado histórico de §7, de modo que las referencias a la web anterior quedan solo en §7 y §8 (más las notas de retirada). `docs/ingenieria-inversa.html` regenerado.
+
+Verificación: `comprobar.py ci` 19/19 obligatorias en OK (backend 220 pruebas); `docs`, `retirado`, `reglas`, `specs` y `git` en OK. A-02 y A-03 los dio por corregidos la reauditoría.

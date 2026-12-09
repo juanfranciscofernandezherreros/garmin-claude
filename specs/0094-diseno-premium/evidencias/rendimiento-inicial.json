@@ -1,0 +1,134 @@
+{
+ "spec": "0094",
+ "tarea": "T002",
+ "referencia": "main (frontend/ y backend/ idénticos en el commit 07dd800 de la rama)",
+ "comandos": [
+  "PYTHON=<.venv>/Scripts/python.exe node frontend/tests/performance/benchmark.cjs --json specs/0094-diseno-premium/evidencias/rendimiento-inicial.json"
+ ],
+ "fixtures": "frontend/tests/fixtures (inventados); sin base ni Garmin",
+ "fecha": "2026-12-09",
+ "navegador": "Edg/158.0.4370.61",
+ "node": "v26.13.0",
+ "sistema": "Windows_NT 10.0.26300",
+ "procesador": "AMD Ryzen AI 7 350 w/ Radeon 860M",
+ "veces": 5,
+ "vista": "móvil 375x812",
+ "frenoCpu": 4,
+ "errores": [],
+ "medianas": {
+  "arranqueMs": 235,
+  "peticionesCarga": 6,
+  "peticionesApiCarga": 2,
+  "bytesCarga": 606711,
+  "cargaMs": 633.9,
+  "cambioPestanaMs": 624.7,
+  "peticiones_cambioPestana": 1,
+  "graficaMs": 1993.1,
+  "peticiones_grafica": 1,
+  "filtradoMs": 369.4,
+  "peticiones_filtrado": 0,
+  "memoriaMovilBytes": 7468004,
+  "nodosDom": 452,
+  "compilacionMs": 9176.4
+ },
+ "medidas": {
+  "arranqueMs": [
+   235,
+   185.6,
+   242.9,
+   218.5,
+   279.6
+  ],
+  "peticionesCarga": [
+   6,
+   6,
+   6,
+   6,
+   6
+  ],
+  "peticionesApiCarga": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "bytesCarga": [
+   606711,
+   606711,
+   606711,
+   606711,
+   606711
+  ],
+  "cargaMs": [
+   703.7,
+   633.9,
+   619.6,
+   641.7,
+   629.4
+  ],
+  "cambioPestanaMs": [
+   1456.1,
+   624.7,
+   474.6,
+   456.4,
+   749.4
+  ],
+  "peticiones_cambioPestana": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "graficaMs": [
+   2763.7,
+   1941.6,
+   2558,
+   1956.4,
+   1993.1
+  ],
+  "peticiones_grafica": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "filtradoMs": [
+   372.5,
+   369.4,
+   330.2,
+   671.1,
+   361.7
+  ],
+  "peticiones_filtrado": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "memoriaMovilBytes": [
+   7251968,
+   7485208,
+   7468364,
+   7468004,
+   7340032
+  ],
+  "nodosDom": [
+   452,
+   456,
+   452,
+   456,
+   452
+  ],
+  "compilacionMs": [
+   9314.3,
+   9176.4,
+   9205.9,
+   8708.1,
+   9058.1
+  ]
+ }
+}

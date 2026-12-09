@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-09
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: transformar la interfaz de Garmin-Claude en una aplicación deportiva premium, con máxima fidelidad a la referencia visual aprobada, conservando la arquitectura y todas las capacidades existentes.
 
@@ -197,3 +197,4 @@ La persona conserva el dashboard React conectado y puede abrir su HTML autoconte
 - 2026-12-09 — el propietario aprueba el plan (`plan.md`); se autoriza generar tareas y realizar el análisis de coherencia. La implementación permanece a cargo de Claude Code después de completar esas fases y preparar el handoff.
 - 2026-12-09 — el propietario aprueba la excepción limitada al principio VII para la spec 0094: no ejecutar el generador que lee PostgreSQL local o escribe fuera de `frontend/`; validar React y su salida offline con fixtures sintéticos y registrar como pendiente la generación omitida.
 - 2026-12-09 — el propietario confirma que el límite incluye Cordova y todas las salidas empaquetadas: se valida únicamente el HTML offline producido por React; no se actualizan ni prueban paquetes nativos. La constitución queda en 4.0.1 para precisar este alcance.
+- 2026-12-09 — Claude Code recibe el handoff (`comprobar.py transferencia` en OK) e inicia la implementación por T002; la spec pasa a `en curso`. Las aprobaciones de spec, plan y excepciones constan arriba.

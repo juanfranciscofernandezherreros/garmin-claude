@@ -17,7 +17,7 @@ Cada tarea sigue `- [ ] TNNN [P?] [USn] descripción con ruta`. `[P]` solo indic
 **Objetivo**: registrar el alcance aprobado y fijar las referencias previas a cambios de frontend.
 
 - [X] T001 Actualizar los principios VI y VII de `.specify/memory/constitution.md` y la regla `.claude/rules/interfaz.md` con las excepciones aprobadas para el rediseño puramente visual limitado a React y la omisión del generador en esta spec; mantener en clientes empaquetados sus funciones, tarjetas y datos, versionar la constitución como 4.0.1 y no modificar ni regenerar Cordova, Android, Connect IQ ni backend. Verificado en la constitución y la regla de interfaz vigentes.
-- [ ] T002 Registrar el rendimiento de `main` antes de modificar `frontend/` con cinco ejecuciones del harness React y fixtures sintéticos; guardar comandos, equipo, navegador, versión, viewport, throttling, valores individuales y medianas en `specs/0094-diseno-premium/evidencias/rendimiento-inicial.json`.
+- [X] T002 Registrar el rendimiento de `main` antes de modificar `frontend/` con cinco ejecuciones del harness React y fixtures sintéticos; guardar comandos, equipo, navegador, versión, viewport, throttling, valores individuales y medianas en `specs/0094-diseno-premium/evidencias/rendimiento-inicial.json`. **Hecho**: cinco ejecuciones en Edge 158, 375×812, CPU ×4, sin errores; medianas en `evidencias/rendimiento-inicial.json`.
 
 ---
 

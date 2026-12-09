@@ -10,7 +10,7 @@ Versiones del lockfile: React 19.3.1, TypeScript 5.9.3, Vite 8.4.2, Tailwind 4.3
 
 - **Migrado**: las diez pestañas, las fichas, la comparación (solo con conexión), notas y comidas.
 - **No aplica**: edición de peso y del plan, que la web anterior no tenía.
-- **Eliminado**: nada. La web anterior sigue en el repositorio.
+- **Eliminado**: la web anterior (aprobado el 2026-12-09): `ensamblar.py`, páginas, componentes, estilos y pruebas, más `ui/notas.js` y `ui/comidas.js`. Se conservan los `ui/*.js` que usan la app nativa, las pruebas del backend y `comprobar.py`.
 
 ## Requisitos, tareas y pruebas
 
@@ -27,12 +27,12 @@ Requisitos y criterios, uno a uno, en `matriz-trazabilidad.md`. Resultados en `e
 1. No se ha probado con los datos reales ni en un móvil. El primer arranque tras pasarlo a `main` instala paquetes (necesita internet) y compila.
 2. La CI no se ha ejecutado nunca con el flujo nuevo.
 3. `backend/tests/golden/test_referencia.py` depende de la fecha y falla desde el 09/12; hará fallar la CI hasta arreglarlo aparte.
-4. Dos webs en el repositorio hasta retirar la anterior; `comprobar.py android` todavía lee la anterior.
+4. Volver a la web anterior ya solo es posible desde Git (`fb0c017` o antes).
 5. Diferencias visuales sin aprobar (`evidencias/paridad-us2.md`).
 
 ## Para cerrar falta
 
 - **CI** (T007, T010, T054): subir la rama.
-- **Propietario** (T028, T035, T049, T057, T060): visto bueno visual, lector de pantalla, APK en el móvil y permiso para retirar la web anterior.
+- **Propietario** (T028, T035, T049, T057): visto bueno visual, lector de pantalla y APK en el móvil.
 - **Después de lo anterior** (T059, T067, T068): diferencias aprobadas, criterios en `docs/criterios.md` (solo admite specs cerradas) y cierre.
 - **T058** no se puede cumplir como está escrita: no se midió tras cada fase. Hace falta tu decisión.

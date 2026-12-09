@@ -8,7 +8,7 @@ Rutas de prueba relativas a `frontend/tests/` salvo que se diga otra cosa.
 
 | Requisito | Estado | Evidencia o lo que falta |
 |---|---|---|
-| FR-001 | Parcial | La web del producto es la de React (`test_montaje.py`, `test_arquitectura.py`); la anterior sigue en el repositorio |
+| FR-001 | Cumple | La web es la de React; la anterior se retiró (`test_montaje.py`, `test_arquitectura.py`) |
 | FR-002 | Parcial | `e2e/`, `integration/features/`, `evidencias/paridad-us1.md`; sin repaso fila a fila del inventario |
 | FR-003 | Cumple | `comprobar.py topologia`, `test_arquitectura.py` |
 | FR-004 | Parcial | `npm run api:check`, `comprobar.py contrato`, `backend/tests/contract/`; la CI no se ha ejecutado |
@@ -20,7 +20,7 @@ Rutas de prueba relativas a `frontend/tests/` salvo que se diga otra cosa.
 | FR-010 | Parcial | `integration/offline/pack-offline.test.ts`; la APK no se ha probado en un móvil |
 | FR-011 | Parcial | `comprobar.py android` y `connectiq`, `backend/tests/integration/test_snapshots.py`; sin compilar ni instalar |
 | FR-012 | Parcial | `test_lanzadores_bat.py`, `test_arranque_real.py`, `test_lanzador.py`; los `.bat` no se han ejecutado sobre la instalación. Node hace falta para generar |
-| FR-013 | No | No se ha retirado nada: necesita la aprobación del propietario |
+| FR-013 | Cumple | Retirada aprobada el 2026-12-09; `CHANGELOG.md`; los `ui/*.js` compartidos se conservan; `comprobar.py topologia` impide volver a la web anterior |
 | FR-014 | Cumple | `integration/features/paginas.test.tsx` (texto, no HTML), `test_arquitectura.py`, `e2e` sin peticiones ajenas |
 | FR-015 | Parcial | En Windows, sí; en CI, sin ejecutar |
 | FR-016 | Cumple | `test_arranque_real.py`, `backend/tests/contract/` |
@@ -42,4 +42,4 @@ Rutas de prueba relativas a `frontend/tests/` salvo que se diga otra cosa.
 | SC-007 | No | `evidencias/rendimiento-final.md`; excepción aprobada el 2026-12-09. No hay medidas por fase |
 | SC-008 | Parcial | En local, sí; en CI, sin ejecutar |
 | SC-009 | Parcial | Ver `evidencias/validacion-final.md` |
-| SC-010 | No | La web anterior no se ha retirado |
+| SC-010 | Cumple | Una sola web (React); `test_arquitectura.py`; nativa y pruebas del backend siguen en OK |

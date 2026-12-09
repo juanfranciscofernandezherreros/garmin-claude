@@ -33,6 +33,10 @@
 - Solo en Edge; en Chrome no se ha probado.
 - Antes, la web conectada contra la API de verdad con repositorios en memoria: diez pestañas a 375 px, nota creada y sincronización falsa.
 
+## Tras retirar la web anterior (T060)
+
+Misma batería: web 103 de 103 y 40 de 40 en navegador, Python de `frontend/tests` 21 de 21 (se quitaron las de la web anterior), backend 211 con el mismo único fallo por fecha, `specs`, `docs`, `contrato`, `git` y `topologia` en OK, `ci` 17 de 18, y `android` (52 de 61 tarjetas; las 9 pendientes ya lo estaban) y `connectiq` en OK con datos inventados. `comprobar.py android` lee ahora las tarjetas de la web de React y se añadieron cuatro entradas a `android/paridad.json`.
+
 ## Repaso de Git (T069)
 
 Rama `refactor/0093-modernizacion-frontend`; commits con ficheros añadidos uno a uno. Entre los ficheros cambiados no hay `.env`, `.garmin_tokens`, `data/`, `dashboard.html`, registros ni `datos.json`. `git diff --check` solo marca los dos espacios de salto de línea de `matriz-impacto.md` (intencionados en Markdown). Las capturas son de datos inventados.
@@ -46,4 +50,3 @@ Rama `refactor/0093-modernizacion-frontend`; commits con ficheros añadidos uno 
 ## No cumplido
 
 - **SC-007 (rendimiento)**: excepción aprobada el 2026-12-09; ver `rendimiento-final.md`.
-- **SC-010**: la web anterior no se ha retirado.

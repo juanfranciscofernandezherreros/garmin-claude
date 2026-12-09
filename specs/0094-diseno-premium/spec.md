@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-09
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: transformar la interfaz de Garmin-Claude en una aplicación deportiva premium, con máxima fidelidad a la referencia visual aprobada, conservando la arquitectura y todas las capacidades existentes.
 
@@ -192,3 +192,4 @@ La persona conserva el dashboard conectado, el HTML autocontenido, la apertura m
 
 - 2026-12-09 — creada en estado `borrador` en `feature/0094-diseno-premium`, con la imagen adjunta confirmada por el propietario guardada como referencia canónica. Pendiente de aprobación del propietario.
 - 2026-12-09 — aclaración: el propietario limita los cambios de producto al frontend y excluye Android, Connect IQ y los demás clientes nativos. Para respetar el principio VI, el borrador propone una excepción constitucional limitada a cambios puramente visuales del frontend; no se modifica la constitución hasta que se apruebe esta spec.
+- 2026-12-09 — el propietario aprueba `spec.md`, incluida la excepción limitada al principio VI para mantener intactos Android, Connect IQ y los demás clientes nativos. Se autoriza preparar el plan; la implementación requiere aprobación independiente del plan.

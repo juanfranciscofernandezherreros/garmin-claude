@@ -1,0 +1,34 @@
+# Revisión de accesibilidad (spec 0094, T040, FR-016 y SC-010)
+
+Revisión hecha el 2026-12-09 con Edge 158.0.4370.61 y los fixtures inventados, en claro y oscuro. Se hace con `frontend/tests/visual/revision-accesibilidad.mjs`, que escribe los datos en bruto en `accesibilidad-datos.json`, y se complementa con axe (`frontend/tests/e2e/accesibilidad.spec.ts`) y con `frontend/tests/e2e/accesibilidad-manual.spec.ts`, que fija lo corregido.
+
+> **Límite.** No se ha probado con un lector de pantalla real (NVDA, JAWS o Narrador): no hay uno instalado ni con quién escucharlo en esta sesión. Lo que se revisó es **lo que el navegador entrega al lector** (encabezados, regiones, nombres, roles, orden de foco). El punto «lector de pantalla» queda **sin cerrar** y pasa al propietario con el guion del final.
+
+## Resultado por criterio
+
+| Criterio | Cómo se revisó | Resultado |
+|---|---|---|
+| Idioma, regiones y encabezados | Cada pestaña: `lang="es"`, un `main`, `nav` con nombre («Secciones» y «Navegación móvil»), un solo `h1` y niveles sin saltos | **Corregido y superado.** Encontrados saltos h1→h3 en Hoy (tarjetas de indicadores) y en Agenda (días); ahora son h2. Hoy: 0 saltos; las diez pestañas: 0 saltos |
+| Nombres accesibles | 686 controles interactivos (enlaces, botones, campos, resúmenes) de las diez pestañas y dos temas | Superado: 0 sin nombre; 14 campos, 0 sin etiqueta |
+| Teclado | Recorrido con Tab desde el principio de cada pestaña (de 16 a 40 paradas cada una) | Superado: orden lógico y sin trampas de foco en las pantallas revisadas. Enlace «Saltar al contenido» el primero |
+| Foco visible | Anillo de foco (`outline` o sombra) en cada parada, claro y oscuro | **Corregido y superado.** El campo de fecha de Notas (con día, mes y año) no mostraba anillo en todas las partes: se añadió `input:focus` con el mismo anillo |
+| Diálogo (fichas) | Se abre con Enter, el foco entra, Tab no sale, Escape cierra | **Corregido y superado.** Faltaba `aria-modal` y, al cerrar, el foco se perdía en `body`; ahora se devuelve a quien abrió la ficha o, si ya no está, a `main` |
+| Movimiento reducido | `prefers-reduced-motion: reduce`: animaciones activas | Superado: 0 y la regla global está en `theme.css` |
+| Gráficas | 32 gráficas con `role="img"` y `aria-label`; cada una con «Ver datos en tabla» | Superado: 0 sin tabla |
+| Contraste y estados | axe en claro y oscuro (`accesibilidad.spec.ts`) y `contraste.test.ts` | Superado: sin infracciones |
+| Reflujo | Anchura de 320 px en las diez pestañas | Superado: 0 px de scroll horizontal en todas |
+| Tamaño táctil (WCAG 2.2, 2.5.8: 24 px) | 375 px; controles de menos de 24 px | **Corregido y superado con una excepción.** Enlaces y botones de texto de Hoy y Forma pasan a 24 px como mínimo. Quedan las celdas del calendario de actividad (14 × 14 px): cada día con actividad también está en la lista de debajo con botones grandes (excepción «control equivalente») |
+| Tooltips | Las celdas llevan `title` y `aria-label` con el mismo texto | Superado |
+| **Lector de pantalla real** | — | **No ejecutado (pendiente).** Ver el guion |
+
+## Cambios de producto (solo `frontend/`)
+`KpiCard.tsx` y `AgendaPage.tsx` (h3 → h2), `Drawer.tsx` (`aria-modal` y devolución del foco), `AppLayout.tsx` (`main` enfocable por programa), `theme.css` (anillo en campos), `HoyPage.tsx` y `Marcas.tsx` (altura mínima de 24 px).
+
+## Guion para cerrar el lector de pantalla (propietario o auditor)
+Con Narrador (Win + Ctrl + Intro) o NVDA, en `http://127.0.0.1:5180` o con el HTML sin conexión:
+1. Hoy: ¿lee los seis indicadores con su valor y unidad, y «Semana actual» día a día?
+2. Menú: ¿anuncia «Secciones» y la página actual? En móvil, «Más» ¿anuncia expandido o contraído?
+3. Agenda: abrir una ficha con Enter; ¿anuncia el diálogo y su título? Al cerrar con Escape, ¿vuelve al botón?
+4. Una gráfica de Forma: ¿lee su descripción y encuentra «Ver datos en tabla»?
+5. Notas: ¿lee las etiquetas de los campos y el aviso de error si falla guardar?
+Anota el resultado aquí y, si todo está bien, marca T040 y cierra P6 en `spec.md`.

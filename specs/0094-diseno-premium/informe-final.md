@@ -1,5 +1,7 @@
 # Informe final de la spec 0094 — diseño premium del frontend
 
+> **Reabierta tras la auditoría de Codex (A-01 y A-02).** La implementación está en `main`. Se añadió la revisión de accesibilidad (`evidencias/accesibilidad.md`) y se corrigieron encabezados, foco, diálogo y tamaño táctil; el lector de pantalla real sigue pendiente (P6) y la spec vuelve a `en curso` hasta una nueva auditoría.
+
 Rama `feature/0094-diseno-premium`, **sin push ni PR** (esperan el «pásalo» del propietario y la auditoría de Codex).
 
 ## Referencia y capturas

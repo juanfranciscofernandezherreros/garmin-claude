@@ -1,0 +1,568 @@
+{
+ "navegador": "158.0.4370.61",
+ "fecha": "2026-12-09",
+ "pestanas": {
+  "hoy-light": {
+   "h1": 1,
+   "encabezados": "12222222322222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 27,
+   "sinNombre": [],
+   "graficas": 1,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 26,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "resumen-light": {
+   "h1": 1,
+   "encabezados": "12222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 17,
+   "sinNombre": [],
+   "graficas": 1,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 16,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "agenda-light": {
+   "h1": 1,
+   "encabezados": "1222222222222222222222222222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 34,
+   "sinNombre": [],
+   "graficas": 0,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 34,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "forma-light": {
+   "h1": 1,
+   "encabezados": "122222222222222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 53,
+   "sinNombre": [],
+   "graficas": 10,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 36,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "actividad-light": {
+   "h1": 1,
+   "encabezados": "1222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 40,
+   "sinNombre": [],
+   "graficas": 1,
+   "graficasSinTabla": 0,
+   "campos": 2,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 39,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "plan-light": {
+   "h1": 1,
+   "encabezados": "1222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 53,
+   "sinNombre": [],
+   "graficas": 0,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 31,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "articulos-light": {
+   "h1": 1,
+   "encabezados": "12",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 16,
+   "sinNombre": [],
+   "graficas": 0,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 16,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "nutricion-light": {
+   "h1": 1,
+   "encabezados": "1222222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 61,
+   "sinNombre": [],
+   "graficas": 1,
+   "graficasSinTabla": 0,
+   "campos": 3,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 40,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "notas-light": {
+   "h1": 1,
+   "encabezados": "1222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 22,
+   "sinNombre": [],
+   "graficas": 0,
+   "graficasSinTabla": 0,
+   "campos": 2,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 22,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "peso-light": {
+   "h1": 1,
+   "encabezados": "12222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 20,
+   "sinNombre": [],
+   "graficas": 2,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 17,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "hoy-dark": {
+   "h1": 1,
+   "encabezados": "12222222322222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 27,
+   "sinNombre": [],
+   "graficas": 1,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 26,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "resumen-dark": {
+   "h1": 1,
+   "encabezados": "12222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 17,
+   "sinNombre": [],
+   "graficas": 1,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 16,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "agenda-dark": {
+   "h1": 1,
+   "encabezados": "1222222222222222222222222222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 34,
+   "sinNombre": [],
+   "graficas": 0,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 34,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "forma-dark": {
+   "h1": 1,
+   "encabezados": "122222222222222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 53,
+   "sinNombre": [],
+   "graficas": 10,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 36,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "actividad-dark": {
+   "h1": 1,
+   "encabezados": "1222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 40,
+   "sinNombre": [],
+   "graficas": 1,
+   "graficasSinTabla": 0,
+   "campos": 2,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 39,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "plan-dark": {
+   "h1": 1,
+   "encabezados": "1222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 53,
+   "sinNombre": [],
+   "graficas": 0,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 31,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "articulos-dark": {
+   "h1": 1,
+   "encabezados": "12",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 16,
+   "sinNombre": [],
+   "graficas": 0,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 16,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "nutricion-dark": {
+   "h1": 1,
+   "encabezados": "1222222222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 61,
+   "sinNombre": [],
+   "graficas": 1,
+   "graficasSinTabla": 0,
+   "campos": 3,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 40,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "notas-dark": {
+   "h1": 1,
+   "encabezados": "1222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 22,
+   "sinNombre": [],
+   "graficas": 0,
+   "graficasSinTabla": 0,
+   "campos": 2,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 22,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  },
+  "peso-dark": {
+   "h1": 1,
+   "encabezados": "12222",
+   "saltosDeNivel": 0,
+   "regiones": {
+    "main": 1,
+    "nav": [
+     "Secciones",
+     "Navegación móvil"
+    ],
+    "aside": 1
+   },
+   "idioma": "es",
+   "interactivos": 20,
+   "sinNombre": [],
+   "graficas": 2,
+   "graficasSinTabla": 0,
+   "campos": 0,
+   "camposSinEtiqueta": 0,
+   "imagenesSinAlt": 0,
+   "tab": {
+    "paradas": 17,
+    "sinAnilloDeFoco": 0,
+    "sinAnillo": []
+   }
+  }
+ },
+ "dialogo": {
+  "focoDentroAlAbrir": true,
+  "ariaModal": "true",
+  "tieneNombre": true,
+  "tabNoSaleDelDialogo": true,
+  "escapeCierra": true,
+  "focoDevueltoAlBoton": true
+ },
+ "reflujo320": {
+  "hoy": 0,
+  "resumen": 0,
+  "agenda": 0,
+  "forma": 0,
+  "actividad": 0,
+  "plan": 0,
+  "articulos": 0,
+  "nutricion": 0,
+  "notas": 0,
+  "peso": 0
+ },
+ "tactil375": {
+  "hoy": [],
+  "resumen": [],
+  "agenda": [],
+  "forma": [],
+  "actividad": [
+   "BUTTON 30 ago 26: 60 min de activid 14x14",
+   "BUTTON 2 dic 26: 25 min de activida 14x14",
+   "BUTTON 4 dic 26: 35 min de activida 14x14",
+   "BUTTON 6 dic 26: 38 min de activida 14x14",
+   "BUTTON 7 dic 26: 55 min de activida 14x14"
+  ],
+  "plan": [],
+  "articulos": [],
+  "nutricion": [],
+  "notas": [],
+  "peso": []
+ },
+ "movimientoReducido": {
+  "animacionesActivas": 0,
+  "reglaGlobal": true
+ }
+}

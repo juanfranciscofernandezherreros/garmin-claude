@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-09 — Corrección de la auditoría de la spec 0094 (spec 0094)
+- **Qué:** revisión de accesibilidad con el navegador real (`evidencias/accesibilidad.md`, guion `revision-accesibilidad.mjs`) y correcciones: encabezados h2 en Hoy y Agenda, `aria-modal` y devolución del foco en las fichas, anillo de foco en campos de fecha y 24 px mínimos en enlaces y botones de texto. La spec vuelve a `en curso` y el handoff queda en `verificación` para Codex.
+- **Por qué:** la auditoría la bloqueó (A-01: revisión manual incompleta con T040 marcada hecha; A-02: handoff desactualizado).
+- **Ficheros:** `frontend/src/` (6 ficheros), `frontend/tests/e2e/accesibilidad-manual.spec.ts`, `frontend/tests/visual/revision-accesibilidad.mjs` y `specs/0094-diseno-premium/`. Sin backend, Cordova, Android ni Connect IQ.
+- **Verificación:** pruebas del frontend y e2e en OK; el lector de pantalla real NO se ha ejecutado (P6).
+- **Commit:** rama `fix/0094-auditoria-accesibilidad`, sin publicar.
+
 ## 2026-12-09 — El chequeo del navegador espera a que la pestaña quede activa (sin spec)
 - **Qué:** `comprobar_navegador.js` espera hasta 4 s a que el enlace pulsado tenga `aria-current="page"` antes de dar la pestaña por no visible.
 - **Por qué:** con datos reales, Forma, Actividad, Plan y Artículos tardaban más que la espera fija y el generador daba `navegador: ERROR` aunque la web funcionaba.

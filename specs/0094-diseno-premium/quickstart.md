@@ -59,7 +59,7 @@ Tras implementar, repetir el mismo comando y guardar el resultado como `rendimie
 ## Comprobaciones del repositorio
 
 ```powershell
-.\.venv\Scripts\python.exe comprobar.py ci
+.\.venv\Scripts\python.exe comprobar.py specs
 ```
 
-Esperado: CI local en verde. Cualquier comprobación omitida se informa como pendiente y con su motivo; este resultado no sustituye la comparación visual humana ni la aprobación del propietario.
+Esperado: formato de specs, reglas y documentación en verde. Ejecutar la matriz completa `comprobar.py ci` únicamente en un checkout limpio de CI con fixtures: en la copia local puede inspeccionar snapshots generados de clientes nativos, que están fuera del alcance y no deben leerse ni regenerarse. Cualquier comprobación no ejecutada se informa como pendiente y con su motivo; este resultado no sustituye la comparación visual humana ni la aprobación del propietario.

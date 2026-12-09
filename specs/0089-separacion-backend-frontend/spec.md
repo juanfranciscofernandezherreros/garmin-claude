@@ -246,3 +246,4 @@ La refactorización no cambia la planificación deportiva, el objetivo, los ritm
 - 2026-12-08 — el propietario pide la auditoría independiente: la spec vuelve a «en curso» hasta que se apruebe (T055).
 - 2026-12-08 — auditoría independiente de Codex sobre 743d6b1: «APROBADA CON OBSERVACIONES» (A-001 y A-002, `audit.md`). Repetidas las comprobaciones que no completó: `comprobar.py ci` 18/18 obligatorias en OK y regresión sin conexión en OK.
 - 2026-12-08 — cerrada (T055). Falta la verificación corta del commit de cierre.
+- 2026-12-09 — la spec 0095 sustituye parcialmente su decisión de distribuir una página sin conexión (snapshot incrustado, `montaje.py pagina`, `frontend/data/snapshot`) y de mantener `ui/*.js` para la app nativa; el resto, sin cambios.

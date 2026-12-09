@@ -1,6 +1,6 @@
 # 0032 — APK Android con Cordova dentro del proyecto, al día con cada cambio (SDD)
 
-- **Estado:** cerrada
+- **Estado:** sustituida (retirada por la spec 0095)
 - **Fecha:** 2026-11-25
 - **Tipo:** funcionalidad
 - **Afecta a:** carpeta nueva `apk/` (proyecto Cordova); `build_dashboard.py`, `Actualizar dashboard.bat`, `run_sync.bat`, `comprobar.py`, `.gitignore`, `CLAUDE.md`, skill `actualizar-dashboard`, reglas `interfaz.md` y `lanzadores.md`
@@ -72,3 +72,4 @@ Que el proyecto tenga su propia APK (Cordova, WebView, sin conexión) y que cual
 - 2026-11-25 — `comprobar.py reglas` salta `apk/node_modules`, `platforms`, `plugins` y `dist` (código de terceros que se regenera). `apk/compilar.ps1` añadido a `paths:` de `lanzadores.md`.
 - 2026-11-25 — implementada y verificada salvo CA6 con móvil: no había ningún teléfono conectado por USB. Queda abierta hasta instalarla en el móvil.
 - 2026-11-25 — CA6 verificado en el emulador del SDK (Android 16): `compilar.ps1` detecta el dispositivo y la instala; `adb install -r` encima de la ya instalada da «Success». Cerrada.
+- 2026-12-09 — retirada por la spec 0095: la aplicación que describe se eliminó del producto; esta spec se conserva como historia sin reescribir.

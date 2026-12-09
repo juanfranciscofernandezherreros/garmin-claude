@@ -1,6 +1,6 @@
 # 0059 — App del reloj en Connect IQ (SDD)
 
-- **Estado:** en curso
+- **Estado:** descartada (retirada por la spec 0095)
 - **Fecha:** 2026-11-29
 - **Tipo:** funcionalidad
 - **Afecta a:** carpeta nueva `connectiq/` (Monkey C), `build_dashboard.py` (exporta los datos del reloj), `.gitignore`, `comprobar.py` (comprobación `connectiq`), regla `lanzadores.md` y regla nueva `connectiq.md`, `CLAUDE.md`, README, ARQUITECTURA, CHANGELOG, `docs/criterios.md` y `docs/fuente/`
@@ -110,3 +110,4 @@ En el Forerunner 255 hay una app propia, «Plan», hecha en Monkey C (Connect IQ
 - 2026-11-29 — SDK 9.3.0 instalado: compila sin errores ni avisos para `fr255` y `fr255m` (126 KB); `minApiLevel` 3.2.0 válido. En el simulador del Forerunner 255 la vista rápida funciona (6,8 de 59,9 KB); en el del vivoactive 5, la pantalla Hoy (25 de 763 KB).
 - 2026-11-29 — el usuario instala `Plan.prg` en su Forerunner 255 y confirma que funciona. Queda sin comprobar CA6 (casos sin datos en el reloj; la exportación sí se probó con datos vacíos).
 - 2026-11-29 — el usuario pide «todos los datos de entrenamiento posibles» con el Resumen: se añaden Resumen, cumplimiento de la semana, carreras y Forma (salud incluida). Pide también que la sesión llegue como entrenamiento nativo de Garmin: Connect IQ no puede hacerlo y exige escribir en Garmin Connect, así que queda fuera (backlog B5).
+- 2026-12-09 — descartada por la spec 0095: la app del reloj se eliminó del producto; esta spec se conserva como historia sin reescribir.

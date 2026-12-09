@@ -1,6 +1,6 @@
 # 0033 — App Android nativa en Kotlin y Jetpack Compose, fase 1: Hoy, Agenda y Plan (SDD)
 
-- **Estado:** cerrada
+- **Estado:** sustituida (retirada por la spec 0095)
 - **Fecha:** 2026-11-25
 - **Tipo:** funcionalidad
 - **Afecta a:** carpeta nueva `android/` (proyecto Gradle en Kotlin); `ui/plan.js` y `ui/exportar_app.js` (nuevos), `build_dashboard.py`, `comprobar.py`, `Actualizar dashboard.bat`, `run_sync.bat`, `.gitignore`, `CLAUDE.md`, reglas `interfaz.md`, `lanzadores.md` y `python.md`, skill `actualizar-dashboard`
@@ -85,3 +85,4 @@ Una segunda app, «Entrenamientos», hecha en Kotlin con Jetpack Compose (Materi
 - 2026-11-25 — Navegación con estado (`rememberSaveable`) en vez de `NavHost`: tres pestañas y una ficha no necesitan la librería de navegación. Mismo comportamiento, una dependencia menos.
 - 2026-11-25 — `comprobar.py plan` lee `ui/plan.js` además de `build_dashboard.py`; `comprobar.py reglas` salta el `gradlew.bat` generado y los compilados de `android/`.
 - 2026-11-25 — Probada en el emulador (Pixel 7, Android 16). Dos correcciones vistas en las capturas: la franja de color de las tarjetas se dibuja con `drawBehind` (con `IntrinsicSize` dejaba un hueco grande), y «Esta semana» suma los km de los días como `hero()` del dashboard (antes usaba el objetivo semanal y no coincidía). Cerrada.
+- 2026-12-09 — retirada por la spec 0095: la aplicación que describe se eliminó del producto; esta spec se conserva como historia sin reescribir.

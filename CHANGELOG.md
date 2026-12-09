@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-09 — Retirada de las aplicaciones antiguas y de la distribución sin conexión (spec 0095)
+- **Qué:** se retiran las apps del móvil (web empaquetada y nativa), la app del reloj, el HTML autocontenido, los snapshots y el modo sin conexión de React. La web de React conectada a la API local es la única interfaz. La sincronización solo ejecuta `garmin_sync.py` y `garmin_details.py`. Constitución 5.0.0. Nueva guarda `comprobar.py retirado`. Swagger UI pasa a `backend/app/api/vendor/swagger-ui/`.
+- **Por qué:** una sola interfaz mantenida; las apps no se actualizaban solas y duplicaban la lógica.
+- **Ficheros:** `apk/`, `android/`, `connectiq/`, `ui/exportar_app.js`, `comprobar_navegador.js`, `backend/app/cli/generar_dashboard.py`, `backend/app/cli/dashboard_al_dia.py`, `backend/app/services/proyeccion_vistas.py`, `frontend/`, `comprobar.py`, lanzadores `.bat`, reglas, plantillas, documentación y specs 0032–0035, 0059, 0089 y 0093 (marcadas, sin reescribir su historia).
+- **Verificación:** backend 209 pruebas, Vitest 91, Playwright 43, `comprobar.py contrato` sin cambios en `docs/openapi-v1.json`; la verificación final queda en `specs/0095-eliminar-aplicaciones-antiguas/informe-final.md`.
+- **Commit:** rama `refactor/0095-eliminar-aplicaciones-antiguas`, sin publicar.
+
 ## 2026-12-09 — Corrección de la auditoría de la spec 0094 (spec 0094)
 - **Qué:** revisión de accesibilidad con el navegador real (`evidencias/accesibilidad.md`, guion `revision-accesibilidad.mjs`) y correcciones: encabezados h2 en Hoy y Agenda, `aria-modal` y devolución del foco en las fichas, anillo de foco en campos de fecha y 24 px mínimos en enlaces y botones de texto. La spec vuelve a `en curso` y el handoff queda en `verificación` para Codex.
 - **Por qué:** la auditoría la bloqueó (A-01: revisión manual incompleta con T040 marcada hecha; A-02: handoff desactualizado).

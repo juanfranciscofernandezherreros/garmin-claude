@@ -23,6 +23,18 @@ describe('empaquetado sin conexión', () => {
     expect(salida).toContain('<style>body{color:red}</style>');
   });
 
+  it('la fuente va dentro como data: y la CSP solo admite fuentes data:', () => {
+    const conFuente = empaquetar({
+      html,
+      js: 'x',
+      css: "@font-face{font-family:Inter;src:url(data:font/woff2;base64,AAAA) format('woff2')}",
+    });
+    expect(conFuente).toContain('url(data:font/woff2;base64,AAAA)');
+    expect(conFuente).toContain("font-src data:");
+    expect(conFuente).not.toMatch(/url\((?!data:)[^)]*\.woff2/);
+    expect(conFuente).not.toMatch(/fonts\.(googleapis|gstatic)/);
+  });
+
   it('el script va clásico y detrás del elemento raíz', () => {
     expect(salida).not.toContain('type="module"');
     expect(salida.indexOf('const a=')).toBeGreaterThan(salida.indexOf('id="raiz"'));

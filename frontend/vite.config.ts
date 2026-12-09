@@ -21,6 +21,8 @@ export default defineConfig(({ mode }) => ({
           emptyOutDir: true,
           sourcemap: false,
           cssCodeSplit: false,
+          // La fuente local (Inter, ~350 KB) va dentro del CSS como data:, sin ficheros aparte (spec 0094)
+          assetsInlineLimit: 1_000_000,
           modulePreload: false,
           chunkSizeWarningLimit: 2000,
           // Un solo script: la ayuda de Vite para cargar trozos no tiene nada que cargar, y su import.meta sobra

@@ -99,7 +99,7 @@ Clasificación inicial por grupos (cada ruta exacta de la búsqueda está en el 
 
 El inventario incluye las coincidencias de `garminconnect` solo para revisar falsos positivos; la dependencia e integración se mantienen. `Abrir dashboard.bat`, `.gitattributes` y `.env.example` también se inspeccionarán por la tarea aunque no estén incluidos por la búsqueda léxica, porque el requisito los enumera explícitamente.
 
-La planificación debe anexar/exportar una lista archivo-por-archivo de la unión hallada y categorizar cada referencia como eliminar, actualizar, conservar (histórica), conservar (Garmin Connect/Swagger/API/test) o reemplazar. No se deben borrar referencias históricas ni usar un grep de palabras como orden ciega de eliminación.
+La lista archivo por archivo está en `inventario-candidatos.txt`; las disposiciones, trazabilidad y pruebas previstas están propuestas en `matriz-trazabilidad.md`. T001 confirma cada consumidor, añade cualquier ruta no detectada y actualiza la matriz con evidencia antes de ejecutar borrados. No se deben borrar referencias históricas ni usar un grep de palabras como orden ciega de eliminación.
 
 ## 6. Especificaciones y decisiones anteriores
 

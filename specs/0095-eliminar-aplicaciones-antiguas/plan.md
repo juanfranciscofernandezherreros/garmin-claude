@@ -60,7 +60,7 @@ specs/0095-eliminar-aplicaciones-antiguas/
 ├── spec.md, plan.md, tasks.md, research.md
 ├── inventario-candidatos.txt
 ├── quickstart.md
-└── matriz-trazabilidad.md       # completar durante implementación/auditoría
+└── matriz-trazabilidad.md       # propuesta Codex; validar cada consumidor en T001
 
 backend/app/                     # API/dominio/sync conectados; retirar exportadores
 backend/tests/                   # mantener pruebas de cálculos/API; retirar distribución-only
@@ -73,11 +73,11 @@ Sin `data-model.md` ni `contracts/`: no cambian entidades PostgreSQL ni contrato
 
 ## Fases de implementación propuestas
 
-0. **Preparación**: actualizar spec aprobada, trazar inventario, registrar rutas/baseline de contratos y congelar comprobaciones de referencia sin leer datos locales.
+0. **Preparación y gobierno constitucional**: trazar inventario, registrar rutas/baseline de contratos y actualizar primero la constitución a v5.0.0 según T003; no retirar productos ni consumidores antes de esa actualización.
 1. **Capa conectada**: separar la proyección usada por `/vistas` de la semántica y exportación offline; fijar pruebas sintéticas para dashboard/vistas/ETag antes de borrar exportadores.
 2. **React conectado**: eliminar selección de fuentes/snapshot offline, indicadores, modo Vite/packaging y pruebas exclusivamente file-based; mantener estados de error/vacío/carga, caché y navegación.
 3. **Clientes y generadores**: eliminar APK/Android/Connect IQ, exportadores de archivos, artefactos HTML y funciones CLI exclusivas; convertir `run_sync.bat` y la actualización diaria en sincronización sin generación. Conservar launchers de backend/frontend conectados y dividir build/start/test.
-4. **Consumidores y gobierno**: aplicar matriz `ui/`, reubicar Swagger, actualizar checks, workflows, skills, rules, templates, docs operativas, specs/historial y constitución v5.0.0; añadir guardas de arquitectura estrechas.
+4. **Consumidores y gobierno**: aplicar matriz `ui/`, reubicar Swagger, actualizar checks, workflows, skills, rules, templates, docs operativas y referencias SDD; añadir guardas de arquitectura estrechas.
 5. **Validación y entrega**: ejecutar CI, pruebas sintéticas, smoke local aislado, accesibilidad, navegación diez secciones, búsqueda final, regenerar documentación de ingeniería inversa y emitir informe. No sincronizar con Garmin ni usar la BD real.
 
 ## Pruebas y verificaciones obligatorias

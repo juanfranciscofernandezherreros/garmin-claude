@@ -1,0 +1,15 @@
+# Handoff de la spec 0094
+
+- **Spec**: 0094-diseno-premium
+- **Rama**: feature/0094-diseno-premium
+- **Copia oficial**: C:\Develop\garmin-claude
+- **Agente emisor**: Codex
+- **Agente receptor**: Claude Code
+- **Estado**: implementación
+- **Fase completada**: spec y aclaraciones aprobadas; plan aprobado; tareas T001–T046 preparadas con T001 verificada; análisis de coherencia completado.
+- **Siguiente tarea autorizada**: T002, primera tarea pendiente de `tasks.md`; registrar el benchmark base de `main` con fixtures sintéticos antes de cambiar `frontend/`.
+- **Commit base**: 07dd800
+- **Aprobaciones**: el propietario aprobó `spec.md`, el plan (`plan.md`) y las excepciones limitadas a los principios VI y VII para cambiar solo `frontend/`; implementación autorizada tras esta transferencia. Después de T015, detener el rediseño global hasta aprobación visual expresa de Hoy.
+- **Comprobaciones**: rama correcta; hooks `.githooks` presentes y `core.hooksPath` activo; `git status` limpio; formato de 46 tareas válido; `git diff --check` OK; `comprobar.py specs` y `comprobar.py reglas` OK. El chequeo agregado informó `docs` con error: `docs/ingenieria-inversa.html` no alineado; su regeneración queda pendiente por el alcance aprobado. No se ejecutaron pruebas frontend ni generación de dashboard.
+- **Bloqueos**: ninguno para iniciar T002. No ejecutar el generador que lee PostgreSQL local ni modificar, regenerar, compilar o probar paquetes Cordova, Android y Connect IQ. La salida offline React se valida con fixtures; el generador y las comprobaciones nativas quedan pendientes.
+- **Fecha**: 2026-12-09

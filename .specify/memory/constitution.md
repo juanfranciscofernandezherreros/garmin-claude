@@ -56,12 +56,12 @@ Cada dato vive en un sitio (carreras, objetivo, fases, bloques, semana tipo, art
 ### VI. Una interfaz, todas las salidas
 
 - El dashboard es un único HTML sin recursos externos (librerías, fuentes, scripts), con tema claro y oscuro y usable a 375 px sin scroll horizontal.
-- Web y APK de Cordova son el mismo HTML. La app nativa replica cada tarjeta en el mismo cambio (`android/paridad.json`); la única diferencia querida es el menú. Los cálculos de producto son del backend; `ui/*.js`, sin DOM, queda para la app nativa y las comprobaciones.
+- Web y APK de Cordova son el mismo HTML. En cambios funcionales, la app nativa replica cada tarjeta en el mismo cambio (`android/paridad.json`); la única diferencia querida es el menú. En un rediseño puramente visual limitado al frontend React, las vistas Android y Connect IQ pueden conservar su presentación actual si mantienen las mismas funciones, tarjetas y datos. Los cálculos de producto son del backend; `ui/*.js`, sin DOM, queda para la app nativa y las comprobaciones.
 - El reloj no calcula nada del plan, no usa red ni permisos y se compila solo cuando se pide.
 
 ### VII. Verificado y documentado
 
-- Nada se da por hecho sin verificarlo: las comprobaciones de `comprobar.py` que toquen en OK, la regeneración (`backend/app/cli/generar_dashboard.py`, sin sincronizar) en OK y revisión en el navegador, en escritorio y a 375 px, con la consola sin errores.
+- Nada se da por hecho sin verificarlo: las comprobaciones de `comprobar.py` que toquen en OK, la regeneración (`backend/app/cli/generar_dashboard.py`, sin sincronizar) en OK y revisión en el navegador, en escritorio y a 375 px, con la consola sin errores. En la spec 0094, cuyo alcance aprobado limita los cambios a `frontend/`, no se ejecuta esa regeneración porque lee PostgreSQL local y escribe artefactos fuera del alcance; se validan la aplicación React y su salida offline con fixtures sintéticos y se registra la regeneración como pendiente, sin declararla superada.
 - Cada cambio se documenta en la misma sesión: `ARQUITECTURA.md` (cada fichero, función, pestaña o tarea nueva; y `docs/fuente/` + `python docs/generar.py` si afecta a la arquitectura; `docs/ingenieria-inversa.html` NUNCA a mano), `CHANGELOG.md`, `docs/criterios.md` y el README si cambia el uso.
 
 ### VIII. Control de versiones con Git
@@ -119,4 +119,4 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 3.0.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-08
+**Versión**: 4.0.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-09

@@ -72,6 +72,13 @@
     outline: 2px solid var(--ac);
     outline-offset: 2px;
   }
+  /* Los campos de fecha pasan el foco entre sus partes (día, mes, año) y en ellas :focus-visible no siempre se cumple */
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+  }
   input,
   select,
   textarea {

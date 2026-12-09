@@ -94,7 +94,11 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
           <ul>
             {(v.hechas[hoy] ?? []).map((h) => (
               <li key={h.id}>
-                <button type="button" className="text-acento text-left underline" onClick={() => abrirActividad(h.id)}>
+                <button
+                  type="button"
+                  className="text-acento min-h-6 text-left underline"
+                  onClick={() => abrirActividad(h.id)}
+                >
                   {h.texto}
                 </button>
               </li>
@@ -182,7 +186,7 @@ function Comida({ comida }: { comida: Esquemas['ComidaDia'] }) {
       {comida.sinDeficit && <p className="mt-2">{comida.sinDeficit}</p>}
       <Steps color={comida.col} pasos={comida.menu} />
       <p className="text-suave text-xs">{comida.aviso}</p>
-      <Link to="/nutricion" className="text-acento underline">
+      <Link to="/nutricion" className="text-acento inline-block min-h-6 underline">
         Ver Nutrición
       </Link>
     </Card>
@@ -216,7 +220,11 @@ function Hoy({ v }: { v: Vistas }) {
         {comida && <Comida comida={comida} />}
         {ultima && (
           <Card title="Última actividad" className="md:col-span-6">
-            <button type="button" className="text-acento text-left underline" onClick={() => abrirActividad(ultima.id)}>
+            <button
+              type="button"
+              className="text-acento min-h-6 text-left underline"
+              onClick={() => abrirActividad(ultima.id)}
+            >
               {ultima.nombre || (ultima.tipo && v.actividad.tipos[ultima.tipo]?.nombre) || 'Actividad'}
             </button>{' '}
             <span className="text-suave">· {fD(ultima.inicio)}</span>

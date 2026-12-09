@@ -39,7 +39,7 @@ function Dia({ d, hoy }: { d: Esquemas['DiaAgenda']; hoy: string }) {
     <Card className="mt-2 border-l-4" style={{ borderLeftColor: d.c }}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="inline font-semibold">{d.dl}</h3>
+          <h2 className="inline font-semibold">{d.dl}</h2>
           {d.fecha === hoy && <span className="bg-acento text-sobre-acento ml-2 rounded-full px-2 text-xs">Hoy</span>}
           {plan ? (
             <button

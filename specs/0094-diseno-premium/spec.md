@@ -79,16 +79,16 @@ La persona puede elegir tema claro u oscuro, respetar la preferencia del sistema
 
 ### Historia 5 - Mantener datos, privacidad y salidas conectadas y offline (Prioridad: P1)
 
-La persona conserva el dashboard conectado, el HTML autocontenido, la apertura mediante `file://`, Cordova, Android, Connect IQ y los snapshots. La interfaz conectada obtiene los datos por la API existente; las salidas offline muestran únicamente el snapshot generado oficialmente.
+La persona conserva el dashboard React conectado y puede abrir su HTML autocontenido mediante `file://`, usando únicamente los datos incluidos en el snapshot o fixture. Los paquetes existentes de Cordova, Android y Connect IQ quedan intactos; esta spec no los actualiza ni los valida.
 
 **Por qué esta prioridad**: la renovación estética no puede romper la única fuente de datos ni las salidas existentes.
 
-**Prueba independiente**: fixtures sintéticos; pruebas de contrato y privacidad; apertura offline sin red ni backend; comprobaciones existentes de Cordova, Android y Connect IQ.
+**Prueba independiente**: fixtures sintéticos; pruebas de contrato y privacidad aplicables a frontend; apertura del HTML React mediante `file://` sin red ni backend. Los paquetes y comprobaciones de Cordova, Android y Connect IQ quedan fuera del alcance y se informan como pendientes.
 
 **Escenarios de aceptación**:
 
 1. **Dado** un dashboard conectado, **cuando** muestra un dato persistido, **entonces** procede de FastAPI y respeta caché, ETag, errores y mutaciones existentes.
-2. **Dado** un HTML autocontenido o una salida Cordova sin conexión, **cuando** se consulta la aplicación, **entonces** todos los recursos necesarios están incluidos localmente y no se solicita ningún recurso externo.
+2. **Dado** el HTML autocontenido de React, **cuando** se abre mediante `file://`, **entonces** todos los recursos necesarios están incluidos localmente y no se solicita ningún recurso externo.
 3. **Dado** que no existe un dato en el contrato o snapshot, **cuando** se presenta una tarjeta o gráfico, **entonces** se muestra un estado ausente explícito, sin cálculo deportivo nuevo en el navegador.
 
 ### Casos límite
@@ -103,9 +103,10 @@ La persona conserva el dashboard conectado, el HTML autocontenido, la apertura m
 
 ## Clarificaciones
 
-### Session 2026-12-09
+### Sesión 2026-12-09
 
 - Q: ¿Se actualizarán visualmente en esta spec las pantallas Android nativas que duplican tarjetas, para cumplir la paridad exigida por la constitución? → A: No. Los cambios de producto quedan limitados al frontend; Android, Connect IQ y los demás clientes nativos no se modificarán. Para permitir este alcance, la spec propone una excepción limitada al principio VI de la constitución: los rediseños puramente visuales del frontend podrán dejar intactos los clientes nativos si conservan sus funciones y datos actuales.
+- Q: ¿Apruebas que la spec 0094 omita regenerar el dashboard cuando el generador lee PostgreSQL local y escribe fuera de `frontend/`? → A: Sí. La frontend y su salida offline se validan con fixtures sintéticos; la regeneración y las verificaciones que lean datos locales o escriban fuera de `frontend/` se registran como pendientes, sin ejecutarlas.
 
 ## Requisitos *(obligatorio)*
 
@@ -124,16 +125,16 @@ La persona conserva el dashboard conectado, el HTML autocontenido, la apertura m
 - **FR-011**: Las vistas DEBEN adaptarse a escritorio, tablet y móvil sin scroll horizontal involuntario, manteniendo legibles gráficas, calendarios, formularios, tablas, diálogos y objetivos táctiles.
 - **FR-012**: Las gráficas deportivas DEBEN conservar sus datos y significado y presentar ejes, unidades, leyendas, tooltips, fechas, estados ausentes y alternativas accesibles coherentes en ambos temas. No se añadirán cálculos deportivos en la interfaz.
 - **FR-013**: El rediseño DEBE conservar la API FastAPI existente como única fuente de datos conectados, incluidos TanStack Query, ETag/304, caché, invalidación, mutaciones, validaciones y manejo de errores. No se añadirá otra API, backend, frontend ni servicio de datos.
-- **FR-014**: El dashboard HTML autocontenido y Cordova DEBEN usar el mismo frontend React y funcionar sin Internet, CDN, fuentes, iconos o servicios remotos. La generación de snapshots y el funcionamiento actual de Android y Connect IQ DEBEN seguir disponibles.
+- **FR-014**: El frontend React DEBE producir un dashboard HTML autocontenido que funcione sin Internet, CDN, fuentes, iconos o servicios remotos. No se modificarán ni regenerarán los paquetes de Cordova, Android y Connect IQ ni sus snapshots en esta spec; sus capacidades actuales quedan intactas y fuera de las verificaciones de aceptación.
 - **FR-015**: Las operaciones offline DEBEN respetar las capacidades actuales del snapshot; no se habilitarán escrituras ni comparaciones que requieran conexión y no se expondrán datos distintos de los incluidos oficialmente.
 - **FR-016**: La experiencia DEBE cumplir como objetivo WCAG 2.2 AA: contraste, teclado, foco, nombres accesibles, diálogos, formularios, tablas, tooltips, gráficas, movimiento reducido, lector de pantalla y tamaño táctil. Axe-core complementará, pero no sustituirá, la revisión manual.
 - **FR-017**: Las capturas automatizadas DEBEN usar exclusivamente fixtures deterministas, estabilizar fuentes y gráficas, controlar animaciones y distinguir las referencias conceptuales de las capturas reales.
 - **FR-018**: La validación visual DEBE cubrir las diez secciones, vistas secundarias y estados relevantes en 1920 × 1080, 1440 × 900, 1280 × 800, 1024 × 768, 768 × 1024, 390 × 844, 375 × 812 y 360 × 800, en tema claro y oscuro.
 - **FR-019**: Antes y después del rediseño se DEBEN registrar mediciones comparables de carga, cambio de sección, gráficas, filtrado, tamaño de recursos y memoria, con fixtures sintéticos, equipo, navegador y condiciones documentados. No se aceptará una regresión frente al estado de `main` sin aprobación expresa y justificación.
-- **FR-020**: La validación DEBE incluir consola y red del navegador, regresión visual automatizada, Playwright, axe-core, Vitest, TypeScript strict, ESLint, Prettier, compilación, offline, OpenAPI, comprobaciones Python y CI aplicables; los resultados no ejecutados quedarán pendientes.
+- **FR-020**: La validación DEBE incluir consola y red del navegador, regresión visual automatizada, Playwright, axe-core, Vitest, TypeScript strict, ESLint, Prettier, compilación, offline, OpenAPI, comprobaciones Python y CI aplicables; los resultados no ejecutados quedarán pendientes. En esta spec no se ejecutará `backend/app/cli/generar_dashboard.py` ni una verificación que lea datos personales locales o escriba fuera de `frontend/`; se validarán React y la salida offline con fixtures sintéticos y se informará la regeneración como pendiente.
 - **FR-021**: El cambio NO DEBE introducir dependencias visuales redundantes, alterar algoritmos deportivos, modificar el plan, escribir en Garmin ni debilitar pruebas o privacidad.
 - **FR-022**: La arquitectura existente y sus límites DEBEN mantenerse: un frontend React, FastAPI local como único backend, PostgreSQL local como única base, acceso conectado por `/api/v1/`, salida offline por snapshots y los consumidores Cordova, Android y Connect IQ vigentes.
-- **FR-023**: Los cambios de código de producto de esta spec DEBEN limitarse a `frontend/`. No se modificarán Android, Connect IQ, proyectos nativos, backend ni lógica deportiva. Se conservará su estado funcional actual mediante comprobaciones de compatibilidad. La implementación de este límite requiere aprobar y registrar una excepción limitada al principio VI de la constitución. El texto propuesto es: «Los cambios puramente visuales limitados al frontend React pueden dejar intacta la presentación de los clientes nativos cuando mantienen sus funciones, tarjetas y datos actuales».
+- **FR-023**: Los cambios de código de producto de esta spec DEBEN limitarse a `frontend/`. No se modificarán Android, Connect IQ, proyectos nativos, backend ni lógica deportiva. Se conservará su estado funcional actual; las comprobaciones que requieran leer datos locales o escribir fuera de `frontend/` se informarán como pendientes. El propietario aprueba excepciones limitadas a los principios VI y VII de la constitución: «Los cambios puramente visuales limitados al frontend React pueden dejar intacta la presentación de los clientes nativos cuando mantienen sus funciones, tarjetas y datos actuales» y «En la spec 0094, si el alcance aprobado limita los cambios a `frontend/` y la regeneración lee PostgreSQL local o escribe artefactos fuera de ese límite, no se ejecuta; se valida React y su salida offline con fixtures sintéticos y se registra la regeneración como pendiente».
 - **FR-024**: Las propuestas de Hoy en tema claro y en móvil DEBEN presentarse como propuestas nuevas, claramente diferenciadas de la referencia aprobada, y requerir aprobación humana antes de usarse como referencias canónicas.
 - **FR-025**: Al completar la implementación aprobada, la documentación afectada y el informe final DEBEN enumerar capturas, diferencias aprobadas, componentes, ficheros, dependencias, pruebas, rendimiento, accesibilidad, estado offline, CI, riesgos, pendientes y estado Git.
 
@@ -154,18 +155,18 @@ La persona conserva el dashboard conectado, el HTML autocontenido, la apertura m
 - **SC-003**: Las diez secciones y todas las vistas secundarias inventariadas siguen disponibles y sus flujos principales funcionan con fixtures sintéticos sin errores inesperados de consola.
 - **SC-004**: En las ocho resoluciones requeridas, ambos temas conservan contenido y controles legibles y no presentan scroll horizontal involuntario.
 - **SC-005**: Claro y oscuro aplican la preferencia seleccionada en navegación y reapertura; sus gráficas, iconos, estados y foco mantienen contraste y significado coherentes.
-- **SC-006**: Las pruebas offline abren el HTML mediante `file://` sin backend, Internet ni peticiones externas; Cordova usa los recursos locales y los snapshots oficiales.
+- **SC-006**: Las pruebas offline abren el HTML React mediante `file://` sin backend, Internet ni peticiones externas, con fixtures sintéticos y sin tocar los paquetes ni los snapshots nativos.
 - **SC-007**: No aparecen métricas, tendencias, recomendaciones, predicciones, datos históricos ni acciones que no procedan de FastAPI, del snapshot o de capacidades actuales.
-- **SC-008**: Las verificaciones automatizadas de Playwright, regresión visual, Vitest, TypeScript strict, ESLint, Prettier, axe-core, API, offline, Python y CI aplicables quedan en OK o documentadas como pendientes con su motivo.
+- **SC-008**: Las verificaciones automatizadas de Playwright, regresión visual, Vitest, TypeScript strict, ESLint, Prettier, axe-core, API, offline, Python y CI aplicables quedan en OK o documentadas como pendientes con su motivo. La regeneración con PostgreSQL local y cualquier verificación que lea datos personales o escriba fuera de `frontend/` quedan pendientes por la excepción aprobada.
 - **SC-009**: Se publica una comparación reproducible de rendimiento antes/después, usando el mismo harness, equipo, navegador, fixtures, viewport y condiciones; no se acepta una regresión medible respecto a `main` sin aprobación del propietario.
 - **SC-010**: Las comprobaciones de accesibilidad automatizadas no reportan incumplimientos críticos y la revisión manual de teclado, foco, lector de pantalla, movimiento reducido y gráficas queda documentada.
-- **SC-011**: Las salidas Cordova, Android, Connect IQ y el dashboard conectado continúan funcionando según sus contratos y comprobaciones vigentes, sin servicios externos nuevos ni pérdida de capacidades.
+- **SC-011**: La aplicación React conectada y el HTML offline se validan con fixtures sintéticos y sin peticiones externas. No se modifican ni regeneran los paquetes ni las fuentes de Cordova, Android o Connect IQ; sus verificaciones quedan explícitamente pendientes para respetar el alcance aprobado.
 - **SC-012**: CI termina en verde, la arquitectura sigue teniendo un único frontend React, un backend FastAPI local y PostgreSQL local, y el propietario da su aprobación final antes del cierre.
 
 ## Supuestos
 
 - El adjunto del usuario, confirmado en el mensaje del 2026-12-09, es la referencia visual original aprobada. Su tamaño es 1672 × 941 píxeles.
-- El propietario ha limitado expresamente los cambios de producto al frontend. Esta spec propone ajustar el principio VI de la constitución para que los rediseños puramente visuales del frontend no obliguen a cambiar las aplicaciones nativas; la excepción queda pendiente de aprobación de esta spec.
+- El propietario ha limitado expresamente los cambios de producto a `frontend/`. Las excepciones aprobadas a los principios VI y VII permiten conservar los paquetes de Cordova/Android/Connect IQ sin regenerarlos y omitir el generador que lee PostgreSQL local; estas políticas están en la constitución 4.0.1 y en `.claude/rules/interfaz.md`.
 - Los datos visibles en la referencia se consideran ejemplos visuales, como indica el propietario; los datos reales no se copiarán a fixtures, specs ni capturas versionadas.
 - La spec 0093 está cerrada e integrada. Sus contratos y decisiones de arquitectura son el punto de partida; la regresión de rendimiento que aceptó el propietario es la línea base actual, no una autorización para empeorarla.
 - La primera aprobación visual se limita a Hoy en escritorio oscuro. Tema claro, móvil y extensión a las demás pantallas requieren las aprobaciones indicadas.
@@ -194,3 +195,5 @@ La persona conserva el dashboard conectado, el HTML autocontenido, la apertura m
 - 2026-12-09 — aclaración: el propietario limita los cambios de producto al frontend y excluye Android, Connect IQ y los demás clientes nativos. Para respetar el principio VI, el borrador propone una excepción constitucional limitada a cambios puramente visuales del frontend; no se modifica la constitución hasta que se apruebe esta spec.
 - 2026-12-09 — el propietario aprueba `spec.md`, incluida la excepción limitada al principio VI para mantener intactos Android, Connect IQ y los demás clientes nativos. Se autoriza preparar el plan; la implementación requiere aprobación independiente del plan.
 - 2026-12-09 — el propietario aprueba `plan.md`; se autoriza generar tareas y realizar el análisis de coherencia. La implementación permanece a cargo de Claude Code después de completar esas fases y preparar el handoff.
+- 2026-12-09 — el propietario aprueba la excepción limitada al principio VII para la spec 0094: no ejecutar el generador que lee PostgreSQL local o escribe fuera de `frontend/`; validar React y su salida offline con fixtures sintéticos y registrar como pendiente la generación omitida.
+- 2026-12-09 — el propietario confirma que el límite incluye Cordova y todas las salidas empaquetadas: se valida únicamente el HTML offline producido por React; no se actualizan ni prueban paquetes nativos. La constitución queda en 4.0.1 para precisar este alcance.

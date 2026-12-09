@@ -8,7 +8,7 @@
 
 ## Resumen
 
-Rediseñar visualmente el frontend React existente para reproducir primero la vista Hoy de la referencia aprobada y, tras la aprobación visual humana de Hoy, extender el lenguaje a las otras nueve secciones. Se mantienen los contratos de FastAPI, los datos y cálculos del backend, las capacidades offline y la arquitectura de la spec 0093. Los cambios de código de producto quedan limitados a `frontend/`; no se modifican Android, Connect IQ ni otros clientes nativos. Para hacerlo compatible con la constitución, la spec aprobada incluye una excepción limitada al principio VI que se deberá registrar antes de iniciar la implementación.
+Rediseñar visualmente el frontend React existente para reproducir primero la vista Hoy de la referencia aprobada y, tras la aprobación visual humana de Hoy, extender el lenguaje a las otras nueve secciones. Se mantienen los contratos de FastAPI, los datos y cálculos del backend, las capacidades offline de React y la arquitectura de la spec 0093. Los cambios de código de producto quedan limitados a `frontend/`; no se modifican ni regeneran paquetes de Cordova, Android, Connect IQ u otros clientes nativos. Las excepciones aprobadas a los principios VI y VII están registradas en la constitución 4.0.1 antes de iniciar el trabajo de interfaz.
 
 ## Contexto técnico (Technical Context)
 
@@ -20,9 +20,9 @@ Rediseñar visualmente el frontend React existente para reproducir primero la vi
 
 **Datos disponibles**: `Vistas.forma.vo2`, `Vistas.forma.estado.filas` y `Vistas.salud.recuperacion` ya exponen VO₂, carga aguda/crónica, sueño, VFC, Body Battery y recuperación. Hoy puede presentar los campos existentes; solo los valores ausentes se mostrarán como no disponibles. No se modificarán esquemas ni se derivarán métricas en React.
 
-**Pruebas**: pruebas actuales de `frontend/tests/`; Playwright, axe-core y capturas visuales con fixtures; benchmark `frontend/tests/performance/benchmark.cjs`; comprobaciones existentes de API, topología, offline, Python, documentación y CI. Las verificaciones nativas se ejecutarán solo para detectar regresiones; no se editarán sus fuentes ni datos.
+**Pruebas**: pruebas actuales de `frontend/tests/`; Playwright, axe-core y capturas visuales con fixtures; benchmark `frontend/tests/performance/benchmark.cjs`; comprobaciones aplicables de API, topología, offline, Python, documentación y CI. No se ejecutarán verificaciones nativas ni el generador que lee PostgreSQL local y escribe fuera de `frontend/`; se registrarán como pendientes según la excepción aprobada al principio VII.
 
-**Plataforma**: Windows 11 y CI. Vite para el frontend conectado; HTML autocontenido por el empaquetador offline existente; Cordova consume la salida React offline. Resoluciones visuales: 1672 × 941, 1920 × 1080, 1440 × 900, 1280 × 800, 1024 × 768, 768 × 1024, 390 × 844, 375 × 812 y 360 × 800.
+**Plataforma**: Windows 11 y CI. Vite para el frontend conectado y HTML autocontenido por el empaquetador offline de React. Los paquetes instalables de Cordova, Android y Connect IQ no se reconstruyen ni verifican en esta spec. Resoluciones visuales: 1672 × 941, 1920 × 1080, 1440 × 900, 1280 × 800, 1024 × 768, 768 × 1024, 390 × 844, 375 × 812 y 360 × 800.
 
 **Tipo de proyecto**: aplicación web React con salidas autocontenidas y conectadas, un backend FastAPI local y aplicaciones nativas existentes que quedan fuera de los cambios de producto de esta spec.
 
@@ -34,7 +34,7 @@ Rediseñar visualmente el frontend React existente para reproducir primero la vi
 
 ## Comprobación de la constitución (Constitution Check)
 
-*Puerta revisada antes de la investigación y después del diseño. La spec y la excepción limitada del principio VI están aprobadas; la modificación documental todavía no se ha aplicado.*
+*Puerta revisada antes de la investigación y después del diseño. El propietario aprobó las excepciones limitadas a VI y VII; la constitución 4.0.1 y la regla de interfaz ya las registran.*
 
 | Principio | Antes de investigar | Después del diseño |
 |---|---|---|
@@ -43,12 +43,12 @@ Rediseñar visualmente el frontend React existente para reproducir primero la vi
 | III. Decide el usuario | Cumple: spec aprobada; plan aún sin aprobación. | Cumple el flujo: tareas e implementación quedan bloqueadas hasta aprobar el plan. |
 | IV. En español | Cumple: UI, documentación, evidencias y commits en español. | Cumple; nombres técnicos conservan sus convenciones. |
 | V. Un solo sitio para cada dato | Cumple: FastAPI y snapshots conservan la autoridad; React solo presenta. | Cumple: no se cambian datos, contratos ni cálculos. |
-| VI. Una interfaz, todas las salidas | Excepción limitada expresamente aprobada en spec 0094. La web y Cordova siguen compartiendo el frontend; Android y Connect IQ no se modifican. | Cumple de forma condicionada: antes de implementar se versionarán la actualización de la constitución y de la regla de interfaz para eximir cambios puramente visuales confinados a React, conservando funciones, tarjetas y datos nativos. La política no se considera actualizada hasta ese cambio. |
-| VII. Verificado y documentado | Cumple: el plan define capturas reales, comprobaciones y registro de pendientes. | Cumple: Claude Code verifica y documenta cada resultado; nada no ejecutado se marca como superado. |
+| VI. Una interfaz, todas las salidas | Excepción limitada expresamente aprobada en spec 0094. Solo se modifica el frontend React; las salidas empaquetadas de Cordova, Android y Connect IQ quedan intactas. | Cumple bajo la excepción registrada en la constitución 4.0.1 y `.claude/rules/interfaz.md`: los clientes empaquetados conservan su presentación y capacidades. |
+| VII. Verificado y documentado | Excepción limitada expresamente aprobada en spec 0094 para no leer PostgreSQL local ni escribir fuera de `frontend/`. | Cumple: validar React/offline con fixtures; registrar el generador y las comprobaciones nativas como pendientes, sin marcarlos superados. |
 | VIII. Git | Cumple: rama `feature/0094-diseno-premium`, hooks activos, commits fichero a fichero y sin publicar. | Cumple; no se integra sin autorización posterior. |
 | IX. Colaboración entre agentes | Cumple: Codex prepara spec, plan, tareas y análisis; Claude Code implementa y verifica. | Cumple: aprobación independiente del propietario antes de tareas e implementación. |
 
-**Puerta previa**: no hay bloqueo para preparar este diseño porque el propietario aprobó en la spec 0094 la excepción acotada. Sí hay bloqueo de implementación hasta aprobar `plan.md` y versionar la actualización de gobierno requerida por VI.
+**Puerta previa**: el propietario aprobó `spec.md`, `plan.md` y las excepciones acotadas a VI y VII; la actualización de gobierno está versionada. Claude Code puede empezar por la primera tarea pendiente, T002, y detener el rediseño global tras T015 hasta recibir aprobación visual de Hoy.
 
 ## Estructura
 
@@ -131,14 +131,16 @@ El empaquetador y la generación de snapshot actuales se conservan; se tocarán 
 | Una fuente local impide el HTML autocontenido | Empaquetar Inter dentro del CSS offline; verificar cero solicitudes externas y conservar licencia. |
 | Fidelidad visual compromete legibilidad o contraste | Medir contraste y hacer la diferencia visible para el propietario antes de aprobarla; no ocultar información funcional. |
 | Rendimiento actual tiene variación entre tandas | Capturar cinco repeticiones bajo las condiciones 0093; volver a repetir la misma tanda si el resultado no distingue cambio de ruido. |
-| Mantener intactos clientes nativos deja divergencias visuales | Registrar la excepción de VI; conservar funciones, tarjetas y datos, y comprobar que las herramientas semánticas existentes siguen pasando. |
+| Mantener intactos clientes empaquetados deja divergencias visuales | Registrar la excepción de VI; conservar sus funciones, tarjetas y datos actuales. Las salidas empaquetadas y sus comprobaciones quedan fuera del alcance. |
+| El generador leería datos personales o escribiría artefactos fuera de frontend | Omitirlo bajo la excepción aprobada de VII; validar React y su salida offline con fixtures sintéticos y declarar la regeneración pendiente. |
 | La pantalla de Hoy dispara trabajo global prematuramente | Hacer que la aprobación visual humana sea una puerta explícita entre fases de tareas. |
 
 ## Seguimiento de la complejidad
 
 | Excepción | Por qué hace falta | Alternativa más simple descartada porque |
 |---|---|---|
-| Principio VI: clientes nativos sin cambios visuales | El propietario limita todos los cambios de producto al frontend. Se mantiene la funcionalidad y equivalencia de datos existente. | Modificar Android/Connect IQ para replicar estilos contradice el alcance aprobado; la excepción queda acotada a rediseños visuales de React y registrada en la constitución antes de implementar. |
+| Principio VI: clientes empaquetados sin cambios visuales | El propietario limita todos los cambios de producto al frontend. Se mantiene la funcionalidad y equivalencia de datos existente. | Regenerar Cordova, Android o Connect IQ contradice el alcance aprobado; la excepción está registrada en la constitución 4.0.1 y en la regla de interfaz. |
+| Principio VII: no regenerar en esta spec | El generador accede a PostgreSQL y sobrescribe artefactos fuera de `frontend/`, expresamente fuera del alcance aprobado. | Validar React y HTML offline con fixtures sintéticos; dejar el generador y las pruebas nativas documentados como pendientes. |
 | No incluir modelos ni contratos nuevos | La API existente ya contiene los valores usados por la referencia y el cambio es de presentación. | Alterar FastAPI para simplificar componentes duplicaría lógica y cruzaría el límite de alcance. |
 
 ## Validación prevista
@@ -148,4 +150,4 @@ El empaquetador y la generación de snapshot actuales se conservan; se tocarán 
 - axe-core y revisión humana documentada de teclado, foco, lector de pantalla, movimiento reducido, gráficas y tamaño táctil.
 - Comparación en navegador de la referencia aprobada y Hoy; aprobación humana bloqueante antes del resto.
 - Benchmark antes/después, mismo equipo/navegador/fixture/viewport/CPU/repeticiones; consola y solicitudes de red inspeccionadas.
-- Comprobaciones Python y CI aplicables según `quickstart.md`. No se sincroniza Garmin, no se abre la base local y no se usan snapshots personales.
+- Comprobaciones Python y CI de frontend aplicables según `quickstart.md`, con fixtures sintéticos. No se sincroniza Garmin, no se abre PostgreSQL local, no se usa el generador y no se reconstruyen ni verifican APK, Android, Connect IQ u otros proyectos nativos; esos resultados quedan pendientes según la excepción aprobada.

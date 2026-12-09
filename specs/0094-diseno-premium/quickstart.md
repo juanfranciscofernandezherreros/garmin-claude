@@ -63,3 +63,7 @@ Tras implementar, repetir el mismo comando y guardar el resultado como `rendimie
 ```
 
 Esperado: formato de specs, reglas y documentación en verde. Ejecutar la matriz completa `comprobar.py ci` únicamente en un checkout limpio de CI con fixtures: en la copia local puede inspeccionar snapshots generados de clientes nativos, que están fuera del alcance y no deben leerse ni regenerarse. Cualquier comprobación no ejecutada se informa como pendiente y con su motivo; este resultado no sustituye la comparación visual humana ni la aprobación del propietario.
+
+## Límite aprobado para esta spec
+
+No ejecutar `backend/app/cli/generar_dashboard.py`, `comprobar.py android`, compilaciones nativas ni otra verificación que lea datos personales locales o escriba fuera de `frontend/`. El generador lee PostgreSQL local y puede sobrescribir salidas de Cordova, Android y Connect IQ. Validar React y su HTML offline con fixtures sintéticos; registrar como pendientes el generador y las comprobaciones nativas omitidas. Esta excepción fue aprobada por el propietario para la spec 0094 y está incorporada en los principios VI y VII de la constitución 4.0.1.

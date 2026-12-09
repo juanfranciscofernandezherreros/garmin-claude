@@ -16,7 +16,7 @@ Cada tarea sigue `- [ ] TNNN [P?] [USn] descripción con ruta`. `[P]` solo indic
 
 **Objetivo**: registrar el alcance aprobado y fijar las referencias previas a cambios de frontend.
 
-- [ ] T001 Actualizar el principio VI de `.specify/memory/constitution.md` y la regla `.claude/rules/interfaz.md` con la excepción aprobada para rediseños puramente visuales limitados a React; mantener en los clientes nativos funciones, tarjetas y datos, aumentar la constitución de 3.0.0 a 4.0.0 por el cambio de principio y no modificar código de Android, Connect IQ, Cordova ni backend. Ejecutar esta tarea antes de cualquier cambio de interfaz.
+- [X] T001 Actualizar los principios VI y VII de `.specify/memory/constitution.md` y la regla `.claude/rules/interfaz.md` con las excepciones aprobadas para el rediseño puramente visual limitado a React y la omisión del generador en esta spec; mantener en clientes empaquetados sus funciones, tarjetas y datos, versionar la constitución como 4.0.1 y no modificar ni regenerar Cordova, Android, Connect IQ ni backend. Verificado en la constitución y la regla de interfaz vigentes.
 - [ ] T002 Registrar el rendimiento de `main` antes de modificar `frontend/` con cinco ejecuciones del harness React y fixtures sintéticos; guardar comandos, equipo, navegador, versión, viewport, throttling, valores individuales y medianas en `specs/0094-diseno-premium/evidencias/rendimiento-inicial.json`.
 
 ---
@@ -99,7 +99,7 @@ Cada tarea sigue `- [ ] TNNN [P?] [USn] descripción con ruta`. `[P]` solo indic
 - [ ] T030 [US5] Mantener TanStack Query, cliente OpenAPI, ETag/304, caché, mutaciones e invalidación en `frontend/src/api/` y `frontend/src/data/`; añadir regresiones en `frontend/tests/unit/` y `frontend/tests/e2e/` sin cambiar contrato ni servidor.
 - [ ] T031 [US5] Verificar HTML autocontenido, carga local de Inter, snapshot oficial, `file://` y ausencia de peticiones externas en `frontend/scripts/pack-offline.mjs`, `frontend/tests/integration/offline/pack-offline.test.ts` y `frontend/tests/e2e/offline-file.spec.ts`, usando únicamente fixture sintético.
 - [ ] T032 [US5] Comprobar que errores de API, snapshot antiguo, datos parciales, estados offline y acciones que requieren conexión se presentan correctamente en `frontend/src/components/common/States.tsx`, `frontend/src/components/common/OfflineIndicator.tsx` y `frontend/tests/e2e/`.
-- [ ] T033 [US5] Verificar con los tests offline existentes que Cordova puede consumir el HTML React empaquetado sin modificar `apk/`, `android/`, `connectiq/` ni sus fuentes; registrar claramente pruebas nativas omitidas por el alcance en `specs/0094-diseno-premium/informe-final.md`.
+- [ ] T033 [US5] Confirmar con los tests offline de `frontend/` que el HTML React empaquetado funciona de forma autónoma; no modificar ni regenerar `apk/`, `android/`, `connectiq/` o sus fuentes, y registrar como pendientes las pruebas de esos paquetes en `specs/0094-diseno-premium/informe-final.md`.
 
 **Punto de control**: no hay acceso conectado distinto del API actual ni recursos remotos; offline y snapshots conservan capacidades existentes.
 

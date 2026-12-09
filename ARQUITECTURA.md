@@ -37,8 +37,8 @@ Documentación completa del proyecto: qué hace cada fichero, de dónde salen lo
 | `backend/app/api/` | API local FastAPI en `127.0.0.1:5182`: `/api/v1/` con health, dashboard, vistas, comparacion, plan (leer, cambiar, crear y borrar entradas), notas, comidas, peso, báscula, sync, docs y openapi.json. Contrato generado: `docs/openapi-v1.json`. No hay rutas anteriores a `/api/v1/`. |
 | `backend/app/cli/` | Las órdenes: `garmin_login.py`, `garmin_sync.py`, `garmin_details.py`, `backfill_stats.py`, `datos.py`, `plan.py`, `generar_dashboard.py`, `servidor_local.py` y `dashboard_al_dia.py`. |
 | `backend/db/` | Esquema (`schema.sql`) y migraciones. |
-| `frontend/` | La web en React y TypeScript (`src/`, ver §1.2), `montaje.py` (la compila y deja `dist/` o la página con datos dentro) y `serve.py`. No calcula. Se conserva la web anterior (`ensamblar.py` y los `.js` de `src/`). |
-| `ui/*.js` | En la página solo `formato`, `tipos`, `notas`, `comidas` y `comparar`. El resto siguen para la app nativa y las comprobaciones. |
+| `frontend/` | La web en React y TypeScript (`src/`, ver §1.2), `montaje.py` (la compila y deja `dist/` o la página con datos dentro) y `serve.py`. No calcula. La web anterior se retiró (spec 0093). |
+| `ui/*.js` | Ya no van en la página: los usan la app nativa, las pruebas del backend y las comprobaciones. |
 
 Capas: `api → services → domain`; el backend no importa `frontend/` ni `ui/` (ejecuta `montaje.py` aparte y le pasa el snapshot por su entrada). `comprobar.py topologia` impide que el frontend toque la base o Garmin o vuelva a calcular, que quede Python de producto en la raíz y que se nombre la base remota anterior; `comprobar.py contrato` comprueba el OpenAPI.
 
@@ -65,7 +65,7 @@ React 19, TypeScript estricto, Vite, Tailwind, TanStack Query, React Router con 
 
 **Comprobaciones.** `comprobar.py topologia` vigila capas, ciclos, que solo `api/` haga peticiones, que ECharts solo esté en `components/charts/`, que no haya direcciones externas ni HTML sin escapar. `dashboard` y `navegador` reconocen la página con snapshot. En `frontend/`: `npm run typecheck`, `lint`, `format:check`, `test` y `test:e2e`.
 
-**La web anterior** sigue en el repositorio sin usarse en el producto, para poder volver atrás (cambiando a `ensamblar.py` en `generar_dashboard.py` y `servidor_local.py`, y quitando la regla de `comprobar.py topologia` que lo impide) hasta que se apruebe retirarla. La app nativa sigue usando `ui/*.js`. Rendimiento: la web nueva es más lenta en un móvil modesto (`specs/0093-modernizacion-frontend/evidencias/rendimiento-final.md`). La §7 de este documento describe la web anterior.
+**La web anterior** (Vanilla) se retiró en la spec 0093: ya no existen `frontend/ensamblar.py`, `frontend/src/{app.js,pages,http,styles/dashboard.css,styles/mobile.css}` ni los componentes `.js` de `src/`. Siguen los `ui/*.js` (app nativa, pruebas del backend y comprobaciones; solo se borraron `ui/notas.js` y `ui/comidas.js`). `comprobar.py android` lee ahora las tarjetas de los `<Card title="…">` de la web de React. Rendimiento: la web nueva es más lenta en un móvil modesto (`specs/0093-modernizacion-frontend/evidencias/rendimiento-final.md`). Las §7 y §8 de este documento describen la web retirada y se conservan solo como historia.
 
 **Vistas.** `services/vistas_service.py` compone lo que pinta cada pestaña (la instantánea de las apps más Peso, Artículos y coherencia). La página con datos dentro y la APK las llevan incrustadas (`generar_dashboard.vistas_pagina()`); la web las pide a `/api/v1/vistas`. Son las de la fecha en que se calculan: abierta otro día, la página escribe la fecha en lugar de «hoy». Sin conexión, comparar dos actividades se hace con `ui/comparar.js`.
 
@@ -325,7 +325,7 @@ Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado 
 
 **Pie y botón de sincronizar.** En la web conectada el pie muestra «Volver a leer» (`?fresco=true`) y aparece el botón flotante «Sincronizar con Garmin» (`#sincro`, spec 0058): redondo, azul, abajo a la derecha y en todas las pestañas. Hace `POST /api/v1/sync`, se desactiva y gira mientras tanto, y al terminar vuelve a leer los datos sin recargar la página; el resumen sale 12 s en el globo `#sincmsg`. Si falla, el globo enseña el mensaje y la página se queda como estaba. La página con datos dentro no enseña ninguno de los dos.
 
-La pinta `renderNo()` en el navegador; no sale de los datos generados. Pide `/api/v1/notas` (`notasApi`, en `frontend/src/pages/notas.js`), y cada día lo pinta `notasDia`. Hoy y próximos van primero y después los pasados. Con el fichero suelto o sin la API (la APK), muestra un aviso. Para usarla se abre el dashboard con `Abrir dashboard.bat`.
+La pinta `renderNo()` en el navegador; no sale de los datos generados. Pide `/api/v1/notas` (`notasApi`, en la web anterior), y cada día lo pinta `notasDia`. Hoy y próximos van primero y después los pasados. Con el fichero suelto o sin la API (la APK), muestra un aviso. Para usarla se abre el dashboard con `Abrir dashboard.bat`.
 
 ---
 
@@ -585,7 +585,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 
 ## 7. Front-end
 
-*Describe la web anterior (Vanilla), que ya no es la del producto desde la spec 0093; la actual está en §1.2.*
+*Histórico: describe la web anterior (Vanilla), retirada en la spec 0093; sus ficheros ya no existen y la actual está en §1.2.*
 
 ### 7.1 Estado y arranque
 
@@ -683,7 +683,7 @@ Todo color de **estado** usa estas variables (`var(--ok)`…). Para un fondo sua
 
 ---
 
-## 8. Móvil (`frontend/src/components/mobile.js` y `frontend/src/styles/mobile.css`)
+## 8. Móvil de la web retirada (histórico)
 
 - **Navbar superior (specs 0026, 0027 y 0028):** único menú del dashboard. `header.topbar` está fijo arriba (`position: sticky; top: 0`) en todos los anchos, con sombra al bajar (clase `sc`). Enlaces de `#tabs` solo con texto: Hoy, Resumen, Agenda, Forma (`rd`), Actividad (`ls`), Plan y Nutrición, con `aria-current="page"` en la activa (lo pone `setTab()`). Desde 1100 px (spec 0065), marca, enlaces y tema en una línea, con la activa subrayada (la línea secundaria de la marca se oculta por debajo de 1200 px). Por debajo de 1100 px los enlaces se ocultan y aparece el botón ☰ (`#navtg`): `navMenu(abrir)` pone la clase `open` en la cabecera y `aria-expanded`, y el menú se despliega en vertical; se cierra al elegir sección, con clic fuera, con Escape o con ☰ (que pasa a ✕). Sin iconos ni barra inferior. `#rng` y `#chips` van en la fila `.sub` bajo la barra, solo en Actividad. El CSS está en `generar_dashboard.py` (bloque «navbar superior fijo»).
 - **Barra inferior:** retirada en la spec 0027; el único menú es el navbar superior.

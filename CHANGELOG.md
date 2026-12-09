@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-09 — Retirada de la web anterior (spec 0093)
+- **Qué:** se borran `frontend/ensamblar.py`, `frontend/src/{app.js,pages,http}`, los componentes y estilos `.js`/`.css` de la web Vanilla, `ui/notas.js` y `ui/comidas.js`, y sus pruebas (`test_ensamblar.py`, `dashboard-regression.js`, `http-client.test.js`, `servidor_prueba.py`, `pagina_offline.py`, `offline-regression.js`). `comprobar.py` lee las pestañas de `frontend/src/app/tabs.ts` y las tarjetas de la app nativa de la web de React; `docs/generar.py` y `docs/fuente/pestanas.json` pasan a rutas y componentes. Se quita el código muerto de la comprobación de topología y se añaden cuatro tarjetas a `android/paridad.json` que la web de React ya tenía.
+- **Por qué:** el propietario aprobó la retirada (T060) tras ver la web nueva.
+- **Ficheros:** los anteriores, `comprobar.py`, `android/paridad.json`, `docs/`, `ARQUITECTURA.md`, `.claude/rules/interfaz.md`, `frontend/README.md`, `frontend/tests/`.
+- **Verificación:** ver `specs/0093-modernizacion-frontend/evidencias/validacion-final.md`.
+
 ## 2026-12-09 — La web del dashboard pasa a React (spec 0093, en curso)
 - **Qué:** las diez pestañas en React y TypeScript; el generador, la APK de Cordova y el programa local montan la web nueva con `frontend/montaje.py`. La web anterior se conserva sin usarse. Controles de arquitectura, CI de la web y documentación.
 - **Por qué:** modernizar la interfaz sin cambiar la API, la base ni las apps nativas.

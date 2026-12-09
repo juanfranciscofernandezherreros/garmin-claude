@@ -36,5 +36,5 @@ Siempre inventados (`tests/fixtures/`). Ninguna prueba lee `.env`, la base ni Ga
 
 ## Límites conocidos
 
-- La web anterior (`ensamblar.py` y los `.js` de `src/`) sigue en el repositorio y no se usa en el producto.
+- La web anterior (Vanilla) se retiró en esta spec. Siguen los `ui/*.js` que usan la app nativa, las pruebas del backend y `comprobar.py`.
 - En un móvil modesto es más lenta que la anterior (`specs/0093-modernizacion-frontend/evidencias/rendimiento-final.md`).

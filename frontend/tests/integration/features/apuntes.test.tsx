@@ -77,14 +77,6 @@ describe('Notas', () => {
     await usuario.click(Array.from(dialogo.querySelectorAll('button')).at(-1) as HTMLElement);
     expect(notas.borrar).toHaveBeenCalledWith(7);
   });
-
-  it('sin conexión no pide ni ofrece escribir', async () => {
-    const notas = conNota();
-    abrir('/notas', fuenteFalsa({ notas, modo: 'snapshot' }));
-    expect(await screen.findByText('Requiere conexión')).toBeVisible();
-    expect(screen.queryByRole('button', { name: 'Añadir nota' })).toBeNull();
-    expect(notas.listar).not.toHaveBeenCalled();
-  });
 });
 
 describe('Agenda de comidas', () => {

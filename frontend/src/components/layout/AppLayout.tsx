@@ -2,8 +2,6 @@ import { CircleCheck, Ellipsis, Moon, Sun, SunMoon, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { PESTANAS } from '@/app/tabs';
-import { OfflineIndicator } from '@/components/common/OfflineIndicator';
-import { useFuente } from '@/data/context';
 import { useDashboard, useVistas } from '@/data/queries';
 import { cn } from '@/utils/cn';
 import { fD, fFechaHora } from '@/utils/format';
@@ -46,7 +44,6 @@ const enlace = ({ isActive }: { isActive: boolean }) =>
   );
 
 export function AppLayout() {
-  const fuente = useFuente();
   const dashboard = useDashboard();
   const vistas = useVistas();
   const { tema, cambiar } = useTheme();
@@ -104,11 +101,8 @@ export function AppLayout() {
         </nav>
         <ul className="text-suave mt-auto flex flex-col gap-1.5 text-xs" aria-label="Estado">
           <li className="flex items-center gap-2">
-            <span
-              className={cn('size-2 rounded-full', fuente.modo === 'conectado' ? 'bg-ok' : 'bg-warn')}
-              aria-hidden="true"
-            />
-            {fuente.modo === 'conectado' ? 'Backend: conectado' : 'Datos: instantánea sin conexión'}
+            <span className="bg-ok size-2 rounded-full" aria-hidden="true" />
+            Backend: conectado
           </li>
           {dashboard.data && <li>Actualizado {fFechaHora(dashboard.data.generated_at)}</li>}
         </ul>
@@ -133,7 +127,7 @@ export function AppLayout() {
               {sinc.texto}
             </p>
           )}
-          {fuente.modo === 'conectado' && dashboard.data?.capabilities.sincronizar === true && <SyncButton />}
+          {dashboard.data?.capabilities.sincronizar === true && <SyncButton />}
           <button
             type="button"
             onClick={cambiar}
@@ -145,7 +139,6 @@ export function AppLayout() {
           </button>
         </header>
         <main id="contenido" tabIndex={-1} className="mx-auto max-w-[1480px] px-4 pb-28 lg:px-7 lg:pb-10">
-          {fuente.modo === 'snapshot' && fuente.generado && <OfflineIndicator generado={fuente.generado} />}
           {dashboard.data?.capabilities.reiniciar === true && (
             <p role="status" className="border-warn bg-tarjeta mt-3 rounded-lg border px-3 py-2">
               El programa del dashboard se ha actualizado: cierra su ventana y vuelve a abrir «Abrir dashboard.bat».
@@ -173,21 +166,17 @@ export function AppLayout() {
           {dashboard.data && (
             <footer className="text-suave mt-6 text-center text-xs">
               Datos de Garmin Connect · {dashboard.data.data.length} actividades
-              {fuente.modo === 'conectado' && (
-                <>
-                  {' · '}
-                  <button
-                    type="button"
-                    className="text-acento px-1 py-2 underline"
-                    onClick={() => {
-                      void dashboard.refetch();
-                      void vistas.refetch();
-                    }}
-                  >
-                    Volver a leer
-                  </button>
-                </>
-              )}
+              {' · '}
+              <button
+                type="button"
+                className="text-acento px-1 py-2 underline"
+                onClick={() => {
+                  void dashboard.refetch();
+                  void vistas.refetch();
+                }}
+              >
+                Volver a leer
+              </button>
             </footer>
           )}
         </main>

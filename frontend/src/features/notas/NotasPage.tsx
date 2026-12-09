@@ -13,9 +13,6 @@ import { fDiaLargo } from '@/utils/format';
 import { agruparNotas } from './agrupar';
 import { NoteForm } from './NoteForm';
 
-const AVISO_SNAPSHOT =
-  'Las notas se escriben y se leen en el ordenador: abre el dashboard con «Abrir dashboard.bat». Si abres el fichero suelto o usas el móvil, esta pestaña no puede guardarlas.';
-
 function Fila({ nota, onSave, onDelete }: { nota: Nota; onSave(texto: string): Promise<unknown>; onDelete(): void }) {
   const [borrador, setBorrador] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
@@ -60,7 +57,7 @@ function Fila({ nota, onSave, onDelete }: { nota: Nota; onSave(texto: string): P
   );
 }
 
-function Notas() {
+export function NotasPage() {
   const fuente = useFuente();
   const { lista, crear, editar, borrar, fallo, limpiar } = useApuntes(claves.notas, fuente.notas);
   const [porBorrar, setPorBorrar] = useState<number | null>(null);
@@ -131,19 +128,4 @@ function Notas() {
       />
     </Grid>
   );
-}
-
-export function NotasPage() {
-  const fuente = useFuente();
-  if (fuente.modo === 'snapshot') {
-    return (
-      <Grid>
-        <Card title="Tus notas" className="md:col-span-12">
-          <p className="font-semibold">Requiere conexión</p>
-          <p className="text-suave">{AVISO_SNAPSHOT}</p>
-        </Card>
-      </Grid>
-    );
-  }
-  return <Notas />;
 }

@@ -6,7 +6,6 @@ import { Metric } from '@/components/common/MetricCard';
 import { ConVistas } from '@/components/common/QueryView';
 import { EmptyState } from '@/components/common/States';
 import { Button } from '@/components/ui/button';
-import { useFuente } from '@/data/context';
 import { useFicha } from '@/features/fichas/useFicha';
 import { cn } from '@/utils/cn';
 import { fD, fMiles, fN, fP, fT } from '@/utils/format';
@@ -86,13 +85,11 @@ const Cifra = ({ valor, unidad, soloAncho }: { valor: string | number; unidad: s
 );
 
 function Actividades({ v }: { v: Vistas }) {
-  const fuente = useFuente();
   const { abrirActividad } = useFicha();
   const [filtros, setFiltros] = useState(recordados);
   const [cuantas, setCuantas] = useState(PASO);
   const [comparar, setComparar] = useState<{ sel: Esquemas['FilaLista'][]; aviso: string | null } | null>(null);
   const [pareja, setPareja] = useState<[number, number] | null>(null);
-  const conectado = fuente.modo === 'conectado';
 
   const cambiar = (c: Partial<Filtros>) => {
     const nuevos = { ...filtros, ...c };
@@ -166,12 +163,8 @@ function Actividades({ v }: { v: Vistas }) {
           <option value="dur">Mayor duración</option>
           <option value="cal">Más calorías</option>
         </Select>
-        <Button
-          disabled={!conectado}
-          title={conectado ? undefined : 'Requiere conexión'}
-          onClick={() => setComparar(comparar ? null : { sel: [], aviso: null })}
-        >
-          {!conectado ? 'Comparar: Requiere conexión' : comparar ? 'Salir de comparar' : 'Comparar entrenamientos'}
+        <Button onClick={() => setComparar(comparar ? null : { sel: [], aviso: null })}>
+          {comparar ? 'Salir de comparar' : 'Comparar entrenamientos'}
         </Button>
       </div>
       <ul className="grid gap-2">

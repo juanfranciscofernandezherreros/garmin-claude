@@ -5,7 +5,7 @@ React y TypeScript. Solo pinta lo que calcula el backend: no abre la base, no ha
 ## Qué hace falta
 
 - Node 24 o posterior (`.nvmrc`). Las versiones exactas de los paquetes son las de `package-lock.json`: instala con `npm ci`.
-- Python 3.14 del `.venv` para las pruebas en Python y para generar.
+- Python 3.14 del `.venv` para las pruebas en Python y para las pruebas del montaje.
 
 Para usar el dashboard no hay que ejecutar nada de esto a mano: `montaje.py` instala y compila cuando cambia el código (la primera vez necesita internet).
 
@@ -15,20 +15,18 @@ Para usar el dashboard no hay que ejecutar nada de esto a mano: `montaje.py` ins
 |---|---|
 | `npm run dev` | Servidor de desarrollo de Vite |
 | `npm run build` | Web conectada, en `dist-react/` |
-| `npm run build:offline` | Web sin conexión, en `dist-offline/` |
-| `npm run pack:offline` | Un solo HTML con los datos dentro |
 | `npm run api:types` / `api:check` | Genera o comprueba los tipos desde `docs/openapi-v1.json` |
 | `npm run typecheck`, `lint`, `format:check` | Comprobaciones del código |
 | `npm run test` | Vitest y React Testing Library |
-| `npm run test:e2e` | Playwright y axe; necesita antes las dos compilaciones |
+| `npm run test:e2e` | Playwright y axe, con datos inventados |
 
-Playwright usa el Edge instalado; `PLAYWRIGHT_CHANNEL` cambia el navegador (en CI, `chromium`). `GARMIN_EVIDENCIA=<carpeta>` hace que la prueba sin conexión guarde su captura.
+Playwright usa el Edge instalado; `PLAYWRIGHT_CHANNEL` cambia el navegador (en CI, `chromium`).
 
 Desde la raíz: `python -m unittest discover -s frontend/tests` y `python comprobar.py topologia`.
 
-## Sin conexión
+## Sin API
 
-La página que se genera para abrir como fichero y para la APK lleva los datos dentro, no hace peticiones y no permite escribir, sincronizar ni comparar actividades («Requiere conexión»).
+Si la API no responde, la web enseña el error conectado y no usa datos de reserva (spec 0095): no hay HTML sin conexión ni datos incrustados.
 
 ## Datos de las pruebas
 
@@ -36,5 +34,5 @@ Siempre inventados (`tests/fixtures/`). Ninguna prueba lee `.env`, la base ni Ga
 
 ## Límites conocidos
 
-- La web anterior (Vanilla) se retiró en esta spec. Siguen los `ui/*.js` que usan la app nativa, las pruebas del backend y `comprobar.py`.
+- La web anterior (Vanilla) se retiró en la spec 0093. Siguen los `ui/*.js` como referencia de las pruebas de equivalencia del backend y de `comprobar.py`.
 - En un móvil modesto es más lenta que la anterior (`specs/0093-modernizacion-frontend/evidencias/rendimiento-final.md`).

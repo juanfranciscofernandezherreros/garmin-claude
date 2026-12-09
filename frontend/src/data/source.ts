@@ -1,4 +1,4 @@
-// Contrato común de la presentación: la misma interfaz con la API local o con un snapshot.
+// Contrato de la presentación con la API local (la única fuente de datos).
 import type {
   Comida,
   ComidaCambio,
@@ -20,9 +20,6 @@ export interface Apuntes<T, Nuevo, Cambio> {
 }
 
 export interface Fuente {
-  readonly modo: 'conectado' | 'snapshot';
-  /** Fecha de generación del snapshot; null con la API. */
-  readonly generado: string | null;
   dashboard(signal?: AbortSignal): Promise<Dashboard>;
   vistas(signal?: AbortSignal): Promise<VistasRespuesta>;
   comparar(a: number, b: number, signal?: AbortSignal): Promise<Comparacion>;

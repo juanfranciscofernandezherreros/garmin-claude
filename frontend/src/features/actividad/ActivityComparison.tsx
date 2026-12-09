@@ -155,13 +155,10 @@ export function ActivityComparison({ v, a, b, onClose }: { v: Vistas; a: number;
   const { data, error, refetch, isFetching } = useQuery({
     queryKey: claves.comparacion(a, b),
     queryFn: ({ signal }) => fuente.comparar(a, b, signal),
-    enabled: fuente.modo === 'conectado',
   });
   return (
     <Drawer titulo="Comparar entrenamientos" onClose={onClose}>
-      {fuente.modo !== 'conectado' ? (
-        <p>Requiere conexión</p>
-      ) : data ? (
+      {data ? (
         <Resultado v={v} c={data} />
       ) : error && !isFetching ? (
         <ErrorState error={error} onRetry={() => void refetch()} />

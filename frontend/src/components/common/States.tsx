@@ -21,7 +21,6 @@ const TITULOS: Partial<Record<ApiError['clase'], string>> = {
   sin_programa: 'No responde el programa del dashboard',
   sin_base: 'La base de datos no está disponible',
   sin_datos: 'Todavía no hay datos',
-  sin_conexion_snapshot: 'Requiere conexión',
 };
 
 export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
@@ -30,7 +29,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
     <div role="alert" className="border-bad bg-tarjeta mt-3.5 rounded-xl border p-4">
       <h2 className="font-semibold">{TITULOS[e.clase] ?? 'No se han podido leer los datos'}</h2>
       <p className="text-suave mt-1">{e.message}</p>
-      {onRetry && e.clase !== 'sin_conexion_snapshot' && (
+      {onRetry && (
         <Button className="mt-3" onClick={onRetry}>
           Reintentar
         </Button>

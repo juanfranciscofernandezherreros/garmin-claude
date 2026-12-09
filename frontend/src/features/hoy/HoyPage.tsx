@@ -191,7 +191,6 @@ function Hoy({ v }: { v: Vistas }) {
   const hoy = hoyIso();
   const alDia = v.hoy === hoy;
   const dia = v.agenda.find((d) => d.fecha === hoy)?.tarjeta ?? hoy;
-  const p = v.agenda.find((d) => d.fecha === dia);
   const ultima = v.actividad.lista[0];
   // La comida es siempre la de hoy, aunque la tarjeta de la sesión ya enseñe mañana
   const comida = alDia ? v.comidaHoy : (v.calendarioComidas?.dias[hoy]?.comida ?? null);
@@ -211,14 +210,6 @@ function Hoy({ v }: { v: Vistas }) {
         <Evolucion v={v} />
         <Competicion v={v} hoy={hoy} />
         {recuperacion && <Veredicto r={recuperacion} />}
-        {p && p.pasos.length > 0 && (
-          <Card title="Qué hacer" className="md:col-span-6">
-            <p className="text-suave">
-              {dia !== hoy ? 'Mañana' : 'Hoy'} · {p.titulo}
-            </p>
-            <Steps color={p.color} pasos={p.pasos.map((x) => [x.titulo, x.texto] as const)} />
-          </Card>
-        )}
         {comida && <Comida comida={comida} />}
         {ultima && (
           <Card title="Última actividad" className="md:col-span-6">

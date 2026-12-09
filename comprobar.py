@@ -1107,7 +1107,7 @@ RUTAS_RETIRADAS = ("apk/", "android/", "connectiq/", "ui/exportar_app.js", "ui/v
                    "backend/app/services/watch_snapshot.py", "backend/app/integrations/snapshot_files.py",
                    ".claude/rules/connectiq.md", ".claude/skills/dashboard-al-dia/")
 TERMINOS_RETIRADOS = re.compile(
-    r"(?i)cordova|connect\s?iq|connectiq|monkey\s?c|monkeybrains|build:offline|pack:offline|pack-offline|"
+    r"(?i)cordova|connect\s?iq|connectiq|monkey\s?c|monkeybrains|build:offline|pack:offline|pack-offline|"
     r"generar_dashboard|exportar_app|garmin-snapshot|datos_reloj|watch_snapshot|android/paridad|paridad\.json|"
     r"apk.www|apk.compilar|android.compilar")
 # Historia y esta propia guarda: nombran lo retirado a propósito. Las specs, el CHANGELOG, los criterios y el historial

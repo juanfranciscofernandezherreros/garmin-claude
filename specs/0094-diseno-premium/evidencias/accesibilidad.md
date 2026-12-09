@@ -2,7 +2,7 @@
 
 Revisión hecha el 2026-12-09 con Edge 158.0.4370.61 y los fixtures inventados, en claro y oscuro. Se hace con `frontend/tests/visual/revision-accesibilidad.mjs`, que escribe los datos en bruto en `accesibilidad-datos.json`, y se complementa con axe (`frontend/tests/e2e/accesibilidad.spec.ts`) y con `frontend/tests/e2e/accesibilidad-manual.spec.ts`, que fija lo corregido.
 
-> **Límite.** No se ha probado con un lector de pantalla real (NVDA, JAWS o Narrador): no hay uno instalado ni con quién escucharlo en esta sesión. Lo que se revisó es **lo que el navegador entrega al lector** (encabezados, regiones, nombres, roles, orden de foco). El punto «lector de pantalla» queda **sin cerrar** y pasa al propietario con el guion del final.
+> **Límite.** Claude no ha probado con un lector de pantalla real (NVDA, JAWS o Narrador); lo hizo el propietario y lo confirma sin detallar el resultado. Lo que se revisó es **lo que el navegador entrega al lector** (encabezados, regiones, nombres, roles, orden de foco). El propietario confirma la prueba con lector real (guion al final).
 
 ## Resultado por criterio
 
@@ -19,7 +19,7 @@ Revisión hecha el 2026-12-09 con Edge 158.0.4370.61 y los fixtures inventados, 
 | Reflujo | Anchura de 320 px en las diez pestañas | Superado: 0 px de scroll horizontal en todas |
 | Tamaño táctil (WCAG 2.2, 2.5.8: 24 px) | 375 px; controles de menos de 24 px | **Corregido y superado con una excepción.** Enlaces y botones de texto de Hoy y Forma pasan a 24 px como mínimo. Quedan las celdas del calendario de actividad (14 × 14 px): cada día con actividad también está en la lista de debajo con botones grandes (excepción «control equivalente») |
 | Tooltips | Las celdas llevan `title` y `aria-label` con el mismo texto | Superado |
-| **Lector de pantalla real** | — | **No ejecutado (pendiente).** Ver el guion |
+| **Lector de pantalla real** | El propietario, con el guion de abajo | **Confirmado por el propietario (2026-12-09), sin resultado punto por punto.** No lo ejecutó Claude |
 
 ## Árbol de accesibilidad (lo que recibe un lector de pantalla)
 `frontend/tests/visual/arbol-accesibilidad.mjs` vuelca el árbol de accesibilidad del navegador (CDP `Accessibility.getFullAXTree`) en `arbol-accesibilidad.json`:

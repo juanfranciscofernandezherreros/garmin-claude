@@ -2,6 +2,7 @@ import { Calendar, Info, Route, Timer, Trophy, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router';
 import type { Esquemas, Vistas } from '@/api/types';
 import { TimeSeriesChart } from '@/components/charts/TimeSeriesChart';
+import { AlEntrarEnPantalla } from '@/components/common/AlEntrarEnPantalla';
 import { Card, Grid } from '@/components/common/Card';
 import { Metric, Metrics } from '@/components/common/MetricCard';
 import { ConVistas } from '@/components/common/QueryView';
@@ -121,16 +122,18 @@ function Evolucion({ v }: { v: Vistas }) {
   }
   return (
     <Card title="Evolución de la forma" icono={<TrendingUp className="size-4" />} className="md:col-span-7">
-      <TimeSeriesChart
-        titulo="Evolución de la forma · FC media y eficiencia en carrera"
-        alto={230}
-        ejesPropios
-        x={s.inicio.map((i) => fD(i))}
-        series={[
-          { nombre: 'FC media', color: 'var(--c-carga)', y: s.fc, formato: (n) => `${Math.round(n)} ppm` },
-          { nombre: 'Eficiencia (m/latido)', color: 'var(--c-vfc)', y: s.efMedia, formato: (n) => `${fN(n, 2)} m` },
-        ]}
-      />
+      <AlEntrarEnPantalla alto={230}>
+        <TimeSeriesChart
+          titulo="Evolución de la forma · FC media y eficiencia en carrera"
+          alto={230}
+          ejesPropios
+          x={s.inicio.map((i) => fD(i))}
+          series={[
+            { nombre: 'FC media', color: 'var(--c-carga)', y: s.fc, formato: (n) => `${Math.round(n)} ppm` },
+            { nombre: 'Eficiencia (m/latido)', color: 'var(--c-vfc)', y: s.efMedia, formato: (n) => `${fN(n, 2)} m` },
+          ]}
+        />
+      </AlEntrarEnPantalla>
       <p className="text-suave text-xs">Series de las carreras; la carga aguda y crónica no llegan como serie.</p>
     </Card>
   );

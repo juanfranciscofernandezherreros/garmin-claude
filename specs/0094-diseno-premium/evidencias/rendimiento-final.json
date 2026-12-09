@@ -1,0 +1,127 @@
+{
+ "fecha": "2026-12-09",
+ "navegador": "Edg/158.0.4370.61",
+ "node": "v26.13.0",
+ "sistema": "Windows_NT 10.0.26300",
+ "procesador": "AMD Ryzen AI 7 350 w/ Radeon 860M",
+ "veces": 5,
+ "vista": "móvil 375x812",
+ "frenoCpu": 4,
+ "errores": [],
+ "medianas": {
+  "arranqueMs": 168.6,
+  "peticionesCarga": 7,
+  "peticionesApiCarga": 2,
+  "bytesCarga": 989338,
+  "cargaMs": 1643.2,
+  "cambioPestanaMs": 34.9,
+  "peticiones_cambioPestana": 1,
+  "graficaMs": 29.4,
+  "peticiones_grafica": 0,
+  "filtradoMs": 555.6,
+  "peticiones_filtrado": 0,
+  "memoriaMovilBytes": 6996352,
+  "nodosDom": 558,
+  "compilacionMs": 10171.5
+ },
+ "medidas": {
+  "arranqueMs": [
+   135,
+   168.6,
+   208.6,
+   222.3,
+   162.5
+  ],
+  "peticionesCarga": [
+   7,
+   7,
+   7,
+   7,
+   7
+  ],
+  "peticionesApiCarga": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "bytesCarga": [
+   989338,
+   989338,
+   989338,
+   989338,
+   989338
+  ],
+  "cargaMs": [
+   1436.4,
+   1402.8,
+   1643.2,
+   1755.7,
+   1777.9
+  ],
+  "cambioPestanaMs": [
+   41.2,
+   28.2,
+   28,
+   34.9,
+   35.5
+  ],
+  "peticiones_cambioPestana": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "graficaMs": [
+   28.8,
+   26.9,
+   43.3,
+   29.4,
+   30.9
+  ],
+  "peticiones_grafica": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "filtradoMs": [
+   555.6,
+   582.6,
+   372.4,
+   592.3,
+   441.3
+  ],
+  "peticiones_filtrado": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "memoriaMovilBytes": [
+   6847440,
+   6996324,
+   7117196,
+   7001276,
+   6996352
+  ],
+  "nodosDom": [
+   1005,
+   558,
+   558,
+   558,
+   558
+  ],
+  "compilacionMs": [
+   8870.8,
+   9725.9,
+   11135,
+   11232.9,
+   10171.5
+  ]
+ }
+}

@@ -56,7 +56,7 @@ Cada dato vive en un sitio (carreras, objetivo, fases, bloques, semana tipo, art
 ### VI. Una interfaz, todas las salidas
 
 - El dashboard es un único HTML sin recursos externos (librerías, fuentes, scripts), con tema claro y oscuro y usable a 375 px sin scroll horizontal.
-- Web y APK de Cordova son el mismo HTML. En cambios funcionales, la app nativa replica cada tarjeta en el mismo cambio (`android/paridad.json`); la única diferencia querida es el menú. En un rediseño puramente visual limitado al frontend React, las vistas Android y Connect IQ pueden conservar su presentación actual si mantienen las mismas funciones, tarjetas y datos. Los cálculos de producto son del backend; `ui/*.js`, sin DOM, queda para la app nativa y las comprobaciones.
+- Web y APK de Cordova son el mismo HTML cuando se actualiza una salida empaquetada. En cambios funcionales, la app nativa replica cada tarjeta en el mismo cambio (`android/paridad.json`); la única diferencia querida es el menú. En un rediseño puramente visual limitado al frontend React, las salidas empaquetadas de Cordova, Android y Connect IQ pueden conservar su presentación actual si mantienen las mismas funciones, tarjetas y datos; no se regeneran ni modifican dentro de ese alcance. Los cálculos de producto son del backend; `ui/*.js`, sin DOM, queda para la app nativa y las comprobaciones.
 - El reloj no calcula nada del plan, no usa red ni permisos y se compila solo cuando se pide.
 
 ### VII. Verificado y documentado
@@ -119,4 +119,4 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 4.0.0 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-09
+**Versión**: 4.0.1 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-09

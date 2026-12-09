@@ -19,3 +19,8 @@
 - El diff de `frontend/src/` entre 83baa3e y este commit: `KpiCard.tsx`, `AgendaPage.tsx`, `Drawer.tsx`, `AppLayout.tsx`, `theme.css`, `HoyPage.tsx` y `Marcas.tsx`; y las pruebas `accesibilidad-manual.spec.ts`.
 - Estado de `spec.md` (en curso), `tasks.md` (T040 y T046 sin marcar) y `informe-final.md`.
 - Decisión del propietario pendiente sobre cómo tratar que la implementación ya esté integrada en `main` antes de la auditoría.
+
+## Para la tercera verificación (ciclo de corrección 2 de 2)
+- Corregidos A-02 y A-03: `informe-final.md`, `spec.md`, `tasks.md` y este handoff coinciden; `comprobar.py ci` consta ejecutado (18/18 obligatorias, 2026-12-09).
+- **A-01 sigue abierto a propósito**: el propietario hizo la prueba con lector de pantalla real pero aún no ha dado el resultado por punto. T040 y P6 están pendientes y la tabla de resultados de `evidencias/accesibilidad.md` está vacía. No se ha inventado ningún resultado. Si el propietario la rellena antes de tu auditoría, habrá un commit más; si no, valora el resto y deja A-01 como único bloqueo.
+- El `audit.md` anterior (BLOQUEADA, commit 350bb48) queda versionado para conservar el historial; sobrescríbelo con el nuevo informe.

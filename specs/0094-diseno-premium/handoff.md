@@ -1,20 +1,23 @@
 # Handoff de la spec 0094
 
 - **Spec**: 0094-diseno-premium
-- **Rama**: feature/0094-diseno-premium
-- **Copia oficial**: C:\Develop\garmin-claude
-- **Agente emisor**: Codex
-- **Agente receptor**: Claude Code
-- **Estado**: implementación
-- **Fase completada**: spec y aclaraciones aprobadas; plan aprobado; tareas T001–T046 preparadas con T001 verificada; análisis de coherencia completado.
-- **Siguiente tarea autorizada**: T002, primera tarea pendiente de `tasks.md`; registrar el benchmark base de `main` con fixtures sintéticos antes de cambiar `frontend/`.
-- **Commit base**: 07dd800
-- **Aprobaciones**: el propietario aprobó `spec.md`, el plan (`plan.md`) y las excepciones limitadas a los principios VI y VII para cambiar solo `frontend/`; implementación autorizada tras esta transferencia. Después de T015, detener el rediseño global hasta aprobación visual expresa de Hoy.
-- **Comprobaciones**: rama correcta; hooks `.githooks` presentes y `core.hooksPath` activo; `git status` limpio; formato de 46 tareas válido; `git diff --check` OK; `comprobar.py specs` y `comprobar.py reglas` OK. El chequeo agregado informó `docs` con error: `docs/ingenieria-inversa.html` no alineado; su regeneración queda pendiente por el alcance aprobado. No se ejecutaron pruebas frontend ni generación de dashboard.
-- **Bloqueos**: ninguno para iniciar T002. No ejecutar el generador que lee PostgreSQL local ni modificar, regenerar, compilar o probar paquetes Cordova, Android y Connect IQ. La salida offline React se valida con fixtures; el generador y las comprobaciones nativas quedan pendientes.
+- **Rama**: fix/0094-auditoria-accesibilidad
+- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\admiring-brahmagupta-332174
+- **Agente emisor**: Claude Code
+- **Agente receptor**: Codex
+- **Estado**: verificación
+- **Fase completada**: auditoría APROBADA sobre 2818914 y spec cerrada de nuevo (solo documentación). Antes: corrección de A-02 tras la tercera auditoría (commit b83b664, BLOQUEADA solo por A-02; A-01 y A-03 dados por resueltos). La implementación de la spec ya está en `main` (PR #71 y #72, etiquetas `v2026.12.09-2` y `-3`); esta rama solo contiene correcciones de accesibilidad y documentación. Verificación final autorizada por el propietario (un ciclo extra tras los dos de corrección).
+- **Siguiente tarea autorizada**: ninguna de implementación. Codex confirma que desde 2818914 solo cambió documentación (cierre de T046 y de la spec) y deja `audit.md` vigente.
+- **Commit base**: 4d91f09
+- **Aprobaciones**: spec, plan y excepciones de los principios VI y VII aprobadas por el propietario (registro de `spec.md`); Hoy aprobado (T015) y en claro y móvil (T036 y T037); regresión de rendimiento aceptada (T041); ciclo extra de verificación autorizado por el propietario el 2026-12-09. Esta rama no está publicada: sin push, PR ni merge sin el «pásalo» del propietario.
+- **Comprobaciones**: `typecheck`, `lint`, `format:check`, 106 pruebas, 44 e2e con axe en claro y oscuro, `build` y `build:offline` en OK; `comprobar.py ci` 18/18 obligatorias en OK (2026-12-09); `specs`, `reglas`, `docs`, `git` y `transferencia` en OK. No se ha ejecutado el generador ni nada de Cordova, Android o Connect IQ.
+- **Bloqueos**: ninguno. Accesibilidad: revisión técnica con el navegador real en `evidencias/accesibilidad.md` y `accesibilidad-datos.json`, árbol en `arbol-accesibilidad.json`, y prueba con lector real (Narrador y Chrome) por el propietario el 2026-12-09, cinco puntos «bien» en la tabla de `accesibilidad.md` (testimonio del propietario, no grabación). T040, P6 y T046 hechos; spec `cerrada`.
 - **Fecha**: 2026-12-09
 
-## Actualización (Claude Code, 2026-12-09)
-- **Hecho**: T001–T022, T024–T026, T028, T031, T033, T041–T044. Hoy aprobado (T015) y regresión de rendimiento aceptada (T041).
-- **Siguiente**: T023, T027, T029, T030, T032, T034–T040, T045 y T046; T036/T037 esperan la aprobación del propietario de las versiones clara y móvil.
-- **Para Codex**: auditar `informe-final.md`, `evidencias/rendimiento.md` y las capturas de Hoy; el resto de capturas están sin versionar por tamaño (se regeneran con `frontend/tests/visual/capturar-react.mjs`).
+## Qué debe confirmar Codex (cierre, 2026-12-09)
+- Que entre 2818914 y este commit solo cambian `spec.md` (estado cerrada y registro), `tasks.md` (T046), `informe-final.md`, `docs/criterios.md`, `CHANGELOG.md`, `docs/ingenieria-inversa.html`, `audit.md` y este handoff; y que ninguno cambia el alcance aprobado.
+
+## Qué debía verificar Codex (cuarta verificación, ya aprobada)
+- A-02: que `spec.md` (P6 y registro), `tasks.md`, `informe-final.md`, `evidencias/accesibilidad.md` y este handoff dicen lo mismo sobre el lector de pantalla y el estado de T040, P6 y T046, sin frases del estado anterior.
+- Que no hay cambios de `frontend/` desde 350bb48.
+- Sobrescribe `audit.md` con el nuevo informe y valídalo con `comprobar.py auditoria`.

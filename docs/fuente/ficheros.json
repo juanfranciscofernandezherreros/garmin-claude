@@ -2513,5 +2513,20 @@
   "grupo": "Pruebas",
   "que": "Tema automático, claro y oscuro: cambio inmediato y preferencia que se conserva (spec 0094).",
   "cuando": "Al probar el frontend"
+ },
+ "frontend/tests/e2e/accesibilidad-manual.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Fija lo que halló la revisión de accesibilidad: encabezados sin saltos y ficha modal con el foco devuelto (spec 0094).",
+  "cuando": "Al probar el frontend"
+ },
+ "frontend/tests/visual/revision-accesibilidad.mjs": {
+  "grupo": "Pruebas",
+  "que": "Revisión de accesibilidad con el navegador real: regiones, nombres, Tab, foco, diálogo, reflujo y táctil; escribe `evidencias/accesibilidad-datos.json`.",
+  "cuando": "Al revisar la accesibilidad"
+ },
+ "frontend/tests/visual/arbol-accesibilidad.mjs": {
+  "grupo": "Pruebas",
+  "que": "Vuelca el árbol de accesibilidad del navegador (regiones, encabezados, nombres, ficha y menú móvil) en `evidencias/arbol-accesibilidad.json`.",
+  "cuando": "Al revisar la accesibilidad"
  }
 }

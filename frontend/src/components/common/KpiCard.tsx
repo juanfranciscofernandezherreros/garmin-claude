@@ -112,7 +112,7 @@ export function KpiCard({ titulo, icono, tono, valor, unidad, detalle, pie, clas
         >
           {icono}
         </span>
-        <h3 className="text-sm leading-tight font-semibold">{titulo}</h3>
+        <h2 className="text-sm leading-tight font-semibold">{titulo}</h2>
       </header>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-1.5 leading-none">
         {valor == null ? (

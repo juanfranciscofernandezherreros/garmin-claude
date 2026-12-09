@@ -144,7 +144,7 @@ export function AppLayout() {
             <Icono className="size-4" aria-hidden="true" />
           </button>
         </header>
-        <main id="contenido" className="mx-auto max-w-[1480px] px-4 pb-28 lg:px-7 lg:pb-10">
+        <main id="contenido" tabIndex={-1} className="mx-auto max-w-[1480px] px-4 pb-28 lg:px-7 lg:pb-10">
           {fuente.modo === 'snapshot' && fuente.generado && <OfflineIndicator generado={fuente.generado} />}
           {dashboard.data?.capabilities.reiniciar === true && (
             <p role="status" className="border-warn bg-tarjeta mt-3 rounded-lg border px-3 py-2">

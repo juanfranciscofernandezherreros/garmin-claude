@@ -60,7 +60,11 @@ export function Marcas({ marcas, records }: { marcas: Esquemas['Marca'][]; recor
                   <Td>{fP(actual.metros / e.t)} /km</Td>
                   <Td>{fD(e.fecha)}</Td>
                   <Td className="max-w-64 truncate">
-                    <button type="button" className="text-acento underline" onClick={() => abrirActividad(e.id)}>
+                    <button
+                      type="button"
+                      className="text-acento min-h-6 underline"
+                      onClick={() => abrirActividad(e.id)}
+                    >
                       {e.nombre || 'Carrera'}
                     </button>
                   </Td>

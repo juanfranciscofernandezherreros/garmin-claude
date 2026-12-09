@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-09
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: transformar la interfaz de Garmin-Claude en una aplicación deportiva premium, con máxima fidelidad a la referencia visual aprobada, conservando la arquitectura y todas las capacidades existentes.
 
@@ -187,6 +187,9 @@ La persona conserva el dashboard React conectado y puede abrir su HTML autoconte
 | P2 | Sustituir Android nativo o Connect IQ por otra tecnología | Excluido por la petición y la spec 0093 | baja | pendiente |
 | P3 | Cambiar algoritmos, recomendaciones, predicciones o planes deportivos | Fuera del alcance de presentación | baja | pendiente |
 | P4 | Ampliar la API o añadir métricas ausentes en el contrato actual | Requiere brecha demostrada y aprobación separada | media | pendiente |
+| P6 | Revisión manual con lector de pantalla y teclado completo de las diez pestañas (T040) | Solo hay axe automático y e2e de teclado; sin lector de pantalla | media | pendiente |
+| P7 | Comparación de imágenes píxel a píxel contra una línea base (T039) | Hay 180 capturas y e2e, pero no diff automático | baja | pendiente |
+| P8 | Rediseñar a medida cada pestaña distinta de Hoy y regenerar la carga más ligera (rendimiento +88 % aceptado) | Las demás pestañas toman el estilo común | baja | pendiente |
 | P5 | Optimización integral del producto más allá de evitar regresiones del rediseño | Requiere objetivo y aprobación independientes | baja | pendiente |
 
 ## Registro de cambios de la spec
@@ -202,3 +205,4 @@ La persona conserva el dashboard React conectado y puede abrir su HTML autoconte
 - 2026-12-09 — el propietario aprueba Hoy (T015) tras ver las capturas de `capturas/` (1672×941, 1920×1080 y 390×844, claro y oscuro) junto a la referencia. Se sigue con el resto de pestañas.
 - 2026-12-09 — el propietario acepta la regresión de rendimiento que queda tras optimizar (carga con datos pintados +88 %, filtrado +45 %, bytes +14 %; `evidencias/rendimiento.md`) para SC-009.
 - 2026-12-09 — el propietario aprueba las versiones de Hoy en claro (1672×941 y 1920×1080) y en móvil (390×844, claro y oscuro) de `capturas/` como referencias de T036 y T037.
+- 2026-12-09 — cerrada por Claude Code a petición del propietario («Ciérrala»): Hoy aprobado (claro, oscuro y móvil) y la regresión de rendimiento aceptada; 40+2 e2e, 106 pruebas, `build:offline` y comprobaciones en OK. T039 y T040 se cierran con lo ejecutado (capturas, e2e y axe) y sus límites pasan a P6 y P7; el resto de pestañas toma el estilo común (P8). Auditoría de Codex y «pásalo» pendientes.

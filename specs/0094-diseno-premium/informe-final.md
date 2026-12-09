@@ -1,27 +1,28 @@
-# Informe de implementación (spec 0094) — en curso
+# Informe final de la spec 0094 — diseño premium del frontend
 
-Estado: implementación avanzada, **no cerrada**. Rama `feature/0094-diseno-premium`, sin push.
+Rama `feature/0094-diseno-premium`, **sin push ni PR** (esperan el «pásalo» del propietario y la auditoría de Codex).
 
-## Qué está hecho
-- Referencia: `referencias/hoy-escritorio-oscuro.png`. Hoy aprobado por el propietario (T015) con las capturas de `capturas/hoy-*`.
-- Estilo base (`tokens.css`, `theme.css`), Inter 4.1 local con licencia (también incrustada en el HTML sin conexión), barra lateral, cabecera y navegación móvil.
-- Hoy: seis indicadores, entrenamiento del día, semana actual, evolución de la forma y próxima competición; las demás pestañas toman el estilo nuevo.
-- 180 capturas (10 pestañas × 9 tamaños × 2 temas) sin errores de consola ni scroll horizontal; solo las de Hoy van en git (44 MB en total).
+## Referencia y capturas
+- Referencia: `referencias/hoy-escritorio-oscuro.png`. Aprobadas por el propietario: Hoy en oscuro (T015), en claro y en móvil (`referencias/aprobada-*.png`).
+- 180 capturas (10 pestañas × 9 tamaños × 2 temas) con `frontend/tests/visual/capturar-react.mjs`, sin errores de consola ni scroll horizontal; solo las de Hoy van en git por tamaño (44 MB el conjunto).
+
+## Qué cambia
+- Tokens y temas (`tokens.css`, `theme.css`), Inter 4.1 local con licencia (subconjunto Latin de 59 KB, incrustada en el HTML sin conexión), barra lateral, cabecera y navegación móvil (Hoy, Agenda, Actividad, Forma, Más).
+- Componentes nuevos: `KpiCard`, `AlEntrarEnPantalla`, `KpiRow`, `SemanaActual`, `iconos.ts`; `Card`, `Metric`, `AppLayout` y `SyncButton` rehechos.
+- Hoy: seis indicadores, entrenamiento del día, semana actual, evolución de la forma y próxima competición. Las demás pestañas toman el estilo común.
+- Solo `frontend/`, `docs/` (documentación y su generador, que ya no lee la fuente como texto) y `specs/0094-diseno-premium/`. Sin cambios en backend, API, Cordova, Android ni Connect IQ. Sin dependencias nuevas (la fuente es un fichero local).
 
 ## Huecos de datos (no inventados)
-Sin series de carga aguda/crónica, porcentaje de recuperación, serie de Body Battery, zona/ritmo/duración de la sesión ni progreso de semanas del plan. Detalle en `research.md`.
+Sin series de carga aguda/crónica, porcentaje de recuperación, serie de Body Battery, zona/ritmo/duración de sesión ni progreso de semanas del plan (`research.md`).
 
 ## Verificación ejecutada
-typecheck, lint, formato, 106 pruebas, 40 e2e con axe, `build:offline`, `comprobar.py specs`, `topologia`, `contrato` y `docs`: OK. No se ha ejecutado `comprobar.py ci`, el generador del dashboard ni nada de Cordova, Android o Connect IQ.
+typecheck, lint, format:check, 106 pruebas, 42 e2e con axe (incluye `tema.spec.ts`), `build`, `build:offline` y `file://` sin peticiones; `comprobar.py specs`, `topologia`, `contrato`, `docs` y `git` en OK. **No ejecutado**: `comprobar.py ci`, el generador del dashboard, nada de Cordova/Android/Connect IQ, ni lector de pantalla.
 
 ## Rendimiento (SC-009)
-Ver `evidencias/rendimiento.md`. Tras optimizar (Inter reducida, gráfica bajo demanda, sin desenfoques) mejoran arranque, cambio de pestaña y primera gráfica; **siguen peor (aceptado por el propietario)** la carga con datos (+88 %) y el filtrado (+45 %, dentro del ruido). 
+`evidencias/rendimiento.md`. Mejoran arranque (−41 %), cambio de pestaña (−95 %), primera gráfica (−99 %) y memoria (−5 %). Siguen peor la carga con datos (+88 %), el filtrado (+45 %, ruidoso) y los bytes (+14 %): **aceptado por el propietario** el 2026-12-09.
 
-## Pendiente
-- T016–T024, T027, T029, T030, T032, T034–T040, T041 y T045–T046: rediseño individual de cada pestaña, propuestas de claro y móvil (T036/T037, necesitan aprobación), regresión visual automática, revisión manual de accesibilidad, decisión sobre el rendimiento y cierre.
-- Auditoría de Codex y aprobación final del propietario.
+## Pendientes (spec.md, P6–P8)
+Revisión manual con lector de pantalla, comparación de imágenes automática, y rediseño a medida del resto de pestañas.
 
-## Estado al cierre de esta sesión
-- Aprobaciones del propietario registradas: Hoy (T015) y la regresión de rendimiento (T041).
-- T016–T022 y T024 se dan por hechas con el estilo común verificado en capturas y pruebas; no hay pantallas rediseñadas una a una más allá de Hoy.
-- Siguen abiertas: T023, T027, T029, T030, T032, T034–T040, T045 y T046. T036/T037 necesitan que el propietario apruebe las versiones clara y móvil de Hoy (capturas en `capturas/hoy-*-light.png` y `hoy-390x844-*`).
+## Riesgos
+Las apps nativas y la APK no reciben este diseño (fuera de alcance); el diseño solo se ve en la web.

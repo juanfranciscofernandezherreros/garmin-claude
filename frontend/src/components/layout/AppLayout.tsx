@@ -178,7 +178,7 @@ export function AppLayout() {
                   {' · '}
                   <button
                     type="button"
-                    className="text-acento underline"
+                    className="text-acento px-1 py-2 underline"
                     onClick={() => {
                       void dashboard.refetch();
                       void vistas.refetch();

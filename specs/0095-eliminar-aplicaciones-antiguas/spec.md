@@ -123,3 +123,4 @@ El propietario y los agentes encuentran solo procesos, verificaciones y document
 
 - 2026-12-09 — creada como borrador a partir de la auditoría de `main` 4fda04c; no se ha modificado código de producto.
 - 2026-12-09 — el propietario aprueba la especificación 0095; se autoriza preparar el plan, las tareas y el análisis, sin autorización de implementación.
+- 2026-12-09 — el propietario aprueba el plan 0095; se autoriza a Claude Code a iniciar T001 en la rama aprobada. Sin autorización de push, PR, merge ni publicación.

@@ -99,4 +99,4 @@ Commits pequeños por fase en esta rama. Si una fase rompe API o cálculos, reve
 | Principio VI actual | Retirar los productos que la petición elimina expresamente y modificar la constitución a v5.0.0 | Conservar las salidas contradictorias supondría incumplir el objetivo de eliminación definitiva y perpetuar soporte muerto. |
 | Principio VII actual | Sustituir generación HTML por verificación directa API/React conectada | La generación construye justo el artefacto de distribución retirado; no sirve como validación de la arquitectura objetivo. |
 
-**Aprobación del plan**: pendiente del propietario. No empezar implementación hasta que conste explícitamente en `plan.md` y en el registro de `spec.md`.
+**Aprobación del plan**: aprobado por el propietario el 2026-12-09. Claude Code puede iniciar T001; la aprobación no autoriza push, PR, merge ni publicación.

@@ -7,6 +7,8 @@ import { ir, RUTAS, vigilar } from './comun';
 const CAPTURAS = process.env.GARMIN_CAPTURAS;
 
 async function dibujadas(zona: Locator, donde: string) {
+  // ECharts se carga bajo demanda: se deja un margen antes de contar las gráficas de la vista
+  await zona.page().waitForTimeout(500);
   const graficas = zona.locator('[role="img"][aria-label][style]');
   const cuantas = await graficas.count();
   for (let i = 0; i < cuantas; i++) {

@@ -84,9 +84,9 @@ export function SemanaActual({ v, hoy }: { v: Vistas; hoy: string }) {
         <div className="px-2">
           <dt className="text-suave text-xs">Cumplimiento</dt>
           <dd className="text-lg font-semibold">{pct} %</dd>
-          <progress className="w-full" max={100} value={pct} aria-label="Kilómetros de la semana frente al plan" />
         </div>
       </dl>
+      <progress className="mt-2 w-full" max={100} value={pct} aria-label="Kilómetros de la semana frente al plan" />
     </Card>
   );
 }

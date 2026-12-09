@@ -20,14 +20,14 @@
 - [x] La modificación constitucional necesaria queda identificada y versionada como propuesta mayor.
 - [x] Se define que las especificaciones históricas no se borran ni reescriben.
 - [x] Criterios de éxito comprobables y estados límite incluidos.
-- [ ] Aprobación del propietario de esta especificación.
+- [x] Aprobación del propietario de esta especificación (registrada en `spec.md`, 2026-12-09).
 
 ## Alcance y dependencias
 
 - [x] Se excluyen Capacitor, Tailscale, cambios de esquema, algoritmos y escrituras Garmin.
 - [x] Se explicita que no se modifica código durante análisis/planificación.
 - [x] La implementación queda condicionada a la aprobación del plan.
-- [ ] El plan debe desglosar la matriz completa de rutas de referencias en tareas verificables.
+- [x] El plan y T001 exigen una matriz archivo por archivo antes de borrar; su ejecución queda pendiente de implementación.
 
 ## Notas
 

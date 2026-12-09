@@ -1203,51 +1203,6 @@ CAPAS_BACKEND = ("api", "cli", "config", "domain", "integrations", "repositories
 PROHIBIDO_EN_FRONTEND = re.compile(r"pg8000|garminconnect|datos_bd|plan_bd|app\.repositories|garmin_tokens|SUPABASE_DB_URL|GARMIN_DB_URL|postgres(?:ql)?://")
 
 
-# Lo único de ui/ que puede ir en la página (spec 0089, T058): formato, nombres de los tipos, lo que apunta el usuario
-# y comparar sin conexión. El resto son cálculos y los entrega el backend.
-UI_DE_PRESENTACION = ("formato", "tipos", "notas", "comidas", "comparar")
-UI_CON_CALCULOS = ("plan", "salud", "forma", "actividad", "agenda", "nutricion", "articulos", "peso", "resumen")
-# Cálculos de la comparación: solo pages/comparar.js los llama, y solo sin la API (excepción de T056)
-SOLO_SIN_CONEXION = ("compararActividades", "resumenComparacion", "textoParaClaude")
-FUNCION_JS = re.compile(r"^(?:async\s+)?function\s+(\w+)|^const\s+(\w+)\s*=\s*(?:\([^()\n]*\)|\w+)\s*=>", re.M)
-
-
-def _calculos_en_frontend(base, ficheros):
-    """El frontend no ensambla ni llama a los cálculos de ui/*.js."""
-    def funciones(ruta):
-        return {a or b for a, b in FUNCION_JS.findall(ruta.read_text(encoding="utf-8"))}
-
-    errores = []
-    ensamblador = base / "frontend" / "ensamblar.py"
-    if ensamblador.is_file():
-        m = re.search(r"^LOGICA_UI = \(([^)]*)\)", ensamblador.read_text(encoding="utf-8"), re.M)
-        for nombre in re.findall(r'"(\w+)"', m.group(1) if m else ""):
-            if nombre not in UI_DE_PRESENTACION:
-                errores.append(f"frontend/ensamblar.py mete ui/{nombre}.js en la página: esos cálculos son del backend")
-    codigo = [f for f in ficheros if f.suffix in (".js", ".html")]
-    propias = set().union(*(funciones(f) for f in codigo)) if codigo else set()
-    prohibidas = set()
-    for nombre in UI_CON_CALCULOS:
-        ruta = base / "ui" / f"{nombre}.js"
-        if ruta.is_file():
-            prohibidas |= funciones(ruta)
-    prohibidas -= propias  # presentación que el frontend define por su cuenta
-    for f in codigo:
-        texto = f.read_text(encoding="utf-8", errors="replace")
-        donde = f.relative_to(base).as_posix()
-        for marca in re.findall(r"/\*__(\w+?)_JS__\*/", texto):
-            if marca != "PAGINA" and marca.lower() not in UI_DE_PRESENTACION:
-                errores.append(f"{donde} incluye ui/{marca.lower()}.js, que tiene cálculos")
-        for nombre in sorted(prohibidas):
-            if re.search(rf"(?<![.\w]){nombre}\(", texto):
-                errores.append(f"{donde} llama a {nombre}() de ui/: la página solo pinta las vistas del backend")
-        if f.name != "comparar.js":
-            for nombre in SOLO_SIN_CONEXION:
-                if re.search(rf"(?<![.\w]){nombre}\(", texto):
-                    errores.append(f"{donde} compara con {nombre}(): solo la página sin conexión, en pages/comparar.js")
-    return errores
-
-
 # Web de React (spec 0093): lo que cada carpeta de src/ no puede importar
 CAPAS_REACT_PROHIBIDAS = {"api": ("app", "components", "features"), "data": ("app", "components", "features"),
                           "utils": ("api", "app", "components", "data", "features"),
@@ -1348,7 +1303,6 @@ def topologia(raiz=None):
         m = PROHIBIDO_EN_FRONTEND.search(f.read_text(encoding="utf-8", errors="replace"))
         if m:
             errores.append(f"{f.relative_to(base).as_posix()} nombra «{m.group(0)}»: el frontend solo usa la API")
-    errores += _calculos_en_frontend(base, ficheros)
     # Spec 0091: el Python de producto vive en backend/ y no queda ninguna conexión a una base remota
     errores += [f"{f.name} está en la raíz: el Python de producto va en backend/" for f in sorted(base.glob("*.py"))
                 if f.name != "comprobar.py"]
@@ -1473,8 +1427,7 @@ def _ci_frontend(_=None):
     print("Pruebas del frontend sin navegador")
     entorno = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     codigo = 0
-    for orden in ([sys.executable, "-m", "unittest", "discover", "-s", "frontend/tests"],
-                  [shutil.which("node"), "--test", "frontend/tests/http-client.test.js"]):
+    for orden in ([sys.executable, "-m", "unittest", "discover", "-s", "frontend/tests"],):
         r = subprocess.run(orden, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
                            env=entorno, timeout=600)
         if r.returncode:
@@ -1710,7 +1663,7 @@ def docs(ruta=None):
     cp = (ROOT / "comprobar.py").read_text(encoding="utf-8")
     modos = re.findall(r'"(\w+)"\s*:', re.search(r"modos = \{([^}]*)\}", cp)[1])
     for m in faltan("modo", modos, codigos): errores.append(f"falta el modo «{m}» de comprobar.py")
-    tabs = re.findall(r'<button data-t="(\w+)"', (ROOT / "frontend" / "src" / "pages" / "plantilla.html").read_text(encoding="utf-8"))
+    tabs = re.findall(r"ruta: '(\w+)'", (ROOT / "frontend" / "src" / "app" / "tabs.ts").read_text(encoding="utf-8"))
     for t in faltan("pestaña", tabs, codigos): errores.append(f"falta la pestaña «{t}»")
     skills = sorted(p.name for p in (ROOT / ".claude" / "skills").iterdir() if p.is_dir())
     for s in faltan("skill", skills, texto): errores.append(f"falta el skill «{s}»")
@@ -1866,19 +1819,14 @@ def android(ruta=None):
 
 
 def tarjetas_dashboard(raiz=None):
-    """[(función, título)] de cada tarjeta del dashboard: <h2> con texto fijo, en frontend/src/ y ui/*.js (specs 0034, 0089 y 0091)."""
+    """[(fichero, título)] de cada tarjeta del dashboard: `<Card title="…">` con texto fijo en frontend/src/ (specs 0034 y 0093)."""
     raiz = Path(raiz) if raiz else ROOT
-    codigo = [*sorted((raiz / "frontend" / "src").rglob("*.js")), *sorted((raiz / "ui").glob("*.js"))]
-    src = "\n".join(p.read_text(encoding="utf-8") for p in codigo)
-    fn, pares = None, []
-    for linea in src.split("\n"):
-        m = re.match(r"\s*(?:async\s+)?function (\w+)\(", linea)
-        if m:
-            fn = m.group(1)
-        for t in re.findall(r"<h2[^>]*>([^<$]+)", linea):
+    pares = []
+    for p in sorted((raiz / "frontend" / "src").rglob("*.tsx")):
+        for t in re.findall(r'<Card\b[^>]*?\btitle="([^"{]+)"', p.read_text(encoding="utf-8"), re.S):
             t = re.sub(r"\s*[·:(].*$", "", t).strip()
-            if t and (fn, t) not in pares:
-                pares.append((fn, t))
+            if t and (p.name, t) not in pares:
+                pares.append((p.name, t))
     return pares
 
 
@@ -1890,9 +1838,9 @@ def _paridad(base, errores, avisos):
         errores.append("falta android/paridad.json (lista de tarjetas del dashboard en la app nativa)")
         return
     lista = json.loads(f.read_text(encoding="utf-8")).get("tarjetas", [])
-    conocidas = {(e.get("funcion"), e.get("titulo")) for e in lista}
+    conocidas = {e.get("titulo") for e in lista}
     for fn, t in tarjetas_dashboard(base.parent):
-        if (fn, t) not in conocidas:
+        if t not in conocidas:
             errores.append(f"tarjeta del dashboard sin llevar a la app nativa: «{t}» ({fn}). Añádela a la app y a android/paridad.json")
     ui = base / "app" / "src" / "main" / "java" / "com" / "misentrenamientos" / "nativa" / "ui"
     pend = []

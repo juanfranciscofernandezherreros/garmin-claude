@@ -1,17 +1,16 @@
 // Rendimiento de la web con los fixtures inventados (spec 0093, T005; SC-007). Se repite igual tras cada fase.
 //
-//   node frontend/tests/performance/benchmark.cjs [--react] [--json fichero] [--build "orden de compilación"]
-// --react: la web nueva; sin ello, la anterior. Para compararlas, se alternan en la misma sesión.
+//   node frontend/tests/performance/benchmark.cjs [--json fichero] [--build "orden de compilación"]
 //
 // Cinco ejecuciones de cada flujo en un navegador sin ventana y con la caché desactivada; se compara la mediana.
 // Mide hasta que lo pedido está en la página y pintado, no un tiempo de espera fijo.
-// --build: orden que compila la interfaz; por defecto, el montaje de hoy (frontend/ensamblar.py).
+// --build: orden que compila la interfaz; por defecto, npm run build.
 'use strict';
 const {execSync} = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const {conNavegador, espera, ROOT, PYTHON, REACT, LISTA} = require('../lib/navegador.cjs');
+const {conNavegador, espera, ROOT, PYTHON, LISTA} = require('../lib/navegador.cjs');
 
 const VECES = 5;
 const FRENO_CPU = 4;  // como un móvil modesto: tiempos más largos y menos sensibles al ruido del equipo
@@ -20,31 +19,17 @@ const mediana = (v) => [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)];
 const redondo = (v) => Math.round(v * 10) / 10;
 
 // Lo que depende de la interfaz que se mide. Al migrar se cambia SOLO esto: qué se pulsa y cuándo está hecho
-const FLUJOS_ANTERIOR = {
-  cambioPestana: {preparar: null, accion: `document.querySelector('#tabs > button[data-t="rs"]').click()`,
-    hecho: `(()=>{const e=document.querySelector('#rs');return !e.hidden&&e.innerText.length>100&&!!e.querySelector('svg')})()`},
-  grafica: {preparar: null, accion: `document.querySelector('#tabs > button[data-t="rd"]').click()`,
-    hecho: `(()=>{const e=document.querySelector('#rd');return !e.hidden&&e.querySelectorAll('svg path, svg rect').length>10})()`},
-  filtrado: {preparar: {accion: `document.querySelector('#tabs > button[data-t="ls"]').click()`,
-                        hecho: `document.querySelectorAll('#ls .act').length === 5`},
-    accion: `document.querySelector('.chip[data-t="strength_training"]').click()`,
-    hecho: `document.querySelectorAll('#ls .act').length === 1`},
-};
-
 const pulsar = (ruta) => `document.querySelector('nav#secciones a[href$="/${ruta}"]').click()`;
 const enRuta = (ruta, condicion) => `(()=>{const e=document.querySelector('main');return location.hash.startsWith('#/${ruta}')&&${condicion}})()`;
 const FILAS = `document.querySelectorAll('main ul li > button').length`;
-const FLUJOS_REACT = {
+const FLUJOS = {
   cambioPestana: {preparar: null, accion: pulsar('resumen'), hecho: enRuta('resumen', `e.innerText.length>100&&!!e.querySelector('svg')`)},
   grafica: {preparar: null, accion: pulsar('forma'), hecho: enRuta('forma', `e.querySelectorAll('svg path, svg rect').length>10`)},
   filtrado: {preparar: {accion: pulsar('actividad'), hecho: enRuta('actividad', `${FILAS}===5`)},
     accion: `[...document.querySelectorAll('[aria-label="Tipo de actividad"] button')].find(b=>/fuerza/i.test(b.textContent)).click()`,
     hecho: `${FILAS}===1`},
 };
-const FLUJOS = REACT ? FLUJOS_REACT : FLUJOS_ANTERIOR;
-const RECORRIDO = REACT
-  ? ['hoy', 'resumen', 'agenda', 'forma', 'actividad', 'plan', 'articulos', 'nutricion', 'notas', 'peso'].map(pulsar)
-  : ['hoy', 'rs', 'ag', 'rd', 'ls', 'pl', 'ar', 'nu', 'no', 'ps'].map(t => `document.querySelector('#tabs > button[data-t="${t}"]').click()`);
+const RECORRIDO = ['hoy', 'resumen', 'agenda', 'forma', 'actividad', 'plan', 'articulos', 'nutricion', 'notas', 'peso'].map(pulsar);
 
 // De la acción a lo pintado, medido dentro de la página
 const cronometrar = (accion, hecho) => `new Promise((ok, mal) => {
@@ -60,12 +45,11 @@ const cronometrar = (accion, hecho) => `new Promise((ok, mal) => {
 
 function compilar(orden) {
   const salida = fs.mkdtempSync(path.join(os.tmpdir(), 'garmin-claude-build-'));
-  const montar = `"${PYTHON}" -c "import sys;sys.path.insert(0,'.');from frontend import ensamblar;ensamblar.construir_dist(r'${salida}')"`;
   const tiempos = [];
   try {
     for (let i = 0; i < VECES; i++) {
       const t0 = process.hrtime.bigint();
-      execSync(orden || montar, {cwd: ROOT, stdio: 'ignore'});
+      execSync(orden, {cwd: ROOT, stdio: 'ignore'});
       tiempos.push(Number(process.hrtime.bigint() - t0) / 1e6);
     }
   } finally {
@@ -146,7 +130,7 @@ async function trabajo({cdp, evaluar, hasta, abrir, errores, oyentes, version}) 
     apunta('memoriaMovilBytes', metrics.find(m => m.name === 'JSHeapUsedSize').value);
     apunta('nodosDom', metrics.find(m => m.name === 'Nodes').value);
   }
-  medidas.compilacionMs = compilar(argumento('--build') || (REACT ? 'npm --prefix frontend run build' : null));
+  medidas.compilacionMs = compilar(argumento('--build') || 'npm --prefix frontend run build');
 
   const resultado = {
     fecha: new Date().toISOString().slice(0, 10), navegador: version, node: process.version,

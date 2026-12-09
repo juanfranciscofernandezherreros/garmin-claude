@@ -5,18 +5,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: [
-      'dist',
-      'dist-react',
-      'dist-offline',
-      'node_modules',
-      'src/api/generated',
-      'src/components/*.js',
-      'src/pages',
-      'src/http',
-      '**/*.cjs',
-      'tests/*.js',
-    ],
+    ignores: ['dist', 'dist-react', 'dist-offline', 'node_modules', 'src/api/generated', '**/*.cjs'],
   },
   {
     files: ['**/*.{ts,tsx}'],

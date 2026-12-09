@@ -1,42 +1,42 @@
 {
  "hoy": [
-  "renderHoy",
+  "HoyPage",
   "Última sincronización con Garmin; sesión de hoy y sus pasos («Qué hacer»), qué comer hoy, próxima carrera y semana; valoración de recuperación solo con señales de hoy; franja «Cómo estás» con sueño, VFC, pulso y Body Battery; pasos y calorías de hoy."
  ],
- "rs": [
-  "renderRs",
-  "El Resumen de `coach.py`: veredicto, frases del entrenador en lista, KPI, lo que va bien, lo que vigilar y consejos."
+ "resumen": [
+  "ResumenPage",
+  "El resumen del entrenador: veredicto, frases del entrenador en lista, KPI, lo que va bien, lo que vigilar y consejos."
  ],
- "ag": [
-  "renderAg",
-  "Una tarjeta por día: plan, lo hecho, recuperación, valoración (`agVerdict`) y consejo. Las semanas antiguas salen plegadas (spec 0029)."
+ "agenda": [
+  "AgendaPage",
+  "Una tarjeta por día: plan, lo hecho, recuperación, valoración y consejo. Las semanas antiguas salen plegadas (spec 0029)."
  ],
- "rd": [
-  "renderRd",
+ "forma": [
+  "FormaPage",
   "Zapatillas, estado de entrenamiento y equilibrio de carga de Garmin; VO2 máx., predicciones de carrera, umbral de lactato (ritmo, FC, potencia), mejores marcas y gráficas de recuperación y pasos de 30 días."
  ],
- "ls": [
-  "renderLs",
-  "Lista filtrable de actividades, de 20 en 20 con «Ver 20 más» (spec 0029); cada una abre su ficha (`openAct`)."
+ "actividad": [
+  "ActivityListPage",
+  "Lista filtrable de actividades, de 20 en 20 con «Ver 20 más» (spec 0029); cada una abre su ficha."
  ],
- "pl": [
-  "renderPl",
-  "Objetivo y fases, calendario mensual (`renderCal`), próximas carreras, ritmos de referencia y cumplimiento semanal."
+ "plan": [
+  "PlanPage",
+  "Objetivo y fases, calendario mensual, próximas carreras, ritmos de referencia y cumplimiento semanal."
  ],
- "ar": [
-  "renderAr",
+ "articulos": [
+  "ArticulosPage",
   "Artículos: explicaciones del plan (`textos.articulos`), con las fechas sacadas del calendario."
  ],
- "nu": [
-  "renderNu",
-  "Mi agenda de comidas (apuntar lo comido, spec 0064), calendario de comidas día a día, calorías y carbohidratos por tipo de día (`nutDay`), proyección y menús de ejemplo."
+ "nutricion": [
+  "NutricionPage",
+  "Mi agenda de comidas (apuntar lo comido, spec 0064), calendario de comidas día a día, calorías y carbohidratos por tipo de día, proyección y menús de ejemplo."
  ],
- "no": [
-  "renderNo",
-  "Agenda de notas: crear, editar y borrar en el ordenador, con `notas_local.py`."
+ "notas": [
+  "NotasPage",
+  "Agenda de notas: crear, editar y borrar en el ordenador."
  ],
- "ps": [
-  "renderPs",
+ "peso": [
+  "PesoPage",
   "Mediciones de la báscula (spec 0060): última medición con la diferencia respecto a la anterior en cada valor, próxima revisión de los lunes, gráficas de peso y músculo y de grasa y agua, e historial."
  ]
 }

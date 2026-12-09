@@ -1,4 +1,4 @@
-// Mismo orden y momentos que ui/comidas.js: el número es lo que se guarda y ordena dentro del día.
+// Mismos momentos y orden que la app nativa: el número es lo que se guarda y ordena dentro del día.
 import type { Comida } from '@/api/types';
 
 export const MOMENTOS = [

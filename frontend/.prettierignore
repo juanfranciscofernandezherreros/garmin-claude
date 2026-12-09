@@ -4,15 +4,7 @@ dist-offline
 node_modules
 package-lock.json
 src/api/generated
-src/components/*.js
-src/pages
-src/http
-src/styles/dashboard.css
-src/styles/mobile.css
-src/*.html
-src/*.js
 tests/fixtures
-tests/*.js
 tests/lib
 tests/performance
 tests/visual

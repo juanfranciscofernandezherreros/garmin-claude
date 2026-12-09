@@ -5,7 +5,7 @@
   python frontend/montaje.py pagina < s.json  la página con ese snapshot dentro, por la salida estándar
 
 Compila con Node solo cuando cambia el código (huella de los ficheros de entrada). Los errores salen por la salida de
-error en líneas «montaje: …», que no citan datos. La web anterior sigue en ensamblar.py.
+error en líneas «montaje: …», que no citan datos.
 """
 import hashlib
 import json

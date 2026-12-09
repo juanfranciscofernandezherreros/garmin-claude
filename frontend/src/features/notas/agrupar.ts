@@ -1,4 +1,4 @@
-// La misma regla que ui/notas.js y NotasPantalla.kt: de hoy en adelante primero (el más próximo arriba) y después los
+// La misma regla que NotasPantalla.kt: de hoy en adelante primero (el más próximo arriba) y después los
 // pasados (el más reciente arriba). Dentro de un día, en orden de creación.
 import type { Nota } from '@/api/types';
 

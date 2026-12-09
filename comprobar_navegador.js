@@ -1,7 +1,7 @@
 // Comprobación del dashboard en un navegador sin ventana (spec 0016).
 // Lo lanza `comprobar.py navegador`, que arranca Edge o Chrome con --remote-debugging-port y lo cierra al terminar.
 // Uso: node comprobar_navegador.js <puerto> <url file:///…/dashboard.html> [opciones en JSON]
-// Con {"conectado":true,…} comprueba el frontend conectado (spec 0089, T023); lo lanza frontend/tests/dashboard-regression.js.
+// Con {"conectado":true,…} comprueba el frontend conectado (spec 0089, T023).
 // Sin dependencias: usa fetch y WebSocket de Node (v22 o superior). Imprime un JSON {errores, avisos, resumen}.
 
 const [puerto, url, opciones] = process.argv.slice(2);

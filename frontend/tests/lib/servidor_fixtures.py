@@ -1,6 +1,6 @@
 """La web conectada con los fixtures de la spec 0093 (T004 y T005). DATOS INVENTADOS: sin base, sin Garmin y sin .env.
 
-  python frontend/tests/lib/servidor_fixtures.py PUERTO [react]   («react»: la web nueva en vez de la anterior)
+  python frontend/tests/lib/servidor_fixtures.py PUERTO
 
 Solo en 127.0.0.1: PUERTO sirve la página (y en /base-caida/ la misma apuntando a una API sin base), PUERTO+1 contesta
 como la API con los fixtures «completo» y PUERTO+2 con el error «base no disponible». Solo lecturas: no guarda nada.
@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 
 import comprobar  # noqa: E402
-from frontend import ensamblar, montaje, serve  # noqa: E402
+from frontend import montaje, serve  # noqa: E402
 
 FIXTURES = ROOT / "frontend" / "tests" / "fixtures"
 
@@ -87,10 +87,10 @@ def servir(puerto, manejador):
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
 
 
-def main(base, react=False):
+def main(base):
     carpeta = Path(tempfile.mkdtemp(prefix="garmin-claude-fix-"))
     try:
-        construir = montaje.construir_dist if react else ensamblar.construir_dist
+        construir = montaje.construir_dist
         construir(carpeta, origen_api=f"http://127.0.0.1:{base + 1}")
         construir(carpeta / "base-caida", origen_api=f"http://127.0.0.1:{base + 2}")
         origen = f"http://127.0.0.1:{base}"
@@ -105,4 +105,4 @@ def main(base, react=False):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), sys.argv[2:] == ["react"])
+    main(int(sys.argv[1]))

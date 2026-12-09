@@ -1,47 +1,94 @@
+import { Calendar, Info, Route, Timer, Trophy, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router';
 import type { Esquemas, Vistas } from '@/api/types';
+import { TimeSeriesChart } from '@/components/charts/TimeSeriesChart';
 import { Card, Grid } from '@/components/common/Card';
 import { Metric, Metrics } from '@/components/common/MetricCard';
 import { ConVistas } from '@/components/common/QueryView';
 import { Steps } from '@/components/common/Steps';
 import { Button } from '@/components/ui/button';
 import { useFicha } from '@/features/fichas/useFicha';
-import { diasEntre, hoyIso, lunesDe } from '@/utils/dates';
+import { diasEntre, hoyIso } from '@/utils/dates';
 import { fD, fN, fR } from '@/utils/format';
+import { KpiRow } from './KpiRow';
 import { PasosHoy } from './PasosHoy';
 import { ComoEstas, Veredicto } from './Recuperacion';
+import { IconoSesion, SemanaActual } from './SemanaActual';
 
-function Sesion({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string }) {
+function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string }) {
   const { abrirSesion, abrirActividad } = useFicha();
   const p = v.agenda.find((d) => d.fecha === dia);
   const manana = dia !== hoy;
+  const r = v.salud.recuperacion;
+  const estado = !p
+    ? null
+    : p.hecho
+      ? 'Hecho'
+      : p.pendiente
+        ? 'Pendiente'
+        : p.tipo === 'rest'
+          ? 'Descanso'
+          : 'Planificado';
   return (
     <Card
       title={`${manana ? 'Mañana' : 'Hoy'} · ${fD(dia)}`}
-      className="border-l-4 md:col-span-12"
+      icono={p ? <IconoSesion tipo={p.tipo} titulo={p.titulo} className="size-4" /> : undefined}
+      aside={
+        estado && (
+          <span className="border-acento/40 bg-acento/10 text-acento rounded-full border px-2.5 py-0.5 text-xs font-medium">
+            {estado}
+          </span>
+        )
+      }
+      className="border-l-4 md:col-span-7"
       style={{ borderLeftColor: p?.color }}
     >
       {p ? (
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="text-2xl" aria-hidden="true">
-            {p.icono || '😴'}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-lg font-semibold">{p.titulo}</p>
-            <p className="text-suave">
-              {p.km ? `${fR(p.km)} km · ` : ''}
-              {p.comida ? `${p.comida.kcal} kcal` : ''}
-            </p>
+        <>
+          <div className="flex flex-wrap items-start gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-2xl leading-tight font-bold">{p.titulo}</p>
+              {p.macro && <p className="text-suave mt-0.5">{p.macro}</p>}
+              <p className="text-suave mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1">
+                {p.km > 0 && (
+                  <span className="text-texto inline-flex items-center gap-1.5">
+                    <Route className="text-suave size-4" aria-hidden="true" />
+                    {fR(p.km)} km
+                  </span>
+                )}
+                {p.comida && (
+                  <span className="text-texto inline-flex items-center gap-1.5">
+                    <Timer className="text-suave size-4" aria-hidden="true" />
+                    {p.comida.kcal} kcal
+                  </span>
+                )}
+              </p>
+            </div>
+            <Button variante="principal" className="bg-boton border-boton text-white" onClick={() => abrirSesion(dia)}>
+              Ver sesión
+            </Button>
           </div>
-          <Button variante="principal" onClick={() => abrirSesion(dia)}>
-            Ver sesión
-          </Button>
-        </div>
+          {p.pasos.length > 0 && (
+            <div className="mt-3">
+              <h3 className="mb-1 text-sm font-semibold">Pasos del entrenamiento</h3>
+              <Steps color={p.color} pasos={p.pasos.map((x) => [x.titulo, x.texto] as const)} />
+            </div>
+          )}
+        </>
       ) : (
         <p className="text-lg font-semibold">Fuera del plan</p>
       )}
+      {r && (
+        <div className="bg-tarjeta2 border-borde mt-3 flex items-start gap-2.5 rounded-xl border p-3 text-sm">
+          <Info className="text-acento mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <p>
+            <b>Recomendación · {r.titulo}.</b>{' '}
+            <span className="text-suave">{r.motivos.length ? `Motivo: ${r.motivos.join(' · ')}` : r.texto}</span>
+          </p>
+        </div>
+      )}
       {manana && (
-        <div className="mt-2">
+        <div className="mt-3">
           <p className="text-suave">Hoy hecho:</p>
           <ul>
             {(v.hechas[hoy] ?? []).map((h) => (
@@ -56,6 +103,65 @@ function Sesion({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string }) {
             Ver el plan de hoy
           </button>
         </div>
+      )}
+    </Card>
+  );
+}
+
+function Evolucion({ v }: { v: Vistas }) {
+  const s = v.forma.series;
+  if (s.inicio.length < 2) {
+    return (
+      <Card title="Evolución de la forma" icono={<TrendingUp className="size-4" />} className="md:col-span-7">
+        <p className="text-suave">
+          Aún no hay suficientes carreras para dibujar la evolución. Aparecerá tras sincronizar.
+        </p>
+      </Card>
+    );
+  }
+  return (
+    <Card title="Evolución de la forma" icono={<TrendingUp className="size-4" />} className="md:col-span-7">
+      <TimeSeriesChart
+        titulo="Evolución de la forma · FC media y eficiencia en carrera"
+        alto={230}
+        ejesPropios
+        x={s.inicio.map((i) => fD(i))}
+        series={[
+          { nombre: 'FC media', color: 'var(--c-carga)', y: s.fc, formato: (n) => `${Math.round(n)} ppm` },
+          { nombre: 'Eficiencia (m/latido)', color: 'var(--c-vfc)', y: s.efMedia, formato: (n) => `${fN(n, 2)} m` },
+        ]}
+      />
+      <p className="text-suave text-xs">Series de las carreras; la carga aguda y crónica no llegan como serie.</p>
+    </Card>
+  );
+}
+
+function Competicion({ v, hoy }: { v: Vistas; hoy: string }) {
+  const proxima = v.carreras.find((c) => c.fecha >= hoy);
+  const faltan = proxima ? diasEntre(hoy, proxima.fecha) : 0;
+  return (
+    <Card title="Próxima competición" icono={<Trophy className="size-4" />} className="md:col-span-5">
+      {proxima ? (
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-xl leading-tight font-semibold">{proxima.nombre}</p>
+            <p className="text-suave mt-2 flex items-center gap-2">
+              <Calendar className="size-4" aria-hidden="true" />
+              {fD(proxima.fecha)}
+              {proxima.provisional ? ' · fecha provisional' : ''}
+            </p>
+            <p className="text-suave mt-1 flex items-center gap-2">
+              <Route className="size-4" aria-hidden="true" />
+              {proxima.distancia}
+            </p>
+          </div>
+          <div className="bg-tarjeta2 border-borde shrink-0 rounded-xl border px-4 py-2 text-center">
+            <b className="block text-3xl leading-none">{faltan === 0 ? '¡Hoy!' : faltan}</b>
+            {faltan !== 0 && <span className="text-suave text-sm">días</span>}
+          </div>
+        </div>
+      ) : (
+        <p className="text-suave">Sin carreras próximas</p>
       )}
     </Card>
   );
@@ -86,9 +192,6 @@ function Hoy({ v }: { v: Vistas }) {
   const alDia = v.hoy === hoy;
   const dia = v.agenda.find((d) => d.fecha === hoy)?.tarjeta ?? hoy;
   const p = v.agenda.find((d) => d.fecha === dia);
-  const proxima = v.carreras.find((c) => c.fecha >= hoy);
-  const faltan = proxima ? diasEntre(hoy, proxima.fecha) : 0;
-  const semana = v.kmSemanas[lunesDe(hoy)] ?? { plan: 0, hecho: 0 };
   const ultima = v.actividad.lista[0];
   // La comida es siempre la de hoy, aunque la tarjeta de la sesión ya enseñe mañana
   const comida = alDia ? v.comidaHoy : (v.calendarioComidas?.dias[hoy]?.comida ?? null);
@@ -96,12 +199,17 @@ function Hoy({ v }: { v: Vistas }) {
 
   return (
     <>
-      <p className="text-suave mt-3">
-        {sincronizacion.texto}
-        {sincronizacion.aviso && <b className="text-warn"> {sincronizacion.aviso}</b>}
-      </p>
+      {sincronizacion.aviso && (
+        <p className="text-warn mt-3">
+          <b>{sincronizacion.aviso}</b>
+        </p>
+      )}
+      <KpiRow v={v} />
       <Grid>
-        <Sesion v={v} hoy={hoy} dia={dia} />
+        <Entrenamiento v={v} hoy={hoy} dia={dia} />
+        <SemanaActual v={v} hoy={hoy} />
+        <Evolucion v={v} />
+        <Competicion v={v} hoy={hoy} />
         {recuperacion && <Veredicto r={recuperacion} />}
         {p && p.pasos.length > 0 && (
           <Card title="Qué hacer" className="md:col-span-6">
@@ -112,40 +220,14 @@ function Hoy({ v }: { v: Vistas }) {
           </Card>
         )}
         {comida && <Comida comida={comida} />}
-        <Card title="Próxima carrera" className="md:col-span-6">
-          {proxima ? (
-            <>
-              <p className="text-lg font-semibold">{proxima.nombre}</p>
-              <p className="text-suave">
-                {proxima.distancia} · {fD(proxima.fecha)}
-                {proxima.provisional ? ' · fecha provisional' : ''}
-              </p>
-              <p className="mt-2 text-3xl font-bold">{faltan === 0 ? '¡Hoy!' : `${faltan} días`}</p>
-            </>
-          ) : (
-            <p className="text-suave">Sin carreras próximas</p>
-          )}
-        </Card>
-        <Card title="Esta semana" className="md:col-span-6">
-          <p className="text-lg font-semibold">
-            {fN(semana.hecho)} <span className="text-suave text-sm">de {Math.round(semana.plan)} km</span>
-          </p>
-          <progress
-            className="my-2 w-full"
-            max={100}
-            value={semana.plan ? Math.min(100, (semana.hecho / semana.plan) * 100) : 0}
-            aria-label="Kilómetros de la semana frente al plan"
-          />
-          {ultima && (
-            <p className="text-suave">
-              Última actividad:{' '}
-              <button type="button" className="text-acento underline" onClick={() => abrirActividad(ultima.id)}>
-                {ultima.nombre || (ultima.tipo && v.actividad.tipos[ultima.tipo]?.nombre) || 'Actividad'}
-              </button>{' '}
-              · {fD(ultima.inicio)}
-            </p>
-          )}
-        </Card>
+        {ultima && (
+          <Card title="Última actividad" className="md:col-span-6">
+            <button type="button" className="text-acento text-left underline" onClick={() => abrirActividad(ultima.id)}>
+              {ultima.nombre || (ultima.tipo && v.actividad.tipos[ultima.tipo]?.nombre) || 'Actividad'}
+            </button>{' '}
+            <span className="text-suave">· {fD(ultima.inicio)}</span>
+          </Card>
+        )}
         {recuperacion && <ComoEstas r={recuperacion} alDia={alDia} />}
         {pasos && <PasosHoy p={pasos} alDia={alDia} />}
       </Grid>

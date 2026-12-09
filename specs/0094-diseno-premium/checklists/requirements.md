@@ -1,7 +1,7 @@
 # Specification Quality Checklist: Rediseño visual premium de Garmin-Claude
 
-**Purpose**: Validar la integridad y calidad de la especificación antes de avanzar a planificación  
-**Created**: 2026-12-09  
+**Purpose**: Validar la integridad y calidad de la especificación antes de avanzar a planificación
+**Created**: 2026-12-09
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality

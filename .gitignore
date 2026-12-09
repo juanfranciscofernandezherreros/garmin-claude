@@ -9,11 +9,11 @@ data/
 sync.log
 sync_output.log
 *.log
+# Restos locales del HTML autocontenido retirado (spec 0095): nunca se suben
 dashboard.html
 # Página del frontend conectado (spec 0089): se genera al abrirlo
 frontend/dist/
 frontend/dist-react/
-frontend/dist-offline/
 frontend/node_modules/
 frontend/.vite/
 frontend/coverage/
@@ -26,32 +26,12 @@ frontend/test-results/
 # Certificados descargados (specs 0040 y 0091)
 certs/
 
-# APK de Android (spec 0032): el www lleva tus datos; lo demás se regenera
-apk/www/index.html
-apk/node_modules/
-apk/platforms/
-apk/plugins/
-apk/dist/
+# Claves y certificados de firma (de las apps móviles, también las retiradas en la spec 0095): nunca se suben
 *.keystore
 *.jks
-
-# App nativa en Kotlin (spec 0033): datos.json lleva tus datos; lo demás se regenera
-android/app/src/main/assets/datos.json
-android/dist/
-android/build/
-android/app/build/
-android/.gradle/
-android/.kotlin/
-android/local.properties
-
-# App del reloj en Connect IQ (spec 0059): los datos llevan el plan y la salud; la clave y los compilados no se suben
-connectiq/resources/jsonData/
-connectiq/bin/
-*.prg
-*.prg.debug.xml
-*.iq
 *.der
 *.pem
+*.iq
 
 # Caché de las extensiones de Spec Kit (spec 0080)
 .specify/extensions/.cache/

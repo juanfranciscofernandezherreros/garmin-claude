@@ -1,25 +1,21 @@
-"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0016, 0020, 0023, 0032, 0033, 0058, 0059 y 0081).
+"""Comprobaciones automáticas del proyecto (specs 0005, 0010, 0020, 0023, 0058, 0081 y 0095).
 
 Uso:
-  python comprobar.py dashboard [ruta_html]    comprueba dashboard.html (o la ruta dada)
   python comprobar.py specs [carpeta_specs]    comprueba las specs cerradas de specs/ (o la carpeta dada)
   python comprobar.py plan [ruta_plan]         comprueba el formato del plan de la base local (o de un JSON dado)
   python comprobar.py reglas                    comprueba que cada .py y .bat está en su regla y que ninguna regla coge .venv
   python comprobar.py entrenamientos [actualizar]  ejecuta los scripts de entrenamientos con un Garmin falso y compara huellas
   python comprobar.py docs [ruta_html]         comprueba que docs/ingenieria-inversa.html está al día con el código
-  python comprobar.py navegador [ruta_html]    abre dashboard.html en Edge o Chrome sin ventana y pulsa cada pestaña
-  python comprobar.py apk [ruta_html]          comprueba que apk/www/index.html es el dashboard actual + cordova.js (spec 0032)
-  python comprobar.py android [ruta_json]      comprueba datos.json de la app nativa en Kotlin (spec 0033)
   python comprobar.py servidor                 prueba las defensas de la API y de sincronizar sin llamar a Garmin (specs 0058 y 0091)
-  python comprobar.py connectiq [carpeta]      comprueba la app del reloj: estructura, manifiesto y datos fuera de git (spec 0059)
   python comprobar.py git [carpeta]            comprueba la política de Git: hooks activos, rama, commits y etiquetas (spec 0080)
   python comprobar.py comparar                 prueba la lógica de comparar entrenamientos (ui/comparar.js) con Node (spec 0081)
   python comprobar.py transferencia [handoff]  valida un handoff.md entre agentes contra la copia y la rama activas (spec 0084)
   python comprobar.py ci                       la matriz de CI: obligatorias en OK, ERROR u OMITIDA y resumen (spec 0085)
   python comprobar.py auditoria <audit.md> [commit]  valida un informe de auditoría y si permite integrar (spec 0086)
+  python comprobar.py retirado [carpeta]       comprueba que no vuelven las apps y la distribución offline retiradas (spec 0095)
   python comprobar.py topologia [carpeta]      comprueba la separación entre backend/ y frontend/ (spec 0089)
 
-Sale con código 1 si alguna comprobación falla. No imprime datos del dashboard, solo los motivos de error.
+Sale con código 1 si alguna comprobación falla. No imprime datos del usuario, solo los motivos de error.
 """
 import json
 import os
@@ -40,121 +36,6 @@ def _informe(titulo, errores, avisos=()):
         print(f"  ERROR  {e}")
     print(f"{titulo}: {'OK' if not errores else f'{len(errores)} error(es)'}")
     return 1 if errores else 0
-
-
-# ----------------------------------------------------------------------------- dashboard
-
-def _node_check(codigo, nombre, node):
-    """Pasa `codigo` por `node --check`. Devuelve el mensaje de error o None."""
-    with tempfile.TemporaryDirectory() as d:
-        f = Path(d) / f"{nombre}.js"
-        f.write_text(codigo, encoding="utf-8")
-        r = subprocess.run([node, "--check", str(f)], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if r.returncode == 0:
-        return None
-    lineas = [l.strip() for l in r.stderr.splitlines() if l.strip()]
-    motivo = next((l for l in lineas if "Error" in l), lineas[-1] if lineas else "error desconocido")
-    donde = next((l for l in lineas if l.endswith(".js") or re.search(r"\.js:\d+", l)), "")
-    num = re.search(r"\.js:(\d+)", donde)
-    return motivo + (f" (línea {num.group(1)})" if num else "")
-
-
-SNAPSHOT_DASHBOARD = '<script type="application/json" id="garmin-snapshot">'
-
-
-def _dashboard_react(html):
-    """La página de React con el snapshot dentro (spec 0093). Las pestañas se miran en el navegador."""
-    errores, avisos = [], []
-    bloques = re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S)
-    codigo = [b for attrs, b in bloques if "application/json" not in attrs and "src=" not in attrs]
-    datos = [b for attrs, b in bloques if 'id="garmin-snapshot"' in attrs]
-    try:
-        snapshot = json.loads(datos[0]) if len(datos) == 1 else {}
-        if not {"dashboard", "vistas"} <= set(snapshot):
-            errores.append("tiene que haber un snapshot con «dashboard» y «vistas»")
-    except json.JSONDecodeError as e:
-        errores.append(f"el snapshot no es JSON válido: {e.msg} (posición {e.pos})")
-    node = shutil.which("node")
-    if len(codigo) != 1:
-        errores.append(f"tiene que haber un bloque de código y hay {len(codigo)}")
-    elif not node:
-        avisos.append("no se encuentra node: se omite la comprobación del JavaScript")
-    elif fallo := _node_check(codigo[0], "pagina", node):
-        errores.append(f"JavaScript de la página: {fallo}")
-    # Sin conexión: la política de la página prohíbe cualquier petición y no lleva el cliente de la API
-    if "connect-src 'none'" not in html:
-        errores.append("falta la política de seguridad que impide las conexiones")
-    if "/api/v1/" in "".join(codigo):
-        errores.append("la página lleva el cliente de la API (/api/v1/): tiene que funcionar sin conexión")
-    for m in re.findall(r"<(?:script|link|img|iframe)\b[^<>]*\b(?:src|href)=[\"'](?:https?:)?//[^\"']+",
-                        re.sub(r"<script([^>]*)>.*?</script>", r"<script\1></script>", html, flags=re.S), re.I):
-        errores.append(f"recurso externo: {m[:80]}")
-    print(f"  {len(codigo)} bloque de código y {len(datos)} de datos")
-    return _informe("dashboard", errores, avisos)
-
-
-def dashboard(ruta=None):
-    ruta = Path(ruta) if ruta else ROOT / "dashboard.html"
-    print(f"Comprobando {ruta.name}")
-    if not ruta.exists():
-        return _informe("dashboard", [f"no existe {ruta}"])
-    html = ruta.read_text(encoding="utf-8")
-    if SNAPSHOT_DASHBOARD in html:
-        return _dashboard_react(html)
-    errores, avisos = [], []
-
-    bloques = re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S)
-    codigo = [b for attrs, b in bloques if "application/json" not in attrs and "src=" not in attrs]
-    datos = [(attrs, b) for attrs, b in bloques if "application/json" in attrs]
-
-    # 1. Datos incrustados: JSON válido
-    for attrs, b in datos:
-        m = re.search(r'id="([^"]+)"', attrs)
-        try:
-            json.loads(b)
-        except json.JSONDecodeError as e:
-            errores.append(f"los datos #{m.group(1) if m else '?'} no son JSON válido: {e.msg} (posición {e.pos})")
-
-    # 2. JavaScript: sintaxis y declaraciones duplicadas. Cada bloque por separado y todos juntos,
-    #    porque en el navegador los <script> comparten las declaraciones globales.
-    node = shutil.which("node")
-    if not node:
-        avisos.append("no se encuentra node: se omite la comprobación del JavaScript")
-    elif not codigo:
-        errores.append("no hay ningún bloque <script> con código")
-    else:
-        for i, b in enumerate(codigo, 1):
-            fallo = _node_check(b, f"bloque{i}", node)
-            if fallo:
-                errores.append(f"JavaScript del bloque {i} de {len(codigo)}: {fallo}")
-        if not errores:
-            fallo = _node_check("\n;\n".join(codigo), "todos", node)
-            if fallo:
-                errores.append(f"JavaScript al unir los {len(codigo)} bloques (choque entre bloques; la línea es del código unido): {fallo}")
-
-    # 3. Pestañas: botón, contenedor y función de pintado en setTab()
-    barra = re.search(r'<div[^>]*id="tabs"[^>]*>(.*?)</div>', html, re.S)
-    pestanas = re.findall(r'data-t="([^"]+)"', barra.group(1)) if barra else []
-    if not pestanas:
-        errores.append("no se encuentran las pestañas (#tabs)")
-    mapa_m = re.search(r"\(\{([^{}]*)\}\)\[st\.tab\]\(\)", html)
-    mapa = dict(re.findall(r"(\w+)\s*:\s*(\w+)", mapa_m.group(1))) if mapa_m else {}
-    if pestanas and not mapa:
-        errores.append("no se encuentra el mapa de pestañas de setTab()")
-    todo_js = "\n".join(codigo)
-    for t in pestanas:
-        if not re.search(rf'<div[^>]*\bid="{re.escape(t)}"', html):
-            errores.append(f"la pestaña «{t}» no tiene contenedor <div id=\"{t}\">")
-        if mapa:
-            fn = mapa.get(t)
-            if not fn:
-                errores.append(f"la pestaña «{t}» no está en el mapa de setTab()")
-            elif not re.search(rf"function\s+{re.escape(fn)}\s*\(|\b(?:const|let|var)\s+{re.escape(fn)}\s*=", todo_js):
-                errores.append(f"la pestaña «{t}» usa {fn}(), que no está definida")
-    if pestanas:
-        print(f"  {len(pestanas)} pestañas: {', '.join(pestanas)}")
-    print(f"  {len(codigo)} bloques de código y {len(datos)} de datos")
-    return _informe("dashboard", errores, avisos)
 
 
 # ----------------------------------------------------------------------------- specs
@@ -408,14 +289,15 @@ def _articulos(tx, errores):
 
 
 def coherencia(ruta=None, datos=None):
-    """Contradicciones entre pestañas (spec 0063), con coherencia() de ui/plan.js: los mismos días que se ven.
+    """Contradicciones entre pestañas (spec 0063), con coherencia() del dominio Python (spec 0095):
+    la misma lógica que enseña la web, sin Node ni ui/*.js.
 
-    datos: el PL ya montado por la generación; ruta: un plan en un fichero JSON; sin nada, el de la base local."""
-    import shutil
-    import subprocess
+    datos: el PL ya montado; ruta: un plan en un fichero JSON; sin nada, el de la base local."""
+    import datetime
     print("Comprobando la coherencia entre pestañas")
+    _backend()
+    from app.domain.calculations.coherencia import coherencia as contradicciones
     if datos is None:
-        _backend()
         from app.domain.errors import PlanError
         from app.repositories import training_plan
         try:
@@ -424,16 +306,12 @@ def coherencia(ruta=None, datos=None):
         except (OSError, ValueError, KeyError, PlanError) as e:
             return _informe("coherencia", [f"no se puede leer el plan: {e}"])
         datos = {"races": p["carreras"], "weeks": p["semanas"], "detail": p["detalle"], "dias": p["dias"], "textos": p["textos"]}
-    node = shutil.which("node")
-    if not node:
-        return _informe("coherencia", [], ["sin Node no se puede comprobar"])
-    r = subprocess.run([node, str(ROOT / "ui" / "comprobar_coherencia.js")],
-                       input=json.dumps({"PL": {k: datos[k] for k in ("races", "weeks", "detail", "dias", "textos")}},
-                                        ensure_ascii=False),
-                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
-    if r.returncode:
-        return _informe("coherencia", [f"la comprobación ha fallado: {r.stderr.strip()[-300:]}"])
-    return _informe("coherencia", json.loads(r.stdout))
+    pl = {k: datos[k] for k in ("races", "weeks", "detail", "dias", "textos")}
+    try:
+        errores = contradicciones(pl, datetime.date.today().isoformat())
+    except (KeyError, TypeError, ValueError) as e:
+        return _informe("coherencia", [f"la comprobación ha fallado: {type(e).__name__}: {e}"])
+    return _informe("coherencia", errores)
 
 
 def comparar(_=None):
@@ -633,104 +511,6 @@ def plan(ruta=None, codigo=None, datos=None):
     print(f"  {len(p['carreras'])} carreras, {len(semanas)} semanas, {len(p['detalle'])} detalles, {len(p['dias'])} días, "
           f"{len(p['textos'].get('sesiones', {})) if isinstance(p['textos'], dict) else 0} textos de sesión")
     return _informe("plan", errores, avisos)
-
-
-# ----------------------------------------------------------------------------- navegador (spec 0016)
-
-NAVEGADORES = [
-    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
-]
-
-
-def _buscar_navegador():
-    """Edge o Chrome. COMPROBAR_NAVEGADOR permite fijar la ruta (o «ninguno» para probar el caso sin navegador)."""
-    import os
-    fijado = os.environ.get("COMPROBAR_NAVEGADOR")
-    if fijado:
-        return None if fijado == "ninguno" else (fijado if Path(fijado).exists() else None)
-    for c in NAVEGADORES:
-        if Path(c).exists():
-            return c
-    for n in ("msedge", "chrome", "google-chrome", "chromium"):
-        if shutil.which(n):
-            return shutil.which(n)
-    return None
-
-
-def _cerrar(proc):
-    """Cierra el navegador y todos sus procesos hijos, haya ido bien o mal."""
-    if proc.poll() is None:
-        try:
-            proc.wait(timeout=5)  # el script ya pide Browser.close: normalmente sale solo
-        except subprocess.TimeoutExpired:
-            pass
-    if proc.poll() is None:
-        if sys.platform == "win32":
-            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
-        else:
-            proc.kill()
-        try:
-            proc.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            pass
-
-
-def navegador(ruta=None):
-    import os, socket, time, urllib.request
-    ruta = Path(ruta).resolve() if ruta else ROOT / "dashboard.html"
-    print(f"Comprobando {ruta.name} en un navegador sin ventana")
-    if not ruta.exists():
-        return _informe("navegador", [f"no existe {ruta}"])
-    nav, node = _buscar_navegador(), shutil.which("node")
-    if not nav or not node:
-        falta = "Edge ni Chrome" if not nav else "node"
-        return _informe("navegador", [], [f"no se encuentra {falta}: se omite la comprobación en el navegador"])
-    with socket.socket() as s:  # puerto libre
-        s.bind(("127.0.0.1", 0)); puerto = s.getsockname()[1]
-    perfil = tempfile.mkdtemp(prefix="garmin-claude-nav-")
-    args = [nav, "--headless=new", f"--remote-debugging-port={puerto}", f"--user-data-dir={perfil}",
-            "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync",
-            "--disable-background-networking", "--disable-component-update", "--disable-default-apps",
-            "--remote-allow-origins=*", "about:blank"]
-    proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    errores, avisos = [], []
-    try:
-        listo = False
-        for _ in range(100):  # hasta 10 s para que abra el puerto de depuración
-            try:
-                urllib.request.urlopen(f"http://127.0.0.1:{puerto}/json/version", timeout=1).read()
-                listo = True; break
-            except Exception:
-                if proc.poll() is not None:
-                    break
-                time.sleep(0.1)
-        if not listo:
-            return _informe("navegador", ["el navegador no ha arrancado en modo sin ventana"])
-        try:
-            r = subprocess.run([node, str(ROOT / "comprobar_navegador.js"), str(puerto), ruta.as_uri()],
-                               capture_output=True, text=True, encoding="utf-8", timeout=75)
-        except subprocess.TimeoutExpired:
-            return _informe("navegador", ["la comprobación no terminó en 75 s"])
-        try:
-            res = json.loads(r.stdout)
-        except json.JSONDecodeError:
-            return _informe("navegador", [f"respuesta no válida del script: {(r.stderr or r.stdout).strip()[:200]}"])
-        errores, avisos = res["errores"], res["avisos"]
-        v = res["resumen"]["vistas"]
-        if v:
-            vistas = v[0] if len(v) == 1 else ", ".join(v[:-1]) + " y " + v[-1]
-            print(f"  {res['resumen']['pestanas']} pestañas en {vistas}; en cada vista, también la ficha de un día")
-        return _informe("navegador", errores, avisos)
-    finally:
-        _cerrar(proc)
-        for _ in range(20):  # Windows tarda un poco en soltar los ficheros del perfil
-            shutil.rmtree(perfil, ignore_errors=True)
-            if not Path(perfil).exists():
-                break
-            time.sleep(0.25)
 
 
 # ----------------------------------------------------------------------------- reglas (spec 0020)
@@ -1280,7 +1060,7 @@ def _arquitectura_react(base):
     for f in grafo:
         if f not in visto:
             recorrer(f)
-    for orden in ("generar_dashboard", "servidor_local"):
+    for orden in ("servidor_local",):
         ruta = base / "backend" / "app" / "cli" / f"{orden}.py"
         if ruta.is_file() and re.search(r"^\s*(?:from|import)\b.*\bensamblar\b|ensamblar\.py",
                                         ruta.read_text(encoding="utf-8", errors="replace"), re.M):
@@ -1313,6 +1093,53 @@ def topologia(raiz=None):
     errores += de_react
     print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend y {modulos} módulos de React")
     return _informe("topologia", errores)
+
+
+# ----------------------------------------------------------------------------- retirado (spec 0095)
+
+# Rutas versionadas que no pueden volver: Cordova, la app nativa de Kotlin, Connect IQ y la distribución offline.
+# No se prohíbe `android/` en general, ni Java, Kotlin ni Gradle: una aplicación móvil futura (p. ej. Capacitor) tendría su
+# spec y su propia infraestructura Android. Solo se bloquea la identidad y los ficheros de la app nativa retirada.
+RUTAS_RETIRADAS = ("apk/", "connectiq/", "android/app/src/main/java/com/misentrenamientos/",
+                   "android/app/src/main/assets/", "android/paridad.json", "android/compilar.ps1", "android/dist/", "ui/exportar_app.js", "ui/vendor/", "frontend/scripts/pack-offline",
+                   "backend/app/cli/generar_dashboard.py", "backend/app/services/snapshot_service.py",
+                   "backend/app/services/watch_snapshot.py", "backend/app/integrations/snapshot_files.py",
+                   ".claude/rules/connectiq.md", ".claude/skills/dashboard-al-dia/")
+TERMINOS_RETIRADOS = re.compile(
+    r"(?i)cordova|connect\s?iq|connectiq|monkey\s?c|monkeybrains|build:offline|pack:offline|pack-offline|"
+    r"generar_dashboard|exportar_app|garmin-snapshot|datos_reloj|watch_snapshot|android/paridad|paridad\.json|"
+    r"apk.www|apk.compilar|android.compilar|misentrenamientos\.(nativa|dashboard)|GarminAPK|Entrenamientos\.apk")
+# Historia y esta propia guarda: nombran lo retirado a propósito. Las specs, el CHANGELOG, los criterios y el historial
+# son el registro; la guarda y su prueba son las que lo buscan. `garminconnect` (Garmin Connect) no coincide con nada.
+EXENTOS_RETIRADO = ("specs/", "CHANGELOG.md", "comprobar.py", "docs/criterios.md", "docs/ingenieria-inversa.html",
+                    "docs/fuente/historial.json", "frontend/tests/test_lanzadores_bat.py",
+                    "backend/tests/unit/test_retirado.py", "backend/tests/unit/test_architecture.py", ".specify/memory/constitution.md", "backend/app/cli/dashboard_al_dia.py",
+                    "backend/app/services/proyeccion_vistas.py", "backend/app/domain/calculations/instantanea.py")
+EXTENSIONES_RETIRADO = (".py", ".bat", ".ps1", ".sh", ".js", ".ts", ".tsx", ".json", ".yml", ".yaml", ".md", ".html", ".toml",
+                        ".gitignore", ".gitattributes", ".example")
+
+
+def retirado(raiz=None):
+    """Que no vuelva nada de lo retirado en la spec 0095: rutas versionadas y términos en los ficheros vigentes."""
+    base = Path(raiz) if raiz else ROOT
+    print("Comprobando que no vuelve lo retirado (Cordova, app nativa, Connect IQ y distribución offline)")
+    salida = _git(base, "ls-files")
+    versionados = [f for f in (salida or "").splitlines() if f and (base / f).is_file()]
+    errores = [f"{f}: ruta retirada (spec 0095)" for f in versionados if f.startswith(RUTAS_RETIRADAS)
+               and not f.startswith(EXENTOS_RETIRADO)]
+    revisados = 0
+    for f in versionados:
+        if f.startswith(EXENTOS_RETIRADO) or f.startswith(RUTAS_RETIRADAS) or f.endswith("package-lock.json")                 or f.startswith("frontend/src/api/generated/") or not f.endswith(EXTENSIONES_RETIRADO):
+            continue
+        revisados += 1
+        texto = (base / f).read_text(encoding="utf-8", errors="replace")
+        for n, linea in enumerate(texto.splitlines(), 1):
+            m = TERMINOS_RETIRADOS.search(linea)
+            if m:
+                errores.append(f"{f}:{n}: nombra «{m.group(0)}», retirado en la spec 0095")
+                break
+    print(f"  {len(versionados)} ficheros versionados, {revisados} revisados")
+    return _informe("retirado", errores)
 
 
 # ----------------------------------------------------------------------------- contrato de la API v1 (spec 0089)
@@ -1461,18 +1288,14 @@ def _matriz_ci():
         ("conexion", "solo la base local y errores sin la cadena", True, [("fichero", PRUEBAS_CONEXION)],
          _ci_conexion),
         ("topologia", "estructura de backend y frontend", True, [], topologia),
+        ("retirado", "nada de las apps y la distribución retiradas", True, [("programa", "git")], retirado),
         ("backend", "unitarias, integración con dobles y contratos del backend", True,
          [("modulo", "fastapi"), ("modulo", "pg8000"), ("programa", "node")], _ci_backend),
         ("contrato-api", "OpenAPI generado", True, [("modulo", "fastapi")], contrato),
         ("frontend", "pruebas del frontend sin navegador", True, [("programa", "node")], _ci_frontend),
         ("regresion", "regresión de la web en el navegador", False, [],
          "necesita Edge o Chrome y los puertos 5180–5182: se ejecuta en local (frontend/tests/*-regression.js)"),
-        ("dashboard", "dashboard.html", False, [], "necesita dashboard.html, que se genera con el plan de la base"),
         ("plan", "plan de la base", False, [], "lee el plan de la base: CI no tiene credenciales"),
-        ("navegador", "pestañas en Edge o Chrome", False, [], "necesita dashboard.html y Edge o Chrome"),
-        ("apk", "APK de Cordova", False, [], "necesita apk/www/index.html, generado con los datos del usuario"),
-        ("android", "app nativa", False, [], "necesita datos.json, generado con los datos del usuario"),
-        ("connectiq", "app del reloj", False, [], "necesita los datos del reloj, generados con los datos del usuario"),
     ]
 
 
@@ -1665,7 +1488,7 @@ def docs(ruta=None):
     for m in faltan("modo", modos, codigos): errores.append(f"falta el modo «{m}» de comprobar.py")
     tabs = re.findall(r"ruta: '(\w+)'", (ROOT / "frontend" / "src" / "app" / "tabs.ts").read_text(encoding="utf-8"))
     for t in faltan("pestaña", tabs, codigos): errores.append(f"falta la pestaña «{t}»")
-    skills = sorted(p.name for p in (ROOT / ".claude" / "skills").iterdir() if p.is_dir())
+    skills = sorted(p.name for p in ((ROOT / ".claude" / "skills").iterdir() if (ROOT / ".claude" / "skills").is_dir() else []) if p.is_dir())
     for s in faltan("skill", skills, texto): errores.append(f"falta el skill «{s}»")
     reglas_md = sorted(p.name for p in (ROOT / ".claude" / "rules").glob("*.md"))
     for s in faltan("regla", reglas_md, texto): errores.append(f"falta la regla «{s}»")
@@ -1708,260 +1531,12 @@ def docs(ruta=None):
     return _informe("docs", errores, avisos)
 
 
-# ----------------------------------------------------------------------------- apk (spec 0032)
-
-CORDOVA_JS = '<script src="cordova.js"></script>'
-
-
-def html_apk(html):
-    """El index.html de la APK: el dashboard tal cual, con cordova.js antes del cierre (botón «atrás» de Android)."""
-    assert html.endswith("</body></html>")
-    return html[: -len("</body></html>")] + CORDOVA_JS + "</body></html>"
-
-
-def apk(ruta=None):
-    """Comprueba que apk/www/index.html es dashboard.html + cordova.js, sin recursos externos y fuera de git."""
-    errores, avisos = [], []
-    www = Path(ruta) if ruta else ROOT / "apk" / "www" / "index.html"
-    web = ROOT / "dashboard.html"
-    if not (ROOT / "apk" / "config.xml").exists():
-        errores.append("falta apk/config.xml (proyecto Cordova)")
-    if not www.exists():
-        errores.append(f"no existe {www.name}: genera el dashboard con backend/app/cli/generar_dashboard.py")
-        return _informe("apk", errores)
-    h = www.read_text(encoding="utf-8")
-    if not web.exists():
-        errores.append("no existe dashboard.html")
-    elif h != html_apk(web.read_text(encoding="utf-8")):
-        errores.append("apk/www/index.html no es el dashboard actual: vuelve a ejecutar backend/app/cli/generar_dashboard.py")
-    if h.count(CORDOVA_JS) != 1:
-        errores.append("cordova.js debe aparecer una vez")
-    if 'name="viewport"' not in h:
-        errores.append("falta la etiqueta viewport para móvil")
-    # Sin red ni base (spec 0089): la APK no habla con la API ni lleva cadenas de conexión
-    if "/api/v1/" in h:
-        errores.append("la APK lleva el cliente de la API (/api/v1/): tiene que funcionar sin conexión")
-    if re.search(r"postgres(?:ql)?://[^\s\"'<]+@", h):
-        errores.append("la APK lleva una cadena de conexión a la base")
-    ext = re.findall(r"<(?:script|link|img|iframe)[^>]+(?:src|href)=[\"'](?:https?:)?//[^\"']+", h, re.I)
-    for m in ext:
-        errores.append(f"recurso externo (la app debe funcionar sin conexión): {m[:80]}")
-    try:
-        r = subprocess.run(["git", "ls-files", "apk/www", "apk/dist"], cwd=ROOT, capture_output=True, text=True)
-        if r.stdout.strip():
-            errores.append("hay ficheros con datos personales de la APK en git: " + ", ".join(r.stdout.split()))
-    except FileNotFoundError:
-        avisos.append("git no está disponible: no se ha comprobado que el www esté fuera del repositorio")
-    print(f"  apk/www/index.html: {round(len(h) / 1024)} KB")
-    return _informe("apk", errores, avisos)
-
-
-# ----------------------------------------------------------------------------- android (spec 0033)
-
-def _version_de(fichero):
-    """El número de «VERSION = N» de un fichero del proyecto, o None."""
-    m = re.search(r"^VERSION = (\d+)", (ROOT / fichero).read_text(encoding="utf-8"), re.M)
-    return m.group(1) if m else None
-
-
-def android(ruta=None):
-    """Comprueba android/app/src/main/assets/datos.json: versión que espera la app, apartados completos,
-    al día con dashboard.html y fuera de git."""
-    errores, avisos = [], []
-    base = ROOT / "android"
-    f = Path(ruta) if ruta else base / "app" / "src" / "main" / "assets" / "datos.json"
-    if not (base / "app" / "build.gradle.kts").exists():
-        errores.append("falta android/app/build.gradle.kts (proyecto de la app nativa)")
-    if not f.exists():
-        errores.append("no existe datos.json: genera el dashboard con backend/app/cli/generar_dashboard.py (necesita Node)")
-        return _informe("android", errores)
-    try:
-        d = json.loads(f.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        return _informe("android", [f"datos.json no es JSON válido: {e.msg}"])
-    js = (ROOT / "ui" / "exportar_app.js").read_text(encoding="utf-8")
-    kt = base / "app" / "src" / "main" / "java" / "com" / "misentrenamientos" / "nativa" / "datos" / "Datos.kt"
-    v_js = re.search(r"const VERSION = (\d+)", js)
-    v_kt = re.search(r"const val VERSION_DATOS = (\d+)", kt.read_text(encoding="utf-8")) if kt.exists() else None
-    if not (v_js and v_kt) or v_js.group(1) != v_kt.group(1):
-        errores.append("la versión de ui/exportar_app.js (VERSION) y la de Datos.kt (VERSION_DATOS) no coinciden")
-    elif d.get("version") != int(v_js.group(1)):
-        errores.append(f"datos.json es de la versión {d.get('version')}; la app espera {v_js.group(1)}: vuelve a generar")
-    if v_js and _version_de("backend/app/services/snapshot_service.py") != v_js.group(1):
-        errores.append("la versión de backend/app/services/snapshot_service.py y la de ui/exportar_app.js no coinciden")
-    for k in ("generado", "hoy", "agenda", "hechas", "semanas", "carreras", "resumen"):
-        if k not in d:
-            errores.append(f"falta el apartado «{k}»")
-    for i, a in enumerate(d.get("agenda", [])):
-        falta = [k for k in ("fecha", "tipo", "titulo", "km", "semana", "color", "pasos") if k not in a]
-        if falta:
-            errores.append(f"agenda[{i}] sin {', '.join(falta)}")
-            break
-    if not d.get("agenda"):
-        errores.append("la agenda está vacía")
-    if d.get("resumen") is None:
-        avisos.append("sin Resumen del entrenador (coach.py falló al generar)")
-    web = ROOT / "dashboard.html"
-    if web.exists() and f.stat().st_mtime + 120 < web.stat().st_mtime:
-        errores.append("datos.json es más antiguo que dashboard.html: la exportación ha fallado en la última generación")
-    texto = f.read_text(encoding="utf-8")
-    if re.search(r"https?://", texto):
-        avisos.append("datos.json contiene direcciones web (la app no las abre: no tiene permiso de Internet)")
-    try:
-        r = subprocess.run(["git", "ls-files", "android/app/src/main/assets", "android/dist"], cwd=ROOT, capture_output=True, text=True)
-        if r.stdout.strip():
-            errores.append("hay datos personales de la app nativa en git: " + ", ".join(r.stdout.split()))
-    except FileNotFoundError:
-        avisos.append("git no está disponible: no se ha comprobado que datos.json esté fuera del repositorio")
-    print(f"  datos.json: {len(d.get('agenda', []))} días, {sum(len(v) for v in d.get('hechas', {}).values())} actividades, {round(len(texto) / 1024)} KB")
-    _paridad(base, errores, avisos)
-    return _informe("android", errores, avisos)
-
-
-def tarjetas_dashboard(raiz=None):
-    """[(fichero, título)] de cada tarjeta del dashboard: `<Card title="…">` con texto fijo en frontend/src/ (specs 0034 y 0093)."""
-    raiz = Path(raiz) if raiz else ROOT
-    pares = []
-    for p in sorted((raiz / "frontend" / "src").rglob("*.tsx")):
-        for t in re.findall(r'<Card\b[^>]*?\btitle="([^"{]+)"', p.read_text(encoding="utf-8"), re.S):
-            t = re.sub(r"\s*[·:(].*$", "", t).strip()
-            if t and (p.name, t) not in pares:
-                pares.append((p.name, t))
-    return pares
-
-
-def _paridad(base, errores, avisos):
-    """Igualdad entre el dashboard y la app nativa (spec 0034): cada tarjeta del dashboard está en android/paridad.json,
-    y cada una marcada «hecha» aparece en su fichero Kotlin."""
-    f = base / "paridad.json"
-    if not f.exists():
-        errores.append("falta android/paridad.json (lista de tarjetas del dashboard en la app nativa)")
-        return
-    lista = json.loads(f.read_text(encoding="utf-8")).get("tarjetas", [])
-    conocidas = {e.get("titulo") for e in lista}
-    for fn, t in tarjetas_dashboard(base.parent):
-        if t not in conocidas:
-            errores.append(f"tarjeta del dashboard sin llevar a la app nativa: «{t}» ({fn}). Añádela a la app y a android/paridad.json")
-    ui = base / "app" / "src" / "main" / "java" / "com" / "misentrenamientos" / "nativa" / "ui"
-    pend = []
-    for e in lista:
-        if e.get("estado") == "hecha":
-            kt = ui / e.get("kotlin", "")
-            if not e.get("kotlin") or not kt.is_file() or e["titulo"] not in kt.read_text(encoding="utf-8"):
-                errores.append(f"«{e['titulo']}» está como hecha pero no aparece en {e.get('kotlin') or '(sin fichero)'}")
-        elif e.get("estado") == "pendiente":
-            pend.append(f"{e.get('seccion')}: {e['titulo']}")
-        else:
-            errores.append(f"«{e.get('titulo')}» con estado desconocido: {e.get('estado')}")
-    if pend:
-        avisos.append(f"{len(pend)} tarjetas del dashboard aún no están en la app nativa: " + ", ".join(pend))
-    print(f"  igualdad: {len(lista) - len(pend)} de {len(lista)} tarjetas en la app nativa")
-
-
-# ----------------------------------------------------------------------------- connectiq (spec 0059)
-
-RELOJ_MAX_BYTES = 24_000  # tamaño máximo de cada JSON del reloj; backend/app/cli/generar_dashboard.py avisa con el mismo límite
-RELOJ_FUENTES = ("App.mc", "Datos.mc", "Fechas.mc", "Pantallas.mc", "VistaRapida.mc", "VistaTexto.mc")
-RELOJ_CLAVES_PROHIBIDAS = {"peso", "weight", "kg", "actividades", "hechas", "lista", "detalle"}
-
-
-def _claves(o):
-    if isinstance(o, dict):
-        for k, v in o.items():
-            yield k
-            yield from _claves(v)
-    elif isinstance(o, list):
-        for v in o:
-            yield from _claves(v)
-
-
-def _hay_nulos(o):
-    if o is None:
-        return True
-    if isinstance(o, dict):
-        return any(_hay_nulos(v) for v in o.values())
-    return isinstance(o, list) and any(_hay_nulos(v) for v in o)
-
-
-def connectiq(carpeta=None):
-    """Comprueba la app del reloj: ficheros, manifiesto (watch-app, fr255, sin permisos), que el código no use red
-    ni escriba nada, y que sus datos tengan el formato esperado, no lleven peso ni actividades y estén fuera de git."""
-    base = Path(carpeta) if carpeta else ROOT / "connectiq"
-    print(f"Comprobando la app del reloj en {base.name}/")
-    errores, avisos = [], []
-    for f in ("manifest.xml", "monkey.jungle", "compilar.ps1", "README.md", "resources/datos.xml",
-              "resources/strings/strings.xml", "resources/drawables/drawables.xml", "resources/drawables/icono.png",
-              *(f"source/{x}" for x in RELOJ_FUENTES)):
-        if not (base / f).exists():
-            errores.append(f"falta connectiq/{f}")
-    man = base / "manifest.xml"
-    if man.exists():
-        m = man.read_text(encoding="utf-8")
-        if 'type="watch-app"' not in m:
-            errores.append("manifest.xml: la app debe ser de tipo watch-app")
-        for p in ("fr255", "fr255m"):
-            if f'<iq:product id="{p}"/>' not in m:
-                errores.append(f"manifest.xml: falta el producto {p}")
-        if "<iq:uses-permission" in m:
-            errores.append("manifest.xml: la app no debe pedir permisos (ni red ni escritura)")
-    for f in sorted((base / "source").glob("*.mc")):
-        codigo = f.read_text(encoding="utf-8")
-        for prohibido in ("Toybox.Communications", "makeWebRequest", "Toybox.ActivityRecording", "Toybox.Fit"):
-            if prohibido in codigo:
-                errores.append(f"{f.name} usa {prohibido}: la app no usa red ni graba ni escribe nada")
-    xml = base / "resources" / "datos.xml"
-    ficheros = re.findall(r'filename="([^"]+)"', xml.read_text(encoding="utf-8")) if xml.exists() else []
-    hechos, total = 0, 0
-    for nombre in ficheros:
-        f = xml.parent / nombre
-        if not f.exists():
-            avisos.append(f"falta {nombre}: genera el dashboard con backend/app/cli/generar_dashboard.py antes de compilar el reloj")
-            continue
-        texto = f.read_text(encoding="utf-8")
-        total += len(texto.encode("utf-8"))
-        if len(texto.encode("utf-8")) > RELOJ_MAX_BYTES:
-            errores.append(f"{nombre} ocupa {len(texto.encode('utf-8'))} bytes (máximo {RELOJ_MAX_BYTES}): puede no caber en el reloj")
-        try:
-            d = json.loads(texto)
-        except json.JSONDecodeError as e:
-            errores.append(f"{nombre} no es JSON válido: {e.msg}")
-            continue
-        malas = sorted(set(_claves(d)) & RELOJ_CLAVES_PROHIBIDAS)
-        if malas:
-            errores.append(f"{nombre} lleva datos que no deben ir al reloj: {', '.join(malas)}")
-        if _hay_nulos(d):
-            errores.append(f"{nombre} tiene valores nulos: la app espera que falte la clave")
-        nombre_base = Path(nombre).stem
-        if nombre_base == "hoy" and not ("l" in d and isinstance(d.get("d"), list)):
-            errores.append("hoy.json sin «l» o «d»")
-        elif nombre_base == "reloj" and [k for k in ("v", "gen", "l", "sem", "car", "forma") if k not in d]:
-            errores.append("reloj.json sin " + ", ".join(k for k in ("v", "gen", "l", "sem", "car", "forma") if k not in d))
-        elif nombre_base == "reloj" and str(d["v"]) != _version_de("backend/app/services/watch_snapshot.py"):
-            errores.append(f"reloj.json es de la versión {d['v']}: vuelve a generar")
-        elif nombre_base.startswith("sem"):
-            for dia in d.get("dias", []):
-                falta = [k for k in ("f", "t", "ti", "km", "w", "h", "c", "p") if k not in dia]
-                if falta:
-                    errores.append(f"{nombre}: día sin {', '.join(falta)}")
-                    break
-            hechos += len(d.get("dias", []))
-    try:
-        r = subprocess.run(["git", "ls-files", "connectiq/resources/jsonData", "connectiq/bin", "*.prg", "*.der", "*.pem", "*.iq"],
-                           cwd=base.parent, capture_output=True, text=True)
-        if r.stdout.strip():
-            errores.append("hay datos, compilados o claves del reloj en git: " + ", ".join(r.stdout.split()))
-    except FileNotFoundError:
-        avisos.append("git no está disponible: no se ha comprobado que los datos del reloj estén fuera del repositorio")
-    print(f"  {len(ficheros)} ficheros de datos, {hechos} días del plan, {round(total / 1024, 1)} KB")
-    return _informe("connectiq", errores, avisos)
-
-
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(errors="replace")
     except Exception:
         pass
-    modos = {"dashboard": dashboard, "specs": specs, "plan": plan, "navegador": navegador, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "apk": apk, "android": android, "servidor": servidor, "connectiq": connectiq, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci, "auditoria": auditoria, "topologia": topologia, "contrato": contrato}
+    modos = {"specs": specs, "plan": plan, "reglas": reglas, "entrenamientos": entrenamientos, "docs": docs, "servidor": servidor, "coherencia": coherencia, "git": git, "comparar": comparar, "transferencia": transferencia, "ci": ci, "auditoria": auditoria, "topologia": topologia, "contrato": contrato, "retirado": retirado}
     if len(sys.argv) < 2 or sys.argv[1] not in modos:
         sys.exit(__doc__)
     args = sys.argv[2:4] if sys.argv[1] == "auditoria" else sys.argv[2:3]   # auditoria admite el commit objetivo

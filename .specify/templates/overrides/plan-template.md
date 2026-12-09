@@ -14,15 +14,15 @@
 
 <!-- Valores de este proyecto; cambia solo lo que no aplique. Lo que no se sepa: NEEDS CLARIFICATION. -->
 
-**Lenguaje/versión**: Python 3 del `.venv` (nunca el global); JavaScript sin dependencias externas en `ui/`; Kotlin y Compose en `android/`; Monkey C en `connectiq/`
+**Lenguaje/versión**: Python 3 del `.venv` (nunca el global); React y TypeScript en `frontend/`; `ui/*.js` solo como referencia de las pruebas de equivalencia
 
-**Dependencias principales**: `fastapi`, `pg8000`, `garminconnect`; sin recursos externos en el HTML
+**Dependencias principales**: `fastapi`, `pg8000`, `garminconnect`; sin recursos externos en la web
 
 **Almacenamiento**: PostgreSQL local, esquema `garmin` (`backend/app/repositories/` es la única puerta; RLS sin políticas; todo filtrado por `usuario_actual()`)
 
-**Pruebas**: `comprobar.py` (`plan`, `coherencia`, `dashboard`, `navegador`, `servidor`, `specs`, `docs`, `reglas`, `android`, `connectiq`, `entrenamientos`) y revisión en el navegador en escritorio y a 375 px
+**Pruebas**: `comprobar.py` (`plan`, `coherencia`, `servidor`, `specs`, `docs`, `reglas`, `retirado`, `topologia`, `contrato`, `entrenamientos`, `ci`), las pruebas de `backend/` y de `frontend/` (tipos, lint, Vitest, Playwright y axe) y revisión en el navegador en escritorio y a 375 px
 
-**Plataforma**: Windows 11 (PowerShell y Git Bash); API en `127.0.0.1:5182` y página en `127.0.0.1:5180`; APK de Cordova; app nativa; reloj Forerunner 255
+**Plataforma**: Windows 11 (PowerShell y Git Bash); API en `127.0.0.1:5182` y página en `127.0.0.1:5180`
 
 **Tipo de proyecto**: panel personal de entrenamiento (backend local + frontend + apps)
 
@@ -64,9 +64,8 @@ backend/db/             # esquema y migraciones
 backend/tests/          # pruebas del backend
 frontend/               # la página (solo pinta)
 comprobar.py            # comprobaciones
-ui/                     # JavaScript y CSS incrustados (plan.js común con la app nativa)
-android/                # app nativa (paridad.json)
-connectiq/              # app del reloj
+frontend/               # web de React conectada a la API
+ui/                     # JavaScript de referencia de las pruebas de equivalencia
 docs/                   # ingeniería inversa (docs/fuente/ + generar.py)
 ```
 

@@ -4,8 +4,6 @@ import type { Fuente } from './source';
 
 export function fuenteConectada(origen?: string, cliente: Cliente = crearCliente(origen)): Fuente {
   return {
-    modo: 'conectado',
-    generado: null,
     // openapi-fetch convierte las tuplas del esquema en listas: se recupera el tipo generado
     dashboard: (signal) => datos(cliente.GET('/api/v1/dashboard', { signal })) as Promise<Dashboard>,
     vistas: (signal) => datos(cliente.GET('/api/v1/vistas', { signal })) as Promise<VistasRespuesta>,

@@ -1,7 +1,6 @@
-"""Cifras derivadas de la instantánea de las apps (spec 0089, T037): lo que antes calculaba la app nativa.
+"""Cifras derivadas de las vistas (spec 0089, T037): lo que antes calculaba la app nativa y hoy pinta React.
 
-Kotlin solo pinta. Todo sale de la propia instantánea, así que sirve igual para la que escribe el backend y para la del
-camino de siempre (ui/exportar_app.js), sin una segunda implementación en JavaScript. Puro: no lee ni escribe nada.
+Todo sale de la propia proyección (`proyeccion_vistas`), sin una segunda implementación. Puro: no lee ni escribe nada.
 """
 from datetime import date, timedelta
 

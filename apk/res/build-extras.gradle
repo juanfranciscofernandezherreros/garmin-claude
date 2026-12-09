@@ -1,9 +1,0 @@
-// Aplicado automáticamente por Cordova desde config.xml.
-// Fuerza el nombre del APK a GarminAPK.apk en todos los tipos de build.
-android {
-    applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            output.outputFileName = "GarminAPK.apk"
-        }
-    }
-}

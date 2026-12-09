@@ -1,8 +1,7 @@
-"""Monta la web de React (spec 0093): la compila si ha cambiado y deja las dos salidas. No calcula ni lee datos.
+"""Monta la web de React conectada (specs 0093 y 0095): la compila si ha cambiado. No calcula ni lee datos.
 
   python frontend/montaje.py dist             escribe frontend/dist/, la web conectada (GARMIN_API_ORIGIN si la API
                                               está en otro puerto)
-  python frontend/montaje.py pagina < s.json  la página con ese snapshot dentro, por la salida estándar
 
 Compila con Node solo cuando cambia el código (huella de los ficheros de entrada). Los errores salen por la salida de
 error en líneas «montaje: …», que no citan datos.
@@ -18,8 +17,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 DIST = RAIZ / "dist"
-SALIDAS = {"build": "dist-react", "build:offline": "dist-offline"}
-ENTRADAS = ("src", "scripts", "index.html", "vite.config.ts", "package.json", "package-lock.json", "tsconfig.json",
+SALIDAS = {"build": "dist-react"}
+ENTRADAS = ("src", "index.html", "vite.config.ts", "package.json", "package-lock.json", "tsconfig.json",
             "tsconfig.app.json", "tsconfig.node.json")
 HUELLA = ".huella"
 ORIGEN_LOCAL = re.compile(r"http://(127\.0\.0\.1|localhost):\d{1,5}")
@@ -66,17 +65,6 @@ def asegurar(guion, raiz=RAIZ, npm=_npm):
     return salida
 
 
-def pagina(snapshot, raiz=RAIZ):
-    """El HTML único con el snapshot (texto JSON) dentro: dashboard.html y la APK."""
-    compilado = asegurar("build:offline", raiz)
-    node = shutil.which("node")
-    r = subprocess.run([node, str(raiz / "scripts" / "pack-offline.mjs"), "--dist", str(compilado), "--snapshot", "-",
-                        "--salida", "-"], input=snapshot, capture_output=True, text=True, encoding="utf-8", timeout=120)
-    if r.returncode:  # la salida de error puede citar datos: no se enseña
-        raise ErrorMontaje("no se ha podido empaquetar la página (scripts/pack-offline.mjs)")
-    return r.stdout
-
-
 def construir_dist(destino=DIST, origen_api=None, compilado=None):
     """Deja en destino la web conectada, sin ningún dato dentro: los pide a la API.
 
@@ -102,11 +90,6 @@ def construir_dist(destino=DIST, origen_api=None, compilado=None):
 
 def main(args):
     try:
-        if args == ["pagina"]:
-            for flujo in (sys.stdin, sys.stdout):
-                flujo.reconfigure(encoding="utf-8", newline="\n")
-            sys.stdout.write(pagina(sys.stdin.read()))
-            return 0
         if args in ([], ["dist"]):
             print("Frontend conectado en", construir_dist(origen_api=os.environ.get("GARMIN_API_ORIGIN")))
             return 0

@@ -14,6 +14,6 @@ try {
     </StrictMode>,
   );
 } catch (error) {
-  // Un snapshot ausente o roto: se dice, en vez de dejar la página en blanco
+  // Una configuración rota: se dice, en vez de dejar la página en blanco
   raiz.textContent = error instanceof Error ? error.message : 'No se ha podido abrir el dashboard.';
 }

@@ -1,16 +1,8 @@
 // Un solo tipo de error para la interfaz: «message» ya está en español. No se registran cuerpos ni textos.
 export type ClaseError =
-  | 'sin_programa'
-  | 'sin_base'
-  | 'sin_datos'
-  | 'validacion'
-  | 'conflicto'
-  | 'no_existe'
-  | 'sin_conexion_snapshot'
-  | 'servidor';
+  'sin_programa' | 'sin_base' | 'sin_datos' | 'validacion' | 'conflicto' | 'no_existe' | 'servidor';
 
 export const SIN_PROGRAMA = 'No responde el programa del dashboard. Vuelve a abrirlo con «Abrir dashboard.bat».';
-export const REQUIERE_CONEXION = 'Requiere conexión';
 const NO_COMPLETADA = 'No se ha podido completar.';
 
 export class ApiError extends Error {

@@ -1,5 +1,5 @@
-/* Cálculos de la sección Resumen (spec 0034). Fuente única para el dashboard y la app nativa: devuelven datos, no HTML.
-   generar_dashboard.py lo incrusta antes de renderRs() y ui/exportar_app.js lo ejecuta con Node. Sin DOM. */
+/* Cálculos de la sección Resumen (spec 0034). Devuelven datos, no HTML.
+   Referencia (spec 0095): ya no se usa en ninguna interfaz; es el oráculo de las pruebas de equivalencia del backend (backend/tests/golden). Sin DOM. */
 // Barras del volumen semanal (PL.coach.vol = [[lunes, real km|null, plan km|null], …]).
 // Semana en curso: se pinta el plan en gris claro hasta que lo hecho lo supere.
 // tipo: 'real' (lo hecho), 'plan' (semana futura) o 'curso' (semana en curso, aún por debajo del plan)

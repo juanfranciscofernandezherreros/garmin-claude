@@ -1,6 +1,6 @@
 # 0034 — App nativa igual que la de Cordova: todas las secciones y comprobación de igualdad (SDD)
 
-- **Estado:** cerrada
+- **Estado:** sustituida (retirada por la spec 0095)
 - **Fecha:** 2026-11-25
 - **Tipo:** funcionalidad
 - **Afecta a:** `android/` (pantallas Kotlin), `ui/` (lógica común nueva), `build_dashboard.py`, `ui/exportar_app.js`, `comprobar.py`, `android/paridad.json` (nuevo), regla `interfaz.md`
@@ -81,3 +81,4 @@ Que la app nativa tenga lo mismo que la de Cordova: las siete secciones con sus 
 - 2026-11-25 — Decisiones durante T5: (1) con seis secciones la barra inferior no cabe: la navegación pasa a una barra superior con el menú ☰, como la de Cordova (adelanta parte de T8); (2) las fichas de día y de actividad se pintan encima de la sección (en un `Surface`), así al volver la lista conserva filtro y posición; (3) `compilar.ps1` (las dos apps) instala en cada dispositivo conectado (`adb -s`), porque con móvil y emulador a la vez `adb install` fallaba; (4) las pruebas de pantalla se hacen en el emulador cuando el móvil está en uso, para no interferir.
 - 2026-11-25 — T6 hecha. La Agenda nativa de la 0033 no era la del dashboard (enseñaba el plan de las próximas semanas, que en el dashboard es el calendario de Plan): se rehace como `renderAg()` (días hacia atrás con valoración, actividades, salud, comentario, semanas plegables, «Próximos días» y «Ver 30 días más»), y el Plan nativo pasa a tener todas las tarjetas de `renderPl()` con el calendario mensual. Cálculos en `ui/agenda.js` (`agVerdict()` y datos de los días) y `ui/plan.js` (macrociclo, fases, objetivo, semana actual, cumplimiento, carreras por día, km a km), y formato en `ui/formato.js` (`fN`, `fT`, `fP`, `fD`, `fH`, `fdS`, `lc`, `iso`, `wkOf`, `RUN`): los textos de la Agenda salen idénticos en las dos apps. El dashboard da la misma huella en la Agenda (30 días y todo), el Plan en cuatro meses y las fichas de los 154 días. Revisado en el emulador, incluida la ficha de Zara con su km a km.
 - 2026-11-25 — T7 y T8 hechas: Nutrición igualada con `nutricionVista()` de `ui/nutricion.js` (cálculos y textos ya formateados; el dashboard solo los envuelve en HTML y da la misma huella). Siete secciones en el menú ☰ de la app nativa y `android/paridad.json` con 42 de 42 tarjetas (la entrada «Hoy» de Nutrición desaparece: su título ahora es dinámico). Cerrada.
+- 2026-12-09 — retirada por la spec 0095: la aplicación que describe se eliminó del producto; esta spec se conserva como historia sin reescribir.

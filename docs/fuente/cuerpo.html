@@ -116,15 +116,15 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
  <div><b>7</b><span>modos de comprobación automática</span></div>
  <div><b>{{N_SKILLS}}</b> <span>skills y {{N_REGLAS}} reglas para Claude</span></div>
 </div>
-<p>La idea central: <b>todo se calcula en Python, en el backend</b>. En el ordenador, la página pide los datos a la API local (<code>/api/v1/</code>) y solo pinta, filtra y responde a los clics; <code>dashboard.html</code>, la APK y las apps llevan los datos dentro y se abren sin conexión. La única base es el PostgreSQL de este ordenador (spec 0091).</p>
+<p>La idea central: <b>todo se calcula en Python, en el backend</b>. En el ordenador, la página pide los datos a la API local (<code>/api/v1/</code>) y solo pinta, filtra y responde a los clics. No hay copia sin conexión ni apps del móvil o del reloj (spec 0095): la web de React conectada es la única interfaz. La única base es el PostgreSQL de este ordenador (spec 0091).</p>
 {{SVG:ciclo}}
 <div class="grid2">
  <div class="tarjeta"><h4>Descarga</h4><p>Tres scripts hablan con la API de Garmin (biblioteca <code>garminconnect</code>) y lo guardan en la base local.</p></div>
  <div class="tarjeta"><h4>Plan</h4><p>La tabla <code>garmin.plan</code> de la base local tiene los datos del plan y todos sus textos. La lógica de la semana tipo está en el código.</p></div>
- <div class="tarjeta"><h4>Generación</h4><p><code>generar_dashboard.py</code> une datos, plan y Resumen y escribe <code>dashboard.html</code> y los datos de las apps.</p></div>
- <div class="tarjeta"><h4>Comprobación</h4><p>Cada generación se comprueba sola, también en un navegador sin ventana. Si algo falla, se para y lo enseña.</p></div>
+ <div class="tarjeta"><h4>Generación</h4><p>La API une datos, plan y Resumen con los servicios del backend; la web de React solo los pinta. No se genera ningún HTML.</p></div>
+ <div class="tarjeta"><h4>Comprobación</h4><p>La matriz de CI (<code>comprobar.py ci</code>) y las pruebas de Playwright con datos inventados comprueban la web. Si algo falla, se para y lo enseña.</p></div>
 </div>
-<p><b>Backend único (specs 0089 y 0091).</b> Los cálculos, la base, Garmin, la API local (<code>/api/v1/</code>, solo en 127.0.0.1:5182) y las órdenes (<code>backend/app/cli/</code>) están en <code>backend/</code>; la página, en <code>frontend/</code> (127.0.0.1:5180), solo pinta las vistas que calcula Python. <code>ui/*.js</code> queda para la app nativa y las comprobaciones.</p>
+<p><b>Backend único (specs 0089 y 0091).</b> Los cálculos, la base, Garmin, la API local (<code>/api/v1/</code>, solo en 127.0.0.1:5182) y las órdenes (<code>backend/app/cli/</code>) están en <code>backend/</code>; la página, en <code>frontend/</code> (127.0.0.1:5180), solo pinta las vistas que calcula Python. <code>ui/*.js</code> se conserva solo como referencia de las pruebas de equivalencia (spec 0095).</p>
 </section>
 
 <section id="ficheros">
@@ -136,7 +136,6 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
  <li><code>.env</code>: la cadena de la base local (<code>GARMIN_DB_URL</code>), donde están los datos de salud. Es una credencial.</li>
  <li><code>data/</code>: ficheros de antes de la spec 0041; ya no se usan.</li>
  <li><code>.garmin_tokens</code>: la sesión de Garmin. Es una credencial.</li>
- <li><code>dashboard.html</code>: el resultado; contiene los datos.</li>
  <li><code>sync.log</code> y <code>sync_output.log</code>: registros de la sincronización.</li>
  <li><code>.venv/</code>: el entorno de Python 3.14.</li>
 </ul>
@@ -166,7 +165,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 
 <section id="generacion">
 <h2>4. Generación del dashboard</h2>
-<p class="lead"><code>generar_dashboard.py</code> lee, calcula, incrusta y comprueba. La API usa los mismos servicios y cálculos.</p>
+<p class="lead">La API lee, calcula y responde en el momento con los servicios y cálculos del backend.</p>
 <ol>
  <li><b>Actividades → <code>rows</code></b>: un registro por actividad (fecha, distancia, duración, FC, ritmo, carga, mejores parciales de 1 km, 1 milla y 5 km), de la más reciente a la más antigua.</li>
  <li><b>Detalle → <code>DET</code></b>: vueltas, zonas, clima, gráficas reducidas a 160 puntos y series de gimnasio.</li>
@@ -174,15 +173,10 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
  <li><b>Peso, umbral, pasos y recuperación</b>: listas de objetos con nombre (<code>{fecha, kg}</code>, <code>{fecha, velocidad, fc, potencia}</code>, <code>{fecha, pasos, kcal…}</code>, <code>{fecha, sueno_h, vfc…}</code>).</li>
  <li><b>Forma</b>: <code>PL.vo2</code> = <code>{fecha, valor}</code>, <code>PL.pred</code> = <code>{fecha, t5k, t10k, media, maraton}</code> en segundos.</li>
  <li><b>Resumen</b>: lo calcula <code>backend/app/domain/</code>. Si fallara, el dashboard se genera igualmente con un aviso.</li>
- <li><b>Plantilla</b>: sustituye <code>__DATA__</code>, <code>__DET__</code>, <code>__PLAN__</code> y <code>__VISTAS__</code> (los resultados calculados en Python) por JSON (con <code>&lt;/</code> escapado para no cerrar el <code>&lt;script&gt;</code>), e incrusta <code>frontend/src/styles/mobile.css</code> y <code>frontend/src/components/mobile.js</code>.</li>
- <li><b>Escribe</b> <code>dashboard.html</code> y ejecuta <code>comprobar.py dashboard</code> y, si pasa, <code>comprobar.py navegador</code>. Sale con 1 si algo falla, para que el <code>.bat</code> se pare.</li>
+ <li><b>Responde</b>: la API entrega el resultado por <code>/api/v1/dashboard</code> y <code>/api/v1/vistas</code>; no se escribe ningún HTML ni se generan datos para apps (spec 0095).</li>
 </ol>
 <h3>Lo que llega al navegador</h3>
-<div class="tw"><table><thead><tr><th>Bloque</th><th>Variable JS</th><th>Contenido</th></tr></thead><tbody>
-<tr><td><code>&lt;script id="dj"&gt;</code></td><td><code>D</code></td><td>Actividades (<code>rows</code>)</td></tr>
-<tr><td><code>&lt;script id="xj"&gt;</code></td><td><code>X</code></td><td>Detalle por actividad (<code>DET</code>)</td></tr>
-<tr><td><code>&lt;script id="pj"&gt;</code></td><td><code>PL</code></td><td>Plan, textos, recuperación, pasos, peso, umbral, VO2, predicciones y Resumen</td></tr>
-</tbody></table></div>
+<p>La web de React pide a <code>/api/v1/vistas</code> lo que pinta cada pestaña, ya calculado en Python, y a <code>/api/v1/dashboard</code> los datos de base. Los bloques <code>&lt;script id="dj"&gt;</code>, <code>xj</code> y <code>pj</code> de la página anterior se retiraron.</p>
 <h3>Forma de <code>PL</code></h3>
 <p>Desde las specs 0007, 0014 y 0015, <b>todo se lee por nombre</b>; no queda ningún dato leído por posición.</p>
 <div class="tw"><table><thead><tr><th>Campo</th><th>Cada elemento</th></tr></thead><tbody>
@@ -296,8 +290,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 {{SVG:comprobaciones}}
 <div class="tw"><table><thead><tr><th>Modo</th><th>Detecta</th></tr></thead><tbody>
 <tr><td><code>plan</code></td><td>Formato del plan: fechas, lunes que caen en lunes, semanas consecutivas, tipos de día, km numéricos, semanas existentes, variantes, campos desconocidos (aviso), plantillas y frases que usa el código, huecos desconocidos.</td></tr>
-<tr><td><code>dashboard</code></td><td>Sintaxis del JavaScript con <code>node --check</code> (cada bloque y todos juntos, para pillar declaraciones duplicadas), JSON incrustado válido, cada pestaña con contenedor y función.</td></tr>
-<tr><td><code>navegador</code></td><td>Abre el HTML en Edge o Chrome sin ventana (perfil temporal que se borra) en escritorio, móvil y escritorio oscuro. Error con excepciones, <code>console.error</code>, pestañas vacías, gráficas sin dibujar, <code>undefined</code>/<code>NaN</code> en pantalla, scroll horizontal en móvil, tema oscuro que no se aplica o una ficha sin «Qué hacer». Sin navegador o sin Node, solo avisa.</td></tr>
+<tr><td><code>retirado</code></td><td>Que no vuelven las apps del móvil, la del reloj, el HTML sin conexión ni los snapshots (spec 0095); permite la infraestructura Android de una futura spec.</td></tr>
 <tr><td><code>specs</code></td><td>En cada spec cerrada: criterios marcados, tareas hechas, «Revisión al cierre» y los ítems de backlog que resolvió en <code>hecho</code>. Al final ejecuta <code>reglas</code>, <code>docs</code> y <code>git</code>.</td></tr>
 <tr><td><code>reglas</code></td><td>Cada <code>.py</code> y <code>.bat</code> del proyecto está en <code>paths:</code> de su regla; ningún patrón coge ficheros de <code>.venv</code>.</td></tr>
 <tr><td><code>git</code></td><td>La política de Git (spec 0080): hooks de <code>.githooks/</code> activos (<code>core.hooksPath</code>) y con las mismas expresiones que <code>git.md</code>, bloqueo de Claude Code registrado, la rama activa y sus commits, y una etiqueta <code>vAAAA.MM.DD-N</code> en cada paso a <code>main</code>.</td></tr>
@@ -305,7 +298,6 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <tr><td><code>docs</code></td><td>Este documento sigue al día: menciona cada fichero de git, modo, pestaña, skill, regla, sección del plan, hueco y spec cerrada, y no carga nada externo (spec 0023).</td></tr>
 <tr><td><code>servidor</code></td><td>Las defensas de la API local y de <code>POST /api/v1/sync</code>, con una sincronización falsa: sin cabecera o desde otro origen se rechaza, una sola a la vez y respuesta sin la salida de error (specs 0058 y 0091). No llama a Garmin.</td></tr>
 </tbody></table></div>
-<div class="bien">La generación completa tarda unos 8 s: 1,4 s de generar y el resto de comprobar en el navegador las tres vistas.</div>
 </section>
 
 <section id="uso">
@@ -319,7 +311,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <pre><code>.\.venv\Scripts\python.exe backend\app\cli\garmin_login.py      # solo la primera vez (o si caduca)
 .\.venv\Scripts\python.exe backend\app\cli\garmin_sync.py
 .\.venv\Scripts\python.exe backend\app\cli\garmin_details.py
-.\.venv\Scripts\python.exe backend\app\cli\generar_dashboard.py   # genera y comprueba
+.\.venv\Scripts\python.exe frontend\montaje.py dist   # compila la web
 .\.venv\Scripts\python.exe backend\app\cli\servidor_local.py --abrir   # http://127.0.0.1:5180</code></pre>
 </section>
 
@@ -348,7 +340,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <tr><td>Cambiar qué toca cada día de la semana tipo</td><td><code>dayPlan()</code> en <code>ui/plan.js</code> y su traslado en <code>backend/app/domain/</code></td><td>spec SDD</td></tr>
 <tr><td>Hacer el Resumen más exigente o más suave</td><td><code>backend/app/domain/</code></td><td>regla <code>resumen.md</code></td></tr>
 <tr><td>Enviar un entrenamiento al reloj</td><td>script nuevo en <code>scripts/entrenamientos/</code></td><td><code>scripts/entrenamientos/README.md</code></td></tr>
-<tr><td>Cambiar el aspecto en móvil</td><td><code>frontend/src/styles/mobile.css</code> / <code>components/mobile.js</code></td><td>spec SDD y revisión en el navegador</td></tr>
+<tr><td>Cambiar el aspecto en móvil</td><td><code>frontend/src/</code> (estilos y componentes de React)</td><td>spec SDD y revisión en el navegador</td></tr>
 <tr><td>Arreglar una sincronización que falla</td><td>tokens, logs, scripts de descarga</td><td>skill <code>dashboard-al-dia</code> y <code>sync.log</code></td></tr>
 </tbody></table></div>
 <h3>Puntos frágiles</h3>
@@ -412,12 +404,10 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <div class="tw"><table><thead><tr><th>Qué</th><th>Dónde está</th><th>Por qué sobra o no aporta</th><th>Recomendación</th></tr></thead><tbody>
 <tr><td>Datos diarios que se descargan y no se leen: <code>stress</code>, <code>spo2</code>, <code>respiration</code>, <code>steps</code>, <code>training_readiness</code>, <code>body_battery</code> y <code>heart_rate</code></td><td><code>garmin_sync.py</code> los guarda; el generador no los usa</td><td>Cada uno es una llamada a la API por día que hoy no aporta nada, y el generador además los lee de la base.</td><td><b>Decidir.</b> Quitar la descarga si no los vas a usar, o dejarla si quieres tenerlos para más adelante.</td></tr>
 <tr><td><code>run_sync.bat</code></td><td>Raíz; nombrado en ARQUITECTURA, CLAUDE.md, README, skills y reglas</td><td>Ya no está programado. Sigue documentado en seis sitios, y la regla <code>lanzadores.md</code> lo protege.</td><td><b>Mantener</b> si piensas programarlo algún día; si no, quitarlo y limpiar esas menciones.</td></tr>
-<tr><td>Carpeta antigua <code>C:\Develop\garmin-apk</code></td><td>Fuera de este repositorio, sin git</td><td>Desde la spec 0032 la APK vive en <code>apk/</code> y se compila al actualizar. La antigua ya no se usa.</td><td><b>Borrarla</b> cuando compruebes la nueva en el móvil (0032/B1).</td></tr>
 <tr><td>Identificadores <code>OBSOLETO</code> en cuatro scripts de entrenamientos</td><td><code>create_club_5x1000_progresivo.py</code>, <code>create_club_november.py</code>, <code>create_workout_300_800.py</code>, <code>create_zara_race.py</code></td><td>Son IDs de entrenamientos ya borrados en Garmin. Están marcados para que nadie los reutilice, pero ocupan líneas y ya no hacen nada.</td><td><b>Mantener</b> como registro, o quitarlos de los scripts y dejarlos en el changelog.</td></tr>
 <tr><td>Plantillas de entrenamientos pasados (cinco scripts con fechas de noviembre)</td><td><code>scripts/entrenamientos/</code></td><td>Sus fechas ya pasaron. Siguen siendo ejemplos de cómo crear un entrenamiento, que es para lo que se creó la carpeta (spec 0002).</td><td><b>Mantener</b>: son plantillas, no tareas pendientes.</td></tr>
 <tr><td>Spec 0003 (backlog global)</td><td><code>specs/0003-backlog-al-cierre/</code></td><td>Está sustituida por la 0004. Las specs no se borran (sdd.md): sirve de historial.</td><td><b>Mantener</b> como histórico.</td></tr>
 </tbody></table></div>
-<div class="aviso">La APK estaba fuera del repositorio (<code>../garmin-apk</code>) y se quedó atrás desde la spec 0026. Desde la spec 0032 está en <code>apk/</code>: cada generación escribe su <code>www</code> y el lanzador la compila.</div>
 </section>
 
 </main>

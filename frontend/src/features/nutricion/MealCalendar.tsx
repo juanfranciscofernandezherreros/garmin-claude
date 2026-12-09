@@ -13,13 +13,10 @@ import { fDiaLargo } from '@/utils/format';
 import { comidasDelDia, diasConComidas, momentoPropuesto, nombreMomento } from './comidas';
 import { MealForm, type Borrador } from './MealForm';
 
-const AVISO_SNAPSHOT =
-  'La agenda de comidas se escribe y se lee en el ordenador: abre el dashboard con «Abrir dashboard.bat». Si abres el fichero suelto o usas el móvil, no puede guardar.';
-
 /** Borradores por día, solo en memoria. */
 const borradores = new Map<string, Borrador>();
 
-function Agenda({ v }: { v: Vistas }) {
+export function MealCalendar({ v }: { v: Vistas }) {
   const fuente = useFuente();
   const { lista, crear, editar, borrar, fallo, limpiar } = useApuntes(claves.comidas, fuente.comidas);
   const hoy = hoyIso();
@@ -157,17 +154,4 @@ function Agenda({ v }: { v: Vistas }) {
       />
     </>
   );
-}
-
-export function MealCalendar({ v }: { v: Vistas }) {
-  const fuente = useFuente();
-  if (fuente.modo === 'snapshot') {
-    return (
-      <>
-        <p className="font-semibold">Requiere conexión</p>
-        <p className="text-suave">{AVISO_SNAPSHOT}</p>
-      </>
-    );
-  }
-  return <Agenda v={v} />;
 }

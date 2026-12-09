@@ -1,6 +1,6 @@
 # garmin-claude
 
-Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga tus actividades y tu recuperación, y genera un único `dashboard.html` que se abre sin internet. Los datos y el plan se guardan en un PostgreSQL de tu ordenador; internet solo hace falta para hablar con Garmin.
+Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga tus actividades y tu recuperación, y las enseña en una web local de React conectada a una API de tu ordenador. Los datos y el plan se guardan en un PostgreSQL de tu ordenador; internet solo hace falta para hablar con Garmin.
 
 ## Qué incluye
 
@@ -20,15 +20,14 @@ Funciona en escritorio y en móvil, con barra de navegación inferior y tema cla
 
 ## Cómo arrancarlo y tenerlo al día
 
-**Cada día, una sola cosa: doble clic en `Actualizar dashboard.bat`** (o pídeselo a Claude con `/dashboard-al-dia`, que además trae el código y no compila las apps). Lo mismo que el skill, sin Claude: `.\.venv\Scripts\python.exe backend\app\cli\dashboard_al_dia.py` (`--solo-regenerar` para no sincronizar). Necesitas internet para Garmin y el PostgreSQL local encendido. No hace falta Docker.
+**Para abrir el dashboard: doble clic en `Abrir dashboard.bat`.** Para traer lo último de Garmin, aparte: doble clic en `Actualizar dashboard.bat`, o `.\.venv\Scripts\python.exe backend\app\cli\dashboard_al_dia.py`. Necesitas internet para Garmin y el PostgreSQL local encendido. No hace falta Docker.
 
-Hace esto, en orden:
+`Actualizar dashboard.bat` hace solo esto, en orden:
 
 1. Descarga de Garmin lo que falte desde la última vez y lo guarda en la base local.
 2. Descarga el detalle de las actividades nuevas.
-3. Genera una copia del dashboard y comprueba que se ve bien.
-4. Compila la app de Android y la app nativa. Si tienes el móvil conectado por USB con la depuración activada, las instala. Si falta algo para compilarlas, avisa y sigue.
-5. Abre el dashboard en el navegador, junto con una ventana negra.
+
+No genera ningún HTML ni compila nada. `Abrir dashboard.bat` abre el dashboard en el navegador, junto con una ventana negra.
 
 **Mientras esa ventana negra esté abierta, el dashboard está en `http://127.0.0.1:5180` y pide los datos a la API local.** Un cambio del plan, una nota o un pesaje se ven al cambiar de pestaña o recargar, sin generar nada; los datos nuevos de Garmin sí necesitan sincronizar: para eso está el botón redondo azul de abajo a la derecha, **«Sincronizar con Garmin»**, que trae lo último de Garmin y vuelve a pintar la página (tarda un minuto, más o menos). Al pie hay un enlace «Volver a leer» por si quieres forzar la lectura sin sincronizar. Cuando termines, cierra la ventana.
 
@@ -36,23 +35,23 @@ Hace esto, en orden:
 
 | Quiero… | Haz esto |
 |---|---|
-| Ver mis datos de hoy (por ejemplo, después de entrenar) | Primero sincroniza el reloj con Garmin Connect. Después, con el dashboard abierto, pulsa el botón azul de abajo a la derecha, «Sincronizar con Garmin» (o doble clic en `Actualizar dashboard.bat`, que además prepara las apps). |
+| Ver mis datos de hoy (por ejemplo, después de entrenar) | Primero sincroniza el reloj con Garmin Connect. Después, con el dashboard abierto, pulsa el botón azul de abajo a la derecha, «Sincronizar con Garmin» (o doble clic en `Actualizar dashboard.bat`). |
 | Solo abrir el dashboard, sin descargar nada | Doble clic en `Abrir dashboard.bat`. |
 | Saber si vas bien para tu objetivo de la media | Dile a Claude: «haz la revisión de la media». Sincroniza, te pregunta lo que falte y te da una recomendación. |
 | Saber si alguna pestaña dice algo que no cuadra | Dile a Claude: «revisa todas las pestañas». Las lee todas y te dice qué no cuadra, sin cambiar nada. |
 | Ver en tu dashboard un cambio que ha hecho Claude | Dile a Claude: «pásalo». Lo sube a main, pone al día tu carpeta y reinicia el dashboard. |
 | El dashboard avisa de contradicciones o de que se ha actualizado | El primer aviso dice qué semana o día no cuadra: pídele a Claude que lo corrija. Con el segundo, cierra la ventana y vuelve a abrir `Abrir dashboard.bat`. |
 | Apuntar una nota | Ábrelo como arriba y usa la pestaña **Notas**. |
-| Cambiar el plan | Díselo a Claude y recarga el dashboard. Para llevarlo a las apps, ejecuta `Actualizar dashboard.bat`. |
+| Cambiar el plan | Díselo a Claude y recarga el dashboard. |
 | Ver la documentación de la API local | Con el dashboard abierto, entra en `http://127.0.0.1:5182/api/v1/docs` (Swagger). Las consultas enseñan tus datos reales; desde ahí no se puede escribir. |
 | Apuntar la báscula (los lunes) | `.\.venv\Scripts\python.exe backend\app\cli\datos.py bascula AAAA-MM-DD peso=… grasa=… agua=…` (o dictárselo a Claude) y recargar el dashboard. |
 | Apuntar un pesaje a mano | `.\.venv\Scripts\python.exe backend\app\cli\datos.py peso AAAA-MM-DD KG` y recargar el dashboard. |
 
-Abre siempre el dashboard con uno de esos dos ficheros. Si abres `dashboard.html` directamente, verás la copia de la última vez que se generó y la pestaña Notas no funcionará. Las apps del móvil también llevan esa copia.
+Abre siempre el dashboard con `Abrir dashboard.bat`: la web necesita la API local. Ya no existe ninguna copia sin conexión ni app del móvil o del reloj (spec 0095).
 
 ### Primera vez (o en otro ordenador)
 
-Necesitas Windows, Python 3.14 (o compatible), Git, una cuenta de Garmin Connect y PostgreSQL en este ordenador, con el esquema de [backend/db/](backend/db/README.md), y Node 24 o posterior (compila la web; la primera vez descarga sus dependencias y necesita internet). Para compilar las apps, además, un JDK 17 o posterior y el SDK de Android. Los comandos se ejecutan dentro de la carpeta del proyecto.
+Necesitas Windows, Python 3.14 (o compatible), Git, una cuenta de Garmin Connect y PostgreSQL en este ordenador, con el esquema de [backend/db/](backend/db/README.md), y Node 24 o posterior (compila la web; la primera vez descarga sus dependencias y necesita internet). Los comandos se ejecutan dentro de la carpeta del proyecto.
 
 1. Crea el entorno de Python:
 
@@ -113,35 +112,25 @@ Todo el programa está en `backend/` (API local, cálculos, base, Garmin y órde
 
 - **Báscula (spec 0060):** `python backend\app\cli\datos.py bascula AAAA-MM-DD campo=valor …` apunta o corrige una medición (campos: `peso`, `puntuacion`, `grasa`, `grasa_perder`, `agua`, `visceral`, `osea`, `musculo`, `proteina`, `basal`, `edad`); el peso se apunta también como pesaje a mano. `basculas` las lista y `quitar-bascula AAAA-MM-DD` borra una.
 - **Pesajes a mano:** `python backend\app\cli\datos.py peso AAAA-MM-DD KG` los apunta (mandan sobre los de Garmin del mismo día); `pesos` los lista y `quitar-peso AAAA-MM-DD` borra uno.
-- **Notas:** abre el dashboard con `Abrir dashboard.bat` (deja la ventana abierta) y escribe en la pestaña Notas. No hay que crear ninguna cuenta. Con el fichero suelto o en el móvil no se pueden usar.
-- **Solo generar, sin Garmin:** `.\.venv\Scripts\python.exe backend\app\cli\generar_dashboard.py` regenera `dashboard.html` y los datos de las apps con lo que ya hay en la base local. Al terminar lo comprueba solo y avisa si el HTML ha quedado roto.
-- **Comprobar a mano:** `python comprobar.py plan` revisa el formato del plan, `python comprobar.py dashboard` revisa el HTML, `python comprobar.py navegador` abre el dashboard en Edge o Chrome sin ventana y pulsa cada pestaña en escritorio, en móvil y en tema oscuro, `python comprobar.py specs` revisa que las specs cerradas estén completas (y las reglas), `python comprobar.py entrenamientos` prueba los scripts de entrenamientos con un Garmin falso, sin tocar tu cuenta, y `python comprobar.py docs` revisa que `docs/ingenieria-inversa.html` siga al día. La generación ya ejecuta `dashboard` y `navegador` al terminar. Necesita Node instalado para la parte de JavaScript y para la del navegador; si falta, avisa y sigue.
-- **Integración continua (spec 0085):** cada PR contra `main` ejecuta en GitHub el workflow «CI», con el check **CI / calidad obligatoria**: la misma matriz que `python comprobar.py ci` en tu ordenador. Cada comprobación sale `OK`, `ERROR` u `OMITIDA`, y el check solo pasa si todas las obligatorias están en `OK`; las que necesitan tu base, el dashboard generado o el navegador se omiten con su motivo. No usa credenciales ni tus datos. El resumen está en la pestaña «Checks» de la PR. Pasar el check no mezcla nada: el «pásalo» sigue siendo tuyo.
-- **APK de Android:** está en `apk/` (Cordova). Cada generación copia el dashboard a `apk/www/index.html`, así la web y la app son iguales. Para compilarla sola: `powershell -ExecutionPolicy Bypass -File apk\compilar.ps1` (deja `apk\dist\GarminAPK.apk`). Necesita Node, un JDK 17+ y el SDK de Android; `python comprobar.py apk` comprueba que la app lleva el dashboard actual.
-- **App nativa en Kotlin:** está en `android/` (Jetpack Compose), con las pantallas Hoy, Agenda y Plan. Sus datos (`datos.json`) se exportan en cada generación con la misma lógica del plan que el dashboard (`ui/plan.js`). Para compilarla sola: `powershell -ExecutionPolicy Bypass -File android\compilar.ps1` (deja `android\dist\Entrenamientos.apk`). Se instala junto a la de Cordova. `python comprobar.py android` revisa sus datos.
-- **App del reloj (Forerunner 255):** está en `connectiq/` (Monkey C, Connect IQ). Enseña en el reloj la sesión de hoy (también en las vistas rápidas), el Resumen, la semana del plan con los pasos, las carreras y la forma, sin móvil ni red. Cada generación deja sus datos en `connectiq/resources/jsonData/`; no se compila sola. Para compilarla, cuando quieras: `powershell -ExecutionPolicy Bypass -File connectiq\compilar.ps1` (deja `connectiq\bin\Plan.prg`, que se copia a `GARMIN\APPS` del reloj por USB). Necesita Java, el SDK de Connect IQ y una clave de desarrollador; los pasos están en [connectiq/README.md](connectiq/README.md). `python comprobar.py connectiq` revisa la app y sus datos.
+- **Notas:** abre el dashboard con `Abrir dashboard.bat` (deja la ventana abierta) y escribe en la pestaña Notas. No hay que crear ninguna cuenta.
+- **Comprobar a mano:** `python comprobar.py plan` revisa el formato del plan, `python comprobar.py retirado` vigila que no vuelva nada de lo retirado en la spec 0095, `python comprobar.py specs` revisa que las specs cerradas estén completas (y las reglas), `python comprobar.py entrenamientos` prueba los scripts de entrenamientos con un Garmin falso, sin tocar tu cuenta, y `python comprobar.py docs` revisa que `docs/ingenieria-inversa.html` siga al día. Necesita Node instalado para la parte de JavaScript; si falta, avisa y sigue.
+- **Integración continua (spec 0085):** cada PR contra `main` ejecuta en GitHub el workflow «CI», con el check **CI / calidad obligatoria**: la misma matriz que `python comprobar.py ci` en tu ordenador. Cada comprobación sale `OK`, `ERROR` u `OMITIDA`, y el check solo pasa si todas las obligatorias están en `OK`; las que necesitan tu base se omiten con su motivo. No usa credenciales ni tus datos. El resumen está en la pestaña «Checks» de la PR. Pasar el check no mezcla nada: el «pásalo» sigue siendo tuyo.
 - **`run_sync.bat`:** el mismo proceso, sin ventana ni apertura del navegador. Sirve si algún día quieres programarlo en el Programador de tareas de Windows.
 - **Dos agentes (spec 0082 y 0084):** Codex analiza y prepara la spec, el plan y las tareas (`$speckit-specify`, `$speckit-plan`, `$speckit-tasks`, `$speckit-analyze`) y Claude Code los implementa (`/speckit-implement`); tú apruebas la spec, el plan y el «pásalo». Para pasar de uno a otro, se versiona `handoff.md` y se ejecuta `comprobar.py transferencia <handoff.md>` antes de editar. Las instrucciones comunes están en [AGENTS.md](AGENTS.md). Sin Codex, todo sigue funcionando solo con Claude Code, como hasta ahora.
-- **Ver la copia generada:** `python frontend\serve.py 5180 .` y abre `http://127.0.0.1:5180/dashboard.html` (con el dashboard cerrado).
 
 ## Estructura
 
 | Fichero | Función |
 |---|---|
-| `backend/app/cli/` | Órdenes: `garmin_login.py`, `garmin_sync.py`, `garmin_details.py`, `backfill_stats.py`, `datos.py` (datos, pesajes y báscula), `plan.py` (plan), `generar_dashboard.py`, `servidor_local.py` y `dashboard_al_dia.py`. |
+| `backend/app/cli/` | Órdenes: `garmin_login.py`, `garmin_sync.py`, `garmin_details.py`, `backfill_stats.py`, `datos.py` (datos, pesajes y báscula), `plan.py` (plan), `servidor_local.py` y `dashboard_al_dia.py`. |
 | `backend/` | API local, cálculos, base de datos y Garmin (specs 0089 y 0091). |
 | `backend/db/` | Esquema y migraciones de la base. |
 | `frontend/` | La web (React): pinta lo que calcula el backend; `frontend/montaje.py` la compila y `frontend/serve.py` la sirve. Para trabajar en ella: `npm ci`, `npm run test` y `npm run test:e2e` dentro de `frontend/`. |
-| `comprobar.py` | Comprobación automática del formato del plan, del dashboard (también en un navegador sin ventana) y de las specs. |
-| `comprobar_navegador.js` | Lo usa `comprobar.py navegador` para pulsar cada pestaña en Edge o Chrome sin ventana. |
+| `comprobar.py` | Comprobación automática del formato del plan, de la guarda de lo retirado y de las specs. |
 | `scripts/entrenamientos/` | Scripts de referencia para crear entrenamientos en Garmin y enviarlos al reloj. |
 | `Abrir dashboard.bat` | Abre el dashboard en el ordenador: arranca la API y la página. |
-| `docs/openapi-v1.json`, `ui/vendor/swagger-ui/` | Descripción OpenAPI de la API local y la copia de Swagger UI que la muestra en `/api/v1/docs`. |
+| `docs/openapi-v1.json`, `backend/app/api/vendor/swagger-ui/` | Descripción OpenAPI de la API local y la copia de Swagger UI que la muestra en `/api/v1/docs`. |
 | `.env.example` | Ejemplo de la cadena de conexión local. |
-| `android/` | App nativa en Kotlin (Compose) con Hoy, Agenda y Plan; `android/compilar.ps1` la compila e instala. |
-| `ui/plan.js`, `ui/exportar_app.js` | Lógica del plan común al dashboard y a la app nativa, y su exportación a `datos.json`. |
-| `connectiq/` | App del reloj (Connect IQ) para el Forerunner 255; `connectiq/compilar.ps1` la compila a mano. |
-| `apk/` | APK de Android (Cordova) con el mismo dashboard; `apk/compilar.ps1` la compila e instala. |
 | `run_sync.bat` | Ejecución completa sin interacción ni ventana. No está programado. |
 | `Actualizar dashboard.bat` | Ejecución completa con doble clic. |
 | `AGENTS.md`, `CLAUDE.md` | Instrucciones de los agentes: contrato común (Codex y Claude Code) y memoria técnica de Claude. |
@@ -155,11 +144,8 @@ Este proyecto maneja datos de salud y entrenamiento. Por eso el repositorio no i
 - `.env`: la cadena de conexión a la base local.
 - `data/`: los ficheros de antes de la spec 0041; ya no se usan.
 - `.garmin_tokens`: credenciales de sesión de Garmin.
-- `dashboard.html`: contiene todos tus datos incrustados.
+- `*.der`, `*.pem`, `*.keystore`, `*.jks`: claves; se guardan fuera del repositorio.
 - Los logs (`sync.log`, `sync_output.log`).
-- `apk/www/index.html` y la APK compilada (`apk/dist/`): llevan el dashboard con tus datos.
-- `android/app/src/main/assets/datos.json` y la app nativa compilada (`android/dist/`).
-- Los datos del reloj (`connectiq/resources/jsonData/`), la app del reloj compilada (`connectiq/bin/`, `*.prg`) y la clave de desarrollador (`*.der`, `*.pem`), que se guarda fuera del repositorio.
 
 Mantén el repositorio privado. Si lo compartes, revisa antes que no se cuele nada de lo anterior.
 

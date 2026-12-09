@@ -21,13 +21,11 @@ describe('componentes comunes', () => {
     expect(screen.getByText('9,5 km')).toBeVisible();
   });
 
-  it('el error se puede reintentar salvo que requiera conexión', async () => {
+  it('el error se puede reintentar', async () => {
     const reintentar = vi.fn();
-    const { rerender } = render(<ErrorState error={new ApiError('servidor', 'Fallo.')} onRetry={reintentar} />);
+    render(<ErrorState error={new ApiError('servidor', 'Fallo.')} onRetry={reintentar} />);
     await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
     expect(reintentar).toHaveBeenCalled();
-    rerender(<ErrorState error={new ApiError('sin_conexion_snapshot', 'Requiere conexión')} onRetry={reintentar} />);
-    expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('la confirmación se cancela con Escape y no confirma sola', async () => {

@@ -1,6 +1,6 @@
 # 0035 — Menú inferior en la app nativa (SDD)
 
-- **Estado:** cerrada
+- **Estado:** sustituida (retirada por la spec 0095)
 - **Fecha:** 2026-11-25
 - **Tipo:** funcionalidad
 - **Afecta a:** `android/app/src/main/java/com/misentrenamientos/nativa/ui/App.kt`
@@ -47,3 +47,4 @@ En el móvil: pulsar cada destino de la barra y de «Más»; «atrás» desde un
 
 - 2026-11-25 — creada y aprobada en el chat («quiero el menú en la parte inferior si es la aplicación nativa»; «vamos a probar cómo queda»). Se prueba la opción de cinco destinos con «Más».
 - 2026-11-25 — probada en el móvil y aceptada («sí, así vale»). Cerrada.
+- 2026-12-09 — retirada por la spec 0095: la aplicación que describe se eliminó del producto; esta spec se conserva como historia sin reescribir.

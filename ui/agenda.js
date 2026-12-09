@@ -1,6 +1,5 @@
 /* Cálculos de la Agenda (spec 0034): valoración de cada día (agVerdict) y datos de los días, semanas y actividades.
-   Fuente única para el dashboard y la app nativa. generar_dashboard.py lo incrusta antes de renderAg() y
-   ui/exportar_app.js lo ejecuta con Node. Necesita PL, D, dayPlan() y ui/formato.js. Sin DOM. */
+   Referencia (spec 0095): ya no se usa en ninguna interfaz; es el oráculo de las pruebas de equivalencia del backend (backend/tests/golden). Necesita PL, D, dayPlan() y ui/formato.js. Sin DOM. */
 const HRVS={BALANCED:'equilibrada',UNBALANCED:'desequilibrada',LOW:'baja',POOR:'muy baja'};
 function agVerdict(k,p,a,h,today,M){
  const runs=a.filter(r=>RUN(r.type)),other=a.filter(r=>!RUN(r.type)),km=runs.reduce((x,r)=>x+r.distance/1000,0);

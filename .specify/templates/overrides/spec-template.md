@@ -22,7 +22,7 @@
   Historias de usuario ordenadas por prioridad (P1 la más importante).
   Cada una se puede implementar, probar y enseñar por separado.
   Di en qué pestaña del dashboard (Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas, Peso),
-  app (Cordova, nativa, reloj) o proceso (sincronización, generación) se nota.
+  la web o un proceso (sincronización, API) se nota.
 -->
 
 ### Historia 1 - [Título breve] (Prioridad: P1)
@@ -85,7 +85,7 @@
 
 - **SC-001**: [resultado comprobable, por ejemplo «la pestaña Plan enseña X en escritorio y a 375 px sin scroll horizontal»]
 - **SC-002**: [por ejemplo «`comprobar.py coherencia` sale en OK»]
-- **SC-003**: [por ejemplo «la generación (`generar_dashboard.py`, sin sincronizar) termina con todo en OK»]
+- **SC-003**: [por ejemplo «`comprobar.py ci` y las pruebas del frontend terminan con todo en OK»]
 
 ## Supuestos
 

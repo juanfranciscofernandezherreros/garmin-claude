@@ -23,7 +23,7 @@ Para usar el dashboard, `Abrir dashboard.bat` (`app/cli/servidor_local.py`: API 
 
 ## Frontera entre capas
 
-`api → services → domain/ports`. Los repositorios y las integraciones implementan los puertos. `domain` no importa FastAPI, SQL ni Garmin, y el backend no importa nada de `frontend/`, `ui/`, Android, Cordova ni Connect IQ.
+`api → services → domain/ports`. Los repositorios y las integraciones implementan los puertos. `domain` no importa FastAPI, SQL ni Garmin, y el backend no importa nada de `frontend/`, `ui/`, nada de aplicaciones móviles (retiradas en la spec 0095).
 
 ## Pruebas
 

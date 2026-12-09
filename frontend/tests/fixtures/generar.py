@@ -28,7 +28,7 @@ from app.services import dashboard_cache, dashboard_service  # noqa: E402
 from app.services.sync_launcher import Sincronizador  # noqa: E402
 from backend.tests.contract.test_dashboard import Memoria, MemoriaPeso, llamar  # noqa: E402
 from backend.tests.contract.test_plan_sync import VERSION_VIEJA, RepoMemoria, ServicioPlan  # noqa: E402
-from backend.tests.integration import test_snapshots  # noqa: E402
+from backend.tests.integration import entradas_sinteticas  # noqa: E402
 from backend.tests.unit.test_dashboard_service import Datos, Plan  # noqa: E402
 
 AVISO = "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano."
@@ -56,10 +56,10 @@ def _entradas(variante):
         leido.append(plan)
         return Plan(plan)
 
-    with mock.patch.object(test_snapshots, "HOY", HOY), mock.patch.object(test_snapshots, "datetime", Reloj), \
-            mock.patch.object(test_snapshots, "Plan", plan_apuntado), \
+    with mock.patch.object(entradas_sinteticas, "HOY", HOY), mock.patch.object(entradas_sinteticas, "datetime", Reloj), \
+            mock.patch.object(entradas_sinteticas, "Plan", plan_apuntado), \
             mock.patch.object(dashboard_service, "coach", lambda *a, **k: coach(*a, today=HOY, **k)):
-        D, X, PL = test_snapshots.entradas(variante)
+        D, X, PL = entradas_sinteticas.entradas(variante)
     return D, X, PL, leido[0]
 
 

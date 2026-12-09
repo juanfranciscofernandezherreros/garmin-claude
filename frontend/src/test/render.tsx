@@ -28,8 +28,6 @@ export function fuenteFalsa(cambios: Partial<Fuente> = {}, caso: 'completo' | 'm
     borrar: vi.fn(() => Promise.resolve({})),
   });
   return {
-    modo: 'conectado',
-    generado: null,
     dashboard: vi.fn(() => Promise.resolve(f.dashboard)),
     vistas: vi.fn(() => Promise.resolve(f.vistas)),
     comparar: vi.fn(() => Promise.reject(new Error('sin comparación en esta prueba'))),

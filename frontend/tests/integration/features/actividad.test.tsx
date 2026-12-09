@@ -73,11 +73,4 @@ describe('Actividad', () => {
     expect(comparar).toHaveBeenCalledTimes(1);
     for (const frase of resultado.resumen) expect(within(dialogo).getByText(frase)).toBeVisible();
   });
-
-  it('sin conexión, comparar está desactivado con «Requiere conexión»', async () => {
-    const comparar = vi.fn();
-    abrir('/actividad', fuenteFalsa({ comparar, modo: 'snapshot' }));
-    expect(await screen.findByRole('button', { name: /Requiere conexión/ })).toBeDisabled();
-    expect(comparar).not.toHaveBeenCalled();
-  });
 });

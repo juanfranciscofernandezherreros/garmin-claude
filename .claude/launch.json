@@ -1,7 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {"name": "dashboard", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["frontend/serve.py", "5180", "."], "port": 5180},
-    {"name": "apk-www", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["frontend/serve.py", "5181", "apk/www"], "port": 5181}
+    {"name": "dashboard", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["backend/app/cli/servidor_local.py"], "port": 5180}
   ]
 }

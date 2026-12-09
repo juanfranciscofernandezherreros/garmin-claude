@@ -1,4 +1,4 @@
-// Spec 0093 (T056): recorrido completo con datos inventados. El HTML sin conexión está en offline-file.spec.ts.
+// Spec 0093 (T056): recorrido completo con datos inventados.
 import { expect, test } from '@playwright/test';
 import { ir, RUTAS, sobrante, vigilar } from './comun';
 

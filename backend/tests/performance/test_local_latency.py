@@ -11,7 +11,7 @@ import unittest
 
 from app.main import crear_app
 from backend.tests.contract.test_dashboard import Memoria, llamar
-from backend.tests.integration.test_snapshots import respuesta_inventada
+from backend.tests.integration.entradas_sinteticas import respuesta_inventada
 
 LIMITES = {"/api/v1/health": 0.1, "/api/v1/dashboard": 2.0}
 REPETICIONES = 7

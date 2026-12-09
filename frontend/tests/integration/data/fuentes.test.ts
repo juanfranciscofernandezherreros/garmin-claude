@@ -2,10 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { crearCliente } from '@/api/client';
 import { fuenteConectada } from '@/data/connected';
-import { fuenteSnapshot, leerSnapshot } from '@/data/snapshot';
 import errores from '../../fixtures/errores.json';
-import dashboard from '../../fixtures/completo/dashboard.json';
-import vistas from '../../fixtures/completo/vistas.json';
 
 const ORIGEN = 'http://127.0.0.1:5182';
 const json = (estado: number, cuerpo: unknown) =>
@@ -42,30 +39,9 @@ describe('fuente conectada', () => {
     await expect(fuente.dashboard()).rejects.toMatchObject({ clase, message: cuerpo.message });
   });
 
-  it('sin programa detrás, lo dice', async () => {
+  it('sin programa detrás, lo dice y no recurre a datos de reserva', async () => {
     const { fuente } = conectada(() => Promise.reject(new TypeError('fetch failed')));
     await expect(fuente.vistas()).rejects.toMatchObject({ clase: 'sin_programa' });
-  });
-});
-
-describe('fuente sin conexión', () => {
-  it('lee lo de dentro sin pedir nada y no escribe ni compara', async () => {
-    const red = vi.spyOn(globalThis, 'fetch');
-    const f = fuenteSnapshot(leerSnapshot(JSON.stringify({ dashboard: dashboard.cuerpo, vistas: vistas.cuerpo })));
-    expect(f.generado).toBe(dashboard.cuerpo.generated_at);
-    expect((await f.dashboard()).data.length).toBeGreaterThan(0);
-    for (const accion of [
-      () => f.comparar(1, 2),
-      () => f.sincronizar(),
-      () => f.notas.crear({ fecha: '2026-12-08', texto: 'x' }),
-      () => f.comidas.borrar(1),
-    ]) {
-      await expect(accion()).rejects.toMatchObject({ clase: 'sin_conexion_snapshot', message: 'Requiere conexión' });
-    }
-    expect(red).not.toHaveBeenCalled();
-  });
-
-  it('un snapshot incompleto no se acepta', () => {
-    expect(() => leerSnapshot('{"dashboard":{}}')).toThrow(/incompleto/);
+    await expect(fuente.dashboard()).rejects.toMatchObject({ clase: 'sin_programa' });
   });
 });

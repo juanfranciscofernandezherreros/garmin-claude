@@ -1,5 +1,5 @@
-/* Cálculos de la sección Actividad (spec 0034). Fuente única para el dashboard y la app nativa: devuelven datos, no HTML.
-   generar_dashboard.py lo incrusta antes de renderLs() y ui/exportar_app.js lo ejecuta con Node para cada periodo y tipo.
+/* Cálculos de la sección Actividad (spec 0034). Devuelven datos, no HTML.
+   Referencia (spec 0095): ya no se usa en ninguna interfaz; es el oráculo de las pruebas de equivalencia del backend (backend/tests/golden).
    Necesita D (actividades), RUN(), iso() y wkOf() globales. Sin DOM. Solo funciones: se puede llamar desde cualquier punto. */
 // Fecha de corte de un periodo en días (0 = todo)
 function cortePeriodo(dias){return dias?iso(new Date(Date.now()-dias*864e5)):''}

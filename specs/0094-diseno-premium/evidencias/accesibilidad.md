@@ -2,7 +2,7 @@
 
 Revisión hecha el 2026-12-09 con Edge 158.0.4370.61 y los fixtures inventados, en claro y oscuro. Se hace con `frontend/tests/visual/revision-accesibilidad.mjs`, que escribe los datos en bruto en `accesibilidad-datos.json`, y se complementa con axe (`frontend/tests/e2e/accesibilidad.spec.ts`) y con `frontend/tests/e2e/accesibilidad-manual.spec.ts`, que fija lo corregido.
 
-> **Límite.** Claude no ha probado con un lector de pantalla real (NVDA, JAWS o Narrador); lo hizo el propietario y lo confirma sin detallar el resultado. Lo que se revisó es **lo que el navegador entrega al lector** (encabezados, regiones, nombres, roles, orden de foco). El propietario probó con Narrador y Chrome los cinco puntos del guion: todos «bien» (tabla del final).
+> **Límite.** Claude no ha probado con un lector de pantalla real (NVDA, JAWS o Narrador); lo hizo el propietario (Narrador y Chrome) y su resultado por punto está en la tabla del final. Lo que se revisó es **lo que el navegador entrega al lector** (encabezados, regiones, nombres, roles, orden de foco). El propietario probó con Narrador y Chrome los cinco puntos del guion: todos «bien» (tabla del final).
 
 ## Resultado por criterio
 
@@ -50,4 +50,4 @@ Con Narrador (Win + Ctrl + Intro) o NVDA, en `http://127.0.0.1:5180` o con el HT
 | 4. Gráfica de Forma | Narrador y Chrome | Bien | Respuesta del propietario (2026-12-09) a la pregunta del guion; sin comentario adicional |
 | 5. Notas | Narrador y Chrome | Bien | Respuesta del propietario (2026-12-09) a la pregunta del guion; sin comentario adicional |
 
-Tabla completa por el propietario el 2026-12-09 (respuestas dadas a Claude en la conversación; sin fallos). T040 y P6 cerrados con este registro.
+Tabla completa por el propietario el 2026-12-09 (respuestas dadas a Claude en la conversación; sin fallos). T040 y P6 cerrados con este registro. Es testimonio del propietario, no una grabación.

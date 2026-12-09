@@ -32,13 +32,13 @@ Documentación completa del proyecto: qué hace cada fichero, de dónde salen lo
 | Parte | Qué hace |
 |---|---|
 | `backend/app/domain/` | Todos los cálculos (`calculations/`), la forma del plan y los errores. Sin SQL, HTTP ni Garmin. |
-| `backend/app/services/` | Casos de uso: dashboard y su caché, vistas, plan, notas y comidas, peso, báscula, sincronización e instantáneas de las apps. |
-| `backend/app/repositories/` y `integrations/` | La base (siempre filtrando por usuario), Garmin Connect, tokens, el lanzamiento de la sincronización y los ficheros de las apps. |
+| `backend/app/services/` | Casos de uso: dashboard y su caché, vistas, plan, notas y comidas, peso, báscula, sincronización y la proyección de las vistas. |
+| `backend/app/repositories/` y `integrations/` | La base (siempre filtrando por usuario), Garmin Connect, tokens, y el lanzamiento de la sincronización. |
 | `backend/app/api/` | API local FastAPI en `127.0.0.1:5182`: `/api/v1/` con health, dashboard, vistas, comparacion, plan (leer, cambiar, crear y borrar entradas), notas, comidas, peso, báscula, sync, docs y openapi.json. Contrato generado: `docs/openapi-v1.json`. No hay rutas anteriores a `/api/v1/`. |
 | `backend/app/cli/` | Las órdenes: `garmin_login.py`, `garmin_sync.py`, `garmin_details.py`, `backfill_stats.py`, `datos.py`, `plan.py`, `servidor_local.py` y `dashboard_al_dia.py`. |
 | `backend/db/` | Esquema (`schema.sql`) y migraciones. |
 | `frontend/` | La web en React y TypeScript (`src/`, ver §1.2), `montaje.py` (la compila y deja `dist/` o la página con datos dentro) y `serve.py`. No calcula. La web anterior se retiró (spec 0093). |
-| `ui/*.js` | Ya no van en la página: los usan la app nativa, las pruebas del backend y las comprobaciones. |
+| `ui/*.js` | Ya no van en la página ni alimentan ninguna app: son solo la referencia de las pruebas de equivalencia del backend y del frontend (spec 0095). |
 
 Capas: `api → services → domain`; el backend no importa `frontend/` ni `ui/`. `comprobar.py topologia` impide que el frontend toque la base o Garmin o vuelva a calcular, que quede Python de producto en la raíz y que se nombre la base remota anterior; `comprobar.py contrato` comprueba el OpenAPI.
 
@@ -172,13 +172,11 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `ui/peso.js` | Pestaña Peso (spec 0060): `basculaDatos()` (última medición, diferencia de cada valor con la anterior y si mejora o empeora según `CAMPOS_PESO`, series, historial) y `proximaRevision()` (el lunes siguiente a la última medición, nunca antes de hoy). Sin DOM. |
 | `backend/db/migrations/0057_usuarios.sql`, `0057_deshacer.sql` | Usuarios, roles y `user_id` (spec 0057) sobre una base anterior, y vuelta atrás (solo con un usuario). Se aplican una vez, dentro de una transacción. |
 | `backend/app/domain/calculations/resumen.py` | Motor del **Resumen**: calcula veredicto, mensajes, KPI, volumen semanal y acciones. Devuelve solo datos ya redactados. |
-| `frontend/src/styles/mobile.css` | Estilos para móvil. Se incrusta en el HTML. |
-| `frontend/src/components/mobile.js` | Tablas desplazables, gráficos al ancho real, calendario, cajón lateral y color del tema. Se incrusta en el HTML. |
 | `frontend/serve.py` | Servidor HTTP local sin caché (`no-store`), solo en `127.0.0.1`. Uso: `python frontend/serve.py [puerto] [carpeta]`. |
 | `comprobar.py` | Comprobaciones automáticas (specs 0005, 0010, 0016, 0020 y 0023). `docs`: `docs/ingenieria-inversa.html` menciona cada fichero de git, modo, pestaña, skill, regla, sección y parte del plan, hueco y spec cerrada (en el historial y en la auditoría), y no carga nada externo; `specs` lo ejecuta al final, después de `reglas`. `reglas`: cada `.py` y `.bat` del proyecto está en `paths:` de `python.md`/`lanzadores.md`, ningún patrón coge ficheros de `.venv` y aviso si un patrón no coincide con nada; `specs` lo ejecuta al final. `entrenamientos [actualizar]`: ejecuta cada `scripts/entrenamientos/create_*.py` en `arnes.py` y compara con `huellas.json`. `plan`: valida el formato de `plan.json` (ver §6.1). `specs`: en cada spec cerrada, criterios marcados, tareas hechas, «Revisión al cierre» y estado `hecho` de los ítems de backlog resueltos; desde la spec 0076 reconoce también las de Spec Kit (`plan.md` y `tasks.md`: ninguna tarea sin `[X]`, ningún `[NEEDS CLARIFICATION]`, línea de cierre en el registro y pendientes `NNNN/Bn` o `NNNN/Pn` citados en `hecho`), exige 4 cifras en cada carpeta y avisa si `create-new-feature.ps1` vuelve a numerar con menos. Desde la spec 0077, a una spec de Spec Kit a medio hacer solo le pide `spec.md` (`plan.md` y `tasks.md`, al cerrarla), y `reglas` deja fuera `.claude/worktrees/` (las copias de trabajo de las sesiones de Claude), así que también sale en OK desde la carpeta principal; `docs` reconoce las specs cerradas de los dos formatos (`**Estado:** cerrada` y `**Estado**: cerrada`). `retirado` (spec 0095): falla si reaparece algo retirado (apps, HTML sin conexión, snapshots). `servidor` (specs 0058 y 0091): ejecuta las pruebas de contrato de la API con repositorios en memoria y un ejecutor falso (host, origen, cabecera `X-Notas`, una sola sincronización a la vez, sin parámetros y sin la salida de error de los programas); no llama a Garmin ni a la base. `git` (spec 0080): `core.hooksPath` = `.githooks` con sus tres hooks, las expresiones de `.githooks/comun.sh` iguales a las de `git.md` (`RAMA_CAMBIO`, `RAMA_ERRATA`, `MENSAJE`), el bloqueo de Claude Code registrado, la rama activa (de cambio si tiene commits sobre `origin/main`) con sus mensajes y el número de la rama, y una etiqueta `vAAAA.MM.DD-N` en cada merge de primer nivel de `main` desde `v2026.12.06-1`; `specs` lo ejecuta al final. `transferencia <handoff.md>` (spec 0084): solo lectura; valida el handoff entre agentes contra la copia en la que está `comprobar.py`: los 13 campos obligatorios completos, estado de fase conocido (`análisis`, `plan aprobado`, `tareas preparadas`, `implementación`, `verificación`, `cierre`, `bloqueada`), rama activa y copia oficial iguales a las del handoff, copia limpia, `core.hooksPath` = `.githooks` con sus tres hooks, commit base existente y antecesor de HEAD (aviso si después cambian otros ficheros además del handoff), spec existente en `aprobada` o `en curso` con la aprobación de la spec y la del plan en su registro (según la fase), siguiente tarea igual a la primera sin `[X]` de `tasks.md` y ninguna otra copia de trabajo en la misma rama. Sus 26 escenarios están en `specs/0084-flujo-handoff/pruebas_transferencia.py`, que trabaja en un clon temporal con la subida desactivada. Desde la spec 0085 también funciona con HEAD suelto (clona el commit, no la rama). `ci` (spec 0085): la matriz de CI, la misma en local y en GitHub Actions (`.github/workflows/ci.yml`). Cada entrada tiene identificador, obligatoriedad y requisitos (programa, módulo o fichero), que se miran **antes** de ejecutar: algunos modos salen con 0 y un aviso sin Node, y eso no puede contar como superado. Obligatorias: `sintaxis-python` (`compile()` de cada `.py` de git), `sintaxis-js` (`node --check` de cada `.js` de git), `specs` (sin encadenar las demás), `reglas`, `docs`, `git`, `comparar`, `entrenamientos` (necesita `garminconnect`, de `ci/requirements.txt`), `servidor`, `coherencia` con `ci/plan_ficticio.json`, `transferencia` (la batería de la spec 0084) y `contrato-ci` (siete matrices sintéticas que fijan el contrato). Opcional, siempre omitida con su motivo: `plan` (necesita la base). `retirado` es obligatoria. Cada una termina en `OK`, `ERROR` (salida distinta de 0 o excepción) u `OMITIDA`; sale con 0 solo si todas las obligatorias están en `OK`. `COMPROBAR_CI_SIMULAR="fallo:<id>,omision:<id>"` fuerza un fallo o una omisión sin ejecutarla, y con `GITHUB_STEP_SUMMARY` escribe allí la tabla. Con HEAD suelto (checkout de una PR), `git` toma la rama de `GITHUB_HEAD_REF`. Sus pruebas negativas: `specs/0085-ci-calidad-automatica/pruebas_ci.py`. Desde la spec 0086 la matriz tiene además `auditoria` (13 obligatorias). `auditoria <audit.md> [commit]` (spec 0086): puerta de integración de la auditoría independiente, solo lectura; sale con 0 solo si el informe es válido, vigente y aprueba. Exige los 13 campos, `spec.md`, `plan.md`, `tasks.md` y `handoff.md` de la spec, las tablas de comprobaciones (`superada`, `fallida` u `omitida` con motivo; la fila `ci` es obligatoria) y de hallazgos (ID, gravedad P0–P3, fichero y líneas, descripción, evidencia, impacto, resolución y estado), el riesgo con su nivel y el límite de dos correcciones más una verificación final. Deduce el veredicto: P0/P1 sin corregir, P2/P3 sin aceptar o una obligatoria sin superar dan `BLOQUEADA`; solo P2/P3 aceptados, `APROBADA CON OBSERVACIONES`; si no, `APROBADA`. El informe queda obsoleto si después del commit auditado cambia (confirmado o no, aunque se deshaga) algo que no sea el `audit.md` o el `handoff.md` de esa spec. Plantilla en `specs/0086-auditoria-independiente/audit.md` y casos en `pruebas_auditoria.py`, en un repositorio temporal. |
 | `.github/workflows/ci.yml` | Workflow de GitHub Actions (spec 0085), «CI»: en cada PR contra `main` y a mano (`workflow_dispatch`). Ubuntu, Python 3.14 y la versión de Node de `frontend/.nvmrc`, `ci/requirements.txt`, `core.hooksPath` = `.githooks` y `comprobar.py ci`; después, en `frontend/`: `npm ci`, contrato, tipos, lint, formato, pruebas, las dos compilaciones, Playwright con axe y `npm audit` (spec 0093). `permissions: contents: read`, checkout completo (`fetch-depth: 0`, para `origin/main` y las etiquetas) y sin credenciales guardadas; una ejecución nueva de la misma PR cancela la anterior. Sin secretos: `.env`, `.garmin_tokens` y `data/` no están en git. El job se llama «calidad obligatoria»: el check estable **CI / calidad obligatoria**, preparado para el ruleset de `main` sin activarlo (0085/P1). |
 | `ci/requirements.txt` | Dependencias de la matriz de CI con versiones exactas (spec 0085): `garminconnect` y `pydantic` con las suyas, para `entrenamientos` (el arnés bloquea la red: ni cuenta ni conexión). Sin `pg8000`. |
-| `ci/plan_ficticio.json` | Plan inventado (spec 0085) para `coherencia` en CI: dos semanas de 2099, una tirada larga y una carrera ficticia, objetivo y peso inventados. Cuadra con la semana tipo de `ui/plan.js`; un día cambiado, un objetivo distinto o una carrera retirada en un texto la hacen fallar (`pruebas_ci.py`). |
+| `ci/plan_ficticio.json` | Plan inventado (spec 0085) para `coherencia` en CI: dos semanas de 2099, una tirada larga y una carrera ficticia, objetivo y peso inventados. Cuadra con la semana tipo del plan (dominio Python); un día cambiado, un objetivo distinto o una carrera retirada en un texto la hacen fallar (`pruebas_ci.py`). |
 | `.claude/launch.json` | Configuración para el panel de previsualización: `dashboard` (puerto 5180). |
 
 ### 2.4 Lanzadores (.bat)
@@ -187,7 +185,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 |---|---|
 | `run_sync.bat` | Ejecuta sincronización y detalles sin ventana ni pausa. No está programado; la salida va a `sync_output.log`. |
 | `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los dos pasos con mensajes (sync y detalles) y pausa si hay error. No genera nada más (spec 0095). |
-| `backend/app/cli/dashboard_al_dia.py` | Los pasos del skill `dashboard-al-dia` en un solo comando (spec 0073), ver §9.4. No compila las apps. |
+| `backend/app/cli/dashboard_al_dia.py` | Sincroniza Garmin (`garmin_sync.py` y `garmin_details.py`) en un solo comando (specs 0073 y 0095), ver §9.4. |
 
 ### 2.5 Base de datos (spec 0031)
 
@@ -198,11 +196,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `Abrir dashboard.bat` | Arranca `backend/app/cli/servidor_local.py --abrir`. |
 | `docs/openapi-v1.json` | OpenAPI que genera la API. Se reescribe con `comprobar.py contrato actualizar`. |
 | `backend/app/api/vendor/swagger-ui/` | Swagger UI 5.17.14 del paquete oficial de npm (`swagger-ui-bundle.js`, `swagger-ui.css`, licencia y `README.md` con su integridad y SHA-256). Solo lo usa `/api/v1/docs`; no entra en el dashboard. `.gitattributes` lo deja sin cambiar los finales de línea, para que su SHA-256 siga valiendo. |
-| `ui/comprobar_coherencia.js` | Spec 0063: ejecuta con Node `coherencia()` de `ui/plan.js` sobre el plan que recibe y escribe la lista de contradicciones. Lo usa `comprobar.py coherencia`. |
-| `ui/notas.js` | `agruparNotas()`: orden de la agenda de notas, sin DOM. |
-| `ui/comidas.js` | Agenda de comidas (spec 0064): `MOMENTOS_COMIDA`, `comidasDelDia()`, `diasConComidas()`, `momentoPropuesto()` y `comidasApi()` (la web conectada la sustituye por `/api/v1/comidas`). Sin DOM. |
 | `ui/articulos.js` | Pestaña Artículos (spec 0065): `articulos()`, `diasQueEncajan()` y `articuloVista()`, que pone en cada bloque «fechas» los días del calendario cuyo título encaja. Sin DOM. |
-| `ui/NotasPantalla.kt` | Pestaña Notas de la app nativa: explica que las notas se usan en el ordenador. |
 | `.env.example` | Ejemplo de `GARMIN_DB_URL`. La cadena real va en `.env`, ignorado por git. |
 
 Hasta la spec 0041 los datos pasaban por ficheros en `data/` y una PostgreSQL en Docker (spec 0031); después vivieron en una base remota, elegible desde la 0088. Desde la 0091 solo existe el PostgreSQL local (ver §1.1). No se copian datos entre bases: lo que falte se vuelve a sincronizar desde Garmin.
@@ -265,13 +259,13 @@ Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado 
 
 **Pie y botón de sincronizar.** En la web conectada el pie muestra «Volver a leer» (`?fresco=true`) y aparece el botón flotante «Sincronizar con Garmin» (`#sincro`, spec 0058): redondo, azul, abajo a la derecha y en todas las pestañas. Hace `POST /api/v1/sync`, se desactiva y gira mientras tanto, y al terminar vuelve a leer los datos sin recargar la página; el resumen sale 12 s en el globo `#sincmsg`. Si falla, el globo enseña el mensaje y la página se queda como estaba. La página con datos dentro no enseña ninguno de los dos.
 
-La pinta `renderNo()` en el navegador; no sale de los datos generados. Pide `/api/v1/notas` (`notasApi`, en la web anterior), y cada día lo pinta `notasDia`. Hoy y próximos van primero y después los pasados. Con el fichero suelto o sin la API (la APK), muestra un aviso. Para usarla se abre el dashboard con `Abrir dashboard.bat`.
+La pinta `renderNo()` en el navegador; no sale de los datos generados. Pide `/api/v1/notas` (`notasApi`, en la web anterior), y cada día lo pinta `notasDia`. Hoy y próximos van primero y después los pasados. Sin la API, muestra un aviso. Para usarla se abre el dashboard con `Abrir dashboard.bat`.
 
 ---
 
 ### Primera tarjeta de Hoy (spec 0043)
 
-Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que enseñe la sesión de mañana, y debajo salen todas las actividades de hoy (`hechasDelDia()`, `textoHecha()`) con un enlace al plan de hoy. La regla está en `ui/plan.js`; la app nativa la recibe como `hecho` en cada día de `datos.json` (formato 9).
+Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que enseñe la sesión de mañana, y debajo salen todas las actividades de hoy (`hechasDelDia()`, `textoHecha()`) con un enlace al plan de hoy. La regla está en `ui/plan.js`; el equivalente vigente está en `backend/app/domain/calculations/`.
 
 ---
 
@@ -281,13 +275,12 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 - **Recuperación:** solo cuentan las señales con fecha de hoy (sueño, VFC, pulso en reposo y Body Battery al despertar). Sin ninguna, `recuperacionDatos()` devuelve `nivel` −1, estado `neutral` y «Sin datos de hoy». Con parte, `faltan` nombra las que no están. Cada dato lleva `fecha` y `fresca`; si no es de hoy se pinta su fecha.
 - **Pasos y calorías:** `pasosDatos()` da `textoKcal` y `enCurso`, que solo dicen «hoy» si la fila es de hoy.
 - **Qué hacer:** tarjeta de `hero()` con los pasos (`steps()`) de la sesión que enseña la tarjeta Hoy; `pasosSesion()` los pinta igual que en la ficha del día.
-- En la app nativa, «hoy» es el día de la generación (`datos.json`, formato 10).
 
 ---
 
 ### Hoy: qué comer (spec 0053)
 
-`comidaDeHoy()` de `ui/nutricion.js` (que usa `comidaDelDia()`) da el tipo de día de `nutDay()`, calorías, carbohidratos, proteína, grasa, el menú de ejemplo de ese tipo (`MENUS_NUT`: `hard`, `mid`, `easy`; cada uno con desayuno, media mañana —spec 0067—, comida y el resto), la línea de los días sin déficit y el aviso. La tarjeta «Qué comer hoy» de `hero()` es siempre la de hoy y enlaza a Nutrición con `irA()`. En la app nativa llega como `comidaHoy` (`datos.json`, formato 11) y solo sale el día de la generación.
+`comidaDeHoy()` de `ui/nutricion.js` (que usa `comidaDelDia()`) da el tipo de día de `nutDay()`, calorías, carbohidratos, proteína, grasa, el menú de ejemplo de ese tipo (`MENUS_NUT`: `hard`, `mid`, `easy`; cada uno con desayuno, media mañana —spec 0067—, comida y el resto), la línea de los días sin déficit y el aviso. La tarjeta «Qué comer hoy» de `hero()` es siempre la de hoy y enlaza a Nutrición con `irA()`.
 
 **Coherencia de textos (spec 0070):** en Nutrición, el objetivo y el ritmo de peso del plan (`textos.objetivo.peso_plazo` y `peso_ritmo`) salen como «Plan: …» junto a la previsión que calcula `nutricionVista()` (fecha según Garmin y pérdida semanal). En la Agenda, el consejo del día siguiente no dice «Hoy toca» si hoy ya hay actividad (`agVerdict()` de `ui/agenda.js`).
 
@@ -295,7 +288,7 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 
 ### Nutrición: calendario de comidas (spec 0054)
 
-`calendarioNutricion()` de `ui/nutricion.js` da los meses del plan de lunes a domingo, el detalle de cada día (`comidaDelDia()`, la misma de Hoy), la leyenda y el día elegido al abrir (hoy; si no está en el plan, el siguiente o el último). Lo pinta `pintarCalNu()`; el día y el mes elegidos están en `st.nd` y `st.nm`. Sustituye a las tarjetas «Hoy» y «Esta semana» de Nutrición. En la app nativa llega como `calendarioComidas` (`datos.json`, formato 12), sin textos que digan «hoy».
+`calendarioNutricion()` de `ui/nutricion.js` da los meses del plan de lunes a domingo, el detalle de cada día (`comidaDelDia()`, la misma de Hoy), la leyenda y el día elegido al abrir (hoy; si no está en el plan, el siguiente o el último). Lo pinta `pintarCalNu()`; el día y el mes elegidos están en `st.nd` y `st.nm`. Sustituye a las tarjetas «Hoy» y «Esta semana» de Nutrición.
 
 ---
 
@@ -305,7 +298,6 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 - **Dashboard:** `PL.material`, `PL.estado` y `PL.equilibrio`. `zapatillasDatos()`, `estadoDatos()` y `equilibrioDatos()` de `ui/forma.js` calculan y traducen; `garminCards()` pinta las tres tarjetas al principio de Forma, cada una con su fecha. Aviso de zapatillas desde el 80 % del límite y otro al 100 %.
 - **Traducciones:** un código que no esté en las tablas sale como «Sin traducción (código)». Solo `PRODUCTIVE`, `BALANCED` y `OPTIMAL` se han visto en respuestas reales; el resto de las tablas son los nombres habituales de Garmin, sin verificar. La tendencia de forma llega como número sin documentar: no se interpreta ni se enseña (spec 0070).
 - **Técnica de carrera:** `avgStrideLength` (cm), `avgGroundContactTime` (ms), `avgVerticalOscillation` (cm) y `avgVerticalRatio` (%) de cada actividad, en la ficha (`kpisActividad()`).
-- En la app nativa llegan en `forma` (`datos.json`, formato 13).
 
 ---
 
@@ -326,7 +318,7 @@ Con el entrenamiento de hoy hecho (`sesionHecha()`), `tarjetaHoy()` hace que ens
 
 ### Km previstos de la semana (spec 0045)
 
-En todas las pestañas y en la app nativa son el total semanal del plan (`semanas[].km`), con `kmPlanSemana()` de `ui/plan.js`; el Resumen (`resumen.py`) ya usaba ese valor. Los km de cada sesión solo se muestran en su día. Fuera de las semanas del plan se suman los días.
+En todas las pestañas son el total semanal del plan (`semanas[].km`), con `kmPlanSemana()` de `ui/plan.js`; el Resumen (`resumen.py`) ya usaba ese valor. Los km de cada sesión solo se muestran en su día. Fuera de las semanas del plan se suman los días.
 
 ---
 
@@ -508,7 +500,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 | `ag` | Agenda | `renderAg` | Una tarjeta por día: plan, actividades, recuperación, valoración y resumen. |
 | `rd` | Forma | `renderRd` | VO2, predicciones, umbral de lactato, pesos y, al final, «Recuperación y actividad diaria · 30 días» (`recHist()` con leyenda de sueño y `dailyHist()`; spec 0030). |
 | `ls` | Actividad | `renderLs` | Lista filtrable por tipo y rango, de 20 en 20 con «Ver 20 más» (`st.lsn`, vuelve a 20 al buscar, ordenar o cambiar periodo, tipo o pestaña; spec 0029). Abre `openAct` (por `tocaAct`). **Comparar entrenamientos (spec 0081):** el botón `#cmpb` activa `st.cmp = {sel, aviso}`; en ese modo `tocaAct` marca (máximo dos, mismo tipo; las de otro deporte se atenúan y avisan) y `cmpBarra()` pinta la barra fija de abajo (`#cmpbar`) con los avisos de `avisoComparar()`; «Comparar» abre `openCmp()` en el panel `#dr` (tarjetas «Diferencias» y «Resumen»); `cmpResumen()` pinta el resumen después de las métricas, con «Reintentar» si falla; `cmpCopiar()` copia `textoParaClaude()` o lo enseña para copiarlo a mano; `closeAct()` vuelve al modo de selección vacío (`st.cmpAbierta`). Nada se guarda ni se envía. |
-| `pl` | Plan | `renderPl` | Calendario (`renderCal`; los días cuyo título dice «club», según `esClub` de `ui/plan.js`, van en lila fuerte con la palabra CLUB, también en `CalendarioMes` de la app nativa: spec 0062, `datos.json` formato 14), semanas y cumplimiento (`compliance`). |
+| `pl` | Plan | `renderPl` | Calendario (`renderCal`; los días cuyo título dice «club», según `esClub` de `ui/plan.js`, van en lila fuerte con la palabra CLUB, spec 0062), semanas y cumplimiento (`compliance`). |
 | `ar` | Artículos | `renderAr` | Lista y lectura de `textos.articulos` (spec 0065): cada artículo con `id`, `titulo`, `fecha`, `resumen` y `bloques` (`apartado`, `parrafo`, `lista`, `tabla` y `fechas`, que usa `buscar` y `desde`). Los pinta `bloqueArticulo()`, siempre escapados; las tablas, como fichas. La parte `articulos` es opcional, `comprobar.py plan` valida su forma y `coherencia` revisa sus textos. |
 | `nu` | Nutrición | `renderNu` | «Mi agenda de comidas» (spec 0064; solo en el dashboard del ordenador). Calendario de comidas (`pintarCalNu`), calorías y carbohidratos por tipo de día (`nutDay`), menús y reglas. |
 | `ps` | Peso | `renderPs` | Báscula (spec 0060): última medición con diferencias, próxima revisión de los lunes, gráficas e historial. |
@@ -628,7 +620,7 @@ Ejecuta `garmin_sync.py` y `garmin_details.py` sin argumentos (nunca `--borrar-e
 
 ## 10. Puntos frágiles y deuda técnica
 
-- **Dos implementaciones mientras dura la migración (spec 0089):** la página pinta los cálculos de `backend/app/domain/calculations/`, pero `ui/*.js` sigue alimentando por defecto la app nativa y `comprobar.py coherencia`. Un cambio de cálculo hay que hacerlo en los dos sitios; las pruebas de equivalencia de `backend/tests/` lo detectan con datos inventados.
+- **Referencia JavaScript conservada (specs 0089 y 0095):** la página pinta los cálculos de `backend/app/domain/calculations/`, y `ui/*.js` se conserva solo como referencia (oráculo) de las pruebas de equivalencia de `backend/tests/` (spec 0095). `comprobar.py coherencia` ya usa el dominio Python. Ninguna app ni comprobación operativa depende de `ui/*.js`.
 
 1. **Índices posicionales:** resuelto. Todos los bloques de `PL` son objetos con nombre (specs 0007, 0014 y 0015). El riesgo que queda es desestructurar un objeto como si fuera una lista (en Python, `a, b = fila` coge los nombres sin dar error); ver la regla `plan.md`.
 2. **Parte del plan sigue en el código.** Los datos están en la base, pero la semana tipo (`dayPlan()`) y las condiciones de qué texto toca cada día siguen en `steps()`. Todos los textos, también los que llevan datos, están en `textos` (en el plan) (specs 0013, 0018 y 0019). El plan se valida en formato (spec 0010), pero no en contenido: un ritmo o un nombre de sesión equivocados no se detectan.

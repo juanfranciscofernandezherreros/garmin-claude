@@ -27,4 +27,4 @@ Esta regla alinea lo que **se enseña**. Los kilómetros, las series, los descan
 
 ## Ampliar la comprobación
 
-La comprobación es `coherencia()` de `ui/plan.js` y, desde la spec 0089, el aviso de la web sale de su traslado en `backend/app/domain/calculations/coherencia.py`: los casos nuevos van en los dos. Si aparece una contradicción que no detecta, corrígela y propón añadir el caso (con su spec).
+La comprobación es `coherencia()` de `backend/app/domain/calculations/coherencia.py` (spec 0095): la misma que da el aviso de la web y la que ejecuta `comprobar.py coherencia`. Los casos nuevos van ahí, con su prueba sintética en `backend/tests/unit/`. `ui/plan.js` solo se conserva como referencia de las pruebas de equivalencia. Si aparece una contradicción que no detecta, corrígela y propón añadir el caso (con su spec).

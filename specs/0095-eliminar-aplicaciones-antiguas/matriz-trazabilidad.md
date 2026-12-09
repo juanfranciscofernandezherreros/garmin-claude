@@ -154,8 +154,8 @@ Base: `origin/main` 4fda04cb62cd4686f35e53d92ce94a3da9f7982f. Auditoría estáti
 | `ui/agenda.js` | Conservar/migrar | FR-005, FR-009; SC-004/006 | Módulo con consumidor de dominio o pruebas; no eliminar sin equivalencia. Golden tests y suite del consumidor. |
 | `ui/articulos.js` | Conservar/migrar | FR-005, FR-009; SC-004/006 | Módulo con consumidor de dominio o pruebas; no eliminar sin equivalencia. Golden tests y suite del consumidor. |
 | `ui/comparar.js` | Conservar/migrar | FR-005, FR-009; SC-004/006 | Módulo con consumidor de dominio o pruebas; no eliminar sin equivalencia. Golden tests y suite del consumidor. |
-| `ui/comparar_pruebas.js` | Revisar/migrar | FR-009, FR-011; SC-006/007 | Consumidor de comprobación; sustituir antes de retirar. Prueba equivalente de topología/coherencia. |
-| `ui/comprobar_coherencia.js` | Revisar/migrar | FR-009, FR-011; SC-006/007 | Consumidor de comprobación; sustituir antes de retirar. Prueba equivalente de topología/coherencia. |
+| `ui/comparar_pruebas.js` | Retirar | FR-009, FR-011; SC-006/007 | Sustituido (auditoría A-03): `comprobar.py coherencia` usa `backend/app/domain/calculations/coherencia.py`; prueba en `backend/tests/unit/test_comprobar_coherencia.py`. |
+| `ui/comprobar_coherencia.js` | Retirar | FR-009, FR-011; SC-006/007 | Sustituido (auditoría A-03): `comprobar.py coherencia` usa `backend/app/domain/calculations/coherencia.py`; prueba en `backend/tests/unit/test_comprobar_coherencia.py`. |
 | `ui/exportar_app.js` | Retirar | FR-001, FR-009; SC-001/006 | Exportador exclusivo de la aplicación nativa. Búsqueda de importadores y suites backend. |
 | `ui/forma.js` | Conservar/migrar | FR-005, FR-009; SC-004/006 | Módulo con consumidor de dominio o pruebas; no eliminar sin equivalencia. Golden tests y suite del consumidor. |
 | `ui/formato.js` | Conservar/migrar | FR-005, FR-009; SC-004/006 | Módulo con consumidor de dominio o pruebas; no eliminar sin equivalencia. Golden tests y suite del consumidor. |
@@ -184,7 +184,7 @@ Consumidores verificados con `git grep` sobre `origin/main` (sin abrir `.env`, `
 - **`ui/*.js` salvo `exportar_app.js`**: se conservan. Son el oráculo de las pruebas de equivalencia del dominio Python (`backend/tests/unit/test_*.py` con `backend/tests/golden/capturar_*.js` y `casos_*.json`) y de `comprobar.py` (`coherencia`, `comparar`). Solo se limpian sus comentarios de cabecera que citan al HTML y a `exportar_app.js` (T021).
 - **`ui/exportar_app.js`**: consumidores = `comprobar.py` (versión de `datos.json`), `backend/tests/integration/test_snapshots.py` (comparación con Node) y comentarios. Todos son de la app nativa retirada: se retiran con él (T022/T023/T015).
 - **`ui/vendor/swagger-ui/`**: consumidor real `backend/app/api/app.py` (`SWAGGER`). Se reubica en T022 a `backend/app/api/vendor/swagger-ui/` y se ajusta `.gitattributes`.
-- **`ui/comparar_pruebas.js` y `ui/comprobar_coherencia.js`**: los usa `comprobar.py` (modos `comparar` y `coherencia`) y la regla `coherencia.md`; se conservan (el plan dice «sustituir antes de retirar» y no hay sustituto).
+- **`ui/comparar_pruebas.js`**: lo usa `comprobar.py comparar`; se conserva. `ui/comprobar_coherencia.js` se retiró tras la auditoría (A-03): `comprobar.py coherencia` ya usa el dominio Python.
 - **Garmin Connect ≠ Connect IQ**: `garminconnect`, `garmin_sync.py`, `garmin_details.py`, `garmin_login.py`, `scripts/entrenamientos/` se conservan sin cambios. Se retiran solo `connectiq/`, `.claude/rules/connectiq.md`, `watch_snapshot.py` y `datos_reloj()`.
 - **`snapshot_service`** alimenta `/api/v1/vistas` y `/dashboard`: se extrae/renombra en T005, no se borra.
 - **Decisión**: matriz cerrada; se puede empezar T002/T003. Los borrados de clientes (T018) no empiezan hasta T003–T007.

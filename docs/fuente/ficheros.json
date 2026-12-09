@@ -209,11 +209,6 @@
   "que": "Pestaña Peso (spec 0060): `basculaDatos()` con la última medición de la báscula, la diferencia de cada valor con la anterior y si mejora o empeora (`CAMPOS_PESO`), las series de las gráficas, el historial y la próxima revisión de los lunes (`proximaRevision()`).",
   "cuando": "En las pruebas de equivalencia"
  },
- "ui/comprobar_coherencia.js": {
-  "grupo": "Dashboard",
-  "que": "Spec 0063: ejecuta con Node `coherencia()` de `ui/plan.js` sobre el plan y devuelve las contradicciones. Lo usa `comprobar.py coherencia`.",
-  "cuando": "En las pruebas de equivalencia"
- },
  "ui/plan.js": {
   "grupo": "Dashboard",
   "que": "Lógica del plan: `dayPlan()`, `steps()`, `nutDay()` y sus constantes, y desde la spec 0034 el macrociclo (`MACRO`, `macro`, `wkTag`, `PH`), las fases y el objetivo, `semanaActualPlan()`, `cumplimientoDatos()`, `carrerasPorDia()` y `kmAKm()`. Fuente única para el dashboard y la app nativa.",
@@ -2207,6 +2202,11 @@
  "backend/tests/unit/test_retirado.py": {
   "grupo": "Pruebas",
   "que": "Comprueba la guarda `comprobar.py retirado`: detecta rutas y términos de lo retirado y respeta los exentos (spec 0095).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_comprobar_coherencia.py": {
+  "grupo": "Pruebas",
+  "que": "Comprueba que `comprobar.py coherencia` usa el dominio Python con el plan ficticio, detecta una fase sin color y no usa Node ni `ui/*.js` (spec 0095, A-03).",
   "cuando": "Al probar"
  }
 }

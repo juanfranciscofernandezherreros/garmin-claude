@@ -34,3 +34,13 @@ Los términos retirados solo aparecen en lo exento a propósito: `specs/`, `CHAN
 ## Pendiente para cerrar (T035)
 
 Auditoría independiente de Codex y aprobación del propietario; después `docs/criterios.md` (SC-001 a SC-008), `docs/fuente/historial.json`, regenerar la documentación y marcar la spec `cerrada`. Sin push, PR ni merge sin el «pásalo».
+
+## Correcciones tras la primera auditoría (A-01, A-02 y A-03)
+
+| Hallazgo | Corrección |
+|---|---|
+| A-01 | `ARQUITECTURA.md` y `docs/fuente/cuerpo.html` describen ya la arquitectura conectada: fuera las filas de ficheros inexistentes (`ui/notas.js`, `ui/comidas.js`, `ui/NotasPantalla.kt`, `mobile.css`, `mobile.js`), los formatos de `datos.json`, la APK, la app nativa, el flujo que escribía `dashboard.html` y los modos `dashboard` y `navegador`. Las §7 y §8 siguen marcadas como historia. `docs/ingenieria-inversa.html` regenerado. |
+| A-02 | `RUTAS_RETIRADAS` ya no prohíbe `android/` entero: bloquea solo la app Kotlin retirada (`android/app/src/main/java/com/misentrenamientos/`, `android/app/src/main/assets/`, `android/paridad.json`, `android/compilar.ps1`, `android/dist/`) y su identidad (`misentrenamientos.nativa`, `GarminAPK`, `Entrenamientos.apk`). Pruebas nuevas en `test_retirado.py`: una estructura Android futura (Gradle, `AndroidManifest.xml`, otro paquete) pasa y la app Kotlin retirada no. |
+| A-03 | `comprobar.py coherencia` usa `backend/app/domain/calculations/coherencia.py` con el plan sintético, sin Node. Se retira `ui/comprobar_coherencia.js`; la regla `coherencia.md` y la matriz lo reflejan. Prueba nueva: `backend/tests/unit/test_comprobar_coherencia.py`. `ui/plan.js` y el resto de `ui/*.js` quedan como referencia de las pruebas de equivalencia. |
+
+Verificación tras las correcciones: `comprobar.py ci` 19/19 obligatorias en OK (backend 220 pruebas); `retirado`, `docs`, `reglas`, `specs`, `git` y `coherencia` en OK. El aviso de la auditoría sobre `test:e2e` (los 43 casos bien, pero el proceso sin terminar) no se reprodujo aquí: en esta copia `npm run test:e2e` termina con código 0. **No verificado de nuevo:** Playwright tras estos cambios (solo tocan Python, documentación y reglas, ningún fichero de `frontend/`).

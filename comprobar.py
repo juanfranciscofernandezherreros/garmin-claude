@@ -289,14 +289,15 @@ def _articulos(tx, errores):
 
 
 def coherencia(ruta=None, datos=None):
-    """Contradicciones entre pestañas (spec 0063), con coherencia() de ui/plan.js: los mismos días que se ven.
+    """Contradicciones entre pestañas (spec 0063), con coherencia() del dominio Python (spec 0095):
+    la misma lógica que enseña la web, sin Node ni ui/*.js.
 
-    datos: el PL ya montado por la generación; ruta: un plan en un fichero JSON; sin nada, el de la base local."""
-    import shutil
-    import subprocess
+    datos: el PL ya montado; ruta: un plan en un fichero JSON; sin nada, el de la base local."""
+    import datetime
     print("Comprobando la coherencia entre pestañas")
+    _backend()
+    from app.domain.calculations.coherencia import coherencia as contradicciones
     if datos is None:
-        _backend()
         from app.domain.errors import PlanError
         from app.repositories import training_plan
         try:
@@ -305,16 +306,12 @@ def coherencia(ruta=None, datos=None):
         except (OSError, ValueError, KeyError, PlanError) as e:
             return _informe("coherencia", [f"no se puede leer el plan: {e}"])
         datos = {"races": p["carreras"], "weeks": p["semanas"], "detail": p["detalle"], "dias": p["dias"], "textos": p["textos"]}
-    node = shutil.which("node")
-    if not node:
-        return _informe("coherencia", [], ["sin Node no se puede comprobar"])
-    r = subprocess.run([node, str(ROOT / "ui" / "comprobar_coherencia.js")],
-                       input=json.dumps({"PL": {k: datos[k] for k in ("races", "weeks", "detail", "dias", "textos")}},
-                                        ensure_ascii=False),
-                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
-    if r.returncode:
-        return _informe("coherencia", [f"la comprobación ha fallado: {r.stderr.strip()[-300:]}"])
-    return _informe("coherencia", json.loads(r.stdout))
+    pl = {k: datos[k] for k in ("races", "weeks", "detail", "dias", "textos")}
+    try:
+        errores = contradicciones(pl, datetime.date.today().isoformat())
+    except (KeyError, TypeError, ValueError) as e:
+        return _informe("coherencia", [f"la comprobación ha fallado: {type(e).__name__}: {e}"])
+    return _informe("coherencia", errores)
 
 
 def comparar(_=None):
@@ -1101,15 +1098,17 @@ def topologia(raiz=None):
 # ----------------------------------------------------------------------------- retirado (spec 0095)
 
 # Rutas versionadas que no pueden volver: Cordova, la app nativa de Kotlin, Connect IQ y la distribución offline.
-# No se prohíbe Java, Kotlin ni Gradle en general: una aplicación móvil futura (p. ej. Capacitor) tendría su spec.
-RUTAS_RETIRADAS = ("apk/", "android/", "connectiq/", "ui/exportar_app.js", "ui/vendor/", "frontend/scripts/pack-offline",
+# No se prohíbe `android/` en general, ni Java, Kotlin ni Gradle: una aplicación móvil futura (p. ej. Capacitor) tendría su
+# spec y su propia infraestructura Android. Solo se bloquea la identidad y los ficheros de la app nativa retirada.
+RUTAS_RETIRADAS = ("apk/", "connectiq/", "android/app/src/main/java/com/misentrenamientos/",
+                   "android/app/src/main/assets/", "android/paridad.json", "android/compilar.ps1", "android/dist/", "ui/exportar_app.js", "ui/vendor/", "frontend/scripts/pack-offline",
                    "backend/app/cli/generar_dashboard.py", "backend/app/services/snapshot_service.py",
                    "backend/app/services/watch_snapshot.py", "backend/app/integrations/snapshot_files.py",
                    ".claude/rules/connectiq.md", ".claude/skills/dashboard-al-dia/")
 TERMINOS_RETIRADOS = re.compile(
     r"(?i)cordova|connect\s?iq|connectiq|monkey\s?c|monkeybrains|build:offline|pack:offline|pack-offline|"
     r"generar_dashboard|exportar_app|garmin-snapshot|datos_reloj|watch_snapshot|android/paridad|paridad\.json|"
-    r"apk.www|apk.compilar|android.compilar")
+    r"apk.www|apk.compilar|android.compilar|misentrenamientos\.(nativa|dashboard)|GarminAPK|Entrenamientos\.apk")
 # Historia y esta propia guarda: nombran lo retirado a propósito. Las specs, el CHANGELOG, los criterios y el historial
 # son el registro; la guarda y su prueba son las que lo buscan. `garminconnect` (Garmin Connect) no coincide con nada.
 EXENTOS_RETIRADO = ("specs/", "CHANGELOG.md", "comprobar.py", "docs/criterios.md", "docs/ingenieria-inversa.html",

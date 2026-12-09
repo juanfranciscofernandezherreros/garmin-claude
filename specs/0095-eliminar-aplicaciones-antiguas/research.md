@@ -79,9 +79,25 @@ La tabla recoge consumidores confirmados por búsqueda estática en `origin/main
 
 ## 5. Mapa de referencias operativas
 
-Una búsqueda amplia reproducible de `origin/main` excluyendo `specs/**`, CHANGELOG, HTML generado, `docs/fuente` y `data/` encontró 130 archivos con al menos una coincidencia candidata. La unión con los 74 archivos bajo `apk/`, `android/`, `connectiq/` y `ui/` suma 168 rutas únicas a revisar; no equivale a 168 cambios ni borrados. La búsqueda amplia incluye coincidencias históricas o legítimas (por ejemplo, Kotlin en configuración general, Garmin Connect, fixtures y tests), así que cada ruta requiere clasificar el consumidor. Las palabras clave se solapan: `cordova`, `cordova-android`, `cordova.js`, Compose, Connect IQ, Monkey C, Forerunner 255, offline, snapshot y `dashboard.html`.
+Una búsqueda amplia reproducible de `origin/main` excluyendo `specs/**`, CHANGELOG, HTML generado, `docs/fuente` y `data/` encontró 130 archivos con al menos una coincidencia candidata. La unión con los 74 archivos bajo `apk/`, `android/`, `connectiq/` y `ui/` suma 168 rutas únicas a revisar; no equivale a 168 cambios ni borrados. La lista completa de rutas está en [`inventario-candidatos.txt`](inventario-candidatos.txt). La búsqueda amplia incluye coincidencias históricas o legítimas (por ejemplo, Kotlin en configuración general, Garmin Connect, fixtures y tests), así que cada ruta requiere clasificar el consumidor. Las palabras clave se solapan: `cordova`, `cordova-android`, `cordova.js`, Compose, Connect IQ, Monkey C, Forerunner 255, offline, snapshot y `dashboard.html`.
 
-Grupos confirmados que requieren inventario por ruta y decisión: raíz (README, ARQUITECTURA, lanzadores, `.gitignore`, `.gitattributes`, `.env.example`); `backend/app/cli`, services e integrations; `backend/tests` (unit/integration/contract/performance); `frontend` config/source/scripts/tests/locks; `comprobar.py`, `comprobar_navegador.js`; `ci/`, `.github/workflows/`, `.githooks/`; `.agents/`, `.claude/`, `.specify/`; documentación vigente y registros SDD.
+Clasificación inicial por grupos (cada ruta exacta de la búsqueda está en el inventario adjunto):
+
+| Grupo de rutas | Disposición inicial | Límite/criterio |
+|---|---|---|
+| `apk/**`, `android/**`, `connectiq/**` (54 archivos) | eliminar íntegramente | no conservar builds, wrappers, manifiestos, datos, recursos ni instaladores de esas apps |
+| `ui/*.js` | según matriz de §3 | mantener/migrar cálculos, pruebas y verificadores que continúen teniendo consumidor; eliminar el exportador nativo |
+| `ui/vendor/swagger-ui/**` (5 archivos) | conservar y reubicar | FastAPI sirve bundle y CSS; conservar también licencia/avisos |
+| `frontend/src/data/snapshot.ts`, `source.ts`, `app/config.ts`, `components/common/OfflineIndicator.tsx` | eliminar o simplificar | `connected.ts`, TanStack Query, ETag y estados conectados permanecen |
+| `frontend/scripts/pack-offline.*`, pruebas offline, `frontend/vite.config.ts`, `frontend/package.json` | eliminar modo y tests exclusivos; actualizar configuración/lockfile | no quitar tests de API, de estado vacío ni fixtures reutilizados |
+| `frontend/montaje.py` y docs/scripts de distribución | quitar modo `pagina`/distribución; preservar build/servidor React conectado | comprobar que no queden llamadas desde lanzadores |
+| `backend/app/cli/generar_dashboard.py`, `dashboard_al_dia.py`, `integrations/snapshot_files.py`, `services/watch_snapshot.py` | eliminar la escritura/exportación de clientes; separar los flujos | mantener sync Garmin y validaciones/cálculos conectados que aún se invoquen |
+| `backend/app/services/snapshot_service.py`, `vistas_service.py`, `dashboard_service.py`, dominio y API | conservar o refactorizar la proyección conectada | no cambiar rutas ni respuestas consumidas por React sin aprobación específica |
+| `backend/tests/fixtures/**`, snapshots sintéticos y pruebas golden | evaluar consumidor por consumidor | conservar si comprueban cálculos/API vigentes; retirar pruebas exclusivas de distribución |
+| `comprobar.py`, `comprobar_navegador.js`, workflows, `ci/`, hooks, skills, reglas y lanzadores | actualizar/eliminar checks operativos retirados | conservar controles generales y procesos Garmin Connect/FastAPI/React |
+| `README.md`, `CLAUDE.md`, `ARQUITECTURA.md`, `backend/README.md`, `frontend/README.md`, criterios y documentación vigente | actualizar | referencias históricas en specs y changelog se conservan; no editar datos privados |
+
+El inventario incluye las coincidencias de `garminconnect` solo para revisar falsos positivos; la dependencia e integración se mantienen. `Abrir dashboard.bat`, `.gitattributes` y `.env.example` también se inspeccionarán por la tarea aunque no estén incluidos por la búsqueda léxica, porque el requisito los enumera explícitamente.
 
 La planificación debe anexar/exportar una lista archivo-por-archivo de la unión hallada y categorizar cada referencia como eliminar, actualizar, conservar (histórica), conservar (Garmin Connect/Swagger/API/test) o reemplazar. No se deben borrar referencias históricas ni usar un grep de palabras como orden ciega de eliminación.
 
@@ -105,7 +121,7 @@ La constitución 4.0.1, principio VI, obliga a conservar dashboard HTML offline,
 
 **Rollback**: revertir commits de la rama de feature en una rama de corrección aprobada, restaurando desde Git los directorios/ficheros eliminados según la matriz. No se requiere copia de datos ni acceso a archivos externos; no hacer reset ni reescribir historia.
 
-**Tamaño estimado**: 54 archivos de clientes directamente retirables; al menos 15 módulos JS compartidos que requieren conservar/migrar/clasificar, 5 assets Swagger a reubicar/conservar y un conjunto de 168 rutas candidatas a revisión (130 coincidencias amplias más el árbol app/UI, deduplicado). La cifra final de archivos eliminados no se fija hasta clasificar pruebas, CI, skills, documentación y herramientas.
+**Tamaño estimado**: 54 archivos de clientes directamente retirables; al menos 15 módulos JS compartidos que requieren conservar/migrar/clasificar, 5 assets Swagger a reubicar/conservar y un conjunto mecánico de 168 rutas candidatas a revisión (130 coincidencias amplias más el árbol app/UI, deduplicado). La cifra final de archivos eliminados no se fija hasta clasificar pruebas, CI, skills, documentación y herramientas.
 
 ## 8. Lecturas y consultas realizadas
 

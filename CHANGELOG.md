@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-09 — El chequeo del navegador espera a que la pestaña quede activa (sin spec)
+- **Qué:** `comprobar_navegador.js` espera hasta 4 s a que el enlace pulsado tenga `aria-current="page"` antes de dar la pestaña por no visible.
+- **Por qué:** con datos reales, Forma, Actividad, Plan y Artículos tardaban más que la espera fija y el generador daba `navegador: ERROR` aunque la web funcionaba.
+- **Ficheros:** `comprobar_navegador.js`.
+- **Verificación:** `generar_dashboard.py` con `dashboard: OK` y `navegador: OK` (10 pestañas en tres vistas).
+- **Commit:** rama `fix/errata-comprobar-navegador`.
+
 ## 2026-12-09 — Diseño premium de la web (spec 0094)
 - **Qué:** nueva barra lateral, cabecera y navegación móvil; paleta clara y oscura, fuente Inter local, tarjetas de indicador y Hoy rediseñado según la referencia aprobada (seis indicadores, entrenamiento, semana actual, evolución y competición). Las demás pestañas toman el estilo nuevo.
 - **Por qué:** el propietario aportó una imagen de referencia de Hoy en escritorio oscuro y pidió llevar ese diseño al frontend sin cambiar datos ni API.

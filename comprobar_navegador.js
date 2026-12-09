@@ -88,6 +88,8 @@ const EN_PAGINA_REACT = async (ancho, oscuro) => {
   for (const a of enlaces) {
     const nombre = a.textContent.trim();
     a.click(); await lista();
+    // La web marca la pestaña activa al terminar de montarla: con datos reales puede tardar más que la espera fija
+    for (let i = 0; i < 40 && a.getAttribute('aria-current') !== 'page'; i++) await espera(100);
     const el = document.querySelector('main');
     // Los avisos de arriba no cuentan como contenido de la pestaña
     const avisos = [...el.querySelectorAll(':scope > [role="status"], :scope > details')]

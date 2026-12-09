@@ -1,0 +1,5080 @@
+{
+ "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
+ "estado": 200,
+ "cuerpo": {
+  "version": 16,
+  "generated_at": "2026-12-08T10:30:00+01:00",
+  "today": "2026-12-08",
+  "views": {
+   "version": 16,
+   "generado": "2026-12-08T10:30",
+   "hoy": "2026-12-08",
+   "agenda": [
+    {
+     "fecha": "2026-11-30",
+     "tipo": "rest",
+     "titulo": "Descanso",
+     "km": 0,
+     "semana": 0,
+     "fase": "Base",
+     "color": "#94a3b8",
+     "icono": "",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Base · bloque Bloque inventado",
+     "etiqueta": "",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Suave",
+      "color": "#14b8a6",
+      "kcal": "1800–1900",
+      "hc": "~180 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-11-30"
+    },
+    {
+     "fecha": "2026-12-01",
+     "tipo": "e",
+     "titulo": "Rodaje fácil + rectas",
+     "km": 8,
+     "semana": 0,
+     "fase": "Base",
+     "color": "#14b8a6",
+     "icono": "🏃",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Base · bloque Bloque inventado",
+     "etiqueta": "",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      },
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Medio",
+      "color": "#eab308",
+      "kcal": "~2100",
+      "hc": "~240 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-01"
+    },
+    {
+     "fecha": "2026-12-02",
+     "tipo": "q",
+     "titulo": "series ficticias",
+     "km": 10,
+     "semana": 0,
+     "fase": "Base",
+     "color": "#f97316",
+     "icono": "⚡",
+     "club": false,
+     "pendiente": false,
+     "hecho": true,
+     "macro": "fase Base · bloque Bloque inventado",
+     "etiqueta": "",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Duro",
+      "color": "#f97316",
+      "kcal": "2400–2500",
+      "hc": "300–330 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-03"
+    },
+    {
+     "fecha": "2026-12-03",
+     "tipo": "rest",
+     "titulo": "Descanso (semana de carrera)",
+     "km": 0,
+     "semana": 0,
+     "fase": "Base",
+     "color": "#94a3b8",
+     "icono": "",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Base · bloque Bloque inventado",
+     "etiqueta": "",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Suave",
+      "color": "#14b8a6",
+      "kcal": "1800–1900",
+      "hc": "~180 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-03"
+    },
+    {
+     "fecha": "2026-12-04",
+     "tipo": "px",
+     "titulo": "Pilates",
+     "km": 0,
+     "semana": 0,
+     "fase": "Base",
+     "color": "#ec4899",
+     "icono": "🧘",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Base · bloque Bloque inventado",
+     "etiqueta": "",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Suave",
+      "color": "#14b8a6",
+      "kcal": "1800–1900",
+      "hc": "~180 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-04"
+    },
+    {
+     "fecha": "2026-12-05",
+     "tipo": "l",
+     "titulo": "Tirada larga",
+     "km": 12,
+     "semana": 0,
+     "fase": "Base",
+     "color": "#6366f1",
+     "icono": "🛣️",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Base · bloque Bloque inventado",
+     "etiqueta": "",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Duro",
+      "color": "#f97316",
+      "kcal": "2400–2500",
+      "hc": "300–330 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-05"
+    },
+    {
+     "fecha": "2026-12-06",
+     "tipo": "x",
+     "titulo": "Libre: senderismo, bici o descanso",
+     "km": 0,
+     "semana": 0,
+     "fase": "Base",
+     "color": "#0ea5e9",
+     "icono": "🥾",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Base · bloque Bloque inventado",
+     "etiqueta": "",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Suave",
+      "color": "#14b8a6",
+      "kcal": "1800–1900",
+      "hc": "~180 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-06"
+    },
+    {
+     "fecha": "2026-12-07",
+     "tipo": "rest",
+     "titulo": "Descanso / movilidad (vienes de carrera)",
+     "km": 0,
+     "semana": 1,
+     "fase": "Competición",
+     "color": "#94a3b8",
+     "icono": "",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Competición · bloque Bloque inventado",
+     "etiqueta": " · semana de carrera",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Suave",
+      "color": "#14b8a6",
+      "kcal": "1800–1900",
+      "hc": "~180 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-07"
+    },
+    {
+     "fecha": "2026-12-08",
+     "tipo": "r",
+     "titulo": "Carrera Zara inventada",
+     "km": 10,
+     "semana": 1,
+     "fase": "Competición",
+     "color": "#ef4444",
+     "icono": "🏁",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Competición · bloque Bloque inventado",
+     "etiqueta": " · semana de carrera",
+     "kmAKm": true,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Duro",
+      "color": "#f97316",
+      "kcal": "2700–2800",
+      "hc": "375–405 g",
+      "motivo": "prueba"
+     },
+     "tarjeta": "2026-12-08"
+    },
+    {
+     "fecha": "2026-12-09",
+     "tipo": "q",
+     "titulo": "Series 🔒",
+     "km": 8,
+     "semana": 1,
+     "fase": "Competición",
+     "color": "#f97316",
+     "icono": "⚡",
+     "club": false,
+     "pendiente": true,
+     "hecho": false,
+     "macro": "fase Competición · bloque Bloque inventado",
+     "etiqueta": " · semana de carrera",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Duro",
+      "color": "#f97316",
+      "kcal": "2400–2500",
+      "hc": "300–330 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-09"
+    },
+    {
+     "fecha": "2026-12-10",
+     "tipo": "rest",
+     "titulo": "Descanso (semana de recuperación)",
+     "km": 0,
+     "semana": 1,
+     "fase": "Competición",
+     "color": "#94a3b8",
+     "icono": "",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Competición · bloque Bloque inventado",
+     "etiqueta": " · semana de carrera",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Suave",
+      "color": "#14b8a6",
+      "kcal": "1800–1900",
+      "hc": "~180 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-10"
+    },
+    {
+     "fecha": "2026-12-11",
+     "tipo": "px",
+     "titulo": "Pilates",
+     "km": 0,
+     "semana": 1,
+     "fase": "Competición",
+     "color": "#ec4899",
+     "icono": "🧘",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Competición · bloque Bloque inventado",
+     "etiqueta": " · semana de carrera",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Suave",
+      "color": "#14b8a6",
+      "kcal": "1800–1900",
+      "hc": "~180 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-11"
+    },
+    {
+     "fecha": "2026-12-12",
+     "tipo": "bk",
+     "titulo": "DIF, Pilates o cycling suave",
+     "km": 0,
+     "semana": 1,
+     "fase": "Competición",
+     "color": "#22c55e",
+     "icono": "🚴",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Competición · bloque Bloque inventado",
+     "etiqueta": " · semana de carrera",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Medio",
+      "color": "#eab308",
+      "kcal": "~2100",
+      "hc": "~240 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-12"
+    },
+    {
+     "fecha": "2026-12-13",
+     "tipo": "x",
+     "titulo": "Libre: senderismo, bici o descanso",
+     "km": 0,
+     "semana": 1,
+     "fase": "Competición",
+     "color": "#0ea5e9",
+     "icono": "🥾",
+     "club": false,
+     "pendiente": false,
+     "hecho": false,
+     "macro": "fase Competición · bloque Bloque inventado",
+     "etiqueta": " · semana de carrera",
+     "kmAKm": false,
+     "pasos": [
+      {
+       "titulo": "Título sintético",
+       "texto": "Texto sintético."
+      }
+     ],
+     "comida": {
+      "nombre": "Suave",
+      "color": "#14b8a6",
+      "kcal": "1800–1900",
+      "hc": "~180 g",
+      "motivo": ""
+     },
+     "tarjeta": "2026-12-13"
+    }
+   ],
+   "hechas": {
+    "2026-12-07": [
+     {
+      "id": 1004,
+      "texto": "Carrera sintética 4 · 55:00",
+      "tipo": "running",
+      "nombre": "Carrera sintética 4",
+      "km": 9.02,
+      "duracion_s": 3300,
+      "fc": 148,
+      "hora": "10:10"
+     }
+    ],
+    "2026-12-06": [
+     {
+      "id": 1003,
+      "texto": "Carrera sintética 3 · 37:30",
+      "tipo": "running",
+      "nombre": "Carrera sintética 3",
+      "km": 6.3,
+      "duracion_s": 2250,
+      "fc": 152,
+      "hora": "19:09"
+     }
+    ],
+    "2026-12-04": [
+     {
+      "id": 1002,
+      "texto": "Carrera sintética 2 · 35:00",
+      "tipo": "running",
+      "nombre": "Carrera sintética 2",
+      "km": 6.11,
+      "duracion_s": 2100,
+      "fc": 158,
+      "hora": "20:02"
+     }
+    ],
+    "2026-12-02": [
+     {
+      "id": 1001,
+      "texto": "Carrera sintética 1 · 25:00",
+      "tipo": "running",
+      "nombre": "Carrera sintética 1",
+      "km": 4.47,
+      "duracion_s": 1500,
+      "fc": 150,
+      "hora": "18:36"
+     }
+    ],
+    "2026-08-30": [
+     {
+      "id": 2000,
+      "texto": "Fuerza · 1h 00m",
+      "tipo": "strength_training",
+      "nombre": "",
+      "km": 0,
+      "duracion_s": 3600,
+      "fc": null,
+      "hora": "07:00"
+     }
+    ]
+   },
+   "salud": {
+    "recuperacion": null,
+    "pasos": null,
+    "sincronizacion": {
+     "texto": "No hay ninguna sincronización con Garmin registrada.",
+     "aviso": null
+    }
+   },
+   "forma": {
+    "zapatillas": null,
+    "estado": null,
+    "equilibrio": null,
+    "umbral": null,
+    "vo2": null,
+    "pred": null,
+    "series": {
+     "inicio": [
+      "2026-12-02 18:36:21",
+      "2026-12-04 20:02:24",
+      "2026-12-06 19:09:09",
+      "2026-12-07 10:10:35"
+     ],
+     "ritmo": [
+      5.592841163310962,
+      5.727376861397479,
+      5.9523809523809526,
+      6.1050061050061055
+     ],
+     "ritmoMedia": [
+      5.592841163310962,
+      5.660109012354221,
+      5.7575329923631315,
+      5.844401270523875
+     ],
+     "fc": [
+      150,
+      158,
+      152,
+      148
+     ],
+     "ef": [
+      1.1920000000000002,
+      1.1050632911392406,
+      1.105263157894737,
+      1.1067567567567569
+     ],
+     "efMedia": [
+      1.1920000000000002,
+      1.1485316455696204,
+      1.134108816344659,
+      1.1272708014476835
+     ]
+    },
+    "marcas": [
+     {
+      "nombre": "1 km",
+      "metros": 1000,
+      "top": [
+       {
+        "t": 300,
+        "aprox": false,
+        "id": 1001,
+        "fecha": "2026-12-02 18:36:21",
+        "nombre": "Carrera sintética 1",
+        "km": 4.47
+       },
+       {
+        "t": 304,
+        "aprox": false,
+        "id": 1002,
+        "fecha": "2026-12-04 20:02:24",
+        "nombre": "Carrera sintética 2",
+        "km": 6.11
+       },
+       {
+        "t": 308,
+        "aprox": false,
+        "id": 1003,
+        "fecha": "2026-12-06 19:09:09",
+        "nombre": "Carrera sintética 3",
+        "km": 6.3
+       },
+       {
+        "t": 312,
+        "aprox": false,
+        "id": 1004,
+        "fecha": "2026-12-07 10:10:35",
+        "nombre": "Carrera sintética 4",
+        "km": 9.02
+       }
+      ]
+     },
+     {
+      "nombre": "1 milla",
+      "metros": 1609,
+      "top": [
+       {
+        "t": 480,
+        "aprox": false,
+        "id": 1001,
+        "fecha": "2026-12-02 18:36:21",
+        "nombre": "Carrera sintética 1",
+        "km": 4.47
+       },
+       {
+        "t": 486,
+        "aprox": false,
+        "id": 1002,
+        "fecha": "2026-12-04 20:02:24",
+        "nombre": "Carrera sintética 2",
+        "km": 6.11
+       },
+       {
+        "t": 492,
+        "aprox": false,
+        "id": 1003,
+        "fecha": "2026-12-06 19:09:09",
+        "nombre": "Carrera sintética 3",
+        "km": 6.3
+       },
+       {
+        "t": 498,
+        "aprox": false,
+        "id": 1004,
+        "fecha": "2026-12-07 10:10:35",
+        "nombre": "Carrera sintética 4",
+        "km": 9.02
+       }
+      ]
+     },
+     {
+      "nombre": "5 km",
+      "metros": 5000,
+      "top": [
+       {
+        "t": 1350,
+        "aprox": false,
+        "id": 1001,
+        "fecha": "2026-12-02 18:36:21",
+        "nombre": "Carrera sintética 1",
+        "km": 4.47
+       },
+       {
+        "t": 1360,
+        "aprox": false,
+        "id": 1002,
+        "fecha": "2026-12-04 20:02:24",
+        "nombre": "Carrera sintética 2",
+        "km": 6.11
+       },
+       {
+        "t": 1370,
+        "aprox": false,
+        "id": 1003,
+        "fecha": "2026-12-06 19:09:09",
+        "nombre": "Carrera sintética 3",
+        "km": 6.3
+       },
+       {
+        "t": 1380,
+        "aprox": false,
+        "id": 1004,
+        "fecha": "2026-12-07 10:10:35",
+        "nombre": "Carrera sintética 4",
+        "km": 9.02
+       }
+      ]
+     }
+    ],
+    "records": {
+     "larga": {
+      "id": 1004,
+      "fecha": "2026-12-07 10:10:35",
+      "nombre": "Carrera sintética 4",
+      "km": 9.02,
+      "valor": 9.02
+     },
+     "ritmo": {
+      "id": 1002,
+      "fecha": "2026-12-04 20:02:24",
+      "nombre": "Carrera sintética 2",
+      "km": 6.11,
+      "valor": 2.91
+     },
+     "desnivel": {
+      "id": 1004,
+      "fecha": "2026-12-07 10:10:35",
+      "nombre": "Carrera sintética 4",
+      "km": 9.02,
+      "valor": 12
+     },
+     "calorias": {
+      "id": 1004,
+      "fecha": "2026-12-07 10:10:35",
+      "nombre": "Carrera sintética 4",
+      "km": 9.02,
+      "valor": 470
+     },
+     "vo2": {
+      "id": 1004,
+      "fecha": "2026-12-07 10:10:35",
+      "nombre": "Carrera sintética 4",
+      "km": 9.02,
+      "valor": 50
+     }
+    },
+    "salud30": [],
+    "pasos30": []
+   },
+   "actividad": {
+    "tipos": {
+     "running": {
+      "nombre": "Carrera",
+      "icono": "🏃",
+      "color": "#f97316"
+     },
+     "treadmill_running": {
+      "nombre": "Cinta",
+      "icono": "🏃",
+      "color": "#fb923c"
+     },
+     "strength_training": {
+      "nombre": "Fuerza",
+      "icono": "🏋️",
+      "color": "#8b5cf6"
+     },
+     "pilates": {
+      "nombre": "Pilates",
+      "icono": "🧘",
+      "color": "#ec4899"
+     },
+     "yoga": {
+      "nombre": "Yoga",
+      "icono": "🧘‍♂️",
+      "color": "#14b8a6"
+     },
+     "cycling": {
+      "nombre": "Ciclismo",
+      "icono": "🚴",
+      "color": "#22c55e"
+     },
+     "indoor_cycling": {
+      "nombre": "Spinning",
+      "icono": "🚴",
+      "color": "#16a34a"
+     },
+     "paddelball": {
+      "nombre": "Pádel",
+      "icono": "🎾",
+      "color": "#eab308"
+     },
+     "walking": {
+      "nombre": "Caminata",
+      "icono": "🚶",
+      "color": "#0ea5e9"
+     }
+    },
+    "periodos": [
+     {
+      "dias": 30,
+      "total": 4,
+      "tipos": [
+       {
+        "tipo": "running",
+        "n": 4
+       }
+      ],
+      "combos": {
+       "all": {
+        "totales": {
+         "n": 4,
+         "dias": 4,
+         "km": 25.9,
+         "horas": 2.5416666666666665,
+         "kcal": 1640,
+         "rk": 25900,
+         "rt": 9150,
+         "carreras": 4
+        },
+        "orden": {
+         "date": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "dist": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "dur": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "cal": [
+          1004,
+          1003,
+          1002,
+          1001
+         ]
+        },
+        "semanas": {
+         "km": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 16.88
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 9.02
+          }
+         ],
+         "h": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 1.6250000000000002
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 0.9166666666666666
+          }
+         ],
+         "n": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 3
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 1
+          }
+         ]
+        },
+        "porTipo": [
+         {
+          "tipo": "running",
+          "seg": 9150,
+          "pct": 100
+         }
+        ],
+        "calendario": {
+         "desde": "2026-11-02",
+         "hasta": "2026-12-08",
+         "dias": [
+          {
+           "fecha": "2026-12-07",
+           "min": 55,
+           "opacidad": 0.7083333333333334
+          },
+          {
+           "fecha": "2026-12-06",
+           "min": 37.5,
+           "opacidad": 0.5625
+          },
+          {
+           "fecha": "2026-12-04",
+           "min": 35,
+           "opacidad": 0.5416666666666667
+          },
+          {
+           "fecha": "2026-12-02",
+           "min": 25,
+           "opacidad": 0.45833333333333337
+          }
+         ]
+        }
+       },
+       "running": {
+        "totales": {
+         "n": 4,
+         "dias": 4,
+         "km": 25.9,
+         "horas": 2.5416666666666665,
+         "kcal": 1640,
+         "rk": 25900,
+         "rt": 9150,
+         "carreras": 4
+        },
+        "orden": {
+         "date": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "dist": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "dur": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "cal": [
+          1004,
+          1003,
+          1002,
+          1001
+         ]
+        },
+        "semanas": {
+         "km": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 16.88
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 9.02
+          }
+         ],
+         "h": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 1.6250000000000002
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 0.9166666666666666
+          }
+         ],
+         "n": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 3
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 1
+          }
+         ]
+        },
+        "porTipo": [
+         {
+          "tipo": "running",
+          "seg": 9150,
+          "pct": 100
+         }
+        ],
+        "calendario": {
+         "desde": "2026-11-02",
+         "hasta": "2026-12-08",
+         "dias": [
+          {
+           "fecha": "2026-12-07",
+           "min": 55,
+           "opacidad": 0.7083333333333334
+          },
+          {
+           "fecha": "2026-12-06",
+           "min": 37.5,
+           "opacidad": 0.5625
+          },
+          {
+           "fecha": "2026-12-04",
+           "min": 35,
+           "opacidad": 0.5416666666666667
+          },
+          {
+           "fecha": "2026-12-02",
+           "min": 25,
+           "opacidad": 0.45833333333333337
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "dias": 90,
+      "total": 4,
+      "tipos": [
+       {
+        "tipo": "running",
+        "n": 4
+       }
+      ],
+      "combos": {
+       "all": {
+        "totales": {
+         "n": 4,
+         "dias": 4,
+         "km": 25.9,
+         "horas": 2.5416666666666665,
+         "kcal": 1640,
+         "rk": 25900,
+         "rt": 9150,
+         "carreras": 4
+        },
+        "orden": {
+         "date": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "dist": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "dur": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "cal": [
+          1004,
+          1003,
+          1002,
+          1001
+         ]
+        },
+        "semanas": {
+         "km": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 16.88
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 9.02
+          }
+         ],
+         "h": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 1.6250000000000002
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 0.9166666666666666
+          }
+         ],
+         "n": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 3
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 1
+          }
+         ]
+        },
+        "porTipo": [
+         {
+          "tipo": "running",
+          "seg": 9150,
+          "pct": 100
+         }
+        ],
+        "calendario": {
+         "desde": "2026-09-07",
+         "hasta": "2026-12-08",
+         "dias": [
+          {
+           "fecha": "2026-12-07",
+           "min": 55,
+           "opacidad": 0.7083333333333334
+          },
+          {
+           "fecha": "2026-12-06",
+           "min": 37.5,
+           "opacidad": 0.5625
+          },
+          {
+           "fecha": "2026-12-04",
+           "min": 35,
+           "opacidad": 0.5416666666666667
+          },
+          {
+           "fecha": "2026-12-02",
+           "min": 25,
+           "opacidad": 0.45833333333333337
+          }
+         ]
+        }
+       },
+       "running": {
+        "totales": {
+         "n": 4,
+         "dias": 4,
+         "km": 25.9,
+         "horas": 2.5416666666666665,
+         "kcal": 1640,
+         "rk": 25900,
+         "rt": 9150,
+         "carreras": 4
+        },
+        "orden": {
+         "date": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "dist": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "dur": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "cal": [
+          1004,
+          1003,
+          1002,
+          1001
+         ]
+        },
+        "semanas": {
+         "km": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 16.88
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 9.02
+          }
+         ],
+         "h": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 1.6250000000000002
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 0.9166666666666666
+          }
+         ],
+         "n": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 3
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 1
+          }
+         ]
+        },
+        "porTipo": [
+         {
+          "tipo": "running",
+          "seg": 9150,
+          "pct": 100
+         }
+        ],
+        "calendario": {
+         "desde": "2026-09-07",
+         "hasta": "2026-12-08",
+         "dias": [
+          {
+           "fecha": "2026-12-07",
+           "min": 55,
+           "opacidad": 0.7083333333333334
+          },
+          {
+           "fecha": "2026-12-06",
+           "min": 37.5,
+           "opacidad": 0.5625
+          },
+          {
+           "fecha": "2026-12-04",
+           "min": 35,
+           "opacidad": 0.5416666666666667
+          },
+          {
+           "fecha": "2026-12-02",
+           "min": 25,
+           "opacidad": 0.45833333333333337
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "dias": 0,
+      "total": 5,
+      "tipos": [
+       {
+        "tipo": "running",
+        "n": 4
+       },
+       {
+        "tipo": "strength_training",
+        "n": 1
+       }
+      ],
+      "combos": {
+       "all": {
+        "totales": {
+         "n": 5,
+         "dias": 5,
+         "km": 25.9,
+         "horas": 3.5416666666666665,
+         "kcal": 1640,
+         "rk": 25900,
+         "rt": 9150,
+         "carreras": 4
+        },
+        "orden": {
+         "date": [
+          1004,
+          1003,
+          1002,
+          1001,
+          2000
+         ],
+         "dist": [
+          1004,
+          1003,
+          1002,
+          1001,
+          2000
+         ],
+         "dur": [
+          2000,
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "cal": [
+          1004,
+          1003,
+          1002,
+          1001,
+          2000
+         ]
+        },
+        "semanas": {
+         "km": [
+          {
+           "lunes": "2026-08-24",
+           "valor": 0
+          },
+          {
+           "lunes": "2026-11-30",
+           "valor": 16.88
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 9.02
+          }
+         ],
+         "h": [
+          {
+           "lunes": "2026-08-24",
+           "valor": 1
+          },
+          {
+           "lunes": "2026-11-30",
+           "valor": 1.6250000000000002
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 0.9166666666666666
+          }
+         ],
+         "n": [
+          {
+           "lunes": "2026-08-24",
+           "valor": 1
+          },
+          {
+           "lunes": "2026-11-30",
+           "valor": 3
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 1
+          }
+         ]
+        },
+        "porTipo": [
+         {
+          "tipo": "running",
+          "seg": 9150,
+          "pct": 71.76470588235294
+         },
+         {
+          "tipo": "strength_training",
+          "seg": 3600,
+          "pct": 28.235294117647058
+         }
+        ],
+        "calendario": {
+         "desde": "2026-08-24",
+         "hasta": "2026-12-08",
+         "dias": [
+          {
+           "fecha": "2026-12-07",
+           "min": 55,
+           "opacidad": 0.7083333333333334
+          },
+          {
+           "fecha": "2026-12-06",
+           "min": 37.5,
+           "opacidad": 0.5625
+          },
+          {
+           "fecha": "2026-12-04",
+           "min": 35,
+           "opacidad": 0.5416666666666667
+          },
+          {
+           "fecha": "2026-12-02",
+           "min": 25,
+           "opacidad": 0.45833333333333337
+          },
+          {
+           "fecha": "2026-08-30",
+           "min": 60,
+           "opacidad": 0.75
+          }
+         ]
+        }
+       },
+       "running": {
+        "totales": {
+         "n": 4,
+         "dias": 4,
+         "km": 25.9,
+         "horas": 2.5416666666666665,
+         "kcal": 1640,
+         "rk": 25900,
+         "rt": 9150,
+         "carreras": 4
+        },
+        "orden": {
+         "date": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "dist": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "dur": [
+          1004,
+          1003,
+          1002,
+          1001
+         ],
+         "cal": [
+          1004,
+          1003,
+          1002,
+          1001
+         ]
+        },
+        "semanas": {
+         "km": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 16.88
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 9.02
+          }
+         ],
+         "h": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 1.6250000000000002
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 0.9166666666666666
+          }
+         ],
+         "n": [
+          {
+           "lunes": "2026-11-30",
+           "valor": 3
+          },
+          {
+           "lunes": "2026-12-07",
+           "valor": 1
+          }
+         ]
+        },
+        "porTipo": [
+         {
+          "tipo": "running",
+          "seg": 9150,
+          "pct": 100
+         }
+        ],
+        "calendario": {
+         "desde": "2026-08-24",
+         "hasta": "2026-12-08",
+         "dias": [
+          {
+           "fecha": "2026-12-07",
+           "min": 55,
+           "opacidad": 0.7083333333333334
+          },
+          {
+           "fecha": "2026-12-06",
+           "min": 37.5,
+           "opacidad": 0.5625
+          },
+          {
+           "fecha": "2026-12-04",
+           "min": 35,
+           "opacidad": 0.5416666666666667
+          },
+          {
+           "fecha": "2026-12-02",
+           "min": 25,
+           "opacidad": 0.45833333333333337
+          }
+         ]
+        }
+       },
+       "strength_training": {
+        "totales": {
+         "n": 1,
+         "dias": 1,
+         "km": 0,
+         "horas": 1,
+         "kcal": 0,
+         "rk": 0,
+         "rt": 0,
+         "carreras": 0
+        },
+        "orden": {
+         "date": [
+          2000
+         ],
+         "dist": [
+          2000
+         ],
+         "dur": [
+          2000
+         ],
+         "cal": [
+          2000
+         ]
+        },
+        "semanas": {
+         "km": [
+          {
+           "lunes": "2026-08-24",
+           "valor": 0
+          }
+         ],
+         "h": [
+          {
+           "lunes": "2026-08-24",
+           "valor": 1
+          }
+         ],
+         "n": [
+          {
+           "lunes": "2026-08-24",
+           "valor": 1
+          }
+         ]
+        },
+        "porTipo": [
+         {
+          "tipo": "strength_training",
+          "seg": 3600,
+          "pct": 100
+         }
+        ],
+        "calendario": {
+         "desde": "2026-08-24",
+         "hasta": "2026-12-08",
+         "dias": [
+          {
+           "fecha": "2026-08-30",
+           "min": 60,
+           "opacidad": 0.75
+          }
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "lista": [
+     {
+      "id": 1004,
+      "tipo": "running",
+      "nombre": "Carrera sintética 4",
+      "inicio": "2026-12-07 10:10:35",
+      "lugar": "Sintético",
+      "distancia": 9020,
+      "duracion": 3300,
+      "kcal": 470,
+      "velocidad": 2.73,
+      "fc": 148,
+      "carrera": true
+     },
+     {
+      "id": 1003,
+      "tipo": "running",
+      "nombre": "Carrera sintética 3",
+      "inicio": "2026-12-06 19:09:09",
+      "lugar": "Sintético",
+      "distancia": 6300,
+      "duracion": 2250,
+      "kcal": 430,
+      "velocidad": 2.8,
+      "fc": 152,
+      "carrera": true
+     },
+     {
+      "id": 1002,
+      "tipo": "running",
+      "nombre": "Carrera sintética 2",
+      "inicio": "2026-12-04 20:02:24",
+      "lugar": "Sintético",
+      "distancia": 6110,
+      "duracion": 2100,
+      "kcal": 390,
+      "velocidad": 2.91,
+      "fc": 158,
+      "carrera": true
+     },
+     {
+      "id": 1001,
+      "tipo": "running",
+      "nombre": "Carrera sintética 1",
+      "inicio": "2026-12-02 18:36:21",
+      "lugar": "Sintético",
+      "distancia": 4470,
+      "duracion": 1500,
+      "kcal": 350,
+      "velocidad": 2.98,
+      "fc": 150,
+      "carrera": true
+     },
+     {
+      "id": 2000,
+      "tipo": "strength_training",
+      "nombre": "",
+      "inicio": "2026-08-30 07:00:00",
+      "lugar": "",
+      "distancia": 0,
+      "duracion": 3600,
+      "kcal": 0,
+      "velocidad": 0,
+      "fc": null,
+      "carrera": false
+     }
+    ],
+    "detalle": {
+     "1004": {
+      "kpis": [
+       {
+        "clave": "dist",
+        "v": 9020
+       },
+       {
+        "clave": "tiempo",
+        "v": 3300
+       },
+       {
+        "clave": "ritmo",
+        "v": 2.73
+       },
+       {
+        "clave": "fc",
+        "v": 148,
+        "v2": 165
+       },
+       {
+        "clave": "kcal",
+        "v": 470
+       },
+       {
+        "clave": "desnivel",
+        "v": 12
+       },
+       {
+        "clave": "efecto",
+        "v": 3.6
+       },
+       {
+        "clave": "carga",
+        "v": 120
+       },
+       {
+        "clave": "vo2",
+        "v": 50
+       },
+       {
+        "clave": "zancada",
+        "v": 110.5
+       },
+       {
+        "clave": "contacto",
+        "v": 245
+       },
+       {
+        "clave": "oscilacion",
+        "v": 8.2
+       },
+       {
+        "clave": "relacion",
+        "v": 7.4
+       }
+      ],
+      "wx": null,
+      "zonas": [],
+      "s": null,
+      "vueltas": [],
+      "series": [],
+      "zonasPct": []
+     },
+     "1003": {
+      "kpis": [
+       {
+        "clave": "dist",
+        "v": 6300
+       },
+       {
+        "clave": "tiempo",
+        "v": 2250
+       },
+       {
+        "clave": "ritmo",
+        "v": 2.8
+       },
+       {
+        "clave": "fc",
+        "v": 152,
+        "v2": 174
+       },
+       {
+        "clave": "kcal",
+        "v": 430
+       },
+       {
+        "clave": "desnivel",
+        "v": 12
+       },
+       {
+        "clave": "efecto",
+        "v": 3
+       },
+       {
+        "clave": "carga",
+        "v": 120
+       },
+       {
+        "clave": "vo2",
+        "v": 50
+       },
+       {
+        "clave": "zancada",
+        "v": 110.5
+       },
+       {
+        "clave": "contacto",
+        "v": 245
+       },
+       {
+        "clave": "oscilacion",
+        "v": 8.2
+       },
+       {
+        "clave": "relacion",
+        "v": 7.4
+       }
+      ],
+      "wx": null,
+      "zonas": [],
+      "s": null,
+      "vueltas": [],
+      "series": [],
+      "zonasPct": []
+     },
+     "1002": {
+      "kpis": [
+       {
+        "clave": "dist",
+        "v": 6110
+       },
+       {
+        "clave": "tiempo",
+        "v": 2100
+       },
+       {
+        "clave": "ritmo",
+        "v": 2.91
+       },
+       {
+        "clave": "fc",
+        "v": 158,
+        "v2": 178
+       },
+       {
+        "clave": "kcal",
+        "v": 390
+       },
+       {
+        "clave": "desnivel",
+        "v": 12
+       },
+       {
+        "clave": "efecto",
+        "v": 3.4
+       },
+       {
+        "clave": "carga",
+        "v": 120
+       },
+       {
+        "clave": "vo2",
+        "v": 50
+       },
+       {
+        "clave": "zancada",
+        "v": 110.5
+       },
+       {
+        "clave": "contacto",
+        "v": 245
+       },
+       {
+        "clave": "oscilacion",
+        "v": 8.2
+       },
+       {
+        "clave": "relacion",
+        "v": 7.4
+       }
+      ],
+      "wx": null,
+      "zonas": [],
+      "s": null,
+      "vueltas": [],
+      "series": [],
+      "zonasPct": []
+     },
+     "1001": {
+      "kpis": [
+       {
+        "clave": "dist",
+        "v": 4470
+       },
+       {
+        "clave": "tiempo",
+        "v": 1500
+       },
+       {
+        "clave": "ritmo",
+        "v": 2.98
+       },
+       {
+        "clave": "fc",
+        "v": 150,
+        "v2": 170
+       },
+       {
+        "clave": "kcal",
+        "v": 350
+       },
+       {
+        "clave": "desnivel",
+        "v": 12
+       },
+       {
+        "clave": "efecto",
+        "v": 3.1
+       },
+       {
+        "clave": "carga",
+        "v": 120
+       },
+       {
+        "clave": "vo2",
+        "v": 50
+       },
+       {
+        "clave": "zancada",
+        "v": 110.5
+       },
+       {
+        "clave": "contacto",
+        "v": 245
+       },
+       {
+        "clave": "oscilacion",
+        "v": 8.2
+       },
+       {
+        "clave": "relacion",
+        "v": 7.4
+       }
+      ],
+      "wx": null,
+      "zonas": [],
+      "s": null,
+      "vueltas": [],
+      "series": [],
+      "zonasPct": []
+     },
+     "2000": {
+      "kpis": [
+       {
+        "clave": "tiempo",
+        "v": 3600
+       }
+      ],
+      "wx": null,
+      "zonas": [],
+      "s": null,
+      "vueltas": [],
+      "series": [],
+      "zonasPct": []
+     }
+    }
+   },
+   "agendaDias": {
+    "hoy": "2026-12-08",
+    "dias": [
+     {
+      "fecha": "2026-12-08",
+      "semana": "2026-12-07",
+      "dl": "Martes, 8 de diciembre",
+      "esHoy": true,
+      "plan": {
+       "icono": "🏁",
+       "label": "Carrera Zara inventada",
+       "km": 10
+      },
+      "v": "Pendiente",
+      "c": "#94a3b8",
+      "txt": "Hoy toca carrera Zara inventada (10 km). Mañana toca series 🔒 (8 km).",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-12-07",
+      "semana": "2026-12-07",
+      "dl": "Lunes, 7 de diciembre",
+      "esHoy": false,
+      "plan": {
+       "icono": "😴",
+       "label": "Descanso / movilidad (vienes de carrera)",
+       "km": 0
+      },
+      "v": "Extra en día de descanso",
+      "c": "var(--warn)",
+      "txt": "Hiciste carrera (9,0 km, 55:00, FC 148). Ojo: carrera con TE 3,6, más de lo que pedía un día suave. Hoy toca carrera Zara inventada (10 km): llega con las piernas frescas, el resto del día suave y prioriza dormir.",
+      "acts": [
+       {
+        "id": 1004,
+        "texto": "🏃 Carrera sintética 4 · 9,02 km · 55:00 · 6:06 /km · FC 148 · TE 3,6"
+       }
+      ],
+      "salud": []
+     },
+     {
+      "fecha": "2026-12-06",
+      "semana": "2026-11-30",
+      "dl": "Domingo, 6 de diciembre",
+      "esHoy": false,
+      "plan": {
+       "icono": "🥾",
+       "label": "Libre: senderismo, bici o descanso",
+       "km": 0
+      },
+      "v": "Actividad libre hecha",
+      "c": "var(--ok)",
+      "txt": "Hiciste carrera (6,3 km, 37:30, FC 152). La intensidad encaja con lo que pedía el plan.",
+      "acts": [
+       {
+        "id": 1003,
+        "texto": "🏃 Carrera sintética 3 · 6,30 km · 37:30 · 5:57 /km · FC 152 · TE 3,0"
+       }
+      ],
+      "salud": []
+     },
+     {
+      "fecha": "2026-12-05",
+      "semana": "2026-11-30",
+      "dl": "Sábado, 5 de diciembre",
+      "esHoy": false,
+      "plan": {
+       "icono": "🛣️",
+       "label": "Tirada larga",
+       "km": 12
+      },
+      "v": "No hecho",
+      "c": "var(--bad)",
+      "txt": "No registraste la sesión prevista («Tirada larga»). No hace falta recuperarla: sigue el plan.",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-12-04",
+      "semana": "2026-11-30",
+      "dl": "Viernes, 4 de diciembre",
+      "esHoy": false,
+      "plan": {
+       "icono": "🧘",
+       "label": "Pilates",
+       "km": 0
+      },
+      "v": "Cambiado por carrera",
+      "c": "var(--warn)",
+      "txt": "Hiciste carrera (6,1 km, 35:00, FC 158). El plan era «Pilates».",
+      "acts": [
+       {
+        "id": 1002,
+        "texto": "🏃 Carrera sintética 2 · 6,11 km · 35:00 · 5:44 /km · FC 158 · TE 3,4"
+       }
+      ],
+      "salud": []
+     },
+     {
+      "fecha": "2026-12-03",
+      "semana": "2026-11-30",
+      "dl": "Jueves, 3 de diciembre",
+      "esHoy": false,
+      "plan": {
+       "icono": "😴",
+       "label": "Descanso (semana de carrera)",
+       "km": 0
+      },
+      "v": "Descanso",
+      "c": "#94a3b8",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-12-02",
+      "semana": "2026-11-30",
+      "dl": "Miércoles, 2 de diciembre",
+      "esHoy": false,
+      "plan": {
+       "icono": "⚡",
+       "label": "series ficticias",
+       "km": 10
+      },
+      "v": "Más corto (4,5 de 10 km)",
+      "c": "var(--warn)",
+      "txt": "Hiciste carrera (4,5 km, 25:00, FC 150). Buena sesión de calidad: le diste el estímulo que buscaba.",
+      "acts": [
+       {
+        "id": 1001,
+        "texto": "🏃 Carrera sintética 1 · 4,47 km · 25:00 · 5:36 /km · FC 150 · TE 3,1"
+       }
+      ],
+      "salud": []
+     },
+     {
+      "fecha": "2026-12-01",
+      "semana": "2026-11-30",
+      "dl": "Martes, 1 de diciembre",
+      "esHoy": false,
+      "plan": {
+       "icono": "🏃",
+       "label": "Rodaje fácil + rectas",
+       "km": 8
+      },
+      "v": "No hecho",
+      "c": "var(--bad)",
+      "txt": "No registraste la sesión prevista («Rodaje fácil + rectas»). No hace falta recuperarla: sigue el plan.",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-30",
+      "semana": "2026-11-30",
+      "dl": "Lunes, 30 de noviembre",
+      "esHoy": false,
+      "plan": {
+       "icono": "😴",
+       "label": "Descanso",
+       "km": 0
+      },
+      "v": "Descanso",
+      "c": "#94a3b8",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-29",
+      "semana": "2026-11-23",
+      "dl": "Domingo, 29 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-28",
+      "semana": "2026-11-23",
+      "dl": "Sábado, 28 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-27",
+      "semana": "2026-11-23",
+      "dl": "Viernes, 27 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-26",
+      "semana": "2026-11-23",
+      "dl": "Jueves, 26 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-25",
+      "semana": "2026-11-23",
+      "dl": "Miércoles, 25 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-24",
+      "semana": "2026-11-23",
+      "dl": "Martes, 24 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-23",
+      "semana": "2026-11-23",
+      "dl": "Lunes, 23 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-22",
+      "semana": "2026-11-16",
+      "dl": "Domingo, 22 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-21",
+      "semana": "2026-11-16",
+      "dl": "Sábado, 21 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-20",
+      "semana": "2026-11-16",
+      "dl": "Viernes, 20 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-19",
+      "semana": "2026-11-16",
+      "dl": "Jueves, 19 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-18",
+      "semana": "2026-11-16",
+      "dl": "Miércoles, 18 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-17",
+      "semana": "2026-11-16",
+      "dl": "Martes, 17 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-16",
+      "semana": "2026-11-16",
+      "dl": "Lunes, 16 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-15",
+      "semana": "2026-11-09",
+      "dl": "Domingo, 15 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-14",
+      "semana": "2026-11-09",
+      "dl": "Sábado, 14 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-13",
+      "semana": "2026-11-09",
+      "dl": "Viernes, 13 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-12",
+      "semana": "2026-11-09",
+      "dl": "Jueves, 12 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-11",
+      "semana": "2026-11-09",
+      "dl": "Miércoles, 11 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-10",
+      "semana": "2026-11-09",
+      "dl": "Martes, 10 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-09",
+      "semana": "2026-11-09",
+      "dl": "Lunes, 9 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-08",
+      "semana": "2026-11-02",
+      "dl": "Domingo, 8 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-07",
+      "semana": "2026-11-02",
+      "dl": "Sábado, 7 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-06",
+      "semana": "2026-11-02",
+      "dl": "Viernes, 6 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-05",
+      "semana": "2026-11-02",
+      "dl": "Jueves, 5 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-04",
+      "semana": "2026-11-02",
+      "dl": "Miércoles, 4 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-03",
+      "semana": "2026-11-02",
+      "dl": "Martes, 3 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-02",
+      "semana": "2026-11-02",
+      "dl": "Lunes, 2 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-11-01",
+      "semana": "2026-10-26",
+      "dl": "Domingo, 1 de noviembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-31",
+      "semana": "2026-10-26",
+      "dl": "Sábado, 31 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-30",
+      "semana": "2026-10-26",
+      "dl": "Viernes, 30 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-29",
+      "semana": "2026-10-26",
+      "dl": "Jueves, 29 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-28",
+      "semana": "2026-10-26",
+      "dl": "Miércoles, 28 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-27",
+      "semana": "2026-10-26",
+      "dl": "Martes, 27 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-26",
+      "semana": "2026-10-26",
+      "dl": "Lunes, 26 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-25",
+      "semana": "2026-10-19",
+      "dl": "Domingo, 25 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-24",
+      "semana": "2026-10-19",
+      "dl": "Sábado, 24 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-23",
+      "semana": "2026-10-19",
+      "dl": "Viernes, 23 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-22",
+      "semana": "2026-10-19",
+      "dl": "Jueves, 22 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-21",
+      "semana": "2026-10-19",
+      "dl": "Miércoles, 21 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-20",
+      "semana": "2026-10-19",
+      "dl": "Martes, 20 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-19",
+      "semana": "2026-10-19",
+      "dl": "Lunes, 19 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-18",
+      "semana": "2026-10-12",
+      "dl": "Domingo, 18 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-17",
+      "semana": "2026-10-12",
+      "dl": "Sábado, 17 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-16",
+      "semana": "2026-10-12",
+      "dl": "Viernes, 16 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-15",
+      "semana": "2026-10-12",
+      "dl": "Jueves, 15 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-14",
+      "semana": "2026-10-12",
+      "dl": "Miércoles, 14 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-13",
+      "semana": "2026-10-12",
+      "dl": "Martes, 13 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-12",
+      "semana": "2026-10-12",
+      "dl": "Lunes, 12 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-11",
+      "semana": "2026-10-05",
+      "dl": "Domingo, 11 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-10",
+      "semana": "2026-10-05",
+      "dl": "Sábado, 10 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-09",
+      "semana": "2026-10-05",
+      "dl": "Viernes, 9 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-08",
+      "semana": "2026-10-05",
+      "dl": "Jueves, 8 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-07",
+      "semana": "2026-10-05",
+      "dl": "Miércoles, 7 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-06",
+      "semana": "2026-10-05",
+      "dl": "Martes, 6 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-05",
+      "semana": "2026-10-05",
+      "dl": "Lunes, 5 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-04",
+      "semana": "2026-09-28",
+      "dl": "Domingo, 4 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-03",
+      "semana": "2026-09-28",
+      "dl": "Sábado, 3 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-02",
+      "semana": "2026-09-28",
+      "dl": "Viernes, 2 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-10-01",
+      "semana": "2026-09-28",
+      "dl": "Jueves, 1 de octubre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-30",
+      "semana": "2026-09-28",
+      "dl": "Miércoles, 30 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-29",
+      "semana": "2026-09-28",
+      "dl": "Martes, 29 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-28",
+      "semana": "2026-09-28",
+      "dl": "Lunes, 28 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-27",
+      "semana": "2026-09-21",
+      "dl": "Domingo, 27 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-26",
+      "semana": "2026-09-21",
+      "dl": "Sábado, 26 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-25",
+      "semana": "2026-09-21",
+      "dl": "Viernes, 25 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-24",
+      "semana": "2026-09-21",
+      "dl": "Jueves, 24 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-23",
+      "semana": "2026-09-21",
+      "dl": "Miércoles, 23 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-22",
+      "semana": "2026-09-21",
+      "dl": "Martes, 22 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-21",
+      "semana": "2026-09-21",
+      "dl": "Lunes, 21 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-20",
+      "semana": "2026-09-14",
+      "dl": "Domingo, 20 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-19",
+      "semana": "2026-09-14",
+      "dl": "Sábado, 19 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-18",
+      "semana": "2026-09-14",
+      "dl": "Viernes, 18 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-17",
+      "semana": "2026-09-14",
+      "dl": "Jueves, 17 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-16",
+      "semana": "2026-09-14",
+      "dl": "Miércoles, 16 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-15",
+      "semana": "2026-09-14",
+      "dl": "Martes, 15 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-14",
+      "semana": "2026-09-14",
+      "dl": "Lunes, 14 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-13",
+      "semana": "2026-09-07",
+      "dl": "Domingo, 13 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-12",
+      "semana": "2026-09-07",
+      "dl": "Sábado, 12 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-11",
+      "semana": "2026-09-07",
+      "dl": "Viernes, 11 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-10",
+      "semana": "2026-09-07",
+      "dl": "Jueves, 10 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-09",
+      "semana": "2026-09-07",
+      "dl": "Miércoles, 9 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-08",
+      "semana": "2026-09-07",
+      "dl": "Martes, 8 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-07",
+      "semana": "2026-09-07",
+      "dl": "Lunes, 7 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-06",
+      "semana": "2026-08-31",
+      "dl": "Domingo, 6 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-05",
+      "semana": "2026-08-31",
+      "dl": "Sábado, 5 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-04",
+      "semana": "2026-08-31",
+      "dl": "Viernes, 4 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-03",
+      "semana": "2026-08-31",
+      "dl": "Jueves, 3 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-02",
+      "semana": "2026-08-31",
+      "dl": "Miércoles, 2 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-09-01",
+      "semana": "2026-08-31",
+      "dl": "Martes, 1 de septiembre",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-08-31",
+      "semana": "2026-08-31",
+      "dl": "Lunes, 31 de agosto",
+      "esHoy": false,
+      "plan": null,
+      "v": "Sin plan",
+      "c": "var(--neutral)",
+      "txt": "",
+      "acts": [],
+      "salud": []
+     },
+     {
+      "fecha": "2026-08-30",
+      "semana": "2026-08-24",
+      "dl": "Domingo, 30 de agosto",
+      "esHoy": false,
+      "plan": null,
+      "v": "Hecho",
+      "c": "var(--ok)",
+      "txt": "Hiciste fuerza (1h 00m).",
+      "acts": [
+       {
+        "id": 2000,
+        "texto": "🏋️ Fuerza · 1h 00m"
+       }
+      ],
+      "salud": []
+     }
+    ],
+    "semanas": {
+     "2026-12-07": {
+      "titulo": "Semana del 7 dic 26 al 13 dic 26",
+      "km": "🏃 9,0 de 30 km"
+     },
+     "2026-11-30": {
+      "titulo": "Semana del 30 nov 26 al 6 dic 26",
+      "km": "🏃 16,9 de 30 km"
+     },
+     "2026-11-23": {
+      "titulo": "Semana del 23 nov 26 al 29 nov 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-11-16": {
+      "titulo": "Semana del 16 nov 26 al 22 nov 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-11-09": {
+      "titulo": "Semana del 9 nov 26 al 15 nov 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-11-02": {
+      "titulo": "Semana del 2 nov 26 al 8 nov 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-10-26": {
+      "titulo": "Semana del 26 oct 26 al 1 nov 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-10-19": {
+      "titulo": "Semana del 19 oct 26 al 25 oct 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-10-12": {
+      "titulo": "Semana del 12 oct 26 al 18 oct 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-10-05": {
+      "titulo": "Semana del 5 oct 26 al 11 oct 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-09-28": {
+      "titulo": "Semana del 28 sept 26 al 4 oct 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-09-21": {
+      "titulo": "Semana del 21 sept 26 al 27 sept 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-09-14": {
+      "titulo": "Semana del 14 sept 26 al 20 sept 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-09-07": {
+      "titulo": "Semana del 7 sept 26 al 13 sept 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-08-31": {
+      "titulo": "Semana del 31 ago 26 al 6 sept 26",
+      "km": "🏃 0,0 km"
+     },
+     "2026-08-24": {
+      "titulo": "Semana del 24 ago 26 al 30 ago 26",
+      "km": "🏃 0,0 km"
+     }
+    },
+    "futuros": [
+     {
+      "fecha": "2026-12-09",
+      "dl": "Mié 9",
+      "icono": "⚡",
+      "label": "Series 🔒",
+      "km": 8
+     },
+     {
+      "fecha": "2026-12-10",
+      "dl": "Jue 10",
+      "icono": "😴",
+      "label": "Descanso (semana de recuperación)",
+      "km": 0
+     }
+    ]
+   },
+   "nutricion": {
+    "gasto": [
+     [
+      "0 kcal",
+      "Gasto medio diario según Garmin (0 días)"
+     ],
+     [
+      "0 kcal",
+      "Gasto medio, últimos 30 días"
+     ],
+     [
+      "2027 kcal",
+      "Lo que comerás de media en días con déficit"
+     ],
+     [
+      "-2027 kcal",
+      "Déficit medio diario (gasto Garmin)"
+     ],
+     [
+      "-1,8 kg",
+      "Pérdida por semana (gasto Garmin)"
+     ]
+    ],
+    "escenarios": [
+     [
+      "Según Garmin",
+      "0 kcal",
+      "0,0 kg",
+      "70,0 kg",
+      "después del 7 ene 27"
+     ],
+     [
+      "Prudente (Garmin suele sobrestimar)",
+      "2400 kcal",
+      "0,0 kg",
+      "70,0 kg",
+      "30 nov 26"
+     ]
+    ],
+    "meta": "70",
+    "notaGasto": "Cálculo: (gasto − lo que comes) ÷ 7700 kcal por kg, desde el primer día con déficit. Sin déficit en semanas de carrera ni en los periodos marcados en el plan. Al llegar a 70 kg pasas a comer para mantener. Es una estimación: el peso real dirá si hay que ajustar.",
+    "kpis": [
+     [
+      "70 kg",
+      "Peso actual",
+      "peso del perfil de Garmin"
+     ],
+     [
+      "< 70 kg",
+      "Objetivo",
+      "Plan: Plazo sintético. · previsión: después del 7 ene 27"
+     ],
+     [
+      "0,0 kg",
+      "Faltan (hasta 70)",
+      "Plan: Ritmo sintético. · previsto ~0,0 kg por semana"
+     ],
+     [
+      "~140 g",
+      "Proteína diaria",
+      "y ~65 g de grasa, todos los días"
+     ]
+    ],
+    "tipos": [
+     {
+      "col": "#f97316",
+      "nombre": "Duro",
+      "cuando": "Series o umbral, tirada larga y carrera",
+      "con": "2400–2500",
+      "sin": "2700–2800",
+      "hc": "300–330 g"
+     },
+     {
+      "col": "#eab308",
+      "nombre": "Medio",
+      "cuando": "Rodajes, activaciones, funcional, fuerza y cycling",
+      "con": "~2100",
+      "sin": "~2400",
+      "hc": "~240 g"
+     },
+     {
+      "col": "#14b8a6",
+      "nombre": "Suave",
+      "cuando": "Pilates, descanso, días libres y los jueves (salvo series, tirada larga o carrera)",
+      "con": "1800–1900",
+      "sin": "2100–2200",
+      "hc": "~180 g"
+     }
+    ],
+    "notaTipos": "Sin déficit: semanas de carrera y del 08/12 al 08/12. Media semanal con déficit: ~2100 kcal frente a un gasto estimado de ~2400.",
+    "peso": [],
+    "sinPeso": "Aún no hay pesajes en Garmin.<br>Regístralos en Garmin Connect (o con una báscula conectada) y la gráfica aparecerá tras la sincronización diaria.",
+    "menus": [
+     {
+      "titulo": "Ejemplo · día duro",
+      "items": [
+       [
+        "Desayuno",
+        "80 g de avena con leche, un plátano y 2 huevos revueltos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+       ],
+       [
+        "Comida",
+        "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Antes",
+        "1–2 h antes de entrenar: una tostada con miel o una fruta"
+       ],
+       [
+        "Después",
+        "Yogur griego o skyr con fruta y un puñado de cereales"
+       ],
+       [
+        "Cena",
+        "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+       ]
+      ]
+     },
+     {
+      "titulo": "Ejemplo · día medio",
+      "items": [
+       [
+        "Desayuno",
+        "60 g de avena con leche, una fruta y 2 huevos"
+       ],
+       [
+        "Media mañana",
+        "Una fruta y un café con leche, o un yogur natural"
+       ],
+       [
+        "Comida",
+        "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+       ],
+       [
+        "Merienda",
+        "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+       ],
+       [
+        "Cena",
+        "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+       ]
+      ]
+     },
+     {
+      "titulo": "Ejemplo · día suave",
+      "items": [
+       [
+        "Desayuno",
+        "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+       ],
+       [
+        "Media mañana",
+        "Una fruta o un puñado pequeño de frutos secos"
+       ],
+       [
+        "Comida",
+        "Legumbres con verduras y 150 g de pollo o atún"
+       ],
+       [
+        "Merienda",
+        "Skyr o queso fresco batido con frutos rojos"
+       ],
+       [
+        "Cena",
+        "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+       ]
+      ]
+     }
+    ],
+    "reglas": [
+     [
+      "🏁 Carreras",
+      "Semana de carrera sin déficit, y 2 días antes de cada carrera, más carbohidratos"
+     ],
+     [
+      "🛣️ Tiradas largas",
+      "Si pasan de 75 min, gel o bebida con carbohidratos durante la carrera. No cuenta para el déficit"
+     ],
+     [
+      "🎄 Navidad",
+      "Del 24/12 al 1/01, mantener peso, no intentar bajar"
+     ],
+     [
+      "🎯 Al llegar a menos de 70 kg",
+      "Sube a ~2400 kcal para mantener durante la preparación de la media"
+     ],
+     [
+      "⚠️ Señales de alarma",
+      "Si duermes peor, notas las series pesadas o estás muy cansado varios días, sube ~200 kcal"
+     ],
+     [
+      "⚖️ Pesarse",
+      "2–3 veces por semana, en ayunas. Fíjate en la media semanal. Regístralo en Garmin Connect y aparecerá aquí"
+     ],
+     [
+      "🩺 Aviso",
+      "Orientación general, no consejo médico. Si tienes alguna condición de salud, consulta a un profesional"
+     ]
+    ]
+   },
+   "comidaHoy": {
+    "tipo": "Día duro",
+    "col": "#f97316",
+    "kp": [
+     [
+      "2700–2800 kcal",
+      "Calorías"
+     ],
+     [
+      "375–405 g",
+      "Carbohidratos"
+     ],
+     [
+      "~140 g",
+      "Proteína"
+     ],
+     [
+      "~65 g",
+      "Grasa"
+     ]
+    ],
+    "menu": [
+     [
+      "Desayuno",
+      "80 g de avena con leche, un plátano y 2 huevos revueltos"
+     ],
+     [
+      "Media mañana",
+      "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+     ],
+     [
+      "Comida",
+      "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+     ],
+     [
+      "Antes",
+      "1–2 h antes de entrenar: una tostada con miel o una fruta"
+     ],
+     [
+      "Después",
+      "Yogur griego o skyr con fruta y un puñado de cereales"
+     ],
+     [
+      "Cena",
+      "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+     ]
+    ],
+    "sinDeficit": "Hoy sin déficit (prueba). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+    "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+   },
+   "calendarioComidas": {
+    "meses": [
+     {
+      "mes": "2026-11",
+      "titulo": "Noviembre 2026",
+      "semanas": [
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+         "fecha": "2026-11-01",
+         "dia": 1,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "domingo, 1 de noviembre: fuera del plan"
+        }
+       ],
+       [
+        {
+         "fecha": "2026-11-02",
+         "dia": 2,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "lunes, 2 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-03",
+         "dia": 3,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "martes, 3 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-04",
+         "dia": 4,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "miércoles, 4 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-05",
+         "dia": 5,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "jueves, 5 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-06",
+         "dia": 6,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "viernes, 6 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-07",
+         "dia": 7,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "sábado, 7 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-08",
+         "dia": 8,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "domingo, 8 de noviembre: fuera del plan"
+        }
+       ],
+       [
+        {
+         "fecha": "2026-11-09",
+         "dia": 9,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "lunes, 9 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-10",
+         "dia": 10,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "martes, 10 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-11",
+         "dia": 11,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "miércoles, 11 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-12",
+         "dia": 12,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "jueves, 12 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-13",
+         "dia": 13,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "viernes, 13 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-14",
+         "dia": 14,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "sábado, 14 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-15",
+         "dia": 15,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "domingo, 15 de noviembre: fuera del plan"
+        }
+       ],
+       [
+        {
+         "fecha": "2026-11-16",
+         "dia": 16,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "lunes, 16 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-17",
+         "dia": 17,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "martes, 17 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-18",
+         "dia": 18,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "miércoles, 18 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-19",
+         "dia": 19,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "jueves, 19 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-20",
+         "dia": 20,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "viernes, 20 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-21",
+         "dia": 21,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "sábado, 21 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-22",
+         "dia": 22,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "domingo, 22 de noviembre: fuera del plan"
+        }
+       ],
+       [
+        {
+         "fecha": "2026-11-23",
+         "dia": 23,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "lunes, 23 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-24",
+         "dia": 24,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "martes, 24 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-25",
+         "dia": 25,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "miércoles, 25 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-26",
+         "dia": 26,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "jueves, 26 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-27",
+         "dia": 27,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "viernes, 27 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-28",
+         "dia": 28,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "sábado, 28 de noviembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-11-29",
+         "dia": 29,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "domingo, 29 de noviembre: fuera del plan"
+        }
+       ],
+       [
+        {
+         "fecha": "2026-11-30",
+         "dia": 30,
+         "col": "#14b8a6",
+         "tipo": "Suave",
+         "etiqueta": "lunes, 30 de noviembre: día suave"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     },
+     {
+      "mes": "2026-12",
+      "titulo": "Diciembre 2026",
+      "semanas": [
+       [
+        null,
+        {
+         "fecha": "2026-12-01",
+         "dia": 1,
+         "col": "#eab308",
+         "tipo": "Medio",
+         "etiqueta": "martes, 1 de diciembre: día medio"
+        },
+        {
+         "fecha": "2026-12-02",
+         "dia": 2,
+         "col": "#f97316",
+         "tipo": "Duro",
+         "etiqueta": "miércoles, 2 de diciembre: día duro"
+        },
+        {
+         "fecha": "2026-12-03",
+         "dia": 3,
+         "col": "#14b8a6",
+         "tipo": "Suave",
+         "etiqueta": "jueves, 3 de diciembre: día suave"
+        },
+        {
+         "fecha": "2026-12-04",
+         "dia": 4,
+         "col": "#14b8a6",
+         "tipo": "Suave",
+         "etiqueta": "viernes, 4 de diciembre: día suave"
+        },
+        {
+         "fecha": "2026-12-05",
+         "dia": 5,
+         "col": "#f97316",
+         "tipo": "Duro",
+         "etiqueta": "sábado, 5 de diciembre: día duro"
+        },
+        {
+         "fecha": "2026-12-06",
+         "dia": 6,
+         "col": "#14b8a6",
+         "tipo": "Suave",
+         "etiqueta": "domingo, 6 de diciembre: día suave"
+        }
+       ],
+       [
+        {
+         "fecha": "2026-12-07",
+         "dia": 7,
+         "col": "#14b8a6",
+         "tipo": "Suave",
+         "etiqueta": "lunes, 7 de diciembre: día suave"
+        },
+        {
+         "fecha": "2026-12-08",
+         "dia": 8,
+         "col": "#f97316",
+         "tipo": "Duro",
+         "etiqueta": "martes, 8 de diciembre: día duro"
+        },
+        {
+         "fecha": "2026-12-09",
+         "dia": 9,
+         "col": "#f97316",
+         "tipo": "Duro",
+         "etiqueta": "miércoles, 9 de diciembre: día duro"
+        },
+        {
+         "fecha": "2026-12-10",
+         "dia": 10,
+         "col": "#14b8a6",
+         "tipo": "Suave",
+         "etiqueta": "jueves, 10 de diciembre: día suave"
+        },
+        {
+         "fecha": "2026-12-11",
+         "dia": 11,
+         "col": "#14b8a6",
+         "tipo": "Suave",
+         "etiqueta": "viernes, 11 de diciembre: día suave"
+        },
+        {
+         "fecha": "2026-12-12",
+         "dia": 12,
+         "col": "#eab308",
+         "tipo": "Medio",
+         "etiqueta": "sábado, 12 de diciembre: día medio"
+        },
+        {
+         "fecha": "2026-12-13",
+         "dia": 13,
+         "col": "#14b8a6",
+         "tipo": "Suave",
+         "etiqueta": "domingo, 13 de diciembre: día suave"
+        }
+       ],
+       [
+        {
+         "fecha": "2026-12-14",
+         "dia": 14,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "lunes, 14 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-15",
+         "dia": 15,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "martes, 15 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-16",
+         "dia": 16,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "miércoles, 16 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-17",
+         "dia": 17,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "jueves, 17 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-18",
+         "dia": 18,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "viernes, 18 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-19",
+         "dia": 19,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "sábado, 19 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-20",
+         "dia": 20,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "domingo, 20 de diciembre: fuera del plan"
+        }
+       ],
+       [
+        {
+         "fecha": "2026-12-21",
+         "dia": 21,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "lunes, 21 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-22",
+         "dia": 22,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "martes, 22 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-23",
+         "dia": 23,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "miércoles, 23 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-24",
+         "dia": 24,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "jueves, 24 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-25",
+         "dia": 25,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "viernes, 25 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-26",
+         "dia": 26,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "sábado, 26 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-27",
+         "dia": 27,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "domingo, 27 de diciembre: fuera del plan"
+        }
+       ],
+       [
+        {
+         "fecha": "2026-12-28",
+         "dia": 28,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "lunes, 28 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-29",
+         "dia": 29,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "martes, 29 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-30",
+         "dia": 30,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "miércoles, 30 de diciembre: fuera del plan"
+        },
+        {
+         "fecha": "2026-12-31",
+         "dia": 31,
+         "col": null,
+         "tipo": null,
+         "etiqueta": "jueves, 31 de diciembre: fuera del plan"
+        },
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    ],
+    "dias": {
+     "2026-11-30": {
+      "titulo": "Lunes, 30 de noviembre",
+      "sesion": "Descanso",
+      "comida": {
+       "tipo": "Día suave",
+       "col": "#14b8a6",
+       "kp": [
+        [
+         "1800–1900 kcal",
+         "Calorías"
+        ],
+        [
+         "~180 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+        ],
+        [
+         "Media mañana",
+         "Una fruta o un puñado pequeño de frutos secos"
+        ],
+        [
+         "Comida",
+         "Legumbres con verduras y 150 g de pollo o atún"
+        ],
+        [
+         "Merienda",
+         "Skyr o queso fresco batido con frutos rojos"
+        ],
+        [
+         "Cena",
+         "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-01": {
+      "titulo": "Martes, 1 de diciembre",
+      "sesion": "Rodaje fácil + rectas",
+      "comida": {
+       "tipo": "Día medio",
+       "col": "#eab308",
+       "kp": [
+        [
+         "~2100 kcal",
+         "Calorías"
+        ],
+        [
+         "~240 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "60 g de avena con leche, una fruta y 2 huevos"
+        ],
+        [
+         "Media mañana",
+         "Una fruta y un café con leche, o un yogur natural"
+        ],
+        [
+         "Comida",
+         "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+        ],
+        [
+         "Merienda",
+         "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+        ],
+        [
+         "Cena",
+         "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-02": {
+      "titulo": "Miércoles, 2 de diciembre",
+      "sesion": "series ficticias",
+      "comida": {
+       "tipo": "Día duro",
+       "col": "#f97316",
+       "kp": [
+        [
+         "2400–2500 kcal",
+         "Calorías"
+        ],
+        [
+         "300–330 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "80 g de avena con leche, un plátano y 2 huevos revueltos"
+        ],
+        [
+         "Media mañana",
+         "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+        ],
+        [
+         "Comida",
+         "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+        ],
+        [
+         "Antes",
+         "1–2 h antes de entrenar: una tostada con miel o una fruta"
+        ],
+        [
+         "Después",
+         "Yogur griego o skyr con fruta y un puñado de cereales"
+        ],
+        [
+         "Cena",
+         "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-03": {
+      "titulo": "Jueves, 3 de diciembre",
+      "sesion": "Descanso (semana de carrera)",
+      "comida": {
+       "tipo": "Día suave",
+       "col": "#14b8a6",
+       "kp": [
+        [
+         "1800–1900 kcal",
+         "Calorías"
+        ],
+        [
+         "~180 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+        ],
+        [
+         "Media mañana",
+         "Una fruta o un puñado pequeño de frutos secos"
+        ],
+        [
+         "Comida",
+         "Legumbres con verduras y 150 g de pollo o atún"
+        ],
+        [
+         "Merienda",
+         "Skyr o queso fresco batido con frutos rojos"
+        ],
+        [
+         "Cena",
+         "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-04": {
+      "titulo": "Viernes, 4 de diciembre",
+      "sesion": "Pilates",
+      "comida": {
+       "tipo": "Día suave",
+       "col": "#14b8a6",
+       "kp": [
+        [
+         "1800–1900 kcal",
+         "Calorías"
+        ],
+        [
+         "~180 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+        ],
+        [
+         "Media mañana",
+         "Una fruta o un puñado pequeño de frutos secos"
+        ],
+        [
+         "Comida",
+         "Legumbres con verduras y 150 g de pollo o atún"
+        ],
+        [
+         "Merienda",
+         "Skyr o queso fresco batido con frutos rojos"
+        ],
+        [
+         "Cena",
+         "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-05": {
+      "titulo": "Sábado, 5 de diciembre",
+      "sesion": "Tirada larga",
+      "comida": {
+       "tipo": "Día duro",
+       "col": "#f97316",
+       "kp": [
+        [
+         "2400–2500 kcal",
+         "Calorías"
+        ],
+        [
+         "300–330 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "80 g de avena con leche, un plátano y 2 huevos revueltos"
+        ],
+        [
+         "Media mañana",
+         "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+        ],
+        [
+         "Comida",
+         "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+        ],
+        [
+         "Antes",
+         "1–2 h antes de entrenar: una tostada con miel o una fruta"
+        ],
+        [
+         "Después",
+         "Yogur griego o skyr con fruta y un puñado de cereales"
+        ],
+        [
+         "Cena",
+         "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-06": {
+      "titulo": "Domingo, 6 de diciembre",
+      "sesion": "Libre: senderismo, bici o descanso",
+      "comida": {
+       "tipo": "Día suave",
+       "col": "#14b8a6",
+       "kp": [
+        [
+         "1800–1900 kcal",
+         "Calorías"
+        ],
+        [
+         "~180 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+        ],
+        [
+         "Media mañana",
+         "Una fruta o un puñado pequeño de frutos secos"
+        ],
+        [
+         "Comida",
+         "Legumbres con verduras y 150 g de pollo o atún"
+        ],
+        [
+         "Merienda",
+         "Skyr o queso fresco batido con frutos rojos"
+        ],
+        [
+         "Cena",
+         "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-07": {
+      "titulo": "Lunes, 7 de diciembre",
+      "sesion": "Descanso / movilidad (vienes de carrera)",
+      "comida": {
+       "tipo": "Día suave",
+       "col": "#14b8a6",
+       "kp": [
+        [
+         "1800–1900 kcal",
+         "Calorías"
+        ],
+        [
+         "~180 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+        ],
+        [
+         "Media mañana",
+         "Una fruta o un puñado pequeño de frutos secos"
+        ],
+        [
+         "Comida",
+         "Legumbres con verduras y 150 g de pollo o atún"
+        ],
+        [
+         "Merienda",
+         "Skyr o queso fresco batido con frutos rojos"
+        ],
+        [
+         "Cena",
+         "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-08": {
+      "titulo": "Martes, 8 de diciembre",
+      "sesion": "Carrera Zara inventada",
+      "comida": {
+       "tipo": "Día duro",
+       "col": "#f97316",
+       "kp": [
+        [
+         "2700–2800 kcal",
+         "Calorías"
+        ],
+        [
+         "375–405 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "80 g de avena con leche, un plátano y 2 huevos revueltos"
+        ],
+        [
+         "Media mañana",
+         "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+        ],
+        [
+         "Comida",
+         "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+        ],
+        [
+         "Antes",
+         "1–2 h antes de entrenar: una tostada con miel o una fruta"
+        ],
+        [
+         "Después",
+         "Yogur griego o skyr con fruta y un puñado de cereales"
+        ],
+        [
+         "Cena",
+         "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+        ]
+       ],
+       "sinDeficit": "Sin déficit (prueba). Añade unos 60 g de arroz o pasta (en crudo) en la comida y una fruta (~300 kcal y ~75 g de carbohidratos más).",
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-09": {
+      "titulo": "Miércoles, 9 de diciembre",
+      "sesion": "Series 🔒",
+      "comida": {
+       "tipo": "Día duro",
+       "col": "#f97316",
+       "kp": [
+        [
+         "2400–2500 kcal",
+         "Calorías"
+        ],
+        [
+         "300–330 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "80 g de avena con leche, un plátano y 2 huevos revueltos"
+        ],
+        [
+         "Media mañana",
+         "Una fruta y un yogur natural, o una tostada pequeña con pavo"
+        ],
+        [
+         "Comida",
+         "120 g de arroz (en crudo), 180 g de pollo o pescado, ensalada con 1 cucharada de aceite"
+        ],
+        [
+         "Antes",
+         "1–2 h antes de entrenar: una tostada con miel o una fruta"
+        ],
+        [
+         "Después",
+         "Yogur griego o skyr con fruta y un puñado de cereales"
+        ],
+        [
+         "Cena",
+         "250 g de patata o boniato, 150 g de salmón o ternera magra, verduras"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-10": {
+      "titulo": "Jueves, 10 de diciembre",
+      "sesion": "Descanso (semana de recuperación)",
+      "comida": {
+       "tipo": "Día suave",
+       "col": "#14b8a6",
+       "kp": [
+        [
+         "1800–1900 kcal",
+         "Calorías"
+        ],
+        [
+         "~180 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+        ],
+        [
+         "Media mañana",
+         "Una fruta o un puñado pequeño de frutos secos"
+        ],
+        [
+         "Comida",
+         "Legumbres con verduras y 150 g de pollo o atún"
+        ],
+        [
+         "Merienda",
+         "Skyr o queso fresco batido con frutos rojos"
+        ],
+        [
+         "Cena",
+         "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-11": {
+      "titulo": "Viernes, 11 de diciembre",
+      "sesion": "Pilates",
+      "comida": {
+       "tipo": "Día suave",
+       "col": "#14b8a6",
+       "kp": [
+        [
+         "1800–1900 kcal",
+         "Calorías"
+        ],
+        [
+         "~180 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+        ],
+        [
+         "Media mañana",
+         "Una fruta o un puñado pequeño de frutos secos"
+        ],
+        [
+         "Comida",
+         "Legumbres con verduras y 150 g de pollo o atún"
+        ],
+        [
+         "Merienda",
+         "Skyr o queso fresco batido con frutos rojos"
+        ],
+        [
+         "Cena",
+         "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-12": {
+      "titulo": "Sábado, 12 de diciembre",
+      "sesion": "DIF, Pilates o cycling suave",
+      "comida": {
+       "tipo": "Día medio",
+       "col": "#eab308",
+       "kp": [
+        [
+         "~2100 kcal",
+         "Calorías"
+        ],
+        [
+         "~240 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "60 g de avena con leche, una fruta y 2 huevos"
+        ],
+        [
+         "Media mañana",
+         "Una fruta y un café con leche, o un yogur natural"
+        ],
+        [
+         "Comida",
+         "90 g de arroz o pasta (en crudo), 170 g de pollo, pavo o pescado, ensalada con 1 cucharada de aceite"
+        ],
+        [
+         "Merienda",
+         "Skyr o yogur griego con fruta y un puñado pequeño de frutos secos"
+        ],
+        [
+         "Cena",
+         "200 g de patata o boniato, 150 g de pescado o carne magra y verduras"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     },
+     "2026-12-13": {
+      "titulo": "Domingo, 13 de diciembre",
+      "sesion": "Libre: senderismo, bici o descanso",
+      "comida": {
+       "tipo": "Día suave",
+       "col": "#14b8a6",
+       "kp": [
+        [
+         "1800–1900 kcal",
+         "Calorías"
+        ],
+        [
+         "~180 g",
+         "Carbohidratos"
+        ],
+        [
+         "~140 g",
+         "Proteína"
+        ],
+        [
+         "~65 g",
+         "Grasa"
+        ]
+       ],
+       "menu": [
+        [
+         "Desayuno",
+         "2 tostadas integrales con tomate, aceite y jamón, café con leche"
+        ],
+        [
+         "Media mañana",
+         "Una fruta o un puñado pequeño de frutos secos"
+        ],
+        [
+         "Comida",
+         "Legumbres con verduras y 150 g de pollo o atún"
+        ],
+        [
+         "Merienda",
+         "Skyr o queso fresco batido con frutos rojos"
+        ],
+        [
+         "Cena",
+         "Tortilla de 2–3 huevos o pescado blanco, mucha verdura y un pan pequeño"
+        ]
+       ],
+       "sinDeficit": null,
+       "aviso": "Menú de ejemplo: las cantidades son orientativas y no están calculadas para cuadrar con las calorías del día. No es consejo médico ni de un dietista."
+      }
+     }
+    },
+    "inicial": "2026-12-08",
+    "leyenda": [
+     [
+      "#f97316",
+      "Duro"
+     ],
+     [
+      "#eab308",
+      "Medio"
+     ],
+     [
+      "#14b8a6",
+      "Suave"
+     ]
+    ]
+   },
+   "planPestana": {
+    "objetivo": "Objetivo ficticio de 1:59 a 5:38/km.",
+    "semanaTipo": "Semana tipo ficticia. Pulsa cualquier día del calendario para ver qué hacer y qué comer.",
+    "mesDesde": "2026-11",
+    "mesHasta": "2026-12",
+    "fases": [
+     {
+      "fechas": "30 nov – 28 dic",
+      "nombre": "Bloque inventado",
+      "texto": "Texto."
+     }
+    ],
+    "coloresFase": {
+     "Puesta a punto": "#0ea5e9",
+     "Recuperación": "#14b8a6",
+     "Afinado": "#8b5cf6",
+     "Base": "#22c55e",
+     "Descarga": "#94a3b8",
+     "Específica": "#f97316",
+     "Específico": "#f97316",
+     "Transición": "#eab308",
+     "Pico específico": "#ec4899",
+     "Competición": "#ef4444",
+     "Carrera": "#ef4444"
+    },
+    "semanaActual": {
+     "n": 1,
+     "fase": "Competición",
+     "bloque": "Bloque inventado",
+     "km": 30,
+     "dias": [
+      {
+       "d": "Lun",
+       "label": "Descanso / movilidad (vienes de carrera)",
+       "km": 0
+      },
+      {
+       "d": "Mar",
+       "label": "Carrera Zara inventada",
+       "km": 10
+      },
+      {
+       "d": "Mié",
+       "label": "Series",
+       "km": 8
+      },
+      {
+       "d": "Jue",
+       "label": "Descanso (semana de recuperación)",
+       "km": 0
+      },
+      {
+       "d": "Vie",
+       "label": "Pilates",
+       "km": 0
+      },
+      {
+       "d": "Sáb",
+       "label": "DIF, Pilates o cycling suave",
+       "km": 0
+      },
+      {
+       "d": "Dom",
+       "label": "Libre: senderismo, bici o descanso",
+       "km": 0
+      }
+     ]
+    },
+    "media": {
+     "fecha": "2027-01-07",
+     "dias": 30
+    },
+    "proximas": [
+     {
+      "nombre": "Media de prueba",
+      "distancia": "10",
+      "provisional": false,
+      "fecha": "2027-01-07",
+      "dias": 30
+     }
+    ],
+    "cumplimiento": [
+     {
+      "n": 1,
+      "lunes": "2026-12-07",
+      "fase": "Competición",
+      "live": true,
+      "ak": 9.02,
+      "pk": 30,
+      "pct": 30,
+      "col": "bad",
+      "q": null,
+      "l": null,
+      "rc": null,
+      "plan": 0,
+      "done": 0
+     },
+     {
+      "n": 0,
+      "lunes": "2026-11-30",
+      "fase": "Base",
+      "live": false,
+      "ak": 16.88,
+      "pk": 30,
+      "pct": 56,
+      "col": "bad",
+      "q": true,
+      "l": {
+       "estado": "ko",
+       "mx": 0,
+       "km": 12
+      },
+      "rc": null,
+      "plan": 4,
+      "done": 2
+     }
+    ],
+    "ritmos": [
+     {
+      "nombre": "Media",
+      "ritmo": "5:30 /km"
+     }
+    ],
+    "ritmosNota": "Nota sintética.",
+    "claves": [
+     {
+      "titulo": "Clave",
+      "texto": "Texto sintético."
+     }
+    ],
+    "kmDia": {
+     "2026-12-07": 9.02,
+     "2026-12-06": 6.3,
+     "2026-12-04": 6.11,
+     "2026-12-02": 4.47
+    },
+    "zaraKm": [
+     {
+      "ritmo": "5:30",
+      "acumulado": "0:00",
+      "tramo": "0-5"
+     }
+    ]
+   },
+   "semanas": [
+    {
+     "n": 0,
+     "lunes": "2026-11-30",
+     "fase": "Base",
+     "km": 30,
+     "larga": 12,
+     "clave": "Mié: series ficticias",
+     "cuestas": "Sin cuestas",
+     "carrera": ""
+    },
+    {
+     "n": 1,
+     "lunes": "2026-12-07",
+     "fase": "Competición",
+     "km": 30,
+     "larga": 0,
+     "clave": "Mié: ritmo ficticio",
+     "cuestas": "Sin cuestas",
+     "carrera": "Carrera ficticia 10K"
+    }
+   ],
+   "carreras": [
+    {
+     "fecha": "2027-01-07",
+     "nombre": "Media de prueba",
+     "distancia": "10",
+     "provisional": false
+    }
+   ],
+   "resumen": {
+    "fecha": "2026-12-08",
+    "titulo": "Bien, con cosas que ajustar",
+    "color": "#d97706",
+    "frases": [
+     "Estás en la semana 1 del plan, fase de competición: 30 km.",
+     "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
+     "Próximo objetivo: Media de prueba en 30 días."
+    ],
+    "kpi": [
+     {
+      "valor": "9,0 km",
+      "texto": "Esta semana · plan 30 km"
+     },
+     {
+      "valor": "6,5 km",
+      "texto": "Media semanal (4 sem.)"
+     },
+     {
+      "valor": "4",
+      "texto": "Salidas a correr (14 días)"
+     },
+     {
+      "valor": "9,0 km",
+      "texto": "Más larga (21 días)"
+     },
+     {
+      "valor": "–",
+      "texto": "Tiempo suave Z1–Z2 (28 días)"
+     },
+     {
+      "valor": "–",
+      "texto": "Predicción media"
+     }
+    ],
+    "prioridades": [
+     {
+      "icono": "⚡",
+      "titulo": "Sesión clave del miércoles",
+      "texto": "ritmo ficticio"
+     },
+     {
+      "icono": "🏁",
+      "titulo": "Carrera",
+      "texto": "Carrera ficticia 10K"
+     },
+     {
+      "icono": "⛰️",
+      "titulo": "Cuestas / fuerza",
+      "texto": "Sin cuestas"
+     },
+     {
+      "icono": "📉",
+      "titulo": "Volumen por debajo del plan",
+      "texto": "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
+     }
+    ],
+    "bien": [],
+    "vigilar": [
+     {
+      "icono": "📉",
+      "titulo": "Volumen por debajo del plan",
+      "texto": "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
+     },
+     {
+      "icono": "🏋️",
+      "titulo": "Sin fuerza en 2 semanas",
+      "texto": "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
+     }
+    ],
+    "notas": [],
+    "volumen": [
+     {
+      "lunes": "2026-10-19",
+      "real": 0,
+      "plan": null,
+      "valor": 0,
+      "tipo": "real"
+     },
+     {
+      "lunes": "2026-10-26",
+      "real": 0,
+      "plan": null,
+      "valor": 0,
+      "tipo": "real"
+     },
+     {
+      "lunes": "2026-11-02",
+      "real": 0,
+      "plan": null,
+      "valor": 0,
+      "tipo": "real"
+     },
+     {
+      "lunes": "2026-11-09",
+      "real": 0,
+      "plan": null,
+      "valor": 0,
+      "tipo": "real"
+     },
+     {
+      "lunes": "2026-11-16",
+      "real": 0,
+      "plan": null,
+      "valor": 0,
+      "tipo": "real"
+     },
+     {
+      "lunes": "2026-11-23",
+      "real": 0,
+      "plan": null,
+      "valor": 0,
+      "tipo": "real"
+     },
+     {
+      "lunes": "2026-11-30",
+      "real": 16.9,
+      "plan": 30,
+      "valor": 16.9,
+      "tipo": "real"
+     },
+     {
+      "lunes": "2026-12-07",
+      "real": 9,
+      "plan": 30,
+      "valor": 30,
+      "tipo": "curso"
+     },
+     {
+      "lunes": "2026-12-14",
+      "real": null,
+      "plan": null,
+      "valor": 0,
+      "tipo": "plan"
+     },
+     {
+      "lunes": "2026-12-21",
+      "real": null,
+      "plan": null,
+      "valor": 0,
+      "tipo": "plan"
+     },
+     {
+      "lunes": "2026-12-28",
+      "real": null,
+      "plan": null,
+      "valor": 0,
+      "tipo": "plan"
+     },
+     {
+      "lunes": "2027-01-04",
+      "real": null,
+      "plan": null,
+      "valor": 0,
+      "tipo": "plan"
+     }
+    ]
+   },
+   "kmSemanas": {
+    "2026-10-26": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-11-02": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-11-09": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-11-16": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-11-23": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-11-30": {
+     "plan": 30,
+     "hecho": 16.88
+    },
+    "2026-12-07": {
+     "plan": 30,
+     "hecho": 9.02
+    },
+    "2026-12-14": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-12-21": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-12-28": {
+     "plan": 0,
+     "hecho": 0
+    }
+   },
+   "peso": {
+    "vacio": true,
+    "aviso": "Aún no hay mediciones de la báscula.<br>Dicta los valores en el chat (o usa <code>python backend/app/cli/datos.py bascula AAAA-MM-DD peso=… grasa=…</code>) y regenera el dashboard.",
+    "proxima": "2026-12-14"
+   },
+   "articulos": [
+    {
+     "id": "prueba",
+     "titulo": "Artículo inventado para las pruebas",
+     "fecha": "2026-12-08",
+     "resumen": "Texto de relleno que solo sirve para comprobar que la pestaña se pinta.",
+     "bloques": [
+      {
+       "tipo": "parrafo",
+       "texto": "Párrafo inventado."
+      },
+      {
+       "tipo": "fechas",
+       "buscar": "series",
+       "desde": "2026-12-08",
+       "dias": [
+        {
+         "fecha": "2026-12-09",
+         "label": "Series 🔒"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "coherencia": [
+    "Semana del 07/12: los días suman 18,0 km y la semana dice 30,0"
+   ]
+  }
+ }
+}

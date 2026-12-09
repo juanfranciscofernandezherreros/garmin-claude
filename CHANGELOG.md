@@ -13,6 +13,26 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-09 — Retirada de la web anterior (spec 0093)
+- **Qué:** se borran `frontend/ensamblar.py`, `frontend/src/{app.js,pages,http}`, los componentes y estilos `.js`/`.css` de la web Vanilla, `ui/notas.js` y `ui/comidas.js`, y sus pruebas (`test_ensamblar.py`, `dashboard-regression.js`, `http-client.test.js`, `servidor_prueba.py`, `pagina_offline.py`, `offline-regression.js`). `comprobar.py` lee las pestañas de `frontend/src/app/tabs.ts` y las tarjetas de la app nativa de la web de React; `docs/generar.py` y `docs/fuente/pestanas.json` pasan a rutas y componentes. Se quita el código muerto de la comprobación de topología y se añaden cuatro tarjetas a `android/paridad.json` que la web de React ya tenía.
+- **Por qué:** el propietario aprobó la retirada (T060) tras ver la web nueva.
+- **Ficheros:** los anteriores, `comprobar.py`, `android/paridad.json`, `docs/`, `ARQUITECTURA.md`, `.claude/rules/interfaz.md`, `frontend/README.md`, `frontend/tests/`.
+- **Verificación:** ver `specs/0093-modernizacion-frontend/evidencias/validacion-final.md`.
+
+## 2026-12-09 — La web del dashboard pasa a React (spec 0093)
+- **Qué:** las diez pestañas en React y TypeScript; el generador, la APK de Cordova y el programa local montan la web nueva con `frontend/montaje.py`. La web anterior se conserva sin usarse. Controles de arquitectura, CI de la web y documentación.
+- **Por qué:** modernizar la interfaz sin cambiar la API, la base ni las apps nativas.
+- **Ficheros:** `frontend/`, `backend/app/cli/`, `backend/app/services/dashboard_service.py`, `backend/app/schemas/`, `comprobar.py`, `comprobar_navegador.js`, `.github/workflows/ci.yml`, `docs/`, `specs/0093-modernizacion-frontend/`.
+- **Verificación:** con datos inventados; resultados y omisiones en `specs/0093-modernizacion-frontend/evidencias/validacion-final.md`. **El criterio de rendimiento (SC-007) no se cumple**; el propietario lo acepta así. Sin probar con la base ni los datos reales.
+- **Antes de usarlo:** hace falta Node para abrir o generar el dashboard.
+- **Commit:** rama `refactor/0093-modernizacion-frontend`.
+
+## 2026-12-08 — Modernización del frontend: fixtures y referencia previa (spec 0093, en curso)
+- **Qué:** fixtures inventados de la API v1 generados por `frontend/tests/fixtures/generar.py` (T003); referencia visual (T004) y de rendimiento (T005) de la web actual; flujos y contrato reales documentados (T006); ingeniería inversa de nuevo alineada. La página no cambia.
+- **Por qué:** las pruebas de la migración necesitan respuestas reproducibles sin datos reales.
+- **Ficheros:** `frontend/tests/fixtures/`, `frontend/tests/test_fixtures.py`, `frontend/tests/lib/`, `frontend/tests/visual/`, `frontend/tests/performance/`, `ARQUITECTURA.md`, `docs/generar.py`, `docs/fuente/ficheros.json`, `docs/ingenieria-inversa.html`, `specs/0093-modernizacion-frontend/`.
+- **Verificación:** pruebas de `frontend/tests` (13), `comprobar.py topologia` y `comprobar.py docs` en OK; capturas (`visual: OK`) y mediciones (`rendimiento: OK`) en Edge. Con la web de hoy, no con React, que aún no existe. Sin sincronizar ni leer la base.
+
 ## 2026-12-08 — Backend único con API y base de datos local (spec 0091)
 - **Qué:** el PostgreSQL local (`GARMIN_DB_URL`, solo loopback) es la única base: se retiran Supabase, `SUPABASE_DB_URL` y cualquier base alternativa. Todo el Python de producto pasa a `backend/` (órdenes en `backend/app/cli/`, esquema y migraciones en `backend/db/`); en la raíz solo queda `comprobar.py`. La web lee y escribe solo por `/api/v1/` (rutas nuevas de peso, báscula y entradas del plan) en 127.0.0.1:5182 y se sirve en 127.0.0.1:5180. Se retiran `notas_local.py`, las rutas `/api/*` antiguas, `docs/openapi.json` y `GARMIN_LEGACY_DASHBOARD`.
 - **Por qué:** una sola base y un solo sitio para la lógica del producto.

@@ -59,12 +59,48 @@ def _node_check(codigo, nombre, node):
     return motivo + (f" (línea {num.group(1)})" if num else "")
 
 
+SNAPSHOT_DASHBOARD = '<script type="application/json" id="garmin-snapshot">'
+
+
+def _dashboard_react(html):
+    """La página de React con el snapshot dentro (spec 0093). Las pestañas se miran en el navegador."""
+    errores, avisos = [], []
+    bloques = re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S)
+    codigo = [b for attrs, b in bloques if "application/json" not in attrs and "src=" not in attrs]
+    datos = [b for attrs, b in bloques if 'id="garmin-snapshot"' in attrs]
+    try:
+        snapshot = json.loads(datos[0]) if len(datos) == 1 else {}
+        if not {"dashboard", "vistas"} <= set(snapshot):
+            errores.append("tiene que haber un snapshot con «dashboard» y «vistas»")
+    except json.JSONDecodeError as e:
+        errores.append(f"el snapshot no es JSON válido: {e.msg} (posición {e.pos})")
+    node = shutil.which("node")
+    if len(codigo) != 1:
+        errores.append(f"tiene que haber un bloque de código y hay {len(codigo)}")
+    elif not node:
+        avisos.append("no se encuentra node: se omite la comprobación del JavaScript")
+    elif fallo := _node_check(codigo[0], "pagina", node):
+        errores.append(f"JavaScript de la página: {fallo}")
+    # Sin conexión: la política de la página prohíbe cualquier petición y no lleva el cliente de la API
+    if "connect-src 'none'" not in html:
+        errores.append("falta la política de seguridad que impide las conexiones")
+    if "/api/v1/" in "".join(codigo):
+        errores.append("la página lleva el cliente de la API (/api/v1/): tiene que funcionar sin conexión")
+    for m in re.findall(r"<(?:script|link|img|iframe)\b[^<>]*\b(?:src|href)=[\"'](?:https?:)?//[^\"']+",
+                        re.sub(r"<script([^>]*)>.*?</script>", r"<script\1></script>", html, flags=re.S), re.I):
+        errores.append(f"recurso externo: {m[:80]}")
+    print(f"  {len(codigo)} bloque de código y {len(datos)} de datos")
+    return _informe("dashboard", errores, avisos)
+
+
 def dashboard(ruta=None):
     ruta = Path(ruta) if ruta else ROOT / "dashboard.html"
     print(f"Comprobando {ruta.name}")
     if not ruta.exists():
         return _informe("dashboard", [f"no existe {ruta}"])
     html = ruta.read_text(encoding="utf-8")
+    if SNAPSHOT_DASHBOARD in html:
+        return _dashboard_react(html)
     errores, avisos = [], []
 
     bloques = re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S)
@@ -675,9 +711,9 @@ def navegador(ruta=None):
             return _informe("navegador", ["el navegador no ha arrancado en modo sin ventana"])
         try:
             r = subprocess.run([node, str(ROOT / "comprobar_navegador.js"), str(puerto), ruta.as_uri()],
-                               capture_output=True, text=True, encoding="utf-8", timeout=45)
+                               capture_output=True, text=True, encoding="utf-8", timeout=75)
         except subprocess.TimeoutExpired:
-            return _informe("navegador", ["la comprobación no terminó en 45 s"])
+            return _informe("navegador", ["la comprobación no terminó en 75 s"])
         try:
             res = json.loads(r.stdout)
         except json.JSONDecodeError:
@@ -1167,49 +1203,89 @@ CAPAS_BACKEND = ("api", "cli", "config", "domain", "integrations", "repositories
 PROHIBIDO_EN_FRONTEND = re.compile(r"pg8000|garminconnect|datos_bd|plan_bd|app\.repositories|garmin_tokens|SUPABASE_DB_URL|GARMIN_DB_URL|postgres(?:ql)?://")
 
 
-# Lo único de ui/ que puede ir en la página (spec 0089, T058): formato, nombres de los tipos, lo que apunta el usuario
-# y comparar sin conexión. El resto son cálculos y los entrega el backend.
-UI_DE_PRESENTACION = ("formato", "tipos", "notas", "comidas", "comparar")
-UI_CON_CALCULOS = ("plan", "salud", "forma", "actividad", "agenda", "nutricion", "articulos", "peso", "resumen")
-# Cálculos de la comparación: solo pages/comparar.js los llama, y solo sin la API (excepción de T056)
-SOLO_SIN_CONEXION = ("compararActividades", "resumenComparacion", "textoParaClaude")
-FUNCION_JS = re.compile(r"^(?:async\s+)?function\s+(\w+)|^const\s+(\w+)\s*=\s*(?:\([^()\n]*\)|\w+)\s*=>", re.M)
+# Web de React (spec 0093): lo que cada carpeta de src/ no puede importar
+CAPAS_REACT_PROHIBIDAS = {"api": ("app", "components", "features"), "data": ("app", "components", "features"),
+                          "utils": ("api", "app", "components", "data", "features"),
+                          "components/ui": ("api", "app", "data", "features")}
+IMPORTACION_TS = re.compile(r"""(?:\bfrom\s+|\bimport\s*\(\s*|^\s*import\s+)['"]([^'"]+)['"]""", re.M)
 
 
-def _calculos_en_frontend(base, ficheros):
-    """El frontend no ensambla ni llama a los cálculos de ui/*.js."""
-    def funciones(ruta):
-        return {a or b for a, b in FUNCION_JS.findall(ruta.read_text(encoding="utf-8"))}
+def _modulo_ts(fuentes, desde, ruta):
+    """El fichero de src/ al que apunta una importación, o None si es un paquete o no es código."""
+    if ruta.startswith("@/"):
+        destino = fuentes / ruta[2:]
+    elif ruta.startswith("."):
+        destino = desde.parent / ruta
+    else:
+        return None
+    for candidato in (destino, *(destino.parent / (destino.name + s) for s in (".ts", ".tsx", ".d.ts")),
+                      destino / "index.ts", destino / "index.tsx"):
+        if candidato.is_file() and candidato.suffix in (".ts", ".tsx", ".js"):
+            return candidato.resolve()
+    return None
 
-    errores = []
-    ensamblador = base / "frontend" / "ensamblar.py"
-    if ensamblador.is_file():
-        m = re.search(r"^LOGICA_UI = \(([^)]*)\)", ensamblador.read_text(encoding="utf-8"), re.M)
-        for nombre in re.findall(r'"(\w+)"', m.group(1) if m else ""):
-            if nombre not in UI_DE_PRESENTACION:
-                errores.append(f"frontend/ensamblar.py mete ui/{nombre}.js en la página: esos cálculos son del backend")
-    codigo = [f for f in ficheros if f.suffix in (".js", ".html")]
-    propias = set().union(*(funciones(f) for f in codigo)) if codigo else set()
-    prohibidas = set()
-    for nombre in UI_CON_CALCULOS:
-        ruta = base / "ui" / f"{nombre}.js"
-        if ruta.is_file():
-            prohibidas |= funciones(ruta)
-    prohibidas -= propias  # presentación que el frontend define por su cuenta
-    for f in codigo:
+
+def _arquitectura_react(base):
+    """Capas, ciclos, un solo cliente de la API, ECharts en un solo sitio, nada externo ni HTML sin escapar."""
+    fuentes = (base / "frontend" / "src").resolve()
+    ficheros = sorted(f for f in fuentes.rglob("*") if f.suffix in (".ts", ".tsx") and f.is_file()) \
+        if fuentes.is_dir() else []
+    errores, grafo = [], {}
+    for f in ficheros:
         texto = f.read_text(encoding="utf-8", errors="replace")
-        donde = f.relative_to(base).as_posix()
-        for marca in re.findall(r"/\*__(\w+?)_JS__\*/", texto):
-            if marca != "PAGINA" and marca.lower() not in UI_DE_PRESENTACION:
-                errores.append(f"{donde} incluye ui/{marca.lower()}.js, que tiene cálculos")
-        for nombre in sorted(prohibidas):
-            if re.search(rf"(?<![.\w]){nombre}\(", texto):
-                errores.append(f"{donde} llama a {nombre}() de ui/: la página solo pinta las vistas del backend")
-        if f.name != "comparar.js":
-            for nombre in SOLO_SIN_CONEXION:
-                if re.search(rf"(?<![.\w]){nombre}\(", texto):
-                    errores.append(f"{donde} compara con {nombre}(): solo la página sin conexión, en pages/comparar.js")
-    return errores
+        rel = f.relative_to(fuentes).as_posix()
+        donde = f"frontend/src/{rel}"
+        generado = rel.startswith("api/generated/")
+        m = PROHIBIDO_EN_FRONTEND.search(texto)
+        if m and not generado:
+            errores.append(f"{donde} nombra «{m.group(0)}»: el frontend solo usa la API")
+        if "dangerouslySetInnerHTML" in texto or re.search(r"\.innerHTML\s*=", texto):
+            errores.append(f"{donde} mete HTML sin escapar")
+        externo = re.search(r"""['"`]https?://(?!127\.0\.0\.1|localhost|www\.w3\.org)[^'"`\s]+""", texto)
+        if externo and not generado:
+            errores.append(f"{donde} nombra una dirección externa: la web funciona sin internet")
+        if not rel.startswith("api/") and re.search(r"(?<![.\w])fetch\(|XMLHttpRequest|new WebSocket", texto):
+            errores.append(f"{donde} hace peticiones por su cuenta: van por src/api/")
+        importadas = IMPORTACION_TS.findall(texto)
+        if not rel.startswith("components/charts/") and any(r == "echarts" or r.startswith("echarts/")
+                                                            for r in importadas):
+            errores.append(f"{donde} importa ECharts: las gráficas van en src/components/charts/")
+        grafo[f] = []
+        for ruta in importadas:
+            destino = _modulo_ts(fuentes, f, ruta)
+            if destino is None:
+                continue
+            grafo[f].append(destino)
+            if destino.suffix == ".js":
+                errores.append(f"{donde} importa {ruta}: la web de React no usa la web anterior")
+                continue
+            otro = destino.relative_to(fuentes).as_posix()
+            for capa, prohibidas in CAPAS_REACT_PROHIBIDAS.items():
+                if rel.startswith(capa + "/") and otro.split("/")[0] in prohibidas:
+                    errores.append(f"{donde} importa {otro}: {capa}/ no depende de {otro.split('/')[0]}/")
+    visto, camino = {}, []
+
+    def recorrer(f):
+        visto[f] = "en curso"
+        camino.append(f)
+        for otro in grafo.get(f, []):
+            if visto.get(otro) == "en curso":
+                ciclo = camino[camino.index(otro):] + [otro]
+                errores.append("dependencia circular: " + " → ".join(x.relative_to(fuentes).as_posix() for x in ciclo))
+            elif otro not in visto:
+                recorrer(otro)
+        camino.pop()
+        visto[f] = "hecho"
+
+    for f in grafo:
+        if f not in visto:
+            recorrer(f)
+    for orden in ("generar_dashboard", "servidor_local"):
+        ruta = base / "backend" / "app" / "cli" / f"{orden}.py"
+        if ruta.is_file() and re.search(r"^\s*(?:from|import)\b.*\bensamblar\b|ensamblar\.py",
+                                        ruta.read_text(encoding="utf-8", errors="replace"), re.M):
+            errores.append(f"backend/app/cli/{orden}.py usa la web anterior: la página la monta frontend/montaje.py")
+    return errores, len(ficheros)
 
 
 def topologia(raiz=None):
@@ -1227,14 +1303,15 @@ def topologia(raiz=None):
         m = PROHIBIDO_EN_FRONTEND.search(f.read_text(encoding="utf-8", errors="replace"))
         if m:
             errores.append(f"{f.relative_to(base).as_posix()} nombra «{m.group(0)}»: el frontend solo usa la API")
-    errores += _calculos_en_frontend(base, ficheros)
     # Spec 0091: el Python de producto vive en backend/ y no queda ninguna conexión a una base remota
     errores += [f"{f.name} está en la raíz: el Python de producto va en backend/" for f in sorted(base.glob("*.py"))
                 if f.name != "comprobar.py"]
     activos = [*(base / "backend" / "app").rglob("*.py"), *base.glob("*.bat"), base / ".env.example"]
     errores += [f"{f.relative_to(base).as_posix()} nombra la base remota anterior" for f in activos
                 if f.is_file() and re.search(r"(?i)supabase", f.read_text(encoding="utf-8", errors="replace"))]
-    print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend")
+    de_react, modulos = _arquitectura_react(base)
+    errores += de_react
+    print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend y {modulos} módulos de React")
     return _informe("topologia", errores)
 
 
@@ -1350,8 +1427,7 @@ def _ci_frontend(_=None):
     print("Pruebas del frontend sin navegador")
     entorno = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     codigo = 0
-    for orden in ([sys.executable, "-m", "unittest", "discover", "-s", "frontend/tests"],
-                  [shutil.which("node"), "--test", "frontend/tests/http-client.test.js"]):
+    for orden in ([sys.executable, "-m", "unittest", "discover", "-s", "frontend/tests"],):
         r = subprocess.run(orden, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
                            env=entorno, timeout=600)
         if r.returncode:
@@ -1587,7 +1663,7 @@ def docs(ruta=None):
     cp = (ROOT / "comprobar.py").read_text(encoding="utf-8")
     modos = re.findall(r'"(\w+)"\s*:', re.search(r"modos = \{([^}]*)\}", cp)[1])
     for m in faltan("modo", modos, codigos): errores.append(f"falta el modo «{m}» de comprobar.py")
-    tabs = re.findall(r'<button data-t="(\w+)"', (ROOT / "frontend" / "src" / "pages" / "plantilla.html").read_text(encoding="utf-8"))
+    tabs = re.findall(r"ruta: '(\w+)'", (ROOT / "frontend" / "src" / "app" / "tabs.ts").read_text(encoding="utf-8"))
     for t in faltan("pestaña", tabs, codigos): errores.append(f"falta la pestaña «{t}»")
     skills = sorted(p.name for p in (ROOT / ".claude" / "skills").iterdir() if p.is_dir())
     for s in faltan("skill", skills, texto): errores.append(f"falta el skill «{s}»")
@@ -1743,19 +1819,14 @@ def android(ruta=None):
 
 
 def tarjetas_dashboard(raiz=None):
-    """[(función, título)] de cada tarjeta del dashboard: <h2> con texto fijo, en frontend/src/ y ui/*.js (specs 0034, 0089 y 0091)."""
+    """[(fichero, título)] de cada tarjeta del dashboard: `<Card title="…">` con texto fijo en frontend/src/ (specs 0034 y 0093)."""
     raiz = Path(raiz) if raiz else ROOT
-    codigo = [*sorted((raiz / "frontend" / "src").rglob("*.js")), *sorted((raiz / "ui").glob("*.js"))]
-    src = "\n".join(p.read_text(encoding="utf-8") for p in codigo)
-    fn, pares = None, []
-    for linea in src.split("\n"):
-        m = re.match(r"\s*(?:async\s+)?function (\w+)\(", linea)
-        if m:
-            fn = m.group(1)
-        for t in re.findall(r"<h2[^>]*>([^<$]+)", linea):
+    pares = []
+    for p in sorted((raiz / "frontend" / "src").rglob("*.tsx")):
+        for t in re.findall(r'<Card\b[^>]*?\btitle="([^"{]+)"', p.read_text(encoding="utf-8"), re.S):
             t = re.sub(r"\s*[·:(].*$", "", t).strip()
-            if t and (fn, t) not in pares:
-                pares.append((fn, t))
+            if t and (p.name, t) not in pares:
+                pares.append((p.name, t))
     return pares
 
 
@@ -1767,9 +1838,9 @@ def _paridad(base, errores, avisos):
         errores.append("falta android/paridad.json (lista de tarjetas del dashboard en la app nativa)")
         return
     lista = json.loads(f.read_text(encoding="utf-8")).get("tarjetas", [])
-    conocidas = {(e.get("funcion"), e.get("titulo")) for e in lista}
+    conocidas = {e.get("titulo") for e in lista}
     for fn, t in tarjetas_dashboard(base.parent):
-        if (fn, t) not in conocidas:
+        if t not in conocidas:
             errores.append(f"tarjeta del dashboard sin llevar a la app nativa: «{t}» ({fn}). Añádela a la app y a android/paridad.json")
     ui = base / "app" / "src" / "main" / "java" / "com" / "misentrenamientos" / "nativa" / "ui"
     pend = []

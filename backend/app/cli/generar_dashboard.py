@@ -2,10 +2,12 @@
 
 Uso: python backend\\app\\cli\\generar_dashboard.py
 
-No sincroniza con Garmin. El cálculo es del backend (app/services); la página la monta frontend/ensamblar.py, que
-se ejecuta aparte y recibe los datos por su entrada. Al final pasa las comprobaciones del HTML.
+No sincroniza con Garmin. El cálculo es del backend (app/services); la página la monta frontend/montaje.py, que se
+ejecuta aparte y recibe por su entrada lo mismo que responde la API (/dashboard y /vistas). Al final pasa las
+comprobaciones del HTML.
 """
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime
@@ -24,7 +26,7 @@ if str(RAIZ) not in sys.path:  # comprobar.py, la herramienta de comprobaciones 
 
 RELOJ = RAIZ / "connectiq" / "resources" / "jsonData"
 ASSETS_APP = RAIZ / "android" / "app" / "src" / "main" / "assets" / "datos.json"
-ENSAMBLAR = RAIZ / "frontend" / "ensamblar.py"
+MONTAJE = RAIZ / "frontend" / "montaje.py"
 
 
 def leer_datos():
@@ -38,13 +40,22 @@ def vistas_pagina(datos):
     return vistas_service.para_pagina(vistas_service.componer(datos["D"], datos["X"], datos["PL"], momento)["views"])
 
 
+def snapshot(datos):
+    """Lo que la página lleva dentro: las respuestas de /dashboard y /vistas con estos datos."""
+    momento = (datos.get("momento") or datetime.now()).astimezone()
+    d = dashboard_service.componer_respuesta(datos["D"], datos["X"], datos["PL"], momento)
+    return {"dashboard": d.model_dump(mode="json"), "vistas": vistas_service.componer(d.data, d.details, d.plan, momento)}
+
+
 def pagina(datos):
     """El HTML completo del dashboard con estos datos."""
-    entrada = {**{k: datos[k] for k in ("D", "X", "PL", "leido")}, "V": vistas_pagina(datos)}
-    r = subprocess.run([sys.executable, str(ENSAMBLAR), "pagina"], input=json.dumps(entrada, ensure_ascii=False),
-                       capture_output=True, text=True, encoding="utf-8", timeout=120)
-    if r.returncode:  # la salida de error puede citar datos: no se enseña
-        raise ErrorDashboard("No se ha podido montar la página (frontend/ensamblar.py).")
+    r = subprocess.run([sys.executable, str(MONTAJE), "pagina"], input=json.dumps(snapshot(datos), ensure_ascii=False),
+                       capture_output=True, text=True, encoding="utf-8", timeout=900,
+                       env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    if r.returncode:  # solo se enseñan las líneas del montaje: el resto puede citar datos
+        motivo = [x for x in r.stderr.splitlines() if x.startswith("montaje: ")]
+        raise ErrorDashboard("No se ha podido montar la página (frontend/montaje.py)."
+                             + (f" {motivo[-1]}" if motivo else ""))
     return r.stdout
 
 

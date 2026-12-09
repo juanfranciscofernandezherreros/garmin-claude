@@ -390,6 +390,34 @@
    "funcion": "openCmp",
    "titulo": "Resumen",
    "estado": "pendiente"
+  },
+  {
+   "seccion": "rs",
+   "funcion": "ResumenPage",
+   "titulo": "Lo que va bien",
+   "estado": "hecha",
+   "kotlin": "ResumenPantalla.kt"
+  },
+  {
+   "seccion": "rs",
+   "funcion": "ResumenPage",
+   "titulo": "A vigilar",
+   "estado": "hecha",
+   "kotlin": "ResumenPantalla.kt"
+  },
+  {
+   "seccion": "ag",
+   "funcion": "AgendaPage",
+   "titulo": "Próximos días",
+   "estado": "hecha",
+   "kotlin": "AgendaPantalla.kt"
+  },
+  {
+   "seccion": "ag",
+   "funcion": "FichaSesion",
+   "titulo": "Hecho",
+   "estado": "hecha",
+   "kotlin": "FichaDia.kt"
   }
  ]
 }

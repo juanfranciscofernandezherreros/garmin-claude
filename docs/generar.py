@@ -184,7 +184,7 @@ def auditoria(lista, reg):
                    *sorted((ROOT / "frontend" / "src").rglob("*.*")), *sorted((ROOT / "backend" / "app").rglob("*.py"))])
     co, cp, nav = leer("backend/app/domain/calculations/resumen.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
     plan, arq, chg = leer("backend/app/domain/plan_formato.py"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
-    mob, pymd, sdd = leer("frontend/src/components/mobile.js"), leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")
+    pymd, sdd = leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")
     citadas = {n for t in _git("log", "--format=%s").splitlines() for n in specs_citadas(t)}
     prueba = {  # una prueba concreta en el código de lo que entregó cada spec; para las nuevas basta su registro de criterios
      "0001": ("al menos 7 reglas en .claude/rules", lambda: len(list((ROOT / ".claude/rules").glob("*.md"))) >= 7),
@@ -203,7 +203,7 @@ def auditoria(lista, reg):
      "0014": ("semanas y carreras con nombre", lambda: '"lunes"' in plan and "w.lunes" in bd and 'w["lunes"]' in co),
      "0015": ("lt/vo2/pred/peso con nombre", lambda: '"velocidad"' in bd and "a.valor" in bd and 'p["media"]' in co),
      "0016": ("comprobar.py navegador + comprobar_navegador.js", lambda: "def navegador(" in cp and bool(nav)),
-     "0017": ("eje de sueño con paso", lambda: "paso:[1,2,3]" in bd and "o.paso" in mob),
+     "0017": ("eje de sueño con marcas redondas (en la web de React, las de ECharts)", lambda: "Horas de sueño" in leer("frontend/src/features/forma/Diario.tsx")),
      "0018": ("tarjetas de Plan desde TX", lambda: "TX.ritmos.map(" in bd and '"claves"' in plan),
      "0019": ("plantillas TPL/FR y frases", lambda: "TPL=(" in bd and '"frases"' in plan and "HUECOS" in cp),
      "0020": ("reglas, entrenamientos y tema oscuro", lambda: "def reglas(" in cp and "def entrenamientos(" in cp and "escritorio oscuro" in nav),
@@ -254,6 +254,8 @@ def construir(ref=None):
     for f in proyecto:
         if f.startswith(".claude/rules/"):
             que[f] = {"grupo": "Claude", "que": f"Regla `{Path(f).stem}` (ver la sección 11).", "cuando": "Automática"}
+        if f.startswith("frontend/tests/visual/referencias/"):
+            que[f] = {"grupo": "Pruebas", "que": f"Captura de referencia `{Path(f).stem}` con datos inventados (spec 0093).", "cuando": "Al comparar la interfaz"}
         if f.startswith(".claude/skills/"):
             que[f] = {"grupo": "Claude", "que": f"Skill `{Path(f).parent.name}` (ver la sección 11).", "cuando": "Cuando encaja la petición"}
         # Spec Kit (spec 0076): lo que trae de serie se describe solo; lo que cambia el proyecto va en ficheros.json
@@ -330,12 +332,12 @@ def construir(ref=None):
         raise FaltaDato("falta la descripción de la regla " + ", ".join(falta) + " en docs/fuente/reglas.json")
     tab_reglas = tabla(["Regla", "Se aplica a", "Qué cubre"], [[f"`{p.name}`", paths_regla(p), desc_rg[p.stem]] for p in reglas])
     tab_skills = tabla(["Skill", "Para qué"], [[f"`{s}`", desc_sk[s] + "."] for s in skills])
-    tabs = re.findall(r'<button data-t="(\w+)"[^>]*>([^<]+)</button>', _leer("frontend/src/pages/plantilla.html"))
+    tabs = re.findall(r"ruta: '(\w+)', nombre: '([^']+)'", _leer("frontend/src/app/tabs.ts"))
     render = json.loads((FUENTE / "pestanas.json").read_text(encoding="utf-8"))
     falta = [t for t, _ in tabs if t not in render]
     if falta:
         raise FaltaDato("falta la descripción de la pestaña " + ", ".join(falta) + " en docs/fuente/pestanas.json")
-    tab_tabs = tabla(["`data-t`", "Pestaña", "Función", "Qué muestra"], [[f"`{t}`", n, f"`{render[t][0]}()`", render[t][1]] for t, n in tabs])
+    tab_tabs = tabla(["Ruta", "Pestaña", "Componente", "Qué muestra"], [[f"`{t}`", n, f"`{render[t][0]}`", render[t][1]] for t, n in tabs])
 
     # Backlog de todas las specs
     estados = {}

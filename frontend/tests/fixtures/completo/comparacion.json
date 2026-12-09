@@ -1,0 +1,201 @@
+{
+ "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
+ "estado": 200,
+ "cuerpo": {
+  "comparable": true,
+  "motivo": null,
+  "ref": {
+   "activityId": 1003,
+   "activityName": "Carrera sintética 3",
+   "startTimeLocal": "2026-12-06 19:09:09",
+   "distance": 6300,
+   "duration": 2250,
+   "calories": 430,
+   "averageHR": 152,
+   "maxHR": 174,
+   "elevationGain": 12,
+   "averageSpeed": 2.8,
+   "aerobicTrainingEffect": 3.0,
+   "vO2MaxValue": 50,
+   "activityTrainingLoad": 120,
+   "locationName": "Sintético",
+   "avgStrideLength": 110.5,
+   "avgGroundContactTime": 245.0,
+   "avgVerticalOscillation": 8.2,
+   "avgVerticalRatio": 7.4,
+   "type": "running",
+   "fs": [
+    308,
+    492,
+    1370
+   ]
+  },
+  "nueva": {
+   "activityId": 1004,
+   "activityName": "Carrera sintética 4",
+   "startTimeLocal": "2026-12-07 10:10:35",
+   "distance": 9020,
+   "duration": 3300,
+   "calories": 470,
+   "averageHR": 148,
+   "maxHR": 165,
+   "elevationGain": 12,
+   "averageSpeed": 2.73,
+   "aerobicTrainingEffect": 3.6,
+   "vO2MaxValue": 50,
+   "activityTrainingLoad": 120,
+   "locationName": "Sintético",
+   "avgStrideLength": 110.5,
+   "avgGroundContactTime": 245.0,
+   "avgVerticalOscillation": 8.2,
+   "avgVerticalRatio": 7.4,
+   "type": "running",
+   "fs": [
+    312,
+    498,
+    1380
+   ]
+  },
+  "deporte": "Carrera",
+  "dias": 1,
+  "parecidas": false,
+  "avisos": [
+   "Las distancias son muy distintas (6,30 km frente a 9,02 km): el ritmo y el pulso no se pueden comparar sin cautela."
+  ],
+  "filas": [
+   {
+    "clave": "dist",
+    "etiqueta": "Distancia",
+    "ref": 6.3,
+    "nueva": 9.02,
+    "dif": 2.72,
+    "pct": 43.17460317460317,
+    "sentido": null,
+    "sinDatos": false,
+    "color": "neutral",
+    "barra": 43.17460317460317,
+    "texto": {
+     "ref": "6,30 km",
+     "nueva": "9,02 km",
+     "dif": "+2,72 km",
+     "pct": "+43,17 %"
+    }
+   },
+   {
+    "clave": "tiempo",
+    "etiqueta": "Tiempo",
+    "ref": 2250,
+    "nueva": 3300,
+    "dif": 1050.0,
+    "pct": 46.666666666666664,
+    "sentido": null,
+    "sinDatos": false,
+    "color": "neutral",
+    "barra": 46.666666666666664,
+    "texto": {
+     "ref": "37:30",
+     "nueva": "55:00",
+     "dif": "+17:30",
+     "pct": "+46,67 %"
+    }
+   },
+   {
+    "clave": "ritmo",
+    "etiqueta": "Ritmo medio",
+    "ref": 357,
+    "nueva": 366,
+    "dif": 9.0,
+    "pct": 2.5210084033613445,
+    "sentido": "peor",
+    "sinDatos": false,
+    "color": "neutral",
+    "barra": 2.5210084033613445,
+    "texto": {
+     "ref": "5:57 /km",
+     "nueva": "6:06 /km",
+     "dif": "+9 s/km",
+     "pct": "+2,52 %"
+    }
+   },
+   {
+    "clave": "fc",
+    "etiqueta": "FC media",
+    "ref": 152,
+    "nueva": 148,
+    "dif": -4.0,
+    "pct": -2.631578947368421,
+    "sentido": "mejor",
+    "sinDatos": false,
+    "color": "neutral",
+    "barra": -2.631578947368421,
+    "texto": {
+     "ref": "152 ppm",
+     "nueva": "148 ppm",
+     "dif": "−4 ppm",
+     "pct": "−2,63 %"
+    }
+   },
+   {
+    "clave": "fcmax",
+    "etiqueta": "FC máxima",
+    "ref": 174,
+    "nueva": 165,
+    "dif": -9.0,
+    "pct": -5.172413793103448,
+    "sentido": null,
+    "sinDatos": false,
+    "color": "neutral",
+    "barra": -5.172413793103448,
+    "texto": {
+     "ref": "174 ppm",
+     "nueva": "165 ppm",
+     "dif": "−9 ppm",
+     "pct": "−5,17 %"
+    }
+   },
+   {
+    "clave": "desnivel",
+    "etiqueta": "Desnivel positivo",
+    "ref": 12,
+    "nueva": 12,
+    "dif": 0.0,
+    "pct": 0.0,
+    "sentido": null,
+    "sinDatos": false,
+    "color": "neutral",
+    "barra": 0.0,
+    "texto": {
+     "ref": "12 m",
+     "nueva": "12 m",
+     "dif": "0 m",
+     "pct": "0,00 %"
+    }
+   },
+   {
+    "clave": "kcal",
+    "etiqueta": "Calorías",
+    "ref": 430,
+    "nueva": 470,
+    "dif": 40.0,
+    "pct": 9.30232558139535,
+    "sentido": null,
+    "sinDatos": false,
+    "color": "neutral",
+    "barra": 9.30232558139535,
+    "texto": {
+     "ref": "430 kcal",
+     "nueva": "470 kcal",
+     "dif": "+40 kcal",
+     "pct": "+9,30 %"
+    }
+   }
+  ],
+  "resumen": [
+   "Comparas dos actividades de carrera separadas por 1 día; la referencia es la más antigua.",
+   "Las distancias son muy distintas (6,30 km frente a 9,02 km): el ritmo y el pulso no se pueden comparar sin cautela.",
+   "El ritmo medio pasa de 5:57 /km a 6:06 /km (+2,52 %), pero con condiciones distintas no se puede decir si es mejor o peor.",
+   "Además, el tiempo pasa de 37:30 a 55:00 (+46,67 %), y la distancia pasa de 6,30 km a 9,02 km (+43,17 %)."
+  ],
+  "texto": "Compara estas dos actividades de carrera de mi reloj Garmin y explícame en lenguaje sencillo qué ha mejorado, qué ha empeorado y qué no se puede concluir.\nUsa solo estos datos: no inventes métricas, no hagas predicciones ni des consejos médicos.\n\nPrimera actividad (referencia) → segunda, 1 día después:\n- Distancia: 6,30 km → 9,02 km (+2,72 km, +43,17 %)\n- Tiempo: 37:30 → 55:00 (+17:30, +46,67 %)\n- Ritmo medio: 5:57 /km → 6:06 /km (+9 s/km, +2,52 %)\n- FC media: 152 ppm → 148 ppm (−4 ppm, −2,63 %)\n- FC máxima: 174 ppm → 165 ppm (−9 ppm, −5,17 %)\n- Desnivel positivo: 12 m → 12 m (0 m, 0,00 %)\n- Calorías: 430 kcal → 470 kcal (+40 kcal, +9,30 %)\n\nAvisos:\n- Las distancias son muy distintas (6,30 km frente a 9,02 km): el ritmo y el pulso no se pueden comparar sin cautela."
+ }
+}

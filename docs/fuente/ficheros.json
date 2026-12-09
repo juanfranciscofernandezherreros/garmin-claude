@@ -241,7 +241,7 @@
  },
  ".github/workflows/ci.yml": {
   "grupo": "Comprobación",
-  "que": "Workflow de GitHub Actions (spec 0085): en cada PR contra `main` y a mano ejecuta `comprobar.py ci` en Ubuntu con Python 3.14 y Node 22, solo con permiso de lectura y cancelando las ejecuciones antiguas de la misma PR. Su check estable es «CI / calidad obligatoria».",
+  "que": "Workflow de GitHub Actions (spec 0085): en cada PR contra `main` y a mano ejecuta `comprobar.py ci` en Ubuntu con Python 3.14 y Node 24, solo con permiso de lectura y cancelando las ejecuciones antiguas de la misma PR. Desde la spec 0093 instala la web y pasa tipos, lint, formato, pruebas, compilaciones, navegador, accesibilidad y auditoría de dependencias. Su check estable es «CI / calidad obligatoria».",
   "cuando": "Lo lanza GitHub en cada PR contra main o con «Run workflow»"
  },
  "ci/requirements.txt": {
@@ -444,20 +444,10 @@
   "que": "Pestaña Artículos (spec 0065): prepara `textos.articulos` y saca del calendario las fechas de los bloques «fechas». Sin DOM.",
   "cuando": "En cada generación"
  },
- "ui/comidas.js": {
-  "grupo": "Dashboard",
-  "que": "Agenda de comidas (spec 0064): orden por momento, últimos días con apuntes y llamadas a `api/comidas`. Sin DOM.",
-  "cuando": "En cada generación"
- },
  "Abrir dashboard.bat": {
   "grupo": "Lanzador",
   "que": "Doble clic: abre el dashboard con las notas funcionando.",
   "cuando": "Para usar las notas"
- },
- "ui/notas.js": {
-  "grupo": "Dashboard",
-  "que": "Orden de la agenda de notas, sin DOM.",
-  "cuando": "En cada generación"
  },
  "android/app/src/main/java/com/misentrenamientos/nativa/ui/NotasPantalla.kt": {
   "grupo": "App nativa",
@@ -1489,149 +1479,9 @@
   "que": "OpenAPI de `/api/v1/` generado por la API; `comprobar.py contrato` lo compara.",
   "cuando": "Al usar el dashboard"
  },
- "frontend/ensamblar.py": {
-  "grupo": "Frontend",
-  "que": "Monta la página del dashboard a partir de frontend/src/ y ui/*.js (spec 0089, T019). Solo une ficheros: no calcula ni lee datos.",
-  "cuando": "Al usar el dashboard"
- },
  "frontend/src/.gitkeep": {
   "grupo": "Frontend",
   "que": "Marcador de la carpeta de la página.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/app.js": {
-  "grupo": "Frontend",
-  "que": "Arranque del frontend conectado (spec 0089, T020). Pide el dashboard a la API, lo deja donde la página lo lee y carga la página. No calcula nada: solo da formato a la hora de lectura.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/components/base.js": {
-  "grupo": "Frontend",
-  "que": "Arranque de la página: datos incrustados, estado `st` y utilidades.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/components/detalle.js": {
-  "grupo": "Frontend",
-  "que": "Cajón con el detalle de una actividad.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/components/graficos.js": {
-  "grupo": "Frontend",
-  "que": "Gráficas de barras y de líneas en SVG.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/components/mobile.js": {
-  "grupo": "Frontend",
-  "que": "Comportamiento móvil: tablas desplazables, gráficas al ancho real y botón atrás.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/components/navegacion.js": {
-  "grupo": "Frontend",
-  "que": "Pestañas, filtros, tema, aviso de coherencia y botón de sincronizar.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/components/vistas.js": {
-  "grupo": "Frontend",
-  "que": "Vistas calculadas por el backend (spec 0089, T058): la página las busca y las pinta, no calcula nada. Solo decide, con la fecha del dispositivo, cuál enseña.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/http/api.js": {
-  "grupo": "Frontend",
-  "que": "Operaciones de la API v1 que usa el frontend (spec 0089, T018; contracts/api-v1.md). Se carga después de client.js. No calcula nada: pide, guarda y devuelve lo que diga el backend. Sin DOM.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/http/client.js": {
-  "grupo": "Frontend",
-  "que": "Cliente HTTP del frontend (spec 0089, T018). Solo habla con la API /api/v1/ del backend local: ni base de datos, ni Garmin, ni credenciales. Script clásico (se puede incrustar en un HTML) y también módulo de Node para las pruebas.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/actividad.js": {
-  "grupo": "Frontend",
-  "que": "Pestaña Actividad.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/agenda.js": {
-  "grupo": "Frontend",
-  "que": "Pestaña Agenda.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/apuntes.js": {
-  "grupo": "Frontend",
-  "que": "Pestaña Notas.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/articulos.js": {
-  "grupo": "Frontend",
-  "que": "Pestaña Artículos.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/comidas.js": {
-  "grupo": "Frontend",
-  "que": "Agenda de comidas en el frontend conectado (spec 0089, T020): la página pide igual que siempre y aquí se contesta con la API v1.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/comparar.js": {
-  "grupo": "Frontend",
-  "que": "Comparar dos entrenamientos: por la API o, sin conexión, con `ui/comparar.js`.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/dashboard.js": {
-  "grupo": "Frontend",
-  "que": "Dashboard conectado (spec 0089, T020): vuelve a pedir los datos al cambiar de pestaña, y enseña solo lo que la API dice que puede hacer.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/forma.js": {
-  "grupo": "Frontend",
-  "que": "Pestaña Forma.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/hoy.js": {
-  "grupo": "Frontend",
-  "que": "Recuperación de la pestaña Hoy y sus gráficas.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/notas.js": {
-  "grupo": "Frontend",
-  "que": "Pestaña Notas en el frontend conectado (spec 0089, T020): la página pide igual que siempre y aquí se contesta con la API v1.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/nutricion-calendario.js": {
-  "grupo": "Frontend",
-  "que": "Calendario de comidas de Nutrición.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/nutricion.js": {
-  "grupo": "Frontend",
-  "que": "Pestaña Nutrición y agenda de comidas.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/peso.js": {
-  "grupo": "Frontend",
-  "que": "Pestaña Peso.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/plan.js": {
-  "grupo": "Frontend",
-  "que": "Pestaña Plan, ficha del día y calendario.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/plantilla.html": {
-  "grupo": "Frontend",
-  "que": "Marcado de la página, con las marcas que rellena el montaje.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/pages/resumen.js": {
-  "grupo": "Frontend",
-  "que": "Portada de Hoy, umbral, pasos y pestaña Resumen.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/styles/dashboard.css": {
-  "grupo": "Frontend",
-  "que": "Estilos de la página.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/styles/mobile.css": {
-  "grupo": "Frontend",
-  "que": "Diseño móvil del dashboard (web y APK).",
   "cuando": "Al usar el dashboard"
  },
  "frontend/tests/README.md": {
@@ -1639,35 +1489,140 @@
   "que": "Qué comprueba cada prueba del frontend.",
   "cuando": "Al probar"
  },
- "frontend/tests/dashboard-regression.js": {
+ "frontend/tests/fixtures/README.md": {
   "grupo": "Pruebas",
-  "que": "Regresión del dashboard conectado (spec 0089, T023). Con datos inventados: ni base, ni Garmin, ni .env.",
+  "que": "Qué son los fixtures del frontend React y cómo se regeneran (spec 0093).",
+  "cuando": "Al consultar"
+ },
+ "frontend/tests/fixtures/completo/bascula.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: la báscula.",
   "cuando": "Al probar"
  },
- "frontend/tests/http-client.test.js": {
+ "frontend/tests/fixtures/completo/comidas.json": {
   "grupo": "Pruebas",
-  "que": "Pruebas del cliente HTTP (spec 0089, T018). Con un fetch de mentira: sin red, sin base y sin datos reales. Se ejecutan con: node --test frontend/tests/http-client.test.js",
+  "que": "Fixture inventado de la API con datos completos: las comidas.",
   "cuando": "Al probar"
  },
- "frontend/tests/offline-regression.js": {
+ "frontend/tests/fixtures/completo/comparacion-no-comparable.json": {
   "grupo": "Pruebas",
-  "que": "Las salidas sin conexión (spec 0089, T039). Con datos inventados: ni base, ni Garmin, ni .env.",
+  "que": "Fixture inventado de la API con datos completos: dos actividades que no se pueden comparar.",
   "cuando": "Al probar"
  },
- "frontend/tests/pagina_offline.py": {
+ "frontend/tests/fixtures/completo/comparacion.json": {
   "grupo": "Pruebas",
-  "que": "Las salidas sin conexión con DATOS INVENTADOS, para offline-regression.js (spec 0089, T039).",
+  "que": "Fixture inventado de la API con datos completos: una comparación de actividades.",
   "cuando": "Al probar"
  },
- "frontend/tests/servidor_prueba.py": {
+ "frontend/tests/fixtures/completo/dashboard.json": {
   "grupo": "Pruebas",
-  "que": "Servidores de la regresión del dashboard (spec 0089, T023). DATOS INVENTADOS: sin base, sin Garmin y sin .env.",
+  "que": "Fixture inventado de la API con datos completos: el dashboard.",
   "cuando": "Al probar"
  },
- "frontend/tests/test_ensamblar.py": {
+ "frontend/tests/fixtures/completo/health.json": {
   "grupo": "Pruebas",
-  "que": "Montaje de la página (spec 0089, T019 y T020). Sin red, sin base y sin datos.",
+  "que": "Fixture inventado de la API con datos completos: el estado de la API.",
   "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/notas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: las notas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/peso.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: los pesajes.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/plan.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: el plan.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/sync.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: la sincronización simulada.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/vistas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: las vistas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/errores.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado: cada error de la API que la página tiene que distinguir.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/generar.py": {
+  "grupo": "Pruebas",
+  "que": "Genera los fixtures llamando a la API v1 con repositorios en memoria y datos inventados, con fecha fija (spec 0093).",
+  "cuando": "Al cambiar la API o los datos inventados"
+ },
+ "frontend/tests/fixtures/minimo/bascula.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: la báscula.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/comidas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: las comidas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/dashboard.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: el dashboard.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/notas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: las notas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/peso.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: los pesajes.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/vistas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos mínimos: las vistas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/test_fixtures.py": {
+  "grupo": "Pruebas",
+  "que": "Los fixtures son los que da el generador y no llevan credenciales, identidad ni posición (spec 0093).",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/lib/navegador.cjs": {
+  "grupo": "Pruebas",
+  "que": "Arranca el servidor de fixtures y Edge o Chrome sin ventana y lo maneja por CDP, sin dependencias (spec 0093).",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/lib/servidor_fixtures.py": {
+  "grupo": "Pruebas",
+  "que": "Sirve la web conectada y contesta como la API con los fixtures, solo en 127.0.0.1 (spec 0093).",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/performance/benchmark.cjs": {
+  "grupo": "Pruebas",
+  "que": "Mide cinco veces arranque, carga, cambio de pestaña, gráfica, filtrado, memoria y compilación (spec 0093, SC-007).",
+  "cuando": "Tras cada fase de la migración"
+ },
+ "frontend/tests/performance/referencia.json": {
+  "grupo": "Pruebas",
+  "que": "Medición de referencia de la web anterior a la migración (spec 0093).",
+  "cuando": "Al comparar rendimiento"
+ },
+ "frontend/tests/visual/README.md": {
+  "grupo": "Pruebas",
+  "que": "Catálogo y procedimiento de las capturas de referencia (spec 0093).",
+  "cuando": "Al consultar"
+ },
+ "frontend/tests/visual/capturar.cjs": {
+  "grupo": "Pruebas",
+  "que": "Captura la referencia visual de la web con los fixtures (spec 0093).",
+  "cuando": "Al renovar la referencia"
  },
  "frontend/tests/test_lanzador.py": {
   "grupo": "Pruebas",
@@ -1746,7 +1701,7 @@
  },
  "backend/app/cli/servidor_local.py": {
   "grupo": "Dashboard",
-  "que": "Abre el dashboard: arranca la API (127.0.0.1:5182) y el frontend (127.0.0.1:5180) sobre `frontend/dist/`.",
+  "que": "Abre el dashboard: monta la web con `frontend/montaje.py` y arranca la API (127.0.0.1:5182) y el frontend (127.0.0.1:5180) sobre `frontend/dist/`.",
   "cuando": "Lo lanza `Abrir dashboard.bat`"
  },
  "backend/app/repositories/huella.py": {
@@ -1828,5 +1783,675 @@
   "grupo": "Frontend",
   "que": "Servidor local de ficheros sin caché, solo en 127.0.0.1; sirve `frontend/dist/`.",
   "cuando": "Lo lanza `servidor_local.py`"
+ },
+ "backend/app/schemas/formas.py": {
+  "grupo": "Backend",
+  "que": "Formas con nombre de lo que devuelven el dashboard, las vistas y el plan, para que el contrato OpenAPI y los tipos de la web sean precisos (spec 0093).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/tests/contract/test_formas.py": {
+  "grupo": "Pruebas",
+  "que": "Las formas declaradas coinciden con lo que de verdad se devuelve (spec 0093).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/integration/test_snapshot_pagina.py": {
+  "grupo": "Pruebas",
+  "que": "La página lleva dentro lo mismo que responde la API, y un fallo del montaje no enseña datos.",
+  "cuando": "Al probar"
+ },
+ "frontend/montaje.py": {
+  "grupo": "Frontend",
+  "que": "Compila la web de React solo cuando cambia y deja la salida conectada (`frontend/dist/`) o la página con el snapshot dentro (spec 0093).",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/index.html": {
+  "grupo": "Frontend",
+  "que": "Documento base de la web de React; Vite le añade el código y los estilos.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/.nvmrc": {
+  "grupo": "Frontend",
+  "que": "Versión de Node con la que se compila y prueba la web.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/package.json": {
+  "grupo": "Frontend",
+  "que": "Dependencias y guiones de la web: compilar, tipos, lint, formato y pruebas.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/package-lock.json": {
+  "grupo": "Frontend",
+  "que": "Versiones exactas de las dependencias de la web; `npm ci` las instala tal cual.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/vite.config.ts": {
+  "grupo": "Frontend",
+  "que": "Compilación con Vite: salida conectada y, en modo `offline`, un único script clásico.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/tsconfig.json": {
+  "grupo": "Frontend",
+  "que": "Referencias de los proyectos de TypeScript.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/tsconfig.app.json": {
+  "grupo": "Frontend",
+  "que": "TypeScript estricto del código de la web.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/tsconfig.node.json": {
+  "grupo": "Frontend",
+  "que": "TypeScript de la configuración y las pruebas que corren en Node.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/eslint.config.js": {
+  "grupo": "Frontend",
+  "que": "Reglas de lint de la web.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/.prettierrc.json": {
+  "grupo": "Frontend",
+  "que": "Formato del código de la web.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/.prettierignore": {
+  "grupo": "Frontend",
+  "que": "Lo que el formateo no toca.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/components.json": {
+  "grupo": "Frontend",
+  "que": "Configuración de los componentes de shadcn/ui.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/scripts/pack-offline.mjs": {
+  "grupo": "Frontend",
+  "que": "Mete script, estilos y snapshot en un único HTML sin referencias externas, con una política que impide conectarse.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/scripts/pack-offline.d.mts": {
+  "grupo": "Frontend",
+  "que": "Tipos de `pack-offline.mjs` para las pruebas.",
+  "cuando": "Al compilar la web"
+ },
+ "frontend/vitest.config.ts": {
+  "grupo": "Pruebas",
+  "que": "Configuración de Vitest con jsdom.",
+  "cuando": "Al probar"
+ },
+ "frontend/playwright.config.ts": {
+  "grupo": "Pruebas",
+  "que": "Pruebas de navegador con Playwright sobre un servidor de datos inventados.",
+  "cuando": "Al probar"
+ },
+ "frontend/src/main.tsx": {
+  "grupo": "Frontend",
+  "que": "Arranque de la web: elige la fuente de datos y pinta; si el snapshot falta o está roto, lo dice.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/vite-env.d.ts": {
+  "grupo": "Frontend",
+  "que": "Tipos de las variables de Vite.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/styles/theme.css": {
+  "grupo": "Frontend",
+  "que": "Tailwind y el tema de la web.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/styles/tokens.css": {
+  "grupo": "Frontend",
+  "que": "Colores y medidas en claro y oscuro.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/api/client.ts": {
+  "grupo": "Frontend",
+  "que": "Cliente tipado de `/api/v1/` con la cabecera local; el único sitio que hace peticiones.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/api/errors.ts": {
+  "grupo": "Frontend",
+  "que": "Traduce los errores de la API y de la red a mensajes claros.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/api/etagCache.ts": {
+  "grupo": "Frontend",
+  "que": "Reaprovecha las respuestas que no han cambiado (ETag).",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/api/generated/schema.d.ts": {
+  "grupo": "Frontend",
+  "que": "Tipos generados del contrato OpenAPI; no se editan a mano.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/api/mutations.ts": {
+  "grupo": "Frontend",
+  "que": "Crear, cambiar y borrar notas y comidas, y refrescar lo afectado.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/api/queryKeys.ts": {
+  "grupo": "Frontend",
+  "que": "Claves de la caché de consultas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/api/types.ts": {
+  "grupo": "Frontend",
+  "que": "Nombres cortos de los tipos del contrato.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/app/App.tsx": {
+  "grupo": "Frontend",
+  "que": "Proveedores y rutas con «#», que funcionan también con `file://`.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/app/config.ts": {
+  "grupo": "Frontend",
+  "que": "Decide si los datos salen del snapshot incrustado o de la API.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/app/providers.tsx": {
+  "grupo": "Frontend",
+  "que": "Caché de consultas y fuente de datos para toda la web.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/app/router.tsx": {
+  "grupo": "Frontend",
+  "que": "Las diez rutas, una por pestaña.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/app/tabs.ts": {
+  "grupo": "Frontend",
+  "que": "Nombres y rutas de las diez pestañas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/data/source.ts": {
+  "grupo": "Frontend",
+  "que": "Contrato común de las dos fuentes de datos.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/data/connected.ts": {
+  "grupo": "Frontend",
+  "que": "Fuente conectada: la API local.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/data/snapshot.ts": {
+  "grupo": "Frontend",
+  "que": "Fuente sin conexión: el snapshot incrustado, sin escrituras ni peticiones.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/data/context.ts": {
+  "grupo": "Frontend",
+  "que": "Entrega la fuente de datos a los componentes.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/data/queries.ts": {
+  "grupo": "Frontend",
+  "que": "Consultas del dashboard y de las vistas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/charts/echarts.ts": {
+  "grupo": "Frontend",
+  "que": "Registra solo las piezas de ECharts que se usan.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/charts/EChart.tsx": {
+  "grupo": "Frontend",
+  "que": "Una gráfica ECharts en SVG: tamaño, tema y limpieza al desmontar.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/charts/TimeSeriesChart.tsx": {
+  "grupo": "Frontend",
+  "que": "Series en el tiempo, con su tabla textual.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/charts/CategoryChart.tsx": {
+  "grupo": "Frontend",
+  "que": "Barras por categoría, con su tabla textual.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/charts/ChartDataTable.tsx": {
+  "grupo": "Frontend",
+  "que": "Los datos de una gráfica como tabla accesible.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/charts/useVersionTema.ts": {
+  "grupo": "Frontend",
+  "que": "Repinta las gráficas al cambiar el tema.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/Card.tsx": {
+  "grupo": "Frontend",
+  "que": "Tarjeta y rejilla comunes.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/ConfirmDialog.tsx": {
+  "grupo": "Frontend",
+  "que": "Confirmación antes de borrar.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/Drawer.tsx": {
+  "grupo": "Frontend",
+  "que": "Panel lateral de las fichas, con el foco atrapado.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/Field.tsx": {
+  "grupo": "Frontend",
+  "que": "Campos de formulario.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/MetricCard.tsx": {
+  "grupo": "Frontend",
+  "que": "Una cifra con su etiqueta.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/OfflineIndicator.tsx": {
+  "grupo": "Frontend",
+  "que": "Aviso de datos guardados y de cuándo son.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/QueryView.tsx": {
+  "grupo": "Frontend",
+  "que": "Carga, error y reintento de una consulta.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/States.tsx": {
+  "grupo": "Frontend",
+  "que": "Estados de carga, vacío y error.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/StatusIndicator.tsx": {
+  "grupo": "Frontend",
+  "que": "Estado con color y texto.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/Steps.tsx": {
+  "grupo": "Frontend",
+  "que": "Los pasos de una sesión.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/common/Table.tsx": {
+  "grupo": "Frontend",
+  "que": "Tabla con desplazamiento propio en pantallas estrechas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/layout/AppLayout.tsx": {
+  "grupo": "Frontend",
+  "que": "Cabecera, menú, tema, avisos y pie.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/layout/SyncButton.tsx": {
+  "grupo": "Frontend",
+  "que": "Botón «Sincronizar con Garmin»; solo con la API.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/layout/useTheme.ts": {
+  "grupo": "Frontend",
+  "que": "Tema del sistema, claro u oscuro.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/components/ui/button.tsx": {
+  "grupo": "Frontend",
+  "que": "Botón base.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/hoy/HoyPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Hoy.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/hoy/PasosHoy.tsx": {
+  "grupo": "Frontend",
+  "que": "Pasos del día en Hoy.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/hoy/Recuperacion.tsx": {
+  "grupo": "Frontend",
+  "que": "Recuperación en Hoy.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/resumen/ResumenPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Resumen.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/agenda/AgendaPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Agenda.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/forma/FormaPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Forma.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/forma/Diario.tsx": {
+  "grupo": "Frontend",
+  "que": "Recuperación y sueño día a día.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/forma/Marcas.tsx": {
+  "grupo": "Frontend",
+  "que": "Marcas personales y material.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/forma/TarjetasGarmin.tsx": {
+  "grupo": "Frontend",
+  "que": "Estado de entrenamiento y carga de Garmin.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/forma/UmbralLactato.tsx": {
+  "grupo": "Frontend",
+  "que": "Umbral de lactato.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/forma/Vo2yPrediccion.tsx": {
+  "grupo": "Frontend",
+  "que": "VO2 máx. y predicciones de carrera.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/actividad/ActivityListPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Actividad: filtros, orden y lista.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/actividad/ActivityDetailPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Ficha de una actividad.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/actividad/ActivityCharts.tsx": {
+  "grupo": "Frontend",
+  "que": "Gráficas de una actividad.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/actividad/ActivityComparison.tsx": {
+  "grupo": "Frontend",
+  "que": "Comparar dos actividades; requiere conexión.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/actividad/hooks/filtros.ts": {
+  "grupo": "Frontend",
+  "que": "Filtros y orden de la lista.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/actividad/hooks/seleccion.ts": {
+  "grupo": "Frontend",
+  "que": "Las actividades elegidas para comparar.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/plan/PlanPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Plan.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/plan/Calendario.tsx": {
+  "grupo": "Frontend",
+  "que": "Calendario mensual del plan.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/plan/Cumplimiento.tsx": {
+  "grupo": "Frontend",
+  "que": "Cumplimiento por semanas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/articulos/ArticulosPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Artículos; texto sin HTML sin escapar.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/nutricion/NutricionPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Nutrición.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/nutricion/CalendarioDietas.tsx": {
+  "grupo": "Frontend",
+  "que": "Menús por día.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/nutricion/MealCalendar.tsx": {
+  "grupo": "Frontend",
+  "que": "Agenda de comidas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/nutricion/MealForm.tsx": {
+  "grupo": "Frontend",
+  "que": "Apuntar o cambiar una comida.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/nutricion/comidas.ts": {
+  "grupo": "Frontend",
+  "que": "Momentos del día de las comidas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/notas/NotasPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Notas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/notas/NoteForm.tsx": {
+  "grupo": "Frontend",
+  "que": "Formulario de una nota.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/notas/agrupar.ts": {
+  "grupo": "Frontend",
+  "que": "Agrupa las notas por día.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/peso/PesoPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Peso.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/peso/WeightCharts.tsx": {
+  "grupo": "Frontend",
+  "que": "Evolución del peso y la composición.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/fichas/Fichas.tsx": {
+  "grupo": "Frontend",
+  "que": "Abre la ficha que pide la dirección.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/fichas/FichaSesion.tsx": {
+  "grupo": "Frontend",
+  "que": "Ficha de un día del plan.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/fichas/useFicha.ts": {
+  "grupo": "Frontend",
+  "que": "La ficha abierta va en la dirección: «atrás» la cierra.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/utils/cn.ts": {
+  "grupo": "Frontend",
+  "que": "Une clases de Tailwind.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/utils/dates.ts": {
+  "grupo": "Frontend",
+  "que": "Fechas locales.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/utils/format.ts": {
+  "grupo": "Frontend",
+  "que": "Formato en español: decimales con coma, fechas y ritmos.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/test/render.tsx": {
+  "grupo": "Pruebas",
+  "que": "Pinta la web en las pruebas con una fuente de datos inventados.",
+  "cuando": "Al probar"
+ },
+ "frontend/src/test/setup.ts": {
+  "grupo": "Pruebas",
+  "que": "Preparación común de Vitest.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/package.json": {
+  "grupo": "Pruebas",
+  "que": "Marca como CommonJS las pruebas antiguas en JavaScript.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/test_montaje.py": {
+  "grupo": "Pruebas",
+  "que": "El montaje de la web: cuándo compila, la configuración conectada y el origen permitido.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/test_arquitectura.py": {
+  "grupo": "Pruebas",
+  "que": "`comprobar.py topologia` detecta capas, ciclos, peticiones sueltas y direcciones externas en la web.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/unit/components/comunes.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Componentes comunes.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/unit/styles/contraste.test.ts": {
+  "grupo": "Pruebas",
+  "que": "Contraste de los colores en claro y oscuro.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/api/etagCache.test.ts": {
+  "grupo": "Pruebas",
+  "que": "Caché con ETag.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/app/navegacion.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Navegación entre pestañas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/data/fuentes.test.ts": {
+  "grupo": "Pruebas",
+  "que": "Las dos fuentes de datos.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/features/actividad.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Actividad: lista, ficha y comparación.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/features/apuntes.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Notas y comidas: guardar y errores.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/features/paginas.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Las pestañas con datos completos, parciales y vacíos.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/offline/pack-offline.test.ts": {
+  "grupo": "Pruebas",
+  "que": "El empaquetado sin conexión no deja referencias ni permite cerrar el script.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/package.json": {
+  "grupo": "Pruebas",
+  "que": "Marca las pruebas de navegador como módulos.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/servidor.cjs": {
+  "grupo": "Pruebas",
+  "que": "Sirve la web compilada y una API de mentira con datos inventados.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/comun.ts": {
+  "grupo": "Pruebas",
+  "que": "Vigila errores y peticiones ajenas en las pruebas de navegador.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/dashboard.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Las diez pestañas en tres tamaños y dos temas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/layout.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Menú, teclado y foco.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/accesibilidad.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "axe en las diez pestañas.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/escrituras.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Escribir notas sin dejar su texto en consola ni direcciones.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/actividad.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Flujos de actividad.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/agenda.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Flujos de la agenda.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/offline-file.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "El HTML abierto como fichero: sin peticiones, errores ni escrituras.",
+  "cuando": "Al probar"
+ },
+ "frontend/README.md": {
+  "grupo": "Documentación",
+  "que": "Guía de la web: versiones, órdenes, pruebas, sin conexión y límites.",
+  "cuando": "Al trabajar en la web"
+ },
+ "frontend/tests/e2e/full-regression.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Recorrido en navegador: tamaños, temas, datos parciales, sin base, validación, conflicto y recuperación.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/api/errores.test.ts": {
+  "grupo": "Pruebas",
+  "que": "Cada respuesta de error de la API tiene su clase y su mensaje.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/integration/features/parciales.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Las pestañas con respuestas vacías o a medias.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/test_arranque_real.py": {
+  "grupo": "Pruebas",
+  "que": "Arranque y cierre del programa local con procesos reales en puertos libres.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/test_lanzadores_bat.py": {
+  "grupo": "Pruebas",
+  "que": "Qué hacen los `.bat`, con órdenes de mentira.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/unit/components/charts/graficas.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Gráficas: huecos, tema, tamaño y liberación al desmontar.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/unit/components/estados.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Cifras, estados y aviso sin conexión.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/unit/features/actividad/filtros.test.ts": {
+  "grupo": "Pruebas",
+  "que": "Filtros, orden y búsqueda de actividades.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/unit/offline/snapshot.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Snapshot válido, antiguo, roto y ausente.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/e2e/charts.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Cada gráfica se dibuja y tiene su tabla; capturas de las pestañas.",
+  "cuando": "Al probar"
  }
 }

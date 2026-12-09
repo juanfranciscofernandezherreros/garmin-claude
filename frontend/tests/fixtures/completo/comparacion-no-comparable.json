@@ -1,0 +1,19 @@
+{
+ "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
+ "estado": 200,
+ "cuerpo": {
+  "comparable": false,
+  "motivo": "No son comparables: Carrera y Fuerza. Solo se comparan actividades del mismo deporte.",
+  "ref": null,
+  "nueva": null,
+  "deporte": null,
+  "dias": null,
+  "parecidas": null,
+  "avisos": [],
+  "filas": [],
+  "resumen": [
+   "No son comparables: Carrera y Fuerza. Solo se comparan actividades del mismo deporte."
+  ],
+  "texto": ""
+ }
+}

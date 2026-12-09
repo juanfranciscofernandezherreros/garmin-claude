@@ -1,0 +1,36 @@
+{
+ "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
+ "estado": 200,
+ "cuerpo": {
+  "items": [
+   {
+    "fecha": "2026-11-18",
+    "peso": 71.2,
+    "puntuacion": null,
+    "grasa": 20.0,
+    "grasa_perder": null,
+    "agua": null,
+    "visceral": null,
+    "osea": null,
+    "musculo": null,
+    "proteina": null,
+    "basal": 1600.0,
+    "edad": null
+   },
+   {
+    "fecha": "2026-12-02",
+    "peso": 70.4,
+    "puntuacion": null,
+    "grasa": 20.5,
+    "grasa_perder": null,
+    "agua": null,
+    "visceral": null,
+    "osea": null,
+    "musculo": null,
+    "proteina": null,
+    "basal": null,
+    "edad": null
+   }
+  ]
+ }
+}

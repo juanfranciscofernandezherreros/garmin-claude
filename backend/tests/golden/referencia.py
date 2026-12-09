@@ -6,6 +6,7 @@ La salida se guarda en referencia.json: es la prueba de que el cálculo no cambi
   .\.venv\Scripts\python.exe backend\tests\golden\referencia.py          regenera referencia.json
 """
 import copy
+import contextlib
 import json
 import sys
 from pathlib import Path
@@ -118,12 +119,33 @@ def componer(bd, plan):
     return {"D": filas, "X": detalle, "PL": pl}
 
 
+HOY = "2026-12-08"  # el día en que se guardó la referencia: sin esto, «hoy» cambia la salida cada día
+
+
+@contextlib.contextmanager
+def _hoy_fijo():
+    """date.today() del cálculo del entrenador devuelve HOY mientras se compone la referencia."""
+    from datetime import date as _date
+    from unittest import mock
+
+    class FechaFija(_date):
+        @classmethod
+        def today(cls):
+            return cls.fromisoformat(HOY)
+
+    from app.domain.calculations import resumen
+    with mock.patch.object(resumen, "date", FechaFija):
+        yield
+
+
 def construir_referencia():
     """Determinista: no depende de la hora ni de la base."""
     bd = {"actividades": _actividades(), "detalles": _detalles(), "diario": _diario(), "metricas": _metricas(),
           "pesos": {"garmin": {"2026-11-25": 71.0, "2026-12-01": 70.6}, "manual": {"2026-12-03": 70.4}},
           "bascula": [], "sync": None}
-    return json.loads(json.dumps(componer(bd, plan_sintetico()), ensure_ascii=False, sort_keys=True, default=str))
+    with _hoy_fijo():
+        salida = componer(bd, plan_sintetico())
+    return json.loads(json.dumps(salida, ensure_ascii=False, sort_keys=True, default=str))
 
 
 if __name__ == "__main__":

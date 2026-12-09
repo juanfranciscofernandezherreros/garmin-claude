@@ -1,0 +1,11 @@
+dist
+dist-react
+dist-offline
+node_modules
+package-lock.json
+src/api/generated
+tests/fixtures
+tests/lib
+tests/performance
+tests/visual
+*.md

@@ -1,0 +1,15 @@
+// Nombres cortos para los tipos generados del OpenAPI: aquí no se define ninguna forma a mano.
+import type { components } from './generated/schema';
+
+export type Esquemas = components['schemas'];
+export type Dashboard = Esquemas['DashboardResponse'];
+export type VistasRespuesta = Esquemas['VistasResponse'];
+export type Vistas = Esquemas['Vistas'];
+export type Comparacion = Esquemas['ComparacionResponse'];
+export type Nota = Esquemas['Nota'];
+export type Comida = Esquemas['Comida'];
+export type NotaNueva = Esquemas['NotaNueva'];
+export type NotaCambio = Esquemas['NotaCambio'];
+export type ComidaNueva = Esquemas['ComidaNueva'];
+export type ComidaCambio = Esquemas['ComidaCambio'];
+export type ResultadoSync = Esquemas['SyncResponse'];

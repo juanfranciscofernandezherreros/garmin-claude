@@ -1,6 +1,380 @@
 {
  "components": {
   "schemas": {
+   "Actividad": {
+    "additionalProperties": false,
+    "properties": {
+     "activityId": {
+      "title": "Activityid",
+      "type": "integer"
+     },
+     "activityName": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Activityname"
+     },
+     "activityTrainingLoad": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Activitytrainingload"
+     },
+     "aerobicTrainingEffect": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aerobictrainingeffect"
+     },
+     "averageHR": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Averagehr"
+     },
+     "averageSpeed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Averagespeed"
+     },
+     "avgGroundContactTime": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Avggroundcontacttime"
+     },
+     "avgStrideLength": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Avgstridelength"
+     },
+     "avgVerticalOscillation": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Avgverticaloscillation"
+     },
+     "avgVerticalRatio": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Avgverticalratio"
+     },
+     "calories": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Calories"
+     },
+     "distance": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Distance"
+     },
+     "duration": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration"
+     },
+     "elevationGain": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Elevationgain"
+     },
+     "fs": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Fs",
+      "type": "array"
+     },
+     "locationName": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Locationname"
+     },
+     "maxHR": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Maxhr"
+     },
+     "startTimeLocal": {
+      "title": "Starttimelocal",
+      "type": "string"
+     },
+     "type": {
+      "title": "Type",
+      "type": "string"
+     },
+     "vO2MaxValue": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vo2Maxvalue"
+     }
+    },
+    "required": [
+     "activityId",
+     "activityName",
+     "startTimeLocal",
+     "distance",
+     "duration",
+     "calories",
+     "averageHR",
+     "maxHR",
+     "elevationGain",
+     "averageSpeed",
+     "aerobicTrainingEffect",
+     "vO2MaxValue",
+     "activityTrainingLoad",
+     "locationName",
+     "avgStrideLength",
+     "avgGroundContactTime",
+     "avgVerticalOscillation",
+     "avgVerticalRatio",
+     "type",
+     "fs"
+    ],
+    "title": "Actividad",
+    "type": "object"
+   },
+   "ActividadDia": {
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "texto"
+    ],
+    "title": "ActividadDia",
+    "type": "object"
+   },
+   "ActividadVista": {
+    "additionalProperties": false,
+    "properties": {
+     "detalle": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/FichaActividad"
+      },
+      "title": "Detalle",
+      "type": "object"
+     },
+     "lista": {
+      "items": {
+       "$ref": "#/components/schemas/FilaLista"
+      },
+      "title": "Lista",
+      "type": "array"
+     },
+     "periodos": {
+      "items": {
+       "$ref": "#/components/schemas/Periodo"
+      },
+      "title": "Periodos",
+      "type": "array"
+     },
+     "tipos": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/TipoActividad"
+      },
+      "title": "Tipos",
+      "type": "object"
+     }
+    },
+    "required": [
+     "tipos",
+     "periodos",
+     "lista",
+     "detalle"
+    ],
+    "title": "ActividadVista",
+    "type": "object"
+   },
+   "AgendaDias": {
+    "additionalProperties": false,
+    "properties": {
+     "dias": {
+      "items": {
+       "$ref": "#/components/schemas/DiaAgenda"
+      },
+      "title": "Dias",
+      "type": "array"
+     },
+     "futuros": {
+      "items": {
+       "$ref": "#/components/schemas/Futuro"
+      },
+      "title": "Futuros",
+      "type": "array"
+     },
+     "hoy": {
+      "title": "Hoy",
+      "type": "string"
+     },
+     "semanas": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/SemanaAgenda"
+      },
+      "title": "Semanas",
+      "type": "object"
+     }
+    },
+    "required": [
+     "hoy",
+     "dias",
+     "semanas",
+     "futuros"
+    ],
+    "title": "AgendaDias",
+    "type": "object"
+   },
    "ApiError": {
     "additionalProperties": false,
     "properties": {
@@ -41,6 +415,288 @@
      "message"
     ],
     "title": "ApiError",
+    "type": "object"
+   },
+   "Articulo": {
+    "additionalProperties": true,
+    "properties": {
+     "bloques": {
+      "items": {
+       "$ref": "#/components/schemas/BloqueArticulo"
+      },
+      "title": "Bloques",
+      "type": "array"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "resumen": {
+      "title": "Resumen",
+      "type": "string"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "titulo",
+     "fecha",
+     "resumen",
+     "bloques"
+    ],
+    "title": "Articulo",
+    "type": "object"
+   },
+   "Barra": {
+    "additionalProperties": false,
+    "properties": {
+     "lunes": {
+      "title": "Lunes",
+      "type": "string"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan"
+     },
+     "real": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Real"
+     },
+     "tipo": {
+      "enum": [
+       "real",
+       "plan",
+       "curso"
+      ],
+      "title": "Tipo",
+      "type": "string"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Valor"
+     }
+    },
+    "required": [
+     "lunes",
+     "real",
+     "plan",
+     "valor",
+     "tipo"
+    ],
+    "title": "Barra",
+    "type": "object"
+   },
+   "Bascula": {
+    "additionalProperties": false,
+    "properties": {
+     "agua": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Agua"
+     },
+     "basal": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Basal"
+     },
+     "edad": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Edad"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "grasa": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Grasa"
+     },
+     "grasa_perder": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Grasa Perder"
+     },
+     "musculo": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Musculo"
+     },
+     "osea": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Osea"
+     },
+     "peso": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Peso"
+     },
+     "proteina": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Proteina"
+     },
+     "puntuacion": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Puntuacion"
+     },
+     "visceral": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Visceral"
+     }
+    },
+    "required": [
+     "fecha"
+    ],
+    "title": "Bascula",
     "type": "object"
    },
    "BasculaCambio": {
@@ -204,6 +860,219 @@
     "title": "BasculaCambio",
     "type": "object"
    },
+   "Bloque": {
+    "additionalProperties": true,
+    "properties": {
+     "desde": {
+      "title": "Desde",
+      "type": "string"
+     },
+     "hasta": {
+      "title": "Hasta",
+      "type": "string"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "texto": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Texto"
+     }
+    },
+    "required": [
+     "desde",
+     "hasta",
+     "nombre"
+    ],
+    "title": "Bloque",
+    "type": "object"
+   },
+   "BloqueArticulo": {
+    "additionalProperties": true,
+    "properties": {
+     "cabecera": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Cabecera"
+     },
+     "dias": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/DiaFecha"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Dias"
+     },
+     "elementos": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Elementos"
+     },
+     "filas": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Filas"
+     },
+     "texto": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Texto"
+     },
+     "tipo": {
+      "title": "Tipo",
+      "type": "string"
+     },
+     "titulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Titulo"
+     }
+    },
+    "required": [
+     "tipo"
+    ],
+    "title": "BloqueArticulo",
+    "type": "object"
+   },
+   "BodyBattery": {
+    "additionalProperties": false,
+    "properties": {
+     "despertar": {
+      "title": "Despertar",
+      "type": "boolean"
+     },
+     "estresAyer": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Estresayer"
+     },
+     "fecha": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fecha"
+     },
+     "fresca": {
+      "title": "Fresca",
+      "type": "boolean"
+     },
+     "min": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valor"
+     }
+    },
+    "required": [
+     "fecha",
+     "fresca",
+     "valor",
+     "despertar",
+     "min",
+     "estresAyer"
+    ],
+    "title": "BodyBattery",
+    "type": "object"
+   },
    "Borrado": {
     "additionalProperties": false,
     "properties": {
@@ -216,6 +1085,654 @@
      "fecha"
     ],
     "title": "Borrado",
+    "type": "object"
+   },
+   "CalendarioActividad": {
+    "additionalProperties": false,
+    "properties": {
+     "desde": {
+      "title": "Desde",
+      "type": "string"
+     },
+     "dias": {
+      "items": {
+       "$ref": "#/components/schemas/DiaCalor"
+      },
+      "title": "Dias",
+      "type": "array"
+     },
+     "hasta": {
+      "title": "Hasta",
+      "type": "string"
+     }
+    },
+    "required": [
+     "desde",
+     "hasta",
+     "dias"
+    ],
+    "title": "CalendarioActividad",
+    "type": "object"
+   },
+   "CalendarioComidas": {
+    "additionalProperties": false,
+    "properties": {
+     "dias": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/DiaComida"
+      },
+      "title": "Dias",
+      "type": "object"
+     },
+     "inicial": {
+      "title": "Inicial",
+      "type": "string"
+     },
+     "leyenda": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Leyenda",
+      "type": "array"
+     },
+     "meses": {
+      "items": {
+       "$ref": "#/components/schemas/Mes"
+      },
+      "title": "Meses",
+      "type": "array"
+     }
+    },
+    "required": [
+     "meses",
+     "dias",
+     "inicial",
+     "leyenda"
+    ],
+    "title": "CalendarioComidas",
+    "type": "object"
+   },
+   "Cambio": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "v": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "V"
+     }
+    },
+    "required": [
+     "v",
+     "fecha"
+    ],
+    "title": "Cambio",
+    "type": "object"
+   },
+   "CambioVo2": {
+    "additionalProperties": false,
+    "properties": {
+     "d": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "D"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     }
+    },
+    "required": [
+     "d",
+     "fecha"
+    ],
+    "title": "CambioVo2",
+    "type": "object"
+   },
+   "CampoPeso": {
+    "additionalProperties": false,
+    "properties": {
+     "clave": {
+      "title": "Clave",
+      "type": "string"
+     },
+     "dec": {
+      "title": "Dec",
+      "type": "integer"
+     },
+     "desde": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Desde"
+     },
+     "dif": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dif"
+     },
+     "estado": {
+      "anyOf": [
+       {
+        "enum": [
+         "ok",
+         "bad"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Estado"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "unidad": {
+      "title": "Unidad",
+      "type": "string"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Valor"
+     }
+    },
+    "required": [
+     "clave",
+     "nombre",
+     "unidad",
+     "dec",
+     "valor",
+     "dif",
+     "desde",
+     "estado"
+    ],
+    "title": "CampoPeso",
+    "type": "object"
+   },
+   "Carrera": {
+    "additionalProperties": true,
+    "properties": {
+     "distancia": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Distancia"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "provisional": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Provisional"
+     }
+    },
+    "required": [
+     "fecha",
+     "nombre"
+    ],
+    "title": "Carrera",
+    "type": "object"
+   },
+   "CarreraSemana": {
+    "additionalProperties": false,
+    "properties": {
+     "dur": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dur"
+     },
+     "ok": {
+      "title": "Ok",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ok",
+     "dur"
+    ],
+    "title": "CarreraSemana",
+    "type": "object"
+   },
+   "CarreraVista": {
+    "additionalProperties": false,
+    "properties": {
+     "distancia": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Distancia"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "provisional": {
+      "title": "Provisional",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "fecha",
+     "nombre",
+     "distancia",
+     "provisional"
+    ],
+    "title": "CarreraVista",
+    "type": "object"
+   },
+   "Celda": {
+    "additionalProperties": false,
+    "properties": {
+     "col": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Col"
+     },
+     "dia": {
+      "title": "Dia",
+      "type": "integer"
+     },
+     "etiqueta": {
+      "title": "Etiqueta",
+      "type": "string"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "tipo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tipo"
+     }
+    },
+    "required": [
+     "fecha",
+     "dia",
+     "col",
+     "tipo",
+     "etiqueta"
+    ],
+    "title": "Celda",
+    "type": "object"
+   },
+   "Clave": {
+    "additionalProperties": false,
+    "properties": {
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "titulo",
+     "texto"
+    ],
+    "title": "Clave",
+    "type": "object"
+   },
+   "Coach": {
+    "additionalProperties": false,
+    "properties": {
+     "actions": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Actions",
+      "type": "array"
+     },
+     "date": {
+      "title": "Date",
+      "type": "string"
+     },
+     "days_since_run": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Days Since Run"
+     },
+     "good": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Good",
+      "type": "array"
+     },
+     "info": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Info",
+      "type": "array"
+     },
+     "kpi": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Kpi",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Msg",
+      "type": "string"
+     },
+     "msg_partes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Msg Partes",
+      "type": "array"
+     },
+     "verdict": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Verdict",
+      "type": "array"
+     },
+     "vol": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Vol",
+      "type": "array"
+     },
+     "watch": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Watch",
+      "type": "array"
+     }
+    },
+    "required": [
+     "vol",
+     "date",
+     "verdict",
+     "msg",
+     "msg_partes",
+     "good",
+     "watch",
+     "info",
+     "actions",
+     "kpi",
+     "days_since_run"
+    ],
+    "title": "Coach",
+    "type": "object"
+   },
+   "Columna": {
+    "additionalProperties": false,
+    "properties": {
+     "clave": {
+      "title": "Clave",
+      "type": "string"
+     },
+     "dec": {
+      "title": "Dec",
+      "type": "integer"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "unidad": {
+      "title": "Unidad",
+      "type": "string"
+     }
+    },
+    "required": [
+     "clave",
+     "nombre",
+     "unidad",
+     "dec"
+    ],
+    "title": "Columna",
+    "type": "object"
+   },
+   "Combo": {
+    "additionalProperties": false,
+    "properties": {
+     "calendario": {
+      "$ref": "#/components/schemas/CalendarioActividad"
+     },
+     "orden": {
+      "$ref": "#/components/schemas/Orden"
+     },
+     "porTipo": {
+      "items": {
+       "$ref": "#/components/schemas/PorTipo"
+      },
+      "title": "Portipo",
+      "type": "array"
+     },
+     "semanas": {
+      "$ref": "#/components/schemas/VolumenSemanas"
+     },
+     "totales": {
+      "$ref": "#/components/schemas/Totales"
+     }
+    },
+    "required": [
+     "totales",
+     "orden",
+     "semanas",
+     "porTipo",
+     "calendario"
+    ],
+    "title": "Combo",
     "type": "object"
    },
    "Comida": {
@@ -266,6 +1783,78 @@
     "title": "ComidaCambio",
     "type": "object"
    },
+   "ComidaDia": {
+    "additionalProperties": false,
+    "properties": {
+     "aviso": {
+      "title": "Aviso",
+      "type": "string"
+     },
+     "col": {
+      "title": "Col",
+      "type": "string"
+     },
+     "kp": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Kp",
+      "type": "array"
+     },
+     "menu": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Menu",
+      "type": "array"
+     },
+     "sinDeficit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sindeficit"
+     },
+     "tipo": {
+      "title": "Tipo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "tipo",
+     "col",
+     "kp",
+     "menu",
+     "sinDeficit",
+     "aviso"
+    ],
+    "title": "ComidaDia",
+    "type": "object"
+   },
    "ComidaNueva": {
     "additionalProperties": false,
     "properties": {
@@ -288,6 +1877,47 @@
      "texto"
     ],
     "title": "ComidaNueva",
+    "type": "object"
+   },
+   "ComidaResumen": {
+    "additionalProperties": false,
+    "properties": {
+     "color": {
+      "title": "Color",
+      "type": "string"
+     },
+     "hc": {
+      "title": "Hc",
+      "type": "string"
+     },
+     "kcal": {
+      "title": "Kcal",
+      "type": "string"
+     },
+     "motivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Motivo"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     }
+    },
+    "required": [
+     "nombre",
+     "color",
+     "kcal",
+     "hc",
+     "motivo"
+    ],
+    "title": "ComidaResumen",
     "type": "object"
    },
    "Comidas": {
@@ -345,10 +1975,8 @@
      },
      "filas": {
       "items": {
-       "additionalProperties": true,
-       "type": "object"
+       "$ref": "#/components/schemas/FilaComparacion"
       },
-      "title": "Filas",
       "type": "array"
      },
      "motivo": {
@@ -365,14 +1993,12 @@
      "nueva": {
       "anyOf": [
        {
-        "additionalProperties": true,
-        "type": "object"
+        "$ref": "#/components/schemas/Actividad"
        },
        {
         "type": "null"
        }
-      ],
-      "title": "Nueva"
+      ]
      },
      "parecidas": {
       "anyOf": [
@@ -388,14 +2014,12 @@
      "ref": {
       "anyOf": [
        {
-        "additionalProperties": true,
-        "type": "object"
+        "$ref": "#/components/schemas/Actividad"
        },
        {
         "type": "null"
        }
-      ],
-      "title": "Ref"
+      ]
      },
      "resumen": {
       "items": {
@@ -419,6 +2043,126 @@
     "title": "ComparacionResponse",
     "type": "object"
    },
+   "Cumplimiento": {
+    "additionalProperties": false,
+    "properties": {
+     "ak": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Ak"
+     },
+     "col": {
+      "enum": [
+       "ok",
+       "warn",
+       "bad",
+       "neutral"
+      ],
+      "title": "Col",
+      "type": "string"
+     },
+     "done": {
+      "title": "Done",
+      "type": "integer"
+     },
+     "fase": {
+      "title": "Fase",
+      "type": "string"
+     },
+     "l": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Larga"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "live": {
+      "title": "Live",
+      "type": "boolean"
+     },
+     "lunes": {
+      "title": "Lunes",
+      "type": "string"
+     },
+     "n": {
+      "title": "N",
+      "type": "integer"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Pct"
+     },
+     "pk": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Pk"
+     },
+     "plan": {
+      "title": "Plan",
+      "type": "integer"
+     },
+     "q": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Q"
+     },
+     "rc": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CarreraSemana"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "n",
+     "lunes",
+     "fase",
+     "live",
+     "ak",
+     "pk",
+     "pct",
+     "col",
+     "q",
+     "l",
+     "rc",
+     "plan",
+     "done"
+    ],
+    "title": "Cumplimiento",
+    "type": "object"
+   },
    "DashboardResponse": {
     "additionalProperties": false,
     "properties": {
@@ -428,13 +2172,15 @@
       "type": "object"
      },
      "data": {
-      "items": {},
-      "title": "Data",
+      "items": {
+       "$ref": "#/components/schemas/Actividad"
+      },
       "type": "array"
      },
      "details": {
-      "additionalProperties": true,
-      "title": "Details",
+      "additionalProperties": {
+       "$ref": "#/components/schemas/DetalleActividad"
+      },
       "type": "object"
      },
      "generated_at": {
@@ -442,9 +2188,7 @@
       "type": "string"
      },
      "plan": {
-      "additionalProperties": true,
-      "title": "Plan",
-      "type": "object"
+      "$ref": "#/components/schemas/PlanDashboard"
      },
      "sync": {
       "$ref": "#/components/schemas/SincronizacionResumen"
@@ -466,6 +2210,1674 @@
     "title": "DashboardResponse",
     "type": "object"
    },
+   "DetalleActividad": {
+    "additionalProperties": false,
+    "properties": {
+     "laps": {
+      "items": {
+       "maxItems": 8,
+       "minItems": 8,
+       "prefixItems": [
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Laps",
+      "type": "array"
+     },
+     "s": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SeriesActividad"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "sets": {
+      "anyOf": [
+       {
+        "items": {
+         "maxItems": 4,
+         "minItems": 4,
+         "prefixItems": [
+          {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "number"
+            }
+           ]
+          }
+         ],
+         "type": "array"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sets"
+     },
+     "wx": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "number"
+           }
+          ]
+         },
+         {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Wx"
+     },
+     "zones": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Zones",
+      "type": "array"
+     }
+    },
+    "required": [
+     "laps",
+     "zones"
+    ],
+    "title": "DetalleActividad",
+    "type": "object"
+   },
+   "DiaAgenda": {
+    "additionalProperties": false,
+    "properties": {
+     "acts": {
+      "items": {
+       "$ref": "#/components/schemas/ActividadDia"
+      },
+      "title": "Acts",
+      "type": "array"
+     },
+     "c": {
+      "title": "C",
+      "type": "string"
+     },
+     "dl": {
+      "title": "Dl",
+      "type": "string"
+     },
+     "esHoy": {
+      "title": "Eshoy",
+      "type": "boolean"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SesionCorta"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "salud": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Salud",
+      "type": "array"
+     },
+     "semana": {
+      "title": "Semana",
+      "type": "string"
+     },
+     "txt": {
+      "title": "Txt",
+      "type": "string"
+     },
+     "v": {
+      "title": "V",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fecha",
+     "semana",
+     "dl",
+     "esHoy",
+     "plan",
+     "v",
+     "c",
+     "txt",
+     "acts",
+     "salud"
+    ],
+    "title": "DiaAgenda",
+    "type": "object"
+   },
+   "DiaAgendaPlan": {
+    "additionalProperties": false,
+    "properties": {
+     "club": {
+      "title": "Club",
+      "type": "boolean"
+     },
+     "color": {
+      "title": "Color",
+      "type": "string"
+     },
+     "comida": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ComidaResumen"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "etiqueta": {
+      "title": "Etiqueta",
+      "type": "string"
+     },
+     "fase": {
+      "title": "Fase",
+      "type": "string"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "hecho": {
+      "title": "Hecho",
+      "type": "boolean"
+     },
+     "icono": {
+      "title": "Icono",
+      "type": "string"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "kmAKm": {
+      "title": "Kmakm",
+      "type": "boolean"
+     },
+     "macro": {
+      "title": "Macro",
+      "type": "string"
+     },
+     "pasos": {
+      "items": {
+       "$ref": "#/components/schemas/Paso"
+      },
+      "title": "Pasos",
+      "type": "array"
+     },
+     "pendiente": {
+      "title": "Pendiente",
+      "type": "boolean"
+     },
+     "semana": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Semana"
+     },
+     "tarjeta": {
+      "title": "Tarjeta",
+      "type": "string"
+     },
+     "tipo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tipo"
+     },
+     "titulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Titulo"
+     }
+    },
+    "required": [
+     "fecha",
+     "tipo",
+     "titulo",
+     "km",
+     "semana",
+     "fase",
+     "color",
+     "icono",
+     "club",
+     "pendiente",
+     "hecho",
+     "macro",
+     "etiqueta",
+     "kmAKm",
+     "pasos",
+     "comida",
+     "tarjeta"
+    ],
+    "title": "DiaAgendaPlan",
+    "type": "object"
+   },
+   "DiaCalor": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "min": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Min"
+     },
+     "opacidad": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Opacidad"
+     }
+    },
+    "required": [
+     "fecha",
+     "min",
+     "opacidad"
+    ],
+    "title": "DiaCalor",
+    "type": "object"
+   },
+   "DiaComida": {
+    "additionalProperties": false,
+    "properties": {
+     "comida": {
+      "$ref": "#/components/schemas/ComidaDia"
+     },
+     "sesion": {
+      "title": "Sesion",
+      "type": "string"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "titulo",
+     "sesion",
+     "comida"
+    ],
+    "title": "DiaComida",
+    "type": "object"
+   },
+   "DiaFecha": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fecha",
+     "label"
+    ],
+    "title": "DiaFecha",
+    "type": "object"
+   },
+   "DiaSemana": {
+    "additionalProperties": false,
+    "properties": {
+     "d": {
+      "title": "D",
+      "type": "string"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     }
+    },
+    "required": [
+     "d",
+     "label",
+     "km"
+    ],
+    "title": "DiaSemana",
+    "type": "object"
+   },
+   "Diferencia": {
+    "additionalProperties": false,
+    "properties": {
+     "bueno": {
+      "title": "Bueno",
+      "type": "boolean"
+     },
+     "d": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "D"
+     }
+    },
+    "required": [
+     "d",
+     "bueno"
+    ],
+    "title": "Diferencia",
+    "type": "object"
+   },
+   "Equilibrio": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fecha"
+     },
+     "filas": {
+      "items": {
+       "$ref": "#/components/schemas/FilaEquilibrio"
+      },
+      "title": "Filas",
+      "type": "array"
+     },
+     "titulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Titulo"
+     }
+    },
+    "required": [
+     "fecha",
+     "titulo",
+     "filas"
+    ],
+    "title": "Equilibrio",
+    "type": "object"
+   },
+   "EstadoEntrenamiento": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fecha"
+     },
+     "filas": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Filas",
+      "type": "array"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fecha",
+     "titulo",
+     "filas"
+    ],
+    "title": "EstadoEntrenamiento",
+    "type": "object"
+   },
+   "Fase": {
+    "additionalProperties": false,
+    "properties": {
+     "fechas": {
+      "title": "Fechas",
+      "type": "string"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "texto": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Texto"
+     }
+    },
+    "required": [
+     "fechas",
+     "nombre",
+     "texto"
+    ],
+    "title": "Fase",
+    "type": "object"
+   },
+   "FichaActividad": {
+    "additionalProperties": false,
+    "properties": {
+     "kpis": {
+      "items": {
+       "$ref": "#/components/schemas/Kpi"
+      },
+      "title": "Kpis",
+      "type": "array"
+     },
+     "s": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SeriesActividad"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "series": {
+      "items": {
+       "maxItems": 4,
+       "minItems": 4,
+       "prefixItems": [
+        {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          }
+         ]
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Series",
+      "type": "array"
+     },
+     "vueltas": {
+      "items": {
+       "maxItems": 8,
+       "minItems": 8,
+       "prefixItems": [
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Vueltas",
+      "type": "array"
+     },
+     "wx": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "number"
+           }
+          ]
+         },
+         {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wx"
+     },
+     "zonas": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          }
+         ]
+        },
+        {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Zonas",
+      "type": "array"
+     },
+     "zonasPct": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Zonaspct",
+      "type": "array"
+     }
+    },
+    "required": [
+     "kpis",
+     "wx",
+     "zonas",
+     "s",
+     "vueltas",
+     "series",
+     "zonasPct"
+    ],
+    "title": "FichaActividad",
+    "type": "object"
+   },
+   "FilaComparacion": {
+    "additionalProperties": false,
+    "properties": {
+     "barra": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Barra"
+     },
+     "clave": {
+      "title": "Clave",
+      "type": "string"
+     },
+     "color": {
+      "enum": [
+       "ok",
+       "bad",
+       "neutral"
+      ],
+      "title": "Color",
+      "type": "string"
+     },
+     "dif": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dif"
+     },
+     "etiqueta": {
+      "title": "Etiqueta",
+      "type": "string"
+     },
+     "nueva": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nueva"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct"
+     },
+     "ref": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ref"
+     },
+     "sentido": {
+      "anyOf": [
+       {
+        "enum": [
+         "mejor",
+         "peor",
+         "igual"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sentido"
+     },
+     "sinDatos": {
+      "title": "Sindatos",
+      "type": "boolean"
+     },
+     "texto": {
+      "$ref": "#/components/schemas/TextoFila"
+     }
+    },
+    "required": [
+     "clave",
+     "etiqueta",
+     "ref",
+     "nueva",
+     "dif",
+     "pct",
+     "sentido",
+     "sinDatos",
+     "color",
+     "barra",
+     "texto"
+    ],
+    "title": "FilaComparacion",
+    "type": "object"
+   },
+   "FilaEquilibrio": {
+    "additionalProperties": false,
+    "properties": {
+     "ancho": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Ancho"
+     },
+     "desde": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Desde"
+     },
+     "estado": {
+      "enum": [
+       "ok",
+       "warn",
+       "bad",
+       "neutral"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "max": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max"
+     },
+     "min": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Pct"
+     },
+     "situacion": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Situacion"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valor"
+     }
+    },
+    "required": [
+     "nombre",
+     "valor",
+     "min",
+     "max",
+     "pct",
+     "desde",
+     "ancho",
+     "situacion",
+     "estado"
+    ],
+    "title": "FilaEquilibrio",
+    "type": "object"
+   },
+   "FilaLista": {
+    "additionalProperties": false,
+    "properties": {
+     "carrera": {
+      "title": "Carrera",
+      "type": "boolean"
+     },
+     "distancia": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Distancia"
+     },
+     "duracion": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Duracion"
+     },
+     "fc": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fc"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "inicio": {
+      "title": "Inicio",
+      "type": "string"
+     },
+     "kcal": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Kcal"
+     },
+     "lugar": {
+      "title": "Lugar",
+      "type": "string"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "tipo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tipo"
+     },
+     "velocidad": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Velocidad"
+     }
+    },
+    "required": [
+     "id",
+     "tipo",
+     "nombre",
+     "inicio",
+     "lugar",
+     "distancia",
+     "duracion",
+     "kcal",
+     "velocidad",
+     "fc",
+     "carrera"
+    ],
+    "title": "FilaLista",
+    "type": "object"
+   },
+   "FilaPrediccion": {
+    "additionalProperties": false,
+    "properties": {
+     "clave": {
+      "title": "Clave",
+      "type": "string"
+     },
+     "metros": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Metros"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "t": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "T"
+     },
+     "tresMeses": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tresmeses"
+     },
+     "unAnyo": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unanyo"
+     }
+    },
+    "required": [
+     "nombre",
+     "clave",
+     "metros",
+     "t",
+     "tresMeses",
+     "unAnyo"
+    ],
+    "title": "FilaPrediccion",
+    "type": "object"
+   },
+   "FormaVista": {
+    "additionalProperties": false,
+    "properties": {
+     "equilibrio": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Equilibrio"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "estado": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EstadoEntrenamiento"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "marcas": {
+      "items": {
+       "$ref": "#/components/schemas/Marca"
+      },
+      "title": "Marcas",
+      "type": "array"
+     },
+     "pasos30": {
+      "items": {
+       "$ref": "#/components/schemas/Pasos30"
+      },
+      "title": "Pasos30",
+      "type": "array"
+     },
+     "pred": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PrediccionVista"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "records": {
+      "$ref": "#/components/schemas/Records"
+     },
+     "salud30": {
+      "items": {
+       "$ref": "#/components/schemas/Sueno30"
+      },
+      "title": "Salud30",
+      "type": "array"
+     },
+     "series": {
+      "$ref": "#/components/schemas/SeriesCarreras"
+     },
+     "umbral": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/UmbralVista"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "vo2": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Vo2Vista"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "zapatillas": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Zapatillas"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "zapatillas",
+     "estado",
+     "equilibrio",
+     "umbral",
+     "vo2",
+     "pred",
+     "series",
+     "marcas",
+     "records",
+     "salud30",
+     "pasos30"
+    ],
+    "title": "FormaVista",
+    "type": "object"
+   },
+   "Futuro": {
+    "additionalProperties": false,
+    "properties": {
+     "dl": {
+      "title": "Dl",
+      "type": "string"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "icono": {
+      "title": "Icono",
+      "type": "string"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     }
+    },
+    "required": [
+     "fecha",
+     "dl",
+     "icono",
+     "label",
+     "km"
+    ],
+    "title": "Futuro",
+    "type": "object"
+   },
    "HealthResponse": {
     "additionalProperties": false,
     "properties": {
@@ -485,6 +3897,356 @@
      "api_version"
     ],
     "title": "HealthResponse",
+    "type": "object"
+   },
+   "Hecha": {
+    "additionalProperties": false,
+    "properties": {
+     "duracion_s": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Duracion S"
+     },
+     "fc": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fc"
+     },
+     "hora": {
+      "title": "Hora",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     },
+     "tipo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tipo"
+     }
+    },
+    "required": [
+     "id",
+     "texto",
+     "tipo",
+     "nombre",
+     "km",
+     "duracion_s",
+     "fc",
+     "hora"
+    ],
+    "title": "Hecha",
+    "type": "object"
+   },
+   "KmSemana": {
+    "additionalProperties": false,
+    "properties": {
+     "hecho": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Hecho"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Plan"
+     }
+    },
+    "required": [
+     "plan",
+     "hecho"
+    ],
+    "title": "KmSemana",
+    "type": "object"
+   },
+   "Kpi": {
+    "additionalProperties": false,
+    "properties": {
+     "clave": {
+      "title": "Clave",
+      "type": "string"
+     },
+     "v": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "V"
+     },
+     "v2": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "V2"
+     }
+    },
+    "required": [
+     "clave",
+     "v"
+    ],
+    "title": "Kpi",
+    "type": "object"
+   },
+   "KpiResumen": {
+    "additionalProperties": false,
+    "properties": {
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     },
+     "valor": {
+      "title": "Valor",
+      "type": "string"
+     }
+    },
+    "required": [
+     "valor",
+     "texto"
+    ],
+    "title": "KpiResumen",
+    "type": "object"
+   },
+   "KpiUmbral": {
+    "additionalProperties": false,
+    "properties": {
+     "anterior": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cambio"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "clave": {
+      "title": "Clave",
+      "type": "string"
+     },
+     "color": {
+      "title": "Color",
+      "type": "string"
+     },
+     "i": {
+      "title": "I",
+      "type": "integer"
+     },
+     "inicio": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cambio"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "mejor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mejor"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "serie": {
+      "items": {
+       "$ref": "#/components/schemas/PuntoY"
+      },
+      "title": "Serie",
+      "type": "array"
+     },
+     "ultimo": {
+      "$ref": "#/components/schemas/Umbral"
+     }
+    },
+    "required": [
+     "nombre",
+     "clave",
+     "color",
+     "i",
+     "ultimo",
+     "anterior",
+     "inicio",
+     "mejor",
+     "serie"
+    ],
+    "title": "KpiUmbral",
+    "type": "object"
+   },
+   "Larga": {
+    "additionalProperties": false,
+    "properties": {
+     "estado": {
+      "enum": [
+       "ok",
+       "warn",
+       "ko"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Km"
+     },
+     "mx": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Mx"
+     }
+    },
+    "required": [
+     "estado",
+     "mx",
+     "km"
+    ],
+    "title": "Larga",
+    "type": "object"
+   },
+   "Marca": {
+    "additionalProperties": false,
+    "properties": {
+     "metros": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Metros"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "top": {
+      "items": {
+       "$ref": "#/components/schemas/Mejor"
+      },
+      "title": "Top",
+      "type": "array"
+     }
+    },
+    "required": [
+     "nombre",
+     "metros",
+     "top"
+    ],
+    "title": "Marca",
+    "type": "object"
+   },
+   "Media": {
+    "additionalProperties": false,
+    "properties": {
+     "dias": {
+      "title": "Dias",
+      "type": "integer"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fecha",
+     "dias"
+    ],
+    "title": "Media",
     "type": "object"
    },
    "Medicion": {
@@ -639,6 +4401,128 @@
     "title": "Mediciones",
     "type": "object"
    },
+   "Mejor": {
+    "additionalProperties": false,
+    "properties": {
+     "aprox": {
+      "title": "Aprox",
+      "type": "boolean"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "t": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "T"
+     }
+    },
+    "required": [
+     "t",
+     "aprox",
+     "id",
+     "fecha",
+     "nombre",
+     "km"
+    ],
+    "title": "Mejor",
+    "type": "object"
+   },
+   "Menu": {
+    "additionalProperties": false,
+    "properties": {
+     "items": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "titulo",
+     "items"
+    ],
+    "title": "Menu",
+    "type": "object"
+   },
+   "Mes": {
+    "additionalProperties": false,
+    "properties": {
+     "mes": {
+      "title": "Mes",
+      "type": "string"
+     },
+     "semanas": {
+      "items": {
+       "items": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/Celda"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "type": "array"
+      },
+      "title": "Semanas",
+      "type": "array"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "mes",
+     "titulo",
+     "semanas"
+    ],
+    "title": "Mes",
+    "type": "object"
+   },
    "Nota": {
     "additionalProperties": false,
     "properties": {
@@ -713,6 +4597,574 @@
     "title": "Notas",
     "type": "object"
    },
+   "Nutricion": {
+    "additionalProperties": false,
+    "properties": {
+     "escenarios": {
+      "items": {
+       "maxItems": 5,
+       "minItems": 5,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Escenarios",
+      "type": "array"
+     },
+     "gasto": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Gasto",
+      "type": "array"
+     },
+     "kpis": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Kpis",
+      "type": "array"
+     },
+     "menus": {
+      "items": {
+       "$ref": "#/components/schemas/Menu"
+      },
+      "title": "Menus",
+      "type": "array"
+     },
+     "meta": {
+      "title": "Meta",
+      "type": "string"
+     },
+     "notaGasto": {
+      "title": "Notagasto",
+      "type": "string"
+     },
+     "notaTipos": {
+      "title": "Notatipos",
+      "type": "string"
+     },
+     "peso": {
+      "items": {
+       "$ref": "#/components/schemas/Pesaje"
+      },
+      "title": "Peso",
+      "type": "array"
+     },
+     "reglas": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Reglas",
+      "type": "array"
+     },
+     "sinPeso": {
+      "title": "Sinpeso",
+      "type": "string"
+     },
+     "tipos": {
+      "items": {
+       "$ref": "#/components/schemas/TipoDieta"
+      },
+      "title": "Tipos",
+      "type": "array"
+     }
+    },
+    "required": [
+     "gasto",
+     "escenarios",
+     "meta",
+     "notaGasto",
+     "kpis",
+     "tipos",
+     "notaTipos",
+     "peso",
+     "sinPeso",
+     "menus",
+     "reglas"
+    ],
+    "title": "Nutricion",
+    "type": "object"
+   },
+   "Objetivo": {
+    "additionalProperties": true,
+    "properties": {
+     "media": {
+      "title": "Media",
+      "type": "string"
+     },
+     "peso_kg": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Peso Kg"
+     },
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     }
+    },
+    "required": [
+     "media",
+     "peso_kg",
+     "texto"
+    ],
+    "title": "Objetivo",
+    "type": "object"
+   },
+   "Orden": {
+    "additionalProperties": false,
+    "properties": {
+     "cal": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Cal",
+      "type": "array"
+     },
+     "date": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Date",
+      "type": "array"
+     },
+     "dist": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Dist",
+      "type": "array"
+     },
+     "dur": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Dur",
+      "type": "array"
+     }
+    },
+    "required": [
+     "date",
+     "dist",
+     "dur",
+     "cal"
+    ],
+    "title": "Orden",
+    "type": "object"
+   },
+   "Paso": {
+    "additionalProperties": false,
+    "properties": {
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "titulo",
+     "texto"
+    ],
+    "title": "Paso",
+    "type": "object"
+   },
+   "Pasos30": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "kcal": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Kcal"
+     },
+     "kcal_activas": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Kcal Activas"
+     },
+     "objetivo": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Objetivo"
+     },
+     "pasos": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pasos"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct"
+     }
+    },
+    "required": [
+     "fecha",
+     "pct"
+    ],
+    "title": "Pasos30",
+    "type": "object"
+   },
+   "PasosDia": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "kcal": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Kcal"
+     },
+     "kcal_activas": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Kcal Activas"
+     },
+     "objetivo": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Objetivo"
+     },
+     "pasos": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Pasos"
+     }
+    },
+    "required": [
+     "fecha",
+     "pasos",
+     "objetivo",
+     "kcal",
+     "kcal_activas"
+    ],
+    "title": "PasosDia",
+    "type": "object"
+   },
+   "PasosHoy": {
+    "additionalProperties": false,
+    "properties": {
+     "dias": {
+      "title": "Dias",
+      "type": "integer"
+     },
+     "diasObjetivo": {
+      "title": "Diasobjetivo",
+      "type": "integer"
+     },
+     "enCurso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Encurso"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "kcal": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Kcal"
+     },
+     "kcal7": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Kcal7"
+     },
+     "kcal_activas": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Kcal Activas"
+     },
+     "objetivo": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Objetivo"
+     },
+     "pasos": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Pasos"
+     },
+     "pasos7": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Pasos7"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct"
+     },
+     "textoKcal": {
+      "title": "Textokcal",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fecha",
+     "textoKcal",
+     "enCurso",
+     "pasos",
+     "objetivo",
+     "kcal",
+     "kcal_activas",
+     "pct",
+     "pasos7",
+     "kcal7",
+     "diasObjetivo",
+     "dias"
+    ],
+    "title": "PasosHoy",
+    "type": "object"
+   },
+   "Periodo": {
+    "additionalProperties": false,
+    "properties": {
+     "combos": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Combo"
+      },
+      "title": "Combos",
+      "type": "object"
+     },
+     "dias": {
+      "title": "Dias",
+      "type": "integer"
+     },
+     "tipos": {
+      "items": {
+       "$ref": "#/components/schemas/TipoN"
+      },
+      "title": "Tipos",
+      "type": "array"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "dias",
+     "total",
+     "tipos",
+     "combos"
+    ],
+    "title": "Periodo",
+    "type": "object"
+   },
+   "Pesaje": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "kg": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Kg"
+     }
+    },
+    "required": [
+     "fecha",
+     "kg"
+    ],
+    "title": "Pesaje",
+    "type": "object"
+   },
    "Peso": {
     "additionalProperties": false,
     "properties": {
@@ -756,6 +5208,149 @@
      "kg"
     ],
     "title": "PesoNuevo",
+    "type": "object"
+   },
+   "PesoPlan": {
+    "additionalProperties": false,
+    "properties": {
+     "profile": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profile"
+     },
+     "series": {
+      "items": {
+       "$ref": "#/components/schemas/Pesaje"
+      },
+      "title": "Series",
+      "type": "array"
+     }
+    },
+    "required": [
+     "profile",
+     "series"
+    ],
+    "title": "PesoPlan",
+    "type": "object"
+   },
+   "PesoVista": {
+    "additionalProperties": false,
+    "properties": {
+     "aviso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Aviso"
+     },
+     "campos": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/CampoPeso"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Campos"
+     },
+     "columnas": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Columna"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Columnas"
+     },
+     "fecha": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Fecha"
+     },
+     "historial": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Bascula"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Historial"
+     },
+     "mediciones": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Mediciones"
+     },
+     "proxima": {
+      "title": "Proxima",
+      "type": "string"
+     },
+     "series": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SeriesPeso"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "vacio": {
+      "title": "Vacio",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "vacio",
+     "proxima"
+    ],
+    "title": "PesoVista",
     "type": "object"
    },
    "Pesos": {
@@ -827,6 +5422,163 @@
     "title": "PlanCambio",
     "type": "object"
    },
+   "PlanDashboard": {
+    "additionalProperties": false,
+    "properties": {
+     "bascula": {
+      "items": {
+       "$ref": "#/components/schemas/Bascula"
+      },
+      "title": "Bascula",
+      "type": "array"
+     },
+     "coach": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Coach"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "detail": {
+      "additionalProperties": true,
+      "title": "Detail",
+      "type": "object"
+     },
+     "dias": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/SesionDia"
+      },
+      "title": "Dias",
+      "type": "object"
+     },
+     "equilibrio": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Equilibrio"
+     },
+     "estado": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Estado"
+     },
+     "health": {
+      "items": {
+       "$ref": "#/components/schemas/SaludDia"
+      },
+      "title": "Health",
+      "type": "array"
+     },
+     "lt": {
+      "items": {
+       "$ref": "#/components/schemas/Umbral"
+      },
+      "title": "Lt",
+      "type": "array"
+     },
+     "material": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Material"
+     },
+     "pred": {
+      "items": {
+       "$ref": "#/components/schemas/PrediccionDia"
+      },
+      "title": "Pred",
+      "type": "array"
+     },
+     "races": {
+      "items": {
+       "$ref": "#/components/schemas/Carrera"
+      },
+      "title": "Races",
+      "type": "array"
+     },
+     "stats": {
+      "items": {
+       "$ref": "#/components/schemas/PasosDia"
+      },
+      "title": "Stats",
+      "type": "array"
+     },
+     "sync": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sync"
+     },
+     "textos": {
+      "$ref": "#/components/schemas/Textos"
+     },
+     "vo2": {
+      "items": {
+       "$ref": "#/components/schemas/Vo2Dia"
+      },
+      "title": "Vo2",
+      "type": "array"
+     },
+     "weeks": {
+      "items": {
+       "$ref": "#/components/schemas/Semana"
+      },
+      "title": "Weeks",
+      "type": "array"
+     },
+     "weight": {
+      "$ref": "#/components/schemas/PesoPlan"
+     }
+    },
+    "required": [
+     "races",
+     "weeks",
+     "detail",
+     "dias",
+     "textos",
+     "weight",
+     "bascula",
+     "lt",
+     "stats",
+     "sync",
+     "health",
+     "vo2",
+     "pred",
+     "material",
+     "estado",
+     "equilibrio",
+     "coach"
+    ],
+    "title": "PlanDashboard",
+    "type": "object"
+   },
    "PlanEntrada": {
     "additionalProperties": false,
     "properties": {
@@ -860,13 +5612,191 @@
     "title": "PlanEntrada",
     "type": "object"
    },
+   "PlanGuardado": {
+    "additionalProperties": true,
+    "description": "El plan tal como está en la base (GET /plan).",
+    "properties": {
+     "carreras": {
+      "items": {
+       "$ref": "#/components/schemas/Carrera"
+      },
+      "title": "Carreras",
+      "type": "array"
+     },
+     "detalle": {
+      "additionalProperties": true,
+      "title": "Detalle",
+      "type": "object"
+     },
+     "dias": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/SesionDia"
+      },
+      "title": "Dias",
+      "type": "object"
+     },
+     "semanas": {
+      "items": {
+       "$ref": "#/components/schemas/Semana"
+      },
+      "title": "Semanas",
+      "type": "array"
+     },
+     "textos": {
+      "additionalProperties": true,
+      "title": "Textos",
+      "type": "object"
+     }
+    },
+    "required": [
+     "carreras",
+     "semanas",
+     "detalle",
+     "dias",
+     "textos"
+    ],
+    "title": "PlanGuardado",
+    "type": "object"
+   },
+   "PlanPestana": {
+    "additionalProperties": false,
+    "properties": {
+     "claves": {
+      "items": {
+       "$ref": "#/components/schemas/Clave"
+      },
+      "title": "Claves",
+      "type": "array"
+     },
+     "coloresFase": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Coloresfase",
+      "type": "object"
+     },
+     "cumplimiento": {
+      "items": {
+       "$ref": "#/components/schemas/Cumplimiento"
+      },
+      "title": "Cumplimiento",
+      "type": "array"
+     },
+     "fases": {
+      "items": {
+       "$ref": "#/components/schemas/Fase"
+      },
+      "title": "Fases",
+      "type": "array"
+     },
+     "kmDia": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "title": "Kmdia",
+      "type": "object"
+     },
+     "media": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Media"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "mesDesde": {
+      "title": "Mesdesde",
+      "type": "string"
+     },
+     "mesHasta": {
+      "title": "Meshasta",
+      "type": "string"
+     },
+     "objetivo": {
+      "title": "Objetivo",
+      "type": "string"
+     },
+     "proximas": {
+      "items": {
+       "$ref": "#/components/schemas/Proxima"
+      },
+      "title": "Proximas",
+      "type": "array"
+     },
+     "ritmos": {
+      "items": {
+       "$ref": "#/components/schemas/Ritmo"
+      },
+      "title": "Ritmos",
+      "type": "array"
+     },
+     "ritmosNota": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ritmosnota"
+     },
+     "semanaActual": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SemanaActual"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "semanaTipo": {
+      "title": "Semanatipo",
+      "type": "string"
+     },
+     "zaraKm": {
+      "items": {
+       "$ref": "#/components/schemas/ZaraKm"
+      },
+      "title": "Zarakm",
+      "type": "array"
+     }
+    },
+    "required": [
+     "objetivo",
+     "semanaTipo",
+     "mesDesde",
+     "mesHasta",
+     "fases",
+     "coloresFase",
+     "semanaActual",
+     "media",
+     "proximas",
+     "cumplimiento",
+     "ritmos",
+     "ritmosNota",
+     "claves",
+     "kmDia",
+     "zaraKm"
+    ],
+    "title": "PlanPestana",
+    "type": "object"
+   },
    "PlanResponse": {
     "additionalProperties": false,
     "properties": {
      "plan": {
-      "additionalProperties": true,
-      "title": "Plan",
-      "type": "object"
+      "$ref": "#/components/schemas/PlanGuardado"
      },
      "version": {
       "title": "Version",
@@ -894,6 +5824,1542 @@
     "title": "PlanVersion",
     "type": "object"
    },
+   "PorTipo": {
+    "additionalProperties": false,
+    "properties": {
+     "pct": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Pct"
+     },
+     "seg": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Seg"
+     },
+     "tipo": {
+      "title": "Tipo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "tipo",
+     "seg",
+     "pct"
+    ],
+    "title": "PorTipo",
+    "type": "object"
+   },
+   "PrediccionDia": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "maraton": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Maraton"
+     },
+     "media": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Media"
+     },
+     "t10k": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "T10K"
+     },
+     "t5k": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "T5K"
+     }
+    },
+    "required": [
+     "fecha",
+     "t5k",
+     "t10k",
+     "media",
+     "maraton"
+    ],
+    "title": "PrediccionDia",
+    "type": "object"
+   },
+   "PrediccionVista": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "filas": {
+      "items": {
+       "$ref": "#/components/schemas/FilaPrediccion"
+      },
+      "title": "Filas",
+      "type": "array"
+     },
+     "nota": {
+      "title": "Nota",
+      "type": "string"
+     },
+     "serie": {
+      "items": {
+       "$ref": "#/components/schemas/PuntoMedia"
+      },
+      "title": "Serie",
+      "type": "array"
+     }
+    },
+    "required": [
+     "fecha",
+     "nota",
+     "filas",
+     "serie"
+    ],
+    "title": "PrediccionVista",
+    "type": "object"
+   },
+   "Proxima": {
+    "additionalProperties": false,
+    "properties": {
+     "dias": {
+      "title": "Dias",
+      "type": "integer"
+     },
+     "distancia": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Distancia"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "provisional": {
+      "title": "Provisional",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "nombre",
+     "distancia",
+     "provisional",
+     "fecha",
+     "dias"
+    ],
+    "title": "Proxima",
+    "type": "object"
+   },
+   "Pulso": {
+    "additionalProperties": false,
+    "properties": {
+     "dif": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Diferencia"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "fresca": {
+      "title": "Fresca",
+      "type": "boolean"
+     },
+     "media7": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Media7"
+     },
+     "ppm": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ppm"
+     }
+    },
+    "required": [
+     "fecha",
+     "fresca",
+     "ppm",
+     "media7",
+     "dif"
+    ],
+    "title": "Pulso",
+    "type": "object"
+   },
+   "Punto": {
+    "additionalProperties": false,
+    "properties": {
+     "icono": {
+      "title": "Icono",
+      "type": "string"
+     },
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "icono",
+     "titulo",
+     "texto"
+    ],
+    "title": "Punto",
+    "type": "object"
+   },
+   "PuntoMedia": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "media": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Media"
+     }
+    },
+    "required": [
+     "fecha",
+     "media"
+    ],
+    "title": "PuntoMedia",
+    "type": "object"
+   },
+   "PuntoY": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "y": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Y"
+     }
+    },
+    "required": [
+     "fecha",
+     "y"
+    ],
+    "title": "PuntoY",
+    "type": "object"
+   },
+   "Record": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Valor"
+     }
+    },
+    "required": [
+     "id",
+     "fecha",
+     "nombre",
+     "km",
+     "valor"
+    ],
+    "title": "Record",
+    "type": "object"
+   },
+   "Records": {
+    "additionalProperties": false,
+    "properties": {
+     "calorias": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Record"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "desnivel": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Record"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "larga": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Record"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "ritmo": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Record"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "vo2": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Record"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "larga",
+     "ritmo",
+     "desnivel",
+     "calorias",
+     "vo2"
+    ],
+    "title": "Records",
+    "type": "object"
+   },
+   "Recuperacion": {
+    "additionalProperties": false,
+    "properties": {
+     "bb": {
+      "$ref": "#/components/schemas/BodyBattery"
+     },
+     "estado": {
+      "enum": [
+       "ok",
+       "warn",
+       "bad",
+       "neutral"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "faltan": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Faltan"
+     },
+     "motivos": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Motivos",
+      "type": "array"
+     },
+     "nivel": {
+      "title": "Nivel",
+      "type": "integer"
+     },
+     "pulso": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Pulso"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "sueno": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Sueno"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     },
+     "vfc": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Vfc"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "nivel",
+     "estado",
+     "titulo",
+     "texto",
+     "motivos",
+     "faltan",
+     "sueno",
+     "vfc",
+     "pulso",
+     "bb"
+    ],
+    "title": "Recuperacion",
+    "type": "object"
+   },
+   "Resumen": {
+    "additionalProperties": false,
+    "properties": {
+     "bien": {
+      "items": {
+       "$ref": "#/components/schemas/Punto"
+      },
+      "title": "Bien",
+      "type": "array"
+     },
+     "color": {
+      "title": "Color",
+      "type": "string"
+     },
+     "fecha": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fecha"
+     },
+     "frases": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Frases",
+      "type": "array"
+     },
+     "kpi": {
+      "items": {
+       "$ref": "#/components/schemas/KpiResumen"
+      },
+      "title": "Kpi",
+      "type": "array"
+     },
+     "notas": {
+      "items": {
+       "$ref": "#/components/schemas/Punto"
+      },
+      "title": "Notas",
+      "type": "array"
+     },
+     "prioridades": {
+      "items": {
+       "$ref": "#/components/schemas/Punto"
+      },
+      "title": "Prioridades",
+      "type": "array"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     },
+     "vigilar": {
+      "items": {
+       "$ref": "#/components/schemas/Punto"
+      },
+      "title": "Vigilar",
+      "type": "array"
+     },
+     "volumen": {
+      "items": {
+       "$ref": "#/components/schemas/Barra"
+      },
+      "title": "Volumen",
+      "type": "array"
+     }
+    },
+    "required": [
+     "fecha",
+     "titulo",
+     "color",
+     "frases",
+     "kpi",
+     "prioridades",
+     "bien",
+     "vigilar",
+     "notas",
+     "volumen"
+    ],
+    "title": "Resumen",
+    "type": "object"
+   },
+   "Ritmo": {
+    "additionalProperties": false,
+    "properties": {
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "ritmo": {
+      "title": "Ritmo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "nombre",
+     "ritmo"
+    ],
+    "title": "Ritmo",
+    "type": "object"
+   },
+   "Salud": {
+    "additionalProperties": false,
+    "properties": {
+     "pasos": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PasosHoy"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "recuperacion": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Recuperacion"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "sincronizacion": {
+      "$ref": "#/components/schemas/Sincronizacion"
+     }
+    },
+    "required": [
+     "recuperacion",
+     "pasos",
+     "sincronizacion"
+    ],
+    "title": "Salud",
+    "type": "object"
+   },
+   "SaludDia": {
+    "additionalProperties": false,
+    "properties": {
+     "bb_despertar": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bb Despertar"
+     },
+     "bb_max": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bb Max"
+     },
+     "bb_min": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bb Min"
+     },
+     "estres": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Estres"
+     },
+     "fc_reposo": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fc Reposo"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "profundo_h": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profundo H"
+     },
+     "rem_h": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rem H"
+     },
+     "sueno_h": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sueno H"
+     },
+     "sueno_pts": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sueno Pts"
+     },
+     "vfc": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vfc"
+     },
+     "vfc_7d": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vfc 7D"
+     },
+     "vfc_alta": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vfc Alta"
+     },
+     "vfc_baja": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vfc Baja"
+     },
+     "vfc_estado": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vfc Estado"
+     }
+    },
+    "required": [
+     "fecha",
+     "sueno_h",
+     "sueno_pts",
+     "profundo_h",
+     "rem_h",
+     "vfc",
+     "vfc_7d",
+     "vfc_estado",
+     "vfc_baja",
+     "vfc_alta",
+     "fc_reposo",
+     "bb_despertar",
+     "bb_max",
+     "bb_min",
+     "estres"
+    ],
+    "title": "SaludDia",
+    "type": "object"
+   },
+   "Semana": {
+    "additionalProperties": true,
+    "properties": {
+     "carrera": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Carrera"
+     },
+     "clave": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Clave"
+     },
+     "cuestas": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Cuestas"
+     },
+     "fase": {
+      "title": "Fase",
+      "type": "string"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "larga": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Larga"
+     },
+     "lunes": {
+      "title": "Lunes",
+      "type": "string"
+     },
+     "n": {
+      "title": "N",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "n",
+     "lunes",
+     "fase",
+     "km"
+    ],
+    "title": "Semana",
+    "type": "object"
+   },
+   "SemanaActual": {
+    "additionalProperties": false,
+    "properties": {
+     "bloque": {
+      "title": "Bloque",
+      "type": "string"
+     },
+     "dias": {
+      "items": {
+       "$ref": "#/components/schemas/DiaSemana"
+      },
+      "title": "Dias",
+      "type": "array"
+     },
+     "fase": {
+      "title": "Fase",
+      "type": "string"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "n": {
+      "title": "N",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "n",
+     "fase",
+     "bloque",
+     "km",
+     "dias"
+    ],
+    "title": "SemanaActual",
+    "type": "object"
+   },
+   "SemanaAgenda": {
+    "additionalProperties": false,
+    "properties": {
+     "km": {
+      "title": "Km",
+      "type": "string"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "titulo",
+     "km"
+    ],
+    "title": "SemanaAgenda",
+    "type": "object"
+   },
+   "SemanaPlan": {
+    "additionalProperties": false,
+    "properties": {
+     "carrera": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Carrera"
+     },
+     "clave": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Clave"
+     },
+     "cuestas": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Cuestas"
+     },
+     "fase": {
+      "title": "Fase",
+      "type": "string"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "larga": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Larga"
+     },
+     "lunes": {
+      "title": "Lunes",
+      "type": "string"
+     },
+     "n": {
+      "title": "N",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "n",
+     "lunes",
+     "fase",
+     "km"
+    ],
+    "title": "SemanaPlan",
+    "type": "object"
+   },
+   "SeriesActividad": {
+    "additionalProperties": false,
+    "properties": {
+     "cad": {
+      "anyOf": [
+       {
+        "items": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Cad"
+     },
+     "el": {
+      "anyOf": [
+       {
+        "items": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "El"
+     },
+     "hr": {
+      "anyOf": [
+       {
+        "items": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Hr"
+     },
+     "pw": {
+      "anyOf": [
+       {
+        "items": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pw"
+     },
+     "sp": {
+      "anyOf": [
+       {
+        "items": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sp"
+     },
+     "t": {
+      "anyOf": [
+       {
+        "items": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "T"
+     }
+    },
+    "title": "SeriesActividad",
+    "type": "object"
+   },
+   "SeriesCarreras": {
+    "additionalProperties": false,
+    "properties": {
+     "ef": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Ef",
+      "type": "array"
+     },
+     "efMedia": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Efmedia",
+      "type": "array"
+     },
+     "fc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Fc",
+      "type": "array"
+     },
+     "inicio": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Inicio",
+      "type": "array"
+     },
+     "ritmo": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "title": "Ritmo",
+      "type": "array"
+     },
+     "ritmoMedia": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Ritmomedia",
+      "type": "array"
+     }
+    },
+    "required": [
+     "inicio",
+     "ritmo",
+     "ritmoMedia",
+     "fc",
+     "ef",
+     "efMedia"
+    ],
+    "title": "SeriesCarreras",
+    "type": "object"
+   },
+   "SeriesPeso": {
+    "additionalProperties": false,
+    "properties": {
+     "agua": {
+      "items": {
+       "$ref": "#/components/schemas/PuntoY"
+      },
+      "title": "Agua",
+      "type": "array"
+     },
+     "grasa": {
+      "items": {
+       "$ref": "#/components/schemas/PuntoY"
+      },
+      "title": "Grasa",
+      "type": "array"
+     },
+     "musculo": {
+      "items": {
+       "$ref": "#/components/schemas/PuntoY"
+      },
+      "title": "Musculo",
+      "type": "array"
+     },
+     "peso": {
+      "items": {
+       "$ref": "#/components/schemas/PuntoY"
+      },
+      "title": "Peso",
+      "type": "array"
+     }
+    },
+    "required": [
+     "peso",
+     "musculo",
+     "grasa",
+     "agua"
+    ],
+    "title": "SeriesPeso",
+    "type": "object"
+   },
+   "SesionCorta": {
+    "additionalProperties": false,
+    "properties": {
+     "icono": {
+      "title": "Icono",
+      "type": "string"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     }
+    },
+    "required": [
+     "icono",
+     "label",
+     "km"
+    ],
+    "title": "SesionCorta",
+    "type": "object"
+   },
+   "SesionDia": {
+    "additionalProperties": true,
+    "properties": {
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Km"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "t": {
+      "title": "T",
+      "type": "string"
+     }
+    },
+    "required": [
+     "t",
+     "label"
+    ],
+    "title": "SesionDia",
+    "type": "object"
+   },
+   "Sincronizacion": {
+    "additionalProperties": false,
+    "properties": {
+     "aviso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aviso"
+     },
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     }
+    },
+    "required": [
+     "texto",
+     "aviso"
+    ],
+    "title": "Sincronizacion",
+    "type": "object"
+   },
    "SincronizacionResumen": {
     "additionalProperties": false,
     "properties": {
@@ -915,6 +7381,178 @@
      }
     },
     "title": "SincronizacionResumen",
+    "type": "object"
+   },
+   "Sueno": {
+    "additionalProperties": false,
+    "properties": {
+     "dif": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Diferencia"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "fresca": {
+      "title": "Fresca",
+      "type": "boolean"
+     },
+     "h": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "H"
+     },
+     "profundo_h": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profundo H"
+     },
+     "pts": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pts"
+     },
+     "rem_h": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rem H"
+     }
+    },
+    "required": [
+     "fecha",
+     "fresca",
+     "h",
+     "pts",
+     "profundo_h",
+     "rem_h",
+     "dif"
+    ],
+    "title": "Sueno",
+    "type": "object"
+   },
+   "Sueno30": {
+    "additionalProperties": false,
+    "properties": {
+     "fc_reposo": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fc Reposo"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "nivel": {
+      "enum": [
+       "ok",
+       "warn",
+       "bad",
+       "neutral"
+      ],
+      "title": "Nivel",
+      "type": "string"
+     },
+     "sueno_h": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sueno H"
+     },
+     "sueno_pts": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sueno Pts"
+     },
+     "vfc": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vfc"
+     }
+    },
+    "required": [
+     "fecha",
+     "sueno_h",
+     "sueno_pts",
+     "nivel",
+     "vfc",
+     "fc_reposo"
+    ],
+    "title": "Sueno30",
     "type": "object"
    },
    "SyncPeticion": {
@@ -943,6 +7581,582 @@
     "title": "SyncResponse",
     "type": "object"
    },
+   "TextoFila": {
+    "additionalProperties": false,
+    "properties": {
+     "dif": {
+      "title": "Dif",
+      "type": "string"
+     },
+     "nueva": {
+      "title": "Nueva",
+      "type": "string"
+     },
+     "pct": {
+      "title": "Pct",
+      "type": "string"
+     },
+     "ref": {
+      "title": "Ref",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ref",
+     "nueva",
+     "dif",
+     "pct"
+    ],
+    "title": "TextoFila",
+    "type": "object"
+   },
+   "Textos": {
+    "additionalProperties": true,
+    "properties": {
+     "bloques": {
+      "items": {
+       "$ref": "#/components/schemas/Bloque"
+      },
+      "title": "Bloques",
+      "type": "array"
+     },
+     "objetivo": {
+      "$ref": "#/components/schemas/Objetivo"
+     },
+     "semana_tipo": {
+      "title": "Semana Tipo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "objetivo",
+     "bloques",
+     "semana_tipo"
+    ],
+    "title": "Textos",
+    "type": "object"
+   },
+   "TipoActividad": {
+    "additionalProperties": false,
+    "properties": {
+     "color": {
+      "title": "Color",
+      "type": "string"
+     },
+     "icono": {
+      "title": "Icono",
+      "type": "string"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     }
+    },
+    "required": [
+     "nombre",
+     "icono",
+     "color"
+    ],
+    "title": "TipoActividad",
+    "type": "object"
+   },
+   "TipoDieta": {
+    "additionalProperties": false,
+    "properties": {
+     "col": {
+      "title": "Col",
+      "type": "string"
+     },
+     "con": {
+      "title": "Con",
+      "type": "string"
+     },
+     "cuando": {
+      "title": "Cuando",
+      "type": "string"
+     },
+     "hc": {
+      "title": "Hc",
+      "type": "string"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "sin": {
+      "title": "Sin",
+      "type": "string"
+     }
+    },
+    "required": [
+     "col",
+     "nombre",
+     "cuando",
+     "con",
+     "sin",
+     "hc"
+    ],
+    "title": "TipoDieta",
+    "type": "object"
+   },
+   "TipoN": {
+    "additionalProperties": false,
+    "properties": {
+     "n": {
+      "title": "N",
+      "type": "integer"
+     },
+     "tipo": {
+      "title": "Tipo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "tipo",
+     "n"
+    ],
+    "title": "TipoN",
+    "type": "object"
+   },
+   "Totales": {
+    "additionalProperties": false,
+    "properties": {
+     "carreras": {
+      "title": "Carreras",
+      "type": "integer"
+     },
+     "dias": {
+      "title": "Dias",
+      "type": "integer"
+     },
+     "horas": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Horas"
+     },
+     "kcal": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Kcal"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Km"
+     },
+     "n": {
+      "title": "N",
+      "type": "integer"
+     },
+     "rk": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Rk"
+     },
+     "rt": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Rt"
+     }
+    },
+    "required": [
+     "n",
+     "dias",
+     "km",
+     "horas",
+     "kcal",
+     "rk",
+     "rt",
+     "carreras"
+    ],
+    "title": "Totales",
+    "type": "object"
+   },
+   "Umbral": {
+    "additionalProperties": false,
+    "properties": {
+     "fc": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fc"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "potencia": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Potencia"
+     },
+     "velocidad": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Velocidad"
+     }
+    },
+    "required": [
+     "fecha",
+     "velocidad",
+     "fc",
+     "potencia"
+    ],
+    "title": "Umbral",
+    "type": "object"
+   },
+   "UmbralVista": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "kpis": {
+      "items": {
+       "$ref": "#/components/schemas/KpiUmbral"
+      },
+      "title": "Kpis",
+      "type": "array"
+     },
+     "mediciones": {
+      "title": "Mediciones",
+      "type": "integer"
+     },
+     "peso": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Peso"
+     }
+    },
+    "required": [
+     "fecha",
+     "mediciones",
+     "peso",
+     "kpis"
+    ],
+    "title": "UmbralVista",
+    "type": "object"
+   },
+   "ValorSemana": {
+    "additionalProperties": false,
+    "properties": {
+     "lunes": {
+      "title": "Lunes",
+      "type": "string"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Valor"
+     }
+    },
+    "required": [
+     "lunes",
+     "valor"
+    ],
+    "title": "ValorSemana",
+    "type": "object"
+   },
+   "Vfc": {
+    "additionalProperties": false,
+    "properties": {
+     "alta": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alta"
+     },
+     "baja": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Baja"
+     },
+     "estado": {
+      "title": "Estado",
+      "type": "string"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "fresca": {
+      "title": "Fresca",
+      "type": "boolean"
+     },
+     "media7": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Media7"
+     },
+     "ms": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ms"
+     }
+    },
+    "required": [
+     "fecha",
+     "fresca",
+     "ms",
+     "estado",
+     "baja",
+     "alta",
+     "media7"
+    ],
+    "title": "Vfc",
+    "type": "object"
+   },
+   "Vistas": {
+    "additionalProperties": false,
+    "properties": {
+     "actividad": {
+      "$ref": "#/components/schemas/ActividadVista"
+     },
+     "agenda": {
+      "items": {
+       "$ref": "#/components/schemas/DiaAgendaPlan"
+      },
+      "title": "Agenda",
+      "type": "array"
+     },
+     "agendaDias": {
+      "$ref": "#/components/schemas/AgendaDias"
+     },
+     "articulos": {
+      "items": {
+       "$ref": "#/components/schemas/Articulo"
+      },
+      "title": "Articulos",
+      "type": "array"
+     },
+     "calendarioComidas": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CalendarioComidas"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "carreras": {
+      "items": {
+       "$ref": "#/components/schemas/CarreraVista"
+      },
+      "title": "Carreras",
+      "type": "array"
+     },
+     "coherencia": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Coherencia",
+      "type": "array"
+     },
+     "comidaHoy": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ComidaDia"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "forma": {
+      "$ref": "#/components/schemas/FormaVista"
+     },
+     "generado": {
+      "title": "Generado",
+      "type": "string"
+     },
+     "hechas": {
+      "additionalProperties": {
+       "items": {
+        "$ref": "#/components/schemas/Hecha"
+       },
+       "type": "array"
+      },
+      "title": "Hechas",
+      "type": "object"
+     },
+     "hoy": {
+      "title": "Hoy",
+      "type": "string"
+     },
+     "kmSemanas": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/KmSemana"
+      },
+      "title": "Kmsemanas",
+      "type": "object"
+     },
+     "nutricion": {
+      "$ref": "#/components/schemas/Nutricion"
+     },
+     "peso": {
+      "$ref": "#/components/schemas/PesoVista"
+     },
+     "planPestana": {
+      "$ref": "#/components/schemas/PlanPestana"
+     },
+     "resumen": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Resumen"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "salud": {
+      "$ref": "#/components/schemas/Salud"
+     },
+     "semanas": {
+      "items": {
+       "$ref": "#/components/schemas/SemanaPlan"
+      },
+      "title": "Semanas",
+      "type": "array"
+     },
+     "version": {
+      "title": "Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "version",
+     "generado",
+     "hoy",
+     "agenda",
+     "hechas",
+     "salud",
+     "forma",
+     "actividad",
+     "agendaDias",
+     "nutricion",
+     "comidaHoy",
+     "calendarioComidas",
+     "planPestana",
+     "semanas",
+     "carreras",
+     "resumen",
+     "kmSemanas",
+     "peso",
+     "articulos",
+     "coherencia"
+    ],
+    "title": "Vistas",
+    "type": "object"
+   },
    "VistasResponse": {
     "additionalProperties": false,
     "properties": {
@@ -959,9 +8173,7 @@
       "type": "integer"
      },
      "views": {
-      "additionalProperties": true,
-      "title": "Views",
-      "type": "object"
+      "$ref": "#/components/schemas/Vistas"
      }
     },
     "required": [
@@ -971,6 +8183,264 @@
      "views"
     ],
     "title": "VistasResponse",
+    "type": "object"
+   },
+   "Vo2Dia": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Valor"
+     }
+    },
+    "required": [
+     "fecha",
+     "valor"
+    ],
+    "title": "Vo2Dia",
+    "type": "object"
+   },
+   "Vo2Vista": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "serie": {
+      "items": {
+       "$ref": "#/components/schemas/Vo2Dia"
+      },
+      "title": "Serie",
+      "type": "array"
+     },
+     "tresMeses": {
+      "$ref": "#/components/schemas/CambioVo2"
+     },
+     "unAnyo": {
+      "$ref": "#/components/schemas/CambioVo2"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Valor"
+     }
+    },
+    "required": [
+     "valor",
+     "fecha",
+     "tresMeses",
+     "unAnyo",
+     "serie"
+    ],
+    "title": "Vo2Vista",
+    "type": "object"
+   },
+   "VolumenSemanas": {
+    "additionalProperties": false,
+    "properties": {
+     "h": {
+      "items": {
+       "$ref": "#/components/schemas/ValorSemana"
+      },
+      "title": "H",
+      "type": "array"
+     },
+     "km": {
+      "items": {
+       "$ref": "#/components/schemas/ValorSemana"
+      },
+      "title": "Km",
+      "type": "array"
+     },
+     "n": {
+      "items": {
+       "$ref": "#/components/schemas/ValorSemana"
+      },
+      "title": "N",
+      "type": "array"
+     }
+    },
+    "required": [
+     "km",
+     "h",
+     "n"
+    ],
+    "title": "VolumenSemanas",
+    "type": "object"
+   },
+   "Zapatilla": {
+    "additionalProperties": false,
+    "properties": {
+     "actividades": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actividades"
+     },
+     "aviso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aviso"
+     },
+     "estado": {
+      "enum": [
+       "ok",
+       "warn",
+       "bad",
+       "neutral"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Km"
+     },
+     "limite_km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Limite Km"
+     },
+     "nombre": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nombre"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct"
+     }
+    },
+    "required": [
+     "nombre",
+     "km",
+     "actividades",
+     "limite_km",
+     "pct",
+     "estado",
+     "aviso"
+    ],
+    "title": "Zapatilla",
+    "type": "object"
+   },
+   "Zapatillas": {
+    "additionalProperties": false,
+    "properties": {
+     "fecha": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fecha"
+     },
+     "pares": {
+      "items": {
+       "$ref": "#/components/schemas/Zapatilla"
+      },
+      "title": "Pares",
+      "type": "array"
+     }
+    },
+    "required": [
+     "fecha",
+     "pares"
+    ],
+    "title": "Zapatillas",
+    "type": "object"
+   },
+   "ZaraKm": {
+    "additionalProperties": false,
+    "properties": {
+     "acumulado": {
+      "title": "Acumulado",
+      "type": "string"
+     },
+     "ritmo": {
+      "title": "Ritmo",
+      "type": "string"
+     },
+     "tramo": {
+      "title": "Tramo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ritmo",
+     "acumulado",
+     "tramo"
+    ],
+    "title": "ZaraKm",
     "type": "object"
    }
   },

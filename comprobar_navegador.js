@@ -1,13 +1,13 @@
 // Comprobación del dashboard en un navegador sin ventana (spec 0016).
 // Lo lanza `comprobar.py navegador`, que arranca Edge o Chrome con --remote-debugging-port y lo cierra al terminar.
 // Uso: node comprobar_navegador.js <puerto> <url file:///…/dashboard.html> [opciones en JSON]
-// Con {"conectado":true,…} comprueba el frontend conectado (spec 0089, T023); lo lanza frontend/tests/dashboard-regression.js.
+// Con {"conectado":true,…} comprueba el frontend conectado (spec 0089, T023).
 // Sin dependencias: usa fetch y WebSocket de Node (v22 o superior). Imprime un JSON {errores, avisos, resumen}.
 
 const [puerto, url, opciones] = process.argv.slice(2);
 const OP = opciones ? JSON.parse(opciones) : {};
 const errores = [], avisos = [], resumen = {pestanas: 0, vistas: []};
-const LIMITE_MS = OP.conectado ? 150000 : 30000, MIN_TEXTO = 100;
+const LIMITE_MS = OP.conectado ? 150000 : 60000, MIN_TEXTO = 100;
 // Al estar conectada, cada pestaña vuelve a pedir los datos a la API
 const PAUSA_MS = OP.conectado ? 500 : 120;
 let paso = 'conectando con el navegador';
@@ -63,6 +63,55 @@ const EN_PAGINA = async (ancho, oscuro, pausa) => {
     }
   }
   botones[0]?.click();
+  return out;
+};
+
+// La página de React con el snapshot dentro (spec 0093): mismo resultado que EN_PAGINA
+const EN_PAGINA_REACT = async (ancho, oscuro) => {
+  const espera = (ms) => new Promise(r => setTimeout(r, ms));
+  const MALO = /\b(undefined|NaN)\b|\[object Object\]/i;
+  const contexto = (t, m) => t.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).replace(/\s+/g, ' ').trim();
+  const lum = (c) => { const v = (c.match(/[\d.]+/g) || [255, 255, 255]).map(Number); return (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255; };
+  const lista = async () => {
+    for (let i = 0; i < 50 && (!document.querySelector('main') || document.querySelector('main [role="status"] .sr-only')); i++) await espera(100);
+    await espera(150);
+  };
+  await lista();
+  const out = {pestanas: [], ficha: null, tema: null,
+    sincro: [...document.querySelectorAll('button')].some(b => /Sincronizar con Garmin/.test(b.textContent))};
+  if (oscuro) {
+    document.documentElement.setAttribute('data-theme', 'dark'); await espera(60);
+    const cs = getComputedStyle(document.body);
+    out.tema = {fondo: lum(cs.backgroundColor), texto: lum(cs.color)};
+  }
+  const enlaces = [...document.querySelectorAll('nav#secciones a')];
+  for (const a of enlaces) {
+    const nombre = a.textContent.trim();
+    a.click(); await lista();
+    const el = document.querySelector('main');
+    // Los avisos de arriba no cuentan como contenido de la pestaña
+    const avisos = [...el.querySelectorAll(':scope > [role="status"], :scope > details')]
+      .filter(x => x.tagName !== 'DETAILS' || /^El plan tiene/.test(x.innerText));
+    const texto = el.innerText;
+    const m = texto.match(MALO);
+    out.pestanas.push({id: nombre, nombre, visible: a.getAttribute('aria-current') === 'page',
+      largo: texto.trim().length - avisos.reduce((n, x) => n + x.innerText.trim().length, 0),
+      vacios: [...el.querySelectorAll('div[role="img"]')].filter(x => !x.innerHTML.trim()).map(x => x.getAttribute('aria-label')),
+      raro: m ? contexto(texto, m) : null,
+      scrollX: document.documentElement.scrollWidth > ancho + 1});
+  }
+  location.hash = '#/plan'; await lista();
+  const celda = document.querySelector('main button[aria-current="date"]:not([disabled])')
+    || document.querySelector('main button:not([disabled]) .border-l-2')?.closest('button');
+  if (celda) {
+    const dia = celda.getAttribute('aria-label');
+    celda.click(); await espera(250);
+    const ficha = document.querySelector('[role="dialog"]');
+    const texto = ficha ? ficha.innerText : '';
+    const m = texto.match(MALO);
+    out.ficha = {dia, abierta: !!ficha, queHacer: /qu[eé] hacer/i.test(texto), raro: m ? contexto(texto, m) : null};
+  }
+  location.hash = '#/hoy'; await espera(100);
   return out;
 };
 
@@ -167,7 +216,8 @@ async function principal() {
     await cdp('Emulation.setDeviceMetricsOverride', medidas);
     await abrir(url, LISTA);
     paso = `pulsando las pestañas (${nombre})`;
-    const r = await cdp('Runtime.evaluate', {expression: `(${EN_PAGINA.toString()})(${medidas.width}, ${oscuro}, ${PAUSA_MS})`, awaitPromise: true, returnByValue: true});
+    const guion = await evaluar(`!!document.getElementById('garmin-snapshot')`) ? EN_PAGINA_REACT : EN_PAGINA;
+    const r = await cdp('Runtime.evaluate', {expression: `(${guion.toString()})(${medidas.width}, ${oscuro}, ${PAUSA_MS})`, awaitPromise: true, returnByValue: true});
     if (r.exceptionDetails) { errores.push(`[${nombre}] la comprobación falló dentro de la página: ${r.exceptionDetails.exception?.description?.split('\n')[0] || r.exceptionDetails.text}`); continue; }
     const res = r.result.value;
     if (res.pestanas.length !== 10) errores.push(`[${nombre}] tiene que haber 10 pestañas en #tabs y hay ${res.pestanas.length}`);

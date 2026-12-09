@@ -1,0 +1,18 @@
+{
+ "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
+ "estado": 200,
+ "cuerpo": {
+  "items": [
+   {
+    "fecha": "2026-11-18",
+    "origen": "manual",
+    "kg": 71.2
+   },
+   {
+    "fecha": "2026-12-02",
+    "origen": "manual",
+    "kg": 70.4
+   }
+  ]
+ }
+}

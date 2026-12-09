@@ -1,0 +1,38 @@
+// Cliente tipado de la API local: loopback, cabecera X-Notas, sin credenciales y sin caché del navegador.
+import createClient from 'openapi-fetch';
+import { ApiError, SIN_PROGRAMA, errorDeRespuesta } from './errors';
+import { crearFetchConEtag, type Fetch } from './etagCache';
+import type { paths } from './generated/schema';
+
+export const ORIGEN_POR_DEFECTO = 'http://127.0.0.1:5182';
+
+export function crearCliente(origen: string = ORIGEN_POR_DEFECTO, base?: Fetch) {
+  return createClient<paths>({
+    baseUrl: origen.replace(/\/+$/, ''),
+    headers: { 'X-Notas': '1' },
+    cache: 'no-store',
+    credentials: 'omit',
+    fetch: crearFetchConEtag(base),
+  });
+}
+
+export type Cliente = ReturnType<typeof crearCliente>;
+
+type Resultado<T> = { data?: T; error?: unknown; response: Response };
+
+/** Los datos de una llamada, o un ApiError con un mensaje que se puede enseñar. */
+export async function datos<T>(llamada: Promise<Resultado<T>>): Promise<T> {
+  let r: Resultado<T>;
+  try {
+    r = await llamada;
+  } catch (e) {
+    // La cancelación de una consulta no es un fallo del programa
+    if (e instanceof DOMException && e.name === 'AbortError') throw e;
+    throw new ApiError('sin_programa', SIN_PROGRAMA);
+  }
+  if (!r.response.ok) throw errorDeRespuesta(r.response.status, r.error);
+  if (r.data === undefined || r.data === null || typeof r.data !== 'object') {
+    throw new ApiError('sin_programa', SIN_PROGRAMA, { estado: r.response.status });
+  }
+  return r.data;
+}

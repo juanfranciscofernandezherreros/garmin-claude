@@ -1,0 +1,29 @@
+import { crearCliente, datos, type Cliente } from '@/api/client';
+import type { Dashboard, VistasRespuesta } from '@/api/types';
+import type { Fuente } from './source';
+
+export function fuenteConectada(origen?: string, cliente: Cliente = crearCliente(origen)): Fuente {
+  return {
+    modo: 'conectado',
+    generado: null,
+    // openapi-fetch convierte las tuplas del esquema en listas: se recupera el tipo generado
+    dashboard: (signal) => datos(cliente.GET('/api/v1/dashboard', { signal })) as Promise<Dashboard>,
+    vistas: (signal) => datos(cliente.GET('/api/v1/vistas', { signal })) as Promise<VistasRespuesta>,
+    comparar: (a, b, signal) => datos(cliente.GET('/api/v1/comparacion', { params: { query: { a, b } }, signal })),
+    sincronizar: () => datos(cliente.POST('/api/v1/sync', {})),
+    notas: {
+      listar: async (signal) => (await datos(cliente.GET('/api/v1/notas', { signal }))).items,
+      crear: (body) => datos(cliente.POST('/api/v1/notas', { body })),
+      editar: (id, body) =>
+        datos(cliente.PATCH('/api/v1/notas/{nota_id}', { params: { path: { nota_id: id } }, body })),
+      borrar: (id) => datos(cliente.DELETE('/api/v1/notas/{nota_id}', { params: { path: { nota_id: id } } })),
+    },
+    comidas: {
+      listar: async (signal) => (await datos(cliente.GET('/api/v1/comidas', { signal }))).items,
+      crear: (body) => datos(cliente.POST('/api/v1/comidas', { body })),
+      editar: (id, body) =>
+        datos(cliente.PATCH('/api/v1/comidas/{comida_id}', { params: { path: { comida_id: id } }, body })),
+      borrar: (id) => datos(cliente.DELETE('/api/v1/comidas/{comida_id}', { params: { path: { comida_id: id } } })),
+    },
+  };
+}

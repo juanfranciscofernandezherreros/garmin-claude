@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme inline {
+  --color-fondo: var(--bg);
+  --color-tarjeta: var(--card);
+  --color-texto: var(--tx);
+  --color-suave: var(--mut);
+  --color-borde: var(--bd);
+  --color-acento: var(--ac);
+  --color-sobre-acento: var(--sobre-ac);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-neutral: var(--neutral);
+  --color-club: var(--club);
+  --shadow-tarjeta: var(--sh);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--tx);
+    font:
+      14px/1.45 system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+  }
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea {
+    background: var(--card);
+    color: var(--tx);
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font: inherit;
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

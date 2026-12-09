@@ -1,0 +1,82 @@
+// La web React compilada y una API de mentira con los fixtures de la spec 0093. DATOS INVENTADOS: sin base, sin Garmin
+// y sin .env. Un solo puerto en 127.0.0.1; en /base-caida/ la misma página apuntando a una API sin base.
+// Las escrituras de notas y comidas se guardan solo en memoria.
+'use strict';
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+
+const PUERTO = Number(process.env.GARMIN_E2E_PUERTO || 5290);
+const FRONTEND = path.resolve(__dirname, '..', '..');
+const DIST = path.join(FRONTEND, 'dist-react');
+const FIXTURES = path.join(FRONTEND, 'tests', 'fixtures');
+const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+
+const leer = (ruta) => JSON.parse(fs.readFileSync(path.join(FIXTURES, ruta), 'utf8'));
+const casos = Object.fromEntries(
+  ['health', 'dashboard', 'vistas', 'notas', 'comidas', 'comparacion'].map((n) => [n, leer(`completo/${n}.json`)]),
+);
+const SIN_BASE = leer('errores.json').casos.base_no_disponible;
+
+function responder(res, estado, cuerpo, cabeceras = {}) {
+  const datos = cuerpo === undefined ? '' : JSON.stringify(cuerpo);
+  res.writeHead(estado, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...cabeceras });
+  res.end(datos);
+}
+
+function api(req, res, ruta) {
+  const [recurso, id] = ruta.split('/');
+  const caso = casos[recurso];
+  if (!caso) return responder(res, 404, { code: 'peticion', message: 'No existe.' });
+  if (req.method === 'GET') {
+    const marca = '"fixtures"';
+    if (recurso === 'dashboard' && req.headers['if-none-match'] === marca)
+      return responder(res, 304, undefined, { ETag: marca });
+    return responder(res, caso.estado, caso.cuerpo, recurso === 'dashboard' ? { ETag: marca } : {});
+  }
+  if (recurso !== 'notas' && recurso !== 'comidas')
+    return responder(res, 405, { code: 'peticion', message: 'No se puede.' });
+  let texto = '';
+  req.on('data', (d) => {
+    texto += d;
+  });
+  req.on('end', () => {
+    const lista = caso.cuerpo.items;
+    const datos = texto ? JSON.parse(texto) : {};
+    if (req.method === 'POST') {
+      const nuevo = { id: Math.max(0, ...lista.map((x) => x.id)) + 1, ...datos };
+      lista.push(nuevo);
+      return responder(res, 201, nuevo);
+    }
+    const i = lista.findIndex((x) => x.id === Number(id));
+    if (i < 0) return responder(res, 404, { code: 'no_existe', message: 'No existe.' });
+    if (req.method === 'PATCH') return responder(res, 200, Object.assign(lista[i], datos));
+    return responder(res, 200, lista.splice(i, 1)[0]);
+  });
+}
+
+http
+  .createServer((req, res) => {
+    let ruta = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+    const caida = ruta.startsWith('/base-caida/');
+    if (caida) ruta = ruta.slice('/base-caida'.length);
+    if (ruta.startsWith('/api/v1/')) {
+      if (caida) return responder(res, SIN_BASE.estado, SIN_BASE.cuerpo);
+      return api(req, res, ruta.slice('/api/v1/'.length));
+    }
+    const fichero = path.join(DIST, ruta === '/' ? 'index.html' : ruta);
+    if (!fichero.startsWith(DIST) || !fs.existsSync(fichero) || !fs.statSync(fichero).isFile()) {
+      res.writeHead(404);
+      return res.end();
+    }
+    let datos = fs.readFileSync(fichero);
+    if (fichero.endsWith('index.html')) {
+      const origen = `http://127.0.0.1:${PUERTO}${caida ? '/base-caida' : ''}`;
+      datos = String(datos).replace('<head>', `<head><script>window.GARMIN_API_ORIGIN='${origen}'</script>`);
+    }
+    res.writeHead(200, {
+      'Content-Type': `${TIPOS[path.extname(fichero)] || 'application/octet-stream'}; charset=utf-8`,
+    });
+    res.end(datos);
+  })
+  .listen(PUERTO, '127.0.0.1');

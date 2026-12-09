@@ -1,0 +1,88 @@
+{
+ "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
+ "casos": {
+  "base_no_disponible": {
+   "estado": 503,
+   "cuerpo": {
+    "code": "sin_base",
+    "message": "no se puede conectar con la base local (ConnectionRefusedError)",
+    "request_id": null,
+    "field_errors": null
+   }
+  },
+  "sin_datos": {
+   "estado": 503,
+   "cuerpo": {
+    "code": "sin_datos",
+    "message": "No hay actividades en la base: sincroniza antes con Garmin.",
+    "request_id": null,
+    "field_errors": null
+   }
+  },
+  "validacion": {
+   "estado": 422,
+   "cuerpo": {
+    "code": "validacion",
+    "message": "Datos no válidos.",
+    "request_id": null,
+    "field_errors": {
+     "body.fecha": "Field required"
+    }
+   }
+  },
+  "regla": {
+   "estado": 400,
+   "cuerpo": {
+    "code": "regla",
+    "message": "El texto debe tener entre 1 y 2000 caracteres.",
+    "request_id": null,
+    "field_errors": null
+   }
+  },
+  "no_existe": {
+   "estado": 404,
+   "cuerpo": {
+    "code": "no_existe",
+    "message": "Esa nota ya no existe.",
+    "request_id": null,
+    "field_errors": null
+   }
+  },
+  "conflicto": {
+   "estado": 409,
+   "cuerpo": {
+    "code": "conflicto",
+    "message": "El plan ha cambiado desde que se leyó: vuelve a leerlo antes de guardar.",
+    "request_id": null,
+    "field_errors": null
+   }
+  },
+  "origen_no_permitido": {
+   "estado": 403,
+   "cuerpo": {
+    "code": "no_permitido",
+    "message": "Petición no permitida.",
+    "request_id": null,
+    "field_errors": null
+   }
+  },
+  "sincronizacion_fallida": {
+   "estado": 503,
+   "cuerpo": {
+    "code": "sin_sincronizar",
+    "message": "La sesión de Garmin ha caducado: ejecuta backend\\app\\cli\\garmin_login.py en la terminal y vuelve a intentarlo.",
+    "request_id": null,
+    "field_errors": null
+   }
+  },
+  "interno": {
+   "estado": 500,
+   "cuerpo": {
+    "code": "interno",
+    "message": "No se ha podido completar.",
+    "request_id": null,
+    "field_errors": null
+   }
+  }
+ }
+}

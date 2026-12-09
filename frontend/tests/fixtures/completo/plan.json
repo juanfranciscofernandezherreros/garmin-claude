@@ -1,0 +1,365 @@
+{
+ "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
+ "estado": 200,
+ "cuerpo": {
+  "version": "10d495785a5e8f513a6c086ea189a52dda946f0ac847f3af72d662120275b747",
+  "plan": {
+   "carreras": [
+    {
+     "fecha": "2027-01-07",
+     "nombre": "Media de prueba",
+     "distancia": "10",
+     "provisional": 0
+    }
+   ],
+   "semanas": [
+    {
+     "n": 0,
+     "lunes": "2026-11-30",
+     "fase": "Base",
+     "km": 30,
+     "larga": 12,
+     "clave": "Mié: series ficticias",
+     "cuestas": "Sin cuestas",
+     "carrera": ""
+    },
+    {
+     "n": 1,
+     "lunes": "2026-12-07",
+     "fase": "Competición",
+     "km": 30,
+     "larga": 0,
+     "clave": "Mié: ritmo ficticio",
+     "cuestas": "Sin cuestas",
+     "carrera": "Carrera ficticia 10K"
+    }
+   ],
+   "detalle": {},
+   "dias": {
+    "2026-12-08": {
+     "t": "r",
+     "label": "Carrera Zara inventada",
+     "km": 10,
+     "w": 1
+    },
+    "2026-12-09": {
+     "t": "q",
+     "label": "Series 🔒",
+     "km": 8,
+     "w": 1,
+     "locked": 1
+    }
+   },
+   "textos": {
+    "objetivo": {
+     "media": "1:59",
+     "peso_kg": 70,
+     "texto": "Objetivo ficticio de 1:59 a 5:38/km.",
+     "retiradas": [
+      "Carrera retirada ficticia"
+     ],
+     "revision": "Revisión sintética.",
+     "peso_plazo": "Plazo sintético.",
+     "peso_ritmo": "Ritmo sintético."
+    },
+    "bloques": [
+     {
+      "desde": "2026-11-30",
+      "hasta": "2026-12-28",
+      "nombre": "Bloque inventado",
+      "texto": "Texto."
+     }
+    ],
+    "semana_tipo": "Semana tipo ficticia.",
+    "sin_deficit": [
+     {
+      "desde": "2026-12-08",
+      "hasta": "2026-12-08",
+      "motivo": "prueba"
+     }
+    ],
+    "sesiones": {
+     "bk_cycling": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "bk_dif": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "descanso": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "e_activacion": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "e_activacion_opcional": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "e_fuerza": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "e_funcional": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "e_rectas": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "e_regenerativo": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "e_regenerativo_core": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "e_rodaje": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "end": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "gym_L": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "gym_alarma": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "gym_intro": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "hx_endurance": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "hx_full": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "hx_gap": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "hx_soft": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "hx_strong19": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "hx_up": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "l_bajadas": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "l_bloque": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "l_hidratacion": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "l_ondulado": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "l_tirada": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "px": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "px_zara": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "q_pendiente": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "q_sin_detalle": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "r_otra": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "str_semana": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "x": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ],
+     "x_caminata": [
+      [
+       "Título sintético",
+       "Texto sintético."
+      ]
+     ]
+    },
+    "frases": {
+     "gym_lite": "Frase sintética.",
+     "hx_full": "Frase sintética.",
+     "hx_full_dif": "Frase sintética.",
+     "hx_soft_carga": "Frase sintética.",
+     "hx_soft_carrera": "Frase sintética.",
+     "hx_soft_descarga": "Frase sintética.",
+     "rectas_defecto": "Frase sintética."
+    },
+    "carreras": {},
+    "fuerza_casa": [
+     [
+      "Sentadilla",
+      "3x10"
+     ]
+    ],
+    "gimnasio": {
+     "A": [
+      [
+       "Press",
+       "3x8"
+      ]
+     ],
+     "B": [
+      [
+       "Remo",
+       "3x8"
+      ]
+     ],
+     "L": [
+      [
+       "Plancha",
+       "3x30s"
+      ]
+     ]
+    },
+    "zara_km": [
+     [
+      "5:30",
+      "0:00",
+      "0-5"
+     ]
+    ],
+    "ritmos": [
+     [
+      "Media",
+      "5:30 /km"
+     ]
+    ],
+    "ritmos_nota": "Nota sintética.",
+    "claves": [
+     [
+      "Clave",
+      "Texto sintético."
+     ]
+    ],
+    "articulos": [
+     {
+      "id": "prueba",
+      "titulo": "Artículo inventado para las pruebas",
+      "fecha": "2026-12-08",
+      "resumen": "Texto de relleno que solo sirve para comprobar que la pestaña se pinta.",
+      "bloques": [
+       {
+        "tipo": "parrafo",
+        "texto": "Párrafo inventado."
+       },
+       {
+        "tipo": "fechas",
+        "buscar": "series",
+        "desde": "2026-12-08"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

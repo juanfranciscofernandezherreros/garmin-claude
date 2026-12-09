@@ -3,7 +3,7 @@
 Uso: python backend\\app\\cli\\servidor_local.py [--abrir]
 
 Solo arranca y cierra procesos: no lee la base ni atiende peticiones. La API es app.main; la página la monta
-frontend/ensamblar.py en frontend/dist/ y la sirve frontend/serve.py. Al cerrar esta ventana se cierran los dos.
+frontend/montaje.py en frontend/dist/ y la sirve frontend/serve.py. Al cerrar esta ventana se cierran los dos.
 """
 import argparse
 import os
@@ -35,7 +35,7 @@ def orden_web():
 def montar():
     """Deja frontend/dist/ al día. Devuelve si ha podido."""
     entorno = {**os.environ, "PYTHONIOENCODING": "utf-8"}
-    return subprocess.run([sys.executable, str(FRONTEND / "ensamblar.py"), "dist"], cwd=RAIZ, env=entorno,
+    return subprocess.run([sys.executable, str(FRONTEND / "montaje.py"), "dist"], cwd=RAIZ, env=entorno,
                           stdout=subprocess.DEVNULL).returncode == 0
 
 

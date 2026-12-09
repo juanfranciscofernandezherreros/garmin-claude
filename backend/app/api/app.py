@@ -9,9 +9,11 @@ from pathlib import Path
 from fastapi import APIRouter
 from fastapi.openapi.utils import get_openapi
 from fastapi.responses import FileResponse, HTMLResponse
+from pydantic import TypeAdapter
 
 from app.config import settings as s
 from app.schemas.errors import ApiError
+from app.schemas.formas import PROPIEDADES
 
 VERSION_API = "1"
 SWAGGER = Path(__file__).resolve().parents[3] / "ui" / "vendor" / "swagger-ui"
@@ -80,6 +82,27 @@ def estilos():
     return FileResponse(SWAGGER / "swagger-ui.css", media_type="text/css; charset=utf-8")
 
 
+def describir_datos(api):
+    """Pone en el OpenAPI la forma de los datos que las respuestas declaran como objetos (spec 0093).
+
+    Solo cambia el documento: ni la validación ni lo que devuelven las rutas."""
+    componentes = api.setdefault("components", {}).setdefault("schemas", {})
+    propias = set()
+    for respuesta, propiedades in PROPIEDADES.items():
+        for nombre, tipo in propiedades.items():
+            esquema = TypeAdapter(tipo).json_schema(ref_template="#/components/schemas/{model}")
+            definiciones = esquema.pop("$defs", {})
+            if "properties" in esquema:  # una forma con nombre va como componente, para poder nombrar su tipo
+                definiciones[tipo.__name__] = esquema
+                esquema = {"$ref": f"#/components/schemas/{tipo.__name__}"}
+            for clave, definicion in definiciones.items():
+                if clave in componentes and clave not in propias:
+                    raise RuntimeError(f"OpenAPI: «{clave}» ya existe; cambia el nombre en schemas/formas.py")
+                componentes[clave] = definicion
+                propias.add(clave)
+            componentes[respuesta]["properties"][nombre] = esquema
+
+
 def documentar(app):
     """Añade la página de Swagger y completa el OpenAPI generado con el servidor, las etiquetas y la cabecera local."""
     app.include_router(router)
@@ -93,6 +116,7 @@ def documentar(app):
                 "cabeceraLocal": {"type": "apiKey", "in": "header", "name": s.CABECERA_LOCAL,
                                   "description": f"Siempre «{s.VALOR_CABECERA_LOCAL}»: no es una credencial."}}
             api["security"] = [{"cabeceraLocal": []}]
+            describir_datos(api)
             app.openapi_schema = api
         return app.openapi_schema
 

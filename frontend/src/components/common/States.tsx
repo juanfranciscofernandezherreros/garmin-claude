@@ -1,0 +1,40 @@
+import type { ReactNode } from 'react';
+import { ApiError, comoApiError } from '@/api/errors';
+import { Button } from '@/components/ui/button';
+
+export function LoadingSkeleton() {
+  return (
+    <div role="status" className="mt-3.5 grid gap-3">
+      <span className="sr-only">Cargando…</span>
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="bg-tarjeta border-borde h-28 animate-pulse rounded-xl border" />
+      ))}
+    </div>
+  );
+}
+
+export function EmptyState({ children }: { children: ReactNode }) {
+  return <p className="text-suave p-6 text-center">{children}</p>;
+}
+
+const TITULOS: Partial<Record<ApiError['clase'], string>> = {
+  sin_programa: 'No responde el programa del dashboard',
+  sin_base: 'La base de datos no está disponible',
+  sin_datos: 'Todavía no hay datos',
+  sin_conexion_snapshot: 'Requiere conexión',
+};
+
+export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
+  const e = comoApiError(error);
+  return (
+    <div role="alert" className="border-bad bg-tarjeta mt-3.5 rounded-xl border p-4">
+      <h2 className="font-semibold">{TITULOS[e.clase] ?? 'No se han podido leer los datos'}</h2>
+      <p className="text-suave mt-1">{e.message}</p>
+      {onRetry && e.clase !== 'sin_conexion_snapshot' && (
+        <Button className="mt-3" onClick={onRetry}>
+          Reintentar
+        </Button>
+      )}
+    </div>
+  );
+}

@@ -24,4 +24,4 @@ Estado de la primera medición (sin ellas): 1,58 MB, carga 1783,9 ms. Con solo 1
 
 ## Lectura
 - Mejoran arranque, cambio de pestaña, primera gráfica y memoria.
-- **Siguen peor** la carga con datos pintados y el filtrado: Hoy pinta ahora más contenido (seis tarjetas con iconos y líneas, semana de siete días) y el equipo con CPU ×4 es ruidoso (los rangos de arriba se solapan con la base en el filtrado). SC-009 exige aprobación del propietario para una regresión medible: **pendiente de su decisión**.
+- **Siguen peor** la carga con datos pintados y el filtrado: Hoy pinta ahora más contenido (seis tarjetas con iconos y líneas, semana de siete días) y el equipo con CPU ×4 es ruidoso (los rangos de arriba se solapan con la base en el filtrado). SC-009 exige aprobación del propietario para una regresión medible: **aceptada por el propietario el 2026-12-09** (registrado en `spec.md`).

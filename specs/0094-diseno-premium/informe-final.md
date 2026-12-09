@@ -15,7 +15,7 @@ Sin series de carga aguda/crónica, porcentaje de recuperación, serie de Body B
 typecheck, lint, formato, 106 pruebas, 40 e2e con axe, `build:offline`, `comprobar.py specs`, `topologia`, `contrato` y `docs`: OK. No se ha ejecutado `comprobar.py ci`, el generador del dashboard ni nada de Cordova, Android o Connect IQ.
 
 ## Rendimiento (SC-009)
-Ver `evidencias/rendimiento.md`. Tras optimizar (Inter reducida, gráfica bajo demanda, sin desenfoques) mejoran arranque, cambio de pestaña y primera gráfica; **siguen peor** la carga con datos (+88 %) y el filtrado (+45 %, dentro del ruido). Requiere decisión del propietario.
+Ver `evidencias/rendimiento.md`. Tras optimizar (Inter reducida, gráfica bajo demanda, sin desenfoques) mejoran arranque, cambio de pestaña y primera gráfica; **siguen peor (aceptado por el propietario)** la carga con datos (+88 %) y el filtrado (+45 %, dentro del ruido). 
 
 ## Pendiente
 - T016–T024, T027, T029, T030, T032, T034–T040, T041 y T045–T046: rediseño individual de cada pestaña, propuestas de claro y móvil (T036/T037, necesitan aprobación), regresión visual automática, revisión manual de accesibilidad, decisión sobre el rendimiento y cierre.

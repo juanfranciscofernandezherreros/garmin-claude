@@ -19,7 +19,7 @@ Formato de cada entrada:
 - **Ficheros:** los anteriores, `comprobar.py`, `android/paridad.json`, `docs/`, `ARQUITECTURA.md`, `.claude/rules/interfaz.md`, `frontend/README.md`, `frontend/tests/`.
 - **Verificación:** ver `specs/0093-modernizacion-frontend/evidencias/validacion-final.md`.
 
-## 2026-12-09 — La web del dashboard pasa a React (spec 0093, en curso)
+## 2026-12-09 — La web del dashboard pasa a React (spec 0093)
 - **Qué:** las diez pestañas en React y TypeScript; el generador, la APK de Cordova y el programa local montan la web nueva con `frontend/montaje.py`. La web anterior se conserva sin usarse. Controles de arquitectura, CI de la web y documentación.
 - **Por qué:** modernizar la interfaz sin cambiar la API, la base ni las apps nativas.
 - **Ficheros:** `frontend/`, `backend/app/cli/`, `backend/app/services/dashboard_service.py`, `backend/app/schemas/`, `comprobar.py`, `comprobar_navegador.js`, `.github/workflows/ci.yml`, `docs/`, `specs/0093-modernizacion-frontend/`.

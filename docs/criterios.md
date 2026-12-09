@@ -618,6 +618,16 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0091 | SC-005 | Cordova, Android y Connect IQ se generan desde la base local con la misma paridad. | Cumple | Generación desde un PostgreSQL desechable con datos inventados: `apk`, `android` y `connectiq` en OK; sin compilar ni instalar, 0091/P4 |
 | 0091 | SC-006 | Los lanzadores siguen funcionando y las comprobaciones aplicables terminan en OK. | No cumple → backlog | 0091/P3: `comprobar.py ci` en OK y lanzador probado con procesos falsos; los `.bat` no se han ejecutado sobre la instalación real |
 | 0091 | SC-007 | Se rechaza una configuración remota y, si la base falla, no se cambia de destino ni se muestran secretos. | Cumple | `backend/tests/unit/test_conexion.py` y pruebas de errores de la API |
+| 0093 | SC-001 | La matriz de trazabilidad cubre el 100 % de las funcionalidades actuales detectadas en las diez pestañas. | Cumple | `matriz-trazabilidad.md` e `inventario-funcional.md`; revisión visual del propietario (2026-12-09) |
+| 0093 | SC-002 | Con fixtures sintéticos, las diez pestañas y sus flujos principales tienen pruebas de paridad. | Cumple | `frontend/tests/e2e/` e `integration/features/`; `evidencias/paridad-us1.md` y `paridad-us2.md` |
+| 0093 | SC-003 | El HTML offline abre mediante `file://` sin servidor, backend ni internet, con la comparación en «Requiere conexión». | Cumple | `frontend/tests/e2e/offline-file.spec.ts` y `evidencias/offline-us4.md` |
+| 0093 | SC-004 | Las respuestas 200, 304, errores de red, validación y conflicto conservan los datos válidos. | Cumple | `integration/api/etagCache.test.ts` y `errores.test.ts` |
+| 0093 | SC-005 | Sin desbordamiento horizontal a 375 px, tableta y escritorio, en claro y oscuro. | Cumple | `e2e/charts.spec.ts`, `full-regression.spec.ts` y `offline-file.spec.ts`; revisión visual del propietario |
+| 0093 | SC-006 | Accesibilidad automatizada sin infracciones graves y revisión manual documentada (WCAG 2.2 AA). | Cumple | `e2e/accesibilidad.spec.ts`; `evidencias/accesibilidad-final.md` y `accesibilidad-graficas.md` (revisión del propietario, sin incidencias) |
+| 0093 | SC-007 | Métricas de rendimiento por fase y mediana de cada flujo sin empeorar más del 10 %. | No cumple → backlog | Excepción aprobada por el propietario el 2026-12-09: más lenta en un móvil modesto; `evidencias/rendimiento-final.md`; sin medidas por fase (`rendimiento-por-fase.md`) |
+| 0093 | SC-008 | `npm ci`, OpenAPI, TypeScript, lint, formato, pruebas, build y controles offline funcionan en CI. | Cumple | CI de la PR 70 en verde (ejecución 48254198260) |
+| 0093 | SC-009 | Las comprobaciones quedan en OK o como omitidas con motivo; ninguna omitida se presenta como superada. | Cumple | `evidencias/validacion-final.md` (omitidas: base y datos reales, `.bat` sobre la instalación, app nativa con datos y reloj, con su motivo) |
+| 0093 | SC-010 | Una sola web React, sin ruta operativa del frontend Vanilla y sin romper consumidores nativos. | Cumple | `test_arquitectura.py`, `comprobar.py topologia`, `comprobar.py android` y `connectiq` en OK |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

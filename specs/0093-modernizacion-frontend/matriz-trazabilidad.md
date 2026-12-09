@@ -18,8 +18,8 @@ Rutas de prueba relativas a `frontend/tests/` salvo que se diga otra cosa.
 | FR-008 | Cumple | `unit/components/charts/graficas.test.tsx`, `unit/components/comunes.test.tsx`, `e2e/actividad.spec.ts` |
 | FR-009 | Cumple | `e2e/offline-file.spec.ts`, `evidencias/offline-us4.md`, `backend/tests/integration/test_snapshot_pagina.py` |
 | FR-010 | Cumple | `integration/offline/pack-offline.test.ts`; la APK no se ha probado en un móvil |; revisión manual del propietario el 2026-12-09 |
-| FR-011 | Parcial | `comprobar.py android` y `connectiq`, `backend/tests/integration/test_snapshots.py`; sin compilar ni instalar |
-| FR-012 | Parcial | `test_lanzadores_bat.py`, `test_arranque_real.py`, `test_lanzador.py`; los `.bat` no se han ejecutado sobre la instalación. Node hace falta para generar |
+| FR-011 | Parcial | `comprobar.py android` y `connectiq`, `backend/tests/integration/test_snapshots.py`; la app nativa compila e instala pero sin datos reales; el reloj sin compilar; las apps no se actualizan solas (P7) |
+| FR-012 | Parcial | `test_lanzadores_bat.py`, `test_arranque_real.py`, `test_lanzador.py`; los `.bat` no se han ejecutado sobre la instalación. Node hace falta para generar; se prueban en `main` (P8) |
 | FR-013 | Cumple | Retirada aprobada el 2026-12-09; `CHANGELOG.md`; los `ui/*.js` compartidos se conservan; `comprobar.py topologia` impide volver a la web anterior |
 | FR-014 | Cumple | `integration/features/paginas.test.tsx` (texto, no HTML), `test_arquitectura.py`, `e2e` sin peticiones ajenas |
 | FR-015 | Cumple | Windows en local y CI de la PR 70 en verde |

@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-08
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: migrar el frontend web Vanilla a React y TypeScript, conservando todas las funciones del producto y sus salidas conectadas y offline, con FastAPI como único backend.
 
@@ -249,7 +249,10 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 | P3 | Cambiar algoritmos de entrenamiento, nutrición o recuperación | Fuera del alcance de presentación | baja | pendiente |
 | P4 | Añadir autenticación multiusuario, exponer la API fuera de loopback o introducir servicios externos | Restricciones expresas | baja | pendiente |
 | P5 | `docs/generar.py` solo reconoce «spec NNNN» en los títulos de commit, no `tipo(NNNN):`; por eso la auditoría marca la 0091 sin commit | Corrección de la ingeniería inversa (2026-12-08) | baja | pendiente |
-| P6 | En la web conectada actual no se abre la ficha de una carrera con serie de ritmo (`detalle.js` lee `V.sp` y `/api/v1/vistas` lo da en `V.s.sp`). La ficha React de T032 debe usar la forma de la API; arreglar la web antigua es un cambio aparte | Referencia visual (T004, 2026-12-08) | alta | pendiente |
+| P6 | En la web conectada actual no se abre la ficha de una carrera con serie de ritmo (`detalle.js` lee `V.sp` y `/api/v1/vistas` lo da en `V.s.sp`). La ficha React de T032 debe usar la forma de la API; arreglar la web antigua es un cambio aparte | Referencia visual (T004, 2026-12-08) | alta | hecho (spec 0093, T060) |
+| P7 | Las apps del móvil (nativa y Cordova) son una foto de los datos y no se actualizan solas porque la API solo escucha en loopback; decidir cómo actualizarlas sin abrir la base | Decisión del propietario (2026-12-09) | media | pendiente |
+| P8 | Probar con datos reales tras pasar a `main`: `Abrir dashboard.bat`, `Actualizar dashboard.bat`, compilar la app nativa con `datos.json` y compilar el reloj | Verificación que solo se puede hacer en la instalación | media | pendiente |
+| P9 | El aviso «sin datos» de la app nativa se ve casi invisible (texto oscuro sobre fondo oscuro) | Visto al instalar la app sin datos | baja | pendiente |
 
 ## Registro de cambios de la spec
 
@@ -266,3 +269,5 @@ La modernización no modifica el entrenamiento. Facilita consultar con claridad 
 - 2026-12-08 — el propietario pide completar las tareas restantes, con las pruebas largas al final.
 - 2026-12-09 — excepción aprobada por el propietario a SC-007: acepta el rendimiento medido de la web nueva, peor que la referencia en más del 10 % (cifras en `evidencias/rendimiento-final.md`). El criterio no cambia y se da por no cumplido; no autoriza push, PR ni merge.
 - 2026-12-09 — el propietario confirma en el chat que se complete la retirada de la web anterior (T060). Se conservan los `ui/*.js` que usan la app nativa, las pruebas del backend y `comprobar.py`; solo se retiran `ui/notas.js` y `ui/comidas.js`. No autoriza push, PR ni merge.
+- 2026-12-09 — el propietario pide pasar la rama a `main` descartando que las apps del móvil se actualicen solas (P7, spec nueva). Quedan como pendientes P7–P9. La matriz deja FR-011 y FR-012 como Parcial (sin compilar con datos reales ni probar los `.bat` sobre la instalación).
+- 2026-12-09 — cerrada por Claude Code: tareas verificadas con datos inventados y CI en verde; SC-007 con excepción aprobada; FR-011 y FR-012 parciales por lo anterior.

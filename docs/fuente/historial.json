@@ -84,5 +84,6 @@
  "0088": "Base seleccionable en `.env`: `GARMIN_DB_URL` (PostgreSQL 19 local o Supabase) manda sobre `SUPABASE_DB_URL` para dashboard, plan, notas y sincronización; sin TLS solo en loopback, sin respaldo a otra base y errores sin la cadena; pruebas en `pruebas_conexion.py` dentro de la matriz de CI.",
  "0089": "Backend y frontend separados: cálculos, base, Garmin y API local `/api/v1/` en `backend/`; la página en `frontend/` pinta vistas calculadas en Python. El camino anterior sigue por defecto y la web conectada se activa con `GARMIN_LEGACY_DASHBOARD=0`.",
  "0090": "Cambiar de pestaña sin recalcular: `api/datos` marca la versión y contesta 304 si la página ya la tiene; las vistas se calculan una vez por lectura.",
- "0091": "Backend único con API y base de datos local: el PostgreSQL local es la única base; el Python de producto vive en `backend/` (órdenes en `backend/app/cli/`, esquema en `backend/db/`) y la web solo lee y escribe por `/api/v1/`."
+ "0091": "Backend único con API y base de datos local: el PostgreSQL local es la única base; el Python de producto vive en `backend/` (órdenes en `backend/app/cli/`, esquema en `backend/db/`) y la web solo lee y escribe por `/api/v1/`.",
+ "0093": "La web del dashboard pasa a React y TypeScript (Vite, TanStack Query, ECharts): diez pestañas, fichero sin conexión y APK con los datos dentro; se retira la web anterior. Las apps del móvil siguen sin actualizarse solas (spec nueva pendiente)."
 }

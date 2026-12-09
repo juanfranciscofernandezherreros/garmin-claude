@@ -124,3 +124,4 @@ El propietario y los agentes encuentran solo procesos, verificaciones y document
 - 2026-12-09 — creada como borrador a partir de la auditoría de `main` 4fda04c; no se ha modificado código de producto.
 - 2026-12-09 — el propietario aprueba la especificación 0095; se autoriza preparar el plan, las tareas y el análisis, sin autorización de implementación.
 - 2026-12-09 — el propietario aprueba el plan 0095; se autoriza a Claude Code a iniciar T001 en la rama aprobada. Sin autorización de push, PR, merge ni publicación.
+- 2026-12-09 — Claude Code actualiza la constitución a 5.0.0 (T003), amparado en la aprobación de la spec (FR-013) y del plan: el principio VI pasa a «Una interfaz conectada» y el VII a verificación de API, React y CI, porque los dos obligaban a mantener las salidas que esta spec retira.

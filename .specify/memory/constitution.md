@@ -1,5 +1,10 @@
 <!--
 Informe de sincronización
+- Versión: 4.0.1 → 5.0.0 (mayor: cambian los principios VI y VII; spec 0095)
+- Principio VI: «Una interfaz conectada». Se retiran el HTML autocontenido, la APK de Cordova, la app nativa en Kotlin, Connect IQ y la paridad entre salidas; queda React conectado a FastAPI y PostgreSQL.
+- Principio VII: la verificación pasa a ser API, React (diez secciones, accesibilidad, fixtures) y CI; ya no hay regeneración del dashboard ni navegador sobre HTML.
+- Principios II y III: se quitan las citas a `connectiq/resources/jsonData/` y al skill `dashboard-al-dia`.
+- Anterior: 4.0.1 (2026-12-06).
 - Versión: 2.3.0 → 3.0.0 (mayor: cambia el principio II; la única base es PostgreSQL local, spec 0091)
 - Principio II: los datos viven solo en el PostgreSQL de este ordenador, en loopback; ni base remota ni de reserva; la API local es la puerta de la interfaz.
 - Principios I, III, V y VI y restricciones técnicas: las órdenes de producto pasan a `backend/app/cli/` y los cálculos son del backend.
@@ -30,7 +35,7 @@ Todo el entrenamiento va pensado para la media maratón objetivo de la temporada
 ### II. Privacidad de los datos de salud (NO NEGOCIABLE)
 
 - NUNCA van datos personales concretos (peso, salud, resultados con nombre) a commits, specs, backlog, changelog, README ni servicios externos. Se habla de lógica y de números agregados.
-- NUNCA se suben a git `data/`, `.garmin_tokens`, `.env`, `dashboard.html`, logs, `connectiq/resources/jsonData/` ni ficheros con credenciales.
+- NUNCA se suben a git `data/`, `.garmin_tokens`, `.env`, logs ni ficheros con credenciales.
 - La contraseña de Garmin no se pide, no se lee y no se guarda.
 - Los datos viven **solo** en el PostgreSQL de este ordenador (spec 0091), esquema `garmin`. La cadena va en `GARMIN_DB_URL` y solo se admite `localhost`, `127.0.0.1` o `::1`: cualquier otro host se rechaza antes de conectar. No hay base remota ni de reserva. La cadena de conexión nunca se muestra y el servidor de la base no se abre a la red. Toda lectura o escritura nueva filtra por `usuario_actual()`.
 - La API local (`backend/`) solo escucha en `127.0.0.1`, con rutas fijas, valida host, origen y cabecera local, y no registra el texto de las notas ni de las comidas. La interfaz llega a los datos solo por ella.
@@ -42,7 +47,7 @@ Todo el entrenamiento va pensado para la media maratón objetivo de la temporada
 - Commits solo en la rama del cambio; push, PR, merge, etiquetas y despliegues, solo con su autorización (principio VIII). Para pasar a main, la regla `pasar-a-main.md`.
 - NADA se escribe en Garmin Connect (entrenamientos, material) sin confirmación explícita (`--ejecutar`).
 - Los datos de Garmin de la base se escriben solo con la sincronización; el peso y la báscula, con la API local o `backend/app/cli/datos.py`.
-- Todo se ejecuta a mano, cuando el usuario lo pide; no hay nada programado que dependa de un agente. El proyecto tiene un solo skill propio, `dashboard-al-dia`; los `/speckit-*` de Claude son del usuario y los `$speckit-*` de Codex (`.agents/skills/`) los genera Spec Kit y no se editan a mano. Si solo pide ver o regenerar el dashboard, NO se sincroniza con Garmin.
+- Todo se ejecuta a mano, cuando el usuario lo pide; no hay nada programado que dependa de un agente. El proyecto no tiene skills propios; los `/speckit-*` de Claude son del usuario y los `$speckit-*` de Codex (`.agents/skills/`) los genera Spec Kit y no se editan a mano. Sincronizar con Garmin es una orden aparte: abrir o recompilar la interfaz NO sincroniza.
 - NO se toca sin preguntar: la zapatilla y los entrenamientos ya cargados en Garmin; la carpeta antigua `C:\Develop\garmin-apk` (spec 0032); la carpeta `data/`, que ya no se usa.
 
 ### IV. En español
@@ -53,15 +58,16 @@ Todo en español: textos visibles, specs, planes, tareas, listas, commits y resp
 
 Cada dato vive en un sitio (carreras, objetivo, fases, bloques, semana tipo, artículos: secciones del plan) y todas las pestañas dicen lo mismo. Tras cambiar el plan, las carreras, el objetivo o la interfaz, DEBE pasar `comprobar.py coherencia` y se revisan las pestañas afectadas. Un cambio no se da por terminado con contradicciones.
 
-### VI. Una interfaz, todas las salidas
+### VI. Una interfaz conectada
 
-- El dashboard es un único HTML sin recursos externos (librerías, fuentes, scripts), con tema claro y oscuro y usable a 375 px sin scroll horizontal.
-- Web y APK de Cordova son el mismo HTML cuando se actualiza una salida empaquetada. En cambios funcionales, la app nativa replica cada tarjeta en el mismo cambio (`android/paridad.json`); la única diferencia querida es el menú. En un rediseño puramente visual limitado al frontend React, las salidas empaquetadas de Cordova, Android y Connect IQ pueden conservar su presentación actual si mantienen las mismas funciones, tarjetas y datos; no se regeneran ni modifican dentro de ese alcance. Los cálculos de producto son del backend; `ui/*.js`, sin DOM, queda para la app nativa y las comprobaciones.
-- El reloj no calcula nada del plan, no usa red ni permisos y se compila solo cuando se pide.
+- La interfaz es **una sola**: la web de React (`frontend/`), conectada a la API local de FastAPI y a PostgreSQL. Con tema claro y oscuro, usable a 375 px sin scroll horizontal y accesible.
+- No hay otras salidas: ni HTML autocontenido, ni APK de Cordova, ni app nativa de Kotlin, ni app del reloj (Connect IQ), ni modo sin conexión con datos incrustados. Una aplicación móvil futura (por ejemplo con Capacitor) exigirá su propia spec y su propia modificación de este principio.
+- React solo pinta: los cálculos de producto son del backend y el frontend no accede a la base ni a Garmin. Si la API no responde, se muestra el error conectado; no hay datos de reserva.
+- `ui/*.js`, sin DOM, solo se conserva como referencia de las pruebas de equivalencia de los cálculos.
 
 ### VII. Verificado y documentado
 
-- Nada se da por hecho sin verificarlo: las comprobaciones de `comprobar.py` que toquen en OK, la regeneración (`backend/app/cli/generar_dashboard.py`, sin sincronizar) en OK y revisión en el navegador, en escritorio y a 375 px, con la consola sin errores. En la spec 0094, cuyo alcance aprobado limita los cambios a `frontend/`, no se ejecuta esa regeneración porque lee PostgreSQL local y escribe artefactos fuera del alcance; se validan la aplicación React y su salida offline con fixtures sintéticos y se registra la regeneración como pendiente, sin declararla superada.
+- Nada se da por hecho sin verificarlo: las comprobaciones de `comprobar.py` que toquen en OK; las pruebas del backend con dobles y del frontend (tipos, estilo, Vitest, compilación, Playwright y accesibilidad) con datos inventados; y, en una interfaz, revisión en el navegador, en escritorio y a 375 px, con la consola sin errores. Lo que exigiría la base real o Garmin y no se ha podido ejecutar se registra como pendiente, sin darlo por superado.
 - Cada cambio se documenta en la misma sesión: `ARQUITECTURA.md` (cada fichero, función, pestaña o tarea nueva; y `docs/fuente/` + `python docs/generar.py` si afecta a la arquitectura; `docs/ingenieria-inversa.html` NUNCA a mano), `CHANGELOG.md`, `docs/criterios.md` y el README si cambia el uso.
 
 ### VIII. Control de versiones con Git
@@ -119,4 +125,4 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 4.0.1 | **Aprobada**: 2026-12-06 | **Último cambio**: 2026-12-09
+**Versión**: 5.0.0 | **Aprobada**: 2026-12-09 | **Último cambio**: 2026-12-09

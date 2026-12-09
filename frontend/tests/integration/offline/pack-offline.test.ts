@@ -30,7 +30,7 @@ describe('empaquetado sin conexión', () => {
       css: "@font-face{font-family:Inter;src:url(data:font/woff2;base64,AAAA) format('woff2')}",
     });
     expect(conFuente).toContain('url(data:font/woff2;base64,AAAA)');
-    expect(conFuente).toContain("font-src data:");
+    expect(conFuente).toContain('font-src data:');
     expect(conFuente).not.toMatch(/url\((?!data:)[^)]*\.woff2/);
     expect(conFuente).not.toMatch(/fonts\.(googleapis|gstatic)/);
   });

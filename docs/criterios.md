@@ -628,6 +628,13 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0093 | SC-008 | `npm ci`, OpenAPI, TypeScript, lint, formato, pruebas, build y controles offline funcionan en CI. | Cumple | CI de la PR 70 en verde (ejecución 48254198260) |
 | 0093 | SC-009 | Las comprobaciones quedan en OK o como omitidas con motivo; ninguna omitida se presenta como superada. | Cumple | `evidencias/validacion-final.md` (omitidas: base y datos reales, `.bat` sobre la instalación, app nativa con datos y reloj, con su motivo) |
 | 0093 | SC-010 | Una sola web React, sin ruta operativa del frontend Vanilla y sin romper consumidores nativos. | Cumple | `test_arquitectura.py`, `comprobar.py topologia`, `comprobar.py android` y `connectiq` en OK |
+| 0094 | SC-001 | La referencia de Hoy se conserva byte por byte y la comparación usa esa imagen. | Cumple | `referencias/hoy-escritorio-oscuro.png` |
+| 0094 | SC-002 | Capturas de Hoy a 1672×941 y 1920×1080 junto a la referencia, con aprobación del propietario. | Cumple | `capturas/hoy-*`; aprobación registrada en `spec.md` (T015) |
+| 0094 | SC-003 | Las diez secciones y sus vistas secundarias siguen disponibles con sus flujos. | Cumple | `frontend/tests/e2e/` y pruebas de integración en OK |
+| 0094 | SC-004 | En los nueve tamaños y ambos temas no hay scroll horizontal ni errores de consola. | Cumple | `frontend/tests/visual/capturar-react.mjs` (180 capturas, `visual: OK`) |
+| 0094 | SC-006 | El HTML sin conexión abre con `file://`, sin peticiones externas y con la fuente incrustada. | Cumple | `offline-file.spec.ts` y `pack-offline.test.ts` |
+| 0094 | SC-007 | Ningún dato inventado: lo que falta se omite o dice «Sin datos». | Cumple | `research.md` (mapeo y huecos) y `hoy.test.tsx` |
+| 0094 | SC-009 | Comparación reproducible de rendimiento antes y después, sin regresión sin aprobación. | Parcial | `evidencias/rendimiento.md`: mejoran arranque y navegación; carga, bytes y filtrado empeoran, pendiente de aprobación |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

@@ -2453,5 +2453,55 @@
   "grupo": "Pruebas",
   "que": "Cada gráfica se dibuja y tiene su tabla; capturas de las pestañas.",
   "cuando": "Al probar"
+ },
+ "frontend/src/assets/fonts/InterVariable.woff2": {
+  "grupo": "Frontend",
+  "que": "Fuente Inter 4.1 variable, local (spec 0094); se incrusta en el CSS del build sin conexión.",
+  "cuando": "Al arrancar la web"
+ },
+ "frontend/src/assets/fonts/LICENSE-Inter.txt": {
+  "grupo": "Frontend",
+  "que": "Licencia SIL OFL 1.1 de la fuente Inter.",
+  "cuando": "Al revisar licencias"
+ },
+ "frontend/src/assets/fonts/inter.json": {
+  "grupo": "Frontend",
+  "que": "Versión, origen y suma de comprobación de la copia local de Inter.",
+  "cuando": "Al actualizar la fuente"
+ },
+ "frontend/src/components/common/AlEntrarEnPantalla.tsx": {
+  "grupo": "Frontend",
+  "que": "Monta su contenido (una gráfica) solo cuando se acerca a la pantalla.",
+  "cuando": "Al pintar Hoy"
+ },
+ "frontend/src/components/common/KpiCard.tsx": {
+  "grupo": "Frontend",
+  "que": "Tarjeta de indicador (icono, cifra, tendencia) con sus líneas, barras y aro decorativos.",
+  "cuando": "Al pintar los indicadores de Hoy"
+ },
+ "frontend/src/components/layout/iconos.ts": {
+  "grupo": "Frontend",
+  "que": "Icono de cada sección y las cuatro de la barra inferior móvil.",
+  "cuando": "Al pintar el menú"
+ },
+ "frontend/src/features/hoy/KpiRow.tsx": {
+  "grupo": "Frontend",
+  "que": "Los seis indicadores de arriba de Hoy, solo con datos de las vistas.",
+  "cuando": "Al abrir Hoy"
+ },
+ "frontend/src/features/hoy/SemanaActual.tsx": {
+  "grupo": "Frontend",
+  "que": "Semana de lunes a domingo de Hoy, con km previstos y hechos.",
+  "cuando": "Al abrir Hoy"
+ },
+ "frontend/tests/unit/features/hoy/hoy.test.tsx": {
+  "grupo": "Frontend",
+  "que": "Pruebas de Hoy: seis indicadores, semana, competición y «Sin datos».",
+  "cuando": "Al probar el frontend"
+ },
+ "frontend/tests/visual/capturar-react.mjs": {
+  "grupo": "Frontend",
+  "que": "Capturas de la web React con fixtures inventados, en 9 tamaños y 2 temas (spec 0094).",
+  "cuando": "Al comparar el diseño"
  }
 }

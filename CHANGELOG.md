@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-09 — Diseño premium de la web (spec 0094)
+- **Qué:** nueva barra lateral, cabecera y navegación móvil; paleta clara y oscura, fuente Inter local, tarjetas de indicador y Hoy rediseñado según la referencia aprobada (seis indicadores, entrenamiento, semana actual, evolución y competición). Las demás pestañas toman el estilo nuevo.
+- **Por qué:** el propietario aportó una imagen de referencia de Hoy en escritorio oscuro y pidió llevar ese diseño al frontend sin cambiar datos ni API.
+- **Ficheros:** solo `frontend/` (estilos, `components/layout`, `components/common`, `features/hoy`, pruebas y capturas) y `specs/0094-diseno-premium/`. Sin cambios en backend, Cordova, Android ni Connect IQ.
+- **Verificación:** typecheck, lint, formato, 106 pruebas, e2e con axe, `build:offline`, `comprobar.py specs`, `topologia` y `contrato` en OK; 180 capturas sin errores ni scroll horizontal. Rendimiento: ver `specs/0094-diseno-premium/evidencias/rendimiento.md` (carga +159 %, pendiente de aprobación).
+- **Commit:** rama `feature/0094-diseno-premium`.
+
 ## 2026-12-09 — Retirada de la web anterior (spec 0093)
 - **Qué:** se borran `frontend/ensamblar.py`, `frontend/src/{app.js,pages,http}`, los componentes y estilos `.js`/`.css` de la web Vanilla, `ui/notas.js` y `ui/comidas.js`, y sus pruebas (`test_ensamblar.py`, `dashboard-regression.js`, `http-client.test.js`, `servidor_prueba.py`, `pagina_offline.py`, `offline-regression.js`). `comprobar.py` lee las pestañas de `frontend/src/app/tabs.ts` y las tarjetas de la app nativa de la web de React; `docs/generar.py` y `docs/fuente/pestanas.json` pasan a rutas y componentes. Se quita el código muerto de la comprobación de topología y se añaden cuatro tarjetas a `android/paridad.json` que la web de React ya tenía.
 - **Por qué:** el propietario aprobó la retirada (T060) tras ver la web nueva.

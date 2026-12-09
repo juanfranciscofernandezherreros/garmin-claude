@@ -20,23 +20,27 @@ export function SyncButton() {
         ? `Sincronizado${sync.data.resumen.replace(/^Sync OK/, '')}`
         : '';
   return (
-    <div className="fixed right-4 bottom-4 z-20 flex max-w-[calc(100vw-2rem)] items-center gap-2">
-      <p
-        role="status"
-        className={cn('bg-tarjeta border-borde rounded-lg border px-3 py-2 text-sm', !mensaje && 'sr-only')}
-      >
-        {mensaje}
-      </p>
+    <>
       <button
         type="button"
         onClick={() => sync.mutate()}
         disabled={sync.isPending}
         aria-label="Sincronizar con Garmin"
         title="Sincronizar con Garmin"
-        className="bg-acento text-sobre-acento shrink-0 rounded-full p-3.5 shadow-lg"
+        className="bg-boton inline-flex shrink-0 items-center gap-2 rounded-[10px] px-3 py-2 text-sm font-semibold text-white shadow-[0_6px_16px_-6px_var(--btn)] sm:px-4"
       >
-        <RefreshCw className={cn('size-6', sync.isPending && 'animate-spin')} aria-hidden="true" />
+        <RefreshCw className={cn('size-4', sync.isPending && 'animate-spin')} aria-hidden="true" />
+        <span className="hidden sm:inline">Sincronizar Garmin</span>
       </button>
-    </div>
+      <p
+        role="status"
+        className={cn(
+          'bg-tarjeta border-borde shadow-tarjeta fixed top-16 right-4 z-30 max-w-[min(26rem,calc(100vw-2rem))] rounded-lg border px-3 py-2 text-sm',
+          !mensaje && 'sr-only',
+        )}
+      >
+        {mensaje}
+      </p>
+    </>
   );
 }

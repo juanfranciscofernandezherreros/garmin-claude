@@ -3,8 +3,8 @@ import { cn } from '@/utils/cn';
 
 export function Metric({ valor, texto, nota, className }: Props) {
   return (
-    <div className={cn('bg-tarjeta border-borde min-w-0 rounded-xl border px-3 py-2.5', className)}>
-      <b className="block text-xl leading-tight break-words">{valor}</b>
+    <div className={cn('bg-tarjeta2 border-borde min-w-0 rounded-xl border px-3 py-2.5', className)}>
+      <b className="block text-xl leading-tight font-semibold break-words">{valor}</b>
       <span className="text-suave text-xs">{texto}</span>
       {nota && <small className="text-suave block text-xs">{nota}</small>}
     </div>

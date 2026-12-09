@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, SunMoon, X } from 'lucide-react';
+import { CircleCheck, Ellipsis, Moon, Sun, SunMoon, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { PESTANAS } from '@/app/tabs';
@@ -8,145 +8,262 @@ import { useDashboard, useVistas } from '@/data/queries';
 import { cn } from '@/utils/cn';
 import { fD, fFechaHora } from '@/utils/format';
 import { Fichas } from '@/features/fichas/Fichas';
+import { ICONO_SECCION, RUTAS_BARRA_MOVIL } from './iconos';
 import { SyncButton } from './SyncButton';
 import { NOMBRE_TEMA, useTheme } from './useTheme';
 
-const ICONO = { '': SunMoon, light: Sun, dark: Moon };
+const ICONO_TEMA = { '': SunMoon, light: Sun, dark: Moon };
+
+const fechaLarga = () => {
+  const t = new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+
+function Marca() {
+  return (
+    <div className="flex items-center gap-2.5 px-1">
+      <svg viewBox="0 0 32 32" className="text-acento size-8" fill="none" aria-hidden="true">
+        <path
+          d="M2 26 12 8l5 9 3-5 10 14"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M2 26h28" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" opacity=".45" />
+      </svg>
+      <span className="text-lg font-bold tracking-tight">Garmin-Claude</span>
+    </div>
+  );
+}
+
+const enlace = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    'flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors',
+    isActive
+      ? 'bg-acento/15 text-texto [&_svg]:text-acento shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ac)_35%,transparent)]'
+      : 'text-suave hover:bg-tarjeta2 hover:text-texto',
+  );
 
 export function AppLayout() {
   const fuente = useFuente();
   const dashboard = useDashboard();
   const vistas = useVistas();
   const { tema, cambiar } = useTheme();
-  const [abierto, setAbierto] = useState(false);
-  const boton = useRef<HTMLButtonElement>(null);
+  const [mas, setMas] = useState(false);
+  const botonMas = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
-  const Icono = ICONO[tema];
+  const Icono = ICONO_TEMA[tema];
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
 
   useEffect(() => {
-    if (!abierto) return;
+    if (!mas) return;
     const tecla = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      setAbierto(false);
-      boton.current?.focus();
+      setMas(false);
+      botonMas.current?.focus();
     };
     document.addEventListener('keydown', tecla);
     return () => document.removeEventListener('keydown', tecla);
-  }, [abierto]);
+  }, [mas]);
 
+  const seccion = PESTANAS.find((p) => pathname.startsWith(`/${p.ruta}`)) ?? PESTANAS[0];
   const objetivo = vistas.data?.views.planPestana.media;
   const contradicciones = vistas.data?.views.coherencia ?? [];
   const fallo = (dashboard.error ?? vistas.error) && (dashboard.data || vistas.data);
+  const subtitulo =
+    seccion.ruta === 'hoy' ? fechaLarga() : objetivo ? `Media de Madrid · ${fD(objetivo.fecha)}` : 'Media de Madrid';
+  const sinc = vistas.data?.views.salud.sincronizacion;
+  const secundarias = PESTANAS.filter((p) => !(RUTAS_BARRA_MOVIL as readonly string[]).includes(p.ruta));
+  const enMas = secundarias.some((p) => pathname.startsWith(`/${p.ruta}`));
 
   return (
-    <>
+    <div className="lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
       <a href="#contenido" className="bg-acento text-sobre-acento sr-only z-50 p-2 focus:not-sr-only focus:fixed">
         Saltar al contenido
       </a>
-      <header className="bg-fondo/90 border-borde sticky top-0 z-20 border-b backdrop-blur">
-        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-3 px-4 py-2.5">
-          <div className="mr-auto min-w-0">
-            <h1 className="text-lg leading-tight font-bold">Mis entrenamientos</h1>
-            <small className="text-suave block text-xs">
-              {objetivo ? `Media de Madrid · ${fD(objetivo.fecha)}` : 'Media de Madrid'}
-              {dashboard.data && ` · actualizado ${fFechaHora(dashboard.data.generated_at)}`}
-            </small>
-          </div>
-          <nav
-            id="secciones"
-            aria-label="Secciones"
-            className={cn('order-last w-full lg:order-none lg:block lg:w-auto', abierto ? 'block' : 'hidden')}
-          >
-            <ul className="flex flex-col gap-1 lg:flex-row lg:flex-wrap">
-              {PESTANAS.map((p) => (
+      <aside className="border-borde bg-fondo2 sticky top-0 hidden h-screen flex-col gap-6 border-r px-3.5 py-5 lg:flex">
+        <Marca />
+        <nav id="secciones" aria-label="Secciones">
+          <ul className="flex flex-col gap-1">
+            {PESTANAS.map((p) => {
+              const I = ICONO_SECCION[p.ruta];
+              return (
                 <li key={p.ruta}>
-                  <NavLink
-                    to={`/${p.ruta}`}
-                    onClick={() => setAbierto(false)}
-                    className={({ isActive }) =>
-                      cn('block rounded-lg px-2.5 py-1.5', isActive ? 'bg-acento text-sobre-acento' : 'text-suave')
-                    }
-                  >
+                  <NavLink to={`/${p.ruta}`} className={enlace}>
+                    {I && <I className="size-5 shrink-0" aria-hidden="true" />}
                     {p.nombre}
                   </NavLink>
                 </li>
-              ))}
-            </ul>
-          </nav>
+              );
+            })}
+          </ul>
+        </nav>
+        <ul className="text-suave mt-auto flex flex-col gap-1.5 text-xs" aria-label="Estado">
+          <li className="flex items-center gap-2">
+            <span
+              className={cn('size-2 rounded-full', fuente.modo === 'conectado' ? 'bg-ok' : 'bg-warn')}
+              aria-hidden="true"
+            />
+            {fuente.modo === 'conectado' ? 'Backend: conectado' : 'Datos: instantánea sin conexión'}
+          </li>
+          {dashboard.data && <li>Actualizado {fFechaHora(dashboard.data.generated_at)}</li>}
+        </ul>
+      </aside>
+
+      <div className="min-w-0">
+        <header className="bg-fondo border-borde sticky top-0 z-20 flex items-center gap-3 border-b px-4 py-3 lg:px-7">
+          <div className="mr-auto min-w-0">
+            <h1 className="truncate text-xl leading-tight font-bold lg:text-2xl">
+              {seccion.nombre}
+              {seccion.ruta === 'hoy' && (
+                <span className="text-suave hidden font-medium sm:inline"> · {subtitulo}</span>
+              )}
+            </h1>
+            <p className="text-suave truncate text-xs sm:text-sm">
+              {seccion.ruta === 'hoy' ? <span className="sm:hidden">{subtitulo}</span> : subtitulo}
+            </p>
+          </div>
+          {sinc && (
+            <p className="text-suave hidden items-center gap-1.5 text-sm xl:flex">
+              <CircleCheck className="text-ok size-4" aria-hidden="true" />
+              {sinc.texto}
+            </p>
+          )}
+          {fuente.modo === 'conectado' && dashboard.data?.capabilities.sincronizar === true && <SyncButton />}
           <button
             type="button"
             onClick={cambiar}
-            className="border-borde bg-tarjeta rounded-lg border p-2"
+            className="border-borde bg-tarjeta shadow-tarjeta rounded-[10px] border p-2.5"
             aria-label={`Cambiar tema (ahora ${NOMBRE_TEMA[tema]})`}
             title={`Tema: ${NOMBRE_TEMA[tema]}`}
           >
             <Icono className="size-4" aria-hidden="true" />
           </button>
-          <button
-            ref={boton}
-            type="button"
-            onClick={() => setAbierto((v) => !v)}
-            aria-controls="secciones"
-            aria-expanded={abierto}
-            aria-label={abierto ? 'Cerrar el menú' : 'Abrir el menú'}
-            className="border-borde bg-tarjeta rounded-lg border p-2 lg:hidden"
+        </header>
+        <main id="contenido" className="mx-auto max-w-[1480px] px-4 pb-28 lg:px-7 lg:pb-10">
+          {fuente.modo === 'snapshot' && fuente.generado && <OfflineIndicator generado={fuente.generado} />}
+          {dashboard.data?.capabilities.reiniciar === true && (
+            <p role="status" className="border-warn bg-tarjeta mt-3 rounded-lg border px-3 py-2">
+              El programa del dashboard se ha actualizado: cierra su ventana y vuelve a abrir «Abrir dashboard.bat».
+            </p>
+          )}
+          {fallo && (
+            <p role="status" className="text-warn mt-3 text-sm">
+              No se han podido consultar los datos. Se muestran los últimos disponibles.
+            </p>
+          )}
+          {contradicciones.length > 0 && (
+            <details className="border-warn bg-tarjeta mt-3 rounded-lg border px-3 py-2">
+              <summary>
+                El plan tiene {contradicciones.length}{' '}
+                {contradicciones.length > 1 ? 'contradicciones' : 'contradicción'}
+              </summary>
+              <ul className="list-disc pl-5">
+                {contradicciones.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <Outlet />
+          {dashboard.data && (
+            <footer className="text-suave mt-6 text-center text-xs">
+              Datos de Garmin Connect · {dashboard.data.data.length} actividades
+              {fuente.modo === 'conectado' && (
+                <>
+                  {' · '}
+                  <button
+                    type="button"
+                    className="text-acento px-1 py-2 underline"
+                    onClick={() => {
+                      void dashboard.refetch();
+                      void vistas.refetch();
+                    }}
+                  >
+                    Volver a leer
+                  </button>
+                </>
+              )}
+            </footer>
+          )}
+        </main>
+      </div>
+
+      {mas && (
+        <div className="fixed inset-x-0 bottom-[68px] z-30 px-3 lg:hidden">
+          <ul
+            id="mas-secciones"
+            className="bg-tarjeta border-borde shadow-tarjeta grid grid-cols-3 gap-1 rounded-2xl border p-2"
           >
-            {abierto ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
-          </button>
+            {secundarias.map((p) => {
+              const I = ICONO_SECCION[p.ruta];
+              return (
+                <li key={p.ruta}>
+                  <NavLink
+                    to={`/${p.ruta}`}
+                    onClick={() => setMas(false)}
+                    className={cn(enlace({ isActive: pathname.startsWith(`/${p.ruta}`) }), 'flex-col gap-1 text-xs')}
+                  >
+                    {I && <I className="size-5" aria-hidden="true" />}
+                    {p.nombre}
+                  </NavLink>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </header>
-      <main id="contenido" className="mx-auto max-w-[1180px] px-4 pb-24">
-        {fuente.modo === 'snapshot' && fuente.generado && <OfflineIndicator generado={fuente.generado} />}
-        {dashboard.data?.capabilities.reiniciar === true && (
-          <p role="status" className="border-warn bg-tarjeta mt-3 rounded-lg border px-3 py-2">
-            El programa del dashboard se ha actualizado: cierra su ventana y vuelve a abrir «Abrir dashboard.bat».
-          </p>
-        )}
-        {fallo && (
-          <p role="status" className="text-warn mt-3 text-sm">
-            No se han podido consultar los datos. Se muestran los últimos disponibles.
-          </p>
-        )}
-        {contradicciones.length > 0 && (
-          <details className="border-warn bg-tarjeta mt-3 rounded-lg border px-3 py-2">
-            <summary>
-              El plan tiene {contradicciones.length} {contradicciones.length > 1 ? 'contradicciones' : 'contradicción'}
-            </summary>
-            <ul className="list-disc pl-5">
-              {contradicciones.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          </details>
-        )}
-        <Outlet />
-        {dashboard.data && (
-          <footer className="text-suave mt-6 text-center text-xs">
-            Datos de Garmin Connect · {dashboard.data.data.length} actividades
-            {fuente.modo === 'conectado' && (
-              <>
-                {' · '}
-                <button
-                  type="button"
-                  className="text-acento underline"
-                  onClick={() => {
-                    void dashboard.refetch();
-                    void vistas.refetch();
-                  }}
+      )}
+      <nav
+        aria-label="Navegación móvil"
+        className="bg-fondo border-borde fixed inset-x-0 bottom-0 z-30 border-t lg:hidden"
+      >
+        <ul className="mx-auto grid max-w-xl grid-cols-5 px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
+          {RUTAS_BARRA_MOVIL.map((r) => {
+            const p = PESTANAS.find((x) => x.ruta === r);
+            const I = ICONO_SECCION[r];
+            if (!p) return null;
+            return (
+              <li key={r}>
+                <NavLink
+                  to={`/${r}`}
+                  onClick={() => setMas(false)}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium',
+                      isActive ? 'text-acento' : 'text-suave',
+                    )
+                  }
                 >
-                  Volver a leer
-                </button>
-              </>
-            )}
-          </footer>
-        )}
-      </main>
+                  {I && <I className="size-5" aria-hidden="true" />}
+                  {p.nombre}
+                </NavLink>
+              </li>
+            );
+          })}
+          <li>
+            <button
+              ref={botonMas}
+              type="button"
+              onClick={() => setMas((v) => !v)}
+              aria-expanded={mas}
+              aria-controls="mas-secciones"
+              aria-label={mas ? 'Cerrar el menú' : 'Abrir el menú'}
+              className={cn(
+                'flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium',
+                mas || enMas ? 'text-acento' : 'text-suave',
+              )}
+            >
+              {mas ? <X className="size-5" aria-hidden="true" /> : <Ellipsis className="size-5" aria-hidden="true" />}
+              Más
+            </button>
+          </li>
+        </ul>
+      </nav>
       <Fichas />
-      {fuente.modo === 'conectado' && dashboard.data?.capabilities.sincronizar === true && <SyncButton />}
-    </>
+    </div>
   );
 }

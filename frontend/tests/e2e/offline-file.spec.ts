@@ -31,7 +31,12 @@ test('file://: diez pestañas, sin peticiones, sin errores y sin escrituras', as
   await page.context().setOffline(true);
   const visto = vigilar(page);
   await page.goto(pathToFileURL(destino).href);
-  await expect(page.getByText(/sin conexión/i).first()).toBeVisible();
+  await expect(
+    page
+      .locator('main')
+      .getByText(/sin conexión/i)
+      .first(),
+  ).toBeVisible();
   await expect(page.getByText(/datos guardados el 08\/12\/2026/)).toBeVisible();
   for (const ruta of RUTAS) {
     await ir(page, ruta);

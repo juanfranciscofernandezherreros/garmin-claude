@@ -1,5 +1,5 @@
 // Notas y comidas: crear, editar, borrar con confirmación, errores conservando el borrador y sin conexión.
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/api/errors';
@@ -96,8 +96,9 @@ describe('Agenda de comidas', () => {
     await usuario.type(await screen.findByLabelText('Qué has comido'), 'Arroz inventado');
     await usuario.click(screen.getByRole('button', { name: 'Añadir' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Sin base.');
-    await usuario.click(screen.getByRole('link', { name: 'Hoy' }));
-    await usuario.click(screen.getByRole('link', { name: 'Nutrición' }));
+    const secciones = within(screen.getByRole('navigation', { name: 'Secciones' }));
+    await usuario.click(secciones.getByRole('link', { name: 'Hoy' }));
+    await usuario.click(secciones.getByRole('link', { name: 'Nutrición' }));
     expect(await screen.findByLabelText('Qué has comido')).toHaveValue('Arroz inventado');
   });
 });

@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { PESTANAS } from '@/app/tabs';
@@ -12,7 +12,9 @@ describe('navegación', () => {
     const { fuente } = abrir('/hoy');
     await cargada();
     for (const p of PESTANAS) {
-      await usuario.click(screen.getByRole('link', { name: p.nombre }));
+      await usuario.click(
+        within(screen.getByRole('navigation', { name: 'Secciones' })).getByRole('link', { name: p.nombre }),
+      );
       await cargada();
       expect(window.location.hash).toBe(`#/${p.ruta}`);
       expect(document.querySelector('main')?.textContent).not.toMatch(/undefined|NaN|\[object/);

@@ -181,7 +181,7 @@ def auditoria(lista, reg):
     leer = _leer
     # el código del dashboard: la página, ui/ y, desde la spec 0091, todo el backend
     bd = "\n".join(p.read_text(encoding="utf-8") for p in [*sorted((ROOT / "ui").glob("*.js")),
-                   *sorted((ROOT / "frontend" / "src").rglob("*.*")), *sorted((ROOT / "backend" / "app").rglob("*.py"))])
+                   *sorted(f for f in (ROOT / "frontend" / "src").rglob("*.*") if f.suffix != ".woff2"), *sorted((ROOT / "backend" / "app").rglob("*.py"))])
     co, cp, nav = leer("backend/app/domain/calculations/resumen.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
     plan, arq, chg = leer("backend/app/domain/plan_formato.py"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
     pymd, sdd = leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")

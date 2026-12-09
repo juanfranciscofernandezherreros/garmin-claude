@@ -1,47 +1,77 @@
-/* Colores del dashboard en claro y oscuro (mismos valores que la interfaz anterior; spec 0008 para los estados) */
+/* Diseño premium (spec 0094): paleta, tipografía, radios y sombras de los dos temas.
+   Los estados (spec 0008) siguen en --ok/--warn/--bad/--neutral. Todo texto cumple 4,5:1 sobre --bg y --card. */
 :root {
-  --bg: #f4f5f7;
+  --bg: #eef2f8;
+  --bg2: #e4eaf4;
   --card: #fff;
-  --tx: #14181f;
-  --mut: #5d6779;
-  --bd: #e6e8ec;
-  --ac: #2563eb;
+  --card2: #f5f8fc;
+  --tx: #0f1a2d;
+  --mut: #55637d;
+  --bd: #d9e1ee;
+  --ac: #1565c0;
   --sobre-ac: #fff;
-  --sh: 0 1px 2px rgb(16 24 40 / 6%);
+  --btn: #1565c0;
+  --sh: 0 1px 2px rgb(16 24 40 / 6%), 0 6px 18px rgb(16 24 40 / 5%);
   --ok: #15803d;
   --warn: #b45309;
   --bad: #dc2626;
-  --neutral: #94a3b8;
+  --neutral: #64748b;
   --club: #9333ea;
+  --c-vo2: #7c3aed;
+  --c-vfc: #059669;
+  --c-bb: #0284c7;
+  --c-carga: #d97706;
+  --c-sueno: #4f46e5;
+  --radio: 14px;
+  --radio-sm: 10px;
+  --fuente: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0d1014;
-    --card: #161a20;
-    --tx: #e9ecf1;
-    --mut: #97a0ad;
-    --bd: #262c35;
-    --ac: #6ea0ff;
-    --sobre-ac: #0d1014;
-    --sh: none;
+    --bg: #070d1a;
+    --bg2: #0a1426;
+    --card: #0e1a2f;
+    --card2: #122039;
+    --tx: #e8eefc;
+    --mut: #93a4c0;
+    --bd: #1e2d48;
+    --ac: #5aa9ff;
+    --sobre-ac: #06101f;
+    --btn: #1a6fd6;
+    --sh: inset 0 1px 0 rgb(255 255 255 / 4%), 0 10px 28px rgb(0 0 0 / 28%);
     --ok: #4ade80;
     --warn: #fbbf24;
     --bad: #f87171;
+    --neutral: #94a3b8;
+    --c-vo2: #a78bfa;
+    --c-vfc: #34d399;
+    --c-bb: #38bdf8;
+    --c-carga: #fbbf24;
+    --c-sueno: #818cf8;
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: #0d1014;
-  --card: #161a20;
-  --tx: #e9ecf1;
-  --mut: #97a0ad;
-  --bd: #262c35;
-  --ac: #6ea0ff;
-  --sobre-ac: #0d1014;
-  --sh: none;
+  --bg: #070d1a;
+  --bg2: #0a1426;
+  --card: #0e1a2f;
+  --card2: #122039;
+  --tx: #e8eefc;
+  --mut: #93a4c0;
+  --bd: #1e2d48;
+  --ac: #5aa9ff;
+  --sobre-ac: #06101f;
+  --btn: #1a6fd6;
+  --sh: inset 0 1px 0 rgb(255 255 255 / 4%), 0 10px 28px rgb(0 0 0 / 28%);
   --ok: #4ade80;
   --warn: #fbbf24;
   --bad: #f87171;
+  --neutral: #94a3b8;
+  --c-vo2: #a78bfa;
+  --c-vfc: #34d399;
+  --c-bb: #38bdf8;
+  --c-carga: #fbbf24;
+  --c-sueno: #818cf8;
   color-scheme: dark;
 }

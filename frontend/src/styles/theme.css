@@ -1,35 +1,67 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
+/* Inter 4.1 variable, local (spec 0094): sin CDN; el build sin conexión la incrusta en el HTML */
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/InterLatin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
   --color-fondo: var(--bg);
+  --color-fondo2: var(--bg2);
   --color-tarjeta: var(--card);
+  --color-tarjeta2: var(--card2);
   --color-texto: var(--tx);
   --color-suave: var(--mut);
   --color-borde: var(--bd);
   --color-acento: var(--ac);
   --color-sobre-acento: var(--sobre-ac);
+  --color-boton: var(--btn);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
   --color-neutral: var(--neutral);
   --color-club: var(--club);
+  --color-vo2: var(--c-vo2);
+  --color-vfc: var(--c-vfc);
+  --color-bb: var(--c-bb);
+  --color-carga: var(--c-carga);
+  --color-sueno: var(--c-sueno);
   --shadow-tarjeta: var(--sh);
+  --radius-tarjeta: var(--radio);
+  --font-sans: var(--fuente);
 }
 
 @layer base {
   body {
     margin: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(900px 480px at 0% 0%, color-mix(in srgb, var(--ac) 9%, transparent), transparent 70%), var(--bg);
     color: var(--tx);
     font:
-      14px/1.45 system-ui,
-      -apple-system,
-      'Segoe UI',
+      14px/1.45 var(--fuente),
       sans-serif;
+    font-feature-settings:
+      'cv11' 1,
+      'ss01' 1;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
   }
   button,
   [role='button'] {
+    cursor: pointer;
+  }
+  summary {
+    padding-block: 0.5rem;
     cursor: pointer;
   }
   button:disabled {
@@ -43,13 +75,32 @@
   input,
   select,
   textarea {
-    background: var(--card);
+    background: var(--card2);
     color: var(--tx);
     border: 1px solid var(--bd);
-    border-radius: 8px;
+    border-radius: var(--radio-sm);
     padding: 8px 10px;
     font: inherit;
     max-width: 100%;
+  }
+  progress {
+    appearance: none;
+    height: 8px;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--bd);
+  }
+  progress::-webkit-progress-bar {
+    background: var(--bd);
+  }
+  progress::-webkit-progress-value {
+    background: linear-gradient(90deg, var(--btn), var(--ac));
+    border-radius: 999px;
+  }
+  progress::-moz-progress-bar {
+    background: linear-gradient(90deg, var(--btn), var(--ac));
+    border-radius: 999px;
   }
 }
 

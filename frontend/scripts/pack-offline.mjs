@@ -10,7 +10,7 @@ export const ID_SNAPSHOT = 'garmin-snapshot';
 // Sin conexiones de ninguna clase: el navegador las rechaza aunque alguien las intentara.
 // «'self'» solo lo usa la APK, para cargar su cordova.js
 const CSP =
-  "default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'";
+  "default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'";
 
 /** Nada dentro del script puede cerrarlo ni abrir un comentario de HTML. */
 export const escaparScript = (js) => js.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');

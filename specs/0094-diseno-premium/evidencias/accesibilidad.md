@@ -2,7 +2,7 @@
 
 Revisión hecha el 2026-12-09 con Edge 158.0.4370.61 y los fixtures inventados, en claro y oscuro. Se hace con `frontend/tests/visual/revision-accesibilidad.mjs`, que escribe los datos en bruto en `accesibilidad-datos.json`, y se complementa con axe (`frontend/tests/e2e/accesibilidad.spec.ts`) y con `frontend/tests/e2e/accesibilidad-manual.spec.ts`, que fija lo corregido.
 
-> **Límite.** Claude no ha probado con un lector de pantalla real (NVDA, JAWS o Narrador); lo hizo el propietario y lo confirma sin detallar el resultado. Lo que se revisó es **lo que el navegador entrega al lector** (encabezados, regiones, nombres, roles, orden de foco). El propietario hizo la prueba con lector real; su resultado por punto va en la tabla del final.
+> **Límite.** Claude no ha probado con un lector de pantalla real (NVDA, JAWS o Narrador); lo hizo el propietario y lo confirma sin detallar el resultado. Lo que se revisó es **lo que el navegador entrega al lector** (encabezados, regiones, nombres, roles, orden de foco). El propietario probó con Narrador y Chrome los cinco puntos del guion: todos «bien» (tabla del final).
 
 ## Resultado por criterio
 
@@ -19,7 +19,7 @@ Revisión hecha el 2026-12-09 con Edge 158.0.4370.61 y los fixtures inventados, 
 | Reflujo | Anchura de 320 px en las diez pestañas | Superado: 0 px de scroll horizontal en todas |
 | Tamaño táctil (WCAG 2.2, 2.5.8: 24 px) | 375 px; controles de menos de 24 px | **Corregido y superado con una excepción.** Enlaces y botones de texto de Hoy y Forma pasan a 24 px como mínimo. Quedan las celdas del calendario de actividad (14 × 14 px): cada día con actividad también está en la lista de debajo con botones grandes (excepción «control equivalente») |
 | Tooltips | Las celdas llevan `title` y `aria-label` con el mismo texto | Superado |
-| **Lector de pantalla real** | El propietario, con el guion de abajo | **Hecho por el propietario (2026-12-09); falta registrar el resultado** (tabla del final). No lo ejecutó Claude |
+| **Lector de pantalla real** | El propietario, con el guion de abajo | **Superado según el propietario (Narrador y Chrome, 2026-12-09): los cinco puntos «bien»** (tabla del final). No lo ejecutó Claude |
 
 ## Árbol de accesibilidad (lo que recibe un lector de pantalla)
 `frontend/tests/visual/arbol-accesibilidad.mjs` vuelca el árbol de accesibilidad del navegador (CDP `Accessibility.getFullAXTree`) en `arbol-accesibilidad.json`:
@@ -41,13 +41,13 @@ Con Narrador (Win + Ctrl + Intro) o NVDA, en `http://127.0.0.1:5180` o con el HT
 4. Una gráfica de Forma: ¿lee su descripción y encuentra «Ver datos en tabla»?
 5. Notas: ¿lee las etiquetas de los campos y el aviso de error si falla guardar?
 
-### Resultado de la prueba con lector real (a rellenar por el propietario)
+### Resultado de la prueba con lector real (propietario, Narrador y Chrome)
 | Punto | Lector y navegador | Resultado (bien / dudoso / mal) | Qué se oyó o falló |
 |---|---|---|---|
-| 1. Hoy | | | |
-| 2. Menú | | | |
-| 3. Ficha en Agenda | | | |
-| 4. Gráfica de Forma | | | |
-| 5. Notas | | | |
+| 1. Hoy | Narrador y Chrome | Bien | Respuesta del propietario (2026-12-09) a la pregunta del guion; sin comentario adicional |
+| 2. Menú | Narrador y Chrome | Bien | Respuesta del propietario (2026-12-09) a la pregunta del guion; sin comentario adicional |
+| 3. Ficha en Agenda | Narrador y Chrome | Bien | Respuesta del propietario (2026-12-09) a la pregunta del guion; sin comentario adicional |
+| 4. Gráfica de Forma | Narrador y Chrome | Bien | Respuesta del propietario (2026-12-09) a la pregunta del guion; sin comentario adicional |
+| 5. Notas | Narrador y Chrome | Bien | Respuesta del propietario (2026-12-09) a la pregunta del guion; sin comentario adicional |
 
-Con la tabla completa y sin fallos, se marca T040 y se cierra P6 en `spec.md`.
+Tabla completa por el propietario el 2026-12-09 (respuestas dadas a Claude en la conversación; sin fallos). T040 y P6 cerrados con este registro.

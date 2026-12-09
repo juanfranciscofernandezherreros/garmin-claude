@@ -2,7 +2,7 @@
 
 - **Spec**: 0094-diseno-premium
 - **Rama**: fix/0094-auditoria-accesibilidad
-- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktreesdmiring-brahmagupta-332174
+- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\admiring-brahmagupta-332174
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Codex
 - **Estado**: verificación

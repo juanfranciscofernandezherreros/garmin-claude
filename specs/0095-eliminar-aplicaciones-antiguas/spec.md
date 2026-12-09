@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-09
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: eliminar Cordova, la aplicación Android Kotlin/Compose, Garmin Connect IQ y la distribución offline, manteniendo Garmin Connect, FastAPI/PostgreSQL y el frontend React conectado.
 
@@ -122,3 +122,4 @@ El propietario y los agentes encuentran solo procesos, verificaciones y document
 ## Registro de cambios de la spec
 
 - 2026-12-09 — creada como borrador a partir de la auditoría de `main` 4fda04c; no se ha modificado código de producto.
+- 2026-12-09 — el propietario aprueba la especificación 0095; se autoriza preparar el plan, las tareas y el análisis, sin autorización de implementación.

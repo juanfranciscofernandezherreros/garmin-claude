@@ -189,3 +189,7 @@ Consumidores verificados con `git grep` sobre `origin/main` (sin abrir `.env`, `
 - **`snapshot_service`** alimenta `/api/v1/vistas` y `/dashboard`: se extrae/renombra en T005, no se borra.
 - **Decisión**: matriz cerrada; se puede empezar T002/T003. Los borrados de clientes (T018) no empiezan hasta T003–T007.
 
+
+## Revisión final (T029)
+
+Revisada sobre el commit `f5eafe4` (2026-12-09). Todas las rutas retiradas de la matriz ya no están versionadas (`test_retirado.py`, prueba de rutas) y `comprobar.py retirado` no encuentra imports, rutas ni comandos operativos obsoletos. Las coincidencias que quedan son históricas o de la propia guarda y están listadas en `informe-final.md`. Los `ui/*.js` conservados lo son como oráculo de las pruebas de equivalencia.

@@ -84,7 +84,7 @@ description: "Tareas de la spec 0095"
 - [X] T026 Marcar en `specs/0032-*`, `0033-*`, `0034-*`, `0035-*` y `0059-*` la retirada/sustituciÃ³n pertinente sin borrar ni reescribir historia, conforme a `comprobar.py specs`.
 - [X] T027 Documentar en `specs/0089-*` y `0093-*` que la decisiÃ³n de distribuciÃ³n offline queda sustituida parcialmente por 0095, preservando el resto de la historia y sin reescribir Git history.
 - [X] T028 Actualizar `docs/fuente/historial.json`, referencias de arquitectura y `CHANGELOG.md`; ejecutar `python docs/generar.py` con `.venv` para regenerar `docs/ingenieria-inversa.html` desde las fuentes, sin editar el HTML generado manualmente.
-- [ ] T029 Actualizar `matriz-trazabilidad.md` con hash de la revisiÃ³n final y resultado por ruta; demostrar que no quedan imports, rutas ni comandos operativos obsoletos y explicar cada coincidencia residual histÃ³rica o legÃ­tima.
+- [X] T029 Actualizar `matriz-trazabilidad.md` con hash de la revisiÃ³n final y resultado por ruta; demostrar que no quedan imports, rutas ni comandos operativos obsoletos y explicar cada coincidencia residual histÃ³rica o legÃ­tima.
 
 **Punto de control**: todos los archivos de `ui/` tienen disposiciÃ³n; Swagger y Garmin Connect funcionan; CI y documentaciÃ³n solo describen arquitectura vigente.
 
@@ -94,11 +94,11 @@ description: "Tareas de la spec 0095"
 
 **Objetivo**: demostrar criterios de Ã©xito sin ejecutar las salidas eliminadas ni usar datos reales.
 
-- [ ] T030 Ejecutar suites backend unit/integration/contract/performance con fixtures, sync simulada, health, OpenAPI/Swagger, vistas, cachÃ©/ETag, golden tests y cÃ¡lculos; registrar cada comando/resultado en `specs/0095-eliminar-aplicaciones-antiguas/informe-final.md`.
-- [ ] T031 Ejecutar `npm ci`, `api:check`, `typecheck`, `lint`, `format:check`, `test`, `build` y `test:e2e`; verificar con Playwright/axe las diez secciones, temas y estados de datos/error con fixtures en `informe-final.md`.
-- [ ] T032 Ejecutar `.venv\Scripts\python.exe comprobar.py ci`, `specs`, `docs`, `reglas`, `git`, topologÃ­a y contrato; corregir desajustes y registrar evidencia en `informe-final.md`.
-- [ ] T033 Revisar en navegador Swagger local y React conectado, consola sin errores, navegaciÃ³n por diez pestaÃ±as, responsive y accesibilidad; no abrir el dashboard del usuario ni sincronizar Garmin real; registrar lÃ­mites manuales en `informe-final.md`.
-- [ ] T034 Confirmar guardas anti-regresiÃ³n retiradas, revisar el diff completo, `git status`, dependencias y lockfiles; emitir `handoff.md` para auditorÃ­a independiente por Codex solo tras revisiÃ³n de Claude.
+- [X] T030 Ejecutar suites backend unit/integration/contract/performance con fixtures, sync simulada, health, OpenAPI/Swagger, vistas, cachÃ©/ETag, golden tests y cÃ¡lculos; registrar cada comando/resultado en `specs/0095-eliminar-aplicaciones-antiguas/informe-final.md`.
+- [X] T031 Ejecutar `npm ci`, `api:check`, `typecheck`, `lint`, `format:check`, `test`, `build` y `test:e2e`; verificar con Playwright/axe las diez secciones, temas y estados de datos/error con fixtures en `informe-final.md`.
+- [X] T032 Ejecutar `.venv\Scripts\python.exe comprobar.py ci`, `specs`, `docs`, `reglas`, `git`, topologÃ­a y contrato; corregir desajustes y registrar evidencia en `informe-final.md`.
+- [X] T033 Revisar en navegador Swagger local y React conectado, consola sin errores, navegaciÃ³n por diez pestaÃ±as, responsive y accesibilidad; no abrir el dashboard del usuario ni sincronizar Garmin real; registrar lÃ­mites manuales en `informe-final.md`.
+- [X] T034 Confirmar guardas anti-regresiÃ³n retiradas, revisar el diff completo, `git status`, dependencias y lockfiles; emitir `handoff.md` para auditorÃ­a independiente por Codex solo tras revisiÃ³n de Claude.
 - [ ] T035 Completar `docs/criterios.md` para SC-001â€¦SC-008, historial de docs, estados de pendientes y `spec.md`; cerrar la spec Ãºnicamente despuÃ©s de auditorÃ­a independiente aprobada y aprobaciÃ³n final del propietario.
 
 ## Dependencias y orden

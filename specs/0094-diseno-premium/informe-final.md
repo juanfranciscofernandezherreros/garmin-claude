@@ -1,6 +1,6 @@
 # Informe final de la spec 0094 — diseño premium del frontend
 
-> **Reabierta tras la auditoría de Codex (A-01 y A-02).** La implementación está en `main`. Se añadió la revisión de accesibilidad (`evidencias/accesibilidad.md`) y se corrigieron encabezados, foco, diálogo y tamaño táctil; el lector de pantalla real sigue pendiente (P6) y la spec vuelve a `en curso` hasta una nueva auditoría.
+> **Reabierta tras la auditoría de Codex (A-01 y A-02).** La implementación está en `main`. Se añadió la revisión de accesibilidad (`evidencias/accesibilidad.md`) y se corrigieron encabezados, foco, diálogo y tamaño táctil; el lector de pantalla real lo probó el propietario, pero falta registrar el resultado de cada punto (P6, T040 pendientes) y la spec vuelve a `en curso` hasta una nueva auditoría.
 
 Rama `feature/0094-diseno-premium`, **sin push ni PR** (esperan el «pásalo» del propietario y la auditoría de Codex).
 
@@ -18,7 +18,7 @@ Rama `feature/0094-diseno-premium`, **sin push ni PR** (esperan el «pásalo» d
 Sin series de carga aguda/crónica, porcentaje de recuperación, serie de Body Battery, zona/ritmo/duración de sesión ni progreso de semanas del plan (`research.md`).
 
 ## Verificación ejecutada
-typecheck, lint, format:check, 106 pruebas, 42 e2e con axe (incluye `tema.spec.ts`), `build`, `build:offline` y `file://` sin peticiones; `comprobar.py specs`, `topologia`, `contrato`, `docs` y `git` en OK. **No ejecutado**: `comprobar.py ci`, el generador del dashboard, nada de Cordova/Android/Connect IQ, ni lector de pantalla.
+typecheck, lint, format:check, 106 pruebas, 42 e2e con axe (incluye `tema.spec.ts`), `build`, `build:offline` y `file://` sin peticiones; `comprobar.py specs`, `topologia`, `contrato`, `docs` y `git` en OK. **Ejecutado después, en la corrección**: `comprobar.py ci` (18/18 obligatorias). **No ejecutado**: el generador del dashboard, nada de Cordova/Android/Connect IQ, ni lector de pantalla.
 
 ## Rendimiento (SC-009)
 `evidencias/rendimiento.md`. Mejoran arranque (−41 %), cambio de pestaña (−95 %), primera gráfica (−99 %) y memoria (−5 %). Siguen peor la carga con datos (+88 %), el filtrado (+45 %, ruidoso) y los bytes (+14 %): **aceptado por el propietario** el 2026-12-09.

@@ -2523,5 +2523,10 @@
   "grupo": "Pruebas",
   "que": "Revisión de accesibilidad con el navegador real: regiones, nombres, Tab, foco, diálogo, reflujo y táctil; escribe `evidencias/accesibilidad-datos.json`.",
   "cuando": "Al revisar la accesibilidad"
+ },
+ "frontend/tests/visual/arbol-accesibilidad.mjs": {
+  "grupo": "Pruebas",
+  "que": "Vuelca el árbol de accesibilidad del navegador (regiones, encabezados, nombres, ficha y menú móvil) en `evidencias/arbol-accesibilidad.json`.",
+  "cuando": "Al revisar la accesibilidad"
  }
 }

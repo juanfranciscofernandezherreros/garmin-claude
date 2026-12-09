@@ -21,6 +21,15 @@ Revisión hecha el 2026-12-09 con Edge 158.0.4370.61 y los fixtures inventados, 
 | Tooltips | Las celdas llevan `title` y `aria-label` con el mismo texto | Superado |
 | **Lector de pantalla real** | — | **No ejecutado (pendiente).** Ver el guion |
 
+## Árbol de accesibilidad (lo que recibe un lector de pantalla)
+`frontend/tests/visual/arbol-accesibilidad.mjs` vuelca el árbol de accesibilidad del navegador (CDP `Accessibility.getFullAXTree`) en `arbol-accesibilidad.json`:
+- Las diez pestañas tienen `banner`, `main`, `complementary` y `navigation: Secciones`; las gráficas y bloques clave son `region` con nombre (por ejemplo «Calendario de actividad» o «Predicción de carrera por distancia»); Nutrición y Notas exponen su `form`.
+- 0 botones, enlaces, campos o imágenes sin nombre en las diez pestañas.
+- La ficha de una sesión es un `dialog` modal con su título como nombre.
+- En móvil, el botón del menú pasa de «Abrir el menú» (`expanded=false`) a «Cerrar el menú» (`expanded=true`) y la navegación se llama «Navegación móvil».
+
+Es la misma información que usa un lector, pero **no sustituye** oírlo: el orden de lectura, la verbosidad y los anuncios en vivo solo se juzgan con uno real.
+
 ## Cambios de producto (solo `frontend/`)
 `KpiCard.tsx` y `AgendaPage.tsx` (h3 → h2), `Drawer.tsx` (`aria-modal` y devolución del foco), `AppLayout.tsx` (`main` enfocable por programa), `theme.css` (anillo en campos), `HoyPage.tsx` y `Marcas.tsx` (altura mínima de 24 px).
 

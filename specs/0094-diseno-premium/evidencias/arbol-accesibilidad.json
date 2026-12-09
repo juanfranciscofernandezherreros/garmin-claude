@@ -1,0 +1,309 @@
+{
+ "navegador": "158.0.4370.61",
+ "pestanas": {
+  "hoy": {
+   "regiones": [
+    "complementary",
+    "banner",
+    "main",
+    "navigation: Secciones",
+    "region: Indicadores de hoy"
+   ],
+   "encabezados": [
+    "h1 Hoy · Miércoles, 9 de diciembre de 2026",
+    "h2 Hoy · 9 dic 26 Pendiente",
+    "h3 Pasos del entrenamiento",
+    "h2 Semana actual Sem. 1",
+    "h2 Evolución de la forma",
+    "h2 Próxima competición",
+    "h2 Recuperación · ¿entreno como está previs",
+    "h2 Qué comer hoy",
+    "h2 Última actividad",
+    "h2 Cómo estás",
+    "h2 Pasos y calorías · 9 dic 26",
+    "h2 VO₂ máx",
+    "h2 VFC nocturna",
+    "h2 Body Battery",
+    "h2 Carga aguda",
+    "h2 Recuperación",
+    "h2 Sueño"
+   ],
+   "nodosConNombre": 513,
+   "botones": 12,
+   "enlaces": 12,
+   "imagenes": [],
+   "avisos": 1,
+   "progresos": [
+    "Kilómetros de la semana frente al plan=",
+    "Pasos frente al objetivo="
+   ],
+   "sinNombre": []
+  },
+  "resumen": {
+   "regiones": [
+    "complementary",
+    "banner",
+    "main",
+    "navigation: Secciones"
+   ],
+   "encabezados": [
+    "h1 Resumen",
+    "h2 Tu entrenador · análisis del 8 dic 26",
+    "h2 Números clave",
+    "h2 Prioridades de esta semana",
+    "h2 Volumen semanal · real vs plan",
+    "h2 Lo que va bien",
+    "h2 A vigilar",
+    "h2 Notas"
+   ],
+   "nodosConNombre": 216,
+   "botones": 3,
+   "enlaces": 11,
+   "imagenes": [],
+   "avisos": 1,
+   "progresos": [],
+   "sinNombre": []
+  },
+  "agenda": {
+   "regiones": [
+    "complementary",
+    "banner",
+    "main",
+    "navigation: Secciones"
+   ],
+   "encabezados": [
+    "h1 Agenda",
+    "h2 Martes, 8 de diciembre",
+    "h2 Lunes, 7 de diciembre",
+    "h2 Domingo, 6 de diciembre",
+    "h2 Sábado, 5 de diciembre",
+    "h2 Viernes, 4 de diciembre",
+    "h2 Jueves, 3 de diciembre",
+    "h2 Miércoles, 2 de diciembre",
+    "h2 Martes, 1 de diciembre",
+    "h2 Lunes, 30 de noviembre"
+   ],
+   "nodosConNombre": 488,
+   "botones": 17,
+   "enlaces": 11,
+   "imagenes": [],
+   "avisos": 1,
+   "progresos": [],
+   "sinNombre": []
+  },
+  "forma": {
+   "regiones": [
+    "complementary",
+    "banner",
+    "main",
+    "navigation: Secciones",
+    "region: Predicción de carrera por distancia",
+    "region: Mejores marcas en 1 km",
+    "region: Pasos y calorías por día"
+   ],
+   "encabezados": [
+    "h1 Forma",
+    "h2 Recuperación y actividad diaria · 30 día",
+    "h2 Zapatillas",
+    "h2 Estado de entrenamiento",
+    "h2 Equilibrio de carga · 4 semanas",
+    "h2 Umbral de lactato",
+    "h2 Ritmo en umbral",
+    "h2 FC en umbral",
+    "h2 Potencia en umbral",
+    "h2 VO2 max · carrera",
+    "h2 Predicción de carrera · Garmin",
+    "h2 Ritmo en carrera · media móvil 5",
+    "h2 FC media en carrera",
+    "h2 Eficiencia · metros por latido",
+    "h2 Mejores marcas",
+    "h2 Sueño · 30 días",
+    "h2 VFC nocturna y pulso en reposo · 30 días",
+    "h2 Pasos y calorías · 30 días Tabla Gráfica"
+   ],
+   "nodosConNombre": 1093,
+   "botones": 18,
+   "enlaces": 11,
+   "imagenes": [],
+   "avisos": 1,
+   "progresos": [
+    "93 % del límite="
+   ],
+   "sinNombre": []
+  },
+  "actividad": {
+   "regiones": [
+    "complementary",
+    "banner",
+    "main",
+    "navigation: Secciones",
+    "region: Calendario de actividad"
+   ],
+   "encabezados": [
+    "h1 Actividad",
+    "h2 Volumen semanal km horas sesiones",
+    "h2 Por tipo (tiempo)",
+    "h2 Calendario de actividad"
+   ],
+   "nodosConNombre": 335,
+   "botones": 23,
+   "enlaces": 11,
+   "imagenes": [],
+   "avisos": 1,
+   "progresos": [],
+   "sinNombre": []
+  },
+  "plan": {
+   "regiones": [
+    "complementary",
+    "banner",
+    "main",
+    "navigation: Secciones",
+    "region: Cumplimiento del plan por semana"
+   ],
+   "encabezados": [
+    "h1 Plan",
+    "h2 Para qué es este plan",
+    "h2 Próximas carreras",
+    "h2 Cumplimiento del plan",
+    "h2 Calendario · diciembre de 2026 Mes anter",
+    "h2 Ritmos de referencia",
+    "h2 Claves del plan"
+   ],
+   "nodosConNombre": 459,
+   "botones": 40,
+   "enlaces": 11,
+   "imagenes": [],
+   "avisos": 1,
+   "progresos": [],
+   "sinNombre": []
+  },
+  "articulos": {
+   "regiones": [
+    "complementary",
+    "banner",
+    "main",
+    "navigation: Secciones"
+   ],
+   "encabezados": [
+    "h1 Artículos",
+    "h2 Artículos"
+   ],
+   "nodosConNombre": 85,
+   "botones": 3,
+   "enlaces": 12,
+   "imagenes": [],
+   "avisos": 1,
+   "progresos": [],
+   "sinNombre": []
+  },
+  "nutricion": {
+   "regiones": [
+    "complementary",
+    "banner",
+    "main",
+    "navigation: Secciones",
+    "form",
+    "region: Escenarios de pérdida de peso",
+    "region: Calorías por tipo de día"
+   ],
+   "encabezados": [
+    "h1 Nutrición",
+    "h2 Mi agenda de comidas",
+    "h2 Gasto y pérdida prevista",
+    "h2 Calendario de comidas",
+    "h2 Calorías por tipo de día",
+    "h2 Peso",
+    "h2 Ejemplo · día duro",
+    "h2 Ejemplo · día medio",
+    "h2 Ejemplo · día suave",
+    "h2 Reglas"
+   ],
+   "nodosConNombre": 725,
+   "botones": 43,
+   "enlaces": 11,
+   "imagenes": [],
+   "avisos": 1,
+   "progresos": [],
+   "sinNombre": []
+  },
+  "notas": {
+   "regiones": [
+    "complementary",
+    "banner",
+    "main",
+    "navigation: Secciones",
+    "form"
+   ],
+   "encabezados": [
+    "h1 Notas",
+    "h2 Nueva nota",
+    "h2 Martes, 8 de diciembre",
+    "h2 Lunes, 7 de diciembre"
+   ],
+   "nodosConNombre": 118,
+   "botones": 9,
+   "enlaces": 11,
+   "imagenes": [],
+   "avisos": 1,
+   "progresos": [],
+   "sinNombre": []
+  },
+  "peso": {
+   "regiones": [
+    "complementary",
+    "banner",
+    "main",
+    "navigation: Secciones",
+    "region: Historial de la báscula"
+   ],
+   "encabezados": [
+    "h1 Peso",
+    "h2 Última medición",
+    "h2 Evolución del peso",
+    "h2 Grasa y agua",
+    "h2 Historial de la báscula"
+   ],
+   "nodosConNombre": 306,
+   "botones": 3,
+   "enlaces": 11,
+   "imagenes": [],
+   "avisos": 1,
+   "progresos": [],
+   "sinNombre": []
+  }
+ },
+ "movil": {
+  "antes": [
+   "Abrir el menú expanded=false"
+  ],
+  "despues": [
+   "Cerrar el menú expanded=true"
+  ],
+  "navegaciones": [
+   "Navegación móvil"
+  ]
+ },
+ "dialogo": {
+  "nombre": "Carrera Zara inventada",
+  "modal": true,
+  "regiones": [
+   "dialog: Carrera Zara inventada",
+   "region: Ritmo kilómetro a kilómetro"
+  ],
+  "encabezados": [
+   "h2 Carrera Zara inventada",
+   "h2 Qué hacer",
+   "h2 Km a km",
+   "h2 Alimentación"
+  ],
+  "nodosConNombre": 79,
+  "botones": 1,
+  "enlaces": 0,
+  "imagenes": [],
+  "avisos": 0,
+  "progresos": [],
+  "sinNombre": [],
+  "enlacesFueraVisibles": 0
+ }
+}

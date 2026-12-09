@@ -1,5 +1,5 @@
 # Copias de terceros tal cual: sin cambiar los finales de línea, para que su SHA-256 siga valiendo (spec 0050)
-ui/vendor/** -text
+backend/app/api/vendor/** -text
 
 # Scripts sh (spec 0080): siempre con LF, también en Windows, o sh no los ejecuta
 .githooks/* text eol=lf

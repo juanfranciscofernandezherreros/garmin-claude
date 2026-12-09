@@ -454,34 +454,34 @@
   "que": "Pestaña Notas: explica que se usan en el ordenador.",
   "cuando": "Al abrir la pestaña"
  },
- "ui/vendor/swagger-ui/LICENSE": {
+ "backend/app/api/vendor/swagger-ui/LICENSE": {
   "grupo": "Dashboard",
   "que": "Licencia Apache 2.0 de Swagger UI.",
   "cuando": "—"
  },
- "ui/vendor/swagger-ui/NOTICE": {
+ "backend/app/api/vendor/swagger-ui/NOTICE": {
   "grupo": "Dashboard",
   "que": "Aviso de Swagger UI, tal cual del paquete.",
   "cuando": "—"
  },
- "ui/vendor/swagger-ui/README.md": {
+ "backend/app/api/vendor/swagger-ui/README.md": {
   "grupo": "Dashboard",
   "que": "Origen, versión, integridad y SHA-256 de la copia de Swagger UI.",
   "cuando": "Al actualizar Swagger UI"
  },
- "ui/vendor/swagger-ui/swagger-ui-bundle.js": {
+ "backend/app/api/vendor/swagger-ui/swagger-ui-bundle.js": {
   "grupo": "Dashboard",
   "que": "Código de Swagger UI que sirve `api/docs`.",
   "cuando": "Al abrir `api/docs`"
  },
- "ui/vendor/swagger-ui/swagger-ui.css": {
+ "backend/app/api/vendor/swagger-ui/swagger-ui.css": {
   "grupo": "Dashboard",
   "que": "Estilos de Swagger UI que sirve `api/docs`.",
   "cuando": "Al abrir `api/docs`"
  },
  ".gitattributes": {
   "grupo": "Configuración",
-  "que": "Deja `ui/vendor/` sin cambiar los finales de línea, para que la huella de Swagger UI siga valiendo, y los hooks de `.githooks/` y `.claude/hooks/` con LF para que `sh` los ejecute (spec 0080).",
+  "que": "Deja `backend/app/api/vendor/` sin cambiar los finales de línea, para que la huella de Swagger UI siga valiendo, y los hooks de `.githooks/` y `.claude/hooks/` con LF para que `sh` los ejecute (spec 0080).",
   "cuando": "—"
  },
  "connectiq/README.md": {

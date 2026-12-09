@@ -136,7 +136,7 @@ Todo el programa está en `backend/` (API local, cálculos, base, Garmin y órde
 | `comprobar_navegador.js` | Lo usa `comprobar.py navegador` para pulsar cada pestaña en Edge o Chrome sin ventana. |
 | `scripts/entrenamientos/` | Scripts de referencia para crear entrenamientos en Garmin y enviarlos al reloj. |
 | `Abrir dashboard.bat` | Abre el dashboard en el ordenador: arranca la API y la página. |
-| `docs/openapi-v1.json`, `ui/vendor/swagger-ui/` | Descripción OpenAPI de la API local y la copia de Swagger UI que la muestra en `/api/v1/docs`. |
+| `docs/openapi-v1.json`, `backend/app/api/vendor/swagger-ui/` | Descripción OpenAPI de la API local y la copia de Swagger UI que la muestra en `/api/v1/docs`. |
 | `.env.example` | Ejemplo de la cadena de conexión local. |
 | `android/` | App nativa en Kotlin (Compose) con Hoy, Agenda y Plan; `android/compilar.ps1` la compila e instala. |
 | `ui/plan.js`, `ui/exportar_app.js` | Lógica del plan común al dashboard y a la app nativa, y su exportación a `datos.json`. |

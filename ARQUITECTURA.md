@@ -201,7 +201,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `backend/app/cli/servidor_local.py` | Arranca la API (5182) y el frontend (5180) y los cierra juntos (specs 0042 y 0091). |
 | `Abrir dashboard.bat` | Arranca `backend/app/cli/servidor_local.py --abrir`. |
 | `docs/openapi-v1.json` | OpenAPI que genera la API. Se reescribe con `comprobar.py contrato actualizar`. |
-| `ui/vendor/swagger-ui/` | Swagger UI 5.17.14 del paquete oficial de npm (`swagger-ui-bundle.js`, `swagger-ui.css`, licencia y `README.md` con su integridad y SHA-256). Solo lo usa `/api/v1/docs`; no entra en el dashboard. `.gitattributes` lo deja sin cambiar los finales de línea, para que su SHA-256 siga valiendo. |
+| `backend/app/api/vendor/swagger-ui/` | Swagger UI 5.17.14 del paquete oficial de npm (`swagger-ui-bundle.js`, `swagger-ui.css`, licencia y `README.md` con su integridad y SHA-256). Solo lo usa `/api/v1/docs`; no entra en el dashboard. `.gitattributes` lo deja sin cambiar los finales de línea, para que su SHA-256 siga valiendo. |
 | `ui/comprobar_coherencia.js` | Spec 0063: ejecuta con Node `coherencia()` de `ui/plan.js` sobre el plan que recibe y escribe la lista de contradicciones. Lo usa `comprobar.py coherencia`. |
 | `ui/notas.js` | `agruparNotas()`: orden de la agenda de notas, sin DOM. |
 | `ui/comidas.js` | Agenda de comidas (spec 0064): `MOMENTOS_COMIDA`, `comidasDelDia()`, `diasConComidas()`, `momentoPropuesto()` y `comidasApi()` (la web conectada la sustituye por `/api/v1/comidas`). Sin DOM. |

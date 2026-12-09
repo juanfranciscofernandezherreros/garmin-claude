@@ -1,5 +1,5 @@
-/* Cálculos de la sección Forma (spec 0034). Fuente única para el dashboard y la app nativa: devuelven datos, no HTML.
-   generar_dashboard.py lo incrusta antes de ltCard() y ui/exportar_app.js lo ejecuta con Node.
+/* Cálculos de la sección Forma (spec 0034). Devuelven datos, no HTML.
+   Referencia (spec 0095): ya no se usa en ninguna interfaz; es el oráculo de las pruebas de equivalencia del backend (backend/tests/golden).
    Necesita PL, D (actividades), RUN() e iso() globales. Sin DOM. */
 const LTS=[['Ritmo','velocidad','#f97316',1],['FC','fc','#ef4444',2],['Potencia','potencia','#8b5cf6',3]];
 function ltPts(k){return (PL.lt||[]).filter(r=>r[k]!=null)}

@@ -1,6 +1,5 @@
 /* Formato y fechas (spec 0034): números, tiempos, ritmos y fechas en español, como se ven en el dashboard.
-   Fuente única para el dashboard y la app nativa: generar_dashboard.py lo incrusta al principio del script y
-   ui/exportar_app.js lo carga antes que el resto, así los textos exportados salen con el mismo formato. Sin DOM. */
+   Referencia (spec 0095): ya no se usa en ninguna interfaz; es el oráculo de las pruebas de equivalencia del backend (backend/tests/golden). Sin DOM. */
 const RUN=t=>t==='running'||t==='treadmill_running';
 const pad=n=>String(n).padStart(2,'0');
 const fT=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${pad(m)}m`:`${m}:${pad(s%60)}`};

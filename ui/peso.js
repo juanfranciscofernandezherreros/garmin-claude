@@ -1,5 +1,5 @@
 /* Cálculos de la pestaña Peso (spec 0060): mediciones de la báscula (composición corporal).
-   generar_dashboard.py lo incrusta antes de renderPs(). Devuelve datos, no HTML. Necesita PL e iso() globales. Sin DOM.
+   Devuelve datos, no HTML. Referencia (spec 0095): ya no se usa en ninguna interfaz; es el oráculo de las pruebas de equivalencia del backend (backend/tests/golden). Necesita PL e iso() globales. Sin DOM.
    PL.bascula: [{fecha, peso, puntuacion, grasa, grasa_perder, agua, visceral, osea, musculo, proteina, basal, edad}],
    de la más antigua a la más nueva; un campo sin medir es null. */
 // [clave, nombre, unidad, decimales, mejor]: mejor = 'menos' (bajar es bueno), 'mas' (subir es bueno) o null (neutro)

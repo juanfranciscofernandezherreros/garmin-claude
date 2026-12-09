@@ -16,7 +16,7 @@ from app.schemas.errors import ApiError
 from app.schemas.formas import PROPIEDADES
 
 VERSION_API = "1"
-SWAGGER = Path(__file__).resolve().parents[3] / "ui" / "vendor" / "swagger-ui"
+SWAGGER = Path(__file__).resolve().parents[0] / "vendor" / "swagger-ui"
 RUTA_DOCS = "/api/v1/docs"
 # La página y sus dos ficheros no llevan datos: el navegador no puede ponerles la cabecera local
 SIN_CABECERA = frozenset({RUTA_DOCS, RUTA_DOCS + "/swagger-ui-bundle.js", RUTA_DOCS + "/swagger-ui.css"})

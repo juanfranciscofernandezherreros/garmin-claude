@@ -1,5 +1,4 @@
-/* Lógica del plan (spec 0033): qué toca cada día y qué hacer. Fuente única para el dashboard y la app nativa.
-   generar_dashboard.py lo incrusta en el HTML (donde estaba) y ui/exportar_app.js lo ejecuta con Node para android/.
+/* Lógica del plan (spec 0033): qué toca cada día y qué hacer. Referencia (spec 0095): ya no se usa en ninguna interfaz; es el oráculo de las pruebas de equivalencia del backend (backend/tests/golden).
    Necesita las variables globales PL e iso(). No uses el DOM aquí: Node no lo tiene. */
 /* ---------- qué hacer cada día ---------- */
 // Textos de las sesiones: plan → textos (spec 0013). Aquí solo se decide cuál toca; comprobar.py valida que existan las claves de TS que se usan

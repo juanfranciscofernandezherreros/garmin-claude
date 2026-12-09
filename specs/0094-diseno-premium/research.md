@@ -62,3 +62,21 @@
 - ¿Hace falta instalar otro framework visual? No; el stack existente cubre estilos, componentes, iconos, gráficos, pruebas y empaquetado.
 - ¿Puede Inter depender de una URL externa? No; se fija una copia local con licencia.
 - ¿Se cambia Android o Connect IQ? No; la excepción constitucional aprobada restringe la implementación de producto al frontend.
+
+## Mapeo de la referencia de Hoy a los datos reales (T006)
+
+| Elemento de la referencia | Origen en `Vistas` | Cómo se pinta | Hueco documentado |
+|---|---|---|---|
+| VO₂ máx, tendencia y línea | `forma.vo2` (valor, `tresMeses`, `serie`) | Cifra, variación en 3 meses y línea de la serie | La referencia muestra 7 días; el dato llega a 3 meses |
+| VFC nocturna | `salud.recuperacion.vfc` y `forma.salud30` | Cifra, diferencia con la media de 7 días y línea de 30 días | — |
+| Body Battery | `salud.recuperacion.bb` | Valor y mínimo | No hay serie: sin línea |
+| Carga aguda | `forma.estado.filas` («Carga reciente (aguda)») | Valor y razón reciente/habitual | No hay serie ni porcentaje de variación: sin línea ni flecha |
+| Recuperación | `salud.recuperacion` (estado y título) | Estado en texto y aro decorativo | No hay porcentaje: el aro no muestra cifra |
+| Sueño | `salud.recuperacion.sueno` y `forma.salud30` | Horas, puntuación y barras de 14 días | La referencia usa «Buena» textual; se escribe la puntuación /100 |
+| Entrenamiento de hoy | `agenda[].titulo/macro/km/pasos` y `salud.recuperacion` | Título, fase, km, kcal, pasos y recomendación | Zona, ritmo y duración no llegan como campos: no se muestran. «Marcar como realizado» no existe (no hay escritura de sesiones) |
+| Semana actual | `agenda` y `kmSemanas` | Siete días con icono y km; planificado, realizado y % | No hay «semana x de y» de bloque, solo el número de semana |
+| Evolución de la forma | `forma.series` | FC media y eficiencia | No existen las series de carga aguda, crónica y forma |
+| Próxima competición | `carreras` | Nombre, fecha, distancia y días | No hay objetivo por carrera ni progreso de semanas del plan |
+| Ajustes, usuario, «BD: PostgreSQL» | — | No se muestran | No hay pantalla de ajustes ni usuario; se evita enseñar la base |
+
+Ningún hueco se rellena con datos inventados: se omite el elemento o se dice «Sin datos».

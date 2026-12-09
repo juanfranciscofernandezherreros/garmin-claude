@@ -3,17 +3,17 @@
 - **Spec**: 0095-eliminar-aplicaciones-antiguas
 - **Rama**: refactor/0095-eliminar-aplicaciones-antiguas
 - **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\spec-0095-eliminar-apps-antiguas
-- **Agente emisor**: Codex
-- **Agente receptor**: Claude Code
-- **Estado**: implementación
-- **Fase completada**: análisis, especificación aprobada, plan aprobado, tareas y análisis de coherencia completados. Solo documentación SDD; no se ha iniciado la implementación.
-- **Siguiente tarea autorizada**: T001 de `specs/0095-eliminar-aplicaciones-antiguas/tasks.md`
-- **Commit base**: 256c296
+- **Agente emisor**: Claude Code
+- **Agente receptor**: Codex
+- **Estado**: verificación
+- **Fase completada**: implementación y verificación de T001 a T034. Retiradas las apps del móvil, la del reloj, el HTML autocontenido, los snapshots y el modo sin conexión de React; constitución 5.0.0; guarda `comprobar.py retirado`; specs 0032–0035 y 0059 marcadas, 0089 y 0093 con la sustitución parcial; documentación regenerada.
+- **Siguiente tarea autorizada**: T035 de `specs/0095-eliminar-aplicaciones-antiguas/tasks.md` (solo tras auditoría independiente aprobada y aprobación final del propietario)
+- **Commit base**: f63d5a7
 - **Aprobaciones**: el propietario aprobó `spec.md` el 2026-12-09 y el plan el 2026-12-09; ambas constan en el registro de `spec.md` y la aprobación del plan en `plan.md`.
-- **Comprobaciones**: `comprobar.py specs`, `comprobar.py reglas`, `comprobar.py git` y `git diff --check` en OK; `comprobar.py docs` informa que `docs/ingenieria-inversa.html` está desalineado y requiere regeneración. Validación mecánica: 168 rutas de inventario y 168 filas de matriz, sin rutas faltantes; 35 tareas con IDs únicos secuenciales. No se ejecutaron pruebas de producto.
-- **Bloqueos**: antes de borrar, completar T001 y T002; T003 debe actualizar la constitución a v5.0.0 antes de retirar funcionalidades, para resolver el conflicto actual de los principios VI y VII. Sin push, PR, merge ni publicación sin el «pásalo» del propietario.
+- **Comprobaciones**: `comprobar.py ci` 19/19 obligatorias en OK (omitidas con motivo: `regresion` y `plan`); backend 215 pruebas, Vitest 91, Playwright 43, typecheck, lint, formato (con fin de línea automático) y build en OK; `specs`, `reglas`, `docs`, `git`, `topologia`, `contrato` y `retirado` en OK. Detalle en `informe-final.md`.
+- **Bloqueos**: ninguno técnico. No verificado: revisión visual manual con la API real (la base local no se tocó). Sin push, PR, merge ni publicación sin el «pásalo» del propietario.
 - **Fecha**: 2026-12-09
 
 ## Instrucciones de recepción
 
-Antes de implementar, comprobar `git status`, `git branch --show-current`, `git log --oneline origin/main..`, hooks activos y que esta misma copia está en la rama indicada. Leer `spec.md`, `plan.md`, `tasks.md`, `research.md`, `quickstart.md` y `matriz-trazabilidad.md`; verificar las dos aprobaciones y empezar por T001. No borrar clientes hasta que la matriz y la referencia sintética estén completas y la actualización constitucional de T003 esté aplicada y verificada. Preservar Garmin Connect, `/api/v1/vistas`, Swagger local, cálculos, las diez secciones React y la caché/ETag. No leer `.env`, `.garmin_tokens`, `data/`, PostgreSQL real ni datos personales; no sincronizar Garmin real ni escribir en Garmin Connect.
+Auditoría independiente (spec 0086) del diff `git diff --stat origin/main...` y de `informe-final.md`. Comprobar `git status`, `git branch --show-current`, `git log --oneline origin/main..` y hooks activos. Puntos a mirar: que `proyeccion_vistas.py` da lo mismo que la implementación anterior (`evidencias/baseline.md`), que el OpenAPI no cambia, que `dashboard_al_dia.py` y los `.bat` solo sincronizan, que `comprobar.py retirado` no deja huecos y que los `ui/*.js` conservados solo sirven de referencia a las pruebas. No leer `.env`, `.garmin_tokens`, `data/`, PostgreSQL real ni datos personales; no sincronizar Garmin real ni escribir en Garmin Connect.

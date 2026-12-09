@@ -113,8 +113,8 @@ Cada tarea sigue `- [ ] TNNN [P?] [USn] descripción con ruta`. `[P]` solo indic
 
 - [ ] T034 [US4] Verificar y adaptar selector de tema, cambio inmediato, preferencia del sistema y persistencia en `frontend/src/components/layout/useTheme.ts`, `frontend/src/components/layout/AppLayout.tsx` y `frontend/tests/unit/styles/contraste.test.ts`.
 - [ ] T035 [US4] Adaptar las paletas, colores semánticos, ejes, leyendas y tooltips de ECharts a ambos temas en `frontend/src/styles/tokens.css`, `frontend/src/styles/theme.css` y `frontend/src/components/charts/`; mantener números tabulares y contraste.
-- [ ] T036 [US4] Preparar propuestas de Hoy escritorio claro y Hoy móvil claro/oscuro en `specs/0094-diseno-premium/referencias/` y sus capturas reales en `specs/0094-diseno-premium/capturas/`; pedir aprobación al propietario y no declararlas canónicas antes del sí.
-- [ ] T037 [US4] Tras la aprobación de T036, fijar las referencias aprobadas en `specs/0094-diseno-premium/referencias/` y aplicar las decisiones de claro y móvil al frontend; registrar diferencias aprobadas en `specs/0094-diseno-premium/spec.md`.
+- [X] T036 [US4] Preparar propuestas de Hoy escritorio claro y Hoy móvil claro/oscuro en `specs/0094-diseno-premium/referencias/` y sus capturas reales en `specs/0094-diseno-premium/capturas/`; pedir aprobación al propietario y no declararlas canónicas antes del sí. **Hecho**: capturas reales de Hoy en claro y móvil presentadas al propietario.
+- [X] T037 [US4] Tras la aprobación de T036, fijar las referencias aprobadas en `specs/0094-diseno-premium/referencias/` y aplicar las decisiones de claro y móvil al frontend; registrar diferencias aprobadas en `specs/0094-diseno-premium/spec.md`. **Hecho**: aprobación registrada en spec.md y capturas fijadas como referencias en referencias/aprobada-*; el frontend ya las cumple.
 - [ ] T038 [US4] Añadir pruebas para preferencia clara/oscura, del sistema y persistida en `frontend/tests/unit/` y `frontend/tests/e2e/`, comprobando navegación, charts, datos ausentes y foco.
 
 **Punto de control**: los dos temas funcionan; solo las imágenes aprobadas por el propietario se usan como referencias canónicas.

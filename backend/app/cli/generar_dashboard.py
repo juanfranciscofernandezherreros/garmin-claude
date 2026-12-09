@@ -19,7 +19,7 @@ if __package__ in (None, ""):  # ejecutado como fichero: backend/ en la ruta
 from app.config.settings import RAIZ
 from app.domain.errors import ErrorDashboard
 from app.integrations import snapshot_files
-from app.services import dashboard_service, snapshot_service, vistas_service, watch_snapshot
+from app.services import dashboard_service, proyeccion_vistas, vistas_service, watch_snapshot
 
 if str(RAIZ) not in sys.path:  # comprobar.py, la herramienta de comprobaciones del repositorio
     sys.path.append(str(RAIZ))
@@ -61,7 +61,7 @@ def pagina(datos):
 
 def exportar_app(filas, detalle, pl, momento):
     """datos.json de la app nativa."""
-    datos = snapshot_service.offline(filas, detalle, pl, momento.strftime("%Y-%m-%dT%H:%M"), momento.strftime("%Y-%m-%d"))
+    datos = proyeccion_vistas.proyectar(filas, detalle, pl, momento.strftime("%Y-%m-%dT%H:%M"), momento.strftime("%Y-%m-%d"))
     snapshot_files.escribir_app(datos, ASSETS_APP)
     print(f"datos.json de la app nativa: {len(datos['agenda'])} días del plan, {len(filas)} actividades")
     return datos

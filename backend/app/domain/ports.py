@@ -25,7 +25,3 @@ class RepositorioComidas(Protocol):
 
 class IntegracionGarmin(Protocol):
     def descargar(self, contexto, desde, hasta): ...
-
-
-class RepositorioSnapshots(Protocol):
-    def publicar(self, contexto, snapshot): ...

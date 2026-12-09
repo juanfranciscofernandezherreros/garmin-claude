@@ -13,7 +13,7 @@ from app.main import crear_app
 from app.services.sync_launcher import Sincronizador
 from backend.tests.contract.test_dashboard import Memoria, MemoriaPeso, llamar
 from backend.tests.contract.test_plan_sync import RepoMemoria, ServicioPlan, correcto
-from backend.tests.integration.test_snapshots import respuesta_inventada
+from backend.tests.integration.entradas_sinteticas import respuesta_inventada
 
 RAIZ = Path(__file__).resolve().parents[3]
 CONTRATO = RAIZ / "specs" / "0091-backend-api-local" / "contracts" / "api-v1.md"

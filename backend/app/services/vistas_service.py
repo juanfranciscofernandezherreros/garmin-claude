@@ -1,7 +1,7 @@
 """Vistas calculadas de la web (spec 0089, T057): la página solo pinta. No lee nada: recibe (D, X, PL).
 
-Las vistas son la instantánea de las apps (mismo código y misma versión) más lo que solo tiene la web: Peso,
-Artículos y los avisos de coherencia. No hay cálculos propios: solo se componen los del dominio.
+Las vistas son la proyección de `proyeccion_vistas` más lo que solo tiene la web: Peso, Artículos y los avisos de
+coherencia. No hay cálculos propios: solo se componen los del dominio.
 """
 import json
 
@@ -10,20 +10,20 @@ from app.domain.calculations import bascula, comparar
 from app.domain.calculations.coherencia import coherencia
 from app.domain.calculations.plan_diario import dia_plan
 from app.domain.errors import NoExiste
-from app.services import snapshot_service
+from app.services import proyeccion_vistas
 
 
 def componer(D, X, PL, momento):
     """{version, generated_at, today, views}. momento: la hora del ordenador."""
     hoy = momento.date().isoformat()
     D, X, pl = json.loads(json.dumps([D, X or {}, PL], ensure_ascii=False))
-    views = snapshot_service.offline(D, X, pl, momento.strftime("%Y-%m-%dT%H:%M"), hoy)
+    views = proyeccion_vistas.proyectar(D, X, pl, momento.strftime("%Y-%m-%dT%H:%M"), hoy)
     lista = pl["textos"].get("articulos") or []
     M = dia_plan(pl["weeks"], pl["races"], pl.get("dias"))
     views["peso"] = bascula.datos_bascula(pl.get("bascula"), hoy)
     views["articulos"] = [ar.articulo_vista(lista, a["id"], M) for a in ar.articulos(lista)]
     views["coherencia"] = coherencia(pl, hoy)
-    return {"version": snapshot_service.VERSION, "generated_at": momento.isoformat(timespec="seconds"),
+    return {"version": proyeccion_vistas.VERSION, "generated_at": momento.isoformat(timespec="seconds"),
             "today": hoy, "views": views}
 
 

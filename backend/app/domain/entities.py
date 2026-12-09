@@ -56,10 +56,3 @@ class Sincronizacion:
     fin: Optional[str]
     recuentos: dict
     estado: str
-
-
-@dataclass(frozen=True)
-class Snapshot:
-    version: str
-    generated_at: str
-    datos: dict

@@ -10,7 +10,7 @@ from app.main import crear_app
 from app.services import vistas_service
 from app.services.sync_launcher import Sincronizador
 from backend.tests.contract.test_dashboard import llamar
-from backend.tests.integration.test_snapshots import respuesta_inventada
+from backend.tests.integration.entradas_sinteticas import respuesta_inventada
 
 RESPUESTA = respuesta_inventada()
 

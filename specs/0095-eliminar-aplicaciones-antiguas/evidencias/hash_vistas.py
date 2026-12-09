@@ -2,7 +2,7 @@ import sys, json, hashlib
 sys.path.insert(0, "backend"); sys.path.insert(0, ".")
 from datetime import datetime
 from app.services import vistas_service
-from backend.tests.integration.test_snapshots import GENERADO, entradas
+from backend.tests.integration.entradas_sinteticas import GENERADO, entradas
 from backend.tests.integration import test_vistas
 m = datetime.fromisoformat(GENERADO).astimezone()
 for var in ("completa", "escasa"):

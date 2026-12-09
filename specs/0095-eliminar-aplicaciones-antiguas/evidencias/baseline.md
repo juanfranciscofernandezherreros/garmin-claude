@@ -14,10 +14,10 @@ Medido sobre `origin/main` 4fda04c + los commits de documentación de la spec, *
 
 | Variante | SHA-256 |
 |---|---|
-| completa | `23ee88c5867ff06a051558c6cae3be4c8dd18c87469d6f27d17103585510d1ff` |
+| completa | `9616b0d9a006aa55724807682a962715e9458299a7dbc4957abb4b38a7e6021e` |
 | escasa | `2cbd2162764bb094625bbc5ee56775edcf48eb2ce5e2334631dce725393572f1` |
 
-La extracción de T005 tiene que dar estos mismos valores (la versión sigue siendo 16 mientras no cambie el formato servido).
+Los hashes dependen del día y de la hora de la máquina (las entradas inventadas son relativas a hoy y la variante `completa` lleva una sincronización «ahora»): valen para comparar dos códigos **en la misma sesión**. La primera medición de `completa` (hecha antes del primer commit) dio otro valor por ese motivo. Para T005 se calcularon con el script del commit base (`d147a06`, en una copia temporal) y con el código nuevo, en el mismo instante: **iguales** (`completa` 9616b0d9… y `escasa` 2cbd2162…). La versión del formato sigue siendo 16.
 
 ## `/api/v1/dashboard`, ETag y caché
 

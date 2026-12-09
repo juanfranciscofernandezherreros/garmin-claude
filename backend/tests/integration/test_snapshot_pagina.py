@@ -9,12 +9,12 @@ from app.domain.errors import ErrorDashboard
 from app.schemas.dashboard import DashboardResponse
 from app.schemas.vistas import VistasResponse
 from app.services import vistas_service
-from backend.tests.integration import test_snapshots
+from backend.tests.integration import entradas_sinteticas
 
 
 class SnapshotPaginaTest(unittest.TestCase):
     def setUp(self):
-        D, X, PL = test_snapshots.entradas()
+        D, X, PL = entradas_sinteticas.entradas()
         self.datos = {"D": D, "X": X, "PL": PL, "momento": datetime.now().replace(microsecond=0)}
 
     def test_cumple_los_contratos_de_la_api(self):

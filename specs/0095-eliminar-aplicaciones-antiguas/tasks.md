@@ -26,10 +26,10 @@ description: "Tareas de la spec 0095"
 
 **Objetivo**: proteger cÃ¡lculos y contratos conectados antes de retirar la infraestructura de distribuciÃ³n.
 
-- [ ] T004 AÃ±adir o ajustar pruebas con fixtures sintÃ©ticos en `backend/tests/integration/test_vistas.py` y `backend/tests/contract/test_dashboard.py` para fijar la forma de `/api/v1/vistas`, `/api/v1/dashboard`, `version`, `generated_at`, estados parciales y errores.
-- [ ] T005 Extraer en `backend/app/services/` la proyecciÃ³n conectada hoy servida mediante `snapshot_service.offline`, actualizar `backend/app/services/vistas_service.py` y `backend/app/services/dashboard_service.py` si hace falta, y dejar pruebas que demuestren que la respuesta API no depende de un distribuidor offline.
-- [ ] T006 Revisar `backend/app/domain/entities.py`, `backend/app/domain/ports.py`, `backend/app/services/snapshot_service.py` y sus consumidores; retirar abstracciones de persistencia snapshot solo si no tienen uso conectado, y conservar los cÃ¡lculos del backend y sus pruebas golden.
-- [ ] T007 Verificar que `backend/app/api/v1/`, `backend/app/api/app.py`, `docs/openapi-v1.json` y `frontend/src/api/generated/` conservan rutas/esquemas; mantener cachÃ© temporal, ETag e invalidaciones cubiertos por `backend/tests/` y `frontend/tests/integration/api/`.
+- [X] T004 AÃ±adir o ajustar pruebas con fixtures sintÃ©ticos en `backend/tests/integration/test_vistas.py` y `backend/tests/contract/test_dashboard.py` para fijar la forma de `/api/v1/vistas`, `/api/v1/dashboard`, `version`, `generated_at`, estados parciales y errores.
+- [X] T005 Extraer en `backend/app/services/` la proyecciÃ³n conectada hoy servida mediante `snapshot_service.offline`, actualizar `backend/app/services/vistas_service.py` y `backend/app/services/dashboard_service.py` si hace falta, y dejar pruebas que demuestren que la respuesta API no depende de un distribuidor offline.
+- [X] T006 Revisar `backend/app/domain/entities.py`, `backend/app/domain/ports.py`, `backend/app/services/snapshot_service.py` y sus consumidores; retirar abstracciones de persistencia snapshot solo si no tienen uso conectado, y conservar los cÃ¡lculos del backend y sus pruebas golden.
+- [X] T007 Verificar que `backend/app/api/v1/`, `backend/app/api/app.py`, `docs/openapi-v1.json` y `frontend/src/api/generated/` conservan rutas/esquemas; mantener cachÃ© temporal, ETag e invalidaciones cubiertos por `backend/tests/` y `frontend/tests/integration/api/`.
 
 **Punto de control**: contrato y cÃ¡lculo conectados fijados por pruebas; no se ha eliminado ningÃºn distribuidor ni Ã¡rbol de cliente antes de este punto.
 

@@ -1,7 +1,7 @@
-"""Instantánea sin conexión de las apps (spec 0089, T034): OfflineSnapshot.
+"""Proyección de las vistas de la web (specs 0089 y 0095): lo que /api/v1/vistas devuelve en `views`.
 
-Es el datos.json de la app nativa, con el mismo formato y la misma versión que escribía ui/exportar_app.js, calculado
-con el dominio del backend. Kotlin solo lo lee y lo pinta. Recibe (D, X, PL) como los del dashboard; no lee nada.
+Calculada con el dominio del backend; React solo la pinta. Recibe (D, X, PL) como los del dashboard; no lee nada.
+Antes era el OfflineSnapshot de las apps; la spec 0095 retiró las apps y dejó solo esta proyección conectada.
 """
 import json
 import math
@@ -19,7 +19,7 @@ from app.domain.calculations.plan_diario import _redondeo_js, dia_plan, nut_dia
 from app.domain.calculations.resumen import vol_barras
 from app.domain.calculations.tipos_actividad import T
 
-# Súbela si cambia el formato: tiene que coincidir con VERSION_DATOS de Datos.kt (y con VERSION de ui/exportar_app.js)
+# Versión del formato de las vistas: súbela si cambia lo que sirve /api/v1/vistas
 VERSION = 16
 
 # Color e icono de cada tipo de sesión y color de cada fase (ui/plan.js)
@@ -34,7 +34,7 @@ PERIODOS = (30, 90, 0)
 
 
 def _como_json_de_js(o):
-    """Los números como los escribe JavaScript: sin «.0» en los enteros (Kotlin los lee como Int) y sin NaN."""
+    """Los números como los escribe JavaScript: sin «.0» en los enteros y sin NaN."""
     if isinstance(o, dict):
         return {str(k): _como_json_de_js(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)):
@@ -234,12 +234,12 @@ def _resumen(coach):
 
 
 def completar(datos):
-    """Añade las cifras derivadas que la app solo pinta (T037). También las usa el camino de siempre."""
+    """Añade las cifras derivadas que React solo pinta y deja los números como los escribe JavaScript."""
     return _como_json_de_js(instantanea.completar(datos))
 
 
-def offline(D, X, PL, generado, hoy):
-    """El OfflineSnapshot. generado: «AAAA-MM-DDTHH:MM»; hoy: «AAAA-MM-DD»."""
+def proyectar(D, X, PL, generado, hoy):
+    """Las vistas calculadas. generado: «AAAA-MM-DDTHH:MM»; hoy: «AAAA-MM-DD»."""
     # Como en el fichero que recibía el exportador: claves de texto y nada que no sea JSON
     D, X, pl = json.loads(json.dumps([D, X or {}, PL], ensure_ascii=False))
     M = dia_plan(pl["weeks"], pl["races"], pl.get("dias"))

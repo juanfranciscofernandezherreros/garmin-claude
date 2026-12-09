@@ -1,6 +1,6 @@
 """T057: las vistas de la API dan lo mismo que los cálculos de ui/*.js que van a sustituir. DATOS INVENTADOS.
 
-Lo que viene de la instantánea ya se compara en test_snapshots.py; aquí, lo propio de la web: Peso, Artículos,
+Lo que viene de la proyección ya se compara con los casos de referencia de backend/tests/golden; aquí, lo propio de la web: Peso, Artículos,
 coherencia y comparar dos actividades. Sin Node se omite la comparación.
 """
 import json
@@ -12,8 +12,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from app.domain.errors import NoExiste
-from app.services import snapshot_service, vistas_service
-from backend.tests.integration.test_snapshots import GENERADO, HOY, RAIZ, diferencias, entradas
+from app.services import proyeccion_vistas, vistas_service
+from backend.tests.integration.entradas_sinteticas import GENERADO, HOY, RAIZ, diferencias, entradas
 
 MOMENTO = datetime.fromisoformat(GENERADO).astimezone()
 FICHEROS = ["formato.js", "tipos.js", "plan.js", "nutricion.js", "peso.js", "articulos.js", "comparar.js"]
@@ -60,7 +60,7 @@ def de_javascript(D, PL, pares):
 
 def normal(o):
     """Los números como llegan al navegador: sin distinguir 5 de 5.0."""
-    return json.loads(json.dumps(snapshot_service._como_json_de_js(o), ensure_ascii=False))
+    return json.loads(json.dumps(proyeccion_vistas._como_json_de_js(o), ensure_ascii=False))
 
 
 @unittest.skipUnless(shutil.which("node"), "sin Node no se puede comparar con ui/*.js")
@@ -94,11 +94,11 @@ class VistasTest(unittest.TestCase):
         D, X, PL = datos()
         r = vistas_service.componer(D, X, PL, MOMENTO)
         self.assertEqual(set(r), {"version", "generated_at", "today", "views"})
-        self.assertEqual((r["version"], r["today"]), (snapshot_service.VERSION, HOY.isoformat()))
-        instantanea = snapshot_service.offline(D, X, PL, GENERADO, HOY.isoformat())
-        self.assertEqual(set(r["views"]) - set(instantanea), {"peso", "articulos", "coherencia"})
-        for clave in instantanea:
-            self.assertEqual(r["views"][clave], instantanea[clave], clave)
+        self.assertEqual((r["version"], r["today"]), (proyeccion_vistas.VERSION, HOY.isoformat()))
+        proyeccion = proyeccion_vistas.proyectar(D, X, PL, GENERADO, HOY.isoformat())
+        self.assertEqual(set(r["views"]) - set(proyeccion), {"peso", "articulos", "coherencia"})
+        for clave in proyeccion:
+            self.assertEqual(r["views"][clave], proyeccion[clave], clave)
         fechas = [b for a in r["views"]["articulos"] for b in a["bloques"] if b["tipo"] == "fechas"]
         self.assertTrue(fechas[0]["dias"])
 

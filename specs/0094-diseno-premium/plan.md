@@ -2,7 +2,7 @@
 
 **Carpeta**: `specs/0094-diseno-premium/` | **Fecha**: 2026-12-09 | **Spec**: [spec.md](spec.md)
 
-**Estado del plan**: pendiente de aprobación del propietario
+**Estado del plan**: aprobado
 
 **Entrada**: la especificación aprobada `specs/0094-diseno-premium/spec.md`
 

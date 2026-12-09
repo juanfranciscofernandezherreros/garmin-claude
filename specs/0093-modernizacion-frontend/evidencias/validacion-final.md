@@ -37,13 +37,16 @@
 
 Misma batería: web 103 de 103 y 40 de 40 en navegador, Python de `frontend/tests` 21 de 21 (se quitaron las de la web anterior), backend 211 con el mismo único fallo por fecha, `specs`, `docs`, `contrato`, `git` y `topologia` en OK, `ci` 17 de 18, y `android` (52 de 61 tarjetas; las 9 pendientes ya lo estaban) y `connectiq` en OK con datos inventados. `comprobar.py android` lee ahora las tarjetas de la web de React y se añadieron cuatro entradas a `android/paridad.json`.
 
+## CI de GitHub
+
+PR 70, ejecución 48254198260: pasa entera en 3 min 28 s (matriz de `comprobar.py ci` y los cinco pasos de la web). La primera ejecución falló por la prueba de referencia del backend, que dependía del día; se corrigió fijando «hoy» y el backend queda en 211 de 211.
+
 ## Repaso de Git (T069)
 
 Rama `refactor/0093-modernizacion-frontend`; commits con ficheros añadidos uno a uno. Entre los ficheros cambiados no hay `.env`, `.garmin_tokens`, `data/`, `dashboard.html`, registros ni `datos.json`. `git diff --check` solo marca los dos espacios de salto de línea de `matriz-impacto.md` (intencionados en Markdown). Las capturas son de datos inventados.
 
 ## No ejecutado
 
-- CI en GitHub.
 - La base y los datos reales, `generar_dashboard.py` completo, los `.bat` sobre la instalación, compilar o instalar las apps, la APK en un móvil y el reloj.
 - Revisión manual de accesibilidad.
 

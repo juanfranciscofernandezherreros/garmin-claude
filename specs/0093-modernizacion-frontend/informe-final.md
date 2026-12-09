@@ -25,14 +25,13 @@ Requisitos y criterios, uno a uno, en `matriz-trazabilidad.md`. Resultados en `e
 ## Riesgos y deuda
 
 1. No se ha probado con los datos reales ni en un móvil. El primer arranque tras pasarlo a `main` instala paquetes (necesita internet) y compila.
-2. La CI no se ha ejecutado nunca con el flujo nuevo.
-3. `backend/tests/golden/test_referencia.py` depende de la fecha y falla desde el 09/12; hará fallar la CI hasta arreglarlo aparte.
+2. La CI de la PR 70 pasa entera (todos los pasos de la web y la matriz de `comprobar.py ci`).
+3. La prueba de referencia del backend dependía del día; ya fija «hoy» (`referencia._hoy_fijo`).
 4. Volver a la web anterior ya solo es posible desde Git (`fb0c017` o antes).
 5. Diferencias visuales sin aprobar (`evidencias/paridad-us2.md`).
 
 ## Para cerrar falta
 
-- **CI** (T007, T010, T054): subir la rama.
 - **Propietario** (T028, T035, T049, T057): visto bueno visual, lector de pantalla y APK en el móvil.
 - **Después de lo anterior** (T059, T067, T068): diferencias aprobadas, criterios en `docs/criterios.md` (solo admite specs cerradas) y cierre.
 - **T058** no se puede cumplir como está escrita: no se midió tras cada fase. Hace falta tu decisión.

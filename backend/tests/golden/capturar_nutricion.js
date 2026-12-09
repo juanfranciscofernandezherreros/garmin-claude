@@ -1,4 +1,4 @@
-// Captura de referencia de la sección Nutrición (spec 0089, T015e). Evalúa ui/*.js como hace exportar_app.js
+// Captura de referencia de la sección Nutrición (spec 0089, T015e). Evalúa ui/*.js en un contexto aislado (vm)
 // y guarda nutricionVista() con la referencia sintética. Sin DOM ni red.
 //   node backend/tests/golden/capturar_nutricion.js
 const fs = require("fs");

@@ -182,7 +182,7 @@ def auditoria(lista, reg):
     # el código del dashboard: la página, ui/ y, desde la spec 0091, todo el backend
     bd = "\n".join(p.read_text(encoding="utf-8") for p in [*sorted((ROOT / "ui").glob("*.js")),
                    *sorted(f for f in (ROOT / "frontend" / "src").rglob("*.*") if f.suffix != ".woff2"), *sorted((ROOT / "backend" / "app").rglob("*.py"))])
-    co, cp, nav = leer("backend/app/domain/calculations/resumen.py"), leer("comprobar.py"), leer("comprobar_navegador.js")
+    co, cp = leer("backend/app/domain/calculations/resumen.py"), leer("comprobar.py")
     plan, arq, chg = leer("backend/app/domain/plan_formato.py"), leer("ARQUITECTURA.md"), leer("CHANGELOG.md")
     pymd, sdd = leer(".claude/rules/python.md"), leer(".claude/rules/sdd.md")
     citadas = {n for t in _git("log", "--format=%s").splitlines() for n in specs_citadas(t)}
@@ -202,11 +202,11 @@ def auditoria(lista, reg):
      "0013": ("textos de sesión en el plan (TS)", lambda: '"sesiones"' in plan and "TS=TX.sesiones" in bd),
      "0014": ("semanas y carreras con nombre", lambda: '"lunes"' in plan and "w.lunes" in bd and 'w["lunes"]' in co),
      "0015": ("lt/vo2/pred/peso con nombre", lambda: '"velocidad"' in bd and "a.valor" in bd and 'p["media"]' in co),
-     "0016": ("comprobar.py navegador + comprobar_navegador.js", lambda: "def navegador(" in cp and bool(nav)),
+     "0016": ("comprobación en navegador (retirada en la spec 0095; la cubre Playwright)", lambda: "def retirado(" in cp),
      "0017": ("eje de sueño con marcas redondas (en la web de React, las de ECharts)", lambda: "Horas de sueño" in leer("frontend/src/features/forma/Diario.tsx")),
      "0018": ("tarjetas de Plan desde TX", lambda: "TX.ritmos.map(" in bd and '"claves"' in plan),
      "0019": ("plantillas TPL/FR y frases", lambda: "TPL=(" in bd and '"frases"' in plan and "HUECOS" in cp),
-     "0020": ("reglas, entrenamientos y tema oscuro", lambda: "def reglas(" in cp and "def entrenamientos(" in cp and "escritorio oscuro" in nav),
+     "0020": ("reglas y entrenamientos (el tema oscuro lo cubre Playwright, spec 0095)", lambda: "def reglas(" in cp and "def entrenamientos(" in cp),
      "0021": ("scripts/material con --ejecutar y en git", lambda: "--ejecutar" in leer("scripts/material/assign_novablast.py")),
      "0022": ("docs/ingenieria-inversa.html con la auditoría", lambda: (DOCS / "fuente/cuerpo.html").exists()),
      "0023": ("comprobar.py docs, también desde specs", lambda: "def docs(" in cp and "docs(carpeta.parent" in cp),
@@ -318,7 +318,7 @@ def construir(ref=None):
     forma = _leer("backend/app/domain/plan_formato.py")
     secciones, textos_plan = (re.findall(r'"(\w+)"', re.search(nombre + r" = \(([^)]*)\)", forma)[1])
                               for nombre in ("SECCIONES", "TEXTOS"))
-    skills = sorted(p.name for p in (ROOT / ".claude/skills").iterdir() if p.is_dir())
+    skills = sorted(p.name for p in ((ROOT / ".claude/skills").iterdir() if (ROOT / ".claude/skills").is_dir() else []) if p.is_dir())
     desc_sk = {s: re.search(r"description: (.+)", (ROOT / ".claude/skills" / s / "SKILL.md").read_text(encoding="utf-8"))[1]
                .split(". Úsalo")[0].split(". Escribe")[0] for s in skills}
     reglas = sorted((ROOT / ".claude/rules").glob("*.md"))

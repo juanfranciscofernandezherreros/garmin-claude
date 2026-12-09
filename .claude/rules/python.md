@@ -6,6 +6,7 @@ paths:
   - "scripts/**/*.py"
   - "docs/*.py"
   - "specs/*/pruebas_*.py"
+  - "specs/*/evidencias/*.py"
 ---
 
 <!-- Por carpetas (spec 0091). Ninguno de estos patrones coge los de .venv (spec 0011); un .py fuera de ellas se añade aquí. -->

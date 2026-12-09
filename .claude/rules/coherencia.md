@@ -16,9 +16,8 @@ Se aplica siempre (spec 0063). Después de cambiar el **plan, las carreras, el o
 ## Al terminar cualquier cambio
 
 1. Pasa `comprobar.py coherencia`. En un cambio de varios pasos, al final.
-2. Regenera con `backend\app\cli\generar_dashboard.py` (**sin sincronizar Garmin**). La generación también la pasa y la enseña.
-3. Revisa en el navegador las pestañas a las que afecte: **Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas y Peso**. La comprobación no ve todo: lee los textos.
-4. Si has tocado código, el programa del dashboard del usuario hay que reiniciarlo (enseña un aviso). Comprueba que lo que se ve es lo nuevo.
+2. Revisa en el navegador (React conectado, `http://127.0.0.1:5180`; **sin sincronizar Garmin**) las pestañas a las que afecte: **Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas y Peso**. La comprobación no ve todo: lee los textos.
+3. Si has tocado código, el programa del dashboard del usuario hay que reiniciarlo (enseña un aviso). Comprueba que lo que se ve es lo nuevo.
 
 **No des el cambio por terminado si hay contradicciones.** Si no puedes resolver una, dilo.
 
@@ -28,4 +27,4 @@ Esta regla alinea lo que **se enseña**. Los kilómetros, las series, los descan
 
 ## Ampliar la comprobación
 
-La comprobación es `coherencia()` de `ui/plan.js` y, desde la spec 0089, el aviso de la página sale de su traslado en `backend/app/domain/calculations/coherencia.py`: los casos nuevos van en los dos. Si aparece una contradicción que no detecta, corrígela y propón añadir el caso (con su spec).
+La comprobación es `coherencia()` de `ui/plan.js` y, desde la spec 0089, el aviso de la web sale de su traslado en `backend/app/domain/calculations/coherencia.py`: los casos nuevos van en los dos. Si aparece una contradicción que no detecta, corrígela y propón añadir el caso (con su spec).

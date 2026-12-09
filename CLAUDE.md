@@ -1,19 +1,18 @@
 # garmin-claude
 
 Panel personal de entrenamiento: descarga Garmin Connect, guarda en un PostgreSQL local y genera un dashboard
-(web, APK y app nativa) para preparar la Media Maratón de Madrid del 4 de abril de 2027.
+(una sola web de React conectada a la API local) para preparar la Media Maratón de Madrid del 4 de abril de 2027.
 
 ## Stack
 - Todo el producto Python está en `backend/` (spec 0091; Python 3.14 del `.venv`, nunca el global): API `/api/v1/`,
   cálculos, servicios, repositorios (`pg8000`, esquema `garmin`, upsert, RLS) y las órdenes en `backend/app/cli/`
-  (`garmin_sync.py`, `garmin_details.py`, `garmin_login.py`, `datos.py`, `plan.py`, `generar_dashboard.py`,
+  (`garmin_sync.py`, `garmin_details.py`, `garmin_login.py`, `datos.py`, `plan.py`,
   `servidor_local.py`, `dashboard_al_dia.py`). Esquema y migraciones en `backend/db/`.
 - Única base: el PostgreSQL local, `GARMIN_DB_URL` en `.env`; solo loopback, sin base remota ni de reserva.
-- `frontend/`: web en React/TypeScript que solo pinta (spec 0093); `montaje.py` monta `frontend/dist/` y el HTML
-  con los datos dentro (necesita Node); `ui/*.js` queda para la app nativa y las comprobaciones. `comprobar.py topologia` y `contrato` lo vigilan.
+- `frontend/`: web en React/TypeScript que solo pinta (spec 0093); `montaje.py` compila y deja
+  `frontend/dist/` (necesita Node); `ui/*.js` solo es referencia de las pruebas de equivalencia. `comprobar.py topologia` y `contrato` lo vigilan.
 - Dashboard local: API en 127.0.0.1:5182 y página en 127.0.0.1:5180.
-- `apk/` (Cordova), `android/` (Kotlin + Compose, paridad en `android/paridad.json`),
-  `connectiq/` (Monkey C, Forerunner 255).
+- No hay más interfaz que la web de React (spec 0095): se retiraron las apps móviles, la del reloj y el HTML sin conexión.
 - Plan de entrenamiento en la base, no en el código; el objetivo sale de `textos.objetivo`.
 - Proceso con Spec Kit 1.4.6 (desde la 0077) y política de Git en `.claude/rules/git.md` (0078).
 - La política de Git se cumple sola (0080): extensión `git` de Spec Kit, bloqueo en `.claude/settings.json`,
@@ -24,9 +23,8 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en un PostgreSQ
   Sin Codex, Claude hace el flujo completo como siempre.
 
 ## Arrancar y probar
-- Abrir: `Abrir dashboard.bat`. Sincronizar y regenerar todo: `Actualizar dashboard.bat`.
-- Regenerar sin sincronizar: `.\.venv\Scripts\python.exe backend\app\cli\generar_dashboard.py`
-  (plan, coherencia, dashboard, navegador y servidor en OK).
+- Abrir: `Abrir dashboard.bat` (API y web). Sincronizar Garmin, aparte: `Actualizar dashboard.bat` (solo `garmin_sync.py` y `garmin_details.py`).
+- Web: `cd frontend; npm run build` y `npm run test:e2e`; el backend, `comprobar.py ci`.
 - Comprobaciones: `.\.venv\Scripts\python.exe comprobar.py specs` (specs, reglas y docs).
 - Verificar en el navegador, en escritorio y a 375 px, sin errores de consola.
 

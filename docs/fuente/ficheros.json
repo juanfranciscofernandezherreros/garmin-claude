@@ -1,7 +1,7 @@
 {
  ".claude/launch.json": {
   "grupo": "Claude",
-  "que": "Servidores para el panel de vista previa: `dashboard` (puerto 5180) y `apk-www` (puerto 5181, el `www` de la APK).",
+  "que": "Servidor para el panel de vista previa: `dashboard` (puerto 5180).",
   "cuando": "Al previsualizar"
  },
  ".env.example": {
@@ -11,7 +11,7 @@
  },
  ".gitignore": {
   "grupo": "Configuración",
-  "que": "Deja fuera de git `.venv/`, `.garmin_tokens`, `data/`, los logs, `dashboard.html`, `.claude/settings.local.json`, `.env` y lo de la APK que lleva datos o se regenera (`apk/www/index.html`, `node_modules`, `platforms`, `dist`). También `datos.json` y los compilados de `android/`. Y lo de `connectiq/` que lleva datos o es privado: `resources/jsonData/`, `bin/`, `*.prg`, `*.iq`, `*.der` y `*.pem` (spec 0059).",
+  "que": "Deja fuera de git `.venv/`, `.garmin_tokens`, `data/`, los logs, `.claude/settings.local.json`, `.env`, las claves (`*.der`, `*.pem`, `*.keystore`, `*.jks`) y lo que genera el frontend.",
   "cuando": "—"
  },
  "ARQUITECTURA.md": {
@@ -39,201 +39,6 @@
   "que": "Para personas: instalación, uso diario, estructura y privacidad.",
   "cuando": "—"
  },
- "android/app/build.gradle.kts": {
-  "grupo": "App nativa",
-  "que": "Módulo de la app: id `com.misentrenamientos.nativa`, SDK 26–36, Compose, Material 3 y `kotlinx.serialization`; la APK se llama `Entrenamientos.apk`.",
-  "cuando": "Al compilar"
- },
- "android/app/src/main/AndroidManifest.xml": {
-  "grupo": "App nativa",
-  "que": "Una actividad, sin permiso de Internet.",
-  "cuando": "Al compilar"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/MainActivity.kt": {
-  "grupo": "App nativa",
-  "que": "Carga `datos.json` y pinta `App()` con el tema.",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/datos/Datos.kt": {
-  "grupo": "App nativa",
-  "que": "Modelos de `datos.json`, `cargarDatos()` y `VERSION_DATOS` (debe coincidir con `VERSION` de `ui/exportar_app.js`).",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/ActividadPantalla.kt": {
-  "grupo": "App nativa",
-  "que": "Actividad: periodo, tipo, totales, volumen semanal, por tipo, calendario, búsqueda, orden y lista de 20 en 20 (como `renderLs()`).",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/AgendaPantalla.kt": {
-  "grupo": "App nativa",
-  "que": "Agenda: días desde hoy hacia atrás con su valoración, actividades, salud y comentario, por semanas plegables, con «Próximos días» y «Ver 30 días más» (como `renderAg()`).",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/App.kt": {
-  "grupo": "App nativa",
-  "que": "Barra de navegación inferior (Hoy, Agenda, Forma, Actividad y «Más» con Resumen, Plan y Nutrición; spec 0035), fichas de día y de actividad encima de la sección y botón «atrás».",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/Comun.kt": {
-  "grupo": "App nativa",
-  "que": "Piezas comunes: tarjeta, etiquetas, icono del día, actividad hecha y formato en español (coma decimal, fechas).",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/FichaActividad.kt": {
-  "grupo": "App nativa",
-  "que": "Detalle de una actividad: datos, zonas de FC, evolución (FC, ritmo, altitud, cadencia, potencia), vueltas y series (como `openAct()`).",
-  "cuando": "Al tocar una actividad"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/FichaDia.kt": {
-  "grupo": "App nativa",
-  "que": "Ficha de un día: subtítulo, Qué hacer, km a km (Zara), Alimentación y Hecho con enlace a cada actividad (como `openSession()`).",
-  "cuando": "Al tocar un día"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/FormaPantalla.kt": {
-  "grupo": "App nativa",
-  "que": "Forma: umbral de lactato, VO2 máx., predicción, ritmo, FC y eficiencia en carrera, mejores marcas, sueño, VFC y pasos de 30 días (como `renderRd()`).",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/Graficas.kt": {
-  "grupo": "App nativa",
-  "que": "Gráficas nativas: `Barras` (como `bars()`) y `Lineas` (como `line()`: varias series, eje invertido para ritmos y valor del punto tocado).",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/HoyPantalla.kt": {
-  "grupo": "App nativa",
-  "que": "Hoy: sesión del día, hecho, Resumen, próxima carrera, km de la semana y mañana.",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/NutricionPantalla.kt": {
-  "grupo": "App nativa",
-  "que": "Nutrición: gasto y pérdida prevista, peso, hoy, esta semana, calorías por tipo de día, gráfica de peso, menús y reglas (como `renderNu()`).",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/PlanPantalla.kt": {
-  "grupo": "App nativa",
-  "que": "Plan: para qué es el plan, días para la media, próximas carreras, cumplimiento, calendario mensual, ritmos de referencia y cuestas y bajadas (como `renderPl()` y `renderCal()`).",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/ResumenPantalla.kt": {
-  "grupo": "App nativa",
-  "que": "Resumen: entrenador, números clave, prioridades, volumen semanal, lo que va bien, a vigilar y notas (como `renderRs()`).",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/Tema.kt": {
-  "grupo": "App nativa",
-  "que": "Colores claro y oscuro del dashboard para Material 3.",
-  "cuando": "Al abrir la app"
- },
- "android/app/src/main/res/drawable/ic_pulso.xml": {
-  "grupo": "App nativa",
-  "que": "Pulso blanco del icono (el mismo de la APK de Cordova).",
-  "cuando": "Al compilar"
- },
- "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
-  "grupo": "App nativa",
-  "que": "Icono adaptable sobre verde azulado, para distinguirla de la de Cordova.",
-  "cuando": "Al compilar"
- },
- "android/app/src/main/res/values-night/themes.xml": {
-  "grupo": "App nativa",
-  "que": "Tema de la ventana en oscuro.",
-  "cuando": "Al compilar"
- },
- "android/app/src/main/res/values/strings.xml": {
-  "grupo": "App nativa",
-  "que": "Nombre de la app: «Entrenamientos».",
-  "cuando": "Al compilar"
- },
- "android/app/src/main/res/values/themes.xml": {
-  "grupo": "App nativa",
-  "que": "Tema de la ventana en claro y color del icono.",
-  "cuando": "Al compilar"
- },
- "android/build.gradle.kts": {
-  "grupo": "App nativa",
-  "que": "Versiones de los plugins: Android 8.10, Kotlin 2.1, Compose y serialización.",
-  "cuando": "Al compilar"
- },
- "android/compilar.ps1": {
-  "grupo": "App nativa",
-  "que": "Comprueba `datos.json` (`comprobar.py android`), compila con `gradlew assembleDebug`, deja `android/dist/Entrenamientos.apk` y la instala con `adb -s` en cada dispositivo conectado (móvil o emulador). Sale con 3 si faltan Java o el SDK.",
-  "cuando": "Paso [7/7] de los lanzadores"
- },
- "android/gradle.properties": {
-  "grupo": "App nativa",
-  "que": "Opciones de Gradle (memoria, AndroidX).",
-  "cuando": "Al compilar"
- },
- "android/gradle/wrapper/gradle-wrapper.jar": {
-  "grupo": "App nativa",
-  "que": "Programa del wrapper de Gradle (generado).",
-  "cuando": "Al compilar"
- },
- "android/gradle/wrapper/gradle-wrapper.properties": {
-  "grupo": "App nativa",
-  "que": "Versión de Gradle que descarga el wrapper.",
-  "cuando": "Al compilar"
- },
- "android/gradlew": {
-  "grupo": "App nativa",
-  "que": "Wrapper de Gradle 8.14.2 (Linux y macOS).",
-  "cuando": "Al compilar"
- },
- "android/gradlew.bat": {
-  "grupo": "App nativa",
-  "que": "Wrapper de Gradle 8.14.2 (Windows). Lo usa `android/compilar.ps1`.",
-  "cuando": "Al compilar"
- },
- "android/paridad.json": {
-  "grupo": "App nativa",
-  "que": "Lista de las tarjetas del dashboard con su sección y si ya están en la app nativa (`hecha` + fichero Kotlin, o `pendiente`). `comprobar.py android` falla si el dashboard tiene una tarjeta que no está aquí (spec 0034).",
-  "cuando": "Al añadir o llevar una tarjeta"
- },
- "android/settings.gradle.kts": {
-  "grupo": "App nativa",
-  "que": "Proyecto Gradle «Entrenamientos» con el módulo `:app` (spec 0033).",
-  "cuando": "Al compilar"
- },
- "apk/compilar.ps1": {
-  "grupo": "APK",
-  "que": "Comprueba el `www` (`comprobar.py apk`), compila `apk/dist/GarminAPK.apk` y la instala con `adb -s` en cada dispositivo conectado (móvil o emulador). Sale con 3 si faltan Node, Java o el SDK.",
-  "cuando": "Paso [6/6] de los lanzadores"
- },
- "apk/config.xml": {
-  "grupo": "APK",
-  "que": "Proyecto Cordova de la app «Mis entrenamientos» (id `com.misentrenamientos.dashboard`): abre `www/index.html` sin conexión, icono y nombre de la APK (spec 0032).",
-  "cuando": "Lo lee Cordova al compilar"
- },
- "apk/package-lock.json": {
-  "grupo": "APK",
-  "que": "Versiones exactas de Cordova, para que la compilación sea siempre igual.",
-  "cuando": "`npm install`"
- },
- "apk/package.json": {
-  "grupo": "APK",
-  "que": "Dependencias de la APK: `cordova` 12 y `cordova-android` 15.",
-  "cuando": "`npm install` la primera vez"
- },
- "apk/res/android/icon-background.xml": {
-  "grupo": "APK",
-  "que": "Fondo azul del icono adaptable.",
-  "cuando": "Al compilar"
- },
- "apk/res/android/icon-foreground.xml": {
-  "grupo": "APK",
-  "que": "Línea de pulso blanca del icono adaptable.",
-  "cuando": "Al compilar"
- },
- "apk/res/android/icon-monochrome.xml": {
-  "grupo": "APK",
-  "que": "Icono monocromo (iconos temáticos de Android).",
-  "cuando": "Al compilar"
- },
- "apk/res/build-extras.gradle": {
-  "grupo": "APK",
-  "que": "Hace que la APK se llame siempre `GarminAPK.apk`.",
-  "cuando": "Al compilar"
- },
  "comprobar.py": {
   "grupo": "Comprobación",
   "que": "Comprobaciones automáticas, un modo por tema (la lista, en la sección 9); el modo `git` (spec 0080) vigila la política de Git, `comparar` (spec 0081) prueba la lógica de comparar entrenamientos, `transferencia` (spec 0084) valida el `handoff.md` entre agentes antes de editar y `ci` (spec 0085) ejecuta la matriz de CI, la misma en local y en GitHub Actions. `auditoria` (spec 0086) valida un informe de auditoría y si permite integrar.",
@@ -253,11 +58,6 @@
   "grupo": "Comprobación",
   "que": "Plan inventado (spec 0085): dos semanas de 2099 con una tirada larga y una carrera ficticia, que cuadran con la semana tipo de `ui/plan.js`. Con él, `coherencia` es obligatoria en CI sin el plan de la base.",
   "cuando": "Lo lee `comprobar.py ci` (entrada `coherencia`)"
- },
- "comprobar_navegador.js": {
-  "grupo": "Comprobación",
-  "que": "Maneja Edge o Chrome sin ventana por su protocolo de depuración (WebSocket de Node, sin dependencias) y pulsa cada pestaña en tres vistas.",
-  "cuando": "Lo lanza `comprobar.py navegador`"
  },
  "docs/criterios.md": {
   "grupo": "Documentación",
@@ -381,78 +181,68 @@
  },
  "ui/actividad.js": {
   "grupo": "Dashboard",
-  "que": "Cálculo de la sección Actividad (spec 0034): filtro por periodo y tipo, botones de tipo, totales, volumen semanal, tiempo por tipo, calendario, orden, búsqueda, datos de cabecera del detalle y serie de ritmo. Lo usan el dashboard y la app nativa.",
-  "cuando": "En cada generación"
+  "que": "Cálculo de la sección Actividad (spec 0034): filtro por periodo y tipo, botones de tipo, totales, volumen semanal, tiempo por tipo, calendario, orden, búsqueda, datos de cabecera del detalle y serie de ritmo. Lo usa el dashboard.",
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/agenda.js": {
   "grupo": "Dashboard",
-  "que": "Cálculo de la Agenda (spec 0034): `agVerdict()` (valoración y comentario de cada día), `agendaDatos()`, `agendaSemana()`, fechas largas y cortas, línea de cada actividad y salud del día. Lo usan el dashboard y la app nativa.",
-  "cuando": "En cada generación"
- },
- "ui/exportar_app.js": {
-  "grupo": "App nativa",
-  "que": "Ejecuta los ficheros comunes de `ui/` (`formato`, `tipos`, `plan`, `salud`, `resumen`, `forma`, `actividad`, `agenda` y `nutricion`) con Node sobre los datos del dashboard y escribe `android/app/src/main/assets/datos.json`.",
-  "cuando": "Lo llama `generar_dashboard.py`"
+  "que": "Cálculo de la Agenda (spec 0034): `agVerdict()` (valoración y comentario de cada día), `agendaDatos()`, `agendaSemana()`, fechas largas y cortas, línea de cada actividad y salud del día. Lo usa el dashboard.",
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/forma.js": {
   "grupo": "Dashboard",
-  "que": "Cálculo de la sección Forma (spec 0034): `umbralDatos()`, `vo2Datos()`, `predDatos()`, `carrerasSeries()` (ritmo, FC y eficiencia con media móvil), `marcasDatos()` (mejores marcas y récords) y `nivelSueno()`. Lo usan el dashboard y la app nativa.",
-  "cuando": "En cada generación"
+  "que": "Cálculo de la sección Forma (spec 0034): `umbralDatos()`, `vo2Datos()`, `predDatos()`, `carrerasSeries()` (ritmo, FC y eficiencia con media móvil), `marcasDatos()` (mejores marcas y récords) y `nivelSueno()`. Lo usa el dashboard.",
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/formato.js": {
   "grupo": "Dashboard",
-  "que": "Formato y fechas en español (`fN`, `fT`, `fP`, `fR`, `fD`, `fH`, `fdS`, `lc`), `iso`, `wkOf`, `dayKey` y `RUN`. Se incrusta al principio del script del dashboard y es lo primero que carga `exportar_app.js`: los textos de las dos apps salen con el mismo formato (spec 0034).",
-  "cuando": "En cada generación"
+  "que": "Formato y fechas en español (`fN`, `fT`, `fP`, `fR`, `fD`, `fH`, `fdS`, `lc`), `iso`, `wkOf`, `dayKey` y `RUN`. Referencia de las pruebas de equivalencia (spec 0095).",
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/nutricion.js": {
   "grupo": "Dashboard",
-  "que": "Sección Nutrición (spec 0034): `nutricionVista()` con el gasto, la proyección de peso, los tipos de día, la semana, los menús y las reglas, con los textos ya formateados. Lo usan el dashboard y la app nativa.",
-  "cuando": "En cada generación"
+  "que": "Sección Nutrición (spec 0034): `nutricionVista()` con el gasto, la proyección de peso, los tipos de día, la semana, los menús y las reglas, con los textos ya formateados. Lo usa el dashboard.",
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/peso.js": {
   "grupo": "Dashboard",
   "que": "Pestaña Peso (spec 0060): `basculaDatos()` con la última medición de la báscula, la diferencia de cada valor con la anterior y si mejora o empeora (`CAMPOS_PESO`), las series de las gráficas, el historial y la próxima revisión de los lunes (`proximaRevision()`).",
-  "cuando": "En cada generación"
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/comprobar_coherencia.js": {
   "grupo": "Dashboard",
   "que": "Spec 0063: ejecuta con Node `coherencia()` de `ui/plan.js` sobre el plan y devuelve las contradicciones. Lo usa `comprobar.py coherencia`.",
-  "cuando": "En cada generación"
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/plan.js": {
   "grupo": "Dashboard",
   "que": "Lógica del plan: `dayPlan()`, `steps()`, `nutDay()` y sus constantes, y desde la spec 0034 el macrociclo (`MACRO`, `macro`, `wkTag`, `PH`), las fases y el objetivo, `semanaActualPlan()`, `cumplimientoDatos()`, `carrerasPorDia()` y `kmAKm()`. Fuente única para el dashboard y la app nativa.",
-  "cuando": "En cada generación"
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/resumen.js": {
   "grupo": "Dashboard",
-  "que": "Cálculo de la sección Resumen (spec 0034): `volBarras()`, el valor y el color (real, plan o semana en curso) de cada barra del volumen semanal. Lo usan el dashboard y la app nativa.",
-  "cuando": "En cada generación"
+  "que": "Cálculo de la sección Resumen (spec 0034): `volBarras()`, el valor y el color (real, plan o semana en curso) de cada barra del volumen semanal. Lo usa el dashboard.",
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/salud.js": {
   "grupo": "Dashboard",
   "que": "Cálculo de la salud de Hoy (spec 0034): `recuperacionDatos()` (valoración «¿entreno como está previsto?» y «Cómo estás») `pasosDatos()` y `sincronizacionDatos()` (spec 0052). Devuelve datos; el dashboard pinta y la app nativa los recibe en `datos.json`.",
-  "cuando": "En cada generación"
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/tipos.js": {
   "grupo": "Dashboard",
   "que": "Tabla de tipos de actividad de Garmin (`T`: nombre, icono y color) y `ti()`. Fuente única para el dashboard y la app nativa (spec 0034).",
-  "cuando": "En cada generación"
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/articulos.js": {
   "grupo": "Dashboard",
   "que": "Pestaña Artículos (spec 0065): prepara `textos.articulos` y saca del calendario las fechas de los bloques «fechas». Sin DOM.",
-  "cuando": "En cada generación"
+  "cuando": "En las pruebas de equivalencia"
  },
  "Abrir dashboard.bat": {
   "grupo": "Lanzador",
   "que": "Doble clic: abre el dashboard con las notas funcionando.",
   "cuando": "Para usar las notas"
- },
- "android/app/src/main/java/com/misentrenamientos/nativa/ui/NotasPantalla.kt": {
-  "grupo": "App nativa",
-  "que": "Pestaña Notas: explica que se usan en el ordenador.",
-  "cuando": "Al abrir la pestaña"
  },
  "backend/app/api/vendor/swagger-ui/LICENSE": {
   "grupo": "Dashboard",
@@ -483,76 +273,6 @@
   "grupo": "Configuración",
   "que": "Deja `backend/app/api/vendor/` sin cambiar los finales de línea, para que la huella de Swagger UI siga valiendo, y los hooks de `.githooks/` y `.claude/hooks/` con LF para que `sh` los ejecute (spec 0080).",
   "cuando": "—"
- },
- "connectiq/README.md": {
-  "grupo": "Reloj",
-  "que": "Qué enseña la app del reloj, requisitos (Java, SDK de Connect IQ, clave fuera del repositorio), cómo compilar e instalar por USB (spec 0059).",
-  "cuando": "Al preparar o instalar el reloj"
- },
- "connectiq/compilar.ps1": {
-  "grupo": "Reloj",
-  "que": "Compila la app del reloj «Plan» con `monkeyc` para `fr255` (o `-Producto fr255m`) y deja `connectiq/bin/Plan.prg`; con `-Probar` abre el simulador. Busca el SDK en `current-sdk.cfg` y la clave en `%USERPROFILE%\\.connectiq\\`. Sale con 3 si falta SDK, Java, clave o datos. Solo a mano.",
-  "cuando": "Cuando el usuario lo pide"
- },
- "connectiq/manifest.xml": {
-  "grupo": "Reloj",
-  "que": "Manifiesto de Connect IQ: watch-app con vista rápida, productos `fr255` y `fr255m`, sin permisos, en español.",
-  "cuando": "Al compilar el reloj"
- },
- "connectiq/monkey.jungle": {
-  "grupo": "Reloj",
-  "que": "Proyecto para `monkeyc`: manifiesto, `source/` y `resources/`.",
-  "cuando": "Al compilar el reloj"
- },
- "connectiq/resources/datos.xml": {
-  "grupo": "Reloj",
-  "que": "Declara los JSON de `jsonData/` (`Hoy` con alcance de vista rápida, `Reloj` y `Sem0`…`Sem4`). Los JSON los escribe `datos_reloj()` y no están en git.",
-  "cuando": "Al compilar el reloj"
- },
- "connectiq/resources/drawables/drawables.xml": {
-  "grupo": "Reloj",
-  "que": "Icono del lanzador.",
-  "cuando": "Al compilar el reloj"
- },
- "connectiq/resources/drawables/icono.png": {
-  "grupo": "Reloj",
-  "que": "Icono de 40 × 40 de la app del reloj.",
-  "cuando": "Al compilar el reloj"
- },
- "connectiq/resources/strings/strings.xml": {
-  "grupo": "Reloj",
-  "que": "Nombre de la app («Plan»), también en la vista rápida.",
-  "cuando": "Al compilar el reloj"
- },
- "connectiq/source/App.mc": {
-  "grupo": "Reloj",
-  "que": "Entrada de la app del reloj: menú principal y vista rápida.",
-  "cuando": "En el reloj"
- },
- "connectiq/source/Datos.mc": {
-  "grupo": "Reloj",
-  "que": "Lee `reloj.json` y la semana que toca (`sem0`…`sem4`); busca un día por su fecha.",
-  "cuando": "En el reloj"
- },
- "connectiq/source/Fechas.mc": {
-  "grupo": "Reloj",
-  "que": "Fechas AAAA-MM-DD con la hora local del reloj; también en la vista rápida.",
-  "cuando": "En el reloj"
- },
- "connectiq/source/Pantallas.mc": {
-  "grupo": "Reloj",
-  "que": "Menús y contenido de Hoy, Resumen, Semana, Carreras y Forma; delegados de los menús.",
-  "cuando": "En el reloj"
- },
- "connectiq/source/VistaRapida.mc": {
-  "grupo": "Reloj",
-  "que": "Vista rápida (glance): la sesión de hoy desde `hoy.json`.",
-  "cuando": "En el reloj"
- },
- "connectiq/source/VistaTexto.mc": {
-  "grupo": "Reloj",
-  "que": "Pantalla de texto con desplazamiento para la pantalla redonda.",
-  "cuando": "En el reloj"
  },
  ".specify/memory/constitution.md": {
   "grupo": "Claude",
@@ -622,7 +342,7 @@
  "ui/comparar.js": {
   "grupo": "Dashboard",
   "que": "Comparar entrenamientos (spec 0081): métricas por deporte, diferencias absolutas y porcentuales respecto a la actividad más antigua, colores solo con condiciones parecidas, avisos de cautela, resumen por reglas y texto para copiar en Claude. Sin DOM y sin red.",
-  "cuando": "En cada generación"
+  "cuando": "En las pruebas de equivalencia"
  },
  "ui/comparar_pruebas.js": {
   "grupo": "Comprobación",
@@ -959,11 +679,6 @@
   "que": "Frontera para una futura integración MCP (spec 0089, T044; FR-018). No hay ninguna herramienta MCP.",
   "cuando": "Al usar el dashboard"
  },
- "backend/app/integrations/snapshot_files.py": {
-  "grupo": "Backend",
-  "que": "Escribe las instantáneas en los ficheros de las apps (spec 0089, T034). Todos están fuera de git.",
-  "cuando": "Al usar el dashboard"
- },
  "backend/app/integrations/sync_runner.py": {
   "grupo": "Backend",
   "que": "Lanza los programas de la sincronización (spec 0089, T028): siempre estos dos, sin ningún argumento.",
@@ -1069,11 +784,6 @@
   "que": "El plan como caso de uso (spec 0089, T027): leerlo resuelto y cambiar una entrada con control de versión.",
   "cuando": "Al usar el dashboard"
  },
- "backend/app/services/snapshot_service.py": {
-  "grupo": "Backend",
-  "que": "Instantánea sin conexión de las apps (spec 0089, T034): OfflineSnapshot.",
-  "cuando": "Al usar el dashboard"
- },
  "backend/app/services/sync_launcher.py": {
   "grupo": "Backend",
   "que": "Sincronizar desde la API (spec 0089, T028; spec 0058): una sola a la vez, con límite de tiempo y devolviendo solo recuentos. Nunca borra actividades ni escribe en Garmin.",
@@ -1087,11 +797,6 @@
  "backend/app/services/vistas_service.py": {
   "grupo": "Backend",
   "que": "Vistas calculadas de la web (spec 0089, T057): la página solo pinta. No lee nada: recibe (D, X, PL).",
-  "cuando": "Al usar el dashboard"
- },
- "backend/app/services/watch_snapshot.py": {
-  "grupo": "Backend",
-  "que": "Instantánea reducida del reloj (spec 0089, T034; spec 0059): WatchSnapshot.",
   "cuando": "Al usar el dashboard"
  },
  "backend/constraints.txt": {
@@ -1226,7 +931,7 @@
  },
  "backend/tests/golden/capturar_nutricion.js": {
   "grupo": "Pruebas",
-  "que": "Captura de referencia de la sección Nutrición (spec 0089, T015e). Evalúa ui/*.js como hace exportar_app.js y guarda nutricionVista() con la referencia sintética. Sin DOM ni red. node backend/tests/golden/capturar_nutricion.js",
+  "que": "Captura de referencia de la sección Nutrición (spec 0089, T015e). Evalúa ui/*.js con Node y guarda nutricionVista() con la referencia sintética. Sin DOM ni red. node backend/tests/golden/capturar_nutricion.js",
   "cuando": "Al probar"
  },
  "backend/tests/golden/capturar_plan_resto.js": {
@@ -1337,11 +1042,6 @@
  "backend/tests/integration/test_repositories.py": {
   "grupo": "Pruebas",
   "que": "T030: lecturas y escrituras en la base, con un PostgreSQL desechable y datos inventados.",
-  "cuando": "Al probar"
- },
- "backend/tests/integration/test_snapshots.py": {
-  "grupo": "Pruebas",
-  "que": "T039: la instantánea de las apps es la misma que escribía ui/exportar_app.js, y la del reloj no lleva nulos.",
   "cuando": "Al probar"
  },
  "backend/tests/integration/test_sync.py": {
@@ -1689,11 +1389,6 @@
   "que": "Descarga incremental de Garmin Connect a la base local. Borrar lo eliminado en Garmin solo con `--borrar-eliminadas`.",
   "cuando": "Al sincronizar"
  },
- "backend/app/cli/generar_dashboard.py": {
-  "grupo": "Dashboard",
-  "que": "Genera `dashboard.html` y los datos de la APK, la app nativa y el reloj con lo guardado en la base local, y lo comprueba.",
-  "cuando": "Tras sincronizar o cambiar datos"
- },
  "backend/app/cli/plan.py": {
   "grupo": "Plan",
   "que": "Órdenes del plan: ver, cambiar, borrar e historial de `garmin.plan`.",
@@ -1794,11 +1489,6 @@
   "que": "Las formas declaradas coinciden con lo que de verdad se devuelve (spec 0093).",
   "cuando": "Al probar"
  },
- "backend/tests/integration/test_snapshot_pagina.py": {
-  "grupo": "Pruebas",
-  "que": "La página lleva dentro lo mismo que responde la API, y un fallo del montaje no enseña datos.",
-  "cuando": "Al probar"
- },
  "frontend/montaje.py": {
   "grupo": "Frontend",
   "que": "Compila la web de React solo cuando cambia y deja la salida conectada (`frontend/dist/`) o la página con el snapshot dentro (spec 0093).",
@@ -1862,16 +1552,6 @@
  "frontend/components.json": {
   "grupo": "Frontend",
   "que": "Configuración de los componentes de shadcn/ui.",
-  "cuando": "Al compilar la web"
- },
- "frontend/scripts/pack-offline.mjs": {
-  "grupo": "Frontend",
-  "que": "Mete script, estilos y snapshot en un único HTML sin referencias externas, con una política que impide conectarse.",
-  "cuando": "Al compilar la web"
- },
- "frontend/scripts/pack-offline.d.mts": {
-  "grupo": "Frontend",
-  "que": "Tipos de `pack-offline.mjs` para las pruebas.",
   "cuando": "Al compilar la web"
  },
  "frontend/vitest.config.ts": {
@@ -1974,11 +1654,6 @@
   "que": "Fuente conectada: la API local.",
   "cuando": "Al usar el dashboard"
  },
- "frontend/src/data/snapshot.ts": {
-  "grupo": "Frontend",
-  "que": "Fuente sin conexión: el snapshot incrustado, sin escrituras ni peticiones.",
-  "cuando": "Al usar el dashboard"
- },
  "frontend/src/data/context.ts": {
   "grupo": "Frontend",
   "que": "Entrega la fuente de datos a los componentes.",
@@ -2042,11 +1717,6 @@
  "frontend/src/components/common/MetricCard.tsx": {
   "grupo": "Frontend",
   "que": "Una cifra con su etiqueta.",
-  "cuando": "Al usar el dashboard"
- },
- "frontend/src/components/common/OfflineIndicator.tsx": {
-  "grupo": "Frontend",
-  "que": "Aviso de datos guardados y de cuándo son.",
   "cuando": "Al usar el dashboard"
  },
  "frontend/src/components/common/QueryView.tsx": {
@@ -2344,11 +2014,6 @@
   "que": "Las pestañas con datos completos, parciales y vacíos.",
   "cuando": "Al probar"
  },
- "frontend/tests/integration/offline/pack-offline.test.ts": {
-  "grupo": "Pruebas",
-  "que": "El empaquetado sin conexión no deja referencias ni permite cerrar el script.",
-  "cuando": "Al probar"
- },
  "frontend/tests/e2e/package.json": {
   "grupo": "Pruebas",
   "que": "Marca las pruebas de navegador como módulos.",
@@ -2394,11 +2059,6 @@
   "que": "Flujos de la agenda.",
   "cuando": "Al probar"
  },
- "frontend/tests/e2e/offline-file.spec.ts": {
-  "grupo": "Pruebas",
-  "que": "El HTML abierto como fichero: sin peticiones, errores ni escrituras.",
-  "cuando": "Al probar"
- },
  "frontend/README.md": {
   "grupo": "Documentación",
   "que": "Guía de la web: versiones, órdenes, pruebas, sin conexión y límites.",
@@ -2442,11 +2102,6 @@
  "frontend/tests/unit/features/actividad/filtros.test.ts": {
   "grupo": "Pruebas",
   "que": "Filtros, orden y búsqueda de actividades.",
-  "cuando": "Al probar"
- },
- "frontend/tests/unit/offline/snapshot.test.tsx": {
-  "grupo": "Pruebas",
-  "que": "Snapshot válido, antiguo, roto y ausente.",
   "cuando": "Al probar"
  },
  "frontend/tests/e2e/charts.spec.ts": {
@@ -2528,5 +2183,30 @@
   "grupo": "Pruebas",
   "que": "Vuelca el árbol de accesibilidad del navegador (regiones, encabezados, nombres, ficha y menú móvil) en `evidencias/arbol-accesibilidad.json`.",
   "cuando": "Al revisar la accesibilidad"
+ },
+ "backend/app/services/proyeccion_vistas.py": {
+  "grupo": "Dashboard",
+  "que": "Proyección de los datos a las vistas de las diez pestañas (`proyectar`, `completar`); la usa `vistas_service.py` para `/api/v1/vistas` (spec 0095, antes `snapshot_service`).",
+  "cuando": "En cada petición de vistas"
+ },
+ "backend/tests/integration/entradas_sinteticas.py": {
+  "grupo": "Pruebas",
+  "que": "Entradas sintéticas y comparador de diferencias que comparten las pruebas de la proyección de vistas (spec 0095).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/integration/test_proyeccion_vistas.py": {
+  "grupo": "Pruebas",
+  "que": "Comprueba que la proyección de vistas coincide con la referencia sobre entradas sintéticas (spec 0095).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_dashboard_al_dia.py": {
+  "grupo": "Pruebas",
+  "que": "Comprueba que `dashboard_al_dia.py` solo ejecuta la sincronización y los detalles, sin `--borrar-eliminadas` (spec 0095).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_retirado.py": {
+  "grupo": "Pruebas",
+  "que": "Comprueba la guarda `comprobar.py retirado`: detecta rutas y términos de lo retirado y respeta los exentos (spec 0095).",
+  "cuando": "Al probar"
  }
 }

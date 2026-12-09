@@ -121,7 +121,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 <div class="grid2">
  <div class="tarjeta"><h4>Descarga</h4><p>Tres scripts hablan con la API de Garmin (biblioteca <code>garminconnect</code>) y lo guardan en la base local.</p></div>
  <div class="tarjeta"><h4>Plan</h4><p>La tabla <code>garmin.plan</code> de la base local tiene los datos del plan y todos sus textos. La lógica de la semana tipo está en el código.</p></div>
- <div class="tarjeta"><h4>Generación</h4><p><code>generar_dashboard.py</code> une datos, plan y Resumen y escribe <code>dashboard.html</code> y los datos de las apps.</p></div>
+ <div class="tarjeta"><h4>Generación</h4><p>La API une datos, plan y Resumen con los servicios del backend; la web de React solo los pinta. No se genera ningún HTML.</p></div>
  <div class="tarjeta"><h4>Comprobación</h4><p>Cada generación se comprueba sola, también en un navegador sin ventana. Si algo falla, se para y lo enseña.</p></div>
 </div>
 <p><b>Backend único (specs 0089 y 0091).</b> Los cálculos, la base, Garmin, la API local (<code>/api/v1/</code>, solo en 127.0.0.1:5182) y las órdenes (<code>backend/app/cli/</code>) están en <code>backend/</code>; la página, en <code>frontend/</code> (127.0.0.1:5180), solo pinta las vistas que calcula Python. <code>ui/*.js</code> queda para la app nativa y las comprobaciones.</p>
@@ -166,7 +166,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 24px 40px}
 
 <section id="generacion">
 <h2>4. Generación del dashboard</h2>
-<p class="lead"><code>generar_dashboard.py</code> lee, calcula, incrusta y comprueba. La API usa los mismos servicios y cálculos.</p>
+<p class="lead">La API lee, calcula y responde en el momento con los servicios y cálculos del backend.</p>
 <ol>
  <li><b>Actividades → <code>rows</code></b>: un registro por actividad (fecha, distancia, duración, FC, ritmo, carga, mejores parciales de 1 km, 1 milla y 5 km), de la más reciente a la más antigua.</li>
  <li><b>Detalle → <code>DET</code></b>: vueltas, zonas, clima, gráficas reducidas a 160 puntos y series de gimnasio.</li>
@@ -319,7 +319,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <pre><code>.\.venv\Scripts\python.exe backend\app\cli\garmin_login.py      # solo la primera vez (o si caduca)
 .\.venv\Scripts\python.exe backend\app\cli\garmin_sync.py
 .\.venv\Scripts\python.exe backend\app\cli\garmin_details.py
-.\.venv\Scripts\python.exe backend\app\cli\generar_dashboard.py   # genera y comprueba
+.\.venv\Scripts\python.exe frontend\montaje.py dist   # compila la web
 .\.venv\Scripts\python.exe backend\app\cli\servidor_local.py --abrir   # http://127.0.0.1:5180</code></pre>
 </section>
 
@@ -412,12 +412,10 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <div class="tw"><table><thead><tr><th>Qué</th><th>Dónde está</th><th>Por qué sobra o no aporta</th><th>Recomendación</th></tr></thead><tbody>
 <tr><td>Datos diarios que se descargan y no se leen: <code>stress</code>, <code>spo2</code>, <code>respiration</code>, <code>steps</code>, <code>training_readiness</code>, <code>body_battery</code> y <code>heart_rate</code></td><td><code>garmin_sync.py</code> los guarda; el generador no los usa</td><td>Cada uno es una llamada a la API por día que hoy no aporta nada, y el generador además los lee de la base.</td><td><b>Decidir.</b> Quitar la descarga si no los vas a usar, o dejarla si quieres tenerlos para más adelante.</td></tr>
 <tr><td><code>run_sync.bat</code></td><td>Raíz; nombrado en ARQUITECTURA, CLAUDE.md, README, skills y reglas</td><td>Ya no está programado. Sigue documentado en seis sitios, y la regla <code>lanzadores.md</code> lo protege.</td><td><b>Mantener</b> si piensas programarlo algún día; si no, quitarlo y limpiar esas menciones.</td></tr>
-<tr><td>Carpeta antigua <code>C:\Develop\garmin-apk</code></td><td>Fuera de este repositorio, sin git</td><td>Desde la spec 0032 la APK vive en <code>apk/</code> y se compila al actualizar. La antigua ya no se usa.</td><td><b>Borrarla</b> cuando compruebes la nueva en el móvil (0032/B1).</td></tr>
 <tr><td>Identificadores <code>OBSOLETO</code> en cuatro scripts de entrenamientos</td><td><code>create_club_5x1000_progresivo.py</code>, <code>create_club_november.py</code>, <code>create_workout_300_800.py</code>, <code>create_zara_race.py</code></td><td>Son IDs de entrenamientos ya borrados en Garmin. Están marcados para que nadie los reutilice, pero ocupan líneas y ya no hacen nada.</td><td><b>Mantener</b> como registro, o quitarlos de los scripts y dejarlos en el changelog.</td></tr>
 <tr><td>Plantillas de entrenamientos pasados (cinco scripts con fechas de noviembre)</td><td><code>scripts/entrenamientos/</code></td><td>Sus fechas ya pasaron. Siguen siendo ejemplos de cómo crear un entrenamiento, que es para lo que se creó la carpeta (spec 0002).</td><td><b>Mantener</b>: son plantillas, no tareas pendientes.</td></tr>
 <tr><td>Spec 0003 (backlog global)</td><td><code>specs/0003-backlog-al-cierre/</code></td><td>Está sustituida por la 0004. Las specs no se borran (sdd.md): sirve de historial.</td><td><b>Mantener</b> como histórico.</td></tr>
 </tbody></table></div>
-<div class="aviso">La APK estaba fuera del repositorio (<code>../garmin-apk</code>) y se quedó atrás desde la spec 0026. Desde la spec 0032 está en <code>apk/</code>: cada generación escribe su <code>www</code> y el lanzador la compila.</div>
 </section>
 
 </main>

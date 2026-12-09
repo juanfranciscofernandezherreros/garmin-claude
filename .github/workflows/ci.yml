@@ -66,11 +66,9 @@ jobs:
           npm run format:check
           npm run test
 
-      - name: Web · compilación conectada y sin conexión
+      - name: Web · compilación conectada
         working-directory: frontend
-        run: |
-          npm run build
-          npm run build:offline
+        run: npm run build
 
       - name: Web · navegador y accesibilidad
         working-directory: frontend

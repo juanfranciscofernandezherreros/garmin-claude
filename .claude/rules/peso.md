@@ -18,7 +18,7 @@ Se aplica siempre. Cuando el usuario diga su peso («hoy 78,4») o pase los dato
 
 ## Después
 
-- Regenera con `backend\app\cli\generar_dashboard.py`, **sin sincronizar Garmin**, y comprueba `dashboard: OK` y `navegador: OK`.
+- No hace falta regenerar nada: la web lee la base por la API (spec 0095). No sincronices Garmin.
 - Di que se ve en la pestaña **Peso** al recargar el dashboard, con la diferencia respecto a la medición anterior en una frase.
 - No es un cambio del proyecto: no necesita spec ni entrada en `CHANGELOG.md`.
 

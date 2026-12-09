@@ -1114,7 +1114,7 @@ TERMINOS_RETIRADOS = re.compile(
 # son el registro; la guarda y su prueba son las que lo buscan. `garminconnect` (Garmin Connect) no coincide con nada.
 EXENTOS_RETIRADO = ("specs/", "CHANGELOG.md", "comprobar.py", "docs/criterios.md", "docs/ingenieria-inversa.html",
                     "docs/fuente/historial.json", "frontend/tests/test_lanzadores_bat.py",
-                    "backend/tests/unit/test_retirado.py", ".specify/memory/constitution.md", "backend/app/cli/dashboard_al_dia.py",
+                    "backend/tests/unit/test_retirado.py", "backend/tests/unit/test_architecture.py", ".specify/memory/constitution.md", "backend/app/cli/dashboard_al_dia.py",
                     "backend/app/services/proyeccion_vistas.py", "backend/app/domain/calculations/instantanea.py")
 EXTENSIONES_RETIRADO = (".py", ".bat", ".ps1", ".sh", ".js", ".ts", ".tsx", ".json", ".yml", ".yaml", ".md", ".html", ".toml",
                         ".gitignore", ".gitattributes", ".example")
@@ -1489,7 +1489,7 @@ def docs(ruta=None):
     for m in faltan("modo", modos, codigos): errores.append(f"falta el modo «{m}» de comprobar.py")
     tabs = re.findall(r"ruta: '(\w+)'", (ROOT / "frontend" / "src" / "app" / "tabs.ts").read_text(encoding="utf-8"))
     for t in faltan("pestaña", tabs, codigos): errores.append(f"falta la pestaña «{t}»")
-    skills = sorted(p.name for p in (ROOT / ".claude" / "skills").iterdir() if p.is_dir())
+    skills = sorted(p.name for p in ((ROOT / ".claude" / "skills").iterdir() if (ROOT / ".claude" / "skills").is_dir() else []) if p.is_dir())
     for s in faltan("skill", skills, texto): errores.append(f"falta el skill «{s}»")
     reglas_md = sorted(p.name for p in (ROOT / ".claude" / "rules").glob("*.md"))
     for s in faltan("regla", reglas_md, texto): errores.append(f"falta la regla «{s}»")

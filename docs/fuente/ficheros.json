@@ -2508,5 +2508,10 @@
   "grupo": "Frontend",
   "que": "Subconjunto Latin de Inter (unos 59 KB), la que carga la web y se incrusta en el HTML sin conexión (spec 0094).",
   "cuando": "Al arrancar la web"
+ },
+ "frontend/tests/e2e/tema.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Tema automático, claro y oscuro: cambio inmediato y preferencia que se conserva (spec 0094).",
+  "cuando": "Al probar el frontend"
  }
 }

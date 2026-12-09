@@ -170,5 +170,22 @@ Base: `origin/main` 4fda04cb62cd4686f35e53d92ce94a3da9f7982f. Auditoría estáti
 | `ui/vendor/swagger-ui/README.md` | Conservar/reubicar | FR-007; SC-003 | Swagger UI local de FastAPI; mantener bundle, CSS y licencia. `backend/tests/contract/test_openapi.py` y `/api/v1/docs`. |
 | `ui/vendor/swagger-ui/swagger-ui.css` | Conservar/reubicar | FR-007; SC-003 | Swagger UI local de FastAPI; mantener bundle, CSS y licencia. `backend/tests/contract/test_openapi.py` y `/api/v1/docs`. |
 | `ui/vendor/swagger-ui/swagger-ui-bundle.js` | Conservar/reubicar | FR-007; SC-003 | Swagger UI local de FastAPI; mantener bundle, CSS y licencia. `backend/tests/contract/test_openapi.py` y `/api/v1/docs`. |
-| `comprobar.py` | Actualizar | FR-011; SC-007 | Retirar verificadores exclusivos de apps/offline y a�adir guardas de topolog�a. `comprobar.py ci`, arquitectura y contrato. |
-| `comprobar_navegador.js` | Actualizar/retirar | FR-007, FR-011; SC-002/007 | Verificar consumidor actual; mantener navegaci�n conectada si se usa y retirar navegaci�n del HTML distribuido. Prueba de servidor/React. |
+| `comprobar.py` | Actualizar | FR-011; SC-007 | Retirar verificadores exclusivos de apps/offline y a�adir guardas de topolog�a. `comprobar.py ci`, arquitectura y contrato. |
+| `comprobar_navegador.js` | Actualizar/retirar | FR-007, FR-011; SC-002/007 | Verificar consumidor actual; mantener navegaci�n conectada si se usa y retirar navegaci�n del HTML distribuido. Prueba de servidor/React. |
+| `.gitattributes` | Actualizar | FR-010; SC-001/008 | Conserva las reglas de LF de hooks; `ui/vendor/** -text` se ajusta si Swagger se reubica (T022). Diff. |
+| `.env.example` | Conservar | FR-012, FR-015; SC-008 | Solo contiene `GARMIN_DB_URL` de ejemplo; sin referencias a apps retiradas. Sin cambios. |
+| `Abrir dashboard.bat` | Conservar/revisar | FR-008; SC-005 | Arranca API y React por `servidor_local.py`; no genera nada. Se revisa en T017 junto al servidor. |
+
+## Revisión T001 (Claude Code, 2026-12-09)
+
+Consumidores verificados con `git grep` sobre `origin/main` (sin abrir `.env`, `.garmin_tokens`, `data/` ni la base):
+
+- **Las 168 rutas del inventario tienen fila** (más 3 añadidas arriba: `.gitattributes`, `.env.example`, `Abrir dashboard.bat`; 171 filas).
+- **`ui/*.js` salvo `exportar_app.js`**: se conservan. Son el oráculo de las pruebas de equivalencia del dominio Python (`backend/tests/unit/test_*.py` con `backend/tests/golden/capturar_*.js` y `casos_*.json`) y de `comprobar.py` (`coherencia`, `comparar`). Solo se limpian sus comentarios de cabecera que citan al HTML y a `exportar_app.js` (T021).
+- **`ui/exportar_app.js`**: consumidores = `comprobar.py` (versión de `datos.json`), `backend/tests/integration/test_snapshots.py` (comparación con Node) y comentarios. Todos son de la app nativa retirada: se retiran con él (T022/T023/T015).
+- **`ui/vendor/swagger-ui/`**: consumidor real `backend/app/api/app.py` (`SWAGGER`). Se reubica en T022 a `backend/app/api/vendor/swagger-ui/` y se ajusta `.gitattributes`.
+- **`ui/comparar_pruebas.js` y `ui/comprobar_coherencia.js`**: los usa `comprobar.py` (modos `comparar` y `coherencia`) y la regla `coherencia.md`; se conservan (el plan dice «sustituir antes de retirar» y no hay sustituto).
+- **Garmin Connect ≠ Connect IQ**: `garminconnect`, `garmin_sync.py`, `garmin_details.py`, `garmin_login.py`, `scripts/entrenamientos/` se conservan sin cambios. Se retiran solo `connectiq/`, `.claude/rules/connectiq.md`, `watch_snapshot.py` y `datos_reloj()`.
+- **`snapshot_service`** alimenta `/api/v1/vistas` y `/dashboard`: se extrae/renombra en T005, no se borra.
+- **Decisión**: matriz cerrada; se puede empezar T002/T003. Los borrados de clientes (T018) no empiezan hasta T003–T007.
+

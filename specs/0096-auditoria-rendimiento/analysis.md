@@ -40,3 +40,14 @@ Fecha: 2026-12-10. Spec y plan aprobados por el propietario el 2026-12-10; tarea
 ## Continuación
 
 Aprobación expresa del propietario registrada en spec.md y plan.md el 2026-12-10. Ejecutar las comprobaciones locales de Git y Spec Kit y revalidar el análisis como parte de T001 antes de implementar. Según AGENTS.md, Claude Code implementa y verifica; Codex audita posteriormente en sesión independiente. No se autoriza PR ni merge.
+
+
+## Revisión de granularidad de tareas — 2026-12-10
+
+A petición del propietario se han ampliado las 42 tareas aprobadas, conservando literalmente sus líneas de checklist, IDs, FR/SC y fases. Cada tarea tiene dependencias, acciones, entregable y verificación/cierre; protocolo común de ejecución/reanudación, puertas de fase, inventarios M1/M2, comandos M3 y checklist M4. La revisión estática automatizada de esta edición comprueba 42 IDs consecutivos, conservación de las líneas originales, 42 fichas con sus cuatro campos y presencia de los 14 FR/8 SC. No se modifican la spec ni el plan aprobados. No se ha ejecutado Spec Kit, Git local, pruebas ni mediciones.
+
+- A01 sigue abierto: T001 es una puerta obligatoria, no se autoriza eludir hooks ni simular ejecución de Spec Kit.
+- A02/A03/A04/A05/A07: se precisan precondiciones, métodos y verificación en fichas; no se consideran resueltos en código hasta ejecutar.
+- A06: T040–T042 explicitan coordinación del cierre y validez de auditoría; si la regla local exige otro orden o revisión final, elevar discrepancia al propietario, no cerrar/integrar con auditoría inválida.
+- Las matrices incluyen operaciones iniciales confirmadas en routers, scripts de package.json y pestañas aprobadas. T002 confirma detalles contra OpenAPI y UI existentes; no se inventan funciones ni se amplía alcance. Los comandos de módulos nuevos son propuestas y se verifican tras crearlos.
+- 0/42 tareas ejecutadas; 0/9 mejoras completadas. La siguiente tarea es T001; si una precisión implica un requisito nuevo, volver al propietario antes de realizarla.

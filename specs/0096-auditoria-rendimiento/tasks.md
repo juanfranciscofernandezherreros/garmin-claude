@@ -211,7 +211,7 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
   - **Entregable:** Pruebas del harness en frontend/tests/performance/ y resultados smoke.
   - **Verificación y cierre:** Ejecutar pruebas del harness con modos representativos, caso negativo y esquema de salida. Verificar diff restringido y red aislada. Fallo de harness bloquea mediciones; defecto de producto se registra.
 
-- [ ] T024 [US3] Ejecutar matriz frontend, repetir escenarios clave y guardar evidencias/frontend-fixtures.json, evidencias/frontend-conectado.json; comparar perfil histórico equivalente o justificar no comparabilidad. (FR-006, FR-009; SC-003)
+- [X] T024 [US3] Ejecutar matriz frontend, repetir escenarios clave y guardar evidencias/frontend-fixtures.json, evidencias/frontend-conectado.json; comparar perfil histórico equivalente o justificar no comparabilidad. (FR-006, FR-009; SC-003)
 
   - **Dependencias:** T023.
   - **Acciones:** Ejecutar 60 combinaciones por modo en matriz M2 (120 combinaciones mínimas), perfiles CPU separados conforme a plan, 10 muestras iniciales por combinación y ampliar según variabilidad. Repetir selección, guardar fallos, medir filtro/detalle y carga con datos. Comparar perfil histórico solo si equivalente.

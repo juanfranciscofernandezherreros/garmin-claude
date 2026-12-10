@@ -103,3 +103,7 @@ Bytes y peticiones (CDP Network, sin contar OPTIONS), LCP y CLS (PerformanceObse
 ## T023 — Pruebas del harness web (2026-12-10)
 
 `unittest …test_web`: 6 pruebas, OK: medición válida con su esquema; base caída, sin datos, API apagada y tiempo agotado quedan como fallos sin muestras; pestaña inexistente rechazada. No se han probado respuestas con campos opcionales ausentes en la web (en la API sí, T018). Sin cambios en `frontend/src`.
+
+## T024 — Matriz web (2026-12-10)
+
+`--perfil base --capa web`: 60 combinaciones por modo con CPU ×1 y 10 con CPU ×4 (móvil claro), n=10, 0 fallos y sin desbordamiento horizontal en ninguna. `frontend-fixtures.json` y `frontend-conectado.json`. Repetición de Hoy, Forma y Actividad en escritorio con fixtures (`frontend-repeticion.json`): la carga difiere menos del 6 % en p50; las latencias de pocas decenas de ms, hasta un 20 %. La web conectada se mide con la caché de la API ya caliente: la primera carga tras arrancar está en `arranque.json`. No comparable con `referencia.json` (0093): su benchmark no arranca (0096/P10) y el método es distinto.

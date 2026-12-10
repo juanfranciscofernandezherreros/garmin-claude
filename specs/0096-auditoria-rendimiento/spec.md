@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-10
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: Medir primero el rendimiento de Garmin Claude de extremo a extremo, identificar qué lo limita y establecer una referencia objetiva para mejorarlo antes de añadir más funcionalidades. Preparar el cambio para completar el proceso SDD.
 
@@ -161,3 +161,5 @@ Cada spec posterior que resuelva un pendiente deberá citar su referencia de ori
 - 2026-12-10 — A petición del propietario se explicita el seguimiento de la hoja de ruta en esta tabla y de la ejecución en tasks.md, sin duplicar backlog ni modificar requisitos o criterios aprobados. Plan pendiente de aprobación; ninguna tarea ejecutada.
 
 - 2026-12-10 — El propietario aprueba expresamente el plan de implementación de la spec 0096, junto con su planificación publicada. Se registra la aprobación en plan.md. La spec sigue aprobada, no en curso: quedan por verificar localmente los hooks, el flujo de Spec Kit y la recepción antes de comenzar la implementación por Claude Code. Ninguna tarea se da por ejecutada; no se autoriza integración en main.
+
+- 2026-12-10 — El propietario encarga la implementación a Claude Code en el chat y autoriza corregir `core.hooksPath` en la copia de trabajo. T001 verificada (evidencias/verificacion.md); la spec pasa a en curso.

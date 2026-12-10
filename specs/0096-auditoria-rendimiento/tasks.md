@@ -32,7 +32,7 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
 
 ## Fase 1: Preparación
 
-- [ ] T001 Confirmar copia limpia, rama, HEAD, hooks, spec y plan aprobados; completar flujo local de Spec Kit y validar handoff si corresponde (AGENTS.md).
+- [X] T001 Confirmar copia limpia, rama, HEAD, hooks, spec y plan aprobados; completar flujo local de Spec Kit y validar handoff si corresponde (AGENTS.md).
 
   - **Dependencias:** —.
   - **Acciones:** Leer constitución, AGENTS.md, reglas sdd/git/privacidad/pasar-a-main y CLAUDE.md; comprobar estado y rama, historial, ambas aprobaciones y core.hooksPath. Confirmar que el flujo local reconoce la spec 0096 sin recrear rama ni sobrescribir documentos. Si hace falta handoff, generarlo con la copia real y validarlo.

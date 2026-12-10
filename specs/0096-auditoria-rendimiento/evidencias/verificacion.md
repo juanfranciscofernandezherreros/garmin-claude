@@ -1,0 +1,21 @@
+# Verificación por tarea — 0096
+
+Registro de lo realmente ejecutado. Sin rutas privadas, secretos ni datos personales. El intérprete es el `.venv` del proyecto.
+
+## T001 — Recepción (2026-12-10, Claude Code)
+
+Commit de partida: `c72a53c` (rama `chore/0096-auditoria-rendimiento`, 7 commits sobre `origin/main` en `3d083df`).
+
+| Comprobación | Resultado |
+|---|---|
+| `git status` / rama | Limpia; `chore/0096-auditoria-rendimiento`. |
+| Aprobaciones | Spec y plan aprobados por el propietario el 2026-12-10 (registro de `spec.md` y estado de `plan.md`). |
+| `core.hooksPath` | Valía la ruta absoluta de los hooks de la carpeta principal (configuración de la copia de trabajo). Con permiso expreso del propietario: `git config --worktree core.hooksPath .githooks`. |
+| Hooks | `.githooks/{pre-commit,commit-msg,pre-push}` presentes e idénticos a los de la carpeta principal. |
+| `comprobar.py git` | OK (antes de la corrección: 1 error por `core.hooksPath`). |
+| Spec Kit: `check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks` con `SPECIFY_FEATURE_DIRECTORY` | Reconoce la carpeta 0096 con `research.md`, `data-model.md`, `quickstart.md` y `tasks.md`. No recrea rama ni documentos. |
+| `comprobar.py specs` | specs y reglas OK; `docs` con 1 error (HTML sin regenerar), que se resuelve en T038. |
+| Coherencia documental | 42 tareas; FR-001–FR-014 y SC-001–SC-008 citados en `tasks.md`. No se ha lanzado `/speckit-analyze`: vale el análisis estático de `analysis.md` más este recuento. |
+| Handoff | No existe `handoff.md`: la planificación se hizo en remoto y el propietario encarga la implementación en el chat. `comprobar.py transferencia` no aplica. |
+
+Entorno observado: Node 26 (el plan citaba Node 24; `package.json` pide `>=24`) y PostgreSQL 19.0.

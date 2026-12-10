@@ -168,3 +168,7 @@ Revisión **automatizada**, no manual. Pruebas e2e: diez pestañas a 320, 375, 7
 ## T038 — Documentación (2026-12-10)
 
 Actualizados `ARQUITECTURA.md`, `CHANGELOG.md`, `docs/criterios.md` (SC-001 a SC-007; SC-008 depende de la auditoría y la aprobación), `docs/fuente/historial.json` y `docs/fuente/ficheros.json`. `python docs/generar.py` y `comprobar.py docs`: OK. El README no cambia: no cambia el uso del producto.
+
+## T039 — Pendientes y estado (2026-12-10)
+
+P1–P11 siguen `pendiente`; 0085/P1 no se toca. `comprobar.py specs`, `docs` y `git`: OK.

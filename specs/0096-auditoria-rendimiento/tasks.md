@@ -331,7 +331,7 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
   - **Entregable:** Documentación actualizada conforme a implementación verificada y cierre provisional.
   - **Verificación y cierre:** Ejecutar .venv/Scripts/python.exe docs/generar.py siguiendo mecanismo de fuente; comprobar docs y specs según estado actual. No anticipar cierre antes de auditoría.
 
-- [ ] T039 Revisar pendientes; no marcar resueltos P1–P9 ni 0085/P1. Validar comprobar.py specs, docs y git conforme al estado real. (FR-014)
+- [X] T039 Revisar pendientes; no marcar resueltos P1–P9 ni 0085/P1. Validar comprobar.py specs, docs y git conforme al estado real. (FR-014)
 
   - **Dependencias:** T038.
   - **Acciones:** Revisar tabla de pendientes y referencias cruzadas; mantener P1–P9 y 0085/P1 sin cerrar. Asegurar cada SC/FR trazable a evidencia y tarea; identificar cualquier discrepancia pendiente de auditoría.

@@ -35,3 +35,12 @@ Sin leer `.env`, `.garmin_tokens`, `data/` ni servicios reales. No corregir: sol
 6. Valídalo: `comprobar.py auditoria specs/0096-auditoria-rendimiento/audit.md`.
 
 Las pruebas ya están ejecutadas y registradas en `evidencias/verificacion.md`; las que quieras repetir, en esta copia y sin la base real.
+
+## Decisión del propietario sobre la auditoría de 2a7bd8b (2026-12-10)
+
+Preguntado en el chat tras el veredicto `BLOQUEADA`:
+
+- **A-001 y A-002**: «Aceptarlos sin arreglar». No se cambia código ni se repiten mediciones.
+- **Pasada completa de `comprobar.py ci`**: «No». No se ejecuta.
+
+Para Codex: refleja la aceptación en `audit.md` y emite el veredicto que corresponda. La comprobación obligatoria `ci` sigue sin una ejecución final completa. Desde 2a7bd8b solo cambian este handoff y `audit.md`.

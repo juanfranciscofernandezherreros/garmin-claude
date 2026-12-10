@@ -39,14 +39,14 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
   - **Entregable:** Registro de recepción y comprobaciones en evidencias/verificacion.md; handoff válido si aplica.
   - **Verificación y cierre:** git status; git branch --show-current; git log --oneline origin/main..; git config --get core.hooksPath; comprobar existencia de .githooks/{pre-commit,commit-msg,pre-push}; ejecutar las comprobaciones locales de Spec Kit según las skills instaladas; comprobar.py transferencia si corresponde. Todo conforme antes de editar. Si hay discrepancias, detenerse.
 
-- [ ] T002 Inventariar operaciones y puntos de medición de backend/app/api/, backend/app/services/, backend/app/repositories/, frontend/src/ y harness existentes; documentar en research.md. (FR-002, FR-010)
+- [X] T002 Inventariar operaciones y puntos de medición de backend/app/api/, backend/app/services/, backend/app/repositories/, frontend/src/ y harness existentes; documentar en research.md. (FR-002, FR-010)
 
   - **Dependencias:** T001.
   - **Acciones:** Leer OpenAPI versionado, router, caché, repositorios, servicios, CLI, tabs.ts, e2e y harness existentes; inventariar rutas, acciones, condiciones de éxito y límites de observabilidad. Confirmar nombres de archivos citados en research.md; corregir referencias que no existan sin alterar alcance.
   - **Entregable:** research.md con inventario método/ruta, fase, modo, escenario y archivo fuente; cruce con matrices M1/M2.
   - **Verificación y cierre:** Comparar inventario con docs/openapi-v1.json y frontend/src/app/tabs.ts: todas las lecturas y diez pestañas representadas; discrepancias explicadas; ningún acceso a datos reales.
 
-- [ ] T003 Definir matriz, entorno, fecha, escenarios, método de percentiles, timeouts, orden y repetición en plan.md/evidencias/metodologia.md; no comparar entornos distintos. (FR-001, FR-009)
+- [X] T003 Definir matriz, entorno, fecha, escenarios, método de percentiles, timeouts, orden y repetición en plan.md/evidencias/metodologia.md; no comparar entornos distintos. (FR-001, FR-009)
 
   - **Dependencias:** T002.
   - **Acciones:** Fijar perfiles, condiciones de repetición, reloj, warm-up, muestras, criterio de fin, unidades, presupuesto de timeout y definición de caché por escenario. Registrar entorno sin hostname, identidad ni rutas privadas. Separar escenario histórico y actual.

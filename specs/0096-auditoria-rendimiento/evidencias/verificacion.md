@@ -19,3 +19,11 @@ Commit de partida: `c72a53c` (rama `chore/0096-auditoria-rendimiento`, 7 commits
 | Handoff | No existe `handoff.md`: la planificación se hizo en remoto y el propietario encarga la implementación en el chat. `comprobar.py transferencia` no aplica. |
 
 Entorno observado: Node 26 (el plan citaba Node 24; `package.json` pide `>=24`) y PostgreSQL 19.0.
+
+## T002 — Inventario (2026-12-10)
+
+23 operaciones de `docs/openapi-v1.json` y las 10 pestañas de `tabs.ts`, volcadas en `research.md` («Inventario verificado»). Sin discrepancias con la matriz M1. Sin acceso a datos.
+
+## T003 — Metodología (2026-12-10)
+
+`evidencias/metodologia.md`: cada escenario tiene unidad, muestra, método, condición de fin y timeout. No cambia el alcance ni el plan aprobados.

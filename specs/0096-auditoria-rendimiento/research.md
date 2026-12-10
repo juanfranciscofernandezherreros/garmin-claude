@@ -25,3 +25,34 @@ Spec 0094: carga con datos 1192 ms, filtrado 534,5 ms, navegación 28,8 ms, grá
 - Instrumentación por wrappers de pruebas y perfiles diagnósticos; no middleware de producción.
 - ASGI, HTTP y navegador son complementarios; no inferir uno a partir de otro.
 - Medir versión de producción intacta con datos inventados; no optimizar al detectar el primer cuello.
+
+## Inventario verificado (T002, 2026-12-10)
+
+Contrastado con `docs/openapi-v1.json`, `backend/app/api/v1/` y `frontend/src/app/tabs.ts`. Lectura de código; sin acceso a datos.
+
+### Operaciones de la API (23 en OpenAPI, bajo `/api/v1`)
+
+| Método y ruta | Fase que ejerce | Fuente | Escenario |
+|---|---|---|---|
+| GET /health | Solo FastAPI y defensas | v1/dashboard.py | Arranque y caliente |
+| GET /dashboard | Huella SQL + escaneo de código; en fallo, `leer_todo` + plan + cálculo + serialización | v1/dashboard.py, services/dashboard_cache.py | Frío, 200 caliente, 304, `fresco`, invalidación, fecha |
+| GET /vistas | Misma caché; compone vistas una vez por versión; no responde 304 | v1/vistas.py, services/vistas_service.py | Frío, caliente, invalidación |
+| GET /comparacion?a&b | Usa el dashboard cacheado | v1/vistas.py | Válida, iguales (422), inexistente (404) |
+| GET /notas, /comidas, /peso, /bascula | Una conexión nueva y un SELECT | repositories/ | Con datos y vacío |
+| GET /plan | Lee el plan, lo resuelve y calcula su versión | services/plan_service.py | Con plan |
+| POST/PATCH/DELETE /notas y /comidas | Escritura simple | repositories/notas.py, comidas.py | Crear, cambiar, borrar |
+| PUT/DELETE /peso/{fecha} y /bascula/{fecha} | Escritura (la báscula, en transacción) | repositories/peso.py | Escribir y borrar |
+| PATCH /plan, PUT/DELETE /plan/{seccion}/{clave} | Bloqueo de tabla, validación del plan entero, escritura | repositories/training_plan.py | Cambio válido y versión obsoleta |
+| POST /sync | Lanza `garmin_sync.py` y `garmin_details.py` como procesos | services/sync_launcher.py | Solo en la historia 4, con Garmin falso |
+
+### Pestañas (10)
+
+Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas y Peso (`#/<ruta>`). Todas piden `/dashboard` y/o `/vistas`; Notas y Nutrición además `/notas` y `/comidas`. El final útil de una carga es: hay un `h2` en `main` y no queda ningún `[role="status"] .sr-only` (el criterio de `tests/lib/navegador.cjs`).
+
+### Límites de observabilidad sin tocar producción
+
+- CPU y memoria de la API: solo desde fuera del proceso (HTTP) o llamando a la aplicación dentro del proceso del harness (ASGI).
+- Fases internas: envolviendo funciones desde el harness (`leer_todo`, `huella.leer`, `codigo_en_disco`, `componer`, serialización).
+- SQL: envolviendo `pg8000.native.Connection.run`. El tiempo es de ida y vuelta, no de servidor; este se obtiene aparte con EXPLAIN.
+- La API solo admite el origen `127.0.0.1:5180`: la medición web conectada necesita ese puerto libre; si está ocupado, se aborta.
+- `connection._variable` recurre a `.env` si falta una variable: el harness las define siempre y además bloquea la apertura de `.env`, `.garmin_tokens` y `data/`.

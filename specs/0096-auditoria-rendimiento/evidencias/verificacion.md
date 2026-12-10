@@ -41,3 +41,11 @@ Límite: el vigilante es el gancho de auditoría de Python y cubre los procesos 
 `unittest backend.tests.performance.auditoria.test_fixtures`: 5 pruebas, OK (determinismo por semilla y fecha, cardinalidades, coherencia, carga repetible, aislamiento del otro usuario, plan válido, base vacía con el error previsto).
 
 Los cinco tamaños se han preparado en una instancia desechable; manifiestos con hash y filas por tabla en `evidencias/fixtures-manifiesto.json`. Limitación: las series diarias tienen una muestra cada 15 minutos, menos densas que las de un reloj real, y el detalle de cada actividad lleva 300 puntos de tres métricas.
+
+## T008 y T009 — Estadística y formato (2026-12-10)
+
+`unittest backend.tests.performance.auditoria.test_medidas`: 11 pruebas, OK (percentiles conocidos, sin p95 con menos de 20 muestras ni p99 con menos de 200, fallos y *timeouts* aparte, valores imposibles rechazados, no disponible ≠ 0, sin cadenas ni rutas ni nombres del equipo en las evidencias, comparación solo entre condiciones iguales). Memoria (RSS) por la API de Windows; fuera de Windows queda como no disponible.
+
+## T010 — Orden de la auditoría (2026-12-10)
+
+`python -m backend.tests.performance.auditoria`: `--help` → 0; `--perfil smoke` → 0 (100 actividades en instancia propia, limpiada); perfil no válido → 2; capa sin implementar → 2 sin medir; fallo provocado en la instancia → 1.

@@ -84,21 +84,21 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
   - **Entregable:** test_fixtures.py, manifiestos de los cinco tamaños.
   - **Verificación y cierre:** Ejecutar unittest test_fixtures; mismo input produce mismo hash, tamaños exactos y relaciones válidas. Comprobar que los cinco tamaños pueden prepararse; fallo documentado y no sustituir por datos reales.
 
-- [ ] T008 Crear formato JSON, recogida monotónica/CPU, estadísticas y comparabilidad en backend/tests/performance/auditoria/medidas.py; no almacenar datos privados. (FR-001, FR-009)
+- [X] T008 Crear formato JSON, recogida monotónica/CPU, estadísticas y comparabilidad en backend/tests/performance/auditoria/medidas.py; no almacenar datos privados. (FR-001, FR-009)
 
   - **Dependencias:** T003.
   - **Acciones:** Implementar medidas con perf_counter/CPU monotónicos, JSON UTF-8 y versionado, estados éxito/fallo/timeout/no aplicable, percentiles nearest-rank, IQR y control de equivalencia. Conservar n intentado/exitoso y unidad; separar resultados de diagnóstico.
   - **Entregable:** medidas.py y contrato interno de evidencia conforme a data-model.md.
   - **Verificación y cierre:** T009 valida cálculo con vectores conocidos; no p95 si n menor de 20 ni p99 si n menor de 200; no inventar RSS/CPU ni convertir ausencia en cero.
 
-- [ ] T009 Probar estadística y esquema: muestras insuficientes, fallo/timeout, unidades, cero, resultados no comparables y sanitización en backend/tests/performance/auditoria/test_medidas.py. (FR-009, FR-014)
+- [X] T009 Probar estadística y esquema: muestras insuficientes, fallo/timeout, unidades, cero, resultados no comparables y sanitización en backend/tests/performance/auditoria/test_medidas.py. (FR-009, FR-014)
 
   - **Dependencias:** T008.
   - **Acciones:** Probar 0/1/5/20/50/200 muestras, empates, outliers, ceros, NaN/infinito, fallos/timeouts, unidades, configuración distinta y sanitización. Comprobar que un conjunto sin éxito no produce percentiles engañosos.
   - **Entregable:** test_medidas.py; validación del formato JSON y comparaciones.
   - **Verificación y cierre:** Ejecutar unittest test_medidas; percentiles conocidos, rechazos correctos, sin secretos ni rutas privadas en evidencia; fallo implica corregir el harness, no alterar límites a conveniencia.
 
-- [ ] T010 Implementar CLI/supervisor de perfiles smoke, base y completo en backend/tests/performance/auditoria/__main__.py, selección de capa, escenario y salida, registro de versiones y limpieza. (FR-001, FR-002, FR-013)
+- [X] T010 Implementar CLI/supervisor de perfiles smoke, base y completo en backend/tests/performance/auditoria/__main__.py, selección de capa, escenario y salida, registro de versiones y limpieza. (FR-001, FR-002, FR-013)
 
   - **Dependencias:** T005,T007,T009.
   - **Acciones:** Crear entrypoint argparse y perfiles smoke/base/completo con --semilla, --salida y selección de capa/escenario; validar argumentos antes de arrancar; integrar guardas, metadatos, límites, resumen y limpieza. Los perfiles no implementados deben informar explícitamente que faltan, nunca simular éxito.

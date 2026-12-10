@@ -134,6 +134,10 @@ Como propietario, quiero un informe accionable que separe los problemas demostra
 
 ## Pendientes fuera de alcance
 
+La tabla siguiente es el registro de seguimiento de la hoja de ruta hacia el 10/10; no se crea un backlog.md paralelo. La ejecución de la auditoría se sigue en [tasks.md](tasks.md), marcando cada tarea con `[X]` solo tras verificarla.
+
+Cada spec posterior que resuelva un pendiente deberá citar su referencia de origen (`0096/P1` a `0096/P9`) en las tareas correspondientes y actualizar esta tabla conforme a las reglas SDD: `pendiente` → `en curso (spec NNNN, Tnnn)` al comenzar → `hecho (spec NNNN, Tnnn)` al verificar la resolución completa. Si se divide una mejora, registrar las subtareas o pendientes derivados y no cerrar el pendiente original hasta verificar todo su alcance. Si se descarta, registrar el motivo y la decisión del propietario. Añadir nuevos pendientes detectados durante la auditoría con identificador único, evidencia de origen, prioridad y estado; revisar su prioridad tras medir. No reservar números de futuras specs ni dar por implementadas las mejoras al cerrar la auditoría 0096.
+
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
 | P1 | Optimizar backend, SQL, caché y cálculos según hallazgos | Hoja de ruta propuesta | alta | pendiente |
@@ -153,3 +157,5 @@ Como propietario, quiero un informe accionable que separe los problemas demostra
 - 2026-12-10 — El propietario aprueba expresamente la especificación. Pendiente de incorporar este documento a la rama del cambio respetando la política de Git y de elaborar y aprobar el plan SDD. No se autoriza todavía la implementación ni se da por ejecutada ninguna verificación.
 
 - 2026-12-10 — El propietario autoriza expresamente, para este documento, el commit y la subida a la rama del cambio mediante la API de GitHub sin ejecutar los hooks locales. Excepción limitada a esta publicación de la spec aprobada; no autoriza el plan, la implementación, la PR ni el merge. La comprobación de hooks y el flujo local de Spec Kit quedan pendientes antes de continuar.
+
+- 2026-12-10 — A petición del propietario se explicita el seguimiento de la hoja de ruta en esta tabla y de la ejecución en tasks.md, sin duplicar backlog ni modificar requisitos o criterios aprobados. Plan pendiente de aprobación; ninguna tarea ejecutada.

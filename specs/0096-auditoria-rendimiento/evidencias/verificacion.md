@@ -49,3 +49,17 @@ Los cinco tamaños se han preparado en una instancia desechable; manifiestos con
 ## T010 — Orden de la auditoría (2026-12-10)
 
 `python -m backend.tests.performance.auditoria`: `--help` → 0; `--perfil smoke` → 0 (100 actividades en instancia propia, limpiada); perfil no válido → 2; capa sin implementar → 2 sin medir; fallo provocado en la instancia → 1.
+
+## T011 — Arranque medido desde fuera (2026-12-10)
+
+`arranque.py`, `servicios.py`, `hijo.py` y `frontend/tests/performance/{comun,visible}.cjs`. `unittest backend.tests.performance.auditoria.test_arranque`: 4 pruebas, OK (puertos libres; 5180 o 5182 ocupados abortan; sin lanzar procesos; un proceso que muere al arrancar se cierra). Dependencias de la web instaladas antes con `npm ci` (303 paquetes del lock), fuera de la medición.
+
+Dos fallos del harness corregidos antes de medir: el servidor web hijo no arrancaba y el puerto tardaba en soltarse entre repeticiones. Los procesos hijos llevan el vigilante activo, cuyo sobrecoste está incluido en los tiempos.
+
+## T012 — Línea base del arranque (2026-12-10)
+
+`--perfil base --capa arranque`, dos sesiones (`arranque.json` y `arranque-repeticion.json`), n=5 por escenario, sin fallos. Total p50: frío 10,2 s y 10,2 s; reapertura 3,4 s y 3,9 s. La diferencia en reapertura (14 %) coincide con más carga del equipo en la segunda sesión (CPU ocupada 48 % y 66 % al empezar: había otros programas del usuario trabajando). `dcl` (~0,1 s) no es el contenido visible (1,5–2 s), que está dominado por la primera petición del dashboard.
+
+## T013 — Reproducción documentada (2026-12-10)
+
+`quickstart.md` con los comandos comprobados. La segunda sesión se lanzó con el mismo comando documentado y `medidas.comparar` la da por comparable en los dos escenarios.

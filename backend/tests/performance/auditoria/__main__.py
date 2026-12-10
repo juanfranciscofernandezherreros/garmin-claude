@@ -57,6 +57,8 @@ def modulo(capa):
 
 
 def main(argumentos=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # la consola de Windows no es UTF-8
     o = analizar(argumentos)
     if o.perfil == "smoke":
         try:
@@ -85,7 +87,7 @@ def main(argumentos=None):
             ejecucion.guardar(salida / nombre)
             malos = sum(m.get("errores") is not None and bool(m["errores"])
                         for esc in ejecucion.datos["escenarios"] for m in esc["metricas"].values() if isinstance(m, dict))
-            print(f"{capa}: {len(ejecucion.datos['escenarios'])} escenarios, {malos} métricas con fallos → {nombre}")
+            print(f"{capa}: {len(ejecucion.datos['escenarios'])} escenarios, {malos} métricas con fallos: {nombre}")
             fallos += bool(malos)
     if not o.salida:
         print("Sin --salida: los resultados quedan en una carpeta temporal.")

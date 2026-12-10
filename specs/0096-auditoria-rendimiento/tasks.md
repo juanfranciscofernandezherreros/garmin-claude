@@ -110,21 +110,21 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
 
 ## Fase 3: Historia 1 — Línea base reproducible (P1)
 
-- [ ] T011 [US1] Instrumentar externamente arranque del lanzador real o sus fases verificables en backend/tests/performance/auditoria/arranque.py; abortar si 5180/5182 ocupados, separar montaje, servicios, HTTP válido y primer contenido visible. (FR-003)
+- [X] T011 [US1] Instrumentar externamente arranque del lanzador real o sus fases verificables en backend/tests/performance/auditoria/arranque.py; abortar si 5180/5182 ocupados, separar montaje, servicios, HTTP válido y primer contenido visible. (FR-003)
 
   - **Dependencias:** T010.
   - **Acciones:** Medir desde supervisor externo fases del lanzador: montaje/compilación si aplica, inicio de web/API, readiness con respuesta válida, primer dashboard y primer contenido visible. Usar procesos propios; para flujo de puertos fijos verificar ambos libres y aislar entorno antes de arrancar. No lanzar un dashboard abierto.
   - **Entregable:** arranque.py y marcadores de tiempos/condiciones de fin; variante de reapertura identificada.
   - **Verificación y cierre:** Probar con puertos libres y ocupados mediante dobles; solo mide procesos propios, timeouts acotados, sin reutilizar aplicación del usuario. Si no puede garantizarse aislamiento, abortar el escenario y elevar bloqueo.
 
-- [ ] T012 [US1] Medir ejecución en frío y reapertura caliente con datos sintéticos, sin modificar caché del SO; repetir selección equivalente; guardar evidencias/arranque.json. (FR-001, FR-003, FR-009; SC-001)
+- [X] T012 [US1] Medir ejecución en frío y reapertura caliente con datos sintéticos, sin modificar caché del SO; repetir selección equivalente; guardar evidencias/arranque.json. (FR-001, FR-003, FR-009; SC-001)
 
   - **Dependencias:** T011.
   - **Acciones:** Ejecutar arranque frío de procesos y reapertura caliente con fixture estable de 500 actividades; registrar 5–10 repeticiones por escenario y segunda sesión comparable. Separar instalación, montaje, disponibilidad API y contenido, sin borrar caché del SO.
   - **Entregable:** evidencias/arranque.json, entorno y comparación de sesiones.
   - **Verificación y cierre:** Validar JSON, duración por fase no negativa, readiness semántica y n; explicar diferencias entre repeticiones, no presentar DCL como contenido visible ni percentiles altos con muestra insuficiente.
 
-- [ ] T013 [US1] Documentar comandos, versiones y reproducción en quickstart.md y evidencias/metodologia.md, incluyendo exclusiones. (FR-001, FR-009; SC-001)
+- [X] T013 [US1] Documentar comandos, versiones y reproducción en quickstart.md y evidencias/metodologia.md, incluyendo exclusiones. (FR-001, FR-009; SC-001)
 
   - **Dependencias:** T012.
   - **Acciones:** Sustituir ejemplos de quickstart por comandos comprobados cuando existan; documentar prerrequisitos, ejecución desde raíz, puertos, perfil, escenario, repetición y salida. Incluir qué está todavía pendiente.

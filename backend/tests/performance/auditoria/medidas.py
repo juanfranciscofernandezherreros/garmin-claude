@@ -121,6 +121,23 @@ def memoria_libre():
     return {"total": estado.total, "libre": estado.libre}
 
 
+def cpu_ocupada(segundos=1.0):
+    """Porcentaje de CPU del equipo en uso durante un momento: dice si hay otros programas trabajando."""
+    if os.name != "nt":
+        return None
+
+    def tiempos():
+        libre, nucleo, usuario = (ctypes.c_ulonglong() for _ in range(3))
+        ctypes.WinDLL("kernel32").GetSystemTimes(ctypes.byref(libre), ctypes.byref(nucleo), ctypes.byref(usuario))
+        return libre.value, nucleo.value + usuario.value  # el tiempo de núcleo ya incluye el libre
+
+    a = tiempos()
+    time.sleep(segundos)
+    b = tiempos()
+    total = b[1] - a[1]
+    return round(100 * (1 - (b[0] - a[0]) / total), 1) if total else None
+
+
 def _git(*args):
     r = subprocess.run(["git", *args], cwd=RAIZ, capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else None
@@ -131,7 +148,8 @@ def entorno():
     m = memoria_libre()
     return {"sistema": f"{platform.system()} {platform.version()}", "procesador": platform.processor(),
             "logicos": os.cpu_count(), "python": platform.python_version(),
-            "ram_total_bytes": m and m["total"], "ram_libre_bytes": m and m["libre"]}
+            "ram_total_bytes": m and m["total"], "ram_libre_bytes": m and m["libre"],
+            "cpu_ocupada_pct_al_empezar": cpu_ocupada()}
 
 
 # ------------------------------------------------------------------ evidencia

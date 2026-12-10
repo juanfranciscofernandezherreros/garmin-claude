@@ -1,0 +1,348 @@
+{
+ "schema_version": 1,
+ "run_id": "8947fa99716a",
+ "capa": "arranque",
+ "fecha": "2026-12-10T22:03:44+01:00",
+ "commit": "af3e36f",
+ "producto": "3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d",
+ "entorno": {
+  "sistema": "Windows 10.0.26300",
+  "procesador": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+  "logicos": 16,
+  "python": "3.14.6",
+  "ram_total_bytes": 33598844928,
+  "ram_libre_bytes": 4218515456,
+  "cpu_ocupada_pct_al_empezar": 47.9
+ },
+ "configuracion": {
+  "tamano": 500,
+  "semilla": 96,
+  "repeticiones": 5
+ },
+ "escenarios": [
+  {
+   "scenario_id": "arranque.frio",
+   "condiciones": {
+    "actividades": 500,
+    "compila": true,
+    "navegador": "Edge sin ventana, 1440x900"
+   },
+   "metricas": {
+    "montaje": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 6887.516,
+     "p95": null,
+     "p99": null,
+     "min": 6008.977,
+     "max": 8048.463,
+     "iqr": 1212.523,
+     "muestras": [
+      6368.242,
+      8048.463,
+      6008.977,
+      7580.766,
+      6887.516
+     ]
+    },
+    "web_lista": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1006.131,
+     "p95": null,
+     "p99": null,
+     "min": 965.464,
+     "max": 1094.638,
+     "iqr": 83.516,
+     "muestras": [
+      1006.131,
+      1084.296,
+      1094.638,
+      1000.781,
+      965.464
+     ]
+    },
+    "api_lista": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1568.251,
+     "p95": null,
+     "p99": null,
+     "min": 1502.631,
+     "max": 2145.537,
+     "iqr": 92.517,
+     "muestras": [
+      1551.422,
+      1643.939,
+      2145.537,
+      1568.251,
+      1502.631
+     ]
+    },
+    "contenido_visible": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2062,
+     "p95": null,
+     "p99": null,
+     "min": 1780.6,
+     "max": 2205.2,
+     "iqr": 174.7,
+     "muestras": [
+      2205.2,
+      2074,
+      1899.3,
+      2062,
+      1780.6
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 98.1,
+     "p95": null,
+     "p99": null,
+     "min": 88.5,
+     "max": 235.1,
+     "iqr": 10.9,
+     "muestras": [
+      107.5,
+      235.1,
+      98.1,
+      88.5,
+      96.6
+     ]
+    },
+    "peticion_dashboard": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1817.4,
+     "p95": null,
+     "p99": null,
+     "min": 1263.9,
+     "max": 2025.9,
+     "iqr": 143.4,
+     "muestras": [
+      1263.9,
+      1817.4,
+      1867.1,
+      2025.9,
+      1723.7
+     ]
+    },
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 10170.748,
+     "p95": null,
+     "p99": null,
+     "min": 10053.814,
+     "max": 11766.402,
+     "iqr": 1086.152,
+     "muestras": [
+      10124.864,
+      11766.402,
+      10053.814,
+      11211.017,
+      10170.748
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "arranque.reapertura",
+   "condiciones": {
+    "actividades": 500,
+    "compila": false,
+    "navegador": "Edge sin ventana, 1440x900"
+   },
+   "metricas": {
+    "montaje": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 248.267,
+     "p95": null,
+     "p99": null,
+     "min": 231.701,
+     "max": 349.571,
+     "iqr": 53.462,
+     "muestras": [
+      349.571,
+      231.701,
+      248.267,
+      293.014,
+      239.552
+     ]
+    },
+    "web_lista": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 978.377,
+     "p95": null,
+     "p99": null,
+     "min": 973.24,
+     "max": 1046.161,
+     "iqr": 64.509,
+     "muestras": [
+      973.24,
+      977.233,
+      978.377,
+      1046.161,
+      1041.742
+     ]
+    },
+    "api_lista": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1523.116,
+     "p95": null,
+     "p99": null,
+     "min": 1518.864,
+     "max": 1585.755,
+     "iqr": 58.689,
+     "muestras": [
+      1522.591,
+      1518.864,
+      1523.116,
+      1585.755,
+      1581.279
+     ]
+    },
+    "contenido_visible": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1537.2,
+     "p95": null,
+     "p99": null,
+     "min": 1521.2,
+     "max": 2025.9,
+     "iqr": 145.4,
+     "muestras": [
+      2025.9,
+      1680.7,
+      1535.3,
+      1521.2,
+      1537.2
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 84.8,
+     "p95": null,
+     "p99": null,
+     "min": 81.4,
+     "max": 192.3,
+     "iqr": 4.9,
+     "muestras": [
+      192.3,
+      84.8,
+      86.9,
+      81.4,
+      82
+     ]
+    },
+    "peticion_dashboard": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1532.9,
+     "p95": null,
+     "p99": null,
+     "min": 1483.9,
+     "max": 1824.2,
+     "iqr": 133.4,
+     "muestras": [
+      1824.2,
+      1655.5,
+      1532.9,
+      1483.9,
+      1522.1
+     ]
+    },
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 3399.969,
+     "p95": null,
+     "p99": null,
+     "min": 3306.683,
+     "max": 3898.062,
+     "iqr": 73.235,
+     "muestras": [
+      3898.062,
+      3431.266,
+      3306.683,
+      3399.969,
+      3358.031
+     ]
+    }
+   }
+  }
+ ],
+ "datos": {
+  "actividades_n": 500,
+  "semilla": 96,
+  "fecha_referencia": "2026-12-10",
+  "hash": "e9edcb039ad3d96fc38d486d070e460cb180ca9970b9c9bf350637042829bed2",
+  "filas": {
+   "actividades": 500,
+   "diario": 3650,
+   "metricas": 4,
+   "pesos": 53,
+   "bascula": 53,
+   "plan": 81,
+   "notas": 53,
+   "comidas": 365
+  },
+  "tipos": {
+   "cycling": 75,
+   "hiking": 26,
+   "running": 267,
+   "strength_training": 78,
+   "walking": 54
+  },
+  "puntos_por_serie": 300
+ }
+}

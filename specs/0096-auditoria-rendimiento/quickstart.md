@@ -1,25 +1,40 @@
-# Guía de ejecución prevista — 0096
+# Guía de ejecución — 0096
 
-**Estado**: propuesta; los nuevos comandos no existen todavía. No ejecutar contra dashboard ni BD del usuario.
+Solo datos inventados y una base desechable. No ejecutar nada contra el dashboard ni la base del usuario: el propio harness lo impide.
 
-## Antes de implementar
+## Preparar (una vez, fuera de la medición)
 
-En copia oficial limpia: git status, git branch --show-current, git log --oneline origin/main.., git config --get core.hooksPath (debe ser .githooks), comprobar los tres hooks y aprobaciones. Si rama distinta de chore/0096-auditoria-rendimiento, detener. Revisar incorporación al flujo Spec Kit local; validar documentos con los comandos correspondientes. El plan fue aprobado el 2026-12-10; no iniciar implementación hasta superar estas comprobaciones locales (T001).
+- `.venv` del proyecto, Node 24 o posterior, binarios de PostgreSQL (`C:\PostgreSQL\19\bin`, `PG_BIN` o el `PATH`) y Edge.
+- Dependencias de la web: `npm --prefix frontend ci`.
+- Cerrar el dashboard: la medición del arranque y la web conectada usan los puertos 5180 y 5182, y si están ocupados no miden.
+- Desde la raíz del proyecto, en PowerShell:
 
-## Herramientas y verificaciones existentes
+```powershell
+$env:PYTHONPATH = "$PWD;$PWD\backend"
+```
 
-- Python .venv/Scripts/python.exe, Node 24 y binarios PostgreSQL disponibles. Instalar dependencias fijadas según README, por separado de la medición.
-- frontend/tests/performance/benchmark.cjs es el punto de partida histórico; inspeccionar configuración y asegurar aislamiento antes de ejecutar. No usar como medición conectada sin adaptar harness.
-- .venv/Scripts/python.exe comprobar.py ci; npm --prefix frontend run api:check, typecheck, lint, format:check, test, build, test:e2e. Verificar fixtures o BD efímera. No ejecutar comprobar.py plan si lee datos reales; registrar exclusión.
+## Comprobar la infraestructura
 
-## Interfaz propuesta del futuro harness
-
-Desde la raíz, tras aprobación e implementación:
+```powershell
+.\.venv\Scripts\python.exe -m unittest backend.tests.performance.auditoria.test_aislamiento backend.tests.performance.auditoria.test_fixtures backend.tests.performance.auditoria.test_medidas backend.tests.performance.auditoria.test_arranque
+```
 
 ```powershell
 .\.venv\Scripts\python.exe -m backend.tests.performance.auditoria --perfil smoke
-.\.venv\Scripts\python.exe -m backend.tests.performance.auditoria --perfil base --semilla 96 --salida <ruta-temporal>
-.\.venv\Scripts\python.exe -m backend.tests.performance.auditoria --perfil completo --semilla 96 --salida <ruta-temporal>
 ```
 
-El diseño definitivo documentará opciones, tiempo por bloque medido, guardas, comandos, evidencias y códigos de salida. Perfiles base/completo seleccionables por capa y tamaño; la línea base incluye la matriz completa. Smoke no certifica rendimiento. Antes de publicar evidencias, validar esquema y privacidad; repetir selección equivalente. No publicar perfiles crudos, logs privados ni resultados reales.
+`smoke` no mide rendimiento.
+
+## Medir
+
+Cada capa escribe un JSON en la carpeta de `--salida`. Opciones: `--capa` (se puede repetir), `--tamano`, `--semilla`, `--repeticiones`. Salida 0 bien, 1 alguna medición con fallos, 2 argumentos no válidos.
+
+| Escenario | Orden (tras `.\.venv\Scripts\python.exe -m backend.tests.performance.auditoria`) | Duración aproximada | Fichero |
+|---|---|---|---|
+| Arranque en frío y reapertura (500 actividades, n=5) | `--perfil base --capa arranque --salida <carpeta>` | 1–2 min | `arranque.json` |
+
+Antes de comparar dos ejecuciones, mirar `entorno.ram_libre_bytes` y `entorno.cpu_ocupada_pct_al_empezar`: con otros programas trabajando, las diferencias pequeñas no significan nada.
+
+## Pendiente de documentar
+
+API, SQL, perfiles, web, escala y sincronización: se añaden aquí al implementar cada capa.

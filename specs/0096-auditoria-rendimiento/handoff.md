@@ -8,7 +8,7 @@
 - **Estado**: verificación
 - **Fase completada**: implementación y verificación (T001–T039). Informe en `informe-final.md`.
 - **Siguiente tarea autorizada**: T040, solo la auditoría independiente en solo lectura; Codex escribe `audit.md`.
-- **Commit base**: 5b5cbbf
+- **Commit base**: ba91b9d
 - **Aprobaciones**: spec y plan aprobados por el propietario (registro de `spec.md`); implementación encargada a Claude Code y corrección de `core.hooksPath` autorizada. Sin push, PR, merge ni etiquetas sin permiso.
 - **Comprobaciones**: `comprobar.py ci` 18/19 obligatorias en OK antes de regenerar la documentación (backend, 276 pruebas); después `specs`, `docs` y `git` en OK. Frontend: `typecheck`, `lint`, Vitest 91 y `build` en OK; `api:check` y `format:check` fallan solo por CRLF en esta copia; Playwright y axe 43/43 en el puerto 5390 (5290 ocupado por otro programa). Detalle en `evidencias/verificacion.md`.
 - **Bloqueos**: ninguno. Límite declarado: 20000 actividades sin medir por memoria.
@@ -24,3 +24,14 @@ La lista M4 de `tasks.md`. En particular:
 - El «commit anotado» en las evidencias es anterior al commit que incluyó el código de cada medición.
 
 Sin leer `.env`, `.garmin_tokens`, `data/` ni servicios reales. No corregir: solo informar.
+
+## Instrucciones para Codex
+
+1. Trabaja en la carpeta de «Copia oficial», en esta rama. La carpeta principal está en `main` y no tiene la spec.
+2. El Python es `C:\Develop\garmin-claude\.venv\Scripts\python.exe` (esta copia no tiene `.venv`).
+3. Valida este traspaso: `comprobar.py transferencia specs/0096-auditoria-rendimiento/handoff.md`.
+4. Audita en solo lectura (lista M4 de `tasks.md` y el apartado anterior).
+5. Escribe **solo** `specs/0096-auditoria-rendimiento/audit.md`, con la plantilla de `specs/0086-auditoria-independiente/audit.md`, y guárdalo en disco: no basta con contestar en el chat.
+6. Valídalo: `comprobar.py auditoria specs/0096-auditoria-rendimiento/audit.md`.
+
+Las pruebas ya están ejecutadas y registradas en `evidencias/verificacion.md`; las que quieras repetir, en esta copia y sin la base real.

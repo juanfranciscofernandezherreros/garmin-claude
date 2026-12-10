@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-10 — Auditoría de rendimiento (spec 0096)
+- **Qué:** herramienta para medir arranque, API, SQL, las diez pestañas, el crecimiento con el historial y la sincronización, con datos inventados, y un informe con presupuestos y prioridades. No cambia el producto.
+- **Por qué:** saber qué va lento y por qué antes de optimizar nada.
+- **Ficheros:** `backend/tests/performance/auditoria/`, `frontend/tests/performance/{auditoria,comun,visible}.cjs`, `specs/0096-auditoria-rendimiento/` y documentación. Sin cambios en `backend/app`, `frontend/src` ni el contrato de la API.
+- **Verificación:** `comprobar.py ci` (backend, 276 pruebas), Vitest 91, Playwright 43, tipos, lint y build; detalle en `specs/0096-auditoria-rendimiento/evidencias/verificacion.md`. Sin medir: 20000 actividades. Pendiente de la auditoría independiente.
+- **Commit:** rama `chore/0096-auditoria-rendimiento`, sin publicar.
+
 ## 2026-12-09 — Retirada de las aplicaciones antiguas y de la distribución sin conexión (spec 0095)
 - **Qué:** se retiran las apps del móvil (web empaquetada y nativa), la app del reloj, el HTML autocontenido, los snapshots y el modo sin conexión de React. La web de React conectada a la API local es la única interfaz. La sincronización solo ejecuta `garmin_sync.py` y `garmin_details.py`. Constitución 5.0.0. Nueva guarda `comprobar.py retirado`. Swagger UI pasa a `backend/app/api/vendor/swagger-ui/`.
 - **Por qué:** una sola interfaz mantenida; las apps no se actualizaban solas y duplicaban la lógica.

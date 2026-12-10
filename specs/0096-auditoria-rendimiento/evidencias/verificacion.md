@@ -164,3 +164,7 @@ Revisión **automatizada**, no manual. Pruebas e2e: diez pestañas a 320, 375, 7
 
 `git diff --name-status origin/main...`: solo ficheros nuevos en `backend/tests/performance/auditoria/`, `frontend/tests/performance/` y `specs/0096-auditoria-rendimiento/`. Sin cambios en `backend/app`, `backend/db`, `frontend/src`, OpenAPI, dependencias ni `.env.example`. Búsqueda en evidencias e informe de rutas personales, correos, cadenas de conexión, tokens y contraseñas: ninguna. Sin procesos propios vivos, puertos 5180 y 5182 libres y sin carpetas temporales. Las guardas pasan dentro de las 276 pruebas.
 
+
+## T038 — Documentación (2026-12-10)
+
+Actualizados `ARQUITECTURA.md`, `CHANGELOG.md`, `docs/criterios.md` (SC-001 a SC-007; SC-008 depende de la auditoría y la aprobación), `docs/fuente/historial.json` y `docs/fuente/ficheros.json`. `python docs/generar.py` y `comprobar.py docs`: OK. El README no cambia: no cambia el uso del producto.

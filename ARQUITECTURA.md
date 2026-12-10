@@ -72,6 +72,8 @@ React 19, TypeScript estricto, Vite, Tailwind, TanStack Query, React Router con 
 
 **Pruebas:** `backend/tests/` (`python -m unittest discover -s tests -t .` desde `backend/`, con la raíz y `backend/` en `PYTHONPATH`) y `frontend/tests/`, todas con datos inventados.
 
+**Auditoría de rendimiento (spec 0096):** `backend/tests/performance/auditoria/` mide con datos inventados y una base PostgreSQL desechable, sin `.env`, sin Garmin y sin tocar producción: `python -m backend.tests.performance.auditoria --perfil base --salida CARPETA [--capa arranque|api|sql|perfiles|web|escala|sync]`. La web se mide con `frontend/tests/performance/auditoria.cjs`; las capas `arranque`, `web` y `escala` usan los puertos 5180 y 5182 y no miden si están ocupados. Órdenes y duraciones en `specs/0096-auditoria-rendimiento/quickstart.md`; resultados y prioridades, en su `informe-final.md`. Sus pruebas entran en `comprobar.py ci`.
+
 **Fixtures del frontend React (spec 0093, en curso):** `frontend/tests/fixtures/generar.py` guarda en `completo/`, `minimo/` y `errores.json` las respuestas de la API v1 con repositorios en memoria y fecha fija; `test_fixtures.py` comprueba que son las del generador y que no llevan nada sensible. Con ellos, `frontend/tests/lib/` (servidor y navegador por CDP, sin dependencias) mueve `visual/capturar.cjs` (referencia visual de la web anterior en `visual/referencias/`) y `performance/benchmark.cjs` (cinco ejecuciones por flujo; referencia en `performance/referencia.json`).
 
 ---

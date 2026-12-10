@@ -2208,5 +2208,135 @@
   "grupo": "Pruebas",
   "que": "Comprueba que `comprobar.py coherencia` usa el dominio Python con el plan ficticio, detecta una fase sin color y no usa Node ni `ui/*.js` (spec 0095, A-03).",
   "cuando": "Al probar"
+ },
+ "backend/tests/performance/auditoria/__init__.py": {
+  "grupo": "Pruebas",
+  "que": "Paquete de la auditoría de rendimiento (spec 0096): deja la raíz y `backend/` en la ruta.",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/__main__.py": {
+  "grupo": "Pruebas",
+  "que": "La orden de la auditoría de rendimiento: perfiles, capas y salida de evidencias (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/aislamiento.py": {
+  "grupo": "Pruebas",
+  "que": "PostgreSQL desechable con marca propia y vigilante que bloquea `.env`, tokens, `data/`, la red externa y la base real (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/api.py": {
+  "grupo": "Pruebas",
+  "que": "Mide latencia, tamaño, CPU y memoria de la API, dentro del proceso y por HTTP (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/arranque.py": {
+  "grupo": "Pruebas",
+  "que": "Mide el arranque del dashboard en frío y al reabrirlo, con procesos propios (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/escala.py": {
+  "grupo": "Pruebas",
+  "que": "Repite las mediciones de API, SQL y web con 100 a 20000 actividades inventadas (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/fixtures.py": {
+  "grupo": "Pruebas",
+  "que": "Genera y carga datos inventados deterministas en cinco tamaños (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/fixtures_web.py": {
+  "grupo": "Pruebas",
+  "que": "Sirve la web con las respuestas guardadas, incluidos los casos sin base, sin datos y sin API (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/hijo.py": {
+  "grupo": "Pruebas",
+  "que": "Proceso vigilado de la API o del servidor de la web que lanza la auditoría (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/medidas.py": {
+  "grupo": "Pruebas",
+  "que": "Percentiles, resumen de muestras, datos del equipo, comparación y formato de las evidencias (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/perfiles.py": {
+  "grupo": "Pruebas",
+  "que": "Reparte el tiempo por fases internas, aísla el coste de conectar y pasa cProfile (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/servicios.py": {
+  "grupo": "Pruebas",
+  "que": "Arranca y cierra los procesos propios de una medición; si un puerto está ocupado, no empieza (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/sql.py": {
+  "grupo": "Pruebas",
+  "que": "Cuenta conexiones, consultas y filas por operación y saca el plan de las lecturas (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/sync.py": {
+  "grupo": "Pruebas",
+  "que": "Mide la sincronización con un Garmin falso, con y sin las pausas del producto (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_aislamiento.py": {
+  "grupo": "Pruebas",
+  "que": "Las guardas rechazan cualquier base o servicio real (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_arranque.py": {
+  "grupo": "Pruebas",
+  "que": "La medición del arranque no usa puertos ocupados y limpia sus procesos (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_cache.py": {
+  "grupo": "Pruebas",
+  "que": "La caché del dashboard acierta, invalida y no entrega datos viejos (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_fixtures.py": {
+  "grupo": "Pruebas",
+  "que": "Los datos inventados son deterministas y se cargan (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_medidas.py": {
+  "grupo": "Pruebas",
+  "que": "Estadística, unidades y privacidad de las evidencias (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_sincronizacion.py": {
+  "grupo": "Pruebas",
+  "que": "Cómo se comporta la sincronización ante repeticiones, fallos, tiempos agotados y concurrencia (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_sql.py": {
+  "grupo": "Pruebas",
+  "que": "El instrumento de SQL cuenta bien y nunca explica una escritura (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_web.py": {
+  "grupo": "Pruebas",
+  "que": "La medición web trata los errores como fallos, no mide servidores ajenos y no sale a la red (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/web.py": {
+  "grupo": "Pruebas",
+  "que": "Lanza la medición web con fixtures y conectada y resume las muestras (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "frontend/tests/performance/auditoria.cjs": {
+  "grupo": "Pruebas",
+  "que": "Mide en el navegador las diez pestañas en tres tamaños y dos temas (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "frontend/tests/performance/comun.cjs": {
+  "grupo": "Pruebas",
+  "que": "Navegador sin red externa y condiciones de «ya está pintado» de la auditoría (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "frontend/tests/performance/visible.cjs": {
+  "grupo": "Pruebas",
+  "que": "Una carga en frío de la web: cuánto tarda en verse el contenido (spec 0096).",
+  "cuando": "Al medir el rendimiento"
  }
 }

@@ -648,6 +648,13 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0095 | SC-006 | Cada archivo de `ui/` consta en la matriz con su disposición final y permanecen Swagger y los recursos con consumidores vigentes. | Cumple | `matriz-trazabilidad.md` (revisión final); Swagger en `backend/app/api/vendor/swagger-ui/` |
 | 0095 | SC-007 | Las verificaciones de arquitectura y CI pasan y previenen la reintroducción de lo retirado sin prohibir herramientas Android futuras. | Cumple | `comprobar.py ci` 19/19; `test_retirado.py` (app Kotlin bloqueada, Android futuro permitido) |
 | 0095 | SC-008 | Constitución, documentación y specs históricas coherentes y trazables; no se modifica la historia de Git. | Cumple | Constitución 5.0.0; specs 0032–0035 y 0059 marcadas, 0089 y 0093 con la sustitución parcial; `comprobar.py docs` y `specs` en OK |
+| 0096 | SC-001 | Existe una línea base versionada y reproducible y se repite una selección explicando su variabilidad. | Cumple | `evidencias/indice.md` y `quickstart.md` |
+| 0096 | SC-002 | Mediciones por fase y endpoint de backend y SQL, con caché fría, caliente e invalidación. | Cumple | `backend.json`, `sql.json`, `perfiles.json`, `test_cache.py` |
+| 0096 | SC-003 | Las diez pestañas medidas en los perfiles de pantalla y ambos temas, o con motivo de no aplicabilidad. | Cumple | `frontend-fixtures.json` y `frontend-conectado.json`; las interacciones sin medir constan en `evidencias/indice.md` |
+| 0096 | SC-004 | Los cinco tamaños tienen resultados comparables o límites reproducibles documentados. | Cumple | `escala.json`; 20000 sin ejecutar por memoria, anotado con su motivo |
+| 0096 | SC-005 | Sincronización simulada medida en éxito y fallo, sin llamadas a Garmin real. | Cumple | `sync.json` y `test_sincronizacion.py` |
+| 0096 | SC-006 | Lista priorizada de cuellos de botella con evidencias y presupuestos; ninguna mejora presentada como hecha. | Cumple | `informe-final.md` |
+| 0096 | SC-007 | Pruebas existentes registradas con resultados y exclusiones; sin cambios de contratos ni funcionalidad. | Cumple | `evidencias/verificacion.md` T034–T037 |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

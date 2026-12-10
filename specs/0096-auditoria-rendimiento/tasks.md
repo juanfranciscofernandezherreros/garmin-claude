@@ -324,7 +324,7 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
   - **Entregable:** evidencias/verificacion.md con lista de paths, verificación de privacidad, contrato y limpieza.
   - **Verificación y cierre:** git diff --name-status origin/main...; git diff --check; revisar solo archivos del cambio y ejecutar guardas. Si detecta secreto o cambio productivo, parar publicación y resolver conforme a reglas sin comandos destructivos.
 
-- [ ] T038 Actualizar ARQUITECTURA.md y README si cambia uso de pruebas; CHANGELOG.md con spec, ficheros y resultados; actualizar docs/criterios.md (FR y SC con evidencias), docs/fuente/historial.json y regenerar docs/ingenieria-inversa.html con docs/generar.py. (FR-014)
+- [X] T038 Actualizar ARQUITECTURA.md y README si cambia uso de pruebas; CHANGELOG.md con spec, ficheros y resultados; actualizar docs/criterios.md (FR y SC con evidencias), docs/fuente/historial.json y regenerar docs/ingenieria-inversa.html con docs/generar.py. (FR-014)
 
   - **Dependencias:** T037.
   - **Acciones:** Registrar cambios reales en ARQUITECTURA.md, README si cambia uso, CHANGELOG.md, docs/fuente/historial.json y criterios según regla. Generar documentación por mecanismo oficial, no editar a mano HTML generado. Mantener evidencia de FR/SC sin declarar hechos pendientes.

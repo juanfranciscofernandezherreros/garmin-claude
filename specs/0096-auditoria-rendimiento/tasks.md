@@ -6,7 +6,7 @@ description: "Tareas propuestas — auditoría integral de rendimiento 0096"
 
 **Entrada**: spec.md, plan.md, research.md, data-model.md y quickstart.md de esta carpeta.
 
-**Estado**: borrador; no autorizado implementar. Ninguna tarea ejecutada. [X] solo tras verificación. No cambiar producción, datos reales, contratos ni optimizar.
+**Estado**: plan aprobado por el propietario el 2026-12-10; pendiente iniciar implementación tras las comprobaciones locales de T001. Ninguna tarea ejecutada. [X] solo tras verificación. No cambiar producción, datos reales, contratos ni optimizar.
 
 ## Fase 1: Preparación
 

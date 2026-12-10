@@ -4,7 +4,7 @@
 
 ## Antes de implementar
 
-En copia oficial limpia: git status, git branch --show-current, git log --oneline origin/main.., git config --get core.hooksPath (debe ser .githooks), comprobar los tres hooks y aprobaciones. Si rama distinta de chore/0096-auditoria-rendimiento, detener. Revisar incorporación al flujo Spec Kit local; validar documentos con los comandos correspondientes. No implementar hasta aprobación del plan.
+En copia oficial limpia: git status, git branch --show-current, git log --oneline origin/main.., git config --get core.hooksPath (debe ser .githooks), comprobar los tres hooks y aprobaciones. Si rama distinta de chore/0096-auditoria-rendimiento, detener. Revisar incorporación al flujo Spec Kit local; validar documentos con los comandos correspondientes. El plan fue aprobado el 2026-12-10; no iniciar implementación hasta superar estas comprobaciones locales (T001).
 
 ## Herramientas y verificaciones existentes
 

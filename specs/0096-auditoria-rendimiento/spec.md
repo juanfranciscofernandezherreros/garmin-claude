@@ -159,3 +159,5 @@ Cada spec posterior que resuelva un pendiente deberá citar su referencia de ori
 - 2026-12-10 — El propietario autoriza expresamente, para este documento, el commit y la subida a la rama del cambio mediante la API de GitHub sin ejecutar los hooks locales. Excepción limitada a esta publicación de la spec aprobada; no autoriza el plan, la implementación, la PR ni el merge. La comprobación de hooks y el flujo local de Spec Kit quedan pendientes antes de continuar.
 
 - 2026-12-10 — A petición del propietario se explicita el seguimiento de la hoja de ruta en esta tabla y de la ejecución en tasks.md, sin duplicar backlog ni modificar requisitos o criterios aprobados. Plan pendiente de aprobación; ninguna tarea ejecutada.
+
+- 2026-12-10 — El propietario aprueba expresamente el plan de implementación de la spec 0096, junto con su planificación publicada. Se registra la aprobación en plan.md. La spec sigue aprobada, no en curso: quedan por verificar localmente los hooks, el flujo de Spec Kit y la recepción antes de comenzar la implementación por Claude Code. Ninguna tarea se da por ejecutada; no se autoriza integración en main.

@@ -1,6 +1,6 @@
 # Análisis de coherencia SDD — 0096
 
-Fecha: 2026-12-10. Spec aprobada; plan y tareas pendientes de aprobación. Revisión documental estática equivalente a la fase de análisis, no ejecución del comando local $speckit-analyze, ni auditoría de implementación.
+Fecha: 2026-12-10. Spec y plan aprobados por el propietario el 2026-12-10; tareas pendientes de ejecución. Revisión documental estática equivalente a la fase de análisis, no ejecución del comando local $speckit-analyze, ni auditoría de implementación.
 
 ## Trazabilidad
 
@@ -25,7 +25,7 @@ Fecha: 2026-12-10. Spec aprobada; plan y tareas pendientes de aprobación. Revis
 
 | ID | Severidad | Hallazgo | Resolución |
 |---|---|---|---|
-| A01 | Bloqueante de proceso | Hooks y comandos locales de Spec Kit no ejecutados; el usuario solicitó continuar todas las fases y publicar después de conocer la limitación. | T001: verificar hooks y flujo local. No implementar ni aprobar el plan por cuenta propia. |
+| A01 | Bloqueante de proceso | Hooks y comandos locales de Spec Kit no ejecutados; el usuario solicitó continuar todas las fases y publicar después de conocer la limitación. | T001: verificar hooks y flujo local. Aprobación del propietario registrada; no implementar hasta superar la comprobación local. |
 | A02 | Alta | BaseEfimera configura entorno, pero fallo de aislamiento podría activar fallback a .env; lanzador puede abrir instancia existente. | T004–T005 y T011: identidad, entorno explícito, puertos libres y abortar antes de acceder a datos. |
 | A03 | Alta | Benchmark histórico fixture/CPU×4; sync de pruebas elimina sleep. | T019–T024, T027–T029: perfiles separados, pausas representativas y no confundir simulación con tiempo real. |
 | A04 | Media | Percentiles altos con cinco o siete muestras no representan colas de latencia. | T003, T008–T009: declarar n, método, suficiencia e incertidumbre. |
@@ -39,4 +39,4 @@ Fecha: 2026-12-10. Spec aprobada; plan y tareas pendientes de aprobación. Revis
 
 ## Continuación
 
-Propietario revisa y aprueba expresamente plan.md. Registrar dicha aprobación en spec.md y plan.md; ejecutar las comprobaciones locales de Git y Spec Kit y revalidar el análisis antes de iniciar T001. Según AGENTS.md, Claude Code implementa y verifica; Codex audita posteriormente en sesión independiente. No se autoriza PR ni merge.
+Aprobación expresa del propietario registrada en spec.md y plan.md el 2026-12-10. Ejecutar las comprobaciones locales de Git y Spec Kit y revalidar el análisis como parte de T001 antes de implementar. Según AGENTS.md, Claude Code implementa y verifica; Codex audita posteriormente en sesión independiente. No se autoriza PR ni merge.

@@ -2,7 +2,7 @@
 
 **Carpeta**: `specs/0096-auditoria-rendimiento/` | **Fecha**: 2026-12-10 | **Spec**: [spec.md](spec.md)
 
-**Estado**: borrador — pendiente de aprobación expresa del propietario.
+**Estado**: aprobado — por el propietario el 2026-12-10.
 
 **Entrada**: spec aprobada, commit ac170db6bf8438bdb0a42406a2fbdf1795965913; producto de referencia 3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d.
 
@@ -25,13 +25,13 @@ Medir antes de optimizar. Crear una batería reproducible de mediciones aisladas
 |---|---|
 | I. La media maratón manda | Cumple: fluidez del uso diario sin modificar el plan ni sus recomendaciones. |
 | II. Privacidad de los datos de salud | Cumple en diseño: generación sintética, aislamiento fail-closed, sin Garmin real ni datos privados en evidencias. |
-| III. Decide el usuario | Spec aprobada; este plan pendiente; presupuestos futuros sujetos a aceptación. |
+| III. Decide el usuario | Spec y plan aprobados por el propietario; presupuestos futuros sujetos a aceptación. |
 | IV. En español | Cumple. |
 | V. Un solo sitio para cada dato | Base efímera exclusiva de pruebas, no almacenamiento alternativo de producto. |
 | VI. Una interfaz conectada | Frontend existente conectado a API de prueba, sin interfaz nueva. |
 | VII. Verificado y documentado | Diseño de regresión, evidencias, auditoría y cierre; ejecución pendiente. |
 | VIII. Git | Rama remota verificada; publicación documental solicitada por propietario tras explicitar la limitación de hooks. Hooks locales y flujo efectivo de Spec Kit pendientes antes de implementar. |
-| IX. Colaboración | Planificación pendiente de aprobación; implementación por Claude Code según AGENTS.md; auditoría independiente por Codex en sesión nueva. |
+| IX. Colaboración | Planificación aprobada; implementación por Claude Code según AGENTS.md tras las comprobaciones locales pendientes; auditoría independiente por Codex en sesión nueva. |
 
 ## Fase 0 — investigación y decisiones
 
@@ -86,4 +86,4 @@ No se justifican nuevas infraestructuras ni cambios productivos. La matriz exten
 
 ## Aprobación
 
-Pendiente del propietario. Plan redactado y revisado estáticamente desde la conexión remota a petición del usuario, no resultado de ejecución local de $speckit-plan. No autoriza implementación.
+2026-12-10 — Aprobado expresamente por el propietario (ver registro de spec.md). Plan redactado y revisado estáticamente desde la conexión remota a petición del usuario, no resultado de ejecución local de $speckit-plan. La siguiente fase es implementación por Claude Code tras comprobar localmente los hooks, el flujo de Spec Kit y los requisitos de recepción (T001). No se han ejecutado tareas ni se autoriza PR o merge.

@@ -18,7 +18,7 @@ from . import aislamiento, fixtures, medidas
 
 # Cada capa es un módulo con ejecutar(opciones) -> {nombre_de_fichero: Ejecucion}
 CAPAS = ("arranque", "api", "sql", "perfiles", "web", "escala", "sync")
-PERFILES = {"base": ("arranque", "api", "sql", "perfiles", "sync"), "completo": CAPAS}
+PERFILES = {"base": ("arranque", "api", "sql", "perfiles", "web", "sync"), "completo": CAPAS}
 
 
 def analizar(argumentos):

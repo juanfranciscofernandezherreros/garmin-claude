@@ -107,3 +107,15 @@ Bytes y peticiones (CDP Network, sin contar OPTIONS), LCP y CLS (PerformanceObse
 ## T024 — Matriz web (2026-12-10)
 
 `--perfil base --capa web`: 60 combinaciones por modo con CPU ×1 y 10 con CPU ×4 (móvil claro), n=10, 0 fallos y sin desbordamiento horizontal en ninguna. `frontend-fixtures.json` y `frontend-conectado.json`. Repetición de Hoy, Forma y Actividad en escritorio con fixtures (`frontend-repeticion.json`): la carga difiere menos del 6 % en p50; las latencias de pocas decenas de ms, hasta un 20 %. La web conectada se mide con la caché de la API ya caliente: la primera carga tras arrancar está en `arranque.json`. No comparable con `referencia.json` (0093): su benchmark no arranca (0096/P10) y el método es distinto.
+
+## T027 — Garmin falso (2026-12-10)
+
+`sync.py`: sustituye el módulo `garminconnect` antes de importar los programas, tokens inventados en la instancia temporal, red externa bloqueada y `sync.log` sin tocar. Latencia simulada de 0,15 s por llamada (supuesto, no medida de Garmin); perfil representativo con las pausas del producto y acelerado sin ellas.
+
+## T028 — Casos de sincronización (2026-12-10)
+
+`unittest …test_sincronizacion`: 8 pruebas, OK: sin red ni Garmin real; solo lecturas; primera, repetir sin duplicar e incremental; las pausas se contabilizan; un fallo suelto deja un hueco que rellena la siguiente; un tiempo agotado en la lista de actividades se anota, no toca actividades y no se reintenta en la misma pasada (el programa termina como correcto); la API rechaza una segunda a la vez y corta con un mensaje fijo al pasar el límite.
+
+## T029 — Medición de la sincronización (2026-12-10)
+
+`--capa sync` → `sync.json`, 6 escenarios sin fallos. Representativo (30 actividades inventadas): primera 230 s (n=1), incremental 26 s y repetición 22 s (p50, n=3); latencia simulada y pausas suman más del 98 %. Trabajo propio: 0,2–1,7 s. No representa tiempos reales de Garmin.

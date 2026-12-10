@@ -237,21 +237,21 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
   - **Entregable:** evidencias/escala.json y curva/tablas de crecimiento en informe.
   - **Verificación y cierre:** Verificar cinco tamaños y métricas por operación; errores/timeouts con volumen y reproducción. No ocultar extremo ni declarar crecimiento lineal sin evidencia. SC-004 trazable.
 
-- [ ] T027 [US4] Reutilizar Garmin falso de backend/tests/integration/test_sync.py en backend/tests/performance/auditoria/sync.py; bloquear red y módulos reales antes de importación; modelar latencias/fallos, conservar pausas para perfil representativo. (FR-008, FR-013)
+- [X] T027 [US4] Reutilizar Garmin falso de backend/tests/integration/test_sync.py en backend/tests/performance/auditoria/sync.py; bloquear red y módulos reales antes de importación; modelar latencias/fallos, conservar pausas para perfil representativo. (FR-008, FR-013)
 
   - **Dependencias:** T005,T010.
   - **Acciones:** Extender GarminFalso de test_sync.py en entorno aislado con respuestas deterministas, latencia programada, fallo y timeout; sustituir módulo antes de importación de CLI, usar tokens ficticios temporales, bloquear red. Distinguir perfil funcional acelerado (sleep parcheado) de representativo con pausas vigentes.
   - **Entregable:** sync.py y doble de prueba con contadores, latencias, fases, escrituras y modo.
   - **Verificación y cierre:** Probar llamadas permitidas, rechazo de cualquier red/módulo real y ausencia de escrituras en Garmin; medir pausas por separado. No tocar política de sync ni reintentos productivos.
 
-- [ ] T028 [US4] Verificar primera carga, incremental, repetición, fallo transitorio, timeout y concurrencia; separar perfil acelerado; comprobar conteos y estado sin tocar política sync. (FR-008, FR-013)
+- [X] T028 [US4] Verificar primera carga, incremental, repetición, fallo transitorio, timeout y concurrencia; separar perfil acelerado; comprobar conteos y estado sin tocar política sync. (FR-008, FR-013)
 
   - **Dependencias:** T027.
   - **Acciones:** Probar primera descarga, incremental, repetición sin duplicar, fallo transitorio con recuperación existente o fallo declarado, timeout y concurrencia representativa. Afirmar filas y llamadas, recuperación y serialización según comportamiento actual; no presuponer reintento automático.
   - **Entregable:** Pruebas sintéticas de sync en backend/tests/performance/auditoria/ y evidencias de estados.
   - **Verificación y cierre:** Ejecutar pruebas del harness sync; confirmar aislamiento, idempotencia observada y resultados esperados o defecto reproducible; fallo de guardas bloquea T029.
 
-- [ ] T029 [US4] Medir y publicar evidencias/sync.json, separando tiempos externos simulados y procesamiento local. (FR-008, FR-009; SC-005)
+- [X] T029 [US4] Medir y publicar evidencias/sync.json, separando tiempos externos simulados y procesamiento local. (FR-008, FR-009; SC-005)
 
   - **Dependencias:** T028.
   - **Acciones:** Medir fases de sync y detalles, llamadas, escrituras y demoras; ejecutar perfil representativo conservando pausas, 5–10 repeticiones si viable según plan y perfil acelerado separado. Registrar fallos y timeouts.

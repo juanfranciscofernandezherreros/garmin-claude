@@ -108,6 +108,21 @@ def memoria(pid=None):
     return {"rss": datos.WorkingSetSize, "pico": datos.PeakWorkingSetSize} if bien else None
 
 
+def cpu_de(pid):
+    """Milisegundos de CPU que lleva gastados un proceso, o None."""
+    if os.name != "nt" or not pid:
+        return None
+    nucleo = ctypes.WinDLL("kernel32")
+    nucleo.OpenProcess.restype = ctypes.c_void_p
+    manejador = nucleo.OpenProcess(0x1000, False, pid)
+    if not manejador:
+        return None
+    t = [ctypes.c_ulonglong() for _ in range(4)]
+    bien = nucleo.GetProcessTimes(ctypes.c_void_p(manejador), *(ctypes.byref(x) for x in t))
+    nucleo.CloseHandle(ctypes.c_void_p(manejador))
+    return (t[2].value + t[3].value) / 10000 if bien else None
+
+
 def memoria_libre():
     if os.name != "nt":
         return None

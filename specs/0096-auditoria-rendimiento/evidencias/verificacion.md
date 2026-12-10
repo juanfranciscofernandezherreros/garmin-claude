@@ -63,3 +63,23 @@ Dos fallos del harness corregidos antes de medir: el servidor web hijo no arranc
 ## T013 — Reproducción documentada (2026-12-10)
 
 `quickstart.md` con los comandos comprobados. La segunda sesión se lanzó con el mismo comando documentado y `medidas.comparar` la da por comparable en los dos escenarios.
+
+## T014 — API por dentro y por HTTP (2026-12-10)
+
+`--perfil base --capa api` (500 actividades): todas las lecturas de M1 en ASGI y HTTP, escrituras representativas en la base desechable, 409 por versión obsoleta, 422 y 404 de la comparación. 72 escenarios, 0 con fallos. La CPU de HTTP es la del servidor; la de ASGI, la del proceso de pruebas. `POST /sync` queda para T027–T029.
+
+## T015 — Consultas SQL (2026-12-10)
+
+`unittest …test_sql`: 3 pruebas, OK (consulta conocida contada, filas y tiempo; EXPLAIN rechaza escrituras; el instrumento se quita al salir). `--capa sql` → `sql.json`: 8 operaciones con conexiones, consultas, filas, volumen aproximado y planes de las lecturas. No se toca esquema, índices ni SQL.
+
+## T016 — Perfil por fases (2026-12-10)
+
+`--capa perfiles` → `perfiles.json`: 13 fases exclusivas con pared, CPU y pico de memoria de Python, prueba aislada del coste de conexión (con y sin TLS) y cProfile aparte (sobrecoste medido: ~24 %). La CPU de Windows va en saltos de 15,6 ms. La serialización interna de FastAPI no se aísla sin tocar producción: queda declarado.
+
+## T017 — Caché (2026-12-10)
+
+`unittest …test_cache`: 8 pruebas, OK: 200 repetido, 304, `fresco`, cambio de día, insertar/actualizar/borrar, escrituras de la API, vistas sin 304 y 6 peticiones a la vez con la misma versión. Límite observado (no es un camino de la aplicación): un UPDATE a mano que no toque `actualizado` no invalida la caché.
+
+## T018 — Matriz de backend y SQL (2026-12-10)
+
+Incluye base vacía (503 `sin_datos`, listas vacías), sin datos opcionales ni detalle, y base apagada (503 en ~2 s, sin recurrir a otra y sin cadena de conexión en la respuesta). Dos sesiones (`backend.json` y `backend-repeticion.json`): en los escenarios de n=50 la diferencia de p50 está casi siempre por debajo del 10 % (`notas`, 27 %); en los de n=5 llega al 33 %. Equipo con otra carga (CPU ~50 % ocupada).

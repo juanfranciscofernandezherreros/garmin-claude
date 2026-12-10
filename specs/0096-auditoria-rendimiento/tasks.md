@@ -136,35 +136,35 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
 
 ## Fase 4: Historia 2 — PostgreSQL y backend (P1)
 
-- [ ] T014 [US2] Medir ASGI y HTTP conectado de inventario de lecturas OpenAPI y escrituras aisladas representativas en backend/tests/performance/auditoria/api.py; estados, tamaños, tiempos y recursos. Reutilizar test_local_latency.py. (FR-005)
+- [X] T014 [US2] Medir ASGI y HTTP conectado de inventario de lecturas OpenAPI y escrituras aisladas representativas en backend/tests/performance/auditoria/api.py; estados, tamaños, tiempos y recursos. Reutilizar test_local_latency.py. (FR-005)
 
   - **Dependencias:** T010,T002.
   - **Acciones:** Implementar inventario de M1 con ASGI directo y HTTP real sobre base efímera; usar cabeceras requeridas y aserción semántica del cuerpo, no solo status. Escrituras representativas con payloads sintéticos válidos, reset controlado y aislamiento; sincronización queda en US4.
   - **Entregable:** api.py; matriz de operaciones, estado, tamaño de cuerpo, latencia, CPU/RSS cuando observable y recuento de fallos.
   - **Verificación y cierre:** Ejecutar perfil API sobre 500 actividades; cada lectura inventariada tiene resultado o no aplicabilidad justificada, no se confunden ASGI y HTTP. Probar errores previstos y confirmar mutaciones solo sintéticas.
 
-- [ ] T015 [US2] Instrumentar consultas, filas, volumen y planes SELECT EXPLAIN ANALYZE BUFFERS en backend/tests/performance/auditoria/sql.py sobre instancia sintética; no confundir tiempo de servidor con ida/vuelta. (FR-004)
+- [X] T015 [US2] Instrumentar consultas, filas, volumen y planes SELECT EXPLAIN ANALYZE BUFFERS en backend/tests/performance/auditoria/sql.py sobre instancia sintética; no confundir tiempo de servidor con ida/vuelta. (FR-004)
 
   - **Dependencias:** T014.
   - **Acciones:** Instrumentar llamadas a pg8000 y repositorios desde código de prueba: huella de consulta normalizada, cantidad, duración ida/vuelta y filas, volumen estimado con método. Obtener EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) únicamente para SELECT relevantes de la base propia, separados de línea base. No inferir necesidad de índice solo por seq scan.
   - **Entregable:** sql.py; planes sanitizados y métricas por operación/consulta; registro de cobertura del instrumento.
   - **Verificación y cierre:** Probar consulta conocida, contador, filas, tiempo y exclusión de escrituras de EXPLAIN; comprobar aislamiento antes de explicar. Plan y resultado de medición vinculados, sin tocar esquema/índices/SQL productivo.
 
-- [ ] T016 [US2] Medir leer_todo, huella SQL, escaneo de código, caché, proyección de vistas, serialización, CPU y RSS en backend/tests/performance/auditoria/perfiles.py; perfilado separado de base. (FR-005, FR-010)
+- [X] T016 [US2] Medir leer_todo, huella SQL, escaneo de código, caché, proyección de vistas, serialización, CPU y RSS en backend/tests/performance/auditoria/perfiles.py; perfilado separado de base. (FR-005, FR-010)
 
   - **Dependencias:** T014,T015.
   - **Acciones:** Perfilar leer_todo, huella de datos, escaneo de código, caché, composición de dashboard, vistas y serialización con wrappers de prueba o cProfile/tracemalloc; medir CPU y RSS con método explícito. Registrar tiempos inclusivos/exclusivos y sobrecoste del perfilador; no sumar intervalos solapados.
   - **Entregable:** perfiles.py y salida diagnóstica separada de mediciones sin instrumentación.
   - **Verificación y cierre:** Ejecutar misma operación con y sin perfilador; registrar overhead, métricas no observables y causa. Si medir exige editar backend/app, parar y pedir revisión de alcance.
 
-- [ ] T017 [US2] Verificar frío/caliente 200/304, fresco, invalidación, cambio de fecha, cambios sintéticos y concurrencia en backend/tests/performance/auditoria/test_cache.py; defectos documentados sin corregir en esta spec. (FR-005, FR-010, FR-013)
+- [X] T017 [US2] Verificar frío/caliente 200/304, fresco, invalidación, cambio de fecha, cambios sintéticos y concurrencia en backend/tests/performance/auditoria/test_cache.py; defectos documentados sin corregir en esta spec. (FR-005, FR-010, FR-013)
 
   - **Dependencias:** T014,T016.
   - **Acciones:** Crear casos de caché nueva, hit 200, If-None-Match 304 de dashboard, fresco, cambio de fecha, insertar/actualizar/borrar datos sintéticos y solicitudes concurrentes. Afirmar contenido/ETag según contrato y ausencia de obsolescencia; un defecto descubierto se reproduce y registra, no se arregla aquí.
   - **Entregable:** test_cache.py, resultados y reproducciones de discrepancias.
   - **Verificación y cierre:** Ejecutar unittest test_cache; comprobar que los resultados distinguen fallo de producto de fallo de harness; no exigir 304 en vistas. Si defecto impide interpretar una medida, señalarla como no válida, no ocultar el fallo.
 
-- [ ] T018 [US2] Ejecutar matriz normal de backend y SQL, incluyendo base vacía y no disponible simuladas; escribir evidencias/backend.json, evidencias/sql.json y planes sintéticos sanitizados. (FR-004, FR-005, FR-009; SC-002)
+- [X] T018 [US2] Ejecutar matriz normal de backend y SQL, incluyendo base vacía y no disponible simuladas; escribir evidencias/backend.json, evidencias/sql.json y planes sintéticos sanitizados. (FR-004, FR-005, FR-009; SC-002)
 
   - **Dependencias:** T014–T017.
   - **Acciones:** Ejecutar matriz M1, frío/caliente, vacío, opcionales ausentes y base no disponible simulada sin fallback; recoger 50 muestras de operaciones rápidas clave, separar planes y perfiles, repetir selección.

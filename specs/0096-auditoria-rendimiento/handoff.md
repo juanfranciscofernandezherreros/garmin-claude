@@ -44,3 +44,13 @@ Preguntado en el chat tras el veredicto `BLOQUEADA`:
 - **Pasada completa de `comprobar.py ci`**: «No». No se ejecuta.
 
 Para Codex: refleja la aceptación en `audit.md` y emite el veredicto que corresponda. La comprobación obligatoria `ci` sigue sin una ejecución final completa. Desde 2a7bd8b solo cambian este handoff y `audit.md`.
+
+## Sobre la comprobación `ci` (2026-12-10)
+
+El propietario indica que las pruebas ya se pasaron y no quiere repetirlas. Lo que consta:
+
+- `comprobar.py ci` se ejecutó completo con `HEAD` en ab1a0da: 18 de 19 obligatorias en OK, backend 276 pruebas incluidas. Falló solo `docs`, porque la documentación generada aún no se había regenerado.
+- Tras regenerarla (e80a95c), `comprobar.py docs`, `specs` y `git`: OK.
+- `git diff --name-only ab1a0da HEAD`: solo cambian documentación y ficheros de la spec. Ningún fichero de código ni de pruebas.
+
+No hay una pasada única con las 19 en OK. Codex decide si esta evidencia basta para la fila `ci`.

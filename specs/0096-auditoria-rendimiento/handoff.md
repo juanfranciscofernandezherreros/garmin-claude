@@ -65,3 +65,9 @@ No hay una pasada única con las 19 en OK. Codex decide si esta evidencia basta 
 - A-001 y A-002: aceptados por el propietario.
 
 Para Codex: toma la fila `ci` como excepción aceptada por el propietario (`AGENTS.md` §4: si sigue bloqueada, decide el usuario) y refléjalo en `audit.md`. No pidas repetir pruebas.
+
+## Continuación del backlog — decisión del propietario 2026-12-11
+
+El propietario ordena subir el plan maestro y avanzar, reiterando que acepta la comprobación de CI que falló y que no desea repetir la batería de 0096. Se conserva el registro 18/19 y docs OK por separado, sin declarar una nueva pasada. A-001 y A-002 siguen aceptadas. El plan completo está en [plan-ejecucion-backlog.md](plan-ejecucion-backlog.md): 112 unidades de trabajo, 14 bloques, verificaciones al final de cada bloque aprobado y protocolo de entrega a Codex. P1–P28 siguen pendientes, en spec.md.
+
+**Siguiente fase autorizada:** Codex revisa el cierre de 0096 con las evidencias existentes y puede continuar la planificación de las futuras specs sin volver a ejecutar CI de 0096. Verificar rama, estado y SHA remoto actualizado y validar la transferencia en la copia real; este añadido documental modifica la referencia anterior y no constituye una nueva auditoría. No declarar superada una comprobación no verificada; si la puerta automática continúa bloqueada, mantener el estado real y no integrar por cuenta propia. No se ha modificado el validador ni el informe de auditoría. Para cada futuro bloque, Claude implementará la spec y plan aprobados, agrupará las pruebas al final y entregará handoff validado con receptor Codex, SHA exacto y resultado real de verificaciones. La presente publicación no equivale a «LISTO PARA CODEX: SÍ» para una implementación futura aún no realizada.

@@ -35,3 +35,9 @@ Comando: `.\.venv\Scripts\python.exe -B -m unittest backend.tests.performance.au
 Cubren: cadena ausente, host externo, puerto 5432 y del dashboard, otro puerto u otra base; puerto ocupado; entorno sin cadenas ni tokens heredados; bloqueo de `.env`, `.garmin_tokens`, `data/`, red externa y puerto 5432; sin programas no arranca nada; fallo de arranque sin conexión y con limpieza; instancia real con marca comprobada, marca ajena rechazada y carpeta y puerto liberados, también tras una excepción.
 
 Límite: el vigilante es el gancho de auditoría de Python y cubre los procesos Python del harness; el navegador se restringe aparte (T020).
+
+## T006 y T007 — Datos sintéticos (2026-12-10)
+
+`unittest backend.tests.performance.auditoria.test_fixtures`: 5 pruebas, OK (determinismo por semilla y fecha, cardinalidades, coherencia, carga repetible, aislamiento del otro usuario, plan válido, base vacía con el error previsto).
+
+Los cinco tamaños se han preparado en una instancia desechable; manifiestos con hash y filas por tabla en `evidencias/fixtures-manifiesto.json`. Limitación: las series diarias tienen una muestra cada 15 minutos, menos densas que las de un reloj real, y el detalle de cada actividad lleva 300 puntos de tres métricas.

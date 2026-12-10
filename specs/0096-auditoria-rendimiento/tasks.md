@@ -70,14 +70,14 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
   - **Entregable:** test_aislamiento.py con positivos y negativos, registro de procesos y limpieza comprobables.
   - **Verificación y cierre:** Ejecutar unittest del módulo test_aislamiento; verificar que los negativos abortan sin acceso a BD ajena ni red, y solo se limpian recursos propios. Si falla un negativo, bloquear todas las tareas conectadas.
 
-- [ ] T006 Construir generador determinista y cardinalidades de cinco escenarios en backend/tests/performance/auditoria/fixtures.py; reutilizar fixtures existentes, semilla y fecha explícitas. (FR-007)
+- [X] T006 Construir generador determinista y cardinalidades de cinco escenarios en backend/tests/performance/auditoria/fixtures.py; reutilizar fixtures existentes, semilla y fecha explícitas. (FR-007)
 
   - **Dependencias:** T004–T005.
   - **Acciones:** Generar por semilla y fecha explícitas las cinco cardinalidades. Reutilizar entradas sintéticas existentes; representar distintos tipos, duraciones, vueltas/detalles y datos diarios/plan/peso/notas/comidas coherentes. Usar usuarios inventados y generar manifiesto de tablas; reset y ANALYZE fuera del cronómetro.
   - **Entregable:** fixtures.py; manifest de semilla, fecha, cardinalidades, distribución y hash canónico.
   - **Verificación y cierre:** Preparar datos pequeño y extremo en instancia aislada; T007 verifica los cinco tamaños, relaciones y determinismo. No guardar datos personales ni volcado real.
 
-- [ ] T007 Verificar coherencia, determinismo, hash y tamaños en backend/tests/performance/auditoria/test_fixtures.py. (FR-007)
+- [X] T007 Verificar coherencia, determinismo, hash y tamaños en backend/tests/performance/auditoria/test_fixtures.py. (FR-007)
 
   - **Dependencias:** T006.
   - **Acciones:** Probar semilla repetida y distinta, fecha, exactitud de cardinalidad, referencias y coherencia de detalles, usuario activo/segundo usuario, vacíos y opcionales. Validar que el fixture es representativo y no usa fuentes externas.

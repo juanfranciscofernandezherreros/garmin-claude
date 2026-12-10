@@ -1,0 +1,127 @@
+[
+ {
+  "actividades_n": 100,
+  "semilla": 96,
+  "fecha_referencia": "2026-12-10",
+  "hash": "ed6ab7082a54e9906c66f4cda2bc16824321471724753e8d511cc6f7f3baa173",
+  "filas": {
+   "actividades": 100,
+   "diario": 900,
+   "metricas": 4,
+   "pesos": 13,
+   "bascula": 13,
+   "plan": 81,
+   "notas": 13,
+   "comidas": 90
+  },
+  "tipos": {
+   "cycling": 15,
+   "hiking": 4,
+   "running": 51,
+   "strength_training": 20,
+   "walking": 10
+  },
+  "puntos_por_serie": 300,
+  "base_bytes_actividades": 753664
+ },
+ {
+  "actividades_n": 500,
+  "semilla": 96,
+  "fecha_referencia": "2026-12-10",
+  "hash": "e9edcb039ad3d96fc38d486d070e460cb180ca9970b9c9bf350637042829bed2",
+  "filas": {
+   "actividades": 500,
+   "diario": 3650,
+   "metricas": 4,
+   "pesos": 53,
+   "bascula": 53,
+   "plan": 81,
+   "notas": 53,
+   "comidas": 365
+  },
+  "tipos": {
+   "cycling": 75,
+   "hiking": 26,
+   "running": 267,
+   "strength_training": 78,
+   "walking": 54
+  },
+  "puntos_por_serie": 300,
+  "base_bytes_actividades": 3325952
+ },
+ {
+  "actividades_n": 2500,
+  "semilla": 96,
+  "fecha_referencia": "2026-12-10",
+  "hash": "848969c31f59e6f119af75053156a43e65612de5d685a8b53fbb725db9658fa2",
+  "filas": {
+   "actividades": 2500,
+   "diario": 10950,
+   "metricas": 4,
+   "pesos": 157,
+   "bascula": 157,
+   "plan": 81,
+   "notas": 157,
+   "comidas": 365
+  },
+  "tipos": {
+   "cycling": 377,
+   "hiking": 130,
+   "running": 1383,
+   "strength_training": 361,
+   "walking": 249
+  },
+  "puntos_por_serie": 300,
+  "base_bytes_actividades": 16031744
+ },
+ {
+  "actividades_n": 5000,
+  "semilla": 96,
+  "fecha_referencia": "2026-12-10",
+  "hash": "e83a0a76c7a516dd7b6500000bcdd8c97448ac185725de08f1a1a85106dd3a4e",
+  "filas": {
+   "actividades": 5000,
+   "diario": 18250,
+   "metricas": 4,
+   "pesos": 261,
+   "bascula": 261,
+   "plan": 81,
+   "notas": 261,
+   "comidas": 365
+  },
+  "tipos": {
+   "cycling": 741,
+   "hiking": 248,
+   "running": 2762,
+   "strength_training": 748,
+   "walking": 501
+  },
+  "puntos_por_serie": 300,
+  "base_bytes_actividades": 31907840
+ },
+ {
+  "actividades_n": 20000,
+  "semilla": 96,
+  "fecha_referencia": "2026-12-10",
+  "hash": "6c4db2096217c241135e513ce2a727db4730b19a76c59d5b0d57ab404100b349",
+  "filas": {
+   "actividades": 20000,
+   "diario": 36500,
+   "metricas": 4,
+   "pesos": 522,
+   "bascula": 522,
+   "plan": 81,
+   "notas": 522,
+   "comidas": 365
+  },
+  "tipos": {
+   "cycling": 3040,
+   "hiking": 1065,
+   "running": 10906,
+   "strength_training": 2984,
+   "walking": 2005
+  },
+  "puntos_por_serie": 300,
+  "base_bytes_actividades": 127131648
+ }
+]

@@ -296,28 +296,28 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
 
 ## Fase 8: Registro y cierre (fija)
 
-- [ ] T034 Ejecutar comprobar.py coherencia con fixtures y comprobaciones aplicables (topologia, contrato, reglas, retirado, git, etc.); registrar resultados, exclusiones y motivo; sin base real. (FR-014; SC-007)
+- [X] T034 Ejecutar comprobar.py coherencia con fixtures y comprobaciones aplicables (topologia, contrato, reglas, retirado, git, etc.); registrar resultados, exclusiones y motivo; sin base real. (FR-014; SC-007)
 
   - **Dependencias:** T033.
   - **Acciones:** Inspeccionar cada comprobación antes de ejecutarla para impedir acceso a BD/archivos reales; usar entorno sintético cuando admita. Ejecutar coherencia y controles aplicables de topología, contrato, reglas, retirado, git, etc.; registrar códigos y exclusiones justificadas.
   - **Entregable:** evidencias/verificacion.md con comando exacto, estado, fecha, código y motivo de skip.
   - **Verificación y cierre:** Ejecutar .venv/Scripts/python.exe comprobar.py con subcomandos existentes; confirmar semántica/privacidad previa. Si una comprobación exige datos reales, no lanzarla: documentar bloqueo y alternativa sintética. No afirmar OK de omitidas.
 
-- [ ] T035 Ejecutar comprobar.py ci y frontend api:check, tipos, lint, formato, Vitest, build y Playwright/axe; comprobar PostgreSQL efímero disponible, no considerar skip como éxito de integración. (FR-014; SC-007)
+- [X] T035 Ejecutar comprobar.py ci y frontend api:check, tipos, lint, formato, Vitest, build y Playwright/axe; comprobar PostgreSQL efímero disponible, no considerar skip como éxito de integración. (FR-014; SC-007)
 
   - **Dependencias:** T034.
   - **Acciones:** Ejecutar suite CI y scripts reales de M3 en entorno aislado, con dependencias fijadas y PostgreSQL efímero disponible; revisar pruebas unitarias, integración, contratos, golden y e2e/axe. Revisar reporte y clasificar fallos.
   - **Entregable:** evidencias/verificacion.md con recuentos, skips y códigos, sin logs privados.
   - **Verificación y cierre:** comprobar.py ci y npm scripts M3; no considerar skip de integración como éxito ni maquillar prueba roja. Corregir harness si es suyo; si defecto de producción, registrar y pedir decisión sin modificar producción.
 
-- [ ] T036 Revisar diez pestañas en navegador sintético, escritorio y 375 px, ambos temas, consola y scroll horizontal; documentar que no se abrió dashboard real. (FR-013, FR-014; SC-007)
+- [X] T036 Revisar diez pestañas en navegador sintético, escritorio y 375 px, ambos temas, consola y scroll horizontal; documentar que no se abrió dashboard real. (FR-013, FR-014; SC-007)
 
   - **Dependencias:** T035.
   - **Acciones:** Revisar las diez pestañas del frontend compilado conectado a fixtures/BD sintética en escritorio y 375 px y ambos temas, contenido válido, navegación, consola y scroll horizontal. Reutilizar Playwright/e2e; revisión manual local cuando corresponda.
   - **Entregable:** evidencias/verificacion.md, matriz de revisión y capturas sintéticas solo si útiles y sanitizadas.
   - **Verificación y cierre:** Confirmar 10×2×2 combinaciones o limitación real; cero errores no esperados y sin scroll horizontal o defecto registrado. No abrir dashboard real; no dar revisión manual por hecha si solo fue automatizada.
 
-- [ ] T037 Verificar diff sin cambios productivos, OpenAPI intacto, evidencias sintéticas sin secretos, ausencia de red y cierre de procesos propios. (FR-013, FR-014; SC-007, SC-008)
+- [X] T037 Verificar diff sin cambios productivos, OpenAPI intacto, evidencias sintéticas sin secretos, ausencia de red y cierre de procesos propios. (FR-013, FR-014; SC-007, SC-008)
 
   - **Dependencias:** T035,T036.
   - **Acciones:** Revisar git diff origin/main..., archivos modificados, OpenAPI versionado, cambios en esquema/configuración y dependencias, evidencia y logs. Confirmar sin cambios de producción, sin datos privados ni red, recursos propios cerrados. Verificar que pruebas de guardas siguen verdes.
@@ -417,4 +417,3 @@ No constituye audit.md ni sustituye la auditoría de Codex. Comprobar en el comm
 - Métodos, n, percentiles, separación de perfiles, overhead, repetición, comparabilidad y límites reproducibles.
 - Hallazgos y presupuestos ligados a evidencia, pendientes P1–P9 sin cierres falsos, nuevos IDs trazables.
 - Handoff, aprobaciones, códigos de comprobación, SHA y validez de auditoría final según reglas; no integrar si queda bloqueo.
-

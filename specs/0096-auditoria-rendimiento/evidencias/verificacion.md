@@ -143,3 +143,24 @@ Tabla en `informe-final.md` con estadístico, muestras, base y contraste con las
 ## T033 — Prioridades (2026-12-10)
 
 Seis propuestas con ganancia, esfuerzo, riesgo y verificación, ligadas a P1 y P2; ninguna implementada. P1–P9 siguen abiertos; nuevos P10 y P11.
+
+## T034 — Comprobaciones del proyecto (2026-12-10)
+
+En la copia de trabajo, sin `.env` ni variables `GARMIN*`. `comprobar.py` con `coherencia ci/plan_ficticio.json`, `topologia`, `contrato`, `reglas`, `retirado` y `git`: todas OK (código 0). No ejecutada: `plan` (lee la base real).
+
+## T035 — CI y web (2026-12-10)
+
+`comprobar.py ci`: 18 de 19 obligatorias en OK; backend, 276 pruebas OK (incluye las de la auditoría, con PostgreSQL efímero). `docs` falla porque la documentación generada se regenera en T038. Opcionales omitidas por el propio script: `regresion` y `plan`.
+
+`frontend/`: `typecheck`, `lint`, `test` (91 pruebas) y `build`, OK. `api:check` y `format:check` salen con código 1 **solo por los saltos de línea CRLF de esta copia** (`core.autocrlf=true`): con `prettier --end-of-line auto` pasa todo, y los tipos generados son idénticos al versionado ignorando CR. No se ha cambiado ningún fichero por ello.
+
+Playwright y axe: `test:e2e` no arranca porque otro programa del equipo (el antivirus) ocupaba el puerto 5290. Ejecutado con una copia temporal de configuración y pruebas en el puerto 5390 (borrada después): 43 de 43 OK.
+
+## T036 — Diez pestañas en navegador sintético (2026-12-10)
+
+Revisión **automatizada**, no manual. Pruebas e2e: diez pestañas a 320, 375, 768 y 1280 px y en escritorio, claro y oscuro, con contenido, sin errores de consola y sin desbordamiento. La medición conectada (base inventada) añade 1440×900, 768×1024 y 375×812 en ambos temas: 0 errores y 0 desbordes. El dashboard del usuario no se ha abierto.
+
+## T037 — Diff, privacidad y limpieza (2026-12-10)
+
+`git diff --name-status origin/main...`: solo ficheros nuevos en `backend/tests/performance/auditoria/`, `frontend/tests/performance/` y `specs/0096-auditoria-rendimiento/`. Sin cambios en `backend/app`, `backend/db`, `frontend/src`, OpenAPI, dependencias ni `.env.example`. Búsqueda en evidencias e informe de rutas personales, correos, cadenas de conexión, tokens y contraseñas: ninguna. Sin procesos propios vivos, puertos 5180 y 5182 libres y sin carpetas temporales. Las guardas pasan dentro de las 276 pruebas.
+

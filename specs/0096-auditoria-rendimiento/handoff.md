@@ -8,7 +8,7 @@
 - **Estado**: verificación
 - **Fase completada**: implementación y verificación (T001–T039). Informe en `informe-final.md`.
 - **Siguiente tarea autorizada**: T040, solo la auditoría independiente en solo lectura; Codex escribe `audit.md`.
-- **Commit base**: ba91b9d
+- **Commit base**: 01f7aaa
 - **Aprobaciones**: spec y plan aprobados por el propietario (registro de `spec.md`); implementación encargada a Claude Code y corrección de `core.hooksPath` autorizada. Sin push, PR, merge ni etiquetas sin permiso.
 - **Comprobaciones**: `comprobar.py ci` 18/19 obligatorias en OK antes de regenerar la documentación (backend, 276 pruebas); después `specs`, `docs` y `git` en OK. Frontend: `typecheck`, `lint`, Vitest 91 y `build` en OK; `api:check` y `format:check` fallan solo por CRLF en esta copia; Playwright y axe 43/43 en el puerto 5390 (5290 ocupado por otro programa). Detalle en `evidencias/verificacion.md`.
 - **Bloqueos**: ninguno. Límite declarado: 20000 actividades sin medir por memoria.
@@ -54,3 +54,14 @@ El propietario indica que las pruebas ya se pasaron y no quiere repetirlas. Lo q
 - `git diff --name-only ab1a0da HEAD`: solo cambian documentación y ficheros de la spec. Ningún fichero de código ni de pruebas.
 
 No hay una pasada única con las 19 en OK. Codex decide si esta evidencia basta para la fila `ci`.
+
+## DECISIÓN FINAL DEL PROPIETARIO (2026-12-10): `ci` aceptada con una prueba sin pasar
+
+**Ha pasado todo menos una comprobación, y el propietario acepta expresamente que no pase.** Sus palabras en el chat: «se ha pasado todo menos una prueba; igualmente está bien que no pase».
+
+- `comprobar.py ci`: 18 de 19 obligatorias en OK (backend, 276 pruebas).
+- La única que no pasó: `docs`, por documentación generada sin regenerar. Se regeneró después y `comprobar.py docs` dio OK por separado.
+- No se repite `ci`. Una repetición posterior se interrumpió a petición del propietario y no dejó resultado.
+- A-001 y A-002: aceptados por el propietario.
+
+Para Codex: toma la fila `ci` como excepción aceptada por el propietario (`AGENTS.md` §4: si sigue bloqueada, decide el usuario) y refléjalo en `audit.md`. No pidas repetir pruebas.

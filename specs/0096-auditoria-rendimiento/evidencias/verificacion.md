@@ -119,3 +119,11 @@ Bytes y peticiones (CDP Network, sin contar OPTIONS), LCP y CLS (PerformanceObse
 ## T029 — Medición de la sincronización (2026-12-10)
 
 `--capa sync` → `sync.json`, 6 escenarios sin fallos. Representativo (30 actividades inventadas): primera 230 s (n=1), incremental 26 s y repetición 22 s (p50, n=3); latencia simulada y pausas suman más del 98 %. Trabajo propio: 0,2–1,7 s. No representa tiempos reales de Garmin.
+
+## T025 — Orquestación por tamaños (2026-12-10)
+
+`escala.py`: base cargada con ANALYZE fuera del cronómetro, API en proceso nuevo y web conectada (Hoy y Actividad) por tamaño, con el mismo método. Prueba previa con 100 actividades y una muestra: 14 escenarios sin fallos.
+
+## T026 — Escala (2026-12-10)
+
+`--perfil completo --capa escala` → `escala.json`: 100, 500, 2500 y 5000 completos, 0 fallos. **20000 no se ha ejecutado**: la guarda de memoria estimó 8 GB con 6,6 GB libres. La estimación es prudente: el pico visto del servidor es 1,17 GB con 5000 (unos 4,5 GB proyectados para 20000, sin contar navegador y harness). Repetición de 500 y 2500 (`escala-repeticion.json`): API dentro del 6 % en p50; la carga web con n=3 llega a variar un 49 %, así que sus cifras sueltas son orientativas.

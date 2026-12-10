@@ -223,14 +223,14 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
 
 ## Fase 6: Historia 4 — Escala y sincronización (P2)
 
-- [ ] T025 [US4] Orquestar cinco tamaños en backend/tests/performance/auditoria/escala.py, reutilizando mediciones API/SQL y web representativas, reset aislado por tamaño y ANALYZE fuera de muestra. (FR-007)
+- [X] T025 [US4] Orquestar cinco tamaños en backend/tests/performance/auditoria/escala.py, reutilizando mediciones API/SQL y web representativas, reset aislado por tamaño y ANALYZE fuera de muestra. (FR-007)
 
   - **Dependencias:** T018,T024.
   - **Acciones:** Orquestar tamaños 100/500/2500/5000/20000, recrear base y fixture por tamaño, ANALYZE y preparación fuera de cronómetro. Reutilizar API/SQL y web representativos, no cambiar hardware/configuración. Medir dashboard frío/hit/304, vistas, comparación, listado/filtrado/detalle y carga visible.
   - **Entregable:** escala.py y matriz de cardinalidad, escenario y perfil; timeouts explícitos.
   - **Verificación y cierre:** Probar tamaños extremos con smoke seguro, verificar cardinalidad y que las operaciones reutilizan el mismo método. Si timeout, registrar límite reproducible sin reducir silenciosamente volumen.
 
-- [ ] T026 [US4] Ejecutar matriz de escala y conservar evidencias/escala.json, incluidos límites reproducibles, tiempo, tamaño, CPU y memoria. (FR-007, FR-009; SC-004)
+- [X] T026 [US4] Ejecutar matriz de escala y conservar evidencias/escala.json, incluidos límites reproducibles, tiempo, tamaño, CPU y memoria. (FR-007, FR-009; SC-004)
 
   - **Dependencias:** T025.
   - **Acciones:** Ejecutar cinco tamaños en condiciones equivalentes; registrar tiempo, CPU, RSS, tamaños, consultas y límites; repetir selección de tamaños. Analizar tendencia sin extrapolar como garantía.

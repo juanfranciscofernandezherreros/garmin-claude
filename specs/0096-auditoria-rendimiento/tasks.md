@@ -263,28 +263,28 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
 
 ## Fase 7: Historia 5 — Informe y prioridades (P2)
 
-- [ ] T030 [US5] Consolidar línea base y matriz; comprobar integridad, comparabilidad, muestras y exclusiones; repetir selección si no se ha hecho. (FR-001, FR-009; SC-001)
+- [X] T030 [US5] Consolidar línea base y matriz; comprobar integridad, comparabilidad, muestras y exclusiones; repetir selección si no se ha hecho. (FR-001, FR-009; SC-001)
 
   - **Dependencias:** T012,T018,T024,T026,T029.
   - **Acciones:** Consolidar runs y catálogo de evidencias; validar formato, hash/commit, cobertura M1/M2, cinco tamaños, modo y n; detectar duplicados o escenarios ausentes. Repetir selección equivalente de las capas clave.
   - **Entregable:** Índice de evidencias y comparación de sesiones en evidencias/; matriz de cobertura con pendientes.
   - **Verificación y cierre:** Revisar que cada resultado puede reproducirse y que diferencias de entorno no se comparan como mejoras. Si faltan mediciones obligatorias, repetir o declarar bloqueo de SC correspondiente; no dar SC-001 por hecho sin repetición.
 
-- [ ] T031 [US5] Contrastar cada hipótesis de research.md y FR-010, distinguir confirmadas, descartadas y no concluyentes en informe-final.md. (FR-010, FR-012; SC-006)
+- [X] T031 [US5] Contrastar cada hipótesis de research.md y FR-010, distinguir confirmadas, descartadas y no concluyentes en informe-final.md. (FR-010, FR-012; SC-006)
 
   - **Dependencias:** T030.
   - **Acciones:** Clasificar todas las hipótesis FR-010: leer_todo, huella SQL/código, caché, vistas, payload, filtro/renderizado. Por cada una, evidencia, fase, contribución y variabilidad, hipótesis confirmada/descartada/no concluyente y limitaciones.
   - **Entregable:** informe-final.md con tabla de hallazgos, scenario_id y referencias de evidencia.
   - **Verificación y cierre:** Cada conclusión enlaza un run y métrica; no afirmar causalidad sin aislamiento ni confundir síntomas con causa. Ninguna mejora se presenta implementada.
 
-- [ ] T032 [US5] Proponer presupuestos por escenario, perfil, estadístico y margen basado en variación; justificar objetivos no alcanzados y evitar gates absolutos en CI. (FR-011; SC-006)
+- [X] T032 [US5] Proponer presupuestos por escenario, perfil, estadístico y margen basado en variación; justificar objetivos no alcanzados y evitar gates absolutos en CI. (FR-011; SC-006)
 
   - **Dependencias:** T031.
   - **Acciones:** Definir presupuestos por perfil/volumen/estadístico/recursos desde línea base y variación; contrastar referencias 50/500/800/50/100 ms, justificar márgenes y diferencias. Proponer criterio de regresión futura estable sin activar gate temporal.
   - **Entregable:** informe-final.md, tabla de presupuesto, valor base y umbral propuesto.
   - **Verificación y cierre:** Cada objetivo tiene unidad, escenario, entorno, n y fundamento. Distinguir propuesta de requisito y p50 de p95; no inventar valores sin muestras. SC-006.
 
-- [ ] T033 [US5] Priorizar cambios futuros por impacto medido, esfuerzo, riesgo, dependencia y verificación; mantener P1–P9 abiertos y declarar qué no se midió. (FR-012, FR-014; SC-006)
+- [X] T033 [US5] Priorizar cambios futuros por impacto medido, esfuerzo, riesgo, dependencia y verificación; mantener P1–P9 abiertos y declarar qué no se midió. (FR-012, FR-014; SC-006)
 
   - **Dependencias:** T031,T032.
   - **Acciones:** Ordenar mejoras según coste medido, esfuerzo, riesgo, dependencia y prueba futura; mapear a 0096/P1–P9 o nuevo ID único. Mantener pendientes no resueltos; registrar ideas no concluyentes y qué no se midió.

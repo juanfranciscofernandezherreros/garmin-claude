@@ -127,3 +127,19 @@ Bytes y peticiones (CDP Network, sin contar OPTIONS), LCP y CLS (PerformanceObse
 ## T026 — Escala (2026-12-10)
 
 `--perfil completo --capa escala` → `escala.json`: 100, 500, 2500 y 5000 completos, 0 fallos. **20000 no se ha ejecutado**: la guarda de memoria estimó 8 GB con 6,6 GB libres. La estimación es prudente: el pico visto del servidor es 1,17 GB con 5000 (unos 4,5 GB proyectados para 20000, sin contar navegador y harness). Repetición de 500 y 2500 (`escala-repeticion.json`): API dentro del 6 % en p50; la carga web con n=3 llega a variar un 49 %, así que sus cifras sueltas son orientativas.
+
+## T030 — Consolidación (2026-12-10)
+
+Recorridos los ficheros de `evidencias/` con un script: sin `scenario_id` duplicados y 0 métricas con fallos. Índice, variabilidad entre sesiones y huecos de cobertura en `indice.md`. Sin repetición guardada: SQL, perfiles y sincronización. Sin medir: 20000 actividades.
+
+## T031 — Hipótesis (2026-12-10)
+
+`informe-final.md`: cada veredicto cita fichero o `scenario_id`; la duplicación de datos entre `/dashboard` y `/vistas` queda como no concluyente.
+
+## T032 — Presupuestos (2026-12-10)
+
+Tabla en `informe-final.md` con estadístico, muestras, base y contraste con las referencias de FR-011 (50/500/800/50/100 ms). Propuesta, sin bloqueos en CI.
+
+## T033 — Prioridades (2026-12-10)
+
+Seis propuestas con ganancia, esfuerzo, riesgo y verificación, ligadas a P1 y P2; ninguna implementada. P1–P9 siguen abiertos; nuevos P10 y P11.

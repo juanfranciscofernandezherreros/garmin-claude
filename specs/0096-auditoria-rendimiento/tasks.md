@@ -56,14 +56,14 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
 
 ## Fase 2: Base común (bloquea historias)
 
-- [ ] T004 Implementar guardas fail-closed y supervisor de BD efímera en backend/tests/performance/auditoria/aislamiento.py, reutilizando backend/tests/integration/pg_efimero.py; verificar identidad, puerto, credenciales sintéticas explícitas y sin fallback. (FR-004, FR-013)
+- [X] T004 Implementar guardas fail-closed y supervisor de BD efímera en backend/tests/performance/auditoria/aislamiento.py, reutilizando backend/tests/integration/pg_efimero.py; verificar identidad, puerto, credenciales sintéticas explícitas y sin fallback. (FR-004, FR-013)
 
   - **Dependencias:** T001–T003.
   - **Acciones:** Crear supervisor de prueba que arranque únicamente clúster temporal propio, puerto distinto de 5432, usuario de prueba y marcador aleatorio de instancia; validar marcador con conexión de bootstrap solo al puerto del proceso propio, antes de importar app. Construir entorno explícito sin variables heredadas de conexión/tokens; impedir lectura de .env y fallback. Denegar red externa en procesos de medición; controlar puertos y procesos propios, incluso ante excepción.
   - **Entregable:** aislamiento.py, API de contexto de instancia efímera y limpieza; reutilizar pg_efimero.py solo en cuanto cumpla guardas.
   - **Verificación y cierre:** Pruebas T005 obligatorias antes de usarlo con otras tareas; prueba de conexión a instancia temporal, cierre y eliminación de temporales; verificar que nunca usa puerto 5432 ni arranca procesos externos sin guardas.
 
-- [ ] T005 Probar guardas con configuración ausente, real simulada, host externo, marcador incorrecto, puertos ocupados y errores de limpieza en backend/tests/performance/auditoria/test_aislamiento.py; no leer ni usar configuración real. (FR-013, FR-014)
+- [X] T005 Probar guardas con configuración ausente, real simulada, host externo, marcador incorrecto, puertos ocupados y errores de limpieza en backend/tests/performance/auditoria/test_aislamiento.py; no leer ni usar configuración real. (FR-013, FR-014)
 
   - **Dependencias:** T004.
   - **Acciones:** Simular configuración ausente, URL real ficticia, puerto incorrecto/ocupado, marcador ajeno, host remoto, intento de salida de red, lectura de secretos, fallo de arranque y excepción durante ejecución. Usar espías para demostrar que no se intenta conectar/importar/leer antes de validar; no usar secretos reales.

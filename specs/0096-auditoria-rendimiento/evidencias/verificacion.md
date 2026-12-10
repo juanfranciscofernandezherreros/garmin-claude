@@ -27,3 +27,11 @@ Entorno observado: Node 26 (el plan citaba Node 24; `package.json` pide `>=24`) 
 ## T003 — Metodología (2026-12-10)
 
 `evidencias/metodologia.md`: cada escenario tiene unidad, muestra, método, condición de fin y timeout. No cambia el alcance ni el plan aprobados.
+
+## T004 y T005 — Guardas y base desechable (2026-12-10)
+
+Comando: `.\.venv\Scripts\python.exe -B -m unittest backend.tests.performance.auditoria.test_aislamiento` (con `PYTHONPATH` = raíz y `backend`). Resultado: 11 pruebas, OK.
+
+Cubren: cadena ausente, host externo, puerto 5432 y del dashboard, otro puerto u otra base; puerto ocupado; entorno sin cadenas ni tokens heredados; bloqueo de `.env`, `.garmin_tokens`, `data/`, red externa y puerto 5432; sin programas no arranca nada; fallo de arranque sin conexión y con limpieza; instancia real con marca comprobada, marca ajena rechazada y carpeta y puerto liberados, también tras una excepción.
+
+Límite: el vigilante es el gancho de auditoría de Python y cubre los procesos Python del harness; el navegador se restringe aparte (T020).

@@ -165,3 +165,5 @@ Cada spec posterior que resuelva un pendiente deberá citar su referencia de ori
 - 2026-12-10 — El propietario aprueba expresamente el plan de implementación de la spec 0096, junto con su planificación publicada. Se registra la aprobación en plan.md. La spec sigue aprobada, no en curso: quedan por verificar localmente los hooks, el flujo de Spec Kit y la recepción antes de comenzar la implementación por Claude Code. Ninguna tarea se da por ejecutada; no se autoriza integración en main.
 
 - 2026-12-10 — El propietario encarga la implementación a Claude Code en el chat y autoriza corregir `core.hooksPath` en la copia de trabajo. T001 verificada (evidencias/verificacion.md); la spec pasa a en curso.
+
+- 2026-12-10 — Claude Code termina T001–T039 y prepara el handoff para la auditoría independiente (T040). Constancia, sin cambiar nada: el propietario aprueba el plan en la entrada anterior de este mismo día. La spec sigue en curso: faltan la auditoría, la aprobación final del propietario (T041) y el resumen de entrega (T042).

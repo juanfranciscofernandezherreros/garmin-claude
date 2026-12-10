@@ -1,0 +1,26 @@
+# Handoff de la spec 0096
+
+- **Spec**: 0096-auditoria-rendimiento
+- **Rama**: chore/0096-auditoria-rendimiento
+- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\cambios-rama-nueva-57fe6c
+- **Agente emisor**: Claude Code
+- **Agente receptor**: Codex
+- **Estado**: verificación
+- **Fase completada**: implementación y verificación (T001–T039). Informe en `informe-final.md`.
+- **Siguiente tarea autorizada**: T040, solo la auditoría independiente en solo lectura; Codex escribe `audit.md`.
+- **Commit base**: 5b5cbbf
+- **Aprobaciones**: spec y plan aprobados por el propietario (registro de `spec.md`); implementación encargada a Claude Code y corrección de `core.hooksPath` autorizada. Sin push, PR, merge ni etiquetas sin permiso.
+- **Comprobaciones**: `comprobar.py ci` 18/19 obligatorias en OK antes de regenerar la documentación (backend, 276 pruebas); después `specs`, `docs` y `git` en OK. Frontend: `typecheck`, `lint`, Vitest 91 y `build` en OK; `api:check` y `format:check` fallan solo por CRLF en esta copia; Playwright y axe 43/43 en el puerto 5390 (5290 ocupado por otro programa). Detalle en `evidencias/verificacion.md`.
+- **Bloqueos**: ninguno. Límite declarado: 20000 actividades sin medir por memoria.
+- **Fecha**: 2026-12-10
+
+## Qué debe revisar Codex
+
+La lista M4 de `tasks.md`. En particular:
+
+- Guardas de aislamiento (`aislamiento.py`) y que no hay cambios en `backend/app`, `frontend/src`, contrato ni dependencias.
+- Que cada cifra de `informe-final.md` sale de la evidencia que cita, y que la variabilidad de `evidencias/indice.md` no se queda corta.
+- Huecos declarados: 20000 actividades (SC-004), interacciones sin medir (SC-003), SQL, perfiles y sincronización con una sola sesión (SC-001).
+- El «commit anotado» en las evidencias es anterior al commit que incluyó el código de cada medición.
+
+Sin leer `.env`, `.garmin_tokens`, `data/` ni servicios reales. No corregir: solo informar.

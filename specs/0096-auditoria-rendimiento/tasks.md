@@ -176,35 +176,35 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
 
 ## Fase 5: Historia 3 — Frontend (P1)
 
-- [ ] T019 [US3] Revisar frontend/tests/performance/benchmark.cjs y frontend/tests/lib/navegador.cjs, reutilizar instrumentación y conservar compatibilidad de referencia. (FR-002)
+- [X] T019 [US3] Revisar frontend/tests/performance/benchmark.cjs y frontend/tests/lib/navegador.cjs, reutilizar instrumentación y conservar compatibilidad de referencia. (FR-002)
 
   - **Dependencias:** T002,T010.
   - **Acciones:** Leer benchmark.cjs, navegador.cjs, tests e2e y fixture server; registrar perfil histórico 375×812 CPU×4, 5 muestras y condiciones de fin. Identificar helpers reutilizables; conservar interfaz/comandos históricos o documentar incompatibilidad justificada.
   - **Entregable:** research.md actualizado y diseño de reutilización en frontend/tests/performance/; sin duplicar navegador innecesariamente.
   - **Verificación y cierre:** Revisar comando histórico y su metodología; confirmar qué puede compararse antes de reutilizar. No tomar 0094 como medición actual.
 
-- [ ] T020 [US3] Preparar modo fixture/conectado a instancia sintética verificada y perfil temporal sin red externa en frontend/tests/performance/auditoria.cjs y supervisor de prueba; no apuntar al dashboard abierto. (FR-006, FR-013)
+- [X] T020 [US3] Preparar modo fixture/conectado a instancia sintética verificada y perfil temporal sin red externa en frontend/tests/performance/auditoria.cjs y supervisor de prueba; no apuntar al dashboard abierto. (FR-006, FR-013)
 
   - **Dependencias:** T019,T005.
   - **Acciones:** Crear modo fixture y conectado con perfil temporal, puertos propios y origen permitido de test; verificar identidad de instancia sintética antes de abrir navegador, restringir solicitudes a loopback autorizado y bloquear salida de red; no cambiar defensas API ni configuración productiva.
   - **Entregable:** frontend/tests/performance/auditoria.cjs y adaptación del supervisor; fixtures separados de conexión real sintética.
   - **Verificación y cierre:** Probar ambos modos y rechazos ante servidor ajeno/puerto ocupado/intento de red externa. Confirmar que navegador no reutiliza perfil ni servicio del usuario; bloquear T021–T024 si falla.
 
-- [ ] T021 [US3] Medir diez pestañas, tres viewports y dos temas, carga útil, navegación e interacciones; condiciones de fin por UI, no sleeps fijos; gráficas, filtro y detalle donde apliquen. (FR-006)
+- [X] T021 [US3] Medir diez pestañas, tres viewports y dos temas, carga útil, navegación e interacciones; condiciones de fin por UI, no sleeps fijos; gráficas, filtro y detalle donde apliquen. (FR-006)
 
   - **Dependencias:** T020.
   - **Acciones:** Implementar matriz M2 con diez pestañas × tres viewports × dos temas, carga inicial/directa y navegación desde Hoy, interacciones representativas. Definir selector/estado visible comprobado para cada final; medir evento real hasta resultado pintado sin sleeps como criterio de éxito. Usar timeout por operación.
   - **Entregable:** auditoria.cjs con escenarios identificados, condiciones de final y marca de no aplicabilidad.
   - **Verificación y cierre:** Ejecutar selección de cada pestaña y verificar que mide contenido válido, no skeleton ni error; verificar filtro/detalle, gráficas aplicables, y reset entre muestras. No inventar interacción inexistente.
 
-- [ ] T022 [US3] Añadir mediciones de bundle/bytes, peticiones, LCP/CLS, latencia sintética, DOM y memoria, con CPU ×1/×4 separados; registrar métricas no disponibles. (FR-006, FR-009)
+- [X] T022 [US3] Añadir mediciones de bundle/bytes, peticiones, LCP/CLS, latencia sintética, DOM y memoria, con CPU ×1/×4 separados; registrar métricas no disponibles. (FR-006, FR-009)
 
   - **Dependencias:** T021.
   - **Acciones:** Recoger bytes transferidos, peticiones, bundle bruto/comprimido con método declarado, LCP/CLS en navegación inicial, latencia sintética, DOM y memoria. Mantener CPU×1 y ×4 en perfiles separados; recoger errores y límites de observabilidad.
   - **Entregable:** auditoria.cjs y esquema de métricas web; reporte de bundle sin cambiar configuración build.
   - **Verificación y cierre:** Verificar unidades y fuente CDP/PerformanceObserver, evitar contar doble respuestas y no llamar INP de campo a latencia sintética. Medir memoria con alcance y GC explícitos; validar no disponible con razón.
 
-- [ ] T023 [US3] Validar harness con fixtures, errores, ausencia de datos y desconexión simulada; probar consistencia de resultados y que el producto no cambia. (FR-006, FR-013)
+- [X] T023 [US3] Validar harness con fixtures, errores, ausencia de datos y desconexión simulada; probar consistencia de resultados y que el producto no cambia. (FR-006, FR-013)
 
   - **Dependencias:** T020–T022.
   - **Acciones:** Probar fixtures, estado vacío, desconexión de API simulada, campos opcionales, timeout y error de interfaz; comprobar que la condición de fin no confunde error con éxito. Validar limpieza y ausencia de cambios en app.

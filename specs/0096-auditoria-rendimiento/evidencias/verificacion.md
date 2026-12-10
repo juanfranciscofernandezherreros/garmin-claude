@@ -83,3 +83,23 @@ Dos fallos del harness corregidos antes de medir: el servidor web hijo no arranc
 ## T018 — Matriz de backend y SQL (2026-12-10)
 
 Incluye base vacía (503 `sin_datos`, listas vacías), sin datos opcionales ni detalle, y base apagada (503 en ~2 s, sin recurrir a otra y sin cadena de conexión en la respuesta). Dos sesiones (`backend.json` y `backend-repeticion.json`): en los escenarios de n=50 la diferencia de p50 está casi siempre por debajo del 10 % (`notas`, 27 %); en los de n=5 llega al 33 %. Equipo con otra carga (CPU ~50 % ocupada).
+
+## T019 — Instrumentación web existente (2026-12-10)
+
+Leídos `benchmark.cjs`, `tests/lib/navegador.cjs`, `servidor_fixtures.py` y las pruebas e2e. Ejecutado `servidor_fixtures.py 5280`: falla con `AttributeError`, así que el benchmark histórico no corre (pendiente 0096/P10). Diseño de reutilización en `research.md`.
+
+## T020 — Modos fixtures y conectado (2026-12-10)
+
+`auditoria.cjs`, `web.py`, `fixtures_web.py`. `unittest …test_web`: el modo conectado se niega sin marca y contra un servidor ajeno en 5182 sin escribir nada; el navegador no resuelve nombres externos. Contexto nuevo por muestra, sin perfil del usuario.
+
+## T021 — Diez pestañas, tres tamaños y dos temas (2026-12-10)
+
+Pasada de una muestra de las 60 combinaciones en cada modo y de las 10 con CPU ×4: 0 fallos. Cada final exige pestaña activa, contenido, sin error y gráfica en Resumen y Forma. Interacciones: detalle en Agenda; filtro y detalle en Actividad; cambio de mes en Plan y Nutrición; el resto no tiene una representativa. Corregido un final prematuro que daba navegaciones de pocos milisegundos.
+
+## T022 — Métricas web (2026-12-10)
+
+Bytes y peticiones (CDP Network, sin contar OPTIONS), LCP y CLS (PerformanceObserver; CLS como suma simple), memoria JS tras GC y elementos del DOM (CDP), y tamaño del paquete bruto y con gzip -9. CPU ×1 y ×4 en escenarios separados. La latencia de interacción es sintética, no INP.
+
+## T023 — Pruebas del harness web (2026-12-10)
+
+`unittest …test_web`: 6 pruebas, OK: medición válida con su esquema; base caída, sin datos, API apagada y tiempo agotado quedan como fallos sin muestras; pestaña inexistente rechazada. No se han probado respuestas con campos opcionales ausentes en la web (en la API sí, T018). Sin cambios en `frontend/src`.

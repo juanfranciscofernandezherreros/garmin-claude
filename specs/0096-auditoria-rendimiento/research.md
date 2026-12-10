@@ -56,3 +56,13 @@ Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas y Pe
 - SQL: envolviendo `pg8000.native.Connection.run`. El tiempo es de ida y vuelta, no de servidor; este se obtiene aparte con EXPLAIN.
 - La API solo admite el origen `127.0.0.1:5180`: la medición web conectada necesita ese puerto libre; si está ocupado, se aborta.
 - `connection._variable` recurre a `.env` si falta una variable: el harness las define siempre y además bloquea la apertura de `.env`, `.garmin_tokens` y `data/`.
+
+## Instrumentación web: qué se reutiliza (T019)
+
+**Referencia histórica** (`frontend/tests/performance/benchmark.cjs` y `referencia.json`, specs 0093/0094): Edge por CDP, móvil 375×812 con CPU ×4, caché desactivada, 5 ejecuciones y mediana; fixtures guardados con el reloj fijado en el 8/12/2026. Finales: `domContentLoaded` («arranque»), `LISTA` («carga»), y condiciones de DOM para cambio de pestaña, gráfica y filtro.
+
+**Hoy no se puede ejecutar:** `tests/lib/servidor_fixtures.py` termina con `AttributeError` (usa `comprobar._buscar_navegador`, retirada). Queda como pendiente 0096/P10; esta spec no lo corrige. Por eso `referencia.json` no se compara con nada medido aquí.
+
+**Se reutiliza:** el criterio `LISTA`, el cronometraje de acción a pintado, el reloj fijo, y las clases y respuestas del servidor de fixtures (importadas desde `auditoria/fixtures_web.py`). El comando histórico y sus ficheros no se tocan.
+
+**Es distinto:** `auditoria.cjs` usa Playwright con un contexto nuevo por muestra, exige que la pestaña esté marcada como activa (la dirección cambia antes de pintar) y trata la pantalla de error como fallo. Sus tiempos no son comparables con los históricos aunque el perfil móvil ×4 se parezca.

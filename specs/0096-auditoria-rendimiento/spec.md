@@ -149,6 +149,7 @@ Cada spec posterior que resuelva un pendiente deberá citar su referencia de ori
 | P7 | CI obligatoria y controles estables de regresiones de rendimiento | 0085/P1; auditoría previa | alta | pendiente |
 | P8 | Regresiones visuales, accesibilidad y diseño individual de pestañas | 0094; auditoría previa | media | pendiente |
 | P9 | Simplificar documentación y gobernanza; auditoría final de madurez | Hoja de ruta propuesta | media | pendiente |
+| P10 | Arreglar `frontend/tests/lib/servidor_fixtures.py`: llama a `comprobar._buscar_navegador`, que ya no existe, y por eso no arranca `frontend/tests/performance/benchmark.cjs` | 0096/T019 (reproducido al ejecutarlo) | media | pendiente |
 
 ## Registro de cambios de la spec
 

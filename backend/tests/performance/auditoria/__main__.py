@@ -17,7 +17,7 @@ from pathlib import Path
 from . import aislamiento, fixtures, medidas
 
 # Cada capa es un módulo con ejecutar(opciones) -> {nombre_de_fichero: Ejecucion}
-CAPAS = ("arranque", "api", "sql", "perfiles", "escala", "sync")
+CAPAS = ("arranque", "api", "sql", "perfiles", "web", "escala", "sync")
 PERFILES = {"base": ("arranque", "api", "sql", "perfiles", "sync"), "completo": CAPAS}
 
 

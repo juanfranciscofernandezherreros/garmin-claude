@@ -8,10 +8,10 @@
 - **Estado**: verificación
 - **Fase completada**: implementación y verificación (T001–T039). Informe en `informe-final.md`.
 - **Siguiente tarea autorizada**: T040, solo la auditoría independiente en solo lectura; Codex escribe `audit.md`.
-- **Commit base**: dfc5ae96aeb7356e9142cabf1e8509f6c65ed315
-- **Aprobaciones**: spec y plan aprobados por el propietario (registro de `spec.md`); implementación encargada a Claude Code y corrección de `core.hooksPath` autorizada. Sin push, PR, merge ni etiquetas sin permiso.
-- **Comprobaciones**: CI remota completa SUCCESS en PR #75, head dfc5ae96aeb7356e9142cabf1e8509f6c65ed315, run 48751186659, job calidad obligatoria 149867065292: Matriz de CI y todos los pasos web en success. Local histórico 18/19 antes de regenerar docs; docs/specs/git OK por separado; frontend local con salvedades CRLF. No repetir CI local de 0096. Ver evidencias/verificacion.md y actualización de recepción al final.
-- **Bloqueos**: auditoría histórica aún BLOQUEADA y desactualizada; T040 pendiente de validación de transferencia y revisión independiente en copia real. CI remota completa superada; A-001/A-002 aceptadas, sin corregir. 20000 actividades sin medir por memoria.
+- **Commit base**: 594989269c2f6528f17f8dcaf3abcae6041aa624
+- **Aprobaciones**: spec y plan 0096 aprobados; cierre 0096 aprobado condicionado a validación efectiva. Contenido de 14 specs futuras, planes y 224 tareas aprobado el 2026-12-11 según planificacion-futura/APROBACIONES.md. NO autorizado merge 0096; futuras publicaciones y merges requieren permiso específico.
+- **Comprobaciones**: CI remota completa SUCCESS en PR #75, head 594989269c2f6528f17f8dcaf3abcae6041aa624, run 48755293289, job 149881061503, Matriz de CI y todos los pasos en success. Local histórico 18/19 antes de regenerar docs; docs/specs/git OK por separado. No repetir CI local 0096.
+- **Bloqueos**: auditoría histórica BLOQUEADA y desactualizada; T040 pendiente de transferencia y revisión independiente real. Cierre aprobado cuando se valide; integración 0096 explícitamente NO autorizada. A depende de 0096 en main; no iniciar implementación sobre base incorrecta. A-001/A-002 aceptadas, sin corregir.
 - **Fecha**: 2026-12-11
 
 ## Qué debe revisar Codex
@@ -96,3 +96,9 @@ La PR #75 existe y GitHub Actions 48745163378 del head d022074 consta success, c
 4. Después de integrar 0096, materializar el bloque A mediante Spec Kit desde origin/main, según [ARRANQUE.md](planificacion-futura/ARRANQUE.md). Están disponibles todos los insumos. Aprobar spec y plan reales, generar tareas/analysis y handoff de planificación, y continuar con implementación y pruebas agrupadas. No se requiere otro documento general.
 
 No se han ejecutado hooks, transferencia ni auditoria locales desde ChatGPT. Esta actualización documental se publica mediante API a petición del propietario; no modifica audit.md, el veredicto histórico, los estados de las tareas o main. No volver a preguntar si se repite CI histórica.
+
+## Decisiones expresas del propietario — 2026-12-11
+
+Consultar [APROBACIONES.md](planificacion-futura/APROBACIONES.md), registro completo con 14 specs, planes y 224 tareas aprobadas fijadas por commit y blobs. El propietario aprueba cierre de 0096 cuando se valide y **NO autoriza integrarla en main**. Autonomía de Claude en todos los bloques aprobados respetando dependencias; auditoría global al final solo si las reglas lo permiten; publicación de cada futura implementación y cada merge requieren permiso específico. No volver a preguntar por el mismo contenido aprobado, por cierre condicionado ni por repetición de CI histórica. No inventar aprobaciones de cambios sustantivos nuevos.
+
+CI remota de 5949892 confirmada SUCCESS ([run 48755293289](https://github.com/juanfranciscofernandezherreros/garmin-claude/actions/runs/48755293289)); delta desde dfc5ae9: solo handoff.md. Esta publicación de aprobaciones añade documentos, revisar SHA vigente y evidencia aplicable. Siguiente tarea sigue siendo T040 (Codex independiente, transferencia real y auditoría con evidencias), luego Claude completa T041/T042 con aprobación final ya concedida si se validan. Detenerse antes de merge. Bloque A puede prepararse, no implementarse hasta que 0096 esté válidamente en main. No abrir rama apilada ni copiar código de 0096 a otra rama por atajo. No hay nueva ejecución local de pruebas ni validadores.

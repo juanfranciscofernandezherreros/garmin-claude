@@ -1,6 +1,6 @@
 # Preparación de los 14 bloques del backlog 0096
 
-**Estado:** material de planificación publicado, pendiente de aprobación y materialización por cambio. No son specs registradas ni tareas autorizadas. **Fecha:** 2026-12-11.
+**Estado:** contenido de los 14 paquetes aprobado expresamente por el propietario el 2026-12-11; pendiente de materialización y validación SDD por cambio. No son aún specs registradas. **Fecha:** 2026-12-11.
 
 El registro único de pendientes es [spec.md](../spec.md#pendientes-fuera-de-alcance); el [plan maestro](../plan-ejecucion-backlog.md) conserva las 112 unidades de trabajo. Aquí se desglosan en 14 paquetes con cuatro artefactos candidatos, 224 tareas propuestas (112 heredadas + 112 comunes de preparación, verificación y entrega). P1/P2 se asignan a N para verificación global, no para duplicar código. P4/P7 se consolidan en J; P8 en M. No hay números de specs reservados. Un bloque puede subdividirse tras revisar el riesgo.
 
@@ -21,12 +21,16 @@ El registro único de pendientes es [spec.md](../spec.md#pendientes-fuera-de-alc
 | M | [Diseño y accesibilidad](M-diseno-accesibilidad/spec.borrador.md) | 0096/P8 | 4 | 12 | [Plan](M-diseno-accesibilidad/plan.borrador.md) · [Tareas](M-diseno-accesibilidad/tasks.borrador.md) · [Análisis](M-diseno-accesibilidad/analysis.borrador.md) |
 | N | [Simplificación y auditoría final de madurez](N-auditoria-final/spec.borrador.md) | 0096/P1, 0096/P2, 0096/P9 | 12 | 20 | [Plan](N-auditoria-final/plan.borrador.md) · [Tareas](N-auditoria-final/tasks.borrador.md) · [Análisis](N-auditoria-final/analysis.borrador.md) |
 
+## Aprobación expresa y restricciones
+
+El [registro de aprobaciones](APROBACIONES.md) fija las ocho decisiones y el contenido de cada spec/plan/tareas aprobado. **No se autoriza el merge de 0096.** A depende de la integración de 0096 en main; mientras no esté autorizada, completar T040–T042 sin integrar y no implementar A sobre una base incorrecta. Los nombres de borrador se conservan como material de origen; las aprobaciones se trasladan a las specs reales al materializar. No solicitar nuevamente aprobación del mismo contenido.
+
 ## Recepción y siguiente paso
 
 1. Leer las reglas y el handoff de 0096. El propietario acepta el fallo histórico de CI: no repetir esa batería. La planificación puede continuar mientras se tramita el cierre real; no falsear el veredicto ni integrar una rama bloqueada.
-2. Para cada bloque, Codex materializa spec con Spec Kit desde origin/main actualizado, rama y número reales, tras comprobar hooks. Revisar si dependencias están integradas y solicitar aprobación de spec. Solo después materializar plan/tareas/analysis y obtener aprobación del plan. Los borradores evitan reconstruir la planificación, no sustituyen el flujo local ni las aprobaciones. Si 0096 sigue sin integrarse, usar los borradores para revisión/planificación sin implementar sobre una rama ajena.
+2. Para cada bloque, Codex materializa spec con Spec Kit desde origin/main actualizado, rama y número reales, tras comprobar hooks. Revisar si dependencias están integradas y registrar la aprobación expresa de la spec del manifest. Solo después materializar plan/tareas/analysis y registrar aprobación expresa del plan ya concedida al contenido. Consultar de nuevo únicamente ante cambios sustantivos o decisiones que no cubra la aprobación. Los borradores evitan reconstruir la planificación, no sustituyen el flujo local ni las aprobaciones. Si 0096 sigue sin integrarse, usar los borradores para revisión/planificación sin implementar sobre una rama ajena.
 3. Claude implementa las tareas aprobadas consecutivamente, escribe tests durante la implementación, agrupa pruebas finales por spec, no aplaza seguridad/hooks ni diagnóstico imprescindible. Marca solo tras verificar, registra estados en spec de origen, entrega handoff real validado con receptor Codex y SHA exacto. No se crean handoffs ficticios.
-4. Codex audita, el propietario decide e integración solo con autorización. Continuar con el siguiente bloque. P1–P28 permanecen pendientes hasta evidencia real.
+4. Codex audita cada cambio cuando las reglas lo exijan; el propietario prefiere auditoría global al final cuando sea posible. Publicación e integración solo con autorización específica por cambio. Continuar con el siguiente bloque. P1–P28 permanecen pendientes hasta evidencia real.
 
 ## Comprobaciones de esta publicación
 

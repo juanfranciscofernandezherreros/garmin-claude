@@ -3,18 +3,22 @@
 - **Spec**: 0096-auditoria-rendimiento
 - **Rama**: chore/0096-auditoria-rendimiento
 - **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\cambios-rama-nueva-57fe6c
-- **Agente emisor**: Claude Code
-- **Agente receptor**: Codex
-- **Estado**: verificación
-- **Fase completada**: implementación y verificación (T001–T039). Informe en `informe-final.md`.
-- **Siguiente tarea autorizada**: T040, solo la auditoría independiente en solo lectura; Codex escribe `audit.md`.
-- **Commit base**: 594989269c2f6528f17f8dcaf3abcae6041aa624
-- **Aprobaciones**: spec y plan 0096 aprobados; cierre 0096 aprobado condicionado a validación efectiva. Contenido de 14 specs futuras, planes y 224 tareas aprobado el 2026-12-11 según planificacion-futura/APROBACIONES.md. NO autorizado merge 0096; futuras publicaciones y merges requieren permiso específico.
-- **Comprobaciones**: CI remota completa SUCCESS en PR #75, head 594989269c2f6528f17f8dcaf3abcae6041aa624, run 48755293289, job 149881061503, Matriz de CI y todos los pasos en success. Local histórico 18/19 antes de regenerar docs; docs/specs/git OK por separado. No repetir CI local 0096.
-- **Bloqueos**: auditoría histórica BLOQUEADA y desactualizada; T040 pendiente de transferencia y revisión independiente real. Cierre aprobado cuando se valide; integración 0096 explícitamente NO autorizada. A depende de 0096 en main; no iniciar implementación sobre base incorrecta. A-001/A-002 aceptadas, sin corregir.
+- **Agente emisor**: ChatGPT — planificación documental autorizada por el propietario
+- **Agente receptor**: Claude Code
+- **Estado**: tareas preparadas
+- **Fase completada**: auditoría histórica T001–T039 y planificación/ampliación A–N aprobada. T040–T042 reservadas al cierre conjunto.
+- **Siguiente tarea autorizada**: T043, recepción local y ejecución del programa ampliado A–N en rama 0096 conforme a tasks.md activo.
+- **Commit base**: f829e58bec3f146910686620b187dd0891ef05fd
+- **Aprobaciones**: propietario aprueba spec y plan ampliados, 14 paquetes/224 tareas y adaptación SDD de la rama 0096 el 2026-12-11. Ver planificacion-futura/APROBACIONES.md y DECISIONES-DEFINITIVAS.md. Autonomía dentro de alcance, pruebas globales al final, cierre condicionado aprobado. No publicación de implementación ni merge sin permiso específico.
+- **Comprobaciones**: planificación documental y trazabilidad revisadas estáticamente; T001–T039 históricas y CI remotas previas conservadas. No se ha ejecutado transferencia local, Spec Kit, hooks ni pruebas de la ampliación. T043 verifica recepción, las guardas y precondiciones antes de editar; batería global final T184–T191.
+- **Bloqueos**: no hay bloqueo de aprobación ni de integración previa para comenzar T043 en rama 0096; comprobar copia real, estado y hooks. Auditoría histórica bloqueada pendiente de revisión final; no integra. Nuevas tareas no verificadas.
 - **Fecha**: 2026-12-11
 
-## Qué debe revisar Codex
+## INSTRUCCIÓN VIGENTE DE RECEPCIÓN — 2026-12-11
+
+Claude Code: leer [DECISIONES-DEFINITIVAS.md](planificacion-futura/DECISIONES-DEFINITIVAS.md) y [ARRANQUE.md](planificacion-futura/ARRANQUE.md), usar spec/plan/tasks/analysis activos, comenzar T043. La ruta de copia oficial del encabezado es la última registrada por Claude; confirmarla en la sesión real antes de validar transferencia. El commit base es el padre del commit de publicación documental, actualizar/verificar referencia real al recibir según validador. No se declara transferencia validada desde ChatGPT. Los apartados históricos que siguen describen la auditoría anterior y quedan sustituidos donde indiquen receptor Codex inmediato, cierre previo, nuevas ramas, merge necesario o pruebas por bloque. La entrega actual es de planificación a implementación, no una auditoría aprobada. Al final de A–N y verificación global, Claude genera handoff real a Codex con T040, SHA de código, pruebas y estado verificación. Mantener permisos de publicación y merge separados.
+
+## Qué debía revisar Codex en la fase histórica
 
 La lista M4 de `tasks.md`. En particular:
 
@@ -102,3 +106,7 @@ No se han ejecutado hooks, transferencia ni auditoria locales desde ChatGPT. Est
 Consultar [APROBACIONES.md](planificacion-futura/APROBACIONES.md), registro completo con 14 specs, planes y 224 tareas aprobadas fijadas por commit y blobs. El propietario aprueba cierre de 0096 cuando se valide y **NO autoriza integrarla en main**. Autonomía de Claude en todos los bloques aprobados respetando dependencias; auditoría global al final solo si las reglas lo permiten; publicación de cada futura implementación y cada merge requieren permiso específico. No volver a preguntar por el mismo contenido aprobado, por cierre condicionado ni por repetición de CI histórica. No inventar aprobaciones de cambios sustantivos nuevos.
 
 CI remota de 5949892 confirmada SUCCESS ([run 48755293289](https://github.com/juanfranciscofernandezherreros/garmin-claude/actions/runs/48755293289)); delta desde dfc5ae9: solo handoff.md. Esta publicación de aprobaciones añade documentos, revisar SHA vigente y evidencia aplicable. Siguiente tarea sigue siendo T040 (Codex independiente, transferencia real y auditoría con evidencias), luego Claude completa T041/T042 con aprobación final ya concedida si se validan. Detenerse antes de merge. Bloque A puede prepararse, no implementarse hasta que 0096 esté válidamente en main. No abrir rama apilada ni copiar código de 0096 a otra rama por atajo. No hay nueva ejecución local de pruebas ni validadores.
+
+## Nueva entrega autorizada a Claude Code
+
+El propietario ha elegido expresamente una rama única 0096, una batería final global, corrección autónoma, registro de metas no alcanzadas y backlog para nuevos defectos; permite adaptaciones técnicas, dependencias y contratos/migraciones compatibles dentro de alcance. Las reglas se adaptaron explícitamente a este programa. Comenzar T043 tras verificar localmente la recepción; continuar por A–N y la verificación final antes de T040–T042. No volver a pedir aprobaciones del mismo contenido ni esperar integración. No declarar «LISTO PARA CODEX: SÍ» de la implementación hasta evidencia real; la presente entrega es de planificación. El informe audit.md histórico sigue sin modificar y no autoriza integración. Sin push de implementación o merge sin autorización específica.

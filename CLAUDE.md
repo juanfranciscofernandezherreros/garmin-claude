@@ -1,5 +1,8 @@
 # garmin-claude
 
+**Excepción aprobada, solo 0096:** consultar la sección «Excepción temporal aprobada: programa 0096» de la constitución y `specs/0096-auditoria-rendimiento/planificacion-futura/DECISIONES-DEFINITIVAS.md`. En esa rama se amplía la spec activa y se ejecuta A–N sin crear nuevas ramas ni pedir otra vez las aprobaciones. Pruebas de aceptación agrupadas al final de todas las implementaciones; no se aplazan hooks, seguridad, diagnósticos previos imprescindibles, validaciones focalizadas necesarias ni auditorías obligatorias. Commits locales y registro de decisiones; corrección autónoma dentro de alcance, objetivos de rendimiento no alcanzados se registran, nuevos defectos fuera de alcance al backlog. No se relajan privacidad, equivalencia, verificación ni puerta de auditoría. No push de implementación ni merge sin permiso específico. Las instrucciones ordinarias de abajo se aplican salvo esta excepción expresa, que caduca al cerrar 0096.
+
+
 Panel personal de entrenamiento: descarga Garmin Connect, guarda en un PostgreSQL local y genera un dashboard
 (una sola web de React conectada a la API local) para preparar la Media Maratón de Madrid del 4 de abril de 2027.
 

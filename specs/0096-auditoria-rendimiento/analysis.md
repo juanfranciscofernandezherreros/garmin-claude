@@ -51,3 +51,38 @@ A petición del propietario se han ampliado las 42 tareas aprobadas, conservando
 - A06: T040–T042 explicitan coordinación del cierre y validez de auditoría; si la regla local exige otro orden o revisión final, elevar discrepancia al propietario, no cerrar/integrar con auditoría inválida.
 - Las matrices incluyen operaciones iniciales confirmadas en routers, scripts de package.json y pestañas aprobadas. T002 confirma detalles contra OpenAPI y UI existentes; no se inventan funciones ni se amplía alcance. Los comandos de módulos nuevos son propuestas y se verifican tras crearlos.
 - 0/42 tareas ejecutadas; 0/9 mejoras completadas. La siguiente tarea es T001; si una precisión implica un requisito nuevo, volver al propietario antes de realizarla.
+
+## Análisis de coherencia de ampliación — 2026-12-11 (activo)
+
+Se revisó estáticamente el contenido aprobado, la constitución y reglas, los hooks de rama y el validador de specs. No se ha ejecutado speckit-analyze local ni auditoría. La aprobación previa de 14 bloques/224 tareas y las diez decisiones posteriores autorizan consolidar las fases en la spec 0096. Las 112 unidades se preservan exactamente una vez, con trazabilidad por bloque y requisitos/criterios añadidos. Los puntos comunes se consolidan sin repetir pruebas por bloque. T040–T042 históricas siguen pendientes y se ejecutan al cierre global, no antes; T043 es recepción. No se requiere merge de 0096 para iniciar A porque la rama ya contiene el harness. No se modifican hooks, validador ni workflow. Los resultados históricos no son pruebas del producto ampliado.
+
+| Bloque | Origen | Requisito | Criterio | Tareas |
+|---|---|---|---|---|
+| A | 0096/P10, 0096/P27, 0096/P28 | FR-015 | SC-009 | T044–T057 |
+| B | 0096/P12, 0096/P13, 0096/P14 | FR-016 | SC-010 | T058–T071 |
+| C | 0096/P15, 0096/P16, 0096/P19 | FR-017 | SC-011 | T072–T085 |
+| D | 0096/P17, 0096/P18 | FR-018 | SC-012 | T086–T095 |
+| E | 0096/P20 | FR-019 | SC-013 | T096–T101 |
+| F | 0096/P21 | FR-020 | SC-014 | T102–T107 |
+| G | 0096/P22, 0096/P23, 0096/P24, 0096/P25, 0096/P26 | FR-021 | SC-015 | T108–T129 |
+| H | 0096/P11 | FR-022 | SC-016 | T130–T135 |
+| I | 0096/P3 | FR-023 | SC-017 | T136–T141 |
+| J | 0096/P4, 0096/P7 | FR-024 | SC-018 | T142–T151 |
+| K | 0096/P5 | FR-025 | SC-019 | T152–T157 |
+| L | 0096/P6 | FR-026 | SC-020 | T158–T163 |
+| M | 0096/P8 | FR-027 | SC-021 | T164–T169 |
+| N | 0096/P1, 0096/P2, 0096/P9 | FR-028 | SC-022 | T170–T183 |
+| Transversal | Global | FR-029 | SC-023 | T043, T184–T191, T040–T042 |
+
+### Resolución de contradicciones
+
+- Constitución 6.0.0 y reglas explícitas: excepción limitada a 0096; la regla de rama por cambio se mantiene fuera de este programa. No crear nuevas ramas ni esperar integración.
+- FR-013 histórico no bloquea cambios productivos aprobados a partir de T043. P1–P28 pasan al alcance de ampliación sin duplicar backlog ni borrar histórico.
+- Pruebas al final de A–N, guardas, diagnósticos previos y validaciones focalizadas imprescindibles siguen activos. Criterios obligatorios no cumplidos no se dan por superados; objetivos de rendimiento no alcanzados se registran y se continúa. Condicionales requieren decisión demostrada.
+- Autonomía técnica dentro del alcance, dependencias compatibles seguras y cambios API/esquema recuperables aprobados; no autorización para datos reales, cambios destructivos, publicación de implementación, modificación administrativa remota ni merge.
+- Riesgo crítico: auditoría independiente final obligatoria, conservar cualquier intermedia obligatoria. No falsificar transferencia, resultados, estado o vigencia de auditoría. T040–T042 se coordinan con revisión final del delta documental. Auditoría histórica permanece bloqueada hasta revisión real.
+- P7/0085/P1: configurar check obligatorio en GitHub es acción administrativa distinta, preparar y verificar cuando haya autorización; no afirmar completado si no se puede acreditar. No detiene trabajo independiente; puede impedir cierre completo si es requisito obligatorio no verificado.
+
+### Resultado
+
+29 FR y 23 SC, 112 unidades de origen, 14 preparaciones y 14 puntos de control, T043 de recepción, 8 pasos globales y T040–T042 de cierre, además de T001–T039 verificadas. 149 tareas nuevas T043–T191; todas pendientes. Los diseños auxiliares de los paquetes son referencias aprobadas que deben confirmarse contra código actual durante T043 y las preparaciones. Esta revisión es documental; la ejecución, comprobaciones locales y la auditoría siguen pendientes. No se requieren nuevas decisiones rutinarias del propietario antes de iniciar T043.

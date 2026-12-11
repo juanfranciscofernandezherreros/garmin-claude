@@ -1,5 +1,8 @@
 # Proceso SDD
 
+**Excepción aprobada, solo 0096:** consultar la sección «Excepción temporal aprobada: programa 0096» de la constitución y `specs/0096-auditoria-rendimiento/planificacion-futura/DECISIONES-DEFINITIVAS.md`. En esa rama se amplía la spec activa y se ejecuta A–N sin crear nuevas ramas ni pedir otra vez las aprobaciones. Pruebas de aceptación agrupadas al final de todas las implementaciones; no se aplazan hooks, seguridad, diagnósticos previos imprescindibles, validaciones focalizadas necesarias ni auditorías obligatorias. Commits locales y registro de decisiones; corrección autónoma dentro de alcance, objetivos de rendimiento no alcanzados se registran, nuevos defectos fuera de alcance al backlog. No se relajan privacidad, equivalencia, verificación ni puerta de auditoría. No push de implementación ni merge sin permiso específico. Las instrucciones ordinarias de abajo se aplican salvo esta excepción expresa, que caduca al cerrar 0096.
+
+
 Todo cambio del proyecto (código, plan, interfaz, documentación o configuración) lleva su spec. **Desde la spec 0077 se hace con Spec Kit** (spec 0076); las specs 0001–0076 siguen con el formato antiguo, que se describe en [specs/README.md](../../specs/README.md) y no se convierte.
 
 ## Con Spec Kit (specs nuevas)
@@ -37,4 +40,4 @@ Tienen `spec.md`, `backlog.md` y `tareas.md` (plantilla en `specs/_plantilla/`).
 
 ## Excepciones
 
-Las únicas excepciones al proceso son las erratas de una línea, los cambios de plan dictados en el chat (ver `plan.md`) y los apuntes de peso (ver `peso.md`). Aun así se registran en `CHANGELOG.md` con «sin spec».
+Además de la excepción temporal 0096 indicada al inicio, las únicas excepciones ordinarias al proceso son las erratas de una línea, los cambios de plan dictados en el chat (ver `plan.md`) y los apuntes de peso (ver `peso.md`). Aun así se registran en `CHANGELOG.md` con «sin spec».

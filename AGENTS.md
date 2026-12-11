@@ -1,5 +1,8 @@
 # AGENTS.md — contrato común de los agentes
 
+**Excepción aprobada, solo 0096:** consultar la sección «Excepción temporal aprobada: programa 0096» de la constitución y `specs/0096-auditoria-rendimiento/planificacion-futura/DECISIONES-DEFINITIVAS.md`. En esa rama se amplía la spec activa y se ejecuta A–N sin crear nuevas ramas ni pedir otra vez las aprobaciones. Pruebas de aceptación agrupadas al final de todas las implementaciones; no se aplazan hooks, seguridad, diagnósticos previos imprescindibles, validaciones focalizadas necesarias ni auditorías obligatorias. Commits locales y registro de decisiones; corrección autónoma dentro de alcance, objetivos de rendimiento no alcanzados se registran, nuevos defectos fuera de alcance al backlog. No se relajan privacidad, equivalencia, verificación ni puerta de auditoría. No push de implementación ni merge sin permiso específico. Las instrucciones ordinarias de abajo se aplican salvo esta excepción expresa, que caduca al cerrar 0096.
+
+
 Entrada de **Codex** y referencia común de **Claude Code** en garmin-claude (spec 0082). Aquí solo está cómo colaboran los agentes; las reglas de producto no se copian: se leen en su sitio.
 
 ## 1. Qué leer y qué manda
@@ -27,7 +30,7 @@ Si Codex no está disponible, Claude Code hace todo el flujo como hasta ahora, c
 
 ## 3. Proceso SDD
 
-Un solo proceso: el de la regla `sdd.md`, con Spec Kit 1.4.6 y la misma carpeta `.specify/` (plantillas en español, 4 cifras, extensión `git`).
+Salvo la ampliación temporal 0096 indicada al inicio, un solo proceso: el de la regla `sdd.md`, con Spec Kit 1.4.6 y la misma carpeta `.specify/` (plantillas en español, 4 cifras, extensión `git`).
 
 - En Codex, los comandos son skills de `.agents/skills/`: `$speckit-specify`, `$speckit-clarify`, `$speckit-plan`, `$speckit-tasks` y `$speckit-analyze` (y los `$speckit-git-*` que lanzan sus *hooks*). Los genera Spec Kit: no se editan a mano.
 - En Claude Code, los `/speckit-*` del usuario.

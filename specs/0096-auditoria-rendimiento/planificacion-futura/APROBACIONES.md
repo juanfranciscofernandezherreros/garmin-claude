@@ -1,5 +1,7 @@
 # Aprobaciones y autorizaciones del propietario — hoja de ruta 0096
 
+**Decisiones posteriores:** leer [DECISIONES-DEFINITIVAS.md](DECISIONES-DEFINITIVAS.md), aprobadas el 2026-12-11 después de este registro. Modifican rama (única 0096), pruebas (globales), autonomía técnica y entrega, y sustituyen el bloqueo anterior de necesitar integrar 0096 antes de A. El manifest de las 14 specs/planes y las 224 tareas sigue aprobado y no se modifica. El veto de merge y los permisos específicos de publicación futura se mantienen.
+
 **Fecha:** 2026-12-11. **Versión de contenido aprobada:** `594989269c2f6528f17f8dcaf3abcae6041aa624`, rama `chore/0096-auditoria-rendimiento`. Este registro reproduce las ocho decisiones expresas del propietario dadas mediante el formulario de ChatGPT. La publicación documental de estas decisiones en GitHub está expresamente solicitada; no constituye autorización de publicación de futuras implementaciones.
 
 ## Decisiones vinculantes

@@ -132,11 +132,141 @@ Como propietario, quiero un informe accionable que separe los problemas demostra
 - No versionar perfiles, capturas, trazas o registros con información personal, credenciales, rutas identificativas o payloads reales. Usar métricas agregadas y fixtures sintéticos.
 - Una futura medición sobre datos reales requeriría autorización y alcance separados, manteniendo las evidencias privadas y agregadas.
 
+## Ampliación aprobada del alcance — 2026-12-11
+
+El propietario aprueba expresamente las 14 specs, sus planes y las 224 tareas de contenido fijadas en [APROBACIONES.md](planificacion-futura/APROBACIONES.md), y posteriormente autoriza reunirlas como un único programa en esta misma rama y spec mediante [DECISIONES-DEFINITIVAS.md](planificacion-futura/DECISIONES-DEFINITIVAS.md). La fase inicial de auditoría mantiene sus resultados, límites y requisitos históricos FR-001–FR-014/SC-001–SC-008. **FR-012 y FR-013** y **SC-006/SC-007** limitaban la fase de diagnóstico: desde T043 se amplía expresamente la implementación a P1–P28, cambios productivos, contratos API, esquema y dependencias justificadas, con equivalencia deportiva, privacidad, compatibilidad y recuperación. Los criterios históricos se evalúan respecto al commit de la fase de auditoría, no prohíben la fase posterior. La línea base no se reescribe. T040–T042 se aplazan al cierre conjunto; no se declara auditoría aprobada ni se repiten sus pruebas locales. Aporta fluidez, fiabilidad y comprensión del progreso de media maratón sin modificar objetivos ni cálculos aprobados.
+
+### Historias de la ampliación
+
+### Historia 6 - Infraestructura de medición fiable (Prioridad: P1)
+
+Como propietario, quiero infraestructura de medición fiable según los pendientes P10, P27, P28, sin perder funcionalidad ni precisión del entrenamiento. Comenzar tras T043. Prioridad: procedencia y aislamiento antes de medir; diagnóstico de detector de navegador, compilación histórica y harness. No volver a medir con el build no aislado.
+
+**Prueba independiente**: SC-009, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 7 - Conexiones PostgreSQL y caché (Prioridad: P1)
+
+Como propietario, quiero conexiones postgresql y caché según los pendientes P12, P13, P14, sin perder funcionalidad ni precisión del entrenamiento. Tras preparar A. Conservar transacciones, aislamiento, rollback, ciclo de vida de pool y huella. P14 requiere perfil residual de P12/P13; medir solo el diagnóstico imprescindible, no la suite.
+
+**Prueba independiente**: SC-010, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 8 - Lectura eficiente del histórico y JSON (Prioridad: P1)
+
+Como propietario, quiero lectura eficiente del histórico y json según los pendientes P15, P16, P19, sin perder funcionalidad ni precisión del entrenamiento. Tras B implementado. Inventariar campos/consumidores y snapshot consistente; detalle selectivo sin N+1, coordinar contrato con D.
+
+**Prueba independiente**: SC-011, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 9 - API por pestañas y redundancia (Prioridad: P1)
+
+Como propietario, quiero api por pestañas y redundancia según los pendientes P17, P18, sin perder funcionalidad ni precisión del entrenamiento. Tras C. Inventariar contrato y duplicidad semántica antes de eliminar campos; conservar compatibilidad, regenerar cliente y OpenAPI.
+
+**Prueba independiente**: SC-012, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 10 - Cálculos incrementales (Prioridad: P1)
+
+Como propietario, quiero cálculos incrementales según los pendientes P20, sin perder funcionalidad ni precisión del entrenamiento. Tras C/D. Mapa fuente→vistas e invalidación por usuario/fecha/versión; reconstrucción completa de referencia.
+
+**Prueba independiente**: SC-013, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 11 - Arranque (Prioridad: P1)
+
+Como propietario, quiero arranque según los pendientes P21, sin perder funcionalidad ni precisión del entrenamiento. Tras A/B/D; separar compilación, procesos y contenido visible. No cerrar procesos ajenos.
+
+**Prueba independiente**: SC-014, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 12 - Frontend y gráficas (Prioridad: P1)
+
+Como propietario, quiero frontend y gráficas según los pendientes P22, P23, P24, P25, P26, sin perder funcionalidad ni precisión del entrenamiento. Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia justifica. React solo pinta.
+
+**Prueba independiente**: SC-015, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 13 - Sincronización fiable (Prioridad: P1)
+
+Como propietario, quiero sincronización fiable según los pendientes P11, sin perder funcionalidad ni precisión del entrenamiento. Independiente, tras G por orden de ejecución o antes si bloquea una dependencia. Garmin simulado, sin alterar pausas.
+
+**Prueba independiente**: SC-016, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 14 - Calidad y modularidad (Prioridad: P1)
+
+Como propietario, quiero calidad y modularidad según los pendientes P3, sin perder funcionalidad ni precisión del entrenamiento. Tras cambios estructurales. Mantener CLI, equivalencia, arquitectura y concurrencia.
+
+**Prueba independiente**: SC-017, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 15 - Pruebas y CI (Prioridad: P1)
+
+Como propietario, quiero pruebas y ci según los pendientes P4, P7, sin perder funcionalidad ni precisión del entrenamiento. Tras cambios de producto; escribir pruebas y controles deterministas. No lanzar suites por bloque. Configuración de protección remota es una acción administrativa distinta: preparar diseño y verificar cuando exista permiso; no afirmar required check activo sin evidencia ni cambiar reglas remotas sin autorización específica.
+
+**Prueba independiente**: SC-018, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 16 - Seguridad y privacidad (Prioridad: P1)
+
+Como propietario, quiero seguridad y privacidad según los pendientes P5, sin perder funcionalidad ni precisión del entrenamiento. Invariantes de seguridad desde T043 y todos los bloques; consolidar después de cambios. Sin acceso real, sin abrir red, sin credenciales.
+
+**Prueba independiente**: SC-019, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 17 - Backups y migraciones (Prioridad: P1)
+
+Como propietario, quiero backups y migraciones según los pendientes P6, sin perder funcionalidad ni precisión del entrenamiento. Coordinar migraciones desde C/D/K; ensayos con base sintética, recuperación verificable, ninguna migración real ni backup de salud real.
+
+**Prueba independiente**: SC-020, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 18 - Diseño y accesibilidad (Prioridad: P1)
+
+Como propietario, quiero diseño y accesibilidad según los pendientes P8, sin perder funcionalidad ni precisión del entrenamiento. Tras G; conservar contenido y estilo aprobado; matriz sintética, teclado, foco y revisión manual real.
+
+**Prueba independiente**: SC-021, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Historia 19 - Consolidación y madurez (Prioridad: P2)
+
+Como propietario, quiero consolidación y madurez según los pendientes P1, P2, P9, sin perder funcionalidad ni precisión del entrenamiento. Tras A–M implementados. Preparar comparación global y cobertura residual; no duplicar código de hijos, no cerrar padres antes de verificar todos sus alcances.
+
+**Prueba independiente**: SC-022, en la batería final global (diagnóstico y guardas previas imprescindibles no se aplazan).
+
+### Requisitos adicionales
+
+- **FR-015** (A, P10, P27, P28): DEBE implementar y verificar el alcance aprobado de Infraestructura de medición fiable; P10: benchmark reparado, pruebas y guía. P27: metadatos verificables, tests, guía y evidencias nuevas identificables. P28: compilación aislada, tests y guía.
+- **FR-016** (B, P12, P13, P14): DEBE implementar y verificar el alcance aprobado de Conexiones PostgreSQL y caché; P12: gestor y configuración acotados, tests, métricas y docs. P13: implementación y pruebas, métrica de escaneo y aviso. P14: estudio residual, decisión aprobada y código/tests solo si justificado.
+- **FR-017** (C, P15, P16, P19): DEBE implementar y verificar el alcance aprobado de Lectura eficiente del histórico y JSON; P15: repositorio/servicios optimizados, mapa de campos y golden tests. P16: acceso selectivo, cliente y tests de contrato si corresponde. P19: cambios selectivos, pruebas y perfil comparativo.
+- **FR-018** (D, P17, P18): DEBE implementar y verificar el alcance aprobado de API por pestañas y redundancia; P17: contratos aprobados, schemas, cliente, matriz de payloads. P18: informe cuantitativo y cambio condicional.
+- **FR-019** (E, P20): DEBE implementar y verificar el alcance aprobado de Cálculos incrementales; P20: mapa, código, tests de equivalencia.
+- **FR-020** (F, P21): DEBE implementar y verificar el alcance aprobado de Arranque; P21: mejoras lanzador/montaje, pruebas y evidencia por fase.
+- **FR-021** (G, P22, P23, P24, P25, P26): DEBE implementar y verificar el alcance aprobado de Frontend y gráficas; P22: optimización de Forma y tests. P23: cambios focalizados y evidencia de causa. P24: cambios y pruebas de equivalencia. P25: estudio y cambio condicional con tests. P26: chunks y guía, pruebas.
+- **FR-022** (H, P11): DEBE implementar y verificar el alcance aprobado de Sincronización fiable; P11: corrección trazable y pruebas, contrato/docs si cambia con aprobación.
+- **FR-023** (I, P3): DEBE implementar y verificar el alcance aprobado de Calidad y modularidad; P3: módulos cohesionados, tests de arquitectura y equivalencia, CLI intacta.
+- **FR-024** (J, P4, P7): DEBE implementar y verificar el alcance aprobado de Pruebas y CI; P4: informe de cobertura/eficacia, tests y estrategia de regresión; incorporar P10/P27/P28 según sus fichas. P7: workflow y política de CI aprobados, checks y documentación, evidencia de configuración si autorizada.
+- **FR-025** (K, P5): DEBE implementar y verificar el alcance aprobado de Seguridad y privacidad; P5: amenazas, matriz de riesgos, remediaciones y excepciones justificadas.
+- **FR-026** (L, P6): DEBE implementar y verificar el alcance aprobado de Backups y migraciones; P6: procedimiento reproducible y herramientas locales aprobadas, manifiesto sin datos, informe de recuperación.
+- **FR-027** (M, P8): DEBE implementar y verificar el alcance aprobado de Diseño y accesibilidad; P8: inventario, cambios UI aprobados, capturas/snapshots sintéticos y criterios por pestaña.
+- **FR-028** (N, P1, P2, P9): DEBE implementar y verificar el alcance aprobado de Consolidación y madurez; P1: mapa de cambios y comparación global; `ARQUITECTURA.md` y criterios actualizados por cada spec. P2: matriz UI, mapa de datos, resultados de cada hijo. P9: documentación coherente, informe comparativo y registro de pendientes restantes.
+- **FR-029**: DEBE aplicar el procedimiento temporal aprobado: misma rama, implementación autónoma compatible, una batería global de aceptación, guardas/diagnóstico imprescindible y auditoría independiente real; dependencias nuevas justificadas y seguras, API/esquema compatibles y recuperables, registro de decisiones, backlog para defectos nuevos. No datos reales, no publicación/merge sin permiso específico. Las metas incumplidas se registran y se continúa, sin falsear criterios obligatorios.
+
+### Criterios adicionales
+
+- **SC-009** (A): P10: ejecución histórica con fixtures, JSON válido, cero errores no previstos, código de salida correcto y sin red real; registrar no comparabilidad si existe. P27: reconstruir código de medición de una ejecución nueva y repetir selección; no reescribir ni certificar retroactivamente evidencias 0096 con A-002. P28: hashes de artefactos preexistentes idénticos antes/después en copia de prueba, ausencia de temporales propios tras fallo, medición reproducible; no alterar A-001 histórico. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-010** (B): P12: API caliente p95 frente a 228 ms, conexión antes 80–100 ms; objetivo conjunto P12/P13 ≤60 ms p95 (tentativo), no adjudicar todo a P12; 304, invalidación, concurrencia, aislamiento, fallos y sin fuga de recursos. P13: reducir coste de 35–45 ms por petición sin perder detección acordada; comparar p50/p95/304 junto con P12 y conservar contenido. P14: huella correcta y reducción demostrada sin perder invalidaciones; si no compensa, registrar descarte motivado aprobado, no marcar como optimización implementada. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-011** (C): P15: leer_todo 680 ms de referencia y reconstrucción 1–1,4 s; meta conjunta P15/P16/P19 p50 ≤600 ms con 500; reducir memoria y bytes sin cambiar cálculos, reportar p95 cuando n suficiente. P16: equivalencia de detalle y cálculos, descarga inicial reducida y latencia de detalle no degradada; no desplazar coste a una cascada de peticiones. P19: reducción demostrada frente a perfil leer_todo/serializar_dashboard, sin pérdida de precisión o contrato; objetivo combinado P15–P19, no sumar ganancias solapadas. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-012** (D): P17: 7,4 MB con 500 y 59 MB con 5000 de referencia; meta tentativa ≤1 MB de carga inicial ordinaria con 500 (compresión/método explícitos, sin detalle solicitado); equivalencia, API check, regresión de latencia y accesibilidad. P18: reducción medible de redundancia sin pérdida; si no confirmada, decisión de descarte aprobada y evidencia, no beneficio inventado. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-013** (E): P20: referencia composición 726 ms con 500; meta tentativa ≤250 ms para escenario equivalente, distinguir actualización parcial de reconstrucción; no presentar menor trabajo como aceleración de cálculo completo. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-014** (F): P21: reapertura 3,4–3,9 s → meta ≤1,5 s p50; compilación 6,6–6,9 s separada; contenido útil tras arranque meta ≤1,2 s. Mantener resultado funcional y guardas. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-015** (G): P22: carga móvil emulado 2,8 s → meta ≤800 ms p50; cambio móvil 1,2 s y escritorio 194 ms (meta escritorio ≤100 ms); conservar gráficos exactos, accesibilidad y ausencia de fugas. P23: reducción de renders/coste en escenarios identificados, sin datos obsoletos, fugas ni regresión de navegación/edición; si no mejora, retirar propuesta o justificar. P24: filtro móvil 323 ms → meta inicial ≤150 ms (aspiración ≤100); detalle móvil 787 ms → meta inicial ≤300 ms (aspiración más exigente a validar); escritorio filtro 46 ms no debe degradarse sin explicación. P25: mejora relevante con 2500/5000 o límite, sin romper accesibilidad ni encontrar elementos; descarte motivado si coste/beneficio desfavorable. P26: reducción medible de carga inicial sin degradación injustificada de primera navegación; comparar bruto/comprimido y caché fría/caliente, no contar solo tamaño total. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-016** (H): P11: una lista fallida no se declara éxito total; recuperación e idempotencia, pausas sin cambios, API/UI coherentes, cero acceso Garmin real. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-017** (I): P3: pruebas golden/contratos/CLI y arquitectura; test concurrente del logging; lint/tipos acordados, sin degradación de latencia ni cambios de comportamiento. No perseguir métricas de líneas por sí mismas. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-018** (J): P4: suite completa, cobertura inicial/final comparable, propiedades reproducibles, mutantes explicados y defectos representativos detectados; documentar exclusiones y tiempos. P7: PR de prueba autorizada/ejecución CI, casos de regresión deliberada detectados en fixtures y ejecución normal en verde; confirmar que el check obligatorio funciona. No afirmar CI requerida sin prueba de configuración. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-019** (K): P5: pruebas locales negativas Host/Origin, payload grande y errores, permisos y aislamiento, dependencias y logs sintéticos; no acceder a cuenta Garmin ni secretos del usuario. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-020** (L): P6: backup de fixture → restaurar en otra instancia → recuentos/checksums → operación API, migración desde versiones sintéticas admitidas, fallo simulado y recuperación. RPO/RTO medidos solo en entorno de prueba. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-021** (M): P8: matriz escritorio/tableta/móvil y temas, Playwright/axe, teclado y revisión manual registrada (no fingirla); no perder contenido ni rendimiento. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-022** (N): P1: equivalencia golden y contratos; comparación 100/500/2500/5000/20000 o límite reproducible; p95 caliente y p50 frío, CPU, RSS y bytes. No marcar P1 hecho hasta completar hijos y alcance restante aprobado. P2: navegación, renderizado, filtro, detalle, estados, foco, teclado, consola, scroll y equivalencia; p50/p95 según n; no llamar INP de campo a latencia sintética. Cerrar solo con cobertura total aprobada. P9: comprobaciones docs/specs/reglas, enlaces y CLI, suites y auditoría independiente del commit; no prometer 10/10 si quedan riesgos o evidencia incompleta. Los objetivos numéricos son metas, no condición de bloquear avance; conservar invariantes y comprobar resultados reales.
+- **SC-023**: todas las unidades tienen evidencia, verificación global completa con comprobaciones obligatorias en OK, documentación regenerada, transferencia y auditoría independiente de riesgo crítico válidas; registrar objetivos no alcanzados y límites, riesgos residuales y estado real de pendientes. No cerrar si queda obligación incumplida. La decisión del propietario aprueba cierre cuando se valide y no autoriza merge.
+
+### Datos y exclusiones
+
+Conservar PostgreSQL local y usuario_actual(), React solo pinta, sin servicios externos de datos, sin cambios de plan deportivo ni Garmin real. Diseños candidatos de API/migraciones se pueden adaptar dentro de alcance aprobado preservando compatibilidad y recuperación; probar solo en instancia sintética. Cambios nuevos fuera de alcance van a P29+; no ampliar objetivos ni iniciar acciones administrativas remotas sin permiso específico. No reducir seguridad o trazabilidad para ganar latencia.
+
 ## Pendientes fuera de alcance
 
-La tabla siguiente es el registro de seguimiento de la hoja de ruta hacia el 10/10; no se crea un backlog.md paralelo. La ejecución de la auditoría se sigue en [tasks.md](tasks.md), marcando cada tarea con `[X]` solo tras verificarla.
+La tabla siguiente es el registro canónico de seguimiento. P1–P28, originalmente fuera de alcance de la auditoría, quedan incorporados al programa ampliado aprobado el 2026-12-11; P29+ serán nuevos pendientes fuera de alcance. Se conserva esta cabecera para el validador. No se crea backlog.md paralelo. La ejecución de la auditoría se sigue en [tasks.md](tasks.md), marcando cada tarea con `[X]` solo tras verificarla.
 
-Cada spec posterior que resuelva un pendiente deberá citar su referencia de origen (por ejemplo, `0096/P12`) en las tareas correspondientes y actualizar esta tabla conforme a las reglas SDD: `pendiente` → `en curso (spec NNNN, Tnnn)` al comenzar → `hecho (spec NNNN, Tnnn)` al verificar la resolución completa. Si se divide una mejora, registrar las subtareas o pendientes derivados y no cerrar el pendiente original hasta verificar todo su alcance. Si se descarta, registrar el motivo y la decisión del propietario. Añadir nuevos pendientes detectados durante la auditoría con identificador único, evidencia de origen, prioridad y estado; revisar su prioridad tras medir. No reservar números de futuras specs ni dar por implementadas las mejoras al cerrar la auditoría 0096.
+La ampliación actual resuelve los pendientes en esta misma spec 0096 y usa IDs de tasks.md activo. Para cambios futuros fuera de la ampliación, cada spec posterior que resuelva un pendiente deberá citar su referencia de origen (por ejemplo, `0096/P12`) en las tareas correspondientes y actualizar esta tabla conforme a las reglas SDD: `pendiente` → `en curso (spec NNNN, Tnnn)` al comenzar → `hecho (spec NNNN, Tnnn)` al verificar la resolución completa. Si se divide una mejora, registrar las subtareas o pendientes derivados y no cerrar el pendiente original hasta verificar todo su alcance. Si se descarta, registrar el motivo y la decisión del propietario. Añadir nuevos pendientes detectados durante la auditoría con identificador único, evidencia de origen, prioridad y estado; revisar su prioridad tras medir. No reservar números de futuras specs. No dar por implementadas mejoras sin verificación final de la ampliación. Las propuestas condicionales descartadas quedan documentadas como tales; no fingir estado hecho.
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
@@ -224,3 +354,5 @@ Origen cuantitativo: [informe-final.md](informe-final.md), [índice de evidencia
 - 2026-12-11 — Se completa preparación documental de los 14 bloques con investigación, modelo, quickstart y checklist, contratos C/D/H, guía de arranque y recepción técnica A. Se incorpora CI remota verde de PR #75 (run 48745163378, head d022074), sin repetir CI local ni alterar histórico. Ver planificacion-futura/ARRANQUE.md y evidencias/ci-remota.md. Los 28 estados siguen pendientes; la auditoría histórica debe reevaluarse en SHA vigente y futuras specs requieren aprobación real. Publicación por API, sin hooks locales.
 
 - 2026-12-11 — El propietario aprueba expresamente el cierre de 0096 cuando se valide, las especificaciones de los 14 bloques y sus planes y 224 tareas de la versión 594989269c2f6528f17f8dcaf3abcae6041aa624. Autoriza autonomía de implementación respetando dependencias; prefiere auditoría global si las reglas lo permiten, sin dispensar las obligatorias; exige autorización por cada publicación futura y cada merge. NO autoriza integrar 0096. Registro íntegro y manifest de artefactos en [planificacion-futura/APROBACIONES.md](planificacion-futura/APROBACIONES.md). Mantener T040–T042 pendientes hasta verificación real, P1–P28 pendientes, no repetir CI local histórica. Publicación documental solicitada por el propietario mediante API sin hooks locales.
+
+- 2026-12-11 — El propietario aprueba expresamente la spec ampliada 0096, el plan ampliado y la reorganización de sus tareas según las diez decisiones de [DECISIONES-DEFINITIVAS.md](planificacion-futura/DECISIONES-DEFINITIVAS.md). Se mantienen las aprobaciones de las 14 specs y planes/224 tareas del manifest APROBACIONES.md. Una sola rama, pruebas globales al final, autonomía técnica compatible y auditoría independiente final salvo obligatorias intermedias. Se aprueba la adaptación temporal de constitución 6.0.0 y reglas SDD; no se integra en main ni se autoriza publicar implementación sin permiso específico. Las 39 tareas históricas se conservan; T040–T042 se aplazan al cierre conjunto y T043 es la siguiente tarea. Los 28 pendientes no se marcan hechos. Publicación documental solicitada mediante API, sin hooks locales ni nuevas pruebas.

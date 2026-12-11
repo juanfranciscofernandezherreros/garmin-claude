@@ -1,5 +1,7 @@
 # Garmin Claude — Plan detallado de ejecución del backlog
 
+**ACTUALIZACIÓN VINCULANTE 2026-12-11:** [DECISIONES-DEFINITIVAS.md](planificacion-futura/DECISIONES-DEFINITIVAS.md) sustituye las instrucciones anteriores incompatibles: A–N se ejecutan en la rama y spec 0096 ya ampliada; una batería global al finalizar todos los bloques, no una por bloque. Autonomía técnica aprobada, fallos propios corregir/verificar, metas incumplidas registrar y continuar, nuevos defectos al backlog. No merge ni publicación de implementación sin autorización. Usar tasks.md activo (T043 primero). Los textos históricos que siguen se conservan como fuente de las 112 unidades y 224 tareas, no como una puerta de rama o aprobación adicional. Guardas, diagnósticos y auditorías obligatorias siguen activos.
+
 **Fecha:** 2026-12-11. **Origen:** spec 0096, rama `chore/0096-auditoria-rendimiento`, commit remoto `e1e24374fd9f1e6d840c26643eef35b21fe50622`.
 
 **Estado:** contenido de las 14 specs, planes y 224 tareas aprobado expresamente el 2026-12-11; ver [registro de aprobaciones](planificacion-futura/APROBACIONES.md). La implementación queda condicionada a materialización real y puertas SDD, no es un `tasks.md` activo ni un `handoff.md` real. El registro único de estados P1–P28 continúa en `specs/0096-auditoria-rendimiento/spec.md`. No copiar este documento como un segundo backlog con estados independientes. Incorporar el detalle a las futuras specs mediante Spec Kit.

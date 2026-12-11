@@ -1,5 +1,7 @@
 <!--
 Informe de sincronización
+- Versión: 5.0.0 → 6.0.0 (mayor: excepción temporal de los principios III, VII, VIII y IX, spec 0096; decisión expresa del propietario de 2026-12-11).
+- Se conserva el proceso ordinario y todos los controles de privacidad, seguridad, verificación, auditoría e integración. La excepción solo aplica al programa ampliado de 0096 y caduca con su cierre.
 - Versión: 4.0.1 → 5.0.0 (mayor: cambian los principios VI y VII; spec 0095)
 - Principio VI: «Una interfaz conectada». Se retiran el HTML autocontenido, la APK de Cordova, la app nativa en Kotlin, Connect IQ y la paridad entre salidas; queda React conectado a FastAPI y PostgreSQL.
 - Principio VII: la verificación pasa a ser API, React (diez secciones, accesibilidad, fixtures) y CI; ya no hay regeneración del dashboard ni navegador sobre HTML.
@@ -104,6 +106,10 @@ Codex y Claude Code trabajan con **un solo proceso SDD**, esta constitución y l
 - Entre llamadas a la API de Garmin en bucle se mantiene la pausa existente.
 - Windows 11, PowerShell y Git Bash (rutas con `\` en PowerShell y `/c/...` en Git Bash); los `.bat` con CRLF y rutas relativas.
 
+## Excepción temporal aprobada: programa 0096 (2026-12-11)
+
+Solo para la spec `0096-auditoria-rendimiento` en la rama `chore/0096-auditoria-rendimiento`, el propietario aprueba ampliar el cambio de auditoría a un programa único de mejora A–N, conforme a sus decisiones definitivas. La referencia normativa detallada es `specs/0096-auditoria-rendimiento/planificacion-futura/DECISIONES-DEFINITIVAS.md`. Esta excepción prevalece únicamente sobre las disposiciones ordinarias incompatibles de los principios III, VII, VIII y IX y el flujo de trabajo: se amplían spec/plan/tasks/analysis existentes sin recrear rama; no se requieren 14 nuevas ramas ni aprobaciones repetidas del contenido aprobado. Una batería de aceptación global al terminar A–N; preparar tests durante implementación, mantener guardas, hooks, diagnósticos previos imprescindibles, verificación focalizada necesaria y auditorías intermedias obligatorias. Corregir fallos propios y verificar sin permiso rutinario; metas de rendimiento no alcanzadas se registran y no detienen el avance si invariantes y criterios obligatorios siguen satisfechos. Adaptación técnica, dependencias justificadas, API y migraciones compatibles dentro de alcance aprobadas, preservando privacidad, seguridad, funciones y recuperación; nuevos defectos fuera de alcance al backlog. Nunca leer datos reales, modificar objetivos deportivos, abrir red, debilitar controles ni marcar tareas no verificadas. Auditoría independiente final obligatoria por riesgo crítico, CI y validadores reales en OK antes del cierre; dos ciclos de auditoría como máximo según AGENTS.md. No push de futuras implementaciones, PR nueva, merge, etiqueta ni despliegue sin permiso específico; integración 0096 sigue denegada. Commits locales en rama válida y hooks activos. La única excepción de publicación por API es este registro documental solicitado por el propietario; los agentes locales deben validar hooks antes de editar. Caduca con cierre de 0096 y no aplica a otra spec/rama. El procedimiento ordinario permanece intacto.
+
 ## Flujo de trabajo
 
 0. Estado de Git y **rama del cambio** desde `main` (principio VIII, regla `git.md`).
@@ -125,4 +131,4 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 5.0.0 | **Aprobada**: 2026-12-09 | **Último cambio**: 2026-12-09
+**Versión**: 6.0.0 | **Aprobada**: 2026-12-11 | **Último cambio**: 2026-12-11

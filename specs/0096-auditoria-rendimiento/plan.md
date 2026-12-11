@@ -2,13 +2,53 @@
 
 **Carpeta**: `specs/0096-auditoria-rendimiento/` | **Fecha**: 2026-12-10 | **Spec**: [spec.md](spec.md)
 
-**Estado**: aprobado — por el propietario el 2026-12-10.
+**Estado**: aprobado — fase de auditoría el 2026-12-10 y ampliación A–N el 2026-12-11, por el propietario.
 
 **Entrada**: spec aprobada, commit ac170db6bf8438bdb0a42406a2fbdf1795965913; producto de referencia 3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d.
 
-## Resumen
+## Resumen histórico — fase de auditoría T001–T039
 
+La fase inicial se conserva tal como se aprobó; para implementación posterior prevalece la ampliación siguiente.
 Medir antes de optimizar. Crear una batería reproducible de mediciones aisladas, ejecutar una línea base de extremo a extremo y producir un informe priorizado. No modificar código de producción, cálculos, contrato, esquema, sincronización, UI ni caché. Los cambios se limitan a infraestructura de pruebas y documentación; si la instrumentación exige tocar producción, detener esa parte y solicitar revisión de alcance. No introducir nuevos servicios ni dependencias sin justificación.
+
+## Plan activo de ampliación — 2026-12-11
+
+Entrada: [DECISIONES-DEFINITIVAS.md](planificacion-futura/DECISIONES-DEFINITIVAS.md), [APROBACIONES.md](planificacion-futura/APROBACIONES.md), [tasks.md](tasks.md). Las 14 especificaciones/planes aprobados pasan a fases internas de la misma spec y rama. No ejecutar nuevo specify ni esperar merge 0096. Conservar la línea base del informe-final.md y las evidencias históricas; hacer nueva comparación global, no repetir la antigua batería. T043 activa recepción, T044–T183 implementan y preparan pruebas, T184–T191 verifican y documentan globalmente, T040–T042 quedan reservadas al cierre. Ajustar rutas/IDs y decisiones de diseño sin cambiar requisitos ni invariantes; registrar motivos/alternativas/evidencia. Cambios API/esquema dentro de alcance, dependencias compatibles/seguras/justificadas, migraciones recuperables, sin datos reales. Nuevos defectos ajenos van a P29+; corregir errores propios autónomamente. Objetivos de ms/bytes aspiracionales: registrar incumplimiento y seguir sin perder criterios obligatorios.
+
+| Fase | Diseño y dependencias | Artefacto técnico aprobado |
+|---|---|---|
+| A — Infraestructura de medición fiable | Comenzar tras T043. Prioridad: procedencia y aislamiento antes de medir; diagnóstico de detector de navegador, compilación histórica y harness. No volver a medir con el build no aislado. | [plan](planificacion-futura/A-medicion-fiable/plan.borrador.md) · [investigación](planificacion-futura/A-medicion-fiable/research.borrador.md) · [modelo](planificacion-futura/A-medicion-fiable/data-model.borrador.md) · [guía](planificacion-futura/A-medicion-fiable/quickstart.borrador.md) |
+| B — Conexiones PostgreSQL y caché | Tras preparar A. Conservar transacciones, aislamiento, rollback, ciclo de vida de pool y huella. P14 requiere perfil residual de P12/P13; medir solo el diagnóstico imprescindible, no la suite. | [plan](planificacion-futura/B-conexiones-cache/plan.borrador.md) · [investigación](planificacion-futura/B-conexiones-cache/research.borrador.md) · [modelo](planificacion-futura/B-conexiones-cache/data-model.borrador.md) · [guía](planificacion-futura/B-conexiones-cache/quickstart.borrador.md) |
+| C — Lectura eficiente del histórico y JSON | Tras B implementado. Inventariar campos/consumidores y snapshot consistente; detalle selectivo sin N+1, coordinar contrato con D. | [plan](planificacion-futura/C-lectura-historico/plan.borrador.md) · [investigación](planificacion-futura/C-lectura-historico/research.borrador.md) · [modelo](planificacion-futura/C-lectura-historico/data-model.borrador.md) · [guía](planificacion-futura/C-lectura-historico/quickstart.borrador.md) |
+| D — API por pestañas y redundancia | Tras C. Inventariar contrato y duplicidad semántica antes de eliminar campos; conservar compatibilidad, regenerar cliente y OpenAPI. | [plan](planificacion-futura/D-api-por-pestanas/plan.borrador.md) · [investigación](planificacion-futura/D-api-por-pestanas/research.borrador.md) · [modelo](planificacion-futura/D-api-por-pestanas/data-model.borrador.md) · [guía](planificacion-futura/D-api-por-pestanas/quickstart.borrador.md) |
+| E — Cálculos incrementales | Tras C/D. Mapa fuente→vistas e invalidación por usuario/fecha/versión; reconstrucción completa de referencia. | [plan](planificacion-futura/E-calculos-incrementales/plan.borrador.md) · [investigación](planificacion-futura/E-calculos-incrementales/research.borrador.md) · [modelo](planificacion-futura/E-calculos-incrementales/data-model.borrador.md) · [guía](planificacion-futura/E-calculos-incrementales/quickstart.borrador.md) |
+| F — Arranque | Tras A/B/D; separar compilación, procesos y contenido visible. No cerrar procesos ajenos. | [plan](planificacion-futura/F-arranque/plan.borrador.md) · [investigación](planificacion-futura/F-arranque/research.borrador.md) · [modelo](planificacion-futura/F-arranque/data-model.borrador.md) · [guía](planificacion-futura/F-arranque/quickstart.borrador.md) |
+| G — Frontend y gráficas | Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia justifica. React solo pinta. | [plan](planificacion-futura/G-frontend/plan.borrador.md) · [investigación](planificacion-futura/G-frontend/research.borrador.md) · [modelo](planificacion-futura/G-frontend/data-model.borrador.md) · [guía](planificacion-futura/G-frontend/quickstart.borrador.md) |
+| H — Sincronización fiable | Independiente, tras G por orden de ejecución o antes si bloquea una dependencia. Garmin simulado, sin alterar pausas. | [plan](planificacion-futura/H-sincronizacion-fiable/plan.borrador.md) · [investigación](planificacion-futura/H-sincronizacion-fiable/research.borrador.md) · [modelo](planificacion-futura/H-sincronizacion-fiable/data-model.borrador.md) · [guía](planificacion-futura/H-sincronizacion-fiable/quickstart.borrador.md) |
+| I — Calidad y modularidad | Tras cambios estructurales. Mantener CLI, equivalencia, arquitectura y concurrencia. | [plan](planificacion-futura/I-calidad/plan.borrador.md) · [investigación](planificacion-futura/I-calidad/research.borrador.md) · [modelo](planificacion-futura/I-calidad/data-model.borrador.md) · [guía](planificacion-futura/I-calidad/quickstart.borrador.md) |
+| J — Pruebas y CI | Tras cambios de producto; escribir pruebas y controles deterministas. No lanzar suites por bloque. Configuración de protección remota es una acción administrativa distinta: preparar diseño y verificar cuando exista permiso; no afirmar required check activo sin evidencia ni cambiar reglas remotas sin autorización específica. | [plan](planificacion-futura/J-pruebas-ci/plan.borrador.md) · [investigación](planificacion-futura/J-pruebas-ci/research.borrador.md) · [modelo](planificacion-futura/J-pruebas-ci/data-model.borrador.md) · [guía](planificacion-futura/J-pruebas-ci/quickstart.borrador.md) |
+| K — Seguridad y privacidad | Invariantes de seguridad desde T043 y todos los bloques; consolidar después de cambios. Sin acceso real, sin abrir red, sin credenciales. | [plan](planificacion-futura/K-seguridad/plan.borrador.md) · [investigación](planificacion-futura/K-seguridad/research.borrador.md) · [modelo](planificacion-futura/K-seguridad/data-model.borrador.md) · [guía](planificacion-futura/K-seguridad/quickstart.borrador.md) |
+| L — Backups y migraciones | Coordinar migraciones desde C/D/K; ensayos con base sintética, recuperación verificable, ninguna migración real ni backup de salud real. | [plan](planificacion-futura/L-resiliencia/plan.borrador.md) · [investigación](planificacion-futura/L-resiliencia/research.borrador.md) · [modelo](planificacion-futura/L-resiliencia/data-model.borrador.md) · [guía](planificacion-futura/L-resiliencia/quickstart.borrador.md) |
+| M — Diseño y accesibilidad | Tras G; conservar contenido y estilo aprobado; matriz sintética, teclado, foco y revisión manual real. | [plan](planificacion-futura/M-diseno-accesibilidad/plan.borrador.md) · [investigación](planificacion-futura/M-diseno-accesibilidad/research.borrador.md) · [modelo](planificacion-futura/M-diseno-accesibilidad/data-model.borrador.md) · [guía](planificacion-futura/M-diseno-accesibilidad/quickstart.borrador.md) |
+| N — Consolidación y madurez | Tras A–M implementados. Preparar comparación global y cobertura residual; no duplicar código de hijos, no cerrar padres antes de verificar todos sus alcances. | [plan](planificacion-futura/N-auditoria-final/plan.borrador.md) · [investigación](planificacion-futura/N-auditoria-final/research.borrador.md) · [modelo](planificacion-futura/N-auditoria-final/data-model.borrador.md) · [guía](planificacion-futura/N-auditoria-final/quickstart.borrador.md) |
+
+### Constitución y riesgo del diseño ampliado
+
+| Principio | Aplicación |
+|---|---|
+| I | Preservar objetivo y cálculos deportivos; mejorar fluidez, confianza y continuidad. |
+| II | No negociable: PostgreSQL local, usuario_actual(), loopback, sin datos reales ni credenciales en evidencias. |
+| III | Aprobación expresa del alcance ampliado, adaptación técnica y dependencias/contratos/migraciones dentro de alcance. Publicación/merge no concedidos. |
+| IV | Español, rutas y nombres de código existentes. |
+| V | Una fuente por dato; equivalencia, coherencia, no cálculos de producto duplicados. |
+| VI | Una React conectada a FastAPI; compatibilidad, a11y, sin fallback de datos reales. |
+| VII | Excepción 0096: batería global final, hooks/guardas/diagnósticos y validaciones focalizadas imprescindibles antes; sin marcar antes de evidencia; documentación oficial. |
+| VIII | Una ampliación de 0096 en su rama original; commits locales y hooks, sin reescribir ni tocar main. Permiso separado de publicación/integración. |
+| IX | Claude implementa todos los bloques, Codex audita al final y antes si obligatorio; riesgo final crítico por datos/esquema/seguridad/Git. Auditoría histórica permanece bloqueada hasta verificación independiente real. |
+
+### Verificación y entrega
+
+Una sola batería de aceptación al finalizar todos los bloques, con subchecks coordinados para no duplicar. Los diagnósticos necesarios para decidir cambios condicionales, guardas de aislamiento y validaciones de migración/compatibilidad indispensables para dependencias seguras son previos, no suites por bloque. No debilitar pruebas, CI, hooks ni validadores. Preparar tests durante implementación. Usar base/fixtures sintéticos, comparar equivalencia, cinco tamaños o límites reproducibles y matriz UI, conservar diferencias de método y n. CI final completa del producto ampliado después de docs/generar.py, corregir y repetir controles afectados y obligatorios si fallan. No usar verde histórico como verde final. Aprobación de cierre condicionada a validación; auditoría independiente final del commit de entrega y del delta de cierre si cambia, antes de integrar. No hay permiso de push de implementaciones ni merge 0096. Registrar entregables y estado real en spec.md/evidencias/verificacion.md, handoff real al final, no 14 transferencias rutinarias.
 
 ## Contexto técnico
 
@@ -87,3 +127,5 @@ No se justifican nuevas infraestructuras ni cambios productivos. La matriz exten
 ## Aprobación
 
 2026-12-10 — Aprobado expresamente por el propietario (ver registro de spec.md). Plan redactado y revisado estáticamente desde la conexión remota a petición del usuario, no resultado de ejecución local de $speckit-plan. La siguiente fase es implementación por Claude Code tras comprobar localmente los hooks, el flujo de Spec Kit y los requisitos de recepción (T001). No se han ejecutado tareas ni se autoriza PR o merge.
+
+2026-12-11 — El propietario aprueba expresamente el plan ampliado, sus 14 paquetes y la adaptación de tareas y proceso, conforme a DECISIONES-DEFINITIVAS.md. Plan activo desde T043; conservar fase histórica. No se han ejecutado los nuevos comandos ni pruebas. No se autoriza publicación de implementación ni integración.

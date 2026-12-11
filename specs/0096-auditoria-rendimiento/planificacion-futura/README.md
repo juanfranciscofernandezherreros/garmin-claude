@@ -1,5 +1,7 @@
 # Preparación de los 14 bloques del backlog 0096
 
+**FLUJO ACTIVO:** el propietario ha autorizado el programa A–N en la misma rama 0096. Leer [DECISIONES-DEFINITIVAS.md](DECISIONES-DEFINITIVAS.md) y [ARRANQUE.md](ARRANQUE.md). Ya no se materializan 14 ramas/specs futuras; los cuatro artefactos y auxiliares de cada paquete son referencias aprobadas integradas en [spec](../spec.md), [plan](../plan.md), [tareas activas](../tasks.md) y [análisis](../analysis.md). Los estados y pasos anteriores se conservan como histórico y quedan sustituidos donde contradigan la ampliación. Una batería de aceptación global y handoff final, salvo obligatorias intermedias. No esperar merge de 0096; no tocar main.
+
 **Estado:** contenido de los 14 paquetes aprobado expresamente por el propietario el 2026-12-11; pendiente de materialización y validación SDD por cambio. No son aún specs registradas. **Fecha:** 2026-12-11.
 
 El registro único de pendientes es [spec.md](../spec.md#pendientes-fuera-de-alcance); el [plan maestro](../plan-ejecucion-backlog.md) conserva las 112 unidades de trabajo. Aquí se desglosan en 14 paquetes con cuatro artefactos candidatos, 224 tareas propuestas (112 heredadas + 112 comunes de preparación, verificación y entrega). P1/P2 se asignan a N para verificación global, no para duplicar código. P4/P7 se consolidan en J; P8 en M. No hay números de specs reservados. Un bloque puede subdividirse tras revisar el riesgo.

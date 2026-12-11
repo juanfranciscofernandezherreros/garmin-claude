@@ -31,3 +31,7 @@ El registro único de pendientes es [spec.md](../spec.md#pendientes-fuera-de-alc
 ## Comprobaciones de esta publicación
 
 Revisión estática: 14 paquetes × 4 documentos, P1–P28 asignados exactamente una vez, 112 unidades de origen, 224 tareas propuestas; referencias FR/SC y tareas por bloque. No se ha ejecutado Spec Kit local, hooks, CI ni pruebas. No se afirma que todas las rutas o decisiones estén vigentes después de futuras implementaciones.
+
+## Auxiliares y arranque
+
+Leer primero [ARRANQUE.md](ARRANQUE.md): prerrequisitos reales de Spec Kit, CI remota y transferencia. Cada carpeta tiene research.borrador.md, data-model.borrador.md, quickstart.borrador.md y checklists/requisitos.borrador.md, además de cuatro artefactos originales. C/D/H incluyen diseño de contratos candidato; A incluye recepción técnica con rutas verificadas estáticamente. Los auxiliares son propuestas, no aprobaciones ni resultados ejecutados.

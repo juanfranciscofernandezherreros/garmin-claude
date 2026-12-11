@@ -8,11 +8,11 @@
 - **Estado**: verificación
 - **Fase completada**: implementación y verificación (T001–T039). Informe en `informe-final.md`.
 - **Siguiente tarea autorizada**: T040, solo la auditoría independiente en solo lectura; Codex escribe `audit.md`.
-- **Commit base**: 01f7aaa
+- **Commit base**: dfc5ae96aeb7356e9142cabf1e8509f6c65ed315
 - **Aprobaciones**: spec y plan aprobados por el propietario (registro de `spec.md`); implementación encargada a Claude Code y corrección de `core.hooksPath` autorizada. Sin push, PR, merge ni etiquetas sin permiso.
-- **Comprobaciones**: `comprobar.py ci` 18/19 obligatorias en OK antes de regenerar la documentación (backend, 276 pruebas); después `specs`, `docs` y `git` en OK. Frontend: `typecheck`, `lint`, Vitest 91 y `build` en OK; `api:check` y `format:check` fallan solo por CRLF en esta copia; Playwright y axe 43/43 en el puerto 5390 (5290 ocupado por otro programa). Detalle en `evidencias/verificacion.md`.
-- **Bloqueos**: ninguno. Límite declarado: 20000 actividades sin medir por memoria.
-- **Fecha**: 2026-12-10
+- **Comprobaciones**: CI remota completa SUCCESS en PR #75, head dfc5ae96aeb7356e9142cabf1e8509f6c65ed315, run 48751186659, job calidad obligatoria 149867065292: Matriz de CI y todos los pasos web en success. Local histórico 18/19 antes de regenerar docs; docs/specs/git OK por separado; frontend local con salvedades CRLF. No repetir CI local de 0096. Ver evidencias/verificacion.md y actualización de recepción al final.
+- **Bloqueos**: auditoría histórica aún BLOQUEADA y desactualizada; T040 pendiente de validación de transferencia y revisión independiente en copia real. CI remota completa superada; A-001/A-002 aceptadas, sin corregir. 20000 actividades sin medir por memoria.
+- **Fecha**: 2026-12-11
 
 ## Qué debe revisar Codex
 
@@ -79,3 +79,20 @@ Disponible [índice de paquetes candidatos](planificacion-futura/README.md), con
 ## Prerrequisitos de arranque y nueva evidencia de CI — 2026-12-11
 
 La PR #75 existe y GitHub Actions 48745163378 del head d022074 consta success, con Matriz de CI y todos los pasos web en success. Ver [evidencia remota](evidencias/ci-remota.md). No se repite CI local de 0096. Codex puede reevaluar comprobación obligatoria usando esta evidencia y check del head vigente; la auditoría histórica no se altera por este añadido. Auxiliares de 14 paquetes completos y [guía de arranque](planificacion-futura/ARRANQUE.md), detalle técnico A. Las specs candidatas no son ramas materializadas: quedan aprobación real, generación en rama propia desde main y transferencia. No inventar aprobaciones ni declarar T040–T042 ejecutadas. El usuario ya decidió aceptar fallo histórico y avanzar, no volver a preguntarle por repetir CI.
+
+## Recepción definitiva de la evidencia CI — 2026-12-11
+
+**LISTO PARA QUE CODEX REVISE T040: SÍ (documentación y evidencia remota disponibles; no equivale a transferencia local validada ni auditoría aprobada).**
+
+- Head de PR [#75](https://github.com/juanfranciscofernandezherreros/garmin-claude/pull/75) verificado: `dfc5ae96aeb7356e9142cabf1e8509f6c65ed315`.
+- [GitHub Actions 48751186659](https://github.com/juanfranciscofernandezherreros/garmin-claude/actions/runs/48751186659) y [job 149867065292](https://github.com/juanfranciscofernandezherreros/garmin-claude/actions/runs/48751186659/job/149867065292): completed/success. Matriz de CI, contrato, tipos, estilo, pruebas, compilación, navegador, accesibilidad y audit de dependencias en success. Evidencia nueva de ejecución completa en Ubuntu; no se ha repetido CI local, ni se afirma que la pasada histórica de 18/19 haya sido verde.
+- Desde el SHA del informe anterior 116e21384da33df069497522620b66833514fa63 hasta dfc5ae9, GitHub compare devuelve siete commits y 123 ficheros, todos Markdown en la carpeta de 0096; no cambió código ni pruebas. Los cambios documentales invalidan la referencia anterior según la regla de vigencia; deben incluirse en la revisión de continuidad. Los paquetes futuros no son implementación ni aprobación de futuras specs.
+
+### Acción inmediata, sin repetir pruebas
+
+1. Claude o Codex en la copia oficial verifica rama, estado limpio y hooks y actualiza por fast-forward desde origin. Confirmar que la ruta de copia oficial del encabezado sigue siendo real; si cambió, corregirla localmente con datos verificados. Ejecutar únicamente el validador de transferencia (no es la suite CI): `comprobar.py transferencia specs/0096-auditoria-rendimiento/handoff.md`.
+2. Codex en sesión independiente revisa el delta documental, el informe anterior y las evidencias CI citadas; verificar la cabeza actual de PR. Actualizar audit.md con SHA completo real y la comprobación ci como superada **si** la evidencia del commit aplicable es válida; A-001/A-002 continúan aceptadas y se siguen en P28/P27. El resultado que permite el esquema del validador cuando no hay otros bloqueos y quedan observaciones aceptadas es APROBADA CON OBSERVACIONES. Esto es la conclusión esperable a revisar, no un veredicto emitido por este publicador. Validar `comprobar.py auditoria specs/0096-auditoria-rendimiento/audit.md`. No repetir CI histórica ni mediciones.
+3. Claude, una vez superada T040 y con aprobación final real del propietario, coordina T041/T042, documentación y vigencia del informe de auditoría sobre el commit de cierre. No declarar cierre ni integrar mientras los validadores no lo acrediten. No repetir suites de 0096 en local: utilizar evidencia CI remota aplicable y ejecutar solo validaciones documentales/de transferencia/auditoría necesarias. Si la cabeza nueva aún no tiene CI, consultar su resultado automático en GitHub, no iniciar otra local. Solicitar autorización expresa de integración solo cuando esté listo; no confundir PR abierta con autorización de merge.
+4. Después de integrar 0096, materializar el bloque A mediante Spec Kit desde origin/main, según [ARRANQUE.md](planificacion-futura/ARRANQUE.md). Están disponibles todos los insumos. Aprobar spec y plan reales, generar tareas/analysis y handoff de planificación, y continuar con implementación y pruebas agrupadas. No se requiere otro documento general.
+
+No se han ejecutado hooks, transferencia ni auditoria locales desde ChatGPT. Esta actualización documental se publica mediante API a petición del propietario; no modifica audit.md, el veredicto histórico, los estados de las tareas o main. No volver a preguntar si se repite CI histórica.

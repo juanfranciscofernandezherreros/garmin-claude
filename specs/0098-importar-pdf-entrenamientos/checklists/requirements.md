@@ -33,3 +33,4 @@
 
 - La persona revisa y confirma cada publicación. La interpretación es local para cumplir la política de privacidad del proyecto.
 - La vista previa solo contiene sesiones respaldadas por el PDF; incertidumbre o incompatibilidad bloquea la publicación hasta corregirse.
+- Por instrucción del propietario, solo se ejecutan los tests focalizados nuevos de 0098; no se lanza la batería global.

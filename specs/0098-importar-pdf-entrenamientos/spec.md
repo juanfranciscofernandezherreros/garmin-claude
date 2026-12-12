@@ -96,8 +96,21 @@ Permite trasladar al calendario de Garmin, con revisión de la persona, las sesi
 - **SC-004**: En pruebas de carga, interpretación, selección, edición y cancelación no se produce ninguna escritura a Garmin.
 - **SC-005**: Un PDF ilegible, una sesión ambigua o un error de Garmin se muestran claramente y nunca se presentan como una publicación completada.
 - **SC-006**: El documento original no permanece almacenado después de la interpretación ni se transmite fuera del ordenador.
-- **SC-007**: Al cierre de la spec, las comprobaciones y la batería completa definida por el proyecto terminan en OK; las pruebas focalizadas del feature pueden ejecutarse durante cada tarea sin repetir la batería global en cada cambio.
 
+
+## Verificación focalizada
+
+Por instrucción expresa del propietario, para esta funcionalidad Claude ejecutará solo pruebas nuevas y focalizadas de la spec 0098; no ejecutará la batería completa del backend/frontend ni `comprobar.py ci`.
+
+La batería de esta funcionalidad cubrirá:
+
+- Lectura de PDFs sintéticos de varias páginas: extracción de todas las sesiones, fechas, pasos y detección de la sesión de series del miércoles.
+- PDFs inválidos, cifrados, vacíos, demasiado grandes o ambiguos: mensaje claro y cero publicaciones.
+- Selección de una sola sesión, edición de la vista previa, cancelar y doble confirmación: solo la sesión confirmada se procesa y no se duplica.
+- Interpretación asistida con resultados controlados/ficticios: no inventar campos y señalar ambigüedades; sin enviar el PDF a servicios externos.
+- Publicación con Garmin simulado: verificar el entrenamiento y la fecha enviados, errores, timeout ambiguo e idempotencia. No iniciar sesión ni escribir en Garmin real durante las pruebas.
+
+Claude ejecutará esos tests focalizados al completar las tareas de 0098 y reportará exactamente sus resultados; no afirmará que pasó la suite general.
 ## Supuestos
 
 - El MVP procesa un PDF cada vez, correspondiente a un mes, de hasta 10 MB.
@@ -122,3 +135,4 @@ El PDF puede contener información personal y de entrenamiento. Se procesa local
 ## Registro de cambios de la spec
 
 - 2026-12-12 — creada como borrador desde `main`; pendiente de revisión y aprobación del propietario.
+- 2026-12-12 — el propietario limita las pruebas de esta funcionalidad a la batería focalizada descrita aquí; no ejecutar la suite general.

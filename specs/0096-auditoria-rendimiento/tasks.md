@@ -717,7 +717,7 @@ Dependencias: Tras A/B/D; separar compilación, procesos y contenido visible. No
 
 Dependencias: Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia justifica. React solo pinta. Material de diseño aprobado: [paquete G](planificacion-futura/G-frontend/spec.borrador.md), [plan](planificacion-futura/G-frontend/plan.borrador.md), [tareas](planificacion-futura/G-frontend/tasks.borrador.md), [recepción auxiliar](planificacion-futura/G-frontend/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T108 [US12] Confirmar rutas, contratos, alcance, decisiones e interfaces de Frontend y gráficas; preparar fixtures, pruebas y evidencia por pendiente. Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia justifica. React solo pinta. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T108 [US12] Confirmar rutas, contratos, alcance, decisiones e interfaces de Frontend y gráficas; preparar fixtures, pruebas y evidencia por pendiente. Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia justifica. React solo pinta. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P22 — Gráficas de Forma (O11)
 

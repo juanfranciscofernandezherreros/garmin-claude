@@ -4,6 +4,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+from urllib.parse import urlsplit
 
 from . import RAIZ, aislamiento
 
@@ -12,6 +13,8 @@ MODULO = f"{__package__}.hijo"
 
 def pedir(url, metodo="GET", cuerpo=None, cabeceras=None, limite=600):
     """(estado, cabeceras, bytes) de una petición local, con la cabecera que exige la API."""
+    if urlsplit(url).hostname not in ("127.0.0.1", "localhost", "::1"):  # spec 0096, P7-B: nunca fuera del equipo
+        raise ValueError("las mediciones solo hablan con la API y la web locales")
     datos = None if cuerpo is None else json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
     peticion = urllib.request.Request(url, data=datos, method=metodo, headers={"X-Notas": "1", **(cabeceras or {})})
     if datos is not None:

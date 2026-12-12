@@ -266,7 +266,8 @@ def validar(p: dict, tipos: set, usadas_ts: set, usadas_tf: set, origen: str = "
         if raros:
             avisos.append(f"{sitio}: campo desconocido {', '.join(sorted(raros))} (¿errata?); se ignora")
     _textos(p["textos"], errores, usadas_ts, usadas_tf, origen)
-    sesiones = len(p["textos"].get("sesiones", {})) if isinstance(p["textos"], dict) else 0
+    sesiones = p["textos"].get("sesiones") if isinstance(p["textos"], dict) else None
+    sesiones = len(sesiones) if isinstance(sesiones, dict) else 0
     resumen = (f"{len(p['carreras'])} carreras, {len(semanas)} semanas, {len(p['detalle'])} detalles, "
                f"{len(p['dias'])} días, {sesiones} textos de sesión")
     return Resultado(errores, avisos, resumen)

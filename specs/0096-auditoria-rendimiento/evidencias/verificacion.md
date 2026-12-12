@@ -553,3 +553,9 @@ Recortar al leer era **más lento** que no recortar (PostgreSQL gasta más proce
 **Límite:** con 20 000 actividades reales la lectura en frío sería de unos 11 s extrapolados (no medido) y solo hasta que se cachea. No se ha aplicado el esquema a tu base: lo hace `psql` cuando quieras, tras la copia.
 
 **Aplicado a la base local (2026-12-12, con tu aprobación).** Copia creada y verificada fuera del proyecto (12,6 MB, `copia.py crear` y `verificar`), esquema aplicado con `psql -1 -f backend/db/schema.sql` (una sola transacción, sin errores), 534 actividades rellenadas (534 con detalle y 534 con detalle compacto). Tamaño medio del detalle: de 58,8 KB a 25,8 KB. La copia no va a git.
+
+## T196 y T197 — recálculo de las vistas sin copia JSON (P31 y P32, 2026-12-12)
+
+`vistas_service.componer` ya no hace `json.loads(json.dumps(...))` de sus entradas: llegan de la respuesta validada de la caché (claves de texto, solo tipos JSON) y el cálculo no las modifica. `test_componer_sin_copia` lo comprueba con las entradas de la referencia golden: sin tipos fuera de JSON, entradas idénticas tras calcular y misma salida que con copia. Golden 2, unitarias 216 y contrato 44 OK. Con 5000 actividades sintéticas, `componer`: 760 → 559 ms (`scratchpad/perf_vc.py`).
+
+T197: perfil de `_actividad` con 5000 actividades, plano (ninguna función por encima del 6 % del recálculo); no se toca. Es un resultado de medición, no una optimización.

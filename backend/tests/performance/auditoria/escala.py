@@ -17,7 +17,10 @@ from .servicios import Servicios, pedir
 
 # Muestras de lo lento (reconstruir) y de lo rápido (acierto de caché) según el tamaño
 MUESTRAS = {100: (5, 30), 500: (5, 30), 2500: (5, 20), 5000: (3, 20), 20000: (2, 10)}
-MEMORIA_POR_ACTIVIDAD = 400_000  # bytes de más que puede pedir el servidor (margen sobre lo visto con 500)
+# Bytes por actividad que puede llegar a pedir el servidor (pico de RSS). Medido el 2026-12-12 (spec 0096, T192) con
+# datos sintéticos: 280 000 con 2500 actividades y 260 000 con 5000 (pendiente 239 000 sobre una base de 103 MB).
+# 300 000 deja un margen de ≈7 % sobre lo máximo observado; la guarda del 80 % de la memoria libre no se toca.
+MEMORIA_POR_ACTIVIDAD = 300_000
 LIMITE_WEB_MS = 180_000
 
 

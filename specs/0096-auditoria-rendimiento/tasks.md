@@ -1163,8 +1163,8 @@ Dependencias: Tras A–M implementados. Preparar comparación global y cobertura
 
 Origen: 0096/P29 (spec.md). La capa escala estima 400 000 bytes por actividad y se niega a medir 20 000 con 8,6 GB libres; lo observado con 5000 actividades es del orden de 30 000 bytes (pico ≈170 MB, sin medir RSS del servidor). La guarda protege el equipo y **no se desactiva ni se salta**: se recalibra con medidas.
 
-- [ ] T192 [P29] Medir el consumo real (RSS del servidor y pico de la composición) con 2500 y 5000 actividades usando `--capa escala --escala-tamano N`; registrar en evidencias/verificacion.md bytes por actividad con su dispersión y desde qué commit se midió. Datos sintéticos, base desechable, nunca la real ni Garmin.
-- [ ] T193 [P29] Recalibrar `MEMORIA_POR_ACTIVIDAD` en `backend/tests/performance/auditoria/escala.py` con lo medido más un margen explícito (documentado), conservando la guarda del 80 % de la memoria libre. Prueba unitaria de `cabe()` con valores fijos (cabe, no cabe, memoria desconocida). Ejecutar el tamaño 20 000 solo si la guarda lo admite; si no, anotarlo como límite con su motivo. Aceptación: P29 pasa a `hecho (spec 0096, T193)` en spec.md solo con T192 y T193 verificadas.
+- [X] T192 [P29] Medir el consumo real (RSS del servidor y pico de la composición) con 2500 y 5000 actividades usando `--capa escala --escala-tamano N`; registrar en evidencias/verificacion.md bytes por actividad con su dispersión y desde qué commit se midió. Datos sintéticos, base desechable, nunca la real ni Garmin.
+- [X] T193 [P29] Recalibrar `MEMORIA_POR_ACTIVIDAD` en `backend/tests/performance/auditoria/escala.py` con lo medido más un margen explícito (documentado), conservando la guarda del 80 % de la memoria libre. Prueba unitaria de `cabe()` con valores fijos (cabe, no cabe, memoria desconocida). Ejecutar el tamaño 20 000 solo si la guarda lo admite; si no, anotarlo como límite con su motivo. Aceptación: P29 pasa a `hecho (spec 0096, T193)` en spec.md solo con T192 y T193 verificadas.
 
 ## Fase global — verificación, documentación y entrega
 

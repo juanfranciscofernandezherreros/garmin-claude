@@ -399,3 +399,32 @@ Total ejecutado: **511 pruebas automáticas en OK**, más las comprobaciones est
 **Medición comparativa final (T187): incompleta.** Se lanzó el perfil `completo` y se paró antes de terminar. Capas guardadas en `verificacion-global/` (`arranque`, `backend`, `sql`, `perfiles`, `escala`) y el avance en `medicion-parcial.txt`. Lo visto: API a 500 actividades con p50 ≈ 110–160 ms en rutas calientes y 0,9–1,6 s en recalculados (n = 5 a 50), sin comparar aún con la línea base. **`arranque.json` no sirve:** 0 muestras exitosas (frío: `CalledProcessError` ×5; reapertura: `RuntimeError` ×5). En una repetición posterior el arranque se negó porque los puertos 5180/5182 estaban ocupados por procesos huérfanos de la propia medición (`auditoria.hijo`), que se cerraron; no se llegó a repetir la capa, así que la causa del `CalledProcessError` del arranque en frío **no está diagnosticada**. Las capas web y sync no terminaron.
 
 **Pendiente de la verificación global:** repetir arranque (T187) y terminar web, escala y sync; comparar con la línea base; documentación (T189); `comprobar.py ci` (T190); conciliación (T191) y handoff (T040).
+
+## T192 y T193 — guarda de memoria de la escala y caso de 20 000 actividades (P29, 2026-12-12)
+
+Datos sintéticos, base desechable y puertos propios; nunca la base real ni Garmin. Evidencias en `verificacion-global/escala-2500-memoria.json`, `escala-5000-memoria.json` y `escala-20000.json`.
+
+**Corrección de lo dicho antes:** el «unos 30 KB por actividad» salía de `tracemalloc` (solo la composición en Python). El consumo real del servidor, medido como pico de RSS, es mucho mayor.
+
+| Actividades | Pico RSS del servidor | Por actividad |
+|---|---|---|
+| 2500 | 700 MB | 280 KB |
+| 5000 | 1298 MB | 260 KB |
+| 20 000 | 4693 MB | 235 KB |
+
+Ajuste lineal con 2500 y 5000: 239 KB por actividad sobre una base de 103 MB, que predecía 4,9 GB para 20 000 y se midió 4,7 GB. Se fija `MEMORIA_POR_ACTIVIDAD = 300 000` (≈7 % sobre lo máximo observado en 2500/5000); la guarda del 80 % de la memoria libre se conserva. Prueba: `backend/tests/unit/test_guarda_memoria_escala.py` (5 OK).
+
+**Caso de 20 000 actividades (primera medición, p50; `--perfil completo`, n pequeña, sin comparar con la línea base):**
+
+| Escenario | Resultado |
+|---|---|
+| `/dashboard` frío (n=1) | 28,1 s |
+| `/dashboard?fresco=true` (n=2) | 18,4 s |
+| `/dashboard` caliente (n=10) | 715 ms |
+| `/dashboard` 304 (n=10) | 17,7 ms |
+| `/vistas` primera (n=1) | 14,8 s |
+| `/vistas` caliente (n=10) | 648 ms |
+| Cuerpo de `/dashboard` y `/vistas` | 113 MB |
+| Web Hoy, escritorio claro, CPU×1 | carga visible 1,88 s; 113,9 MB transferidos; 44 207 nodos DOM |
+
+Conclusión: con 20 000 actividades el recálculo en frío tarda 15–28 s, el servidor usa hasta 4,7 GB y cada respuesta pesa 113 MB. Es lo que justifican P31 y P33; hoy no se optimiza nada de esto, solo se mide. Para tu volumen real conviene saber cuántas actividades hay.

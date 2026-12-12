@@ -13,6 +13,14 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-12 — Optimización hasta 20 000 actividades (spec 0096, ampliación A–Q)
+- **Qué:** el panel queda preparado para 20 000 actividades (hoy 534). Lectura incremental de actividades y diario; el detalle se guarda compacto en la base (`actividades.detalle_compacto`, con disparador); `/vistas` ya no lleva la ficha de cada actividad (se pide con `GET /api/v1/vistas/actividad/{id}`); nuevo `GET /api/v1/estado`; conexiones reutilizadas; huella de código acotada; arranque con la web ya montada; gráficas que reutilizan su instancia; la sincronización no dice «ok» si falla la lista de actividades; `copia.py` para copia y restauración; límite de cuerpo por longitud; validación del plan en dominio puro.
+- **Por qué:** con 20 000 actividades la respuesta de vistas pesaba 113 MB, el recálculo tardaba 15–28 s y el servidor llegaba a 4,7 GB.
+- **Ficheros:** `backend/app/` (repositorios, servicios, API v1, esquemas), `backend/db/schema.sql` y `README.md`, `frontend/src/`, fixtures y `docs/openapi-v1.json`, `backend/tests/` y `frontend/tests/`, y `specs/0096-auditoria-rendimiento/`.
+- **Verificación:** backend 402 pruebas, Vitest 94, Playwright 43, tipos, lint y build OK. Con 20 000 sintéticas: vistas 113 → 15,9 MB, `/vistas` caliente 648 → 92 ms, web de Hoy 1,88 → 0,91 s; el arranque en frío (22 s) y la memoria (5,3 GB) **no** mejoran. Con series reales de 5000 actividades, la lectura del detalle pasa de 5,6 a 2,8 s. Detalle y límites en `specs/0096-auditoria-rendimiento/evidencias/verificacion.md`.
+- **Base local:** el esquema se aplicó el 2026-12-12 tras copia verificada (534 actividades rellenadas). Hay que reiniciar el dashboard para usar el código nuevo.
+- **Commit:** rama `chore/0096-auditoria-rendimiento`, sin publicar (PR 75 abierta).
+
 ## 2026-12-10 — Auditoría de rendimiento (spec 0096)
 - **Qué:** herramienta para medir arranque, API, SQL, las diez pestañas, el crecimiento con el historial y la sincronización, con datos inventados, y un informe con presupuestos y prioridades. No cambia el producto.
 - **Por qué:** saber qué va lento y por qué antes de optimizar nada.

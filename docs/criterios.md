@@ -655,6 +655,22 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0096 | SC-005 | Sincronización simulada medida en éxito y fallo, sin llamadas a Garmin real. | Cumple | `sync.json` y `test_sincronizacion.py` |
 | 0096 | SC-006 | Lista priorizada de cuellos de botella con evidencias y presupuestos; ninguna mejora presentada como hecha. | Cumple | `informe-final.md` |
 | 0096 | SC-007 | Pruebas existentes registradas con resultados y exclusiones; sin cambios de contratos ni funcionalidad. | Cumple | `evidencias/verificacion.md` T034–T037 |
+| 0096 | SC-008 | Evidencias, fixtures y registros sin datos personales ni credenciales; revisión independiente y aprobación del propietario antes del cierre. | Cumple en parte | Datos inventados y sin `.env` en todas las evidencias; falta la revisión independiente y tu aprobación de cierre (T191, T040–T042) |
+| 0096 | SC-009 | Bloque A: benchmark histórico con fixtures, procedencia reproducible y compilación aislada. | Cumple en parte | `test_navegador`, `test_procedencia`, `test_compilacion`, `test_arranque` OK; el benchmark histórico completo no se ha ejecutado |
+| 0096 | SC-010 | Bloque B: conexiones reutilizadas y huella de código con escaneo acotado. | Cumple en parte | `test_conjunto_conexiones`, `test_huella_de_codigo`, `test_huella_una_conexion` OK; sin medición p95 con el harness final |
+| 0096 | SC-011 | Bloque C: lectura sin lo que no se usa, ficha bajo demanda, menos conversiones. | Cumple en parte | Detalle compacto guardado (5,6 → 2,8 s con 5000 actividades de series reales), ficha por id, `/vistas` 113 → 15,9 MB con 20 000; el objetivo de 600 ms con 500 no se midió |
+| 0096 | SC-012 | Bloque D: respuestas por pestaña sin duplicidad. | Cumple en parte | `/estado` y `/vistas`, 43 e2e OK, la página ya no pide `/dashboard`; ningún campo retirado (solape 1,8 %) |
+| 0096 | SC-013 | Bloque E: recomposición parcial de vistas. | No cumple → backlog | P20 abierto por decisión del propietario; la copia JSON y el normalizado se aligeraron (T196, `_como_json_de_js`) |
+| 0096 | SC-014 | Bloque F: arranque más rápido. | Cumple en parte | Con 500 actividades sintéticas, n=3: frío 7,5 s y reapertura 1,46 s frente a 10,2 y 3,4 s de la línea base (petición no idéntica); `test_montaje`, `test_lanzador` OK |
+| 0096 | SC-015 | Bloque G: gráficas y renderizados sin trabajo redundante. | Cumple en parte | `graficas.test.tsx`, Vitest 94 y e2e de gráficas OK; sin perfil de CPU ×1/×4 en navegador |
+| 0096 | SC-016 | Bloque H: una lista de actividades fallida no se declara éxito. | Cumple en parte | Pruebas con Garmin falso y del lanzador OK; falta la comprobación HTTP real de `POST /sync` |
+| 0096 | SC-017 | Bloque I: validación del plan en dominio puro y arquitectura vigilada. | Cumple en parte | `test_plan_validacion`, `test_architecture`, golden y contratos OK; `comprobar.py` sin partir y sin lint/tipado |
+| 0096 | SC-018 | Bloque J: cobertura, propiedades, mutación y CI. | No cumple → backlog | Guardas y propiedades con semilla (hallaron un fallo); cobertura, mutación y check requerido sin aprobar (A3, A4) |
+| 0096 | SC-019 | Bloque K: seguridad local. | Cumple en parte | Límite de cuerpo y aislamiento con conexiones reutilizadas probados; RLS sin políticas y CSP pendientes de decisión (A2, A7) |
+| 0096 | SC-020 | Bloque L: copia, restauración y recuperación. | Cumple en parte | `copia.py` con `test_copia` OK y copia real verificada; sin registro de migraciones ni RPO/RTO (A5) |
+| 0096 | SC-021 | Bloque M: regresión visual y accesibilidad. | Cumple en parte | Playwright con axe en las diez pestañas, claro y oscuro, 43 OK; sin snapshots ni revisión con lector de pantalla (A8) |
+| 0096 | SC-022 | Bloque N: consolidación y comparación con la línea base. | Cumple en parte | Inventario, invariantes y matriz preparados; medición comparativa de 20 000 hecha, comparación final completa pendiente (T187) |
+| 0096 | SC-023 | Verificación global completa, documentación regenerada, transferencia y auditoría independiente válidas. | No cumple → backlog | Batería backend 402 y frontend OK; faltan `comprobar.py ci` final, handoff y auditoría independiente (T190, T191, T040) |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

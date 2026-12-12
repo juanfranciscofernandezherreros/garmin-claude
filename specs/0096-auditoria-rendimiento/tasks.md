@@ -10,6 +10,21 @@ description: "Tareas propuestas — auditoría integral de rendimiento 0096"
 
 
 
+## A. Decisiones que solo puede tomar el propietario (2026-12-12)
+
+**Para Claude:** ninguna de estas ocho decisiones se toma, se simula ni se «adelanta» sin una respuesta expresa del propietario. Hasta que responda, el pendiente afectado (Pn) **no se marca hecho**: se deja abierto y se registra como pendiente residual con su motivo (sin falsear estado, FR/SC y regla `sdd.md`). Ni cambiar el ruleset de GitHub ni instalar dependencias ni tocar roles de base de datos por cuenta propia. Cuando el propietario decida, se apunta aquí el sentido de la respuesta y la fecha.
+
+| # | Decisión | Qué hay que decidir | Estado |
+|---|---|---|---|
+| A1 | **P20**: recálculo parcial | Mantener abierto o descartar. Se dejó abierto el 2026-12-12; se reevalúa con el perfil a escala. | abierta |
+| A2 | **RLS** sin políticas ni `FORCE` | Arreglarlo exige cambiar roles o migraciones, con copia previa (`backend/app/cli/copia.py`). | pendiente de decisión |
+| A3 | **Dependencias nuevas** | `coverage`, `hypothesis`, `mutmut`, `ruff`/`mypy` y `pip-audit`: cuáles se admiten. | pendiente de decisión |
+| A4 | **Check requerido «CI / calidad obligatoria»** | Activarlo en el ruleset «Protección de main» (id 28921741). Acción administrativa del propietario en GitHub. | pendiente de decisión |
+| A5 | **RPO/RTO y registro de migraciones** | Objetivos de recuperación y tabla `garmin.migraciones`. | pendiente de decisión |
+| A6 | **`GET /dashboard`** | Retirarlo o conservarlo. | pendiente de decisión |
+| A7 | **CSP y `X-Frame-Options`** | Si se añaden, y con qué política. | pendiente de decisión |
+| A8 | **Revisión con lector de pantalla** | Revisión humana de accesibilidad; no la puede hacer un agente. | pendiente de decisión |
+
 ## Instrucciones históricas de la fase de auditoría T001–T039 (no repetir)
 
 Las siguientes instrucciones y matrices conservan el procedimiento original de la línea base. Para T043 y siguientes prevalecen las instrucciones activas de la ampliación y las decisiones definitivas.

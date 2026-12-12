@@ -1,7 +1,7 @@
 # Informe de auditoría 0096
 
 - **Spec**: 0096-auditoria-rendimiento
-- **Commit auditado**: 5a358e1a302f3d7f77be9c2969a623413c607881
+- **Commit auditado**: dbb2ef309432af0937a8bd24378641b1d145e090
 - **Commit anterior**: 435cabe9803071b5a748ac60a2975ff9005d5500
 - **Auditor**: Codex
 - **Estado**: verificada
@@ -16,7 +16,7 @@
 
 ## Qué revisa el auditor
 
-Esta renovación revisa exclusivamente `git diff 435cabe..HEAD`, con `HEAD` en `5a358e1a302f3d7f77be9c2969a623413c607881`: siete cambios documentales en `audit.md`, `docs/criterios.md`, `docs/ingenieria-inversa.html`, `evidencias/verificacion-global/backend-bateria-2.txt`, `evidencias/verificacion-global/comprobar-ci.txt`, `evidencias/verificacion.md` y `tasks.md`. No hay cambios en código de producto ni pruebas: el diff en `backend/app`, `frontend/src`, `backend/tests` y `backend/db/schema.sql` está vacío. El clon local limpio está en la rama indicada y coincide con `origin/chore/0096-auditoria-rendimiento`.
+Esta renovación revisa exclusivamente `git diff 7f37550..HEAD`, con `HEAD` en `dbb2ef309432af0937a8bd24378641b1d145e090`: tres cambios documentales, en `specs/0096-auditoria-rendimiento/spec.md`, `specs/README.md` y `docs/ingenieria-inversa.html` regenerada. No hay cambios en código de producto ni pruebas: el diff en `backend/app`, `frontend/src`, `backend/tests` y `backend/db/schema.sql` está vacío. El clon local limpio está en `chore/0096-auditoria-rendimiento` y su `HEAD` coincide con el commit auditado.
 
 La transferencia se ejecutó en la copia oficial y falló solo porque hay cuatro directorios ajenos y sin seguimiento: `android/`, `apk/`, `connectiq/` y `frontend/dist-offline/`. De acuerdo con el handoff, la auditoría se realizó en un clon local limpio de la rama. El validador de transferencia no puede aprobar ese clon porque comprueba que la ruta coincida con la copia oficial; los hooks `.githooks` están activos en el clon para validar esta entrega. No se leyeron `.env`, `.garmin_tokens`, `data/`, la base local real ni Garmin.
 
@@ -31,7 +31,7 @@ La transferencia se ejecutó en la copia oficial y falló solo porque hay cuatro
 | contrato_y_aislamiento | no | superada | Rutas `/estado` y `/vistas/actividad/{actividad_id}`, OpenAPI y frontend concuerdan. Las lecturas del dashboard pasan por repositorios que resuelven el usuario actual y filtran por `user_id`. |
 | copia_de_seguridad | no | superada | Revisión estática de `copia.py` y `test_copia.py`: se exige loopback, se rechazan destinos dentro del proyecto, `PGPASSWORD` se pasa por entorno y no se imprime la contraseña. La restauración exige base distinta y vacía. |
 | privacidad | no | superada | Búsqueda literal en evidencias y fixtures: no quedan rutas con un nombre de usuario real. El diff de las dos evidencias sustituye únicamente el componente de usuario por `<usuario>` en las tres líneas afectadas; no cambia el resto de su contenido. |
-| renovación_de_vigencia | no | superada | Solo cambió documentación. A-004 y A-005 tienen correcciones verificadas en este delta; A-003 queda registrado en `verificacion.md`. T040 consta completada y T041/T042 siguen abiertas. |
+| renovación_de_vigencia | no | superada | El delta desde `7f37550` es solo documental. SC-008 y SC-023 siguen «Cumple en parte», la spec está en curso y T041/T042 siguen abiertas. La entrada nueva del registro indica que este commit requiere renovar la vigencia antes de cerrar. |
 | alcance_y_documentación | no | superada | Los cierres condicionales y los enlaces P38–P44 tienen destino y motivo; las diferencias de estado entre algunas filas SC y las decisiones/verificaciones más recientes se registran en A-005. |
 
 ## Hallazgos
@@ -50,10 +50,10 @@ La corrección T201→T202 está reconocida en `evidencias/verificacion.md`: T20
 
 P38–P44 aparecen en `spec.md` como pendientes con la decisión correspondiente, en las tareas marcadas con flecha y en la conciliación T191. P38 y P41–P44 son decisiones de backlog; P39 distingue `coverage`/`hypothesis` aprobados de `ruff`, `mypy`, `pip-audit` y `mutmut` pendientes; P40 requiere acción del propietario en GitHub. Las tareas `[X]` remitidas a esas filas quedan resueltas por traslado, no se presentan como implementaciones. Los casos de «no necesario» que revisé conservan medición/justificación y la evidencia o decisión que permite cerrarlos. No encontré una tarea `[X]` de este subconjunto sin entregable o destino documentado.
 
-En la renovación, A-004 queda corregida: la comparación del diff muestra solo sustituciones de las tres rutas, y la búsqueda literal no encuentra nombres reales en evidencias ni fixtures. A-005 queda corregida en las filas referidas; SC-008 y SC-023 siguen «Cumple en parte» y condicionadas al cierre. T040 está marcada `[X]` con el resultado de la auditoría previa y la necesidad de esta renovación; T041 y T042 continúan `[ ]`.
+En la renovación anterior, A-004 quedó corregida: el diff sustituye únicamente las tres rutas y la búsqueda literal no encuentra nombres reales en evidencias ni fixtures. A-005 quedó corregida en las filas referidas. En este HEAD, SC-008 y SC-023 continúan «Cumple en parte», la spec sigue en curso, T040 está marcada `[X]` y T041/T042 siguen `[ ]`. La entrada nueva del registro de `spec.md` declara expresamente que la vigencia debe renovarse antes del cierre; `specs/README.md` mantiene la 0096 como trabajo sin cerrar.
 
 Las decisiones A1–A8 se reflejan en spec y tareas: P20 descartado (A1), RLS a P38 (A2), herramientas permitidas y diferidas en P39 (A3), check de GitHub en P40 (A4), esquema/RPO/RTO en P41 (A5), conservar `/dashboard` (A6), CSP a P42 (A7), snapshots y lector de pantalla a P43 (A8). Las filas SC-008–SC-023 tienen estados parciales o no cumplidos, sin afirmar que todas las metas se alcanzaran; las discrepancias concretas pendientes están en A-005.
 
 ## Veredicto
 
-`APROBADA CON OBSERVACIONES`: la renovación confirma que el delta desde `435cabe` es solo documental y no introduce cambios de producto ni pruebas. A-001 y A-002 se mantienen como observaciones históricas aceptadas por el propietario; A-003 sigue como observación aceptada y ahora está documentada en `verificacion.md`; A-004 y A-005 quedan corregidas por este delta. SC-008 y SC-023 siguen parciales hasta el cierre y la aprobación final. La CI 19/19 continúa sustentada por evidencia registrada; no se repitió. La comprobación de transferencia original conserva la limitación de los directorios sin seguimiento ajenos a la spec.
+`APROBADA CON OBSERVACIONES`: el delta desde `7f37550` solo añade el registro de auditoría pendiente, actualiza el estado de producto y regenera documentación; no cambia código de producto ni pruebas. A-001 y A-002 se mantienen como observaciones históricas aceptadas por el propietario; A-003 sigue como observación aceptada; A-004 y A-005 continúan corregidas. SC-008 y SC-023 siguen parciales y T041/T042 abiertas, así que esta renovación no declara cerrada la spec. La CI 19/19 sigue sustentada por evidencia registrada; no se repitió. La comprobación de transferencia original conserva la limitación de los directorios sin seguimiento ajenos a la spec.

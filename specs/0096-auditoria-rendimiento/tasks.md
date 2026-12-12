@@ -1035,7 +1035,7 @@ Dependencias: Coordinar migraciones desde C/D/K; ensayos con base sintética, re
 
 Dependencias: Tras G; conservar contenido y estilo aprobado; matriz sintética, teclado, foco y revisión manual real. Material de diseño aprobado: [paquete M](planificacion-futura/M-diseno-accesibilidad/spec.borrador.md), [plan](planificacion-futura/M-diseno-accesibilidad/plan.borrador.md), [tareas](planificacion-futura/M-diseno-accesibilidad/tasks.borrador.md), [recepción auxiliar](planificacion-futura/M-diseno-accesibilidad/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T164 [US18] Confirmar rutas, contratos, alcance, decisiones e interfaces de Diseño y accesibilidad; preparar fixtures, pruebas y evidencia por pendiente. Tras G; conservar contenido y estilo aprobado; matriz sintética, teclado, foco y revisión manual real. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T164 [US18] Confirmar rutas, contratos, alcance, decisiones e interfaces de Diseño y accesibilidad; preparar fixtures, pruebas y evidencia por pendiente. Tras G; conservar contenido y estilo aprobado; matriz sintética, teclado, foco y revisión manual real. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P8 — Diseño, accesibilidad y regresiones visuales
 

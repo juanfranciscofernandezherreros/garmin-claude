@@ -319,3 +319,12 @@ Commit `fix(0096): el límite del cuerpo…`. T153–T156 sin `[X]`; P5 sin dar 
 ## T163 — Punto de control del bloque L (2026-12-12)
 
 Commit `feat(0096): orden de copia, verificación y restauración…`. T159–T162 sin `[X]`; P6 sin dar por hecho (faltan registro de migraciones, preflight y ensayo con datos de tamaño real). SC-020 queda para la verificación global. `comprobar.py reglas` OK.
+
+## T164 — Mapa del bloque M (2026-12-12)
+
+- **P8-A (T165), inventario:** ya existen, de la spec 0094, capturas de Hoy en 9 tamaños y 2 temas (`specs/0094-diseno-premium/capturas`), referencias aprobadas (`referencias/`), `frontend/tests/visual/` (capturas, árbol de accesibilidad, revisión) y los e2e `accesibilidad.spec.ts` (axe WCAG 2.2 A/AA en las diez pestañas, claro y oscuro), `accesibilidad-manual.spec.ts`, `layout.spec.ts`, `tema.spec.ts` y `charts.spec.ts`. Los e2e **no se podían ejecutar** en este equipo: el puerto 5290 daba `EACCES` (no está en los rangos excluidos de Windows; causa no determinada). Se ha hecho configurable (`GARMIN_E2E_PUERTO`, mismo nombre que ya leía `servidor.cjs`) y con el puerto 5391 **pasan 8/8** (axe claro y oscuro; gráficas de todas las pestañas y de la ficha en escritorio, tableta y móvil, ambos temas) sobre el código con los cambios del bloque G.
+- **P8-B/C/D (T166–T168):** sin cambio. No hay problemas visuales observados que justifiquen un rediseño (no se impone uno no aprobado); los snapshots de píxeles con tolerancia, la revisión con lector de pantalla real y la integración en el job de CI siguen sin hacer (dependen del job de P7-C, no creado, y de revisión humana tuya).
+
+## T169 — Punto de control del bloque M (2026-12-12)
+
+Único cambio: puerto de Playwright. T165–T168 sin `[X]`; P8 sin dar por hecho. SC-021 queda para la verificación global (el resto de e2e se ejecutará en T186).

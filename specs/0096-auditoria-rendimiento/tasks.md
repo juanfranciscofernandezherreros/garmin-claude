@@ -351,7 +351,7 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
 
 Dependencias: Comenzar tras T043. Prioridad: procedencia y aislamiento antes de medir; diagnóstico de detector de navegador, compilación histórica y harness. No volver a medir con el build no aislado. Material de diseño aprobado: [paquete A](planificacion-futura/A-medicion-fiable/spec.borrador.md), [plan](planificacion-futura/A-medicion-fiable/plan.borrador.md), [tareas](planificacion-futura/A-medicion-fiable/tasks.borrador.md), [recepción auxiliar](planificacion-futura/A-medicion-fiable/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T044 [US6] Confirmar rutas, contratos, alcance, decisiones e interfaces de Infraestructura de medición fiable; preparar fixtures, pruebas y evidencia por pendiente. Comenzar tras T043. Prioridad: procedencia y aislamiento antes de medir; diagnóstico de detector de navegador, compilación histórica y harness. No volver a medir con el build no aislado. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T044 [US6] Confirmar rutas, contratos, alcance, decisiones e interfaces de Infraestructura de medición fiable; preparar fixtures, pruebas y evidencia por pendiente. Comenzar tras T043. Prioridad: procedencia y aislamiento antes de medir; diagnóstico de detector de navegador, compilación histórica y harness. No volver a medir con el build no aislado. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P10 — Reparar benchmark histórico
 

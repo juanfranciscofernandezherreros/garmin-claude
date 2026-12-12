@@ -176,3 +176,13 @@ P1–P11 siguen `pendiente`; 0085/P1 no se toca. `comprobar.py specs`, `docs` y 
 ## T043 — Recepción y activación de la ampliación (2026-12-12)
 
 Rama `chore/0096-auditoria-rendimiento`, avanzada por fast-forward a `origin` (b2e21cd). Copia oficial: `C:\Develop\garmin-claude\.claude\worktrees\cambios-rama-nueva-57fe6c`. Hooks: `core.hooksPath` = `.githooks`. Intérprete: `C:\Develop\garmin-claude\.venv\Scripts\python.exe` (la copia no tiene `.venv`). Un `audit.md` sin confirmar (informe de Codex) se confirmó en c6d372c por decisión del propietario. `comprobar.py transferencia handoff.md`: OK (aviso de ficheros posteriores al commit base, esperado). Sin suites ejecutadas.
+
+## T044 — Mapa del bloque A (2026-12-12)
+
+- **P10**: `comprobar._buscar_navegador` se retiró en la 0095; `frontend/tests/lib/servidor_fixtures.py` lo seguía llamando. Ahora tiene `buscar_navegador()` propio (rutas de Edge/Chrome, `PATH`, y `COMPROBAR_NAVEGADOR` con «ninguno»). `benchmark.cjs`, sus 5 muestras y el freno de CPU ×4 no cambian. Comando histórico: `node frontend/tests/performance/benchmark.cjs --json <fichero>`; solo se compara con 0093/0094 si las condiciones son equivalentes (si no, «no comparable»).
+- **P27**: `medidas.py` pasa a formato 2 con `procedencia` (SHA completo, huella del medidor, árbol limpio, cambios en el medidor, reproducible, comando sanitizado). `Ejecucion(..., exigir_reproducible=True)` falla si hay cambios fuera del medidor; `comparar` rechaza ejecuciones sin procedencia, no reproducibles o con medidor distinto. Las evidencias de formato 1 no se reescriben ni se certifican (A-002).
+- **P28**: `auditoria/compilacion.py` compila en una copia temporal de `frontend/` (entradas con sus fechas, `node_modules` enlazada); `arranque.montar` ya no borra `dist-react/.huella`. Preparación y borrado quedan fuera del cronómetro. Sin cambios de producción (`montaje.py` intacto).
+
+## T057 — Punto de control del bloque A (2026-12-12)
+
+Commits: P10 de7ac56, P27 dd4c22a, P28 (siguiente). Pruebas escritas y pasadas solo las de su módulo (`test_navegador`, `test_procedencia`, `test_medidas`, `test_compilacion`, `test_arranque`); la aceptación SC-009 (benchmark histórico con fixtures, repetición de selección, hashes antes/después) queda para la verificación global. T045–T056 siguen sin `[X]` y P10/P27/P28 sin marcar hechos.

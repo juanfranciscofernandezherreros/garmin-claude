@@ -3,6 +3,8 @@
 Arranque: .venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 5182
 Aquí se unen las piezas: los routers no conocen la base.
 """
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -17,6 +19,7 @@ from app.config.logging import configurar
 from app.domain.errors import (Conflicto, ErrorDashboard, ErrorLectura, ErrorSincronizacion, NoExiste,
                                ReglaIncumplida)
 from app.repositories import comidas as repo_comidas
+from app.repositories import connection
 from app.repositories import huella as repo_huella
 from app.repositories import notas as repo_notas
 from app.repositories import peso as repo_peso
@@ -39,8 +42,18 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     if huella is None and dashboard is dashboard_service.respuesta:
         huella = repo_huella.leer
     log = configurar(s.Ajustes.desde_entorno().nivel_log)
+    @asynccontextmanager
+    async def ciclo(_):
+        # Conexiones reutilizables solo con la base real y mientras corre el servidor (spec 0096, P12)
+        if dashboard is dashboard_service.respuesta:
+            connection.iniciar_conjunto()
+        try:
+            yield
+        finally:
+            connection.cerrar_conjunto()
+
     app = FastAPI(title="API local del dashboard", version="1", docs_url=None, redoc_url=None,
-                  openapi_url="/api/v1/openapi.json")
+                  openapi_url="/api/v1/openapi.json", lifespan=ciclo)
     app.state.dashboard = dashboard
     app.state.cache = CacheDashboard(lambda: app.state.dashboard(), huella)
     app.state.pesos = Pesos(peso)

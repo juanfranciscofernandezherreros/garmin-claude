@@ -5,6 +5,8 @@ antes de abrir la conexión; no hay otra base de reserva. Ningún error lleva la
 """
 import os
 import re
+import threading
+import time
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -53,7 +55,7 @@ def parametros_conexion(url):
     return datos
 
 
-def conectar():
+def _abrir():
     url = url_base()
     if not url:
         raise PlanError(f"falta {VARIABLE} en .env")
@@ -63,6 +65,131 @@ def conectar():
         return pg8000.native.Connection(timeout=20, **datos)
     except Exception as e:  # el texto de la excepción no se muestra: puede llevar datos de la conexión
         raise PlanError(f"no se puede conectar con la base local ({type(e).__name__})") from None
+
+
+# ------------------------------------------------------------------ reutilización (spec 0096, P12)
+class Prestada:
+    """Una conexión del conjunto: se usa igual que la normal y `close()` la devuelve, no la cierra."""
+
+    def __init__(self, conjunto, con):
+        self._conjunto, self._con = conjunto, con
+
+    def run(self, *args, **kwargs):
+        if self._con is None:
+            raise PlanError("la conexión ya se ha devuelto")
+        return self._con.run(*args, **kwargs)
+
+    def close(self):
+        con, self._con = self._con, None
+        if con is not None:
+            self._conjunto.devolver(con)
+
+
+class Conjunto:
+    """Conexiones reutilizables y acotadas, solo para la API (un proceso largo). No añade ninguna dependencia.
+
+    Cada préstamo es de una sola petición: al devolverla se hace ROLLBACK (lo que quedara a medias se deshace, como al
+    cerrar) y, si eso falla, se descarta. Una conexión que lleva más de `caduca` segundos libre se comprueba (SELECT 1) antes de prestarla. Sin libres se espera
+    `espera` segundos y se falla con un error claro. `usuario_actual` sigue leyéndose en cada uso: nada de un usuario
+    queda en la conexión.
+    """
+
+    def __init__(self, abrir=_abrir, maximo=4, espera=5.0, caduca=30.0, reloj=time.monotonic):
+        self.abrir, self.maximo, self.espera, self.caduca, self.reloj = abrir, maximo, espera, caduca, reloj
+        self._libres, self._en_uso, self._cerrado = [], 0, False
+        self._aviso = threading.Condition()
+        self.estadisticas = {"abiertas": 0, "reutilizadas": 0, "descartadas": 0, "esperas_agotadas": 0}
+
+    def adquirir(self):
+        limite = self.reloj() + self.espera
+        with self._aviso:
+            while True:
+                if self._cerrado:
+                    raise PlanError("el conjunto de conexiones está cerrado")
+                while self._libres:
+                    con, desde = self._libres.pop()
+                    if self.reloj() - desde < self.caduca or self._viva(con):
+                        self._en_uso += 1
+                        self.estadisticas["reutilizadas"] += 1
+                        return Prestada(self, con)
+                    self._descartar(con)
+                if self._en_uso < self.maximo:
+                    self._en_uso += 1  # el sitio se reserva antes de abrir, fuera del cerrojo
+                    break
+                restante = limite - self.reloj()
+                if restante <= 0:
+                    self.estadisticas["esperas_agotadas"] += 1
+                    raise PlanError("no hay conexiones libres con la base local: inténtalo de nuevo")
+                self._aviso.wait(restante)
+        try:
+            con = self.abrir()
+        except BaseException:
+            with self._aviso:
+                self._en_uso -= 1
+                self._aviso.notify()
+            raise
+        self.estadisticas["abiertas"] += 1
+        return Prestada(self, con)
+
+    @staticmethod
+    def _viva(con):
+        try:
+            con.run("SELECT 1")
+            return True
+        except Exception:
+            return False
+
+    def _descartar(self, con):
+        self.estadisticas["descartadas"] += 1
+        try:
+            con.close()
+        except Exception:
+            pass
+
+    def devolver(self, con):
+        sana = not self._cerrado
+        if sana:
+            try:
+                con.run("ROLLBACK")
+            except Exception:
+                sana = False
+        with self._aviso:
+            self._en_uso -= 1
+            if sana:
+                self._libres.append((con, self.reloj()))
+            self._aviso.notify()
+        if not sana:
+            self._descartar(con)
+
+    def cerrar(self):
+        with self._aviso:
+            self._cerrado = True
+            libres, self._libres = self._libres, []
+            self._aviso.notify_all()
+        for con, _ in libres:
+            self._descartar(con)
+
+
+_conjunto = None
+
+
+def iniciar_conjunto(**opciones):
+    """La API lo llama al arrancar. Las órdenes de consola no lo usan: cada una abre y cierra las suyas."""
+    global _conjunto
+    if _conjunto is None:
+        _conjunto = Conjunto(**opciones)
+    return _conjunto
+
+
+def cerrar_conjunto():
+    global _conjunto
+    conjunto, _conjunto = _conjunto, None
+    if conjunto:
+        conjunto.cerrar()
+
+
+def conectar():
+    return _conjunto.adquirir() if _conjunto else _abrir()
 
 
 def usuario_actual(con):

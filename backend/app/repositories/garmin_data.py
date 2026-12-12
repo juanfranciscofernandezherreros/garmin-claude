@@ -3,7 +3,7 @@ con upsert."""
 import json
 import logging
 
-from app.domain.errors import PlanError
+from app.domain.errors import NoExiste, PlanError
 from app.repositories import connection
 
 ErrorBD = PlanError  # mismos mensajes sin la cadena de conexión
@@ -220,6 +220,44 @@ def valores_bascula(pares):
     return valores
 
 
+# Las claves del detalle que lee datos_garmin._detalle_de (spec 0096, P15). El resto del JSON de Garmin no lo usa nadie
+# y se queda en la base: no se lee ni se convierte. Una prueba comprueba que no falte ninguna.
+DETALLE_USADO = ("splits", "hr_zones", "weather", "series", "exercise_sets")
+_CLAVES_SQL = ", ".join(f"'{k}'" for k in DETALLE_USADO)
+# Solo las claves que el detalle tenga (sin añadir nulos); lo que no sea un objeto JSON se deja tal cual.
+PROYECCION_DETALLE = ("CASE WHEN jsonb_typeof(detalle) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, v), '{}'::jsonb) "
+                      f"FROM jsonb_each(detalle) AS e(k, v) WHERE k IN ({_CLAVES_SQL})) ELSE detalle END")
+
+
+def proyectar_detalle(detalle):
+    """Lo mismo que PROYECCION_DETALLE, en Python: la referencia de las pruebas de equivalencia."""
+    if not isinstance(detalle, dict):
+        return detalle
+    return {k: v for k, v in detalle.items() if k in DETALLE_USADO}
+
+
+def leer_detalle_actividad(actividad_id):
+    """El detalle completo (sin proyectar) de una actividad del usuario activo, para pedirlo bajo demanda (spec 0096,
+    P16). NoExiste si la actividad no existe o es de otro usuario; None si existe y no tiene detalle."""
+    try:
+        actividad_id = int(actividad_id)
+    except (TypeError, ValueError):
+        raise NoExiste("Esa actividad no existe.") from None
+    con = connection.conectar()
+    try:
+        usuario = connection.usuario_actual(con)
+        filas = con.run("SELECT detalle FROM garmin.actividades WHERE user_id = :u AND id = :i", u=usuario, i=actividad_id)
+    except ErrorBD:
+        raise
+    except Exception as e:
+        raise ErrorBD(f"no se puede leer la actividad ({type(e).__name__})") from None
+    finally:
+        con.close()
+    if not filas:
+        raise NoExiste("Esa actividad no existe.")
+    return filas[0][0]
+
+
 def leer_todo():
     """Todo lo que necesita el generador, pidiendo cada tabla de una vez."""
     con = connection.conectar()
@@ -227,7 +265,8 @@ def leer_todo():
         # Una sola foto de las tablas aunque haya una sincronización a la vez
         con.run("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
         usuario = connection.usuario_actual(con)
-        filas = con.run("SELECT datos, detalle FROM garmin.actividades WHERE user_id = :u ORDER BY id", u=usuario)
+        filas = con.run(f"SELECT datos, {PROYECCION_DETALLE} AS detalle FROM garmin.actividades WHERE user_id = :u ORDER BY id",
+                        u=usuario)
         diario = {t: {} for t in DIARIOS}
         for tipo, fecha, datos in con.run("SELECT tipo, fecha, datos FROM garmin.diario WHERE user_id = :u ORDER BY fecha", u=usuario):
             diario.setdefault(tipo, {})[fecha.isoformat()] = datos

@@ -90,6 +90,21 @@ class DatosTest(BaseEfimera):
         with self.como(OTRO):
             self.assertEqual(garmin_data.leer_todo()["actividades"], [])
 
+    def test_leer_todo_solo_lee_el_detalle_que_se_usa_y_el_completo_va_por_id(self):
+        completo = {"splits": {"lapDTOs": []}, "hr_zones": None, "polyline": [[1, 2]] * 50, "ruido": "z" * 100}
+        with garmin_data.BD() as bd:
+            bd.guardar_actividad(actividad(5), detalle=completo)
+            bd.guardar_actividad(actividad(6))
+        todo = garmin_data.leer_todo()
+        self.assertEqual(todo["detalles"][5], {"splits": {"lapDTOs": []}, "hr_zones": None})
+        self.assertNotIn(6, todo["detalles"])
+        self.assertEqual(garmin_data.leer_detalle_actividad(5), completo)
+        self.assertIsNone(garmin_data.leer_detalle_actividad(6))
+        with self.assertRaises(NoExiste):
+            garmin_data.leer_detalle_actividad(999)
+        with self.como(OTRO), self.assertRaises(NoExiste):
+            garmin_data.leer_detalle_actividad(5)
+
 
 class PesoTest(BaseEfimera):
     def test_pesos_y_bascula_por_usuario(self):

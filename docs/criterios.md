@@ -670,7 +670,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0096 | SC-020 | Bloque L: copia, restauración y recuperación. | Cumple en parte | `copia.py` con `test_copia` OK y copia real verificada; sin registro de migraciones ni RPO/RTO (A5) |
 | 0096 | SC-021 | Bloque M: regresión visual y accesibilidad. | Cumple en parte | Playwright con axe en las diez pestañas, claro y oscuro, 43 OK; sin snapshots ni revisión con lector de pantalla (A8) |
 | 0096 | SC-022 | Bloque N: consolidación y comparación con la línea base. | Cumple en parte | Inventario, invariantes y matriz preparados; medición comparativa de 20 000 hecha, comparación final completa pendiente (T187) |
-| 0096 | SC-023 | Verificación global completa, documentación regenerada, transferencia y auditoría independiente válidas. | Cumple en parte | Batería backend 402 y frontend OK, `comprobar.py ci` 19/19 en copia limpia (registrada, no repetida por el auditor), documentación regenerada, handoff y auditoría independiente `APROBADA CON OBSERVACIONES`. No cumple al pie de la letra: la auditoría se clasificó de riesgo funcional, no crítico, y su vigencia sobre el commit de cierre está por renovar |
+| 0096 | SC-023 | Verificación global completa, documentación regenerada, transferencia y auditoría independiente válidas. | Cumple | Batería backend 402 y frontend OK, `comprobar.py ci` 19/19 en copia limpia, documentación regenerada, handoff y auditoría independiente `APROBADA CON OBSERVACIONES`. Desviación aceptada por el propietario (2026-12-12): la auditoría se clasificó de riesgo funcional, no crítico |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

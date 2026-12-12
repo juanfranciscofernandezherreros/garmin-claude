@@ -3,16 +3,18 @@
 - **Spec**: 0096-auditoria-rendimiento
 - **Rama**: chore/0096-auditoria-rendimiento
 - **Copia oficial**: C:\Develop\garmin-claude
-- **Agente emisor**: Claude Code
-- **Agente receptor**: Codex
-- **Estado**: verificación
-- **Fase completada**: auditoría histórica T001–T039 y ampliación A–Q implementadas y verificadas; decisiones del propietario A1–A8 tomadas (2026-12-12). Backlog P38–P44 registrado.
-- **Siguiente tarea autorizada**: T040, auditoría independiente de la línea base histórica y de la ampliación completa; después T041 (cierre) y T042 (resumen).
-- **Commit base**: 3bbbfa9cfb83c39cba94f4ac5d2ed5ca68cd6626
-- **Aprobaciones**: spec, plan y tareas aprobados por el propietario (2026-12-11); decisiones A1–A8 el 2026-12-12 (P20 descartado, `coverage` y `hypothesis` admitidos, resto a backlog, `GET /dashboard` se conserva). Cierre autorizado condicionado a esta validación.
-- **Comprobaciones**: backend 402 pruebas OK; frontend `api:check`, `tsc`, `eslint`, Vitest 94, build y Playwright con axe 43 OK; `comprobar.py ci` en copia limpia 19 de 19 en OK (evidencias/verificacion-global/comprobar-ci.txt). En la carpeta principal `docs` falla solo por `android/`, `apk/` y `connectiq/`, sin seguimiento y ajenos a la spec.
-- **Bloqueos**: ninguno. T040–T042 abiertas; T041 no puede cerrar la spec sin el veredicto de esta auditoría. Sin push a main, merge ni etiqueta sin el «pásalo» del propietario.
+- **Agente emisor**: Codex
+- **Agente receptor**: Propietario
+- **Estado**: análisis
+- **Fase completada**: auditoría independiente renovada sobre `fd14bc17427af1b4bdf58f88496f765e0faefe9b`; `audit.md` validado y commiteado en `67cec8c40dabc45084d213275695149570b39d40`. La spec está cerrada, T040–T042 completadas y SC-023 figura «Cumple» con la desviación funcional aceptada por el propietario.
+- **Siguiente tarea autorizada**: decisión del propietario sobre integrar la rama. No se autoriza push, merge ni etiqueta con este handoff.
+- **Commit base**: 67cec8c40dabc45084d213275695149570b39d40
+- **Aprobaciones**: spec, plan y tareas aprobados; cierre autorizado y desviación de SC-023 aceptada por el propietario el 2026-12-12. La autorización de integración sigue pendiente.
+- **Comprobaciones**: `comprobar.py auditoria specs/0096-auditoria-rendimiento/audit.md` terminó con `auditoria: OK` en clon limpio. `comprobar.py transferencia` se ejecutará en la copia oficial tras este commit; sus fallos previos fueron por directorios ajenos sin seguimiento y por exigir una spec en curso durante un handoff de cierre.
+- **Bloqueos**: ninguno para el cierre documental. La integración espera decisión explícita del propietario.
 - **Fecha**: 2026-12-12
+
+El contenido bajo este encabezado conserva instrucciones y estados de transferencias anteriores; no sustituye el estado vigente del handoff de cierre anterior.
 
 ## Qué auditar
 

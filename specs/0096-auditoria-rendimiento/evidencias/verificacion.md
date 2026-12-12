@@ -172,3 +172,7 @@ Actualizados `ARQUITECTURA.md`, `CHANGELOG.md`, `docs/criterios.md` (SC-001 a SC
 ## T039 — Pendientes y estado (2026-12-10)
 
 P1–P11 siguen `pendiente`; 0085/P1 no se toca. `comprobar.py specs`, `docs` y `git`: OK.
+
+## T043 — Recepción y activación de la ampliación (2026-12-12)
+
+Rama `chore/0096-auditoria-rendimiento`, avanzada por fast-forward a `origin` (b2e21cd). Copia oficial: `C:\Develop\garmin-claude\.claude\worktrees\cambios-rama-nueva-57fe6c`. Hooks: `core.hooksPath` = `.githooks`. Intérprete: `C:\Develop\garmin-claude\.venv\Scripts\python.exe` (la copia no tiene `.venv`). Un `audit.md` sin confirmar (informe de Codex) se confirmó en c6d372c por decisión del propietario. `comprobar.py transferencia handoff.md`: OK (aviso de ficheros posteriores al commit base, esperado). Sin suites ejecutadas.

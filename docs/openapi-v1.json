@@ -299,13 +299,6 @@
    "ActividadVista": {
     "additionalProperties": false,
     "properties": {
-     "detalle": {
-      "additionalProperties": {
-       "$ref": "#/components/schemas/FichaActividad"
-      },
-      "title": "Detalle",
-      "type": "object"
-     },
      "lista": {
       "items": {
        "$ref": "#/components/schemas/FilaLista"
@@ -331,8 +324,7 @@
     "required": [
      "tipos",
      "periodos",
-     "lista",
-     "detalle"
+     "lista"
     ],
     "title": "ActividadVista",
     "type": "object"
@@ -2506,6 +2498,25 @@
      "zones"
     ],
     "title": "DetalleActividad",
+    "type": "object"
+   },
+   "DetalleActividadResponse": {
+    "additionalProperties": false,
+    "description": "La ficha de una actividad, pedida al abrirla (spec 0096, P33): /vistas ya no lleva el detalle de todas.",
+    "properties": {
+     "detalle": {
+      "$ref": "#/components/schemas/FichaActividad"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "detalle"
+    ],
+    "title": "DetalleActividadResponse",
     "type": "object"
    },
    "DiaAgenda": {
@@ -10597,6 +10608,90 @@
      }
     },
     "summary": "Vistas",
+    "tags": [
+     "vistas"
+    ]
+   }
+  },
+  "/api/v1/vistas/actividad/{actividad_id}": {
+   "get": {
+    "operationId": "ficha_de_actividad_api_v1_vistas_actividad__actividad_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "actividad_id",
+      "required": true,
+      "schema": {
+       "maximum": 999999999999999,
+       "minimum": 0,
+       "title": "Actividad Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DetalleActividadResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Ficha De Actividad",
     "tags": [
      "vistas"
     ]

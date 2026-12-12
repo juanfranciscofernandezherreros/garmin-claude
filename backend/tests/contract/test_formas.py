@@ -17,6 +17,13 @@ class FormasTest(unittest.TestCase):
         vistos = 0
         for juego in ("completo", "minimo"):
             for respuesta, propiedades in PROPIEDADES.items():
+                if respuesta == "DetalleActividadResponse":  # una respuesta por actividad (spec 0096, P33)
+                    fichas = json.loads((FIXTURES / juego / "fichas.json").read_text(encoding="utf-8"))["cuerpo"]["fichas"]
+                    for ident, ficha in fichas.items():
+                        with self.subTest(juego=juego, respuesta=respuesta, actividad=ident):
+                            TypeAdapter(propiedades["detalle"]).validate_python(ficha["detalle"])
+                            vistos += 1
+                    continue
                 fichero = FIXTURES / juego / f"{FICHEROS[respuesta]}.json"
                 if not fichero.exists():
                     continue

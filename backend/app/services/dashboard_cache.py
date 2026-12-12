@@ -58,7 +58,7 @@ class CacheDashboard:
         self._olvidar()
 
     def _olvidar(self):
-        self._clave = self._datos = self._vistas = self.marca = None
+        self._clave = self._datos = self._vistas = self._fichas = self.marca = None
 
     def olvidar(self):
         with self._cerrojo:
@@ -88,7 +88,22 @@ class CacheDashboard:
         """(marca, vistas calculadas de lo mismo que da dashboard())."""
         with self._cerrojo:
             self._al_dia(False)  # la página pide las dos cosas a la vez: nunca vistas de una lectura vieja
-            if self._vistas is None:
-                d = self._datos
-                self._vistas = vistas_service.componer(d.data, d.details, d.plan, datetime.now().astimezone())
+            self._calcular_vistas()
             return self.marca, self._vistas
+
+    def _calcular_vistas(self):
+        """Las vistas sin la ficha de cada actividad (spec 0096, P33): van aparte, se piden al abrir una."""
+        if self._vistas is None:
+            d = self._datos
+            vistas = vistas_service.componer(d.data, d.details, d.plan, datetime.now().astimezone())
+            actividad = vistas["views"]["actividad"]
+            self._fichas = actividad["detalle"]
+            vistas["views"]["actividad"] = {k: v for k, v in actividad.items() if k != "detalle"}
+            self._vistas = vistas
+
+    def ficha(self, actividad_id):
+        """(marca, ficha de la actividad) o (marca, None) si no existe."""
+        with self._cerrojo:
+            self._al_dia(False)
+            self._calcular_vistas()
+            return self.marca, self._fichas.get(str(actividad_id))

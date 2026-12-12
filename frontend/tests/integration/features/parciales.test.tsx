@@ -1,6 +1,6 @@
 // Respuestas vacías o a medias: cada pestaña sigue en pie, y lo ausente no se convierte en cero.
 import { screen, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { VistasRespuesta } from '@/api/types';
 import { abrir, fixtures, fuenteFalsa } from '@/test/render';
 import { hoyIso } from '@/utils/dates';
@@ -80,10 +80,14 @@ describe('Nutrición', () => {
 describe('ficha de actividad', () => {
   it('un 0 es un 0 y un hueco es «sin datos»', async () => {
     const id = '1004';
-    con((v) => {
-      const f = v.actividad.detalle[id];
-      if (f) f.s = { t: [0, 60, 120], hr: [0, null, 150] } as NonNullable<typeof f.s>;
-    }, `/actividad?actividad=${id}`);
+    const fuente = fuenteFalsa();
+    const real = fuente.ficha;
+    fuente.ficha = vi.fn(async (n: number, signal?: AbortSignal) => {
+      const r = structuredClone(await real(n, signal));
+      r.detalle.s = { t: [0, 60, 120], hr: [0, null, 150] } as NonNullable<typeof r.detalle.s>;
+      return r;
+    });
+    abrir(`/actividad?actividad=${id}`, fuente);
     const ficha = await screen.findByRole('dialog');
     await waitFor(() => expect(ficha.textContent).toContain('0 bpm'));
     expect(ficha.textContent).toContain('sin datos');

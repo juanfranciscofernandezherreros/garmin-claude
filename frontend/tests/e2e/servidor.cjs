@@ -19,6 +19,7 @@ const casos = Object.fromEntries(
     leer(`completo/${n}.json`),
   ]),
 );
+const fichas = leer('completo/fichas.json').cuerpo.fichas;
 const SIN_BASE = leer('errores.json').casos.base_no_disponible;
 
 function responder(res, estado, cuerpo, cabeceras = {}) {
@@ -28,7 +29,11 @@ function responder(res, estado, cuerpo, cabeceras = {}) {
 }
 
 function api(req, res, ruta) {
-  const [recurso, id] = ruta.split('/');
+  const [recurso, id, numero] = ruta.split('/');
+  if (recurso === 'vistas' && id === 'actividad' && req.method === 'GET') {
+    const ficha = fichas[numero];
+    return ficha ? responder(res, 200, ficha) : responder(res, 404, { code: 'no_existe', message: 'No existe.' });
+  }
   const caso = casos[recurso];
   if (!caso) return responder(res, 404, { code: 'peticion', message: 'No existe.' });
   if (req.method === 'GET') {

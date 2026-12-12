@@ -101,6 +101,7 @@ CASOS = [
     ("GET", "dashboard", None, None, None),
     ("GET", "estado", None, None, None),
     ("GET", "vistas", None, None, None),
+    ("GET", "vistas/actividad/1001", None, None, None),
     ("GET", "comparacion?a=1&b=2", None, None, None),
     ("GET", "notas", None, None, None),
     ("POST", "notas", {"fecha": FECHA, "texto": "inventado"}, {"fecha": FECHA}, 422),

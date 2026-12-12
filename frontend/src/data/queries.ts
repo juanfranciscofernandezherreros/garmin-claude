@@ -7,6 +7,11 @@ export function useEstado() {
   return useQuery({ queryKey: claves.estado, queryFn: ({ signal }) => fuente.estado(signal) });
 }
 
+export function useDetalleActividad(id: number) {
+  const fuente = useFuente();
+  return useQuery({ queryKey: claves.ficha(id), queryFn: ({ signal }) => fuente.ficha(id, signal) });
+}
+
 export function useVistas() {
   const fuente = useFuente();
   return useQuery({ queryKey: claves.vistas, queryFn: ({ signal }) => fuente.vistas(signal) });

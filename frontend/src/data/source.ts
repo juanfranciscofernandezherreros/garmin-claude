@@ -5,6 +5,7 @@ import type {
   ComidaNueva,
   Comparacion,
   Estado,
+  FichaRespuesta,
   Nota,
   NotaCambio,
   NotaNueva,
@@ -23,6 +24,8 @@ export interface Fuente {
   // La cabecera y el pie de la página: lo que necesitan de /dashboard, sin su cuerpo (spec 0096, P17)
   estado(signal?: AbortSignal): Promise<Estado>;
   vistas(signal?: AbortSignal): Promise<VistasRespuesta>;
+  // La ficha de una actividad, al abrirla: /vistas ya no lleva la de todas (spec 0096, P33)
+  ficha(id: number, signal?: AbortSignal): Promise<FichaRespuesta>;
   comparar(a: number, b: number, signal?: AbortSignal): Promise<Comparacion>;
   sincronizar(): Promise<ResultadoSync>;
   readonly notas: Apuntes<Nota, NotaNueva, NotaCambio>;

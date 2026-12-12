@@ -11,6 +11,12 @@ class VistasResponse(Salida):
     views: dict
 
 
+class DetalleActividadResponse(Salida):
+    """La ficha de una actividad, pedida al abrirla (spec 0096, P33): /vistas ya no lleva el detalle de todas."""
+    id: int
+    detalle: dict
+
+
 class ComparacionResponse(Salida):
     comparable: bool
     motivo: Optional[str] = None

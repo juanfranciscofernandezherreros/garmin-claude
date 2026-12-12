@@ -6,6 +6,7 @@ import { Drawer } from '@/components/common/Drawer';
 import { Metric, Metrics } from '@/components/common/MetricCard';
 import { Table, Td, Th } from '@/components/common/Table';
 import { fD, fMinutos, fN, fP, fR, fT } from '@/utils/format';
+import { useDetalleActividad } from '@/data/queries';
 import { nombreTipo } from './hooks/filtros';
 
 type Ficha = Esquemas['FichaActividad'];
@@ -165,7 +166,18 @@ function Series({ f }: { f: Ficha }) {
 
 export function ActivityDetail({ v, id, onClose }: { v: Vistas; id: number; onClose(): void }) {
   const a = v.actividad.lista.find((x) => x.id === id);
-  const f = v.actividad.detalle[String(id)];
+  // La ficha se pide al abrirla: /vistas ya no lleva la de todas las actividades (spec 0096, P33)
+  const ficha = useDetalleActividad(id);
+  const f = ficha.data?.detalle;
+  if (a && !f && !ficha.error) {
+    return (
+      <Drawer titulo="Actividad" onClose={onClose}>
+        <p className="text-suave" role="status">
+          Cargando la actividad…
+        </p>
+      </Drawer>
+    );
+  }
   if (!a || !f) {
     return (
       <Drawer titulo="Actividad" onClose={onClose}>

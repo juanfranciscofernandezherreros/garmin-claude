@@ -465,3 +465,22 @@ Misma capa `escala` (`--escala-tamano 5000 --repeticiones 2`, datos sintéticos)
 | Pico RSS del servidor | 1298 MB | 1300 MB |
 
 Lo que cambia: una recarga con los datos ya leídos (nota, peso, plan) deja de decodificar todo el histórico. El arranque en frío sigue pagando la primera lectura completa. La memoria no baja: P35 guarda lo decodificado, que antes ya estaba vivo en la respuesta cacheada. T196 (convertir una sola vez), T197, T198 y T199 siguen abiertas; hasta T200 no hay medición con 20 000 después de los cambios.
+
+## T198 — `/vistas` sin la ficha de cada actividad (P33, 2026-12-12)
+
+Contrato nuevo: `GET /api/v1/vistas/actividad/{id}` (la ficha, misma marca ETag, 404 si no existe); `/vistas` ya no lleva `actividad.detalle`. Documentado en `specs/0091-…/contracts/api-v1.md`; `docs/openapi-v1.json` y `frontend/src/api/generated/schema.d.ts` regenerados; fixtures regenerados con `fichas.json`. La web pide la ficha al abrir la actividad (`useDetalleActividad`).
+
+Datos sintéticos, 5000 actividades (`escala-5000-tras-P35.json` frente a `escala-5000-tras-P33.json`):
+
+| Medida | Antes | Después |
+|---|---|---|
+| Cuerpo de `/vistas` | 29,2 MB | **4,9 MB** (−83 %) |
+| Web Hoy: transferido | 30,4 MB | **6,1 MB** |
+| `/vistas` caliente (p50) | 153 ms | 31 ms |
+| Web Hoy: carga visible (p50, n=2, la primera muestra incluye el arranque) | 641 ms | 351 ms |
+
+Con 20 000 actividades el cuerpo pasaría de 113 MB a unos 19 MB si escala en línea recta (estimación, se medirá en T200).
+
+Pruebas: contrato 44 OK (rutas, formas y OpenAPI incluyen la ruta nueva), integración 50 OK, unitarias 207 OK, golden 2 OK; frontend `api:check`, `tsc -b`, eslint, prettier y build OK; Vitest 94 OK; Playwright 43 OK.
+
+Límites: el servidor sigue calculando la ficha de todas las actividades al recalcular las vistas (solo se deja de enviarlas). Computarlas bajo demanda queda como mejora posible. Con un id inexistente la ruta da 404 con la forma `ApiError`.

@@ -287,6 +287,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vistas/actividad/{actividad_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ficha De Actividad */
+        get: operations["ficha_de_actividad_api_v1_vistas_actividad__actividad_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -343,10 +360,6 @@ export interface components {
         };
         /** ActividadVista */
         ActividadVista: {
-            /** Detalle */
-            detalle: {
-                [key: string]: components["schemas"]["FichaActividad"];
-            };
             /** Lista */
             lista: components["schemas"]["FilaLista"][];
             /** Periodos */
@@ -932,6 +945,15 @@ export interface components {
                 number,
                 number | null
             ][];
+        };
+        /**
+         * DetalleActividadResponse
+         * @description La ficha de una actividad, pedida al abrirla (spec 0096, P33): /vistas ya no lleva el detalle de todas.
+         */
+        DetalleActividadResponse: {
+            detalle: components["schemas"]["FichaActividad"];
+            /** Id */
+            id: number;
         };
         /** DiaAgenda */
         DiaAgenda: {
@@ -4138,6 +4160,73 @@ export interface operations {
             };
             /** @description Origen, host o cabecera no permitidos */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ficha_de_actividad_api_v1_vistas_actividad__actividad_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                actividad_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetalleActividadResponse"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description El recurso no existe */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

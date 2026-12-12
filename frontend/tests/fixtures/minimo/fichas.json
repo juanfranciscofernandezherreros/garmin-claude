@@ -1,0 +1,289 @@
+{
+ "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
+ "estado": 200,
+ "cuerpo": {
+  "fichas": {
+   "1004": {
+    "id": 1004,
+    "detalle": {
+     "kpis": [
+      {
+       "clave": "dist",
+       "v": 9020
+      },
+      {
+       "clave": "tiempo",
+       "v": 3300
+      },
+      {
+       "clave": "ritmo",
+       "v": 2.73
+      },
+      {
+       "clave": "fc",
+       "v": 148,
+       "v2": 165
+      },
+      {
+       "clave": "kcal",
+       "v": 470
+      },
+      {
+       "clave": "desnivel",
+       "v": 12
+      },
+      {
+       "clave": "efecto",
+       "v": 3.6
+      },
+      {
+       "clave": "carga",
+       "v": 120
+      },
+      {
+       "clave": "vo2",
+       "v": 50
+      },
+      {
+       "clave": "zancada",
+       "v": 110.5
+      },
+      {
+       "clave": "contacto",
+       "v": 245
+      },
+      {
+       "clave": "oscilacion",
+       "v": 8.2
+      },
+      {
+       "clave": "relacion",
+       "v": 7.4
+      }
+     ],
+     "wx": null,
+     "zonas": [],
+     "s": null,
+     "vueltas": [],
+     "series": [],
+     "zonasPct": []
+    }
+   },
+   "1003": {
+    "id": 1003,
+    "detalle": {
+     "kpis": [
+      {
+       "clave": "dist",
+       "v": 6300
+      },
+      {
+       "clave": "tiempo",
+       "v": 2250
+      },
+      {
+       "clave": "ritmo",
+       "v": 2.8
+      },
+      {
+       "clave": "fc",
+       "v": 152,
+       "v2": 174
+      },
+      {
+       "clave": "kcal",
+       "v": 430
+      },
+      {
+       "clave": "desnivel",
+       "v": 12
+      },
+      {
+       "clave": "efecto",
+       "v": 3
+      },
+      {
+       "clave": "carga",
+       "v": 120
+      },
+      {
+       "clave": "vo2",
+       "v": 50
+      },
+      {
+       "clave": "zancada",
+       "v": 110.5
+      },
+      {
+       "clave": "contacto",
+       "v": 245
+      },
+      {
+       "clave": "oscilacion",
+       "v": 8.2
+      },
+      {
+       "clave": "relacion",
+       "v": 7.4
+      }
+     ],
+     "wx": null,
+     "zonas": [],
+     "s": null,
+     "vueltas": [],
+     "series": [],
+     "zonasPct": []
+    }
+   },
+   "1002": {
+    "id": 1002,
+    "detalle": {
+     "kpis": [
+      {
+       "clave": "dist",
+       "v": 6110
+      },
+      {
+       "clave": "tiempo",
+       "v": 2100
+      },
+      {
+       "clave": "ritmo",
+       "v": 2.91
+      },
+      {
+       "clave": "fc",
+       "v": 158,
+       "v2": 178
+      },
+      {
+       "clave": "kcal",
+       "v": 390
+      },
+      {
+       "clave": "desnivel",
+       "v": 12
+      },
+      {
+       "clave": "efecto",
+       "v": 3.4
+      },
+      {
+       "clave": "carga",
+       "v": 120
+      },
+      {
+       "clave": "vo2",
+       "v": 50
+      },
+      {
+       "clave": "zancada",
+       "v": 110.5
+      },
+      {
+       "clave": "contacto",
+       "v": 245
+      },
+      {
+       "clave": "oscilacion",
+       "v": 8.2
+      },
+      {
+       "clave": "relacion",
+       "v": 7.4
+      }
+     ],
+     "wx": null,
+     "zonas": [],
+     "s": null,
+     "vueltas": [],
+     "series": [],
+     "zonasPct": []
+    }
+   },
+   "1001": {
+    "id": 1001,
+    "detalle": {
+     "kpis": [
+      {
+       "clave": "dist",
+       "v": 4470
+      },
+      {
+       "clave": "tiempo",
+       "v": 1500
+      },
+      {
+       "clave": "ritmo",
+       "v": 2.98
+      },
+      {
+       "clave": "fc",
+       "v": 150,
+       "v2": 170
+      },
+      {
+       "clave": "kcal",
+       "v": 350
+      },
+      {
+       "clave": "desnivel",
+       "v": 12
+      },
+      {
+       "clave": "efecto",
+       "v": 3.1
+      },
+      {
+       "clave": "carga",
+       "v": 120
+      },
+      {
+       "clave": "vo2",
+       "v": 50
+      },
+      {
+       "clave": "zancada",
+       "v": 110.5
+      },
+      {
+       "clave": "contacto",
+       "v": 245
+      },
+      {
+       "clave": "oscilacion",
+       "v": 8.2
+      },
+      {
+       "clave": "relacion",
+       "v": 7.4
+      }
+     ],
+     "wx": null,
+     "zonas": [],
+     "s": null,
+     "vueltas": [],
+     "series": [],
+     "zonasPct": []
+    }
+   },
+   "2000": {
+    "id": 2000,
+    "detalle": {
+     "kpis": [
+      {
+       "clave": "tiempo",
+       "v": 3600
+      }
+     ],
+     "wx": null,
+     "zonas": [],
+     "s": null,
+     "vueltas": [],
+     "series": [],
+     "zonasPct": []
+    }
+   }
+  }
+ }
+}

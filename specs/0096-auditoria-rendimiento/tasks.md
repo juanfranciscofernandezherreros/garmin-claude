@@ -594,7 +594,7 @@ Dependencias: Tras B implementado. Inventariar campos/consumidores y snapshot co
 
 Dependencias: Tras C. Inventariar contrato y duplicidad semántica antes de eliminar campos; conservar compatibilidad, regenerar cliente y OpenAPI. Material de diseño aprobado: [paquete D](planificacion-futura/D-api-por-pestanas/spec.borrador.md), [plan](planificacion-futura/D-api-por-pestanas/plan.borrador.md), [tareas](planificacion-futura/D-api-por-pestanas/tasks.borrador.md), [recepción auxiliar](planificacion-futura/D-api-por-pestanas/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T086 [US9] Confirmar rutas, contratos, alcance, decisiones e interfaces de API por pestañas y redundancia; preparar fixtures, pruebas y evidencia por pendiente. Tras C. Inventariar contrato y duplicidad semántica antes de eliminar campos; conservar compatibilidad, regenerar cliente y OpenAPI. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T086 [US9] Confirmar rutas, contratos, alcance, decisiones e interfaces de API por pestañas y redundancia; preparar fixtures, pruebas y evidencia por pendiente. Tras C. Inventariar contrato y duplicidad semántica antes de eliminar campos; conservar compatibilidad, regenerar cliente y OpenAPI. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P17 — Datos por pestaña (O06)
 

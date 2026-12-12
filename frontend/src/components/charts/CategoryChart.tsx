@@ -1,13 +1,21 @@
 import { useCallback } from 'react';
 import { ChartDataTable } from './ChartDataTable';
 import { EChart } from './EChart';
+import { iguales, useEstable } from './useEstable';
 import { color } from './useVersionTema';
 
 export type Barra = { etiqueta: string; valor: number | null; color?: string; detalle?: string };
 type Props = { titulo: string; barras: Barra[]; formato: (v: number) => string; alto?: number };
 
 /** Barras por categoría. Un valor ausente queda en blanco, no en cero. */
-export function CategoryChart({ titulo, barras, formato, alto = 180 }: Props) {
+export function CategoryChart({ titulo, barras: barrasNuevas, formato, alto = 180 }: Props) {
+  const barras = useEstable(barrasNuevas, (a, b) =>
+    iguales(
+      a,
+      b,
+      (p, q) => p.etiqueta === q.etiqueta && p.valor === q.valor && p.color === q.color && p.detalle === q.detalle,
+    ),
+  );
   const texto = (b: Barra) => (b.valor == null ? 'sin datos' : formato(b.valor));
   const opciones = useCallback(
     () => ({

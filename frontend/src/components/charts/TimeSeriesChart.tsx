@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { ChartDataTable } from './ChartDataTable';
 import { EChart } from './EChart';
+import { iguales, useEstable } from './useEstable';
 import { color } from './useVersionTema';
 
 export type Serie = { nombre: string; color: string; y: (number | null)[]; formato: (v: number) => string };
@@ -14,13 +15,18 @@ type Props = {
   ejesPropios?: boolean;
 };
 
+const mismaSerie = (a: Serie, b: Serie) =>
+  a.nombre === b.nombre && a.color === b.color && a.formato === b.formato && iguales(a.y, b.y);
+
 const valor = (s: Serie, i: number) => {
   const v = s.y[i];
   return v == null ? 'sin datos' : s.formato(v);
 };
 
 /** Líneas sobre un eje común. Los huecos se ven como huecos. «invertido»: en ritmo, menos es mejor y va arriba. */
-export function TimeSeriesChart({ titulo, x, series, alto = 180, invertido, zoom, ejesPropios }: Props) {
+export function TimeSeriesChart({ titulo, x: xNuevo, series: seriesNuevas, alto = 180, invertido, zoom, ejesPropios }: Props) {
+  const x = useEstable(xNuevo, (a, b) => iguales(a, b));
+  const series = useEstable(seriesNuevas, (a, b) => iguales(a, b, mismaSerie));
   const opciones = useCallback(
     () => ({
       grid: { left: 4, right: 8, top: series.length > 1 ? 28 : 10, bottom: zoom ? 44 : 4, containLabel: true },

@@ -314,7 +314,7 @@ def construir(ref=None):
     # Datos del código
     cp = _leer("comprobar.py")
     modos = re.findall(r'"(\w+)"\s*:', re.search(r"modos = \{([^}]*)\}", cp)[1])
-    huecos = sorted(re.search(r"HUECOS = \{([^}]*)\}", cp)[1].replace('"', "").replace(" ", "").split(","))
+    huecos = sorted(re.search(r"HUECOS = \{([^}]*)\}", _leer("backend/app/domain/plan_validacion.py"))[1].replace('"', "").replace(" ", "").split(","))
     forma = _leer("backend/app/domain/plan_formato.py")
     secciones, textos_plan = (re.findall(r'"(\w+)"', re.search(nombre + r" = \(([^)]*)\)", forma)[1])
                               for nombre in ("SECCIONES", "TEXTOS"))

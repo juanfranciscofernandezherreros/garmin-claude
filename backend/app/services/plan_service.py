@@ -3,9 +3,7 @@
 La validación es la de siempre (el plan entero antes de escribir) y el historial lo guarda la base. La versión es la
 huella del plan sin resolver: no hace falta ningún cambio en las tablas.
 """
-import contextlib
 import hashlib
-import io
 import json
 
 from app.domain import plan_formato as formato
@@ -35,9 +33,7 @@ def _con_version(version_esperada, repo, tambien=None):
             tambien(actual)
 
     def validar(plan):
-        # El validador escribe el detalle por la salida estándar: en la API no debe quedar en ningún registro
-        with contextlib.redirect_stdout(io.StringIO()):
-            return repo.es_valido(plan)
+        return repo.es_valido(plan)
 
     return {"antes": antes, "validar": validar}
 

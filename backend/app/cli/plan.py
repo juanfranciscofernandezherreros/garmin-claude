@@ -19,7 +19,19 @@ if __package__ in (None, ""):  # ejecutado como fichero: backend/ en la ruta
 
 from app.domain.errors import PlanError
 from app.domain.plan_formato import clave_de
-from app.repositories.training_plan import cambiar, leer
+from app.repositories.training_plan import cambiar, errores_del_plan, leer
+
+
+def validar_con_detalle(plan):
+    """Valida el plan y enseña al usuario lo que está mal (la API no escribe este detalle)."""
+    r = errores_del_plan(plan)
+    for a in r.avisos:
+        print(f"  AVISO  {a}")
+    for e in r.errores:
+        print(f"  ERROR  {e}")
+    if r.errores:
+        print(f"plan: {len(r.errores)} error(es)")
+    return not r.errores
 
 
 def main(args):
@@ -39,10 +51,10 @@ def main(args):
             datos = json.loads(texto)
         except json.JSONDecodeError as e:
             raise PlanError(f"el JSON no es válido: {e.msg} (línea {e.lineno}, columna {e.colno})") from None
-        cambiar(args[1], args[2], datos)
+        cambiar(args[1], args[2], datos, validar=validar_con_detalle)
         print(f"Guardado: {args[1]}.{args[2]}")
     elif args[:1] == ["borrar"] and len(args) == 3:
-        cambiar(args[1], args[2], borrar=True)
+        cambiar(args[1], args[2], borrar=True, validar=validar_con_detalle)
         print(f"Borrado del plan: {args[1]}.{args[2]}")
     else:
         print(__doc__)

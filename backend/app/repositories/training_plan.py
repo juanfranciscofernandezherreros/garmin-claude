@@ -1,10 +1,9 @@
 """El plan en la base (spec 0089, T014 y T029): lo que hacía plan_bd.py. El historial lo escribe la base sola."""
 import json
-import sys
 
-from app.domain import plan_formato as formato
+from app.domain import plan_formato as formato, plan_validacion
 from app.domain.errors import Conflicto, NoExiste, PlanError, PlanInvalido
-from app.repositories import connection
+from app.repositories import connection, plan_codigo
 
 
 def leer_remoto(con, usuario):
@@ -29,12 +28,14 @@ def resolver(plan):
     return formato.resolver(plan)
 
 
+def errores_del_plan(plan):
+    """El formato del plan (spec 0010): los errores y avisos, sin escribir nada por la salida estándar (spec 0096, P3-B)."""
+    ref = plan_codigo.leer()
+    return plan_validacion.validar(plan, ref.tipos, ref.ts, ref.tf, ref.origen)
+
+
 def es_valido(plan):
-    """El formato del plan (spec 0010). El detalle de los errores sale por la salida estándar."""
-    if str(connection.ROOT) not in sys.path:
-        sys.path.insert(0, str(connection.ROOT))
-    import comprobar
-    return not comprobar.plan(datos=plan)
+    return not errores_del_plan(plan).errores
 
 
 def cambiar(seccion, clave, datos=None, borrar=False, validar=es_valido, antes=None):

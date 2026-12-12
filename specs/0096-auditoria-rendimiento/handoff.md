@@ -2,32 +2,21 @@
 
 - **Spec**: 0096-auditoria-rendimiento
 - **Rama**: chore/0096-auditoria-rendimiento
-- **Copia oficial**: C:\Develop\garmin-claude\.claude\worktrees\cambios-rama-nueva-57fe6c
-- **Agente emisor**: ChatGPT — planificación documental autorizada por el propietario
-- **Agente receptor**: Claude Code
-- **Estado**: tareas preparadas
-- **Fase completada**: auditoría histórica T001–T039 y planificación/ampliación A–N aprobada. T040–T042 reservadas al cierre conjunto.
-- **Siguiente tarea autorizada**: T043, recepción local y ejecución del programa ampliado A–N en rama 0096 conforme a tasks.md activo.
-- **Commit base**: f829e58bec3f146910686620b187dd0891ef05fd
-- **Aprobaciones**: propietario aprueba spec y plan ampliados, 14 paquetes/224 tareas y adaptación SDD de la rama 0096 el 2026-12-11. Ver planificacion-futura/APROBACIONES.md y DECISIONES-DEFINITIVAS.md. Autonomía dentro de alcance, pruebas globales al final, cierre condicionado aprobado. No publicación de implementación ni merge sin permiso específico.
-- **Comprobaciones**: planificación documental y trazabilidad revisadas estáticamente; T001–T039 históricas y CI remotas previas conservadas. No se ha ejecutado transferencia local, Spec Kit, hooks ni pruebas de la ampliación. T043 verifica recepción, las guardas y precondiciones antes de editar; batería global final T184–T191.
-- **Bloqueos**: no hay bloqueo de aprobación ni de integración previa para comenzar T043 en rama 0096; comprobar copia real, estado y hooks. Auditoría histórica bloqueada pendiente de revisión final; no integra. Nuevas tareas no verificadas.
-- **Fecha**: 2026-12-11
+- **Copia oficial**: C:\Develop\garmin-claude
+- **Agente emisor**: Claude Code
+- **Agente receptor**: Codex
+- **Estado**: verificación
+- **Fase completada**: auditoría histórica T001–T039 y ampliación A–Q implementadas y verificadas; decisiones del propietario A1–A8 tomadas (2026-12-12). Backlog P38–P44 registrado.
+- **Siguiente tarea autorizada**: T040, auditoría independiente de la línea base histórica y de la ampliación completa; después T041 (cierre) y T042 (resumen).
+- **Commit base**: 3bbbfa9cfb83c39cba94f4ac5d2ed5ca68cd6626
+- **Aprobaciones**: spec, plan y tareas aprobados por el propietario (2026-12-11); decisiones A1–A8 el 2026-12-12 (P20 descartado, `coverage` y `hypothesis` admitidos, resto a backlog, `GET /dashboard` se conserva). Cierre autorizado condicionado a esta validación.
+- **Comprobaciones**: backend 402 pruebas OK; frontend `api:check`, `tsc`, `eslint`, Vitest 94, build y Playwright con axe 43 OK; `comprobar.py ci` en copia limpia 19 de 19 en OK (evidencias/verificacion-global/comprobar-ci.txt). En la carpeta principal `docs` falla solo por `android/`, `apk/` y `connectiq/`, sin seguimiento y ajenos a la spec.
+- **Bloqueos**: ninguno. T040–T042 abiertas; T041 no puede cerrar la spec sin el veredicto de esta auditoría. Sin push a main, merge ni etiqueta sin el «pásalo» del propietario.
+- **Fecha**: 2026-12-12
 
-## INSTRUCCIÓN VIGENTE DE RECEPCIÓN — 2026-12-11
+## Qué auditar
 
-Claude Code: leer [DECISIONES-DEFINITIVAS.md](planificacion-futura/DECISIONES-DEFINITIVAS.md) y [ARRANQUE.md](planificacion-futura/ARRANQUE.md), usar spec/plan/tasks/analysis activos, comenzar T043. La ruta de copia oficial del encabezado es la última registrada por Claude; confirmarla en la sesión real antes de validar transferencia. El commit base es el padre del commit de publicación documental, actualizar/verificar referencia real al recibir según validador. No se declara transferencia validada desde ChatGPT. Los apartados históricos que siguen describen la auditoría anterior y quedan sustituidos donde indiquen receptor Codex inmediato, cierre previo, nuevas ramas, merge necesario o pruebas por bloque. La entrega actual es de planificación a implementación, no una auditoría aprobada. Al final de A–N y verificación global, Claude genera handoff real a Codex con T040, SHA de código, pruebas y estado verificación. Mantener permisos de publicación y merge separados.
-
-## Qué debía revisar Codex en la fase histórica
-
-La lista M4 de `tasks.md`. En particular:
-
-- Guardas de aislamiento (`aislamiento.py`) y que no hay cambios en `backend/app`, `frontend/src`, contrato ni dependencias.
-- Que cada cifra de `informe-final.md` sale de la evidencia que cita, y que la variabilidad de `evidencias/indice.md` no se queda corta.
-- Huecos declarados: 20000 actividades (SC-004), interacciones sin medir (SC-003), SQL, perfiles y sincronización con una sola sesión (SC-001).
-- El «commit anotado» en las evidencias es anterior al commit que incluyó el código de cada medición.
-
-Sin leer `.env`, `.garmin_tokens`, `data/` ni servicios reales. No corregir: solo informar.
+Todo el delta frente a `origin/main`, y en particular: (1) mediciones y procedencia (evidencias/ y verificacion.md; las cifras de T201 se corrigieron en T202 por medirse con `tracemalloc`); (2) el esquema nuevo `actividades.detalle_compacto` con su función y disparador en `backend/db/schema.sql`, ya aplicado a la base local tras copia verificada; (3) equivalencia de salidas (golden, `test_lectura_incremental`, `test_detalle_proyectado`, `test_propiedades`); (4) el contrato nuevo `GET /api/v1/estado` y `GET /api/v1/vistas/actividad/{id}` y la copia de seguridad `backend/app/cli/copia.py`; (5) privacidad: ninguna evidencia lleva datos reales; (6) que lo marcado `[X]` por «no necesario» o con flecha a P38–P44 está justificado en verificacion.md; (7) vigencia: tras este commit solo deben cambiar `audit.md` y `handoff.md`.
 
 ## Instrucciones para Codex
 

@@ -1159,6 +1159,13 @@ Dependencias: Tras A–M implementados. Preparar comparación global y cobertura
 
 - [ ] T183 [US19] Punto de control de implementación N: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-022.
 
+### Bloque O — Guarda de memoria de la escala (P29, aprobado por el propietario el 2026-12-12)
+
+Origen: 0096/P29 (spec.md). La capa escala estima 400 000 bytes por actividad y se niega a medir 20 000 con 8,6 GB libres; lo observado con 5000 actividades es del orden de 30 000 bytes (pico ≈170 MB, sin medir RSS del servidor). La guarda protege el equipo y **no se desactiva ni se salta**: se recalibra con medidas.
+
+- [ ] T192 [P29] Medir el consumo real (RSS del servidor y pico de la composición) con 2500 y 5000 actividades usando `--capa escala --escala-tamano N`; registrar en evidencias/verificacion.md bytes por actividad con su dispersión y desde qué commit se midió. Datos sintéticos, base desechable, nunca la real ni Garmin.
+- [ ] T193 [P29] Recalibrar `MEMORIA_POR_ACTIVIDAD` en `backend/tests/performance/auditoria/escala.py` con lo medido más un margen explícito (documentado), conservando la guarda del 80 % de la memoria libre. Prueba unitaria de `cabe()` con valores fijos (cabe, no cabe, memoria desconocida). Ejecutar el tamaño 20 000 solo si la guarda lo admite; si no, anotarlo como límite con su motivo. Aceptación: P29 pasa a `hecho (spec 0096, T193)` en spec.md solo con T192 y T193 verificadas.
+
 ## Fase global — verificación, documentación y entrega
 
 Ejecutar después de implementar A–N, aunque sus casillas aún estén [ ] pendientes de aceptación. No condicionar inicio de esta fase a haber marcado [X] todas las implementaciones: esa marca se obtiene por la verificación global. Las pruebas necesarias para decisiones de diseño y seguridad se habrán hecho antes. Los pasos se coordinan como una sola batería, sin duplicar subcomprobaciones de CI. Si una corrección exige nueva prueba, no es una batería rutinaria por bloque.
@@ -1206,6 +1213,7 @@ Ejecutar después de implementar A–N, aunque sus casillas aún estén [ ] pend
 | L | 0096/P6 | FR-026 | SC-020 | T158–T163 |
 | M | 0096/P8 | FR-027 | SC-021 | T164–T169 |
 | N | 0096/P1, 0096/P2, 0096/P9 | FR-028 | SC-022 | T170–T183 |
+| O | 0096/P29 | FR-015 | SC-009 | T192–T193 |
 | Transversal | Todas | FR-029 | SC-023 | T043, T184–T191, T040–T042 |
 
 ## Dependencias y orden (histórico T001–T039; para ampliación, T043 → A–N → batería final → T040–T042)

@@ -210,7 +210,17 @@ def agenda_datos(n, hoy, D, health, stats, M):
             "mas": bool(ks) and ks[-1] > first}
 
 
-def agenda_semana(w, M, D, semanas):
+def km_carrera_por_dia(D):
+    """{día: [km de cada carrera]} en el orden de D. Se calcula una vez: agenda_semana ya no recorre todas las
+    actividades por cada día de cada semana (spec 0096, P1)."""
+    por_dia = {}
+    for r in D:
+        if run_js(r["type"]):
+            por_dia.setdefault(r["startTimeLocal"][:10], []).append(r["distance"] / 1000)
+    return por_dia
+
+
+def agenda_semana(w, M, D, semanas, por_dia=None):
     """Km de carrera hechos y previstos de la semana que empieza el lunes w."""
     pw = next((x["km"] for x in semanas if x["lunes"] == w), None)
     if pw is None:
@@ -218,12 +228,12 @@ def agenda_semana(w, M, D, semanas):
         for i in range(7):
             p = M.get(_sumar_dias(w, i))
             pw += (p.get("km") or 0) if p else 0
+    if por_dia is None:
+        por_dia = km_carrera_por_dia(D)
     ak = 0
     for i in range(7):
-        k = _sumar_dias(w, i)
-        for r in D:
-            if r["startTimeLocal"][:10] == k and run_js(r["type"]):
-                ak += r["distance"] / 1000
+        for km in por_dia.get(_sumar_dias(w, i), ()):  # mismo orden de suma que antes: el mismo resultado
+            ak += km
     return [ak, pw]
 
 

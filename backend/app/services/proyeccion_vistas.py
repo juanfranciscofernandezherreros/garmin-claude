@@ -185,6 +185,7 @@ def _actividad(D, X, hoy):
 
 def _agenda_dias(pl, D, M, hoy):
     g = ag.agenda_datos(100000, hoy, D, pl.get("health"), pl.get("stats"), M)
+    por_dia = ag.km_carrera_por_dia(D)
 
     def sesion(p, etiqueta="label"):
         return {"icono": ICO.get(p.get("t")) or "😴", etiqueta: p.get("label"), "km": p.get("km") or 0}
@@ -198,7 +199,7 @@ def _agenda_dias(pl, D, M, hoy):
                 "salud": ag.salud_dia(h, s) if (h or s) and k <= g["today"] else []}
 
     def semana(w):
-        hechos, previstos = ag.agenda_semana(w, M, D, pl["weeks"])
+        hechos, previstos = ag.agenda_semana(w, M, D, pl["weeks"], por_dia)
         fin = ps.mas_dias(w, 6)
         return {"titulo": f"Semana del {fecha_corta(w + ' 00:00')} al {fecha_corta(fin + ' 00:00')}",
                 "km": f"🏃 {fN(hechos, 1)}{' de ' + str(_redondeo_js(previstos)) if previstos else ''} km"}

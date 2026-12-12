@@ -26,6 +26,8 @@ def analizar(argumentos):
     ap.add_argument("--perfil", choices=("smoke", *PERFILES), required=True)
     ap.add_argument("--capa", action="append", choices=CAPAS, help="solo estas capas (se puede repetir)")
     ap.add_argument("--tamano", type=int, default=500, choices=fixtures.TAMANOS, help="actividades inventadas")
+    ap.add_argument("--escala-tamano", type=int, choices=fixtures.TAMANOS,
+                    help="en la capa escala, medir solo este tamaño (queda anotado)")
     ap.add_argument("--semilla", type=int, default=96)
     ap.add_argument("--repeticiones", type=int, help="cambia las muestras por escenario (queda anotado)")
     ap.add_argument("--salida", type=Path, help="carpeta donde guardar las evidencias")

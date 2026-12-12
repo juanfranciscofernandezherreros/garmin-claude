@@ -82,12 +82,14 @@ def web_de(instancia, ejecucion, conjunto, dist, muestras):
 
 def ejecutar(o):
     arranque.comprobar_puertos()
-    ejecucion = medidas.Ejecucion("escala", semilla=o.semilla, tamanos=list(fixtures.TAMANOS))
+    solo = getattr(o, "escala_tamano", None)
+    tamanos = [solo] if solo else list(fixtures.TAMANOS)
+    ejecucion = medidas.Ejecucion("escala", semilla=o.semilla, tamanos=tamanos)
     ejecucion.datos["tamanos"] = {}
     with aislamiento.Instancia() as instancia:
         dist = instancia.carpeta / "web"
         arranque.montar(instancia.entorno(), dist, False)
-        for n in fixtures.TAMANOS:
+        for n in tamanos:
             lentas, rapidas = MUESTRAS[n]
             if o.repeticiones:
                 lentas, rapidas = min(lentas, o.repeticiones), min(rapidas, o.repeticiones)

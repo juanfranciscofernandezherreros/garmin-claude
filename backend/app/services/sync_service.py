@@ -241,6 +241,11 @@ def guardar_material_y_estado(api, bd, today):
     intentar("estado de entrenamiento", estado)
 
 
+class SincronizacionIncompleta(Exception):
+    """La lista de actividades de Garmin ha fallado: lo demás se ha guardado, pero no se puede decir «Sync OK»
+    (spec 0096, P11). Un reintento es seguro: lo guardado se escribe con upsert."""
+
+
 def intentar(que, accion, nivel=logging.WARNING):
     """Un fallo suelto se anota y no para el resto; perder la base de datos, sí."""
     try:
@@ -284,8 +289,8 @@ def sincronizar(bd, api, dias=None, desde_fecha=None, solo_actividades=False, bo
         intentar("huecos", rellenar, logging.ERROR)
 
     # Actividades: nuevas, cambiadas y borradas; el detalle de las nuevas lo baja garmin_details.py
-    intentar("activities", lambda: sincronizar_actividades(api, bd, today, days, borrar, cuenta),
-             logging.ERROR)
+    actividades_ok = intentar("activities", lambda: sincronizar_actividades(api, bd, today, days, borrar, cuenta),
+                              logging.ERROR)
 
     intentar("profile", lambda: bd.guardar_metrica("perfil", api.get_user_profile()))
     intentar("devices", lambda: bd.guardar_metrica("dispositivos", api.get_devices()))
@@ -323,6 +328,10 @@ def sincronizar(bd, api, dias=None, desde_fecha=None, solo_actividades=False, bo
     resumen = (f"{cuenta['diario']} registros diarios, {cuenta['huecos']} huecos rellenados, "
                f"{cuenta['actividades_nuevas']} actividades nuevas, {cuenta['actividades_actualizadas']} actualizadas, "
                f"{cuenta['actividades_repasadas']} repasadas, {cuenta['actividades_borradas_en_garmin']} que ya no están en Garmin")
+    if not actividades_ok:
+        log.error("Sync INCOMPLETA (%d días, desde %s; %s): falló la lista de actividades", days, desde, resumen)
+        print(f"Sync INCOMPLETA ({days} días, desde {desde}): {resumen}. Falló la lista de actividades.")
+        raise SincronizacionIncompleta(resumen)
     log.info("Sync OK (%d días, desde %s; %s)", days, desde, resumen)
     print(f"Sync OK ({days} días, desde {desde}): {resumen}")
     return cuenta

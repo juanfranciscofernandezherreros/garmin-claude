@@ -61,7 +61,8 @@ class SincronizacionTest(unittest.TestCase):
 
     def test_tiempo_agotado_en_la_lista_no_toca_las_actividades_y_no_reintenta(self):
         sync.GarminFalso.caducan = {"get_activities_by_date"}
-        self.banco.completa()  # termina bien: es un fallo anotado, no un error del programa
+        with self.assertRaises(SystemExit):  # spec 0096, P11: ya no termina «bien»
+            self.banco.completa()
         self.assertEqual(self.banco.filas()["actividades"], 0)
         self.assertEqual(sync.GarminFalso.llamadas.count("get_activities_by_date"), 1)
 

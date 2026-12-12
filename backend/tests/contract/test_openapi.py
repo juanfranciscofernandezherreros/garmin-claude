@@ -99,6 +99,7 @@ RESPUESTA = respuesta_inventada()
 CASOS = [
     ("GET", "health", None, None, None),
     ("GET", "dashboard", None, None, None),
+    ("GET", "estado", None, None, None),
     ("GET", "vistas", None, None, None),
     ("GET", "comparacion?a=1&b=2", None, None, None),
     ("GET", "notas", None, None, None),
@@ -185,7 +186,7 @@ class CadaRutaTest(unittest.TestCase):
             return lanzar
 
         recurso = ruta.split("?")[0].split("/")[0]
-        if recurso in ("dashboard", "vistas", "comparacion"):
+        if recurso in ("dashboard", "estado", "vistas", "comparacion"):
             app.state.dashboard = falla(ErrorDashboard("sin datos"))
         elif recurso == "plan":
             repo.falla = PlanError("sin base")

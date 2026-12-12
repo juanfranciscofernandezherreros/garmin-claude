@@ -10,5 +10,5 @@ export function useEstable<T>(valor: T, iguales: (a: T, b: T) => boolean): T {
   return iguales(estable, valor) ? estable : valor;
 }
 
-export const iguales = <T,>(a: readonly T[], b: readonly T[], uno: (x: T, y: T) => boolean = Object.is) =>
+export const iguales = <T>(a: readonly T[], b: readonly T[], uno: (x: T, y: T) => boolean = Object.is) =>
   a === b || (a.length === b.length && a.every((x, i) => uno(x, b[i] as T)));

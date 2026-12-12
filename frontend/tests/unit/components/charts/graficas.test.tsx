@@ -103,7 +103,10 @@ describe('gráficas: repintados sin cambios', () => {
   });
 
   it('las barras iguales tampoco rehacen la gráfica', async () => {
-    const barras = () => [{ etiqueta: 'L', valor: 1 }, { etiqueta: 'M', valor: null }];
+    const barras = () => [
+      { etiqueta: 'L', valor: 1 },
+      { etiqueta: 'M', valor: null },
+    ];
     const { rerender } = render(<CategoryChart titulo="Km" barras={barras()} formato={fmt} />);
     await waitFor(() => expect(grafica.setOption).toHaveBeenCalledTimes(1));
     rerender(<CategoryChart titulo="Km" barras={barras()} formato={fmt} />);

@@ -24,7 +24,15 @@ const valor = (s: Serie, i: number) => {
 };
 
 /** Líneas sobre un eje común. Los huecos se ven como huecos. «invertido»: en ritmo, menos es mejor y va arriba. */
-export function TimeSeriesChart({ titulo, x: xNuevo, series: seriesNuevas, alto = 180, invertido, zoom, ejesPropios }: Props) {
+export function TimeSeriesChart({
+  titulo,
+  x: xNuevo,
+  series: seriesNuevas,
+  alto = 180,
+  invertido,
+  zoom,
+  ejesPropios,
+}: Props) {
   const x = useEstable(xNuevo, (a, b) => iguales(a, b));
   const series = useEstable(seriesNuevas, (a, b) => iguales(a, b, mismaSerie));
   const opciones = useCallback(

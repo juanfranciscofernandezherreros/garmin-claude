@@ -13,6 +13,9 @@ export const RUTAS = [
   'peso',
 ];
 
+// El origen del servidor de fixtures: el puerto puede cambiarse con GARMIN_E2E_PUERTO
+const propio = `http://127.0.0.1:${process.env.GARMIN_E2E_PUERTO || 5290}`;
+
 /** Apunta errores de consola y peticiones a cualquier sitio que no sea la propia página. */
 export function vigilar(page: Page) {
   const errores: string[] = [];
@@ -22,7 +25,7 @@ export function vigilar(page: Page) {
   });
   page.on('pageerror', (e) => errores.push(String(e)));
   page.on('request', (r) => {
-    if (!/^(file:|data:|http:\/\/127\.0\.0\.1:5290)/.test(r.url())) ajenas.push(r.url());
+    if (!/^(file:|data:)/.test(r.url()) && new URL(r.url()).origin !== propio) ajenas.push(r.url());
   });
   return { errores, ajenas };
 }

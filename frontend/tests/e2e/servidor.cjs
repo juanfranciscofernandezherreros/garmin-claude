@@ -14,7 +14,10 @@ const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 
 const leer = (ruta) => JSON.parse(fs.readFileSync(path.join(FIXTURES, ruta), 'utf8'));
 const casos = Object.fromEntries(
-  ['health', 'dashboard', 'estado', 'vistas', 'notas', 'comidas', 'comparacion'].map((n) => [n, leer(`completo/${n}.json`)]),
+  ['health', 'dashboard', 'estado', 'vistas', 'notas', 'comidas', 'comparacion'].map((n) => [
+    n,
+    leer(`completo/${n}.json`),
+  ]),
 );
 const SIN_BASE = leer('errores.json').casos.base_no_disponible;
 
@@ -32,7 +35,12 @@ function api(req, res, ruta) {
     const marca = '"fixtures"';
     if ((recurso === 'dashboard' || recurso === 'estado') && req.headers['if-none-match'] === marca)
       return responder(res, 304, undefined, { ETag: marca });
-    return responder(res, caso.estado, caso.cuerpo, recurso === 'dashboard' || recurso === 'estado' ? { ETag: marca } : {});
+    return responder(
+      res,
+      caso.estado,
+      caso.cuerpo,
+      recurso === 'dashboard' || recurso === 'estado' ? { ETag: marca } : {},
+    );
   }
   if (recurso !== 'notas' && recurso !== 'comidas')
     return responder(res, 405, { code: 'peticion', message: 'No se puede.' });

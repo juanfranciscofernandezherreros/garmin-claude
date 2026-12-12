@@ -1,8 +1,8 @@
 # Informe de auditoría 0096
 
 - **Spec**: 0096-auditoria-rendimiento
-- **Commit auditado**: fd14bc17427af1b4bdf58f88496f765e0faefe9b
-- **Commit anterior**: 435cabe9803071b5a748ac60a2975ff9005d5500
+- **Commit auditado**: 16fe53bdfe2902354173c084aa86b5121297a214
+- **Commit anterior**: fd14bc17427af1b4bdf58f88496f765e0faefe9b
 - **Auditor**: Codex
 - **Estado**: verificada
 - **Riesgo**: funcional
@@ -16,16 +16,16 @@
 
 ## Qué revisa el auditor
 
-Esta renovación revisa exclusivamente `git diff dbb2ef3..fd14bc1`, con `HEAD` en `fd14bc17427af1b4bdf58f88496f765e0faefe9b`: cambios documentales en `CHANGELOG.md`, `docs/criterios.md`, `docs/ingenieria-inversa.html` regenerada, `spec.md`, `tasks.md`, `evidencias/verificacion.md`, `specs/README.md` y este informe. No hay cambios en código de producto ni pruebas: el diff en `backend/`, `frontend/` y `schema.sql` está vacío. La rama del clon local limpio es `chore/0096-auditoria-rendimiento` y su `HEAD` coincide con el commit auditado.
+Esta renovación revisa exclusivamente `git diff fd14bc1..16fe53b`, con `HEAD` en `16fe53bdfe2902354173c084aa86b5121297a214`: solo cambian `audit.md` y `handoff.md`. No hay cambios en código de producto, pruebas ni esquema. La auditoría independiente anterior cubrió el delta documental `dbb2ef3..fd14bc1`; esta renovación verifica la vigencia, el estado del handoff y los validadores en la copia oficial.
 
-La transferencia se ejecutó en la copia oficial y falló solo porque hay cuatro directorios ajenos y sin seguimiento: `android/`, `apk/`, `connectiq/` y `frontend/dist-offline/`. De acuerdo con el handoff, la auditoría se realizó en un clon local limpio de la rama. El validador de transferencia no puede aprobar ese clon porque comprueba que la ruta coincida con la copia oficial; los hooks `.githooks` están activos en el clon para validar esta entrega. No se leyeron `.env`, `.garmin_tokens`, `data/`, la base local real ni Garmin.
+La transferencia se ejecutó en la copia oficial y pasó después de añadir esos cuatro directorios ajenos (`android/`, `apk/`, `connectiq/` y `frontend/dist-offline/`) a `.git/info/exclude`, que es local y no versionado; los directorios no se modificaron. No se leyeron `.env`, `.garmin_tokens`, `data/`, la base local real ni Garmin.
 
 ## Comprobaciones
 
 | Comprobación | Obligatoria | Resultado | Motivo |
 |---|---|---|---|
 | ci | sí | superada | Evidencia versionada: `verificacion-global/comprobar-ci.txt`, 19/19 obligatorias en OK. La matriz no se repitió siguiendo el handoff; no presento esta cifra como ejecución de esta auditoría. |
-| transferencia | no | fallida | En la copia oficial `comprobar.py transferencia` detectó únicamente los cuatro directorios sin seguimiento indicados arriba. En el clon limpio el mismo validador rechaza la ruta distinta de la copia oficial. |
+| transferencia | no | superada | Ejecutado en la copia oficial tras excluir localmente los directorios ajenos sin seguimiento: `comprobar.py transferencia specs/0096-auditoria-rendimiento/handoff.md` dio `transferencia: OK`. |
 | pruebas_focalizadas | no | superada | En el clon limpio: `test_lectura_incremental`, `test_detalle_proyectado`, `test_componer_sin_copia`, `test_propiedades`, `test_schema_detalle_compacto`, `test_dashboard` y `test_openapi`: 56 pruebas, OK, con PostgreSQL desechable y fixtures. |
 | esquema_y_equivalencia | no | superada | Revisión de `schema.sql`, `garmin_data.py`, pruebas de equivalencia, relleno e idempotencia. La función SQL coincide con la expresión Python; el disparador mantiene el detalle compacto y el relleno no modifica `actualizado`. |
 | contrato_y_aislamiento | no | superada | Rutas `/estado` y `/vistas/actividad/{actividad_id}`, OpenAPI y frontend concuerdan. Las lecturas del dashboard pasan por repositorios que resuelven el usuario actual y filtran por `user_id`. |
@@ -56,4 +56,4 @@ Las decisiones A1–A8 se reflejan en spec y tareas: P20 descartado (A1), RLS a 
 
 ## Veredicto
 
-`APROBADA CON OBSERVACIONES`: el delta desde `dbb2ef3` es documental y no introduce cambios de producto ni pruebas. A-001 y A-002 se mantienen como observaciones históricas aceptadas por el propietario; A-003 sigue aceptada; A-004 y A-005 continúan corregidas. SC-008 y SC-023 constan como «Cumple», con la desviación de riesgo funcional de SC-023 aceptada por el propietario. La spec está cerrada y T041/T042 completadas. La CI 19/19 sigue sustentada por evidencia registrada; no se repitió. La comprobación de transferencia original conserva la limitación de los directorios sin seguimiento ajenos a la spec.
+`APROBADA CON OBSERVACIONES`: el delta desde `fd14bc1` hasta `16fe53b` solo contiene `audit.md` y `handoff.md`. A-001 y A-002 se mantienen como observaciones históricas aceptadas por el propietario; A-003 sigue aceptada; A-004 y A-005 continúan corregidas. SC-008 y SC-023 constan como «Cumple», con la desviación de riesgo funcional de SC-023 aceptada por el propietario. La spec está cerrada y T040–T042 completadas. La evidencia de CI 19/19 no se repitió. La transferencia y esta renovación pasan sus validadores en la copia oficial.

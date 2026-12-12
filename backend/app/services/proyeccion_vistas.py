@@ -34,7 +34,22 @@ PERIODOS = (30, 90, 0)
 
 
 def _como_json_de_js(o):
-    """Los números como los escribe JavaScript: sin «.0» en los enteros y sin NaN."""
+    """Los números como los escribe JavaScript: sin «.0» en los enteros y sin NaN.
+
+    Un solo recorrido por tipo exacto (spec 0096, P19): era el 60-65 % del coste de `proyectar` con 500 actividades.
+    Los subtipos raros (clases derivadas de dict, list o float) siguen el camino general de siempre.
+    """
+    t = type(o)
+    if t is str or t is int or t is bool or o is None:
+        return o
+    if t is float:
+        if o != o or o in (math.inf, -math.inf):
+            return None
+        return int(o) if o.is_integer() else o
+    if t is dict:
+        return {(k if type(k) is str else str(k)): _como_json_de_js(v) for k, v in o.items()}
+    if t is list or t is tuple:
+        return [_como_json_de_js(v) for v in o]
     if isinstance(o, dict):
         return {str(k): _como_json_de_js(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)):

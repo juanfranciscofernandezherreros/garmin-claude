@@ -21,6 +21,7 @@ Formato de cada entrada:
 - **Base local:** el esquema se aplicó el 2026-12-12 tras copia verificada (534 actividades rellenadas). Hay que reiniciar el dashboard para usar el código nuevo.
 - **Commit:** rama `chore/0096-auditoria-rendimiento`, sin mergear (PR 75 abierta).
 - **Cierre:** spec cerrada el 2026-12-12 tras la auditoría independiente de Codex (aprobada con observaciones); P38–P44 y lo parcial de P1–P8 quedan pendientes.
+- **CI (posterior a la auditoría):** la matriz instala también `backend/requirements-dev.txt`; sin `hypothesis`, `test_propiedades` no se podía importar.
 
 ## 2026-12-10 — Auditoría de rendimiento (spec 0096)
 - **Qué:** herramienta para medir arranque, API, SQL, las diez pestañas, el crecimiento con el historial y la sincronización, con datos inventados, y un informe con presupuestos y prioridades. No cambia el producto.

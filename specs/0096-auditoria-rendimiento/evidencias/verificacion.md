@@ -450,3 +450,18 @@ Datos sintéticos y base desechable. Línea base completa en `verificacion-globa
 Salida idéntica a la lectura completa (comparada en JSON ordenado). Pruebas: `backend/tests/integration/test_lectura_incremental.py` (4 OK: equivalencia tras actualizar, insertar, borrar y cambiar el diario; mismo objeto sin cambios; los cálculos no modifican lo guardado; aislamiento entre usuarios) y la prueba unitaria de `leer_todo` adaptada. Integración 50 OK, contrato 44 OK, golden 2 OK, unitarias 207 OK.
 
 **Límite conocido:** si alguien cambia una fila con SQL directo sin poner `actualizado = now()`, la lectura guardada no se entera hasta reiniciar el servidor. Todas las escrituras de la aplicación lo ponen. `olvidar_actividades()` lo vacía.
+
+## Efecto acumulado con 5000 actividades (P35 y primera parte de P31, 2026-12-12)
+
+Misma capa `escala` (`--escala-tamano 5000 --repeticiones 2`, datos sintéticos), antes en `escala-5000-memoria.json` y después en `escala-5000-tras-P35.json`. n pequeña (1–2 muestras en lo lento): orden de magnitud, no intervalo de confianza.
+
+| Petición (p50) | Antes | Después |
+|---|---|---|
+| `/dashboard` frío | 6419 ms | 5033 ms |
+| `/dashboard?fresco=true` | 4561 ms | **1301 ms** |
+| `/vistas` primera | 3497 ms | **1955 ms** |
+| `/dashboard` caliente | 198 ms | 183 ms |
+| `/vistas` caliente | 176 ms | 153 ms |
+| Pico RSS del servidor | 1298 MB | 1300 MB |
+
+Lo que cambia: una recarga con los datos ya leídos (nota, peso, plan) deja de decodificar todo el histórico. El arranque en frío sigue pagando la primera lectura completa. La memoria no baja: P35 guarda lo decodificado, que antes ya estaba vivo en la respuesta cacheada. T196 (convertir una sola vez), T197, T198 y T199 siguen abiertas; hasta T200 no hay medición con 20 000 después de los cambios.

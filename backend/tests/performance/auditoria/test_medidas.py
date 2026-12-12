@@ -4,6 +4,7 @@ import math
 import platform
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from backend.tests.performance.auditoria import RAIZ, medidas as m
@@ -59,7 +60,8 @@ class EstadisticaTest(unittest.TestCase):
 
 class EvidenciaTest(unittest.TestCase):
     def ejecucion(self, valores, **configuracion):
-        e = m.Ejecucion("prueba", **configuracion)
+        with mock.patch.object(m, "procedencia", return_value={"reproducible": True, "medidor_sha256": "a"}):
+            e = m.Ejecucion("prueba", **configuracion)
         e.escenario("x.uno", {"pared": m.resumir(valores, "ms")}, tamano=100)
         return e
 
@@ -67,7 +69,7 @@ class EvidenciaTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.ejecucion([1, 2, 3], tamano=100).guardar(Path(d) / "r.json")
             r = json.loads((Path(d) / "r.json").read_text(encoding="utf-8"))
-        self.assertEqual(r["schema_version"], 1)
+        self.assertEqual(r["schema_version"], 2)
         self.assertTrue({"run_id", "commit", "fecha", "entorno", "configuracion", "escenarios"} <= set(r))
         self.assertNotIn("hostname", r["entorno"])
 

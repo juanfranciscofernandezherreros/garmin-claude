@@ -5,19 +5,21 @@ None con su motivo, nunca 0. Antes de escribir se comprueba que no salga ninguna
 """
 import ctypes
 import getpass
+import hashlib
 import json
 import math
 import os
 import platform
 import secrets
 import subprocess
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
 
 from . import RAIZ
 
-FORMATO = 1
+FORMATO = 2  # 2 añade «procedencia» (spec 0096, P27); las evidencias de formato 1 siguen siendo válidas
 METODO = "rango más cercano"
 MINIMO = {50: 1, 95: 20, 99: 200}
 
@@ -184,14 +186,73 @@ def comprobar_privacidad(texto):
             raise ValueError("la evidencia contiene una cadena de conexión, una ruta o un nombre del equipo")
 
 
+# ------------------------------------------------------------------ procedencia (P27)
+# El medidor es el conjunto de ficheros que decide cómo se mide; solo sus cambios se pueden autorizar y huellar.
+MEDIDOR = ("backend/tests/performance/auditoria", "frontend/tests/lib", "frontend/tests/performance",
+           "frontend/tests/fixtures")
+
+
+class ProcedenciaError(Exception):
+    """Se pidió una medición reproducible y el árbol no lo permite."""
+
+
+def _en_medidor(ruta):
+    return any(ruta == c or ruta.startswith(c + "/") for c in MEDIDOR)
+
+
+def huella_medidor(raiz=None):
+    """sha256 del contenido (con sus rutas relativas) de los ficheros del medidor; nada fuera de MEDIDOR."""
+    raiz = Path(raiz or RAIZ)
+    resumen = hashlib.sha256()
+    for carpeta in MEDIDOR:
+        for f in sorted((raiz / carpeta).rglob("*")):
+            if f.is_file() and "__pycache__" not in f.parts:
+                resumen.update(f.relative_to(raiz).as_posix().encode() + b"\0" + f.read_bytes() + b"\0")
+    return resumen.hexdigest()
+
+
+def sanear_comando(argv, raiz=None):
+    """El comando sin rutas del equipo: la ruta del proyecto y la del usuario se sustituyen."""
+    r = str(raiz or RAIZ)
+    fuera = {r: "<proyecto>", r.replace("\\", "/"): "<proyecto>", str(Path.home()): "<usuario>",
+             str(Path.home()).replace("\\", "/"): "<usuario>"}
+    limpio = []
+    for a in argv:
+        for ruta, marca in sorted(fuera.items(), key=lambda x: -len(x[0])):
+            a = a.replace(ruta, marca)
+        limpio.append(a)
+    return limpio
+
+
+def procedencia(git=None, huella=None, argv=None, exigir=False):
+    """Quién y con qué se midió. Reproducible solo con commit identificable y árbol limpio, o con los cambios
+    únicamente en el medidor y huellados. `exigir` lanza ProcedenciaError si no es reproducible."""
+    git = git or _git
+    estado = git("status", "--porcelain", "--untracked-files=all")
+    sucios = [] if not estado else [linea[3:].strip().strip('"').split(" -> ")[-1] for linea in estado.splitlines()]
+    ajenos = [f for f in sucios if not _en_medidor(f)]
+    sha = git("rev-parse", "HEAD")
+    huella_actual = huella if huella is not None else huella_medidor()
+    reproducible = bool(sha) and not ajenos
+    datos = {"commit": sha, "medidor_sha256": huella_actual, "arbol_limpio": not sucios,
+             "cambios_en_medidor": sorted(f for f in sucios if _en_medidor(f)),
+             "ficheros_ajenos_modificados": len(ajenos), "reproducible": reproducible,
+             "producto": git("merge-base", "HEAD", "origin/main"),
+             "comando": sanear_comando(sys.argv if argv is None else argv)}
+    if exigir and not reproducible:
+        raise ProcedenciaError("sin commit identificable" if not sha else "hay cambios fuera del medidor")
+    return datos
+
+
 class Ejecucion:
     """Una ejecución (run) con sus escenarios."""
 
-    def __init__(self, capa, **configuracion):
+    def __init__(self, capa, exigir_reproducible=False, **configuracion):
         self.datos = {"schema_version": FORMATO, "run_id": secrets.token_hex(6), "capa": capa,
                       "fecha": datetime.now().astimezone().isoformat(timespec="seconds"),
                       "commit": _git("rev-parse", "--short", "HEAD"),
                       "producto": _git("merge-base", "HEAD", "origin/main"),
+                      "procedencia": procedencia(exigir=exigir_reproducible),
                       "entorno": entorno(), "configuracion": configuracion, "escenarios": []}
 
     def escenario(self, scenario_id, metricas, **condiciones):
@@ -214,6 +275,14 @@ def comparar(a, b, scenario_id, metrica="pared", estadistico="p50"):
     motivos = [f"distinto {k}" for k in _IGUALES if a["entorno"].get(k) != b["entorno"].get(k)]
     if a["capa"] != b["capa"]:
         motivos.append("distinta capa")
+    pa, pb = a.get("procedencia"), b.get("procedencia")
+    if not pa or not pb:
+        motivos.append("sin procedencia en alguna de las dos")
+    else:
+        if not (pa["reproducible"] and pb["reproducible"]):
+            motivos.append("alguna no es reproducible")
+        if pa["medidor_sha256"] != pb["medidor_sha256"]:
+            motivos.append("distinto medidor")
     if a["configuracion"] != b["configuracion"]:
         motivos.append("distinta configuración")
     ea, eb = (next((e for e in x["escenarios"] if e["scenario_id"] == scenario_id), None) for x in (a, b))

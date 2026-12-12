@@ -19,7 +19,8 @@ Formato de cada entrada:
 - **Ficheros:** `backend/app/` (repositorios, servicios, API v1, esquemas), `backend/db/schema.sql` y `README.md`, `frontend/src/`, fixtures y `docs/openapi-v1.json`, `backend/tests/` y `frontend/tests/`, y `specs/0096-auditoria-rendimiento/`.
 - **Verificación:** backend 402 pruebas, Vitest 94, Playwright 43, tipos, lint y build OK. Con 20 000 sintéticas: vistas 113 → 15,9 MB, `/vistas` caliente 648 → 92 ms, web de Hoy 1,88 → 0,91 s; el arranque en frío (22 s) y la memoria (5,3 GB) **no** mejoran. Con series reales de 5000 actividades, la lectura del detalle pasa de 5,6 a 2,8 s. Detalle y límites en `specs/0096-auditoria-rendimiento/evidencias/verificacion.md`.
 - **Base local:** el esquema se aplicó el 2026-12-12 tras copia verificada (534 actividades rellenadas). Hay que reiniciar el dashboard para usar el código nuevo.
-- **Commit:** rama `chore/0096-auditoria-rendimiento`, sin publicar (PR 75 abierta).
+- **Commit:** rama `chore/0096-auditoria-rendimiento`, sin mergear (PR 75 abierta).
+- **Cierre:** spec cerrada el 2026-12-12 tras la auditoría independiente de Codex (aprobada con observaciones); P38–P44 y lo parcial de P1–P8 quedan pendientes.
 
 ## 2026-12-10 — Auditoría de rendimiento (spec 0096)
 - **Qué:** herramienta para medir arranque, API, SQL, las diez pestañas, el crecimiento con el historial y la sincronización, con datos inventados, y un informe con presupuestos y prioridades. No cambia el producto.

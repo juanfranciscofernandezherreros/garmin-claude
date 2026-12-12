@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-10
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: Medir primero el rendimiento de Garmin Claude de extremo a extremo, identificar qué lo limita y establecer una referencia objetiva para mejorarlo antes de añadir más funcionalidades. Preparar el cambio para completar el proceso SDD.
 
@@ -270,35 +270,35 @@ La ampliación actual resuelve los pendientes en esta misma spec 0096 y usa IDs 
 
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
-| P1 | Optimizar backend, SQL, caché y cálculos según hallazgos | Hoja de ruta propuesta | alta | pendiente |
-| P2 | Optimizar frontend, carga y renderizados según hallazgos | Hoja de ruta; 0094 | alta | pendiente |
-| P3 | Consolidar calidad de código, tipado y modularidad | Auditoría técnica previa | alta | pendiente |
-| P4 | Medir cobertura y eficacia de pruebas, propiedades y mutación | Auditoría técnica previa | alta | pendiente |
-| P5 | Reforzar seguridad, dependencias, mínimos privilegios y privacidad | Auditoría técnica previa | alta | pendiente |
-| P6 | Backups, restauración, migraciones y resiliencia | Auditoría técnica previa | alta | pendiente |
-| P7 | CI obligatoria y controles estables de regresiones de rendimiento | 0085/P1; auditoría previa | alta | pendiente |
-| P8 | Regresiones visuales, accesibilidad y diseño individual de pestañas | 0094; auditoría previa | media | pendiente |
-| P9 | Simplificar documentación y gobernanza; auditoría final de madurez | Hoja de ruta propuesta | media | pendiente |
-| P10 | Arreglar `frontend/tests/lib/servidor_fixtures.py`: llama a `comprobar._buscar_navegador`, que ya no existe, y por eso no arranca `frontend/tests/performance/benchmark.cjs` | 0096/T019 (reproducido al ejecutarlo) | media | pendiente |
-| P11 | La sincronización termina como correcta aunque falle la lista de actividades de Garmin (solo queda en el registro) | 0096/T028 (`test_sincronizacion.py`) | media | pendiente |
+| P1 | Optimizar backend, SQL, caché y cálculos según hallazgos | Hoja de ruta propuesta | alta | parcial: hecho lo de P12–P19 y P21; el arranque en frío y la memoria con 20 000 no mejoran (ver límites) |
+| P2 | Optimizar frontend, carga y renderizados según hallazgos | Hoja de ruta; 0094 | alta | parcial: hecho P22 y P23; perfiles CPU ×1/×4 y revisión humana sin completar (P43) |
+| P3 | Consolidar calidad de código, tipado y modularidad | Auditoría técnica previa | alta | parcial: validación a dominio puro y arquitectura reforzada; el resto en P39 y P44 |
+| P4 | Medir cobertura y eficacia de pruebas, propiedades y mutación | Auditoría técnica previa | alta | parcial: cobertura y propiedades; mutación en P39 |
+| P5 | Reforzar seguridad, dependencias, mínimos privilegios y privacidad | Auditoría técnica previa | alta | parcial: límite de cuerpo y aislamiento; el resto en P38, P39 y P42 |
+| P6 | Backups, restauración, migraciones y resiliencia | Auditoría técnica previa | alta | parcial: copia verificada y runbook; migraciones y RPO/RTO en P41 |
+| P7 | CI obligatoria y controles estables de regresiones de rendimiento | 0085/P1; auditoría previa | alta | parcial: guardas de CI; check requerido en P40 |
+| P8 | Regresiones visuales, accesibilidad y diseño individual de pestañas | 0094; auditoría previa | media | parcial: axe y gráficas e2e; snapshots y lector de pantalla en P43 |
+| P9 | Simplificar documentación y gobernanza; auditoría final de madurez | Hoja de ruta propuesta | media | hecho (spec 0096, T179–T182: revisada la duplicación, sin retirar nada) |
+| P10 | Arreglar `frontend/tests/lib/servidor_fixtures.py`: llama a `comprobar._buscar_navegador`, que ya no existe, y por eso no arranca `frontend/tests/performance/benchmark.cjs` | 0096/T019 (reproducido al ejecutarlo) | media | hecho (spec 0096, bloque A) |
+| P11 | La sincronización termina como correcta aunque falle la lista de actividades de Garmin (solo queda en el registro) | 0096/T028 (`test_sincronizacion.py`) | media | hecho (spec 0096, bloque H) |
 
-| P12 | O01 — Reutilizar conexiones PostgreSQL (pool acotado o alternativa equivalente); conservar aislamiento y transacciones | P1; informe-final.md, perfil.abrir_conexion (80–100 ms) | alta | pendiente |
-| P13 | O02 — Evitar escanear ficheros de código por petición; preservar aviso de reinicio e invalidación | P1; perfil.escaneo_de_codigo (35–45 ms) | alta | pendiente |
-| P14 | O03 — Medir y, solo si queda justificado tras P12/P13, optimizar comprobación de cambios sin perder invalidaciones | P1; sql.json (~6 ms de huella); beneficio residual por confirmar | media | pendiente |
-| P15 | O04 — Evitar lectura/materialización de todo el histórico innecesario al reconstruir | P1; perfil.leer_todo (680 ms, 78 MB en perfil diagnóstico) | alta | pendiente |
-| P16 | O05 — Recuperar detalles completos de actividad bajo demanda, sin perder datos necesarios para cálculos | P1/P2; escala.json, volumen y detalle de actividades | alta | pendiente |
-| P17 | O06 — Enviar datos necesarios por pestaña, compartir datos comunes y mantener coherencia de versiones | P1/P2; frontend-conectado.json, escala.json (7,4 MB con 500; 59 MB con 5000) | alta | pendiente |
-| P18 | O07 — Verificar duplicidad semántica entre dashboard y vistas y eliminar solo redundancia confirmada | P1/P2; FR-010, hipótesis no concluyente en informe-final.md | media | pendiente |
-| P19 | O08 — Reducir conversiones y serialización JSON innecesarias sin modificar resultados | P1; perfiles.json, leer_todo y serializar_dashboard | alta | pendiente |
+| P12 | O01 — Reutilizar conexiones PostgreSQL (pool acotado o alternativa equivalente); conservar aislamiento y transacciones | P1; informe-final.md, perfil.abrir_conexion (80–100 ms) | alta | hecho (spec 0096, bloque B) |
+| P13 | O02 — Evitar escanear ficheros de código por petición; preservar aviso de reinicio e invalidación | P1; perfil.escaneo_de_codigo (35–45 ms) | alta | hecho (spec 0096, bloque B) |
+| P14 | O03 — Medir y, solo si queda justificado tras P12/P13, optimizar comprobación de cambios sin perder invalidaciones | P1; sql.json (~6 ms de huella); beneficio residual por confirmar | media | hecho (spec 0096, bloque B: medido, sin cambio necesario) |
+| P15 | O04 — Evitar lectura/materialización de todo el histórico innecesario al reconstruir | P1; perfil.leer_todo (680 ms, 78 MB en perfil diagnóstico) | alta | hecho (spec 0096, bloque C) |
+| P16 | O05 — Recuperar detalles completos de actividad bajo demanda, sin perder datos necesarios para cálculos | P1/P2; escala.json, volumen y detalle de actividades | alta | hecho (spec 0096, bloque C) |
+| P17 | O06 — Enviar datos necesarios por pestaña, compartir datos comunes y mantener coherencia de versiones | P1/P2; frontend-conectado.json, escala.json (7,4 MB con 500; 59 MB con 5000) | alta | hecho (spec 0096, bloque D) |
+| P18 | O07 — Verificar duplicidad semántica entre dashboard y vistas y eliminar solo redundancia confirmada | P1/P2; FR-010, hipótesis no concluyente en informe-final.md | media | hecho (spec 0096, bloque D: solape 1,8 %, ningún campo retirado) |
+| P19 | O08 — Reducir conversiones y serialización JSON innecesarias sin modificar resultados | P1; perfiles.json, leer_todo y serializar_dashboard | alta | hecho (spec 0096, bloque E) |
 | P20 | O09 — Recalcular únicamente vistas afectadas si se demuestra equivalencia e invalidación correcta | P1; perfil.componer_vistas (726 ms con 500) | alta | descartado por decisión del propietario (2026-12-12) |
-| P21 | O10 — Reducir tiempo de arranque y montaje, conservar build válido y distinguir compilación de reapertura | P1/P2; arranque.json (10,2 s compilando; 3,4–3,9 s sin compilar) | alta | pendiente |
-| P22 | O11 — Optimizar gráficas y elementos de Forma, sin perder detalle, accesibilidad ni precisión | P2; frontend-conectado.json (2,8 s carga, 1,2 s navegación móvil emulado) | alta | pendiente |
-| P23 | O12 — Reducir renderizados React innecesarios, guiándose por perfiles antes/después | P2; informe-final.md, Forma y detalle; causas específicas por confirmar | alta | pendiente |
-| P24 | O13 — Mejorar filtrado y apertura de detalle de actividades en móvil emulado | P2; frontend-conectado.json (323 ms filtro, 787 ms detalle) | alta | pendiente |
-| P25 | O14 — Evaluar virtualización de listas extensas si medición demuestra ventaja; conservar foco y accesibilidad | P2/P8; escala.json, hipótesis de coste de listados por confirmar | media | pendiente |
-| P26 | O15 — Evaluar carga diferida de componentes y gráficas pesadas; controlar navegación inicial y bundle | P2; frontend-conectado.json (bundle 1,11 MB bruto / 358 kB comprimido); beneficio por confirmar | media | pendiente |
-| P27 | Registrar SHA completo, estado de trabajo y huella del medidor/fixtures; generar futuras evidencias sobre versión identificable y repetir comparaciones clave | P7/P4; audit.md A-002, observación aceptada para 0096; mejora futura | alta | pendiente |
-| P28 | Aislar compilación en frío y sus artefactos, sin modificar ni dejar incompleto el build local preexistente | P7/P4; audit.md A-001, observación aceptada para 0096; mejora futura | alta | pendiente |
+| P21 | O10 — Reducir tiempo de arranque y montaje, conservar build válido y distinguir compilación de reapertura | P1/P2; arranque.json (10,2 s compilando; 3,4–3,9 s sin compilar) | alta | hecho (spec 0096, bloque F; arranque en frío 10,2 → 7,2 s con 500 actividades) |
+| P22 | O11 — Optimizar gráficas y elementos de Forma, sin perder detalle, accesibilidad ni precisión | P2; frontend-conectado.json (2,8 s carga, 1,2 s navegación móvil emulado) | alta | hecho (spec 0096, bloque G; sin perfil de CPU) |
+| P23 | O12 — Reducir renderizados React innecesarios, guiándose por perfiles antes/después | P2; informe-final.md, Forma y detalle; causas específicas por confirmar | alta | hecho (spec 0096, bloque G; sin perfil de CPU) |
+| P24 | O13 — Mejorar filtrado y apertura de detalle de actividades en móvil emulado | P2; frontend-conectado.json (323 ms filtro, 787 ms detalle) | alta | hecho (spec 0096, bloque G: no necesario, con medidas) |
+| P25 | O14 — Evaluar virtualización de listas extensas si medición demuestra ventaja; conservar foco y accesibilidad | P2/P8; escala.json, hipótesis de coste de listados por confirmar | media | hecho (spec 0096, bloque G: no necesario, con medidas) |
+| P26 | O15 — Evaluar carga diferida de componentes y gráficas pesadas; controlar navegación inicial y bundle | P2; frontend-conectado.json (bundle 1,11 MB bruto / 358 kB comprimido); beneficio por confirmar | media | hecho (spec 0096, bloque G: no necesario, con medidas) |
+| P27 | Registrar SHA completo, estado de trabajo y huella del medidor/fixtures; generar futuras evidencias sobre versión identificable y repetir comparaciones clave | P7/P4; audit.md A-002, observación aceptada para 0096; mejora futura | alta | hecho (spec 0096, bloque A) |
+| P28 | Aislar compilación en frío y sus artefactos, sin modificar ni dejar incompleto el build local preexistente | P7/P4; audit.md A-001, observación aceptada para 0096; mejora futura | alta | hecho (spec 0096, bloque A) |
 | P29 | Recalibrar la guarda de memoria de la capa escala: estima 400 000 bytes por actividad y lo medido con 5000 es unos 30 000 (pico ≈170 MB); hoy impide medir 20 000 actividades. Medir 2500 y 5000 y extrapolar con datos | Verificación global 2026-12-12 (escala: «no ejecutado»); mejora de medición | alta | hecho (spec 0096, T193) |
 | P30 | Medir el caso más grande (20 000 actividades) con la opción `--escala-tamano 20000` ya añadida, y registrar su memoria, recálculo en frío y tamaño de `/vistas` | Petición del propietario 2026-12-12; depende de P29 | alta | medido (2026-12-12, evidencias/verificacion-global/escala-20000.json); queda pendiente reducirlo (P31, P33) |
 | P31 | Convertir a formato JS una sola vez al calcular y guardar ya ese resultado en la caché, sin copias JSON por recálculo (`_como_json_de_js` ≈0,6 s con 5000). Requiere prueba de equivalencia con la salida actual | Perfil con 5000 actividades 2026-12-12; relacionado con P19 | alta | hecho (spec 0096, T196: una copia JSON menos; la de entrada se mantiene) |
@@ -376,3 +376,5 @@ Origen cuantitativo: [informe-final.md](informe-final.md), [índice de evidencia
 - 2026-12-12 — El propietario (534 actividades hoy) pide preparar el producto hasta 20 000 actividades: P31–P34 entran en la spec y se añade P35 (lectura incremental), con el bloque P de tareas T194–T200. Del mismo día, anterior: el propietario aprueba que P29 entre en esta spec: se añade el bloque O con T192 y T193 en tasks.md (P30–P34 siguen sin tareas, a la espera de su aprobación). Además, a petición del propietario se actualizan las specs con lo ocurrido en la verificación global: se registran P29–P34 (guarda de memoria, caso de 20 000 actividades, conversión única a formato JS, `_actividad`/`_detalle`, tamaño de `/vistas`, arranque con 0 muestras) y el bloque A de decisiones del propietario en tasks.md. Primera optimización de P1 hecha y verificada (agenda: índice de km por día en lugar de recorrer todas las actividades por cada día de cada semana; `proyectar` con 5000 actividades de 1485 a 972 ms; misma salida, prueba de equivalencia nueva). No cambian los requisitos aprobados ni el estado de P1–P28; la spec sigue en curso.
 
 - 2026-12-12 — Auditoría independiente de Codex `APROBADA CON OBSERVACIONES` (commit 435cabe) y renovada sobre 5a358e1; el propietario decide A1–A8 (P20 descartado, `coverage` y `hypothesis` admitidos, el resto a P38–P44). Claude Code prepara el cierre de T041: documentación y estado del producto al día, SC-008 y SC-023 se mantienen «Cumple en parte» y la spec sigue **en curso** hasta que Codex renueve la vigencia de `audit.md` sobre este commit; después se marcan T041 y T042 y la spec pasa a `cerrada`.
+
+- 2026-12-12 — Spec **cerrada** por orden del propietario (cierre ya autorizado el 2026-12-11, condicionado a validación), tras la auditoría de Codex `APROBADA CON OBSERVACIONES` renovada sobre `dbb2ef3` (commit `18e5a4b`). T041 y T042 marcadas. Constancia de lo que no se cumple al pie de la letra: SC-023 pide auditoría de riesgo crítico y la hecha se clasificó como riesgo funcional (nivel independiente); la vigencia de `audit.md` sobre el commit de cierre queda por renovar; en la copia oficial `comprobar.py auditoria` y `transferencia` tropiezan con cuatro directorios ajenos sin seguimiento. Sin push, merge ni etiqueta.

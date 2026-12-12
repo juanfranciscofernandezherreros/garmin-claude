@@ -619,3 +619,13 @@ Las tareas que pasan a backlog se marcan `[X]` con la flecha al pendiente que la
 ## Auditoría independiente de Codex (T040, 2026-12-12)
 
 Veredicto `APROBADA CON OBSERVACIONES` sobre el commit `435cabe` (`audit.md`, commit `0ff12b7`): sin riesgo crítico. Observaciones: A-001 y A-002 (históricas, aceptadas), **A-003** (la lectura incremental detecta cambios por `id` y `actualizado`: una modificación SQL directa de `datos` o `detalle` sin tocar `actualizado` sirve datos viejos hasta invalidar la caché o reiniciar; es el mismo límite ya conocido para los pesos, y toda escritura de la aplicación actualiza la marca), **A-004** (rutas personales en tres líneas de dos evidencias: anonimizadas con `<usuario>` en este commit) y **A-005** (filas SC-013, SC-018 y SC-023 de `docs/criterios.md` desactualizadas: corregidas en este commit). Los ajustes de A-004 y A-005 son posteriores al commit auditado, así que el informe necesita renovar la vigencia sobre ese delta antes del cierre (T041).
+
+## Resumen final (T042, 2026-12-12)
+
+- **Cambios:** lectura incremental, detalle compacto guardado al sincronizar (columna `detalle_compacto` y disparador, ya aplicados a la base local tras copia verificada), vistas sin la ficha de cada actividad con sus dos endpoints, conexiones reutilizadas, fallo de sincronización observable, montaje y arranque, copia de seguridad y herramienta de medición. Rama `chore/0096-auditoria-rendimiento`, PR 75.
+- **Pruebas:** backend 402, Vitest 94, Playwright 43, tipos, lint y build OK; `comprobar.py ci` 19/19 en copia limpia; cobertura 75 %. Codex repitió 56 pruebas focalizadas.
+- **Mediciones (sintéticas, 500 actividades, n=5):** arranque en frío 10,2 → 7,2 s; reapertura 3,4 → 2,3 s; `/vistas` caliente 168 → 12 ms y recalculada 1641 → 351 ms; cuerpo 3229 → 853 KB.
+- **Límites:** con 20 000 actividades el arranque en frío (22 s) y la memoria (5,3 GB) no mejoran; las cifras «frío» de la API no son comparables tras la lectura incremental; la lectura con series reales a 20 000 (≈ 11 s) es extrapolada.
+- **Riesgos residuales:** A-001 a A-003 de `audit.md`; RLS sin políticas (P38).
+- **Backlog:** P38–P44, y lo parcial de P1–P8 (tabla de `spec.md`).
+- **Sin hacer:** push del cierre, merge, etiqueta, despliegue y reinicio del dashboard: esperan el «pásalo». La vigencia de `audit.md` sobre el commit de cierre la renueva Codex.

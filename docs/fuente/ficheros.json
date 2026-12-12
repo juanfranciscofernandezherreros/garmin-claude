@@ -2488,5 +2488,15 @@
   "grupo": "Pruebas",
   "que": "Fixture inventado de la API con pocos datos: la ficha de cada actividad.",
   "cuando": "Al probar"
+ },
+ "backend/requirements-dev.txt": {
+  "grupo": "Configuración",
+  "que": "Dependencias solo de desarrollo (`coverage`, `hypothesis`), aprobadas por el propietario; no van al producto ni al lock.",
+  "cuando": "Al medir cobertura o correr las propiedades"
+ },
+ "backend/tests/unit/test_propiedades.py": {
+  "grupo": "Pruebas",
+  "que": "Propiedades con `hypothesis` y semilla fija: idempotencia de `_como_json_de_js` y equivalencia del detalle proyectado.",
+  "cuando": "Al probar"
  }
 }

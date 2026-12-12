@@ -500,3 +500,23 @@ Prueba nueva: la copia incluye `tests/fixtures` y no `__pycache__` (`test_compil
 | Reapertura | 3,4 s | **1,46 s** (montaje 0,22 s, web y API 0,9 s, contenido visible 0,30 s) |
 
 Precaución: la línea base esperaba `/dashboard` y ahora se espera `/vistas`, así que la comparación es del mismo flujo de usuario (hasta ver contenido) pero no de la misma petición. n=3: orden de magnitud.
+
+## T200 — caso de 20 000 actividades tras el bloque P (2026-12-12)
+
+Datos sintéticos, `--perfil completo --capa escala --escala-tamano 20000`. Antes: `escala-20000.json`; después: `escala-20000-tras-bloque-P.json`. n pequeña en lo lento (1–2 muestras): orden de magnitud, no intervalo de confianza. Mismo equipo y misma semilla.
+
+| Medida (p50) | Antes | Después |
+|---|---|---|
+| `/dashboard?fresco=true` (recarga tras un cambio) | 18,4 s | **4,9 s** |
+| `/vistas` primera | 14,8 s | 11,3 s |
+| `/vistas` caliente | 648 ms | **92 ms** |
+| Cuerpo de `/vistas` | 113 MB | **15,9 MB** |
+| `/dashboard` en frío | 28,1 s | 22,5 s |
+| `/dashboard` caliente / 304 | 715 ms / 18 ms | 700 ms / 18 ms |
+| Web Hoy: carga visible | 1,88 s | **0,91 s** |
+| Web Hoy: transferido | 114 MB | **16,5 MB** |
+| Pico RSS del servidor | 4,7 GB | 5,3 GB (**sube**) |
+
+**Alcanzado:** recargas tras un cambio 3,8 veces más rápidas, respuesta de las vistas 7 veces más pequeña y la página 2 veces más rápida de ver.
+
+**No alcanzado:** el arranque en frío sigue en unos 22 s (la primera lectura completa y el primer cálculo no cambian) y la memoria no baja: sube 0,6 GB porque ahora se conserva lo ya decodificado y las fichas aparte. `/dashboard` sigue pesando 113 MB, aunque la página ya no lo pide. T196 queda a medias (una copia JSON menos) y T197 sin hacer. Para 534 actividades nada de esto se nota; el objetivo es no quedarse sin margen hasta 20 000.

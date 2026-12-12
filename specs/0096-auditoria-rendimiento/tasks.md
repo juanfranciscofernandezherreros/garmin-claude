@@ -1176,7 +1176,7 @@ Objetivo: con 20 000 actividades (hoy 534) el recálculo en frío tarda 15–28 
 - [ ] T197 [P32] Abaratar `_actividad` y `_detalle` de `proyeccion_vistas` sin cambiar la salida.
 - [X] T198 [P33] `/vistas` por pestaña: contrato nuevo documentado en `specs/0091.../contracts/api-v1.md`, `docs/openapi-v1.json` regenerado y frontend adaptado (`api:check`, typecheck, lint, Vitest y e2e). Mantener la ruta actual hasta que el frontend deje de usarla.
 - [X] T199 [P34] Diagnosticar por qué `arranque.frio` y `arranque.reapertura` salen con 0 muestras, corregirlo y repetir la medición de P21 con cifras.
-- [ ] T200 [P35] Repetir el caso de 20 000 actividades (`--escala-tamano 20000`) y comparar con evidencias/verificacion-global/escala-20000.json: tiempo en frío, RSS y tamaño de las respuestas. Registrar lo alcanzado y lo no alcanzado sin maquillar.
+- [X] T200 [P35] Repetir el caso de 20 000 actividades (`--escala-tamano 20000`) y comparar con evidencias/verificacion-global/escala-20000.json: tiempo en frío, RSS y tamaño de las respuestas. Registrar lo alcanzado y lo no alcanzado sin maquillar.
 
 ## Fase global — verificación, documentación y entrega
 

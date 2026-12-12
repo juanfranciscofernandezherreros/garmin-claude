@@ -969,7 +969,7 @@ Dependencias: Tras cambios de producto; escribir pruebas y controles determinist
 
 Dependencias: Invariantes de seguridad desde T043 y todos los bloques; consolidar después de cambios. Sin acceso real, sin abrir red, sin credenciales. Material de diseño aprobado: [paquete K](planificacion-futura/K-seguridad/spec.borrador.md), [plan](planificacion-futura/K-seguridad/plan.borrador.md), [tareas](planificacion-futura/K-seguridad/tasks.borrador.md), [recepción auxiliar](planificacion-futura/K-seguridad/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T152 [US16] Confirmar rutas, contratos, alcance, decisiones e interfaces de Seguridad y privacidad; preparar fixtures, pruebas y evidencia por pendiente. Invariantes de seguridad desde T043 y todos los bloques; consolidar después de cambios. Sin acceso real, sin abrir red, sin credenciales. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T152 [US16] Confirmar rutas, contratos, alcance, decisiones e interfaces de Seguridad y privacidad; preparar fixtures, pruebas y evidencia por pendiente. Invariantes de seguridad desde T043 y todos los bloques; consolidar después de cambios. Sin acceso real, sin abrir red, sin credenciales. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P5 — Seguridad y privacidad
 

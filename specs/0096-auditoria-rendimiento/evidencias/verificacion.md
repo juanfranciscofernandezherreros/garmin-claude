@@ -297,3 +297,14 @@ Commit `refactor(0096): la validación del plan pasa a dominio puro…`. T137, T
 ## T151 — Punto de control del bloque J (2026-12-12)
 
 Commit de guardas, propiedades y corrección de `validar`. T143–T150 sin `[X]`; P4 y P7 sin dar por hechos. SC-018 queda para la verificación global.
+
+## T152 — Mapa del bloque K (2026-12-12)
+
+- **P5-A (T153), revisión sin cambio de superficie:** `validar_peticion` ya exige host loopback (`127.0.0.1`/`localhost`), `Origin` solo del frontend de 5180 y la cabecera `X-Notas: 1` (que no es autenticación: solo frena peticiones cruzadas desde páginas ajenas); CORS limitado a esos orígenes y métodos; `Cache-Control: no-store` y `nosniff`; errores 500 sin detalle (solo el tipo en el registro). No se abre acceso remoto. Hallazgo: no hay `Content-Security-Policy` ni `X-Frame-Options` en las respuestas de la API (la web de 5180 la sirve `frontend/serve.py`): no se ha añadido por no cambiar el contrato; se propone.
+- **P5-B (T154):** `npm audit --omit=dev --audit-level=high`: 0 vulnerabilidades. Python: 28 paquetes fijados con huellas en `backend/requirements.lock`; no hay `pip-audit` instalado ni aprobado, así que no se ha auditado el lock (propuesta). Workflow de CI revisado en J: permisos de solo lectura y sin secretos.
+- **P5-C (T155), hallazgo importante, sin cambio:** `schema.sql` activa `ROW LEVEL SECURITY` en las tablas pero **no define ninguna política ni `FORCE ROW LEVEL SECURITY`**: el rol propietario que usa la aplicación se salta la RLS, así que el aislamiento entre usuarios depende solo del filtrado `user_id` de los repositorios. Cambiar roles, políticas o migraciones necesita tu aprobación (y copia de seguridad previa; bloque L). Sí he añadido la prueba: con un conjunto de una sola conexión reutilizada, el usuario y el «otro» alternan 3 veces y cada uno ve y escribe solo lo suyo (escritura parametrizada, nada a medias); `test_repositories` 19 OK.
+- **P5-D (T156), cambio:** el middleware leía el cuerpo entero (`await request.body()`) antes de mirar su tamaño: un cuerpo grande se acumulaba en memoria. Ahora `cuerpo_aceptable` decide por `Content-Length` (≤ 20000 y numérico) antes de leer, y un cuerpo troceado sin longitud se rechaza con el mismo 400; el contrato (código y mensaje) no cambia. Los esquemas de entrada ya son estrictos (`extra="forbid"`, tipos estrictos) y los errores no llevan datos. Prueba: `test_limite_cuerpo.py` (2) y los 40 de contrato/pestañas OK. Lo que sigue pendiente: límites de longitud en los modelos de Pydantic (hoy los comprueban los servicios).
+
+## T157 — Punto de control del bloque K (2026-12-12)
+
+Commit `fix(0096): el límite del cuerpo…`. T153–T156 sin `[X]`; P5 sin dar por hecho. SC-019 queda para la verificación global.

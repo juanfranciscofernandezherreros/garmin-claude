@@ -2,7 +2,7 @@
 
 Hace lo que servidor_local.py (montar la página, arrancar web y API en 5180 y 5182) con procesos propios y la base
 desechable. Si esos puertos están ocupados (el dashboard abierto), no mide.
-  frio        compila la web de nuevo y arranca procesos nuevos
+  frio        compila la web de nuevo (en una copia temporal, sin tocar dist-react) y arranca procesos nuevos
   reapertura  la web ya compilada y sin cambios, procesos nuevos
 No se vacían las cachés del sistema ni se instala nada: npm ci queda fuera.
 """
@@ -14,7 +14,7 @@ import time
 
 from app.config.settings import PUERTO_API, PUERTO_FRONTEND
 
-from . import RAIZ, aislamiento, fixtures, medidas
+from . import RAIZ, aislamiento, compilacion, fixtures, medidas
 from .servicios import Servicios
 
 FRONTEND = RAIZ / "frontend"
@@ -28,15 +28,25 @@ def comprobar_puertos(libre=aislamiento.puerto_libre):
             f"el puerto {ocupados[0]} está ocupado: cierra el dashboard antes de medir el arranque")
 
 
-def montar(entorno, destino, frio):
-    """(ms) de dejar la página lista en `destino`; en frío, obligando a compilar."""
-    if frio:
-        (FRONTEND / "dist-react" / ".huella").unlink(missing_ok=True)
-    codigo = "import sys; from frontend import montaje; montaje.construir_dist(sys.argv[1])"
+def _cronometrar(codigo, argumentos, entorno):
     inicio = time.perf_counter()
-    subprocess.run([sys.executable, "-c", codigo, str(destino)],
+    subprocess.run([sys.executable, "-c", codigo, *map(str, argumentos)],
                    cwd=RAIZ, env=entorno, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
     return (time.perf_counter() - inicio) * 1000
+
+
+def montar(entorno, destino, frio, aislar=compilacion.Compilacion, cronometrar=_cronometrar):
+    """(ms) de dejar la página lista en `destino`; en frío, compilando en una copia temporal (P28).
+
+    La copia se prepara y se borra fuera del cronómetro; la compilación local (dist-react y su marca) no se toca.
+    """
+    if not frio:
+        return cronometrar("import sys; from frontend import montaje; montaje.construir_dist(sys.argv[1])",
+                           [destino], entorno)
+    codigo = ("import sys; from pathlib import Path; from frontend import montaje; "
+              "montaje.construir_dist(sys.argv[1], compilado=montaje.asegurar('build', raiz=Path(sys.argv[2])))")
+    with aislar(FRONTEND) as copia:
+        return cronometrar(codigo, [destino, copia.raiz], entorno)
 
 
 def visible(entorno, url):

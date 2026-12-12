@@ -348,7 +348,7 @@ Pruebas existentes verificadas en package.json: `npm --prefix frontend run api:c
   - **Entregable:** Documentación actualizada conforme a implementación verificada y cierre provisional.
   - **Verificación y cierre:** Ejecutar .venv/Scripts/python.exe docs/generar.py siguiendo mecanismo de fuente; comprobar docs y specs según estado actual. No anticipar cierre antes de auditoría.
 
-- [X] T039 Revisar pendientes; no marcar resueltos P1–P9 ni 0085/P1. Validar comprobar.py specs, docs y git conforme al estado real. (FR-014)
+- [X] T039 Revisar pendientes; no marcar resueltos P1–P9 ni el pendiente P1 de la spec 0085 (sigue abierto). Validar comprobar.py specs, docs y git conforme al estado real. (FR-014)
 
   - **Dependencias:** T038.
   - **Acciones:** Revisar tabla de pendientes y referencias cruzadas; mantener P1–P9 y 0085/P1 sin cerrar. Asegurar cada SC/FR trazable a evidencia y tarea; identificar cualquier discrepancia pendiente de auditoría.
@@ -1202,7 +1202,7 @@ Ejecutar después de implementar A–N, aunque sus casillas aún estén [ ] pend
 
 - [X] T190 Ejecutar la única matriz global final comprobar.py ci tras regenerar documentación, con todas las obligatorias en OK; aprovechar resultados de sus subchecks cuando corresponda para no duplicar ejecución, ejecutar además frontend y navegador que no cubra. Verificar specs/docs/git/reglas, hooks y evidencias reales. Si corrección cambia resultado o SHA de código, repetir solo lo necesario y cierre obligatorio. CI anterior no sustituye esta del producto ampliado. (FR-029; SC-023)
 
-- [X] T191 Conciliar evidencias de las 112 unidades y todos los puntos de control, comparar resultados de hijos y padres P1/P2; marcar [X] solo tareas verificadas. Estado Pn hecho con spec 0096 y tarea real solo si completo; condicional no implementado por falta de beneficio se registra descartado con evidencia y autorización general del propietario, sin afirmar mejora. Si no puede verificarse requisito obligatorio, mantener pendiente y explicar. P7/0085/P1 requiere evidencia real de configuración de check obligatorio; preparar cambio y no marcar hecho si falta autorización administrativa/remota. Registrar pendiente residual si procede, no ocultar bloqueo. (FR-029; SC-023) Conciliada: cada tarea marcada con su evidencia en verificacion.md; las pasadas a backlog (P38–P44) llevan flecha. Falta la auditoría independiente (T040).
+- [X] T191 Conciliar evidencias de las 112 unidades y todos los puntos de control, comparar resultados de hijos y padres P1/P2; marcar [X] solo tareas verificadas. Estado Pn hecho con spec 0096 y tarea real solo si completo; condicional no implementado por falta de beneficio se registra descartado con evidencia y autorización general del propietario, sin afirmar mejora. Si no puede verificarse requisito obligatorio, mantener pendiente y explicar. P7/el pendiente P1 de la spec 0085 (sigue abierto) requiere evidencia real de configuración de check obligatorio; preparar cambio y no marcar hecho si falta autorización administrativa/remota. Registrar pendiente residual si procede, no ocultar bloqueo. (FR-029; SC-023) Conciliada: cada tarea marcada con su evidencia en verificacion.md; las pasadas a backlog (P38–P44) llevan flecha. Falta la auditoría independiente (T040).
 
 
 ## Fase final — auditoría y cierre (IDs históricos reservados)

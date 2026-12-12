@@ -4,7 +4,7 @@ import type {
   ComidaCambio,
   ComidaNueva,
   Comparacion,
-  Dashboard,
+  Estado,
   Nota,
   NotaCambio,
   NotaNueva,
@@ -20,7 +20,8 @@ export interface Apuntes<T, Nuevo, Cambio> {
 }
 
 export interface Fuente {
-  dashboard(signal?: AbortSignal): Promise<Dashboard>;
+  // La cabecera y el pie de la página: lo que necesitan de /dashboard, sin su cuerpo (spec 0096, P17)
+  estado(signal?: AbortSignal): Promise<Estado>;
   vistas(signal?: AbortSignal): Promise<VistasRespuesta>;
   comparar(a: number, b: number, signal?: AbortSignal): Promise<Comparacion>;
   sincronizar(): Promise<ResultadoSync>;

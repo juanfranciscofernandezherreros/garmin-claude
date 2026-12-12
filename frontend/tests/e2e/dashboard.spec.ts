@@ -30,9 +30,11 @@ test('cambiar de pestaña no sincroniza ni vuelve a pedir lo leído', async ({ p
   });
   await page.goto('/#/hoy');
   for (const ruta of RUTAS) await ir(page, ruta);
-  for (const unica of ['GET /api/v1/dashboard', 'GET /api/v1/vistas']) {
+  for (const unica of ['GET /api/v1/estado', 'GET /api/v1/vistas']) {
     expect(pedidas.filter((p) => p === unica)).toHaveLength(1);
   }
+  // La página ya no baja el cuerpo de /dashboard (actividades, detalles y plan): spec 0096, P17
+  expect(pedidas.filter((p) => p === 'GET /api/v1/dashboard')).toEqual([]);
   expect(pedidas.filter((p) => !p.startsWith('GET '))).toEqual([]);
 });
 

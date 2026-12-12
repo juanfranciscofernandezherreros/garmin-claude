@@ -3,6 +3,7 @@ import type { components } from './generated/schema';
 
 export type Esquemas = components['schemas'];
 export type Dashboard = Esquemas['DashboardResponse'];
+export type Estado = Esquemas['EstadoResponse'];
 export type VistasRespuesta = Esquemas['VistasResponse'];
 export type Vistas = Esquemas['Vistas'];
 export type Comparacion = Esquemas['ComparacionResponse'];

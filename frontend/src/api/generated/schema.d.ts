@@ -109,6 +109,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/estado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estado
+         * @description Cabecera y pie de la página sin el cuerpo de /dashboard (2-3 MB con el histórico entero).
+         */
+        get: operations["estado_api_v1_estado_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -1035,6 +1055,24 @@ export interface components {
             ][];
             /** Titulo */
             titulo: string;
+        };
+        /**
+         * EstadoResponse
+         * @description Lo que la página necesita de /dashboard para su cabecera y su pie: sin las actividades ni el plan (spec 0096,
+         *     P17). `actividades` es cuántas hay; la marca (ETag) es la misma que la de /dashboard.
+         */
+        EstadoResponse: {
+            /** Actividades */
+            actividades: number;
+            /** Capabilities */
+            capabilities: {
+                [key: string]: unknown;
+            };
+            /** Generated At */
+            generated_at: string;
+            sync: components["schemas"]["SincronizacionResumen"];
+            /** Version */
+            version: string;
         };
         /** Fase */
         Fase: {
@@ -3009,6 +3047,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DashboardResponse"];
+                };
+            };
+            /** @description Sin cambios desde la marca de If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    estado_api_v1_estado_get: {
+        parameters: {
+            query?: {
+                fresco?: boolean;
+            };
+            header?: {
+                "if-none-match"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstadoResponse"];
                 };
             };
             /** @description Sin cambios desde la marca de If-None-Match */

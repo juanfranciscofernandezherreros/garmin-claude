@@ -160,7 +160,7 @@ def generar():
                 mock.patch.object(dashboard_cache, "datetime", Reloj):
             for carpeta, variante in VARIANTES.items():
                 app, filas = _app(variante)
-                rutas = ["dashboard", "vistas", "notas", "comidas", "peso", "bascula"]
+                rutas = ["dashboard", "estado", "vistas", "notas", "comidas", "peso", "bascula"]
                 if variante == "completa":
                     rutas += ["health", "plan"]
                 for ruta in rutas:

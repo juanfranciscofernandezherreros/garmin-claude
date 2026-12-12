@@ -83,14 +83,14 @@ class Api(BaseHTTPRequestHandler):
             return self._responder(404, {"code": "peticion", "message": "No existe.", "request_id": None,
                                          "field_errors": None})
         marca = '"fixtures"'
-        if nombre == "dashboard" and "fresco=true" not in self.path and self.headers.get("If-None-Match") == marca:
+        if nombre in ("dashboard", "estado") and "fresco=true" not in self.path and self.headers.get("If-None-Match") == marca:
             return self._responder(304, ETag=marca)
-        extra = {"ETag": marca} if nombre in ("dashboard", "vistas") and caso["estado"] == 200 else {}
+        extra = {"ETag": marca} if nombre in ("dashboard", "estado", "vistas") and caso["estado"] == 200 else {}
         self._responder(caso["estado"], caso["cuerpo"], **extra)
 
 
 def completas():
-    nombres = ("health", "dashboard", "vistas", "notas", "comidas", "peso", "bascula", "plan", "comparacion")
+    nombres = ("health", "dashboard", "estado", "vistas", "notas", "comidas", "peso", "bascula", "plan", "comparacion")
     casos = {n: leer(f"completo/{n}.json") for n in nombres}
     return casos.get
 

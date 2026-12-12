@@ -1,5 +1,5 @@
 export const claves = {
-  dashboard: ['dashboard'] as const,
+  estado: ['estado'] as const,
   vistas: ['vistas'] as const,
   comparacion: (a: number, b: number) => ['comparacion', a, b] as const,
   notas: ['notas'] as const,

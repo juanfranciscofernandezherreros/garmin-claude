@@ -39,7 +39,7 @@ test('con datos parciales o vacíos ninguna pestaña se rompe', async ({ page })
 
 test('sin base, el error es claro; al volver, «Reintentar» recupera la página', async ({ page }) => {
   let caida = true;
-  await page.route(/\/api\/v1\/(dashboard|vistas)$/, (r) =>
+  await page.route(/\/api\/v1\/(estado|vistas)$/, (r) =>
     caida
       ? r.fulfill({ status: 503, json: { code: 'sin_base', message: 'No se puede conectar con la base local.' } })
       : r.fallback(),

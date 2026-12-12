@@ -225,7 +225,6 @@ def valores_bascula(pares):
 # y se queda en la base: no se lee ni se convierte. Una prueba comprueba que no falte ninguna.
 DETALLE_USADO = ("splits", "hr_zones", "weather", "series", "exercise_sets")
 _CLAVES_SQL = ", ".join(f"'{k}'" for k in DETALLE_USADO)
-# Solo las claves que el detalle tenga (sin añadir nulos); lo que no sea un objeto JSON se deja tal cual.
 # Las series son casi todo el detalle (≈47 KB de 57 en datos reales) y el cálculo solo lee seis columnas de cada muestra
 # (spec 0096, P36): clave de Garmin y su posición nueva, en el orden de datos_garmin._detalle_de.
 SERIES_USADAS = ("sumDuration", "directHeartRate", "directSpeed", "directElevation", "directRunCadence", "directPower")
@@ -248,8 +247,18 @@ _SERIES_SQL = f"""CASE WHEN k = 'series' AND jsonb_typeof(v) = 'object' THEN (
                                         THEN v -> 'activityDetailMetrics' ELSE '[]'::jsonb END) WITH ORDINALITY s(x, o)), '[]'::jsonb))
   ) ELSE v END"""
 # Solo las claves que el detalle tenga (sin añadir nulos); lo que no sea un objeto JSON se deja tal cual.
-PROYECCION_DETALLE = ("CASE WHEN jsonb_typeof(detalle) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, " + _SERIES_SQL +
-                      f"), '{{}}'::jsonb) FROM jsonb_each(detalle) AS e(k, v) WHERE k IN ({_CLAVES_SQL})) ELSE detalle END")
+# «@c@» es la columna o el parámetro con el detalle. La misma expresión es el cuerpo de garmin.compactar_detalle(d)
+# (schema.sql, lo vigila una prueba) y la de respaldo cuando la columna detalle_compacto aún no existe (spec 0096, P37).
+_PLANTILLA_DETALLE = ("CASE WHEN jsonb_typeof(@c@) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, " + _SERIES_SQL +
+                      f"), '{{}}'::jsonb) FROM jsonb_each(@c@) AS e(k, v) WHERE k IN ({_CLAVES_SQL})) ELSE @c@ END")
+PROYECCION_DETALLE = _PLANTILLA_DETALLE.replace("@c@", "detalle")
+CUERPO_COMPACTAR = _PLANTILLA_DETALLE.replace("@c@", "d")
+# Solo las claves, sin tocar las series: recortarlas al leer cuesta más que traerlas enteras (medido, T202), así que
+# sin la columna guardada se lee como antes de P36.
+PROYECCION_DETALLE_CLAVES = ("CASE WHEN jsonb_typeof(detalle) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, v), '{}'::jsonb) "
+                             f"FROM jsonb_each(detalle) AS e(k, v) WHERE k IN ({_CLAVES_SQL})) ELSE detalle END")
+# Con la columna (migración de schema.sql) se lee ya compactado; una fila sin rellenar se lee con sus claves.
+PROYECCION_DETALLE_GUARDADA = f"coalesce(detalle_compacto, {PROYECCION_DETALLE_CLAVES})"
 
 
 # Lo que el cálculo lee del resumen de cada actividad (datos_garmin.filas_actividades): sus CLAVES, el tipo y los
@@ -329,6 +338,12 @@ def olvidar_actividades():
         _FILAS.clear()
 
 
+def _columna_compacta(con):
+    """True si la base ya tiene garmin.actividades.detalle_compacto (se crea con backend/db/schema.sql)."""
+    return bool(con.run("SELECT 1 FROM information_schema.columns WHERE table_schema = 'garmin' "
+                        "AND table_name = 'actividades' AND column_name = 'detalle_compacto'"))
+
+
 def _actividades_incremental(con, usuario):
     """[(datos, detalle)] por id. Una fila se vuelve a pedir si es nueva o su `actualizado` cambió (todas las
     escrituras de la aplicación lo ponen a now()); las borradas desaparecen. Se guarda por base y por usuario."""
@@ -344,7 +359,8 @@ def _actividades_incremental(con, usuario):
         else:
             sql, args = "WHERE user_id = :u AND id = ANY(:ids)", {"u": usuario, "ids": nuevas}
         marca_de = dict(marcas)
-        for i, datos, detalle in con.run(f"SELECT id, {PROYECCION_DATOS} AS datos, {PROYECCION_DETALLE} AS detalle FROM garmin.actividades {sql}",
+        detalle_sql = PROYECCION_DETALLE_GUARDADA if _columna_compacta(con) else PROYECCION_DETALLE_CLAVES
+        for i, datos, detalle in con.run(f"SELECT id, {PROYECCION_DATOS} AS datos, {detalle_sql} AS detalle FROM garmin.actividades {sql}",
                                          **args):
             traidas[i] = (marca_de[i], datos, detalle)
     vigentes = {i: (traidas.get(i) or guardadas[i]) for i, _ in marcas if i in traidas or i in guardadas}

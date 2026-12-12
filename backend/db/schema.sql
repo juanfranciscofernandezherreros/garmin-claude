@@ -128,6 +128,48 @@ DROP TRIGGER IF EXISTS plan_historial ON garmin.plan;
 CREATE TRIGGER plan_historial AFTER UPDATE OR DELETE ON garmin.plan
     FOR EACH ROW EXECUTE FUNCTION garmin.guardar_historial_plan();
 
+-- Detalle compacto de cada actividad (spec 0096, P37): solo las claves y las columnas de las series que lee el cálculo.
+-- Se rellena solo (disparador) cada vez que se escribe `detalle`; la lectura del dashboard usa esta columna y no tiene
+-- que recortar el JSON de Garmin en cada lectura en frío. El cuerpo de la función es la misma expresión que
+-- `PROYECCION_DETALLE` de backend/app/repositories/garmin_data.py (una prueba comprueba que coinciden).
+ALTER TABLE garmin.actividades ADD COLUMN IF NOT EXISTS detalle_compacto JSONB;
+
+CREATE OR REPLACE FUNCTION garmin.compactar_detalle(d JSONB) RETURNS JSONB
+    LANGUAGE sql IMMUTABLE AS $$
+SELECT CASE WHEN jsonb_typeof(d) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, CASE WHEN k = 'series' AND jsonb_typeof(v) = 'object' THEN (
+  WITH cols AS (
+    SELECT w.k, w.pos, (SELECT (d.x ->> 'metricsIndex')::int
+                          FROM jsonb_array_elements(CASE WHEN jsonb_typeof(v -> 'metricDescriptors') = 'array'
+                                                         THEN v -> 'metricDescriptors' ELSE '[]'::jsonb END) WITH ORDINALITY d(x, o)
+                         WHERE d.x ->> 'key' = w.k AND d.x ->> 'metricsIndex' ~ '^[0-9]{1,6}$' ORDER BY d.o DESC LIMIT 1) AS idx
+      FROM (VALUES ('sumDuration', 0), ('directHeartRate', 1), ('directSpeed', 2), ('directElevation', 3), ('directRunCadence', 4), ('directPower', 5)) w(k, pos)),
+  usadas AS (SELECT k, idx, row_number() OVER (ORDER BY pos) - 1 AS nuevo FROM cols WHERE idx IS NOT NULL)
+  SELECT jsonb_build_object(
+    'metricDescriptors', coalesce((SELECT jsonb_agg(jsonb_build_object('key', usadas.k, 'metricsIndex', usadas.nuevo) ORDER BY usadas.nuevo)
+                                     FROM usadas), '[]'::jsonb),
+    'activityDetailMetrics', coalesce((SELECT jsonb_agg(jsonb_build_object('metrics', (
+         SELECT coalesce(jsonb_agg(CASE WHEN jsonb_typeof(s.x -> 'metrics') = 'array' THEN (s.x -> 'metrics') -> usadas.idx END
+                                   ORDER BY usadas.nuevo), '[]'::jsonb) FROM usadas)) ORDER BY s.o)
+         FROM jsonb_array_elements(CASE WHEN jsonb_typeof(v -> 'activityDetailMetrics') = 'array'
+                                        THEN v -> 'activityDetailMetrics' ELSE '[]'::jsonb END) WITH ORDINALITY s(x, o)), '[]'::jsonb))
+  ) ELSE v END), '{}'::jsonb) FROM jsonb_each(d) AS e(k, v) WHERE k IN ('splits', 'hr_zones', 'weather', 'series', 'exercise_sets')) ELSE d END
+$$;
+
+CREATE OR REPLACE FUNCTION garmin.actualizar_detalle_compacto() RETURNS trigger
+    LANGUAGE plpgsql AS $$
+BEGIN
+    NEW.detalle_compacto := CASE WHEN NEW.detalle IS NULL THEN NULL ELSE garmin.compactar_detalle(NEW.detalle) END;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS actividades_detalle_compacto ON garmin.actividades;
+CREATE TRIGGER actividades_detalle_compacto BEFORE INSERT OR UPDATE OF detalle ON garmin.actividades
+    FOR EACH ROW EXECUTE FUNCTION garmin.actualizar_detalle_compacto();
+
+-- Relleno de las filas anteriores a la columna (no cambia `actualizado`; si ya está hecho, no toca nada)
+UPDATE garmin.actividades SET detalle = detalle WHERE detalle IS NOT NULL AND detalle_compacto IS NULL;
+
 ALTER TABLE garmin.users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.roles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.users_roles ENABLE ROW LEVEL SECURITY;
@@ -144,3 +186,4 @@ ALTER TABLE garmin.plan_historial ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON SCHEMA garmin FROM PUBLIC;
 REVOKE ALL ON FUNCTION garmin.guardar_historial_plan() FROM PUBLIC;
+REVOKE ALL ON FUNCTION garmin.actualizar_detalle_compacto() FROM PUBLIC;

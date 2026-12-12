@@ -1,0 +1,3 @@
+antes (series completas): 24019 ms, pico Python 1518 MB, ficha 74.4 KB/actividad
+P36 (recorta al leer): 15029 ms, pico Python 731 MB, ficha 26.4 KB/actividad
+P37 (columna guardada): 11578 ms, pico Python 731 MB, ficha 26.4 KB/actividad

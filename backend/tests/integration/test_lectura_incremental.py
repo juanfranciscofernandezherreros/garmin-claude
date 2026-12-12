@@ -1,9 +1,10 @@
 """Spec 0096, T195 (P35): la lectura incremental da exactamente lo mismo que leer todo, y nadie modifica lo guardado."""
 import json
+from unittest import mock
 
 from app.domain.calculations import datos_garmin as dg
 from app.repositories import garmin_data
-from backend.tests.integration.pg_efimero import OTRO, BaseEfimera
+from backend.tests.integration.pg_efimero import ESQUEMA, OTRO, BaseEfimera
 from backend.tests.integration.test_repositories import actividad
 
 
@@ -165,3 +166,63 @@ class SeriesProyectadasTest(BaseEfimera):
                     continue  # el cálculo ya fallaba con ese detalle roto: aquí no tiene que empeorar ni arreglarse
                 self.assertEqual(dg._detalle_de(traido), esperado)
         self.assertLess(len(json.dumps(leido[ids["completa"]]["series"])), len(json.dumps(self.CASOS["completa"])) * 0.6)
+
+
+class DetalleCompactoGuardadoTest(BaseEfimera):
+    """Spec 0096, P37: la columna se rellena sola, el esquema se puede reaplicar y sin columna se sigue leyendo."""
+
+    def setUp(self):
+        super().setUp()
+        garmin_data.olvidar_actividades()
+        self.addCleanup(self.limpiar)
+
+    def limpiar(self):
+        self.sql(f"DELETE FROM garmin.actividades WHERE id >= {BASE + 300} AND id < {BASE + 400}")
+        garmin_data.olvidar_actividades()
+
+    def guardar(self, n, detalle):
+        with garmin_data.BD() as bd:
+            bd.guardar_actividad(actividad(BASE + 300 + n, startTimeLocal=f"2026-09-{n + 1:02d} 10:00:00"), detalle=detalle)
+        return BASE + 300 + n
+
+    def compacto(self, ident):
+        return self.sql("SELECT detalle_compacto FROM garmin.actividades WHERE id = :i", i=ident)[0][0]
+
+    def test_se_rellena_al_insertar_y_al_cambiar_el_detalle(self):
+        ident = self.guardar(1, {"series": serie(TODAS), "ruido": {"a": [1]}})
+        primero = self.compacto(ident)
+        self.assertNotIn("ruido", primero)
+        self.assertEqual(primero, json.loads(json.dumps(garmin_data.proyectar_detalle({"series": serie(TODAS), "ruido": 1}))))
+        with garmin_data.BD() as bd:
+            bd.guardar_detalle(ident, {"weather": {"temp": 50}})
+        self.assertIn("weather", self.compacto(ident))
+
+    def test_una_actividad_sin_detalle_no_tiene_compacto(self):
+        with garmin_data.BD() as bd:
+            bd.guardar_actividad(actividad(BASE + 399))
+        self.assertIsNone(self.compacto(BASE + 399))
+
+    def test_reaplicar_el_esquema_rellena_lo_anterior_sin_tocar_actualizado(self):
+        ident = self.guardar(2, {"series": serie(TODAS)})
+        self.sql("UPDATE garmin.actividades SET detalle_compacto = NULL WHERE id = :i", i=ident)
+        antes = self.sql("SELECT actualizado FROM garmin.actividades WHERE id = :i", i=ident)[0][0]
+        self.aplicar(ESQUEMA)
+        self.assertIsNotNone(self.compacto(ident))
+        self.assertEqual(self.sql("SELECT actualizado FROM garmin.actividades WHERE id = :i", i=ident)[0][0], antes)
+        self.aplicar(ESQUEMA)  # idempotente
+
+    def test_una_fila_sin_rellenar_se_lee_igual(self):
+        ident = self.guardar(3, {"series": serie(TODAS), "hr_zones": []})
+        igual = garmin_data.leer_todo()["detalles"][ident]
+        self.sql("UPDATE garmin.actividades SET detalle_compacto = NULL WHERE id = :i", i=ident)
+        garmin_data.olvidar_actividades()
+        self.assertEqual(dg._detalle_de(garmin_data.leer_todo()["detalles"][ident]), dg._detalle_de(igual))
+
+    def test_sin_la_columna_se_sigue_leyendo_lo_mismo(self):
+        ident = self.guardar(4, {"series": serie(TODAS)})
+        con_columna = garmin_data.leer_todo()["detalles"][ident]
+        garmin_data.olvidar_actividades()
+        with mock.patch.object(garmin_data, "_columna_compacta", return_value=False):
+            sin_columna = garmin_data.leer_todo()["detalles"][ident]
+        self.assertEqual(dg._detalle_de(sin_columna), dg._detalle_de(con_columna))
+        self.assertGreater(len(json.dumps(sin_columna)), len(json.dumps(con_columna)))

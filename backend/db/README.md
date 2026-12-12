@@ -22,6 +22,10 @@ Después, `GARMIN_DB_URL` en `.env` (ver `.env.example`).
 psql -h 127.0.0.1 -U postgres -d garmin -v ON_ERROR_STOP=1 -f backend/db/schema.sql
 ```
 
+Spec 0096 (P37): `schema.sql` añade `actividades.detalle_compacto`, su función y su disparador, y rellena las filas
+anteriores (puede tardar unos segundos con muchas actividades; no cambia `actualizado`). Hazlo tras una copia verificada. Hasta
+entonces el código lee como antes.
+
 Los cambios que `schema.sql` no puede hacer solo van en `migrations/`, en orden de número. `0057_usuarios.sql` es solo
 para una base anterior a la spec 0057 (su cabecera dice cómo aplicarla). `0057_deshacer.sql` quita los usuarios y
 **borra tablas**: no forma parte de ninguna actualización.

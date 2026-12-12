@@ -535,3 +535,19 @@ Datos sintéticos, `--perfil completo --capa escala --escala-tamano 20000`. Ante
 | 5000 | 24,9 s | 13,9 s | 1518 MB | 731 MB | 74 → 26 KB |
 
 **Límite:** con series reales la lectura en frío con 20 000 seguiría en torno a 56 s (extrapolado, no medido). Lo que queda es el coste de procesar el JSON en PostgreSQL y decodificarlo. La salida de la web es la misma. La solución estructural (guardar la serie compacta al sincronizar, P37) cambia el esquema y queda pendiente de tu decisión. Las lecturas siguientes no lo pagan (lectura incremental, P35).
+
+## T202 — detalle compacto guardado al sincronizar (P37, aprobado 2026-12-12)
+
+**Corrección de T201.** Las cifras de T201 (24,9 → 13,9 s) se midieron con `tracemalloc` activo, que multiplica el coste de decodificar JSON y distorsionaba la comparación. Sin él, con series sintéticas del tamaño real (300 muestras de 22 columnas) y 5000 actividades (`verificacion-global/lectura-series-5000-p37-sin-tracemalloc.txt`):
+
+| Lectura del detalle | Tiempo | Ficha por actividad |
+|---|---|---|
+| Antes de P36 (claves, series completas) | 5,6 s | 74 KB |
+| T201: recortar las series al leer | 10,6 s | 26 KB |
+| T202: columna `detalle_compacto` guardada | 2,8 s | 26 KB |
+
+Recortar al leer era **más lento** que no recortar (PostgreSQL gasta más procesando el JSON que lo que se ahorra); la memoria sí bajaba (731 frente a 1518 MB con `tracemalloc`). Por eso T202 guarda el resultado al escribir y T201 deja de recortar al leer: la lectura es la mitad de lenta que antes de P36 en el peor caso y la mitad de ficha en memoria.
+
+**Qué:** `ALTER TABLE … ADD COLUMN IF NOT EXISTS detalle_compacto`, función `garmin.compactar_detalle(d)`, disparador `BEFORE INSERT OR UPDATE OF detalle` y relleno de lo anterior, todo en `backend/db/schema.sql` (idempotente; el relleno no toca `actualizado`, así que la lectura incremental no se invalida). Se aplica con `psql -f backend/db/schema.sql` tras una copia verificada (`backend/db/README.md`); mientras no se aplique, el código lee como antes. Pruebas: unitarias (el esquema lleva la misma expresión que el código), integración con PostgreSQL desechable (relleno al insertar y al cambiar el detalle, sin detalle, reaplicar el esquema dos veces sin tocar `actualizado`, fila sin rellenar y base sin la columna dan la misma ficha, 16 formas de serie).
+
+**Límite:** con 20 000 actividades reales la lectura en frío sería de unos 11 s extrapolados (no medido) y solo hasta que se cachea. No se ha aplicado el esquema a tu base: lo hace `psql` cuando quieras, tras la copia.

@@ -651,7 +651,7 @@ Dependencias: Tras C. Inventariar contrato y duplicidad semántica antes de elim
 
 Dependencias: Tras C/D. Mapa fuente→vistas e invalidación por usuario/fecha/versión; reconstrucción completa de referencia. Material de diseño aprobado: [paquete E](planificacion-futura/E-calculos-incrementales/spec.borrador.md), [plan](planificacion-futura/E-calculos-incrementales/plan.borrador.md), [tareas](planificacion-futura/E-calculos-incrementales/tasks.borrador.md), [recepción auxiliar](planificacion-futura/E-calculos-incrementales/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T096 [US10] Confirmar rutas, contratos, alcance, decisiones e interfaces de Cálculos incrementales; preparar fixtures, pruebas y evidencia por pendiente. Tras C/D. Mapa fuente→vistas e invalidación por usuario/fecha/versión; reconstrucción completa de referencia. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T096 [US10] Confirmar rutas, contratos, alcance, decisiones e interfaces de Cálculos incrementales; preparar fixtures, pruebas y evidencia por pendiente. Tras C/D. Mapa fuente→vistas e invalidación por usuario/fecha/versión; reconstrucción completa de referencia. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P20 — Cálculos incrementales (O09)
 

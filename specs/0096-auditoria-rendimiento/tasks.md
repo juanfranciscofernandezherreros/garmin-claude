@@ -1166,6 +1166,18 @@ Origen: 0096/P29 (spec.md). La capa escala estima 400 000 bytes por actividad y 
 - [X] T192 [P29] Medir el consumo real (RSS del servidor y pico de la composición) con 2500 y 5000 actividades usando `--capa escala --escala-tamano N`; registrar en evidencias/verificacion.md bytes por actividad con su dispersión y desde qué commit se midió. Datos sintéticos, base desechable, nunca la real ni Garmin.
 - [X] T193 [P29] Recalibrar `MEMORIA_POR_ACTIVIDAD` en `backend/tests/performance/auditoria/escala.py` con lo medido más un margen explícito (documentado), conservando la guarda del 80 % de la memoria libre. Prueba unitaria de `cabe()` con valores fijos (cabe, no cabe, memoria desconocida). Ejecutar el tamaño 20 000 solo si la guarda lo admite; si no, anotarlo como límite con su motivo. Aceptación: P29 pasa a `hecho (spec 0096, T193)` en spec.md solo con T192 y T193 verificadas.
 
+### Bloque P — Preparar el producto hasta 20 000 actividades (P35, P31, P32, P33, P34; aprobado por el propietario el 2026-12-12)
+
+Objetivo: con 20 000 actividades (hoy 534) el recálculo en frío tarda 15–28 s, el servidor llega a 4,7 GB y cada respuesta pesa 113 MB (evidencias/verificacion-global/escala-20000.json). Cada tarea se mide con 5000 actividades antes y después y se comprueba que la salida es idéntica (golden, equivalencia y pruebas propias); solo al final se repite el caso de 20 000. Todo con datos sintéticos.
+
+- [ ] T194 [P35] Registrar la línea base de cada fase con 5000 actividades (`--capa perfiles --tamano 5000`) en evidencias/verificacion.md, para comparar después de cada tarea del bloque.
+- [ ] T195 [P35] Lectura incremental en `backend/app/repositories/garmin_data.py`: leer id y `actualizado` de todas las filas, traer `datos` y `detalle` solo de las nuevas o cambiadas y quitar las borradas. Lo guardado en memoria no se modifica nunca aguas abajo (se comprueba con una prueba que compara estructuras antes y después). Filtra siempre por `usuario_actual()`. Prueba de equivalencia con la lectura completa y de aislamiento entre usuarios.
+- [ ] T196 [P31] Convertir a formato JS una sola vez al calcular y guardar el resultado en la caché, sin copias JSON en cada recálculo. Equivalencia exacta con la salida actual (golden y `test_como_json_de_js`).
+- [ ] T197 [P32] Abaratar `_actividad` y `_detalle` de `proyeccion_vistas` sin cambiar la salida.
+- [ ] T198 [P33] `/vistas` por pestaña: contrato nuevo documentado en `specs/0091.../contracts/api-v1.md`, `docs/openapi-v1.json` regenerado y frontend adaptado (`api:check`, typecheck, lint, Vitest y e2e). Mantener la ruta actual hasta que el frontend deje de usarla.
+- [ ] T199 [P34] Diagnosticar por qué `arranque.frio` y `arranque.reapertura` salen con 0 muestras, corregirlo y repetir la medición de P21 con cifras.
+- [ ] T200 [P35] Repetir el caso de 20 000 actividades (`--escala-tamano 20000`) y comparar con evidencias/verificacion-global/escala-20000.json: tiempo en frío, RSS y tamaño de las respuestas. Registrar lo alcanzado y lo no alcanzado sin maquillar.
+
 ## Fase global — verificación, documentación y entrega
 
 Ejecutar después de implementar A–N, aunque sus casillas aún estén [ ] pendientes de aceptación. No condicionar inicio de esta fase a haber marcado [X] todas las implementaciones: esa marca se obtiene por la verificación global. Las pruebas necesarias para decisiones de diseño y seguridad se habrán hecho antes. Los pasos se coordinan como una sola batería, sin duplicar subcomprobaciones de CI. Si una corrección exige nueva prueba, no es una batería rutinaria por bloque.
@@ -1214,6 +1226,7 @@ Ejecutar después de implementar A–N, aunque sus casillas aún estén [ ] pend
 | M | 0096/P8 | FR-027 | SC-021 | T164–T169 |
 | N | 0096/P1, 0096/P2, 0096/P9 | FR-028 | SC-022 | T170–T183 |
 | O | 0096/P29 | FR-015 | SC-009 | T192–T193 |
+| P | 0096/P31, 0096/P32, 0096/P33, 0096/P34, 0096/P35 | FR-015 | SC-009 | T194–T200 |
 | Transversal | Todas | FR-029 | SC-023 | T043, T184–T191, T040–T042 |
 
 ## Dependencias y orden (histórico T001–T039; para ampliación, T043 → A–N → batería final → T040–T042)

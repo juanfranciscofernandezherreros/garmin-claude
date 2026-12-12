@@ -290,7 +290,7 @@ La ampliación actual resuelve los pendientes en esta misma spec 0096 y usa IDs 
 | P17 | O06 — Enviar datos necesarios por pestaña, compartir datos comunes y mantener coherencia de versiones | P1/P2; frontend-conectado.json, escala.json (7,4 MB con 500; 59 MB con 5000) | alta | pendiente |
 | P18 | O07 — Verificar duplicidad semántica entre dashboard y vistas y eliminar solo redundancia confirmada | P1/P2; FR-010, hipótesis no concluyente en informe-final.md | media | pendiente |
 | P19 | O08 — Reducir conversiones y serialización JSON innecesarias sin modificar resultados | P1; perfiles.json, leer_todo y serializar_dashboard | alta | pendiente |
-| P20 | O09 — Recalcular únicamente vistas afectadas si se demuestra equivalencia e invalidación correcta | P1; perfil.componer_vistas (726 ms con 500) | alta | pendiente |
+| P20 | O09 — Recalcular únicamente vistas afectadas si se demuestra equivalencia e invalidación correcta | P1; perfil.componer_vistas (726 ms con 500) | alta | descartado por decisión del propietario (2026-12-12) |
 | P21 | O10 — Reducir tiempo de arranque y montaje, conservar build válido y distinguir compilación de reapertura | P1/P2; arranque.json (10,2 s compilando; 3,4–3,9 s sin compilar) | alta | pendiente |
 | P22 | O11 — Optimizar gráficas y elementos de Forma, sin perder detalle, accesibilidad ni precisión | P2; frontend-conectado.json (2,8 s carga, 1,2 s navegación móvil emulado) | alta | pendiente |
 | P23 | O12 — Reducir renderizados React innecesarios, guiándose por perfiles antes/después | P2; informe-final.md, Forma y detalle; causas específicas por confirmar | alta | pendiente |
@@ -308,6 +308,13 @@ La ampliación actual resuelve los pendientes en esta misma spec 0096 y usa IDs 
 | P35 | Lectura incremental de actividades: `leer_todo` decodifica el JSON de todas las actividades en cada recálculo (2,6 s de 3,3 s con 5000; ≈12 s estimados con 20 000). Guardar en memoria lo ya decodificado y leer solo filas nuevas o con `actualizado` distinto | Perfil `leer_todo` con 5000 actividades 2026-12-12; el propietario pide preparar hasta 20 000 | alta | hecho (spec 0096, T195, T200); el arranque en frío con 20 000 sigue en 22 s |
 | P36 | Traer de la base solo lo que el cálculo lee del resumen y de las series de cada actividad: los fixtures de la medición tienen resúmenes de 0,5 KB y series pequeñas, pero los datos reales del propietario tienen unos 9 KB de resumen y 47 KB de series por actividad, y solo se leen 22 claves y 6 columnas | Consulta de tamaños en la base local (solo agregados), perfil de `leer_todo` 2026-12-12; arranque en frío y memoria con 20 000 | alta | hecho (spec 0096, T201; la parte de recortar las series al leer se sustituyó por P37, T202) |
 | P37 | Guardar el detalle compacto (claves usadas y 6 columnas de las series) de cada actividad en una columna nueva, `detalle_compacto`, que mantiene un disparador y rellena `schema.sql` sin tocar `actualizado`; la lectura la usa y, sin ella, lee como antes. Aprobado por el propietario el 2026-12-12 | Medición de T201 con series del tamaño real | alta | hecho (spec 0096, T202) |
+| P38 | Arreglar la RLS: políticas y `FORCE ROW LEVEL SECURITY`, con cambio de roles y migración | Decisión A2 (2026-12-12): backlog; uso local con un usuario y filtrado por `user_id` | media | pendiente (spec propia) |
+| P39 | Lint y tipado Python graduales (`ruff`, `mypy`), `pip-audit` del lock y pruebas de mutación (`mutmut`) | Decisión A3: solo se admiten `coverage` y `hypothesis` | baja | pendiente (spec propia) |
+| P40 | Check requerido «CI / calidad obligatoria» en el ruleset de main y job de rendimiento opcional | Decisión A4: lo activa el propietario en GitHub | media | pendiente (acción del propietario) |
+| P41 | Tabla `garmin.migraciones`, comprobación previa de esquema y RPO/RTO | Decisión A5: backlog | media | pendiente (spec propia) |
+| P42 | `Content-Security-Policy` y `X-Frame-Options` en la API y en `serve.py` | Decisión A7: backlog | baja | pendiente (spec propia) |
+| P43 | Revisión con lector de pantalla y snapshots visuales con tolerancia | Decisión A8: backlog del propietario; axe ya pasa en las diez pestañas | baja | pendiente (propietario) |
+| P44 | Partir `comprobar.py` por responsabilidades, inventario completo de módulos y límites de longitud en los modelos de Pydantic | Bloques I y K; backlog por decisión (2026-12-12) | baja | pendiente (spec propia) |
 
 ### Hoja de ruta de rendimiento — propuestas de futuras specs (no aprobadas para implementar)
 

@@ -607,3 +607,11 @@ Tras la batería global (backend: **402 pruebas OK**, `verificacion-global/backe
 **Revisión de SC-009 a SC-022 (T188):** hecha en `docs/criterios.md` con veredicto por criterio; ninguno se da por cumplido entero salvo lo medido. Defectos propios hallados y corregidos: servidor de fixtures de la medición web, copia JSON de `componer`, formato de cuatro ficheros, puerto de los e2e, y la medición con `tracemalloc` de T201.
 
 **Conciliación (T191, sin marcar hasta cerrar las tareas abiertas):** 164 de 202 tareas marcadas con su evidencia. Las 38 restantes (menos las que se cierran aquí) están en la tabla «Marcado de los bloques A–N»; son decisiones tuyas A1–A8, trabajo de P3 y P5, T180, T185/T186 incompletas y la entrega T040–T042. La auditoría independiente y tu aprobación de cierre (SC-008, SC-023) siguen pendientes.
+
+## Decisiones del propietario A1–A8 (2026-12-12)
+
+A1 P20: **descartado**. A2 RLS: backlog (P38). A3: se admiten `coverage` y `hypothesis` (`backend/requirements-dev.txt`); `ruff`/`mypy`, `pip-audit` y `mutmut` quedan en P39. A4 y A5: backlog (P40, P41). A6: `GET /dashboard` **se conserva**. A7: backlog (P42). A8: backlog del propietario (P43). P3/P5 pendientes: P44.
+
+**Cobertura (T143)**, `coverage run --branch --source=backend/app` sobre pruebas unitarias y de contrato (sin las de integración con PostgreSQL): **75 %** del total (4417 sentencias, 1412 ramas). Servicios de caché, plan, peso, apuntes y dashboard, 100 %; `proyeccion_vistas` 94 %; `garmin_data` 61 % y `sync_service` 0 %, que solo cubren las pruebas de integración. **Propiedades (T144):** `test_propiedades.py`, 3 pruebas con semilla fija, sin fallos.
+
+Las tareas que pasan a backlog se marcan `[X]` con la flecha al pendiente que las recoge: la tarea queda resuelta moviéndola, no hecha.

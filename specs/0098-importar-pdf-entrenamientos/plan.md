@@ -20,7 +20,7 @@ Añadir una sección React para cargar un PDF mensual de hasta 10 MB, extraer el
 
 **Almacenamiento**: PostgreSQL local, esquema `garmin`, para importaciones interpretadas con caducidad y estados de publicación. No se guarda el PDF ni el texto completo extraído. Las tablas nuevas incluyen `user_id`; todas las lecturas y escrituras filtran por `connection.usuario_actual()`.
 
-**API y seguridad**: router nuevo bajo `/api/v1/`, con las defensas locales existentes (`Host`, `Origin`, `X-Notas`, `Cache-Control: no-store`). La API aceptará PDF binario y aplicará el límite de 10 MB (10 000 000 bytes) en esta ruta sin ampliar el límite general actual de 20 000 bytes. El límite se aplicará antes de procesar el cuerpo y también durante su lectura.
+**API y seguridad**: router nuevo bajo `/api/v1/`, con las defensas locales existentes (`Host`, `Origin`, `X-Notas`, `Cache-Control: no-store`). La API aceptará PDF binario y aplicará el límite de 10 MB (10 000 000 bytes) en esta ruta sin ampliar el límite general actual de 20 000 bytes. El límite se aplicará antes de procesar el cuerpo y también durante su lectura. Se actualizará la lista CORS de cabeceras permitidas para que el navegador envíe `Idempotency-Key`; el resto de defensas no se relaja.
 
 **Interfaz**: añadir la pestaña «Entrenamientos» a `frontend/src/app/tabs.ts` y `frontend/src/app/router.tsx`; mantener la regla de que React solo presenta datos y llama a FastAPI.
 
@@ -117,6 +117,7 @@ specs/0098-importar-pdf-entrenamientos/
 
 - Ollama y el modelo local pueden no estar instalados o iniciados en otro equipo; la aplicación debe explicar el requisito, no descargar modelos ni recurrir a un proveedor remoto.
 - Las respuestas de Garmin no permiten transacción atómica entre subida y programación. Los estados persistidos deben conservar explícitamente éxito parcial o resultado desconocido y evitar reintentos de subida.
+- Las retenciones propuestas son 24 horas para importación/sesiones y 180 días para el estado mínimo de publicación; el propietario debe aprobar esos plazos junto con el plan.
 - El formato visual de PDFs del club puede variar por sede/mes. La batería sintética debe incluir el patrón calendario del PDF público de Villalba y un caso con orden de extracción alterado; no se versiona el PDF descargado ni se copian sus sesiones reales a los fixtures.
 - La cobertura focalizada no demuestra que la suite general esté verde. El informe de cierre debe decirlo.
 

@@ -35,7 +35,7 @@ Errores comunes: `400` PDF no válido/no legible o calendario ambiguo, `413` sup
 
 ## `POST /entrenamientos-pdf/publicaciones`
 
-Confirma una sola sesión. Requiere cabecera `Idempotency-Key` UUID y cuerpo:
+Confirma una sola sesión. Requiere cabecera `Idempotency-Key` UUID y cuerpo. La respuesta CORS preflight de la ruta permitirá esa cabecera junto con `X-Notas` y `Content-Type`; no se abre el origen a otros hosts:
 
 ```json
 {

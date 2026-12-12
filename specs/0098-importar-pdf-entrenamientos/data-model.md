@@ -32,12 +32,12 @@ Hija de una importación. Es la representación revisable antes de crear.
 | `fila_calendario` | entero, requerido, >= 1 | Fila semanal del calendario que contiene la sesión. |
 | `columna_dia` | enum `L`, `M`, `X`, `J`, `V`, `S`, `D`, requerido | Día de la semana de la celda; `X` corresponde a miércoles. |
 | `nombre` | texto UTF-8, requerido, 1–120 caracteres | Nombre propuesto; editable antes de publicar. |
-| `pasos` | JSON array validado, requerido, 1–100 pasos | Secuencia ordenada con tipo, objetivo y valor/unidad admitidos por Garmin; conserva calentamiento, series, recuperación y vuelta a la calma. |
+| `pasos` | JSON array validado, requerido, 1–100 pasos | Secuencia ordenada de pasos ejecutables (`warmup`, `interval`, `recovery`, `cooldown`) y grupos `repeat` (2–99 iteraciones, un nivel, 1–20 pasos hijos). Los pasos ejecutables usan fin `time`, `distance` o `lap.button`; duración se expresa en segundos y distancia en metros con valor positivo cuando corresponda. Objetivo `no.target` salvo que el PDF aporte un objetivo explícito representable. Conserva orden y recuperaciones; claves/campos se convierten al DTO de Garmin en la integración. |
 | `evidencias` | JSON array, requerido | Extractos cortos y literales del texto extraído vinculados a los campos que sustentan. No incluye texto completo de páginas. |
 | `avisos` | JSON array de códigos/textos permitidos | Fecha ausente, texto ambiguo, estructura no compatible u otra revisión necesaria. |
 | `publicable` | booleano, requerido | Solo `true` si fecha, deporte y pasos validan; una edición se valida de nuevo en el backend. |
 
-Los pasos y evidencias se limitan por esquema y longitud en el servidor. No aceptar claves desconocidas. La fecha, nombre, deporte y pasos corregidos por la persona se envían en la confirmación y vuelven a validarse contra el modelo Garmin permitido.
+Los pasos y evidencias se limitan por esquema y longitud en el servidor. No aceptar claves desconocidas ni repetición anidada. La fecha, nombre, deporte y pasos corregidos por la persona se envían en la confirmación y vuelven a validarse contra el modelo Garmin permitido. No inferir ritmos/zonas o unidades que el PDF no indique.
 
 ## IntentoPublicacion (intento de publicación)
 
@@ -64,6 +64,6 @@ Usuario local (connection.usuario_actual())
 ```
 
 - Toda consulta aplica `user_id = connection.usuario_actual(con)` incluso si el ID es UUID.
-- Importaciones y sesiones no publicadas caducan a las 24 horas (propuesta del plan); un trabajo de limpieza elimina filas vencidas. La caducidad no elimina estados de publicación mínimos en curso, programados o inciertos.
+- Importaciones y sesiones no publicadas caducan a las 24 horas (propuesta del plan); cada endpoint de 0098 elimina de forma acotada las filas vencidas del usuario actual, sin tarea periódica ni limpieza de otros usuarios. La caducidad no elimina estados de publicación mínimos en curso, programados o inciertos.
 - Retención propuesta de estados terminales de publicación: 180 días; tras ese plazo se purga el identificador de Garmin y queda únicamente la clave/resultado mínimo necesario si la política de idempotencia lo requiere. Esta decisión debe confirmarse al aprobar el plan.
 - Ninguna entidad conserva el archivo original ni el texto de todas sus páginas.

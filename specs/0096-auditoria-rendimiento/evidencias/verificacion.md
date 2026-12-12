@@ -484,3 +484,19 @@ Con 20 000 actividades el cuerpo pasaría de 113 MB a unos 19 MB si escala en l�
 Pruebas: contrato 44 OK (rutas, formas y OpenAPI incluyen la ruta nueva), integración 50 OK, unitarias 207 OK, golden 2 OK; frontend `api:check`, `tsc -b`, eslint, prettier y build OK; Vitest 94 OK; Playwright 43 OK.
 
 Límites: el servidor sigue calculando la ficha de todas las actividades al recalcular las vistas (solo se deja de enviarlas). Computarlas bajo demanda queda como mejora posible. Con un id inexistente la ruta da 404 con la forma `ApiError`.
+
+## T199 — el arranque con 0 muestras: causa y medición (P34, 2026-12-12)
+
+**Causas (eran dos, no una):**
+
+1. **Arranque en frío (`CalledProcessError`):** `src/test/render.tsx` importa `tests/fixtures/*.json` y `tsc -b` (parte de `npm run build`) los comprueba. La copia aislada de la compilación (P28) solo llevaba `src` y los ficheros de configuración, así que `npm run build` fallaba en la copia con TS2307. Corrección: `tests/fixtures` pasa a ser entrada de la compilación (`frontend/montaje.py`, `ENTRADAS`, sin `__pycache__`) y la copia la incluye. Efecto colateral correcto: el marcador `.huella` cambia una vez y se recompila.
+2. **Reapertura (`RuntimeError`):** `visible.cjs` esperaba la respuesta de `GET /api/v1/dashboard`, que la página dejó de pedir con P17 (usa `/estado` y `/vistas`); esperaba hasta agotar el tiempo. Ahora espera a `/vistas` y la medida se llama `peticion_vistas`.
+
+Prueba nueva: la copia incluye `tests/fixtures` y no `__pycache__` (`test_compilacion.py`). Evidencia: `verificacion-global/arranque-corregido.json` (`--capa arranque --repeticiones 3`, 500 actividades sintéticas, 3 muestras válidas cada una, 0 fallos).
+
+| Arranque (p50, n=3) | Línea base de la spec (T011) | Ahora |
+|---|---|---|
+| Frío (compilando y abriendo) | 10,2 s | 7,5 s (montaje 5,2 s, API lista 1,9 s, contenido visible 0,32 s) |
+| Reapertura | 3,4 s | **1,46 s** (montaje 0,22 s, web y API 0,9 s, contenido visible 0,30 s) |
+
+Precaución: la línea base esperaba `/dashboard` y ahora se espera `/vistas`, así que la comparación es del mismo flujo de usuario (hasta ver contenido) pero no de la misma petición. n=3: orden de magnitud.

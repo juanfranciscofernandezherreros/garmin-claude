@@ -40,7 +40,9 @@ class Compilacion:
             for nombre in montaje.ENTRADAS:
                 fuente = self.origen / nombre
                 if fuente.is_dir():
-                    shutil.copytree(fuente, self.raiz / nombre, copy_function=shutil.copy2)
+                    (self.raiz / nombre).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copytree(fuente, self.raiz / nombre, copy_function=shutil.copy2,
+                                    ignore=shutil.ignore_patterns(*montaje.IGNORADOS))
                 elif fuente.is_file():
                     shutil.copy2(fuente, self.raiz / nombre)
             modulos = self.origen / "node_modules"

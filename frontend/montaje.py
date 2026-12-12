@@ -18,8 +18,11 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 DIST = RAIZ / "dist"
 SALIDAS = {"build": "dist-react"}
-ENTRADAS = ("src", "index.html", "vite.config.ts", "package.json", "package-lock.json", "tsconfig.json",
-            "tsconfig.app.json", "tsconfig.node.json")
+# tests/fixtures: src/test/render.tsx los importa y `tsc -b` los comprueba al compilar (spec 0096, P34). Sin ellos una
+# copia aislada de la compilación (la medición del arranque en frío) no compilaba.
+ENTRADAS = ("src", "tests/fixtures", "index.html", "vite.config.ts", "package.json", "package-lock.json",
+            "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json")
+IGNORADOS = ("__pycache__",)
 HUELLA = ".huella"
 MONTADO = ".montado"  # en dist: de qué compilación y para qué API se montó (spec 0096, P21)
 ORIGEN_LOCAL = re.compile(r"http://(127\.0\.0\.1|localhost):\d{1,5}")
@@ -36,7 +39,7 @@ def huella(raiz=RAIZ):
         entrada = raiz / nombre
         ficheros = sorted(entrada.rglob("*")) if entrada.is_dir() else [entrada]
         for fichero in ficheros:
-            if fichero.is_file():
+            if fichero.is_file() and not any(p in IGNORADOS for p in fichero.relative_to(raiz).parts):
                 resumen.update(fichero.relative_to(raiz).as_posix().encode() + b"\0" + fichero.read_bytes() + b"\0")
     return resumen.hexdigest()
 

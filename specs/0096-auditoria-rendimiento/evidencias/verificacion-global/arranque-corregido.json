@@ -1,0 +1,361 @@
+{
+ "schema_version": 2,
+ "run_id": "28c65a06eeea",
+ "capa": "arranque",
+ "fecha": "2026-12-12T18:16:24+01:00",
+ "commit": "3a0a6d4",
+ "producto": "3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d",
+ "procedencia": {
+  "commit": "3a0a6d42a142cb834a3ef28b7efa1ceaab3e5973",
+  "medidor_sha256": "9259ede3dbc48e9e62f01f1387ccc317cece18ecdf619b5ea730a0fa6cd83476",
+  "arbol_limpio": false,
+  "cambios_en_medidor": [
+   "backend/tests/performance/auditoria/compilacion.py",
+   "frontend/tests/fixtures/completo/bascula.json",
+   "frontend/tests/fixtures/completo/comidas.json",
+   "frontend/tests/fixtures/completo/comparacion-no-comparable.json",
+   "frontend/tests/fixtures/completo/comparacion.json",
+   "frontend/tests/fixtures/completo/dashboard.json",
+   "frontend/tests/fixtures/completo/estado.json",
+   "frontend/tests/fixtures/completo/health.json",
+   "frontend/tests/fixtures/completo/notas.json",
+   "frontend/tests/fixtures/completo/peso.json",
+   "frontend/tests/fixtures/completo/plan.json",
+   "frontend/tests/fixtures/completo/sync.json",
+   "frontend/tests/fixtures/errores.json",
+   "frontend/tests/fixtures/minimo/bascula.json",
+   "frontend/tests/fixtures/minimo/comidas.json",
+   "frontend/tests/fixtures/minimo/dashboard.json",
+   "frontend/tests/fixtures/minimo/estado.json",
+   "frontend/tests/fixtures/minimo/notas.json",
+   "frontend/tests/fixtures/minimo/peso.json",
+   "frontend/tests/performance/visible.cjs"
+  ],
+  "ficheros_ajenos_modificados": 13031,
+  "reproducible": false,
+  "producto": "3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d",
+  "comando": [
+   "<proyecto>\\backend\\tests\\performance\\auditoria\\__main__.py",
+   "--perfil",
+   "base",
+   "--capa",
+   "arranque",
+   "--repeticiones",
+   "3",
+   "--salida",
+   "<usuario>\\AppData\\Local\\Temp\\claude\\s\\226612894236\\scratchpad\\arr3"
+  ]
+ },
+ "entorno": {
+  "sistema": "Windows 10.0.26300",
+  "procesador": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+  "logicos": 16,
+  "python": "3.14.6",
+  "ram_total_bytes": 33598844928,
+  "ram_libre_bytes": 11845115904,
+  "cpu_ocupada_pct_al_empezar": 15.6
+ },
+ "configuracion": {
+  "tamano": 500,
+  "semilla": 96,
+  "repeticiones": 3
+ },
+ "escenarios": [
+  {
+   "scenario_id": "arranque.frio",
+   "condiciones": {
+    "actividades": 500,
+    "compila": true,
+    "navegador": "Edge sin ventana, 1440x900"
+   },
+   "metricas": {
+    "montaje": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 5241.129,
+     "p95": null,
+     "p99": null,
+     "min": 5170.219,
+     "max": 5274.166,
+     "iqr": null,
+     "muestras": [
+      5241.129,
+      5170.219,
+      5274.166
+     ]
+    },
+    "web_lista": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 940.279,
+     "p95": null,
+     "p99": null,
+     "min": 935.25,
+     "max": 978.116,
+     "iqr": null,
+     "muestras": [
+      978.116,
+      935.25,
+      940.279
+     ]
+    },
+    "api_lista": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1892.919,
+     "p95": null,
+     "p99": null,
+     "min": 973.2,
+     "max": 1943.615,
+     "iqr": null,
+     "muestras": [
+      1943.615,
+      973.2,
+      1892.919
+     ]
+    },
+    "contenido_visible": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 317.7,
+     "p95": null,
+     "p99": null,
+     "min": 294.7,
+     "max": 343.4,
+     "iqr": null,
+     "muestras": [
+      317.7,
+      343.4,
+      294.7
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 93.5,
+     "p95": null,
+     "p99": null,
+     "min": 78.4,
+     "max": 96.3,
+     "iqr": null,
+     "muestras": [
+      93.5,
+      96.3,
+      78.4
+     ]
+    },
+    "peticion_vistas": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 70.6,
+     "p95": null,
+     "p99": null,
+     "min": 28.9,
+     "max": 89.3,
+     "iqr": null,
+     "muestras": [
+      89.3,
+      28.9,
+      70.6
+     ]
+    },
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 7461.785,
+     "p95": null,
+     "p99": null,
+     "min": 6486.819,
+     "max": 7502.444,
+     "iqr": null,
+     "muestras": [
+      7502.444,
+      6486.819,
+      7461.785
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "arranque.reapertura",
+   "condiciones": {
+    "actividades": 500,
+    "compila": false,
+    "navegador": "Edge sin ventana, 1440x900"
+   },
+   "metricas": {
+    "montaje": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 219.637,
+     "p95": null,
+     "p99": null,
+     "min": 189.889,
+     "max": 234.925,
+     "iqr": null,
+     "muestras": [
+      234.925,
+      219.637,
+      189.889
+     ]
+    },
+    "web_lista": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 905.019,
+     "p95": null,
+     "p99": null,
+     "min": 883.1,
+     "max": 906.276,
+     "iqr": null,
+     "muestras": [
+      883.1,
+      906.276,
+      905.019
+     ]
+    },
+    "api_lista": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 938.727,
+     "p95": null,
+     "p99": null,
+     "min": 915.953,
+     "max": 1732.769,
+     "iqr": null,
+     "muestras": [
+      915.953,
+      938.727,
+      1732.769
+     ]
+    },
+    "contenido_visible": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 304.2,
+     "p95": null,
+     "p99": null,
+     "min": 299.9,
+     "max": 314,
+     "iqr": null,
+     "muestras": [
+      304.2,
+      299.9,
+      314
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 86.4,
+     "p95": null,
+     "p99": null,
+     "min": 79.9,
+     "max": 100.7,
+     "iqr": null,
+     "muestras": [
+      100.7,
+      86.4,
+      79.9
+     ]
+    },
+    "peticion_vistas": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 30,
+     "p95": null,
+     "p99": null,
+     "min": 23.3,
+     "max": 30.5,
+     "iqr": null,
+     "muestras": [
+      30.5,
+      30,
+      23.3
+     ]
+    },
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1458.263,
+     "p95": null,
+     "p99": null,
+     "min": 1455.077,
+     "max": 2236.658,
+     "iqr": null,
+     "muestras": [
+      1455.077,
+      1458.263,
+      2236.658
+     ]
+    }
+   }
+  }
+ ],
+ "datos": {
+  "actividades_n": 500,
+  "semilla": 96,
+  "fecha_referencia": "2026-12-12",
+  "hash": "dff6d9a2cebcf7ff5f82ba05b09331d40144418c12f27f091a8f5dbc94550a09",
+  "filas": {
+   "actividades": 500,
+   "diario": 3650,
+   "metricas": 4,
+   "pesos": 53,
+   "bascula": 53,
+   "plan": 81,
+   "notas": 53,
+   "comidas": 365
+  },
+  "tipos": {
+   "cycling": 75,
+   "hiking": 26,
+   "running": 267,
+   "strength_training": 78,
+   "walking": 54
+  },
+  "puntos_por_serie": 300
+ }
+}

@@ -35,6 +35,16 @@ class CompilacionTest(unittest.TestCase):
             self.assertFalse((c.raiz / "dist-react").exists())
             self.assertEqual((c.raiz / "package-lock.json").stat().st_mtime, (origen / "package-lock.json").stat().st_mtime)
 
+    def test_copia_los_fixtures_que_tsc_comprueba_y_no_la_cache_de_python(self):
+        """P34: render.tsx importa tests/fixtures; sin ellos la compilación en frío fallaba con 0 muestras."""
+        with FrontFalso() as origen:
+            (origen / "tests" / "fixtures" / "__pycache__").mkdir(parents=True)
+            (origen / "tests" / "fixtures" / "vistas.json").write_text("{}", encoding="utf-8")
+            (origen / "tests" / "fixtures" / "__pycache__" / "g.pyc").write_text("x", encoding="utf-8")
+            with compilacion.Compilacion(origen) as c:
+                self.assertTrue((c.raiz / "tests" / "fixtures" / "vistas.json").is_file())
+                self.assertFalse((c.raiz / "tests" / "fixtures" / "__pycache__").exists())
+
     def test_al_salir_se_borra_lo_propio_y_no_lo_enlazado(self):
         with FrontFalso() as origen:
             antes = instantanea(origen)

@@ -11,17 +11,17 @@ const {MARCAR_CARGA, lanzar, vigilar} = require('./comun.cjs');
     const pagina = await navegador.newPage({viewport: {width: 1440, height: 900}});
     const visto = vigilar(pagina);
     await pagina.addInitScript(MARCAR_CARGA);
-    const respuesta = pagina.waitForResponse((r) => r.url().includes('/api/v1/dashboard') && r.request().method() === 'GET',
+    const respuesta = pagina.waitForResponse((r) => r.url().includes('/api/v1/vistas') && !r.url().includes('/vistas/actividad') && r.request().method() === 'GET',
       {timeout: 110000});
     await pagina.goto(url, {waitUntil: 'domcontentloaded'});
-    const dashboard = await respuesta;
+    const vistas = await respuesta; // desde la 0096/P17 la página ya no baja /dashboard: espera a /vistas
     await pagina.waitForFunction('window.__cargada > 0', null, {timeout: 110000});
-    if (dashboard.status() !== 200) throw new Error(`el dashboard responde ${dashboard.status()}`);
-    await dashboard.finished();
+    if (vistas.status() !== 200) throw new Error(`las vistas responden ${vistas.status()}`);
+    await vistas.finished();
     const medidas = await pagina.evaluate(() => {
-      const api = performance.getEntriesByType('resource').find((e) => e.name.includes('/api/v1/dashboard'));
+      const api = performance.getEntriesByType('resource').find((e) => e.name.includes('/api/v1/vistas'));
       return {visibleMs: window.__cargada, dclMs: performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,
-        dashboardMs: api ? api.duration : null};
+        vistasMs: api ? api.duration : null};
     });
     console.log(JSON.stringify({...medidas, errores: visto.errores.length, ajenas: visto.ajenas}));
   } finally {

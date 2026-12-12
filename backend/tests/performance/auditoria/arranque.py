@@ -68,7 +68,7 @@ def una_vez(entorno, destino, frio):
     with Servicios(entorno, dist=destino, puerto_api=PUERTO_API, puerto_web=PUERTO_FRONTEND) as s:
         pagina = visible(entorno, f"http://127.0.0.1:{PUERTO_FRONTEND}/")
     return {"montaje": montaje_ms, "web_lista": s.ms_web, "api_lista": s.ms_api,
-            "contenido_visible": pagina["visibleMs"], "dcl": pagina["dclMs"], "peticion_dashboard": pagina["dashboardMs"],
+            "contenido_visible": pagina["visibleMs"], "dcl": pagina["dclMs"], "peticion_vistas": pagina["vistasMs"],
             "total": montaje_ms + max(s.ms_api, s.ms_web) + pagina["visibleMs"]}
 
 

@@ -3,6 +3,8 @@
 Las vistas son la proyección de `proyeccion_vistas` más lo que solo tiene la web: Peso, Artículos y los avisos de
 coherencia. No hay cálculos propios: solo se componen los del dominio.
 """
+import json
+
 from app.domain.calculations import articulos as ar
 from app.domain.calculations import bascula, comparar
 from app.domain.calculations.coherencia import coherencia
@@ -14,10 +16,7 @@ from app.services import proyeccion_vistas
 def componer(D, X, PL, momento):
     """{version, generated_at, today, views}. momento: la hora del ordenador."""
     hoy = momento.date().isoformat()
-    # D, X y PL llegan de la respuesta validada de la caché: claves de texto y solo tipos JSON, y el cálculo no los
-    # modifica (prueba test_componer_sin_copia). Sin copia JSON por recálculo (spec 0096, P31).
-    pl = PL
-    X = X or {}
+    D, X, pl = json.loads(json.dumps([D, X or {}, PL], ensure_ascii=False))
     views = proyeccion_vistas.proyectar(D, X, pl, momento.strftime("%Y-%m-%dT%H:%M"), hoy, normalizado=True)
     lista = pl["textos"].get("articulos") or []
     M = dia_plan(pl["weeks"], pl["races"], pl.get("dias"))

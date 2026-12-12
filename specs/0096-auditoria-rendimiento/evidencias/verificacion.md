@@ -554,8 +554,10 @@ Recortar al leer era **más lento** que no recortar (PostgreSQL gasta más proce
 
 **Aplicado a la base local (2026-12-12, con tu aprobación).** Copia creada y verificada fuera del proyecto (12,6 MB, `copia.py crear` y `verificar`), esquema aplicado con `psql -1 -f backend/db/schema.sql` (una sola transacción, sin errores), 534 actividades rellenadas (534 con detalle y 534 con detalle compacto). Tamaño medio del detalle: de 58,8 KB a 25,8 KB. La copia no va a git.
 
-## T196 y T197 — recálculo de las vistas sin copia JSON (P31 y P32, 2026-12-12)
+## T196 y T197 — recálculo de las vistas (P31 y P32, 2026-12-12)
 
-`vistas_service.componer` ya no hace `json.loads(json.dumps(...))` de sus entradas: llegan de la respuesta validada de la caché (claves de texto, solo tipos JSON) y el cálculo no las modifica. `test_componer_sin_copia` lo comprueba con las entradas de la referencia golden: sin tipos fuera de JSON, entradas idénticas tras calcular y misma salida que con copia. Golden 2, unitarias 216 y contrato 44 OK. Con 5000 actividades sintéticas, `componer`: 760 → 559 ms (`scratchpad/perf_vc.py`).
+**T196:** se intentó quitar también la copia JSON de entrada de `vistas_service.componer` (760 → 559 ms con 5000 actividades) y **se revirtió**: esa copia normaliza las claves de `details` (en memoria pueden ser enteros) y sin ella las fichas de Actividad salían vacías. Lo detectó la batería global (`frontend.tests.test_fixtures`, `fichas.json` distinto del generador), no mi prueba inicial, que usaba entradas con claves de texto. Queda `test_componer_sin_copia`, que compara fichas con claves enteras y de texto. Resultado neto de P31: una copia JSON menos (la segunda, T196 anterior), no dos.
 
-T197: perfil de `_actividad` con 5000 actividades, plano (ninguna función por encima del 6 % del recálculo); no se toca. Es un resultado de medición, no una optimización.
+**T197:** perfil de `_actividad` con 5000 actividades, plano (ninguna función por encima del 6 % del recálculo); no se toca. Es un resultado de medición, no una optimización.
+
+**Defecto hallado por la batería global (corregido):** el servidor de fixtures de la medición web (`frontend/tests/lib/servidor_fixtures.py`) no servía `/vistas/actividad/ID` desde P33, y `test_web` fallaba («actividad.detalle no termina a tiempo»). Ahora sirve las fichas guardadas; `test_web` OK.

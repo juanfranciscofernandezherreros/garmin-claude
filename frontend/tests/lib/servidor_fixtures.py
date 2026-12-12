@@ -92,7 +92,13 @@ class Api(BaseHTTPRequestHandler):
 def completas():
     nombres = ("health", "dashboard", "estado", "vistas", "notas", "comidas", "peso", "bascula", "plan", "comparacion")
     casos = {n: leer(f"completo/{n}.json") for n in nombres}
-    return casos.get
+    fichas = leer("completo/fichas.json")["cuerpo"]["fichas"]
+
+    def respuesta(nombre):
+        if nombre.startswith("vistas/actividad/"):  # la ficha de una actividad se pide al abrirla (spec 0096, P33)
+            return {"estado": 200, "cuerpo": fichas[nombre.rpartition("/")[2]]} if nombre.rpartition("/")[2] in fichas else None
+        return casos.get(nombre)
+    return respuesta
 
 
 def sin_base():

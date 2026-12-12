@@ -1,27 +1,17 @@
-"""Spec 0096, P31 (T196): componer no copia sus entradas por JSON y tampoco las modifica."""
+"""Spec 0096, P31 (T196): la copia JSON de entrada de `componer` normaliza las claves y no se puede quitar.
+
+`DashboardResponse.details` es un `dict` sin tipo: en memoria sus claves pueden ser enteros (así las dan los datos
+inventados de las fixtures). Sin la copia, las fichas de Actividad salían vacías: este es el caso que lo vigila.
+"""
 import copy
-import json
 import unittest
 from datetime import datetime
 
 from backend.tests.golden import referencia as r
-from app.services import proyeccion_vistas, vistas_service
+from app.services import vistas_service
 
 
-def _tipos_no_json(o, hallados):
-    if isinstance(o, dict):
-        for k, v in o.items():
-            if type(k) is not str:
-                hallados.add(f"clave {type(k).__name__}")
-            _tipos_no_json(v, hallados)
-    elif isinstance(o, list):
-        for v in o:
-            _tipos_no_json(v, hallados)
-    elif type(o) not in (str, int, float, bool, type(None)):
-        hallados.add(type(o).__name__)
-
-
-class ComponerSinCopiaTest(unittest.TestCase):
+class ComponerNormalizaClavesTest(unittest.TestCase):
     def entradas(self):
         bd = {"actividades": r._actividades(), "detalles": r._detalles(), "diario": r._diario(),
               "metricas": r._metricas(), "pesos": {"garmin": {"2026-11-25": 71.0}, "manual": {}}, "bascula": [],
@@ -30,24 +20,21 @@ class ComponerSinCopiaTest(unittest.TestCase):
             out = r.componer(bd, r.plan_sintetico())
         return out["D"], out["X"], out["PL"]
 
-    def test_las_entradas_son_json_llano(self):
-        hallados = set()
-        _tipos_no_json(list(self.entradas()), hallados)
-        self.assertEqual(hallados, set())
+    def test_detalles_con_clave_entera_dan_las_mismas_fichas_que_con_clave_de_texto(self):
+        D, X, PL = self.entradas()
+        con_texto = {str(k): v for k, v in X.items()}
+        con_entero = {int(k): v for k, v in X.items()}
+        momento = datetime(2026, 12, 8, 10, 0)
+        a = vistas_service.componer(D, con_texto, PL, momento)["views"]["actividad"]["detalle"]
+        b = vistas_service.componer(D, con_entero, PL, momento)["views"]["actividad"]["detalle"]
+        self.assertTrue(any(f["zonas"] for f in a.values()), "el caso no prueba nada: sin zonas en ninguna ficha")
+        self.assertEqual(a, b)
 
-    def test_no_modifica_las_entradas_y_da_lo_mismo_que_con_copia(self):
+    def test_no_modifica_las_entradas(self):
         D, X, PL = self.entradas()
         antes = copy.deepcopy([D, X, PL])
-        momento = datetime(2026, 12, 8, 10, 0)
-        sin_copia = vistas_service.componer(D, X, PL, momento)
+        vistas_service.componer(D, X, PL, datetime(2026, 12, 8, 10, 0))
         self.assertEqual([D, X, PL], antes)
-        copiado = json.loads(json.dumps(antes, ensure_ascii=False))
-        con_copia = {**sin_copia, "views": proyeccion_vistas.proyectar(
-            *copiado[:2], copiado[2], momento.strftime("%Y-%m-%dT%H:%M"), momento.date().isoformat(), normalizado=True)}
-        for clave in con_copia["views"]:
-            if clave in sin_copia["views"] and clave not in ("peso", "articulos", "coherencia"):
-                self.assertEqual(json.dumps(sin_copia["views"][clave], sort_keys=True),
-                                 json.dumps(con_copia["views"][clave], sort_keys=True), clave)
 
 
 if __name__ == "__main__":

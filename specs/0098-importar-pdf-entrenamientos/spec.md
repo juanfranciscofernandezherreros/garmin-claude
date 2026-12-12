@@ -1,0 +1,124 @@
+﻿# Especificación: Importar un PDF mensual y crear entrenamientos en Garmin
+
+**Carpeta**: `specs/0098-importar-pdf-entrenamientos/`
+
+**Creada**: 2026-12-12
+
+**Estado**: borrador
+
+**Petición**: cargar un PDF pequeño con todos los entrenamientos del mes, leerlo completo, elegir el entrenamiento que se quiere crear (normalmente las series del miércoles) y crear ese entrenamiento en Garmin con ayuda de IA.
+
+<!--
+  Plantilla del proyecto garmin-claude (spec 0076). Todo en español.
+  Estados: borrador · aprobada · en curso · cerrada · descartada · sustituida por NNNN.
+  Sin la aprobación del usuario no se implementa (constitución).
+  Cada cambio se valora por lo que aporta a la media maratón del plan (textos.objetivo); no copies tiempos ni ritmos.
+-->
+
+## Escenarios de uso y pruebas *(obligatorio)*
+
+### Historia 1 - Leer el PDF mensual y elegir una sesión (Prioridad: P1)
+
+Desde un apartado nuevo del dashboard, la persona carga un PDF mensual. La aplicación interpreta el documento completo y muestra las sesiones encontradas en una lista con fecha, deporte, nombre y resumen de sus pasos. Puede filtrar las sesiones y elegir una; las sesiones de series de los miércoles se destacan para encontrarlas rápido. La aplicación no crea nada en Garmin al cargar o leer el PDF.
+
+**Por qué esta prioridad**: permite localizar y revisar la sesión correcta antes de escribir en Garmin; agiliza preparar los entrenamientos de series que aportan al objetivo de media maratón sin cambiar el plan aprobado.
+
+**Prueba independiente**: cargar un PDF sintético de un mes con varias sesiones y comprobar la lista completa, sus fechas y la selección de una sesión de series del miércoles.
+
+**Escenarios de aceptación**:
+
+1. **Dado** un PDF mensual válido con varias sesiones, **cuando** se carga, **entonces** se muestran las sesiones encontradas con sus fechas y pasos, sin crear entrenamientos en Garmin.
+2. **Dado** que el PDF contiene una sesión de series un miércoles, **cuando** la persona revisa la lista, **entonces** puede identificarla y seleccionarla sin que las demás sesiones queden seleccionadas automáticamente.
+3. **Dado** un PDF dañado, protegido, ilegible o que no contiene sesiones reconocibles, **cuando** se procesa, **entonces** se informa del problema y no se crea nada en Garmin.
+
+---
+
+### Historia 2 - Revisar y crear en Garmin la sesión elegida (Prioridad: P1)
+
+La persona revisa la sesión elegida en una vista previa que conserva el orden de calentamiento, series, recuperaciones y vuelta a la calma. Puede corregir los datos antes de confirmar. Al confirmar, la sesión se crea en Garmin y se programa en la fecha que figura en el PDF. La persona recibe el resultado y puede distinguir una sesión creada de una que sigue pendiente o falló.
+
+**Por qué esta prioridad**: convierte la sesión elegida en un entrenamiento utilizable en Garmin y evita publicar interpretaciones erróneas del PDF.
+
+**Prueba independiente**: con Garmin sustituido por un cliente simulado, confirmar una sesión y comprobar el contenido enviado, la fecha y el estado; cancelar y comprobar que no se envía ninguna escritura.
+
+**Escenarios de aceptación**:
+
+1. **Dado** un borrador interpretado, **cuando** la persona abre la vista previa, **entonces** puede revisar y corregir el nombre, fecha, deporte y pasos antes de publicar.
+2. **Dado** un borrador revisado, **cuando** la persona confirma «Crear en Garmin», **entonces** solo esa sesión se crea y queda programada en la fecha seleccionada.
+3. **Dado** que la persona cancela o vuelve a la lista, **cuando** termina la acción, **entonces** Garmin no recibe ninguna escritura.
+4. **Dado** que Garmin devuelve un error o la respuesta no permite saber si se creó la sesión, **cuando** la aplicación informa del resultado, **entonces** no repite automáticamente la escritura ni afirma que se creó.
+
+---
+
+### Casos límite
+
+- El PDF es mayor que el límite admitido, está dañado, cifrado, escaneado o no tiene texto legible.
+- Hay más de una sesión en un miércoles, faltan fechas, el OCR/extractor no distingue pasos o hay texto ambiguo.
+- El deporte o un paso no se puede representar como entrenamiento Garmin compatible.
+- La sesión ya se creó antes, la conexión/token de Garmin caducó o Garmin rechaza la escritura.
+- El usuario cancela durante la revisión o intenta confirmar varias veces la misma sesión.
+- El PDF se procesa y se elimina aunque falle la interpretación; no se conserva el documento original.
+
+## Requisitos *(obligatorio)*
+
+### Requisitos funcionales
+
+- **FR-001**: El dashboard DEBE ofrecer un apartado nuevo para cargar un PDF mensual de entrenamientos.
+- **FR-002**: El sistema DEBE limitar el tamaño del PDF y rechazar archivos que no sean PDF o superen el límite, con un mensaje comprensible.
+- **FR-003**: El sistema DEBE interpretar el documento completo y presentar las sesiones reconocidas en una lista ordenada por fecha.
+- **FR-004**: La lista DEBE permitir identificar las sesiones de series de los miércoles y seleccionar individualmente una sola sesión para crearla.
+- **FR-005**: La interpretación asistida por IA DEBE conservar únicamente la información respaldada por el documento; datos ausentes o ambiguos DEBEN quedar señalados para revisión y no inventarse.
+- **FR-006**: Antes de cualquier escritura en Garmin, la persona DEBE poder revisar y corregir nombre, fecha, deporte y pasos, y confirmar explícitamente la creación.
+- **FR-007**: Tras la confirmación, el sistema DEBE crear en Garmin solo la sesión seleccionada y programarla en la fecha elegida; no DEBE enviar las demás sesiones del PDF.
+- **FR-008**: El sistema DEBE informar si la sesión se creó, sigue pendiente de confirmar o falló; ante un resultado ambiguo, no DEBE reintentar automáticamente.
+- **FR-009**: El sistema DEBE detectar una repetición de la misma acción local y evitar que una doble pulsación cree dos sesiones.
+- **FR-010**: El procesamiento del PDF y sus datos DEBE permanecer en este ordenador. El PDF original DEBE eliminarse después de procesarlo y no DEBE guardarse en Git ni enviarse a servicios externos.
+- **FR-011**: Las escrituras hacia Garmin DEBEN ocurrir únicamente al confirmar la acción; cargar, interpretar, seleccionar, editar o cancelar no DEBE escribir en Garmin.
+- **FR-012**: El MVP DEBE admitir sesiones de carrera. Una sesión con deporte o estructura no compatible DEBE mostrarse como no publicable, sin simplificarla silenciosamente.
+
+### Datos implicados *(si el cambio toca datos)*
+
+- **PDF mensual**: documento que aporta el plan del mes; se procesa temporalmente y se elimina al terminar la interpretación.
+- **Sesión interpretada**: fecha, deporte, nombre y pasos extraídos del PDF, junto con los avisos que necesiten revisión; se conserva localmente mientras la persona la revisa.
+- **Resultado de publicación**: identificador/estado de la sesión creada en Garmin y fecha programada, para informar del resultado y prevenir duplicados.
+
+## Aporte a la media maratón
+
+Permite trasladar al calendario de Garmin, con revisión de la persona, las sesiones de carrera del plan que preparan la media maratón. No modifica el plan ni propone cambios de ritmos, distancias o estructura.
+
+## Criterios de éxito *(obligatorio)*
+
+### Resultados medibles
+
+- **SC-001**: En un PDF sintético mensual con sesiones conocidas, la lista presenta todas las sesiones legibles con la fecha y el orden de pasos que aparecen en el documento.
+- **SC-002**: La persona puede localizar y seleccionar una sesión de series de miércoles; el resto de sesiones queda sin seleccionar y sin publicar.
+- **SC-003**: Tras revisar y confirmar una sesión de prueba, aparece en Garmin como entrenamiento y queda programada para la fecha elegida.
+- **SC-004**: En pruebas de carga, interpretación, selección, edición y cancelación no se produce ninguna escritura a Garmin.
+- **SC-005**: Un PDF ilegible, una sesión ambigua o un error de Garmin se muestran claramente y nunca se presentan como una publicación completada.
+- **SC-006**: El documento original no permanece almacenado después de la interpretación ni se transmite fuera del ordenador.
+- **SC-007**: Al cierre de la spec, las comprobaciones y la batería completa definida por el proyecto terminan en OK; las pruebas focalizadas del feature pueden ejecutarse durante cada tarea sin repetir la batería global en cada cambio.
+
+## Supuestos
+
+- El MVP procesa un PDF cada vez, correspondiente a un mes, de hasta 10 MB.
+- Se admiten PDFs con texto legible; OCR para documentos escaneados queda fuera del MVP y se informa como no compatible.
+- Se muestra el contenido de todas las sesiones, pero la persona crea una sola por acción; los miércoles de series se destacan como ayuda, no se seleccionan automáticamente.
+- Si el PDF contiene una fecha, se usa como fecha propuesta de programación; la persona puede corregirla antes de confirmar.
+- La IA se ejecuta localmente; no se envía el PDF a un proveedor remoto.
+- El MVP crea sesiones de carrera y las programa en Garmin Connect. Enviar el entrenamiento directamente al reloj es una acción separada y queda fuera de alcance.
+
+## Datos sensibles *(obligatorio)*
+
+El PDF puede contener información personal y de entrenamiento. Se procesa localmente, no sale del ordenador, no se incluye en logs ni fixtures reales y no se guarda en Git. Las pruebas usan PDFs inventados. El original se elimina al terminar la interpretación. La autenticación de Garmin sigue siendo exclusiva del backend y sus tokens no se exponen a la web.
+
+## Pendientes fuera de alcance
+
+| ID | Pendiente | Origen | Prioridad | Estado |
+|---|---|---|---|---|
+| P1 | Interpretar PDFs escaneados mediante OCR | Alcance MVP | media | pendiente |
+| P2 | Crear de una vez todas las sesiones del mes | Alcance MVP | baja | pendiente |
+| P3 | Enviar automáticamente la sesión creada al reloj | Alcance MVP | baja | pendiente |
+
+## Registro de cambios de la spec
+
+- 2026-12-12 — creada como borrador desde `main`; pendiente de revisión y aprobación del propietario.

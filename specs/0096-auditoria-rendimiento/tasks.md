@@ -1002,7 +1002,7 @@ Dependencias: Invariantes de seguridad desde T043 y todos los bloques; consolida
 
 Dependencias: Coordinar migraciones desde C/D/K; ensayos con base sintética, recuperación verificable, ninguna migración real ni backup de salud real. Material de diseño aprobado: [paquete L](planificacion-futura/L-resiliencia/spec.borrador.md), [plan](planificacion-futura/L-resiliencia/plan.borrador.md), [tareas](planificacion-futura/L-resiliencia/tasks.borrador.md), [recepción auxiliar](planificacion-futura/L-resiliencia/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T158 [US17] Confirmar rutas, contratos, alcance, decisiones e interfaces de Backups y migraciones; preparar fixtures, pruebas y evidencia por pendiente. Coordinar migraciones desde C/D/K; ensayos con base sintética, recuperación verificable, ninguna migración real ni backup de salud real. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T158 [US17] Confirmar rutas, contratos, alcance, decisiones e interfaces de Backups y migraciones; preparar fixtures, pruebas y evidencia por pendiente. Coordinar migraciones desde C/D/K; ensayos con base sintética, recuperación verificable, ninguna migración real ni backup de salud real. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P6 — Resiliencia, backups y migraciones
 

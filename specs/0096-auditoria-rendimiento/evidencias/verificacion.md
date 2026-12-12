@@ -308,3 +308,14 @@ Commit de guardas, propiedades y corrección de `validar`. T143–T150 sin `[X]`
 ## T157 — Punto de control del bloque K (2026-12-12)
 
 Commit `fix(0096): el límite del cuerpo…`. T153–T156 sin `[X]`; P5 sin dar por hecho. SC-019 queda para la verificación global.
+
+## T158 — Mapa del bloque L (2026-12-12)
+
+- **P6-A (T159), inventario:** `backend/db/schema.sql` (idempotente, RLS activada sin políticas: ver bloque K) y cuatro ficheros en `migrations/` (`0057_usuarios`, `0057_deshacer` —destructiva, fuera de toda actualización—, `0060_bascula`, `0064_comidas`). No había ninguna orden de copia ni registro de versión de esquema. RPO/RTO y dónde guardar las copias son **decisión tuya**: no se han fijado; propuesta razonable para uso personal: copia antes de cada migración y semanal, RPO de una semana, RTO de una hora.
+- **P6-B (T160), implementado:** `backend/app/cli/copia.py` (`crear`, `verificar`, `restaurar`) con `pg_dump -Fc -n garmin`/`pg_restore`: solo loopback, contraseña por el entorno del proceso (no por argumentos ni pantalla), se niega a guardar dentro del proyecto, verifica el índice de la copia y que trae las tablas, borra una copia que no verifica, y restaura solo en otra base vacía (nunca sobre la activa ni sobre datos). Sin retención automática ni cifrado: la retención y la custodia del fichero son tuyas. Prueba `test_copia.py` (6) en clúster efímero con datos inventados: crear, verificar, restaurar en otra base (1 pesaje, 2 usuarios), rechazo sobre la activa o sobre una base no vacía, carpeta del proyecto, copia truncada/vacía/inexistente, sin contraseña en la salida, host no loopback. 6 OK. No se ha hecho ninguna copia ni restauración de la base real.
+- **P6-C (T161), solo diseño:** documentado en `backend/db/README.md`: cada migración en transacción y tras una copia verificada; propuesta (sin aplicar) de tabla `garmin.migraciones` y de una comprobación previa que se niegue a arrancar con un esquema más nuevo que el código. No se ha tocado el esquema.
+- **P6-D (T162), runbook:** sección en `backend/db/README.md` (caída de API o base, restauración en base nueva, nueva sincronización —el fallo de la lista de actividades se ve como error, P11— y comprobaciones posteriores). Tiempos de restauración medidos: 18 s para las 6 pruebas con una base casi vacía; no representativo.
+
+## T163 — Punto de control del bloque L (2026-12-12)
+
+Commit `feat(0096): orden de copia, verificación y restauración…`. T159–T162 sin `[X]`; P6 sin dar por hecho (faltan registro de migraciones, preflight y ensayo con datos de tamaño real). SC-020 queda para la verificación global. `comprobar.py reglas` OK.

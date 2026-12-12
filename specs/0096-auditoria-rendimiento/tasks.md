@@ -879,7 +879,7 @@ Dependencias: Independiente, tras G por orden de ejecución o antes si bloquea u
 
 Dependencias: Tras cambios estructurales. Mantener CLI, equivalencia, arquitectura y concurrencia. Material de diseño aprobado: [paquete I](planificacion-futura/I-calidad/spec.borrador.md), [plan](planificacion-futura/I-calidad/plan.borrador.md), [tareas](planificacion-futura/I-calidad/tasks.borrador.md), [recepción auxiliar](planificacion-futura/I-calidad/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T136 [US14] Confirmar rutas, contratos, alcance, decisiones e interfaces de Calidad y modularidad; preparar fixtures, pruebas y evidencia por pendiente. Tras cambios estructurales. Mantener CLI, equivalencia, arquitectura y concurrencia. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T136 [US14] Confirmar rutas, contratos, alcance, decisiones e interfaces de Calidad y modularidad; preparar fixtures, pruebas y evidencia por pendiente. Tras cambios estructurales. Mantener CLI, equivalencia, arquitectura y concurrencia. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P3 — Calidad, tipado y modularidad
 

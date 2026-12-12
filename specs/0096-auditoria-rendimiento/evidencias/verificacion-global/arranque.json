@@ -1,0 +1,116 @@
+{
+ "schema_version": 2,
+ "run_id": "832849e4114a",
+ "capa": "arranque",
+ "fecha": "2026-12-12T16:04:23+01:00",
+ "commit": "612274b",
+ "producto": "3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d",
+ "procedencia": {
+  "commit": "612274b4b98f10f28d96462bedbb633bd514e376",
+  "medidor_sha256": "05a88d52da791e5777c852a7e1407a1ba0b1ad9d031134a3ff0230a1135a5401",
+  "arbol_limpio": true,
+  "cambios_en_medidor": [],
+  "ficheros_ajenos_modificados": 0,
+  "reproducible": true,
+  "producto": "3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d",
+  "comando": [
+   "<proyecto>\\backend\\tests\\performance\\auditoria\\__main__.py",
+   "--perfil",
+   "completo",
+   "--salida",
+   "<usuario>/AppData/Local/Temp/claude/s/226612894236/scratchpad/final"
+  ]
+ },
+ "entorno": {
+  "sistema": "Windows 10.0.26300",
+  "procesador": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+  "logicos": 16,
+  "python": "3.14.6",
+  "ram_total_bytes": 33598844928,
+  "ram_libre_bytes": 7957008384,
+  "cpu_ocupada_pct_al_empezar": 31.6
+ },
+ "configuracion": {
+  "tamano": 500,
+  "semilla": 96,
+  "repeticiones": 5
+ },
+ "escenarios": [
+  {
+   "scenario_id": "arranque.frio",
+   "condiciones": {
+    "actividades": 500,
+    "compila": true,
+    "navegador": "Edge sin ventana, 1440x900"
+   },
+   "metricas": {
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 0,
+     "errores": {
+      "CalledProcessError": 5
+     },
+     "metodo_percentil": "rango más cercano",
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "min": null,
+     "max": null,
+     "iqr": null,
+     "muestras": []
+    }
+   }
+  },
+  {
+   "scenario_id": "arranque.reapertura",
+   "condiciones": {
+    "actividades": 500,
+    "compila": false,
+    "navegador": "Edge sin ventana, 1440x900"
+   },
+   "metricas": {
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 0,
+     "errores": {
+      "RuntimeError": 5
+     },
+     "metodo_percentil": "rango más cercano",
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "min": null,
+     "max": null,
+     "iqr": null,
+     "muestras": []
+    }
+   }
+  }
+ ],
+ "datos": {
+  "actividades_n": 500,
+  "semilla": 96,
+  "fecha_referencia": "2026-12-12",
+  "hash": "dff6d9a2cebcf7ff5f82ba05b09331d40144418c12f27f091a8f5dbc94550a09",
+  "filas": {
+   "actividades": 500,
+   "diario": 3650,
+   "metricas": 4,
+   "pesos": 53,
+   "bascula": 53,
+   "plan": 81,
+   "notas": 53,
+   "comidas": 365
+  },
+  "tipos": {
+   "cycling": 75,
+   "hiking": 26,
+   "running": 267,
+   "strength_training": 78,
+   "walking": 54
+  },
+  "puntos_por_serie": 300
+ }
+}

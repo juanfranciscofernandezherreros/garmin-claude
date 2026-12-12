@@ -1,0 +1,4733 @@
+{
+ "schema_version": 2,
+ "run_id": "b621a49427d6",
+ "capa": "escala",
+ "fecha": "2026-12-12T16:46:18+01:00",
+ "commit": "612274b",
+ "producto": "3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d",
+ "procedencia": {
+  "commit": "612274b4b98f10f28d96462bedbb633bd514e376",
+  "medidor_sha256": "05a88d52da791e5777c852a7e1407a1ba0b1ad9d031134a3ff0230a1135a5401",
+  "arbol_limpio": true,
+  "cambios_en_medidor": [],
+  "ficheros_ajenos_modificados": 0,
+  "reproducible": true,
+  "producto": "3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d",
+  "comando": [
+   "<proyecto>\\backend\\tests\\performance\\auditoria\\__main__.py",
+   "--perfil",
+   "completo",
+   "--salida",
+   "<usuario>/AppData/Local/Temp/claude/s/226612894236/scratchpad/final"
+  ]
+ },
+ "entorno": {
+  "sistema": "Windows 10.0.26300",
+  "procesador": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+  "logicos": 16,
+  "python": "3.14.6",
+  "ram_total_bytes": 33598844928,
+  "ram_libre_bytes": 8505712640,
+  "cpu_ocupada_pct_al_empezar": 21.0
+ },
+ "configuracion": {
+  "semilla": 96,
+  "tamanos": [
+   100,
+   500,
+   2500,
+   5000,
+   20000
+  ]
+ },
+ "escenarios": [
+  {
+   "scenario_id": "escala.100.api.dashboard.frio",
+   "condiciones": {
+    "actividades": 100
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 196.994,
+     "p95": null,
+     "p99": null,
+     "min": 196.994,
+     "max": 196.994,
+     "iqr": null,
+     "muestras": [
+      196.994
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 609342,
+     "p95": null,
+     "p99": null,
+     "min": 609342,
+     "max": 609342,
+     "iqr": null,
+     "muestras": [
+      609342
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 187.5
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 97857536,
+     "pico": 101416960
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.api.dashboard.fresco",
+   "condiciones": {
+    "actividades": 100
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 185.512,
+     "p95": null,
+     "p99": null,
+     "min": 129.466,
+     "max": 305.832,
+     "iqr": 111.569,
+     "muestras": [
+      305.832,
+      179.762,
+      291.331,
+      185.512,
+      129.466
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 609342,
+     "p95": null,
+     "p99": null,
+     "min": 609342,
+     "max": 609342,
+     "iqr": 0,
+     "muestras": [
+      609342,
+      609342,
+      609342,
+      609342,
+      609342
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 165.62
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 103092224,
+     "pico": 105918464
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.api.dashboard.caliente",
+   "condiciones": {
+    "actividades": 100
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 15.838,
+     "p95": 18.578,
+     "p99": null,
+     "min": 13.077,
+     "max": 18.765,
+     "iqr": 1.323,
+     "muestras": [
+      13.077,
+      14.354,
+      14.929,
+      13.886,
+      13.915,
+      13.575,
+      15.526,
+      17.428,
+      16.604,
+      16.403,
+      16.886,
+      15.329,
+      15.829,
+      16.236,
+      15.329,
+      15.664,
+      15.98,
+      15.838,
+      16.597,
+      15.497,
+      14.572,
+      18.001,
+      17.967,
+      18.765,
+      15.983,
+      16.278,
+      15.274,
+      16.283,
+      16.595,
+      18.578
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 609342,
+     "p95": 609342,
+     "p99": null,
+     "min": 609342,
+     "max": 609342,
+     "iqr": 0,
+     "muestras": [
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342,
+      609342
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 7.29
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 103325696,
+     "pico": 105918464
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.api.dashboard.304",
+   "condiciones": {
+    "actividades": 100
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 11.385,
+     "p95": 13.001,
+     "p99": null,
+     "min": 9.79,
+     "max": 14.385,
+     "iqr": 1.41,
+     "muestras": [
+      13.001,
+      12.173,
+      10.956,
+      12.269,
+      11.489,
+      11.065,
+      10.858,
+      9.945,
+      9.79,
+      10.775,
+      10.556,
+      10.724,
+      11.774,
+      11.385,
+      11.059,
+      12.794,
+      11.748,
+      11.645,
+      12.716,
+      12.816,
+      12.592,
+      11.047,
+      12.414,
+      10.741,
+      11.33,
+      11.797,
+      10.439,
+      12.266,
+      11.299,
+      14.385
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": 0,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": 0,
+     "muestras": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 3.12
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 101924864,
+     "pico": 105918464
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.api.vistas.primera",
+   "condiciones": {
+    "actividades": 100
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 179.089,
+     "p95": null,
+     "p99": null,
+     "min": 179.089,
+     "max": 179.089,
+     "iqr": null,
+     "muestras": [
+      179.089
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 880219,
+     "p95": null,
+     "p99": null,
+     "min": 880219,
+     "max": 880219,
+     "iqr": null,
+     "muestras": [
+      880219
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 156.25
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 104001536,
+     "pico": 106438656
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.api.vistas.caliente",
+   "condiciones": {
+    "actividades": 100
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 21.102,
+     "p95": 41.783,
+     "p99": null,
+     "min": 17.119,
+     "max": 71.147,
+     "iqr": 2.37,
+     "muestras": [
+      24.536,
+      21.649,
+      21.302,
+      20.663,
+      71.147,
+      25.84,
+      22.551,
+      30.822,
+      21.337,
+      22.748,
+      17.958,
+      19.292,
+      17.119,
+      20.555,
+      20.213,
+      21.535,
+      41.783,
+      22.143,
+      21.681,
+      19.175,
+      20.016,
+      21.102,
+      20.952,
+      22.035,
+      20.372,
+      18.797,
+      20.414,
+      20.181,
+      22.724,
+      18.66
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 880219,
+     "p95": 880219,
+     "p99": null,
+     "min": 880219,
+     "max": 880219,
+     "iqr": 0,
+     "muestras": [
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219,
+      880219
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 13.54
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 104083456,
+     "pico": 106438656
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.api.comparacion",
+   "condiciones": {
+    "actividades": 100
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 12.972,
+     "p95": 14.551,
+     "p99": null,
+     "min": 11.677,
+     "max": 14.592,
+     "iqr": 1.16,
+     "muestras": [
+      14.422,
+      14.028,
+      12.771,
+      12.883,
+      12.953,
+      12.028,
+      13.429,
+      12.344,
+      12.354,
+      14.592,
+      13.39,
+      13.252,
+      13.454,
+      13.257,
+      13.913,
+      12.972,
+      12.528,
+      12.996,
+      12.835,
+      12.554,
+      12.316,
+      11.677,
+      11.807,
+      12.093,
+      13.334,
+      14.432,
+      12.812,
+      13.688,
+      13.833,
+      14.551
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 4413,
+     "p95": 4413,
+     "p99": null,
+     "min": 4413,
+     "max": 4413,
+     "iqr": 0,
+     "muestras": [
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413,
+      4413
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 5.73
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 102899712,
+     "pico": 106438656
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.sql.dashboard",
+   "condiciones": {
+    "actividades": 100
+   },
+   "metricas": {
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 3
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 13
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 1116
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 1967532
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 132.271,
+     "p95": null,
+     "p99": null,
+     "min": 132.271,
+     "max": 132.271,
+     "iqr": null,
+     "muestras": [
+      132.271
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.web.conectado.escritorio-light-cpu1.hoy.carga",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "hoy",
+    "accion": "carga",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 100
+   },
+   "metricas": {
+    "cargaVisible": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 210.5,
+     "p95": null,
+     "p99": null,
+     "min": 199.3,
+     "max": 250.8,
+     "iqr": null,
+     "muestras": [
+      250.8,
+      199.3,
+      210.5
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 69.3,
+     "p95": null,
+     "p99": null,
+     "min": 58.4,
+     "max": 82.4,
+     "iqr": null,
+     "muestras": [
+      82.4,
+      69.3,
+      58.4
+     ]
+    },
+    "peticiones": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8,
+     "p95": null,
+     "p99": null,
+     "min": 8,
+     "max": 8,
+     "iqr": null,
+     "muestras": [
+      8,
+      8,
+      8
+     ]
+    },
+    "peticionesApi": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2,
+     "p95": null,
+     "p99": null,
+     "min": 2,
+     "max": 2,
+     "iqr": null,
+     "muestras": [
+      2,
+      2,
+      2
+     ]
+    },
+    "transferido": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2054944,
+     "p95": null,
+     "p99": null,
+     "min": 2054944,
+     "max": 2054944,
+     "iqr": null,
+     "muestras": [
+      2054944,
+      2054944,
+      2054944
+     ]
+    },
+    "lcp": {
+     "unidad": "ms",
+     "n_intentado": 2,
+     "n_exitoso": 2,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 212,
+     "p95": null,
+     "p99": null,
+     "min": 212,
+     "max": 224,
+     "iqr": null,
+     "muestras": [
+      212,
+      224
+     ]
+    },
+    "cls": {
+     "unidad": "puntuación",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.002,
+     "p95": null,
+     "p99": null,
+     "min": 0,
+     "max": 0.002,
+     "iqr": null,
+     "muestras": [
+      0,
+      0.002,
+      0.002
+     ]
+    },
+    "desbordeHorizontal": {
+     "unidad": "px",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": null,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": null,
+     "muestras": [
+      0,
+      0,
+      0
+     ]
+    },
+    "graficas": {
+     "unidad": "gráficas",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1,
+     "p95": null,
+     "p99": null,
+     "min": 1,
+     "max": 1,
+     "iqr": null,
+     "muestras": [
+      1,
+      1,
+      1
+     ]
+    },
+    "memoriaJsTrasGc": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 7629316,
+     "p95": null,
+     "p99": null,
+     "min": 7394172,
+     "max": 7632448,
+     "iqr": null,
+     "muestras": [
+      7394172,
+      7632448,
+      7629316
+     ]
+    },
+    "nodosDom": {
+     "unidad": "elementos",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 843,
+     "p95": null,
+     "p99": null,
+     "min": 843,
+     "max": 843,
+     "iqr": null,
+     "muestras": [
+      843,
+      843,
+      843
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.web.conectado.escritorio-light-cpu1.hoy.navegacion",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "hoy",
+    "accion": "navegacion",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 100
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 21.6,
+     "p95": null,
+     "p99": null,
+     "min": 20.1,
+     "max": 23.9,
+     "iqr": null,
+     "muestras": [
+      21.6,
+      23.9,
+      20.1
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.web.conectado.escritorio-light-cpu1.actividad.carga",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "carga",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 100
+   },
+   "metricas": {
+    "cargaVisible": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 269.8,
+     "p95": null,
+     "p99": null,
+     "min": 225.1,
+     "max": 297.3,
+     "iqr": null,
+     "muestras": [
+      269.8,
+      297.3,
+      225.1
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 55.5,
+     "p95": null,
+     "p99": null,
+     "min": 54.8,
+     "max": 67.7,
+     "iqr": null,
+     "muestras": [
+      54.8,
+      67.7,
+      55.5
+     ]
+    },
+    "peticiones": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8,
+     "p95": null,
+     "p99": null,
+     "min": 8,
+     "max": 8,
+     "iqr": null,
+     "muestras": [
+      8,
+      8,
+      8
+     ]
+    },
+    "peticionesApi": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2,
+     "p95": null,
+     "p99": null,
+     "min": 2,
+     "max": 2,
+     "iqr": null,
+     "muestras": [
+      2,
+      2,
+      2
+     ]
+    },
+    "transferido": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2054944,
+     "p95": null,
+     "p99": null,
+     "min": 2054944,
+     "max": 2054944,
+     "iqr": null,
+     "muestras": [
+      2054944,
+      2054944,
+      2054944
+     ]
+    },
+    "lcp": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 328,
+     "p95": null,
+     "p99": null,
+     "min": 252,
+     "max": 328,
+     "iqr": null,
+     "muestras": [
+      328,
+      328,
+      252
+     ]
+    },
+    "cls": {
+     "unidad": "puntuación",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.002,
+     "p95": null,
+     "p99": null,
+     "min": 0.002,
+     "max": 0.028,
+     "iqr": null,
+     "muestras": [
+      0.002,
+      0.028,
+      0.002
+     ]
+    },
+    "desbordeHorizontal": {
+     "unidad": "px",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": null,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": null,
+     "muestras": [
+      0,
+      0,
+      0
+     ]
+    },
+    "graficas": {
+     "unidad": "gráficas",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1,
+     "p95": null,
+     "p99": null,
+     "min": 1,
+     "max": 1,
+     "iqr": null,
+     "muestras": [
+      1,
+      1,
+      1
+     ]
+    },
+    "memoriaJsTrasGc": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 7497036,
+     "p95": null,
+     "p99": null,
+     "min": 7497016,
+     "max": 7500176,
+     "iqr": null,
+     "muestras": [
+      7497016,
+      7500176,
+      7497036
+     ]
+    },
+    "nodosDom": {
+     "unidad": "elementos",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 800,
+     "p95": null,
+     "p99": null,
+     "min": 800,
+     "max": 800,
+     "iqr": null,
+     "muestras": [
+      800,
+      800,
+      800
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.web.conectado.escritorio-light-cpu1.actividad.navegacion",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "navegacion",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 100
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 58.3,
+     "p95": null,
+     "p99": null,
+     "min": 47.2,
+     "max": 65.7,
+     "iqr": null,
+     "muestras": [
+      65.7,
+      58.3,
+      47.2
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.web.conectado.escritorio-light-cpu1.actividad.filtro",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "filtro",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 100
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 20.4,
+     "p95": null,
+     "p99": null,
+     "min": 19.7,
+     "max": 30.1,
+     "iqr": null,
+     "muestras": [
+      19.7,
+      20.4,
+      30.1
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.100.web.conectado.escritorio-light-cpu1.actividad.detalle",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "detalle",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 100
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 94.6,
+     "p95": null,
+     "p99": null,
+     "min": 88,
+     "max": 99.8,
+     "iqr": null,
+     "muestras": [
+      94.6,
+      88,
+      99.8
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.api.dashboard.frio",
+   "condiciones": {
+    "actividades": 500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 798.882,
+     "p95": null,
+     "p99": null,
+     "min": 798.882,
+     "max": 798.882,
+     "iqr": null,
+     "muestras": [
+      798.882
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2960421,
+     "p95": null,
+     "p99": null,
+     "min": 2960421,
+     "max": 2960421,
+     "iqr": null,
+     "muestras": [
+      2960421
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 750.0
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 179654656,
+     "pico": 196472832
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.api.dashboard.fresco",
+   "condiciones": {
+    "actividades": 500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 573.085,
+     "p95": null,
+     "p99": null,
+     "min": 498.026,
+     "max": 653.775,
+     "iqr": 113.174,
+     "muestras": [
+      498.026,
+      646.852,
+      533.678,
+      653.775,
+      573.085
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2960421,
+     "p95": null,
+     "p99": null,
+     "min": 2960421,
+     "max": 2960421,
+     "iqr": 0,
+     "muestras": [
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 550.0
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 188252160,
+     "pico": 213405696
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.api.dashboard.caliente",
+   "condiciones": {
+    "actividades": 500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 39.478,
+     "p95": 77.167,
+     "p99": null,
+     "min": 36.256,
+     "max": 85.499,
+     "iqr": 4.506,
+     "muestras": [
+      57.921,
+      38.313,
+      37.267,
+      40.94,
+      57.456,
+      45.551,
+      42.406,
+      41.249,
+      37.405,
+      39.478,
+      77.167,
+      39.447,
+      39.095,
+      40.817,
+      38.434,
+      37.766,
+      36.623,
+      39.089,
+      37.647,
+      42.034,
+      36.256,
+      40.337,
+      37.9,
+      36.547,
+      38.359,
+      40.33,
+      72.791,
+      40.637,
+      85.499,
+      59.728
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2960421,
+     "p95": 2960421,
+     "p99": null,
+     "min": 2960421,
+     "max": 2960421,
+     "iqr": 0,
+     "muestras": [
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421,
+      2960421
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 32.81
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 189915136,
+     "pico": 213405696
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.api.dashboard.304",
+   "condiciones": {
+    "actividades": 500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 11.111,
+     "p95": 12.701,
+     "p99": null,
+     "min": 9.809,
+     "max": 13.294,
+     "iqr": 0.904,
+     "muestras": [
+      12.655,
+      11.136,
+      11.25,
+      11.169,
+      12.701,
+      10.819,
+      10.696,
+      11.499,
+      10.382,
+      11.111,
+      10.416,
+      11.341,
+      10.887,
+      10.473,
+      10.846,
+      10.603,
+      11.508,
+      10.517,
+      11.614,
+      13.294,
+      11.26,
+      11.556,
+      12.594,
+      12.525,
+      11.372,
+      10.613,
+      10.802,
+      10.415,
+      9.809,
+      10.181
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": 0,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": 0,
+     "muestras": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 3.65
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 189636608,
+     "pico": 213405696
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.api.vistas.primera",
+   "condiciones": {
+    "actividades": 500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 564.118,
+     "p95": null,
+     "p99": null,
+     "min": 564.118,
+     "max": 564.118,
+     "iqr": null,
+     "muestras": [
+      564.118
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 3307502,
+     "p95": null,
+     "p99": null,
+     "min": 3307502,
+     "max": 3307502,
+     "iqr": null,
+     "muestras": [
+      3307502
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 546.88
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 193785856,
+     "pico": 213405696
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.api.vistas.caliente",
+   "condiciones": {
+    "actividades": 500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 35.391,
+     "p95": 66.314,
+     "p99": null,
+     "min": 27.082,
+     "max": 99.947,
+     "iqr": 8.208,
+     "muestras": [
+      35.623,
+      34.674,
+      33.801,
+      66.314,
+      34.385,
+      36.869,
+      35.74,
+      35.745,
+      56.612,
+      36.98,
+      38.079,
+      37.596,
+      35.391,
+      35.545,
+      40.115,
+      42.804,
+      35.374,
+      33.22,
+      36.177,
+      99.947,
+      28.203,
+      29.247,
+      29.025,
+      28.74,
+      28.474,
+      29.388,
+      52.776,
+      27.082,
+      31.386,
+      27.461
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 3307502,
+     "p95": 3307502,
+     "p99": null,
+     "min": 3307502,
+     "max": 3307502,
+     "iqr": 0,
+     "muestras": [
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502,
+      3307502
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 27.08
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 194768896,
+     "pico": 213405696
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.api.comparacion",
+   "condiciones": {
+    "actividades": 500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 10.463,
+     "p95": 15.739,
+     "p99": null,
+     "min": 8.517,
+     "max": 16.084,
+     "iqr": 2.376,
+     "muestras": [
+      11.349,
+      9.684,
+      9.523,
+      10.185,
+      10.18,
+      10.066,
+      10.463,
+      10.633,
+      11.763,
+      10.849,
+      11.736,
+      11.374,
+      11.607,
+      13.794,
+      16.084,
+      15.739,
+      15.029,
+      10.69,
+      9.094,
+      8.517,
+      8.935,
+      9.231,
+      8.987,
+      9.012,
+      9.008,
+      8.701,
+      10.051,
+      11.554,
+      11.048,
+      11.683
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 30,
+     "n_exitoso": 30,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 4415,
+     "p95": 4415,
+     "p99": null,
+     "min": 4415,
+     "max": 4415,
+     "iqr": 0,
+     "muestras": [
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415,
+      4415
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 6.77
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 193404928,
+     "pico": 213405696
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.sql.dashboard",
+   "condiciones": {
+    "actividades": 500
+   },
+   "metricas": {
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 3
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 13
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 4346
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 9151964
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 409.477,
+     "p95": null,
+     "p99": null,
+     "min": 409.477,
+     "max": 409.477,
+     "iqr": null,
+     "muestras": [
+      409.477
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.web.conectado.escritorio-light-cpu1.hoy.carga",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "hoy",
+    "accion": "carga",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 500
+   },
+   "metricas": {
+    "cargaVisible": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 289.4,
+     "p95": null,
+     "p99": null,
+     "min": 276.7,
+     "max": 309.8,
+     "iqr": null,
+     "muestras": [
+      276.7,
+      309.8,
+      289.4
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 69,
+     "p95": null,
+     "p99": null,
+     "min": 64,
+     "max": 74.7,
+     "iqr": null,
+     "muestras": [
+      74.7,
+      69,
+      64
+     ]
+    },
+    "peticiones": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8,
+     "p95": null,
+     "p99": null,
+     "min": 8,
+     "max": 8,
+     "iqr": null,
+     "muestras": [
+      8,
+      8,
+      8
+     ]
+    },
+    "peticionesApi": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2,
+     "p95": null,
+     "p99": null,
+     "min": 2,
+     "max": 2,
+     "iqr": null,
+     "muestras": [
+      2,
+      2,
+      2
+     ]
+    },
+    "transferido": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 4482228,
+     "p95": null,
+     "p99": null,
+     "min": 4482228,
+     "max": 4482228,
+     "iqr": null,
+     "muestras": [
+      4482228,
+      4482228,
+      4482228
+     ]
+    },
+    "lcp": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 144,
+     "p95": null,
+     "p99": null,
+     "min": 128,
+     "max": 792,
+     "iqr": null,
+     "muestras": [
+      792,
+      144,
+      128
+     ]
+    },
+    "cls": {
+     "unidad": "puntuación",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.002,
+     "p95": null,
+     "p99": null,
+     "min": 0.002,
+     "max": 0.002,
+     "iqr": null,
+     "muestras": [
+      0.002,
+      0.002,
+      0.002
+     ]
+    },
+    "desbordeHorizontal": {
+     "unidad": "px",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": null,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": null,
+     "muestras": [
+      0,
+      0,
+      0
+     ]
+    },
+    "graficas": {
+     "unidad": "gráficas",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1,
+     "p95": null,
+     "p99": null,
+     "min": 1,
+     "max": 1,
+     "iqr": null,
+     "muestras": [
+      1,
+      1,
+      1
+     ]
+    },
+    "memoriaJsTrasGc": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 11295928,
+     "p95": null,
+     "p99": null,
+     "min": 11259456,
+     "max": 11296572,
+     "iqr": null,
+     "muestras": [
+      11259456,
+      11296572,
+      11295928
+     ]
+    },
+    "nodosDom": {
+     "unidad": "elementos",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1708,
+     "p95": null,
+     "p99": null,
+     "min": 1708,
+     "max": 1708,
+     "iqr": null,
+     "muestras": [
+      1708,
+      1708,
+      1708
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.web.conectado.escritorio-light-cpu1.hoy.navegacion",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "hoy",
+    "accion": "navegacion",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 500
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 30,
+     "p95": null,
+     "p99": null,
+     "min": 27.5,
+     "max": 31,
+     "iqr": null,
+     "muestras": [
+      27.5,
+      30,
+      31
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.web.conectado.escritorio-light-cpu1.actividad.carga",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "carga",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 500
+   },
+   "metricas": {
+    "cargaVisible": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 244.5,
+     "p95": null,
+     "p99": null,
+     "min": 236.9,
+     "max": 271.2,
+     "iqr": null,
+     "muestras": [
+      236.9,
+      244.5,
+      271.2
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 57.6,
+     "p95": null,
+     "p99": null,
+     "min": 55.9,
+     "max": 61.5,
+     "iqr": null,
+     "muestras": [
+      55.9,
+      57.6,
+      61.5
+     ]
+    },
+    "peticiones": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8,
+     "p95": null,
+     "p99": null,
+     "min": 8,
+     "max": 8,
+     "iqr": null,
+     "muestras": [
+      8,
+      8,
+      8
+     ]
+    },
+    "peticionesApi": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2,
+     "p95": null,
+     "p99": null,
+     "min": 2,
+     "max": 2,
+     "iqr": null,
+     "muestras": [
+      2,
+      2,
+      2
+     ]
+    },
+    "transferido": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 4482228,
+     "p95": null,
+     "p99": null,
+     "min": 4482228,
+     "max": 4482228,
+     "iqr": null,
+     "muestras": [
+      4482228,
+      4482228,
+      4482228
+     ]
+    },
+    "lcp": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 276,
+     "p95": null,
+     "p99": null,
+     "min": 272,
+     "max": 292,
+     "iqr": null,
+     "muestras": [
+      276,
+      272,
+      292
+     ]
+    },
+    "cls": {
+     "unidad": "puntuación",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.002,
+     "p95": null,
+     "p99": null,
+     "min": 0.002,
+     "max": 0.002,
+     "iqr": null,
+     "muestras": [
+      0.002,
+      0.002,
+      0.002
+     ]
+    },
+    "desbordeHorizontal": {
+     "unidad": "px",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": null,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": null,
+     "muestras": [
+      0,
+      0,
+      0
+     ]
+    },
+    "graficas": {
+     "unidad": "gráficas",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1,
+     "p95": null,
+     "p99": null,
+     "min": 1,
+     "max": 1,
+     "iqr": null,
+     "muestras": [
+      1,
+      1,
+      1
+     ]
+    },
+    "memoriaJsTrasGc": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 11080284,
+     "p95": null,
+     "p99": null,
+     "min": 11079604,
+     "max": 11080340,
+     "iqr": null,
+     "muestras": [
+      11079604,
+      11080340,
+      11080284
+     ]
+    },
+    "nodosDom": {
+     "unidad": "elementos",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1227,
+     "p95": null,
+     "p99": null,
+     "min": 1227,
+     "max": 1227,
+     "iqr": null,
+     "muestras": [
+      1227,
+      1227,
+      1227
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.web.conectado.escritorio-light-cpu1.actividad.navegacion",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "navegacion",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 500
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 86.5,
+     "p95": null,
+     "p99": null,
+     "min": 80.1,
+     "max": 132.2,
+     "iqr": null,
+     "muestras": [
+      80.1,
+      132.2,
+      86.5
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.web.conectado.escritorio-light-cpu1.actividad.filtro",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "filtro",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 500
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 55.9,
+     "p95": null,
+     "p99": null,
+     "min": 54.3,
+     "max": 61.1,
+     "iqr": null,
+     "muestras": [
+      61.1,
+      54.3,
+      55.9
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.500.web.conectado.escritorio-light-cpu1.actividad.detalle",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "detalle",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 500
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 98.7,
+     "p95": null,
+     "p99": null,
+     "min": 72.6,
+     "max": 112.8,
+     "iqr": null,
+     "muestras": [
+      112.8,
+      98.7,
+      72.6
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.api.dashboard.frio",
+   "condiciones": {
+    "actividades": 2500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 6008.077,
+     "p95": null,
+     "p99": null,
+     "min": 6008.077,
+     "max": 6008.077,
+     "iqr": null,
+     "muestras": [
+      6008.077
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 14335197,
+     "p95": null,
+     "p99": null,
+     "min": 14335197,
+     "max": 14335197,
+     "iqr": null,
+     "muestras": [
+      14335197
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 5453.12
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 540651520,
+     "pico": 626176000
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.api.dashboard.fresco",
+   "condiciones": {
+    "actividades": 2500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 3436.963,
+     "p95": null,
+     "p99": null,
+     "min": 3031.314,
+     "max": 3842.09,
+     "iqr": 70.838,
+     "muestras": [
+      3482.985,
+      3842.09,
+      3412.147,
+      3031.314,
+      3436.963
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 14335197,
+     "p95": null,
+     "p99": null,
+     "min": 14335197,
+     "max": 14335197,
+     "iqr": 0,
+     "muestras": [
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 3231.25
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 571568128,
+     "pico": 701046784
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.api.dashboard.caliente",
+   "condiciones": {
+    "actividades": 2500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 138.024,
+     "p95": 189.674,
+     "p99": null,
+     "min": 97.094,
+     "max": 201.218,
+     "iqr": 51.655,
+     "muestras": [
+      134.101,
+      138.024,
+      139.904,
+      140.973,
+      201.218,
+      97.094,
+      105.992,
+      101.615,
+      104.489,
+      164.004,
+      105.855,
+      102.953,
+      145.13,
+      165.971,
+      168.069,
+      144.962,
+      157.51,
+      189.674,
+      134.885,
+      136.898
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 14335197,
+     "p95": 14335197,
+     "p99": null,
+     "min": 14335197,
+     "max": 14335197,
+     "iqr": 0,
+     "muestras": [
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197,
+      14335197
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 112.5
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 572669952,
+     "pico": 701046784
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.api.dashboard.304",
+   "condiciones": {
+    "actividades": 2500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 14.942,
+     "p95": 34.68,
+     "p99": null,
+     "min": 14.609,
+     "max": 64.164,
+     "iqr": 0.952,
+     "muestras": [
+      15.261,
+      15.69,
+      14.725,
+      14.609,
+      14.636,
+      14.773,
+      14.942,
+      14.682,
+      15.61,
+      15.66,
+      14.876,
+      14.628,
+      14.708,
+      14.76,
+      15.393,
+      15.244,
+      64.164,
+      34.68,
+      18.134,
+      16.293
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": 0,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": 0,
+     "muestras": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 7.81
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 573657088,
+     "pico": 701046784
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.api.vistas.primera",
+   "condiciones": {
+    "actividades": 2500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2492.249,
+     "p95": null,
+     "p99": null,
+     "min": 2492.249,
+     "max": 2492.249,
+     "iqr": null,
+     "muestras": [
+      2492.249
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 14881198,
+     "p95": null,
+     "p99": null,
+     "min": 14881198,
+     "max": 14881198,
+     "iqr": null,
+     "muestras": [
+      14881198
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 2437.5
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 604618752,
+     "pico": 701046784
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.api.vistas.caliente",
+   "condiciones": {
+    "actividades": 2500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 141.784,
+     "p95": 200.853,
+     "p99": null,
+     "min": 115.919,
+     "max": 201.604,
+     "iqr": 33.667,
+     "muestras": [
+      159.871,
+      127.927,
+      164.069,
+      135.387,
+      157.863,
+      120.502,
+      128.719,
+      121.585,
+      115.919,
+      167.797,
+      200.853,
+      143.309,
+      128.033,
+      201.604,
+      143.266,
+      124.196,
+      141.784,
+      152.487,
+      119.332,
+      144.495
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 14881198,
+     "p95": 14881198,
+     "p99": null,
+     "min": 14881198,
+     "max": 14881198,
+     "iqr": 0,
+     "muestras": [
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198,
+      14881198
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 117.19
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 605765632,
+     "pico": 701046784
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.api.comparacion",
+   "condiciones": {
+    "actividades": 2500
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 15.596,
+     "p95": 16.637,
+     "p99": null,
+     "min": 14.471,
+     "max": 16.711,
+     "iqr": 0.984,
+     "muestras": [
+      16.637,
+      15.97,
+      15.932,
+      14.471,
+      14.576,
+      15.596,
+      14.985,
+      15.487,
+      16.711,
+      15.249,
+      16.307,
+      15.749,
+      15.104,
+      15.136,
+      14.959,
+      14.977,
+      16.015,
+      16.029,
+      15.759,
+      15.69
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 4202,
+     "p95": 4202,
+     "p99": null,
+     "min": 4202,
+     "max": 4202,
+     "iqr": 0,
+     "muestras": [
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202,
+      4202
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 6.25
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 606687232,
+     "pico": 701046784
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.sql.dashboard",
+   "condiciones": {
+    "actividades": 2500
+   },
+   "metricas": {
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 3
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 13
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 13854
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 40270932
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1809.556,
+     "p95": null,
+     "p99": null,
+     "min": 1809.556,
+     "max": 1809.556,
+     "iqr": null,
+     "muestras": [
+      1809.556
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.web.conectado.escritorio-light-cpu1.hoy.carga",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "hoy",
+    "accion": "carga",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 2500
+   },
+   "metricas": {
+    "cargaVisible": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 546.4,
+     "p95": null,
+     "p99": null,
+     "min": 517.9,
+     "max": 980.7,
+     "iqr": null,
+     "muestras": [
+      980.7,
+      517.9,
+      546.4
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 60.9,
+     "p95": null,
+     "p99": null,
+     "min": 59,
+     "max": 94.3,
+     "iqr": null,
+     "muestras": [
+      94.3,
+      59,
+      60.9
+     ]
+    },
+    "peticiones": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8,
+     "p95": null,
+     "p99": null,
+     "min": 8,
+     "max": 8,
+     "iqr": null,
+     "muestras": [
+      8,
+      8,
+      8
+     ]
+    },
+    "peticionesApi": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2,
+     "p95": null,
+     "p99": null,
+     "min": 2,
+     "max": 2,
+     "iqr": null,
+     "muestras": [
+      2,
+      2,
+      2
+     ]
+    },
+    "transferido": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 16055926,
+     "p95": null,
+     "p99": null,
+     "min": 16055926,
+     "max": 16055926,
+     "iqr": null,
+     "muestras": [
+      16055926,
+      16055926,
+      16055926
+     ]
+    },
+    "lcp": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 124,
+     "p95": null,
+     "p99": null,
+     "min": 120,
+     "max": 468,
+     "iqr": null,
+     "muestras": [
+      468,
+      120,
+      124
+     ]
+    },
+    "cls": {
+     "unidad": "puntuación",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.028,
+     "p95": null,
+     "p99": null,
+     "min": 0.028,
+     "max": 0.028,
+     "iqr": null,
+     "muestras": [
+      0.028,
+      0.028,
+      0.028
+     ]
+    },
+    "desbordeHorizontal": {
+     "unidad": "px",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": null,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": null,
+     "muestras": [
+      0,
+      0,
+      0
+     ]
+    },
+    "graficas": {
+     "unidad": "gráficas",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1,
+     "p95": null,
+     "p99": null,
+     "min": 1,
+     "max": 1,
+     "iqr": null,
+     "muestras": [
+      1,
+      1,
+      1
+     ]
+    },
+    "memoriaJsTrasGc": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 28422424,
+     "p95": null,
+     "p99": null,
+     "min": 28414956,
+     "max": 28444128,
+     "iqr": null,
+     "muestras": [
+      28414956,
+      28422424,
+      28444128
+     ]
+    },
+    "nodosDom": {
+     "unidad": "elementos",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 6171,
+     "p95": null,
+     "p99": null,
+     "min": 6171,
+     "max": 6171,
+     "iqr": null,
+     "muestras": [
+      6171,
+      6171,
+      6171
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.web.conectado.escritorio-light-cpu1.hoy.navegacion",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "hoy",
+    "accion": "navegacion",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 2500
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 89.8,
+     "p95": null,
+     "p99": null,
+     "min": 85,
+     "max": 100.4,
+     "iqr": null,
+     "muestras": [
+      100.4,
+      89.8,
+      85
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.web.conectado.escritorio-light-cpu1.actividad.carga",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "carga",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 2500
+   },
+   "metricas": {
+    "cargaVisible": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 493.2,
+     "p95": null,
+     "p99": null,
+     "min": 487,
+     "max": 531.1,
+     "iqr": null,
+     "muestras": [
+      531.1,
+      493.2,
+      487
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 55.2,
+     "p95": null,
+     "p99": null,
+     "min": 53.1,
+     "max": 55.2,
+     "iqr": null,
+     "muestras": [
+      53.1,
+      55.2,
+      55.2
+     ]
+    },
+    "peticiones": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8,
+     "p95": null,
+     "p99": null,
+     "min": 8,
+     "max": 8,
+     "iqr": null,
+     "muestras": [
+      8,
+      8,
+      8
+     ]
+    },
+    "peticionesApi": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2,
+     "p95": null,
+     "p99": null,
+     "min": 2,
+     "max": 2,
+     "iqr": null,
+     "muestras": [
+      2,
+      2,
+      2
+     ]
+    },
+    "transferido": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 16055926,
+     "p95": null,
+     "p99": null,
+     "min": 16055926,
+     "max": 16055926,
+     "iqr": null,
+     "muestras": [
+      16055926,
+      16055926,
+      16055926
+     ]
+    },
+    "lcp": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 512,
+     "p95": null,
+     "p99": null,
+     "min": 384,
+     "max": 584,
+     "iqr": null,
+     "muestras": [
+      584,
+      384,
+      512
+     ]
+    },
+    "cls": {
+     "unidad": "puntuación",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.028,
+     "p95": null,
+     "p99": null,
+     "min": 0.028,
+     "max": 0.046,
+     "iqr": null,
+     "muestras": [
+      0.028,
+      0.046,
+      0.028
+     ]
+    },
+    "desbordeHorizontal": {
+     "unidad": "px",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": null,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": null,
+     "muestras": [
+      0,
+      0,
+      0
+     ]
+    },
+    "graficas": {
+     "unidad": "gráficas",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1,
+     "p95": null,
+     "p99": null,
+     "min": 1,
+     "max": 1,
+     "iqr": null,
+     "muestras": [
+      1,
+      1,
+      1
+     ]
+    },
+    "memoriaJsTrasGc": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 27382864,
+     "p95": null,
+     "p99": null,
+     "min": 27362944,
+     "max": 27399824,
+     "iqr": null,
+     "muestras": [
+      27399824,
+      27362944,
+      27382864
+     ]
+    },
+    "nodosDom": {
+     "unidad": "elementos",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2398,
+     "p95": null,
+     "p99": null,
+     "min": 2398,
+     "max": 2398,
+     "iqr": null,
+     "muestras": [
+      2398,
+      2398,
+      2398
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.web.conectado.escritorio-light-cpu1.actividad.navegacion",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "navegacion",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 2500
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 154.6,
+     "p95": null,
+     "p99": null,
+     "min": 126.5,
+     "max": 201.4,
+     "iqr": null,
+     "muestras": [
+      201.4,
+      154.6,
+      126.5
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.web.conectado.escritorio-light-cpu1.actividad.filtro",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "filtro",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 2500
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 106,
+     "p95": null,
+     "p99": null,
+     "min": 101.4,
+     "max": 108.9,
+     "iqr": null,
+     "muestras": [
+      106,
+      108.9,
+      101.4
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.2500.web.conectado.escritorio-light-cpu1.actividad.detalle",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "detalle",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 2500
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 143.9,
+     "p95": null,
+     "p99": null,
+     "min": 126.5,
+     "max": 182.5,
+     "iqr": null,
+     "muestras": [
+      143.9,
+      126.5,
+      182.5
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.api.dashboard.frio",
+   "condiciones": {
+    "actividades": 5000
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 9882.935,
+     "p95": null,
+     "p99": null,
+     "min": 9882.935,
+     "max": 9882.935,
+     "iqr": null,
+     "muestras": [
+      9882.935
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 28509117,
+     "p95": null,
+     "p99": null,
+     "min": 28509117,
+     "max": 28509117,
+     "iqr": null,
+     "muestras": [
+      28509117
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 9562.5
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 978767872,
+     "pico": 1151074304
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.api.dashboard.fresco",
+   "condiciones": {
+    "actividades": 5000
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 6292.683,
+     "p95": null,
+     "p99": null,
+     "min": 5764.323,
+     "max": 7208.386,
+     "iqr": null,
+     "muestras": [
+      7208.386,
+      5764.323,
+      6292.683
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 28509117,
+     "p95": null,
+     "p99": null,
+     "min": 28509117,
+     "max": 28509117,
+     "iqr": null,
+     "muestras": [
+      28509117,
+      28509117,
+      28509117
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 6171.88
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 1063907328,
+     "pico": 1298444288
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.api.dashboard.caliente",
+   "condiciones": {
+    "actividades": 5000
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 270.035,
+     "p95": 310.05,
+     "p99": null,
+     "min": 243.426,
+     "max": 324.962,
+     "iqr": 39.311,
+     "muestras": [
+      270.035,
+      259.926,
+      305.798,
+      243.426,
+      248.544,
+      310.05,
+      284.275,
+      287.326,
+      254.54,
+      260.623,
+      304.549,
+      261.138,
+      254.959,
+      295.904,
+      256.594,
+      270.889,
+      307.11,
+      324.962,
+      291.001,
+      268.633
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 28509117,
+     "p95": 28509117,
+     "p99": null,
+     "min": 28509117,
+     "max": 28509117,
+     "iqr": 0,
+     "muestras": [
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117,
+      28509117
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 235.94
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 1065275392,
+     "pico": 1298444288
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.api.dashboard.304",
+   "condiciones": {
+    "actividades": 5000
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 16.829,
+     "p95": 17.323,
+     "p99": null,
+     "min": 15.308,
+     "max": 18.053,
+     "iqr": 1.317,
+     "muestras": [
+      16.905,
+      15.823,
+      16.67,
+      15.308,
+      16.32,
+      15.807,
+      15.624,
+      16.241,
+      16.515,
+      17.14,
+      17.117,
+      17.204,
+      17.291,
+      16.829,
+      18.053,
+      17.124,
+      17.28,
+      17.323,
+      15.811,
+      16.988
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": 0,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": 0,
+     "muestras": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 2.34
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 1066721280,
+     "pico": 1298444288
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.api.vistas.primera",
+   "condiciones": {
+    "actividades": 5000
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 5041.619,
+     "p95": null,
+     "p99": null,
+     "min": 5041.619,
+     "max": 5041.619,
+     "iqr": null,
+     "muestras": [
+      5041.619
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 29225889,
+     "p95": null,
+     "p99": null,
+     "min": 29225889,
+     "max": 29225889,
+     "iqr": null,
+     "muestras": [
+      29225889
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 4953.12
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 1106919424,
+     "pico": 1298444288
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.api.vistas.caliente",
+   "condiciones": {
+    "actividades": 5000
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 211.129,
+     "p95": 245.703,
+     "p99": null,
+     "min": 164.384,
+     "max": 286.096,
+     "iqr": 54.303,
+     "muestras": [
+      245.703,
+      231.579,
+      237.603,
+      286.096,
+      232.999,
+      226.164,
+      239.423,
+      208.439,
+      211.129,
+      241.147,
+      230.717,
+      164.384,
+      188.187,
+      173.947,
+      178.82,
+      202.298,
+      244.76,
+      174.349,
+      205.881,
+      183.3
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 29225889,
+     "p95": 29225889,
+     "p99": null,
+     "min": 29225889,
+     "max": 29225889,
+     "iqr": 0,
+     "muestras": [
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889,
+      29225889
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 182.03
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 1108099072,
+     "pico": 1298444288
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.api.comparacion",
+   "condiciones": {
+    "actividades": 5000
+   },
+   "metricas": {
+    "pared": {
+     "unidad": "ms",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 17.497,
+     "p95": 19.58,
+     "p99": null,
+     "min": 16.721,
+     "max": 23.353,
+     "iqr": 1.553,
+     "muestras": [
+      18.766,
+      17.711,
+      19.58,
+      23.353,
+      18.939,
+      17.497,
+      17.213,
+      17.473,
+      17.568,
+      16.981,
+      16.721,
+      17.099,
+      17.492,
+      17.479,
+      19.409,
+      17.165,
+      17.442,
+      18.728,
+      19.407,
+      17.654
+     ]
+    },
+    "cuerpo": {
+     "unidad": "bytes",
+     "n_intentado": 20,
+     "n_exitoso": 20,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 4174,
+     "p95": 4174,
+     "p99": null,
+     "min": 4174,
+     "max": 4174,
+     "iqr": 0,
+     "muestras": [
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174,
+      4174
+     ]
+    },
+    "cpu_servidor_media": {
+     "unidad": "ms",
+     "valor": 7.03
+    },
+    "rss_servidor": {
+     "unidad": "bytes",
+     "valor": 1109712896,
+     "pico": 1298444288
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.sql.dashboard",
+   "condiciones": {
+    "actividades": 5000
+   },
+   "metricas": {
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 3
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 13
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 23862
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 77966453
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 3441.657,
+     "p95": null,
+     "p99": null,
+     "min": 3441.657,
+     "max": 3441.657,
+     "iqr": null,
+     "muestras": [
+      3441.657
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.web.conectado.escritorio-light-cpu1.hoy.carga",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "hoy",
+    "accion": "carga",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 5000
+   },
+   "metricas": {
+    "cargaVisible": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 702.4,
+     "p95": null,
+     "p99": null,
+     "min": 578.9,
+     "max": 7767.5,
+     "iqr": null,
+     "muestras": [
+      7767.5,
+      702.4,
+      578.9
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 60.8,
+     "p95": null,
+     "p99": null,
+     "min": 45.4,
+     "max": 95.9,
+     "iqr": null,
+     "muestras": [
+      95.9,
+      60.8,
+      45.4
+     ]
+    },
+    "peticiones": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8,
+     "p95": null,
+     "p99": null,
+     "min": 8,
+     "max": 8,
+     "iqr": null,
+     "muestras": [
+      8,
+      8,
+      8
+     ]
+    },
+    "peticionesApi": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2,
+     "p95": null,
+     "p99": null,
+     "min": 2,
+     "max": 2,
+     "iqr": null,
+     "muestras": [
+      2,
+      2,
+      2
+     ]
+    },
+    "transferido": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 30400617,
+     "p95": null,
+     "p99": null,
+     "min": 30400617,
+     "max": 30400617,
+     "iqr": null,
+     "muestras": [
+      30400617,
+      30400617,
+      30400617
+     ]
+    },
+    "lcp": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 132,
+     "p95": null,
+     "p99": null,
+     "min": 100,
+     "max": 500,
+     "iqr": null,
+     "muestras": [
+      500,
+      132,
+      100
+     ]
+    },
+    "cls": {
+     "unidad": "puntuación",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.028,
+     "p95": null,
+     "p99": null,
+     "min": 0.028,
+     "max": 0.028,
+     "iqr": null,
+     "muestras": [
+      0.028,
+      0.028,
+      0.028
+     ]
+    },
+    "desbordeHorizontal": {
+     "unidad": "px",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": null,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": null,
+     "muestras": [
+      0,
+      0,
+      0
+     ]
+    },
+    "graficas": {
+     "unidad": "gráficas",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1,
+     "p95": null,
+     "p99": null,
+     "min": 1,
+     "max": 1,
+     "iqr": null,
+     "muestras": [
+      1,
+      1,
+      1
+     ]
+    },
+    "memoriaJsTrasGc": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 49493464,
+     "p95": null,
+     "p99": null,
+     "min": 49492868,
+     "max": 49502428,
+     "iqr": null,
+     "muestras": [
+      49502428,
+      49493464,
+      49492868
+     ]
+    },
+    "nodosDom": {
+     "unidad": "elementos",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 11688,
+     "p95": null,
+     "p99": null,
+     "min": 11688,
+     "max": 11688,
+     "iqr": null,
+     "muestras": [
+      11688,
+      11688,
+      11688
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.web.conectado.escritorio-light-cpu1.hoy.navegacion",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "hoy",
+    "accion": "navegacion",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 5000
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 135.9,
+     "p95": null,
+     "p99": null,
+     "min": 132.6,
+     "max": 144.1,
+     "iqr": null,
+     "muestras": [
+      144.1,
+      135.9,
+      132.6
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.web.conectado.escritorio-light-cpu1.actividad.carga",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "carga",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 5000
+   },
+   "metricas": {
+    "cargaVisible": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 637.3,
+     "p95": null,
+     "p99": null,
+     "min": 591,
+     "max": 641.6,
+     "iqr": null,
+     "muestras": [
+      637.3,
+      591,
+      641.6
+     ]
+    },
+    "dcl": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 51.3,
+     "p95": null,
+     "p99": null,
+     "min": 48.6,
+     "max": 55.4,
+     "iqr": null,
+     "muestras": [
+      55.4,
+      51.3,
+      48.6
+     ]
+    },
+    "peticiones": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8,
+     "p95": null,
+     "p99": null,
+     "min": 8,
+     "max": 8,
+     "iqr": null,
+     "muestras": [
+      8,
+      8,
+      8
+     ]
+    },
+    "peticionesApi": {
+     "unidad": "peticiones",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 2,
+     "p95": null,
+     "p99": null,
+     "min": 2,
+     "max": 2,
+     "iqr": null,
+     "muestras": [
+      2,
+      2,
+      2
+     ]
+    },
+    "transferido": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 30400617,
+     "p95": null,
+     "p99": null,
+     "min": 30400617,
+     "max": 30400617,
+     "iqr": null,
+     "muestras": [
+      30400617,
+      30400617,
+      30400617
+     ]
+    },
+    "lcp": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 664,
+     "p95": null,
+     "p99": null,
+     "min": 616,
+     "max": 680,
+     "iqr": null,
+     "muestras": [
+      680,
+      616,
+      664
+     ]
+    },
+    "cls": {
+     "unidad": "puntuación",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.028,
+     "p95": null,
+     "p99": null,
+     "min": 0.028,
+     "max": 0.028,
+     "iqr": null,
+     "muestras": [
+      0.028,
+      0.028,
+      0.028
+     ]
+    },
+    "desbordeHorizontal": {
+     "unidad": "px",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0,
+     "p95": null,
+     "p99": null,
+     "min": 0,
+     "max": 0,
+     "iqr": null,
+     "muestras": [
+      0,
+      0,
+      0
+     ]
+    },
+    "graficas": {
+     "unidad": "gráficas",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1,
+     "p95": null,
+     "p99": null,
+     "min": 1,
+     "max": 1,
+     "iqr": null,
+     "muestras": [
+      1,
+      1,
+      1
+     ]
+    },
+    "memoriaJsTrasGc": {
+     "unidad": "bytes",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 47352816,
+     "p95": null,
+     "p99": null,
+     "min": 47352276,
+     "max": 47352920,
+     "iqr": null,
+     "muestras": [
+      47352920,
+      47352276,
+      47352816
+     ]
+    },
+    "nodosDom": {
+     "unidad": "elementos",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 3534,
+     "p95": null,
+     "p99": null,
+     "min": 3534,
+     "max": 3534,
+     "iqr": null,
+     "muestras": [
+      3534,
+      3534,
+      3534
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.web.conectado.escritorio-light-cpu1.actividad.navegacion",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "navegacion",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 5000
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 194.7,
+     "p95": null,
+     "p99": null,
+     "min": 182.6,
+     "max": 235.7,
+     "iqr": null,
+     "muestras": [
+      235.7,
+      182.6,
+      194.7
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.web.conectado.escritorio-light-cpu1.actividad.filtro",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "filtro",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 5000
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 165.7,
+     "p95": null,
+     "p99": null,
+     "min": 152,
+     "max": 194.8,
+     "iqr": null,
+     "muestras": [
+      194.8,
+      152,
+      165.7
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "escala.5000.web.conectado.escritorio-light-cpu1.actividad.detalle",
+   "condiciones": {
+    "modo": "conectado",
+    "pestana": "actividad",
+    "accion": "detalle",
+    "vista": "escritorio",
+    "tema": "light",
+    "cpu": 1,
+    "actividades": 5000
+   },
+   "metricas": {
+    "latencia": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 185.5,
+     "p95": null,
+     "p99": null,
+     "min": 179.4,
+     "max": 205.5,
+     "iqr": null,
+     "muestras": [
+      185.5,
+      205.5,
+      179.4
+     ]
+    }
+   }
+  }
+ ],
+ "tamanos": {
+  "100": {
+   "limites": [],
+   "datos": {
+    "actividades_n": 100,
+    "semilla": 96,
+    "fecha_referencia": "2026-12-12",
+    "hash": "c42f57f4e8572011fafe119ae9b0306601b83db6d19e7ba7c489ea2debee33d5",
+    "filas": {
+     "actividades": 100,
+     "diario": 900,
+     "metricas": 4,
+     "pesos": 13,
+     "bascula": 13,
+     "plan": 81,
+     "notas": 13,
+     "comidas": 90
+    },
+    "tipos": {
+     "cycling": 15,
+     "hiking": 4,
+     "running": 51,
+     "strength_training": 20,
+     "walking": 10
+    },
+    "puntos_por_serie": 300
+   },
+   "preparacion_s": 0.8
+  },
+  "500": {
+   "limites": [],
+   "datos": {
+    "actividades_n": 500,
+    "semilla": 96,
+    "fecha_referencia": "2026-12-12",
+    "hash": "dff6d9a2cebcf7ff5f82ba05b09331d40144418c12f27f091a8f5dbc94550a09",
+    "filas": {
+     "actividades": 500,
+     "diario": 3650,
+     "metricas": 4,
+     "pesos": 53,
+     "bascula": 53,
+     "plan": 81,
+     "notas": 53,
+     "comidas": 365
+    },
+    "tipos": {
+     "cycling": 75,
+     "hiking": 26,
+     "running": 267,
+     "strength_training": 78,
+     "walking": 54
+    },
+    "puntos_por_serie": 300
+   },
+   "preparacion_s": 1.5
+  },
+  "2500": {
+   "limites": [],
+   "datos": {
+    "actividades_n": 2500,
+    "semilla": 96,
+    "fecha_referencia": "2026-12-12",
+    "hash": "2f5b6840373a313264527b0ca1077a417da61da9961382e84b34883512db90bf",
+    "filas": {
+     "actividades": 2500,
+     "diario": 10950,
+     "metricas": 4,
+     "pesos": 157,
+     "bascula": 157,
+     "plan": 81,
+     "notas": 157,
+     "comidas": 365
+    },
+    "tipos": {
+     "cycling": 377,
+     "hiking": 130,
+     "running": 1383,
+     "strength_training": 361,
+     "walking": 249
+    },
+    "puntos_por_serie": 300
+   },
+   "preparacion_s": 4.7
+  },
+  "5000": {
+   "limites": [],
+   "datos": {
+    "actividades_n": 5000,
+    "semilla": 96,
+    "fecha_referencia": "2026-12-12",
+    "hash": "5a10c67c97117bd47bc08d4fbee200579902d45c7f5348cf4530e44c49647900",
+    "filas": {
+     "actividades": 5000,
+     "diario": 18250,
+     "metricas": 4,
+     "pesos": 261,
+     "bascula": 261,
+     "plan": 81,
+     "notas": 261,
+     "comidas": 365
+    },
+    "tipos": {
+     "cycling": 741,
+     "hiking": 248,
+     "running": 2762,
+     "strength_training": 748,
+     "walking": 501
+    },
+    "puntos_por_serie": 300
+   },
+   "preparacion_s": 9.0
+  },
+  "20000": {
+   "limites": [
+    "no ejecutado: podría pedir 8.0 GB y solo hay 7.2 GB libres"
+   ]
+  }
+ },
+ "navegador": {
+  "navegador": "Edge 159.0.4402.55",
+  "node": "v26.13.0"
+ },
+ "pasadas": [
+  {
+   "modo": "conectado",
+   "cpu": 1,
+   "muestras": 3,
+   "combinaciones": 2,
+   "fallos": 0
+  },
+  {
+   "modo": "conectado",
+   "cpu": 1,
+   "muestras": 3,
+   "combinaciones": 2,
+   "fallos": 0
+  },
+  {
+   "modo": "conectado",
+   "cpu": 1,
+   "muestras": 3,
+   "combinaciones": 2,
+   "fallos": 0
+  },
+  {
+   "modo": "conectado",
+   "cpu": 1,
+   "muestras": 3,
+   "combinaciones": 2,
+   "fallos": 0
+  }
+ ]
+}

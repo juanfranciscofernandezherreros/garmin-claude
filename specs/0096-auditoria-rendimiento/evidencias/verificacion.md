@@ -377,3 +377,25 @@ Candidato de la rama `chore/0096-auditoria-rendimiento` frente a `origin/main`: 
 ## T183 — Punto de control del bloque N (2026-12-12)
 
 Solo documentación. T171–T182 sin `[X]` (se cierran con T191); SC-022 queda para la verificación global.
+
+## Verificación global — resultados parciales (2026-12-12)
+
+Candidato: rama `chore/0096-auditoria-rendimiento` en `612274b`. Todo con datos inventados, sin Garmin ni base real. **La verificación global NO está completa**; esto es lo ejecutado hasta ahora.
+
+| Batería | Orden | Resultado |
+|---|---|---|
+| Backend completo (unitarias, integración con PostgreSQL efímero, contratos, golden, rendimiento) | `python -m unittest discover -s backend/tests -t .` con `PYTHONPATH=backend` | **374 pruebas, OK** (325 s). Salida en `verificacion-global/backend-bateria.txt` |
+| Frontend: contrato de API, tipos, lint, build | `npm run api:check`, `typecheck`, `lint`, `build` | OK (build avisa de chunks > 500 kB: ECharts, ya diferido) |
+| Frontend: Vitest | `npm run test` | **94 pruebas, OK** |
+| Frontend: Playwright + axe | `GARMIN_E2E_PUERTO=5391 PLAYWRIGHT_CHANNEL=msedge npx playwright test` | **43 de 43 OK** (diez pestañas, claro y oscuro, 320/375/768/1280 px, axe, gráficas, datos parciales) |
+| `comprobar.py reglas` | | OK |
+| `comprobar.py docs` | | **FALLA**: faltan descripciones en `docs/fuente/ficheros.json` de los ficheros nuevos (T189) |
+| `format:check` (Prettier) | | Falla en 114 ficheros por saltos de línea de Windows (ya antes de 0096); con `--end-of-line auto` solo `tsconfig.app.json` y `test-results/.last-run.json`, no tocados |
+
+Total ejecutado: **511 pruebas automáticas en OK**, más las comprobaciones estáticas.
+
+**Defectos propios encontrados y corregidos (T188):** formato de cuatro ficheros nuevos; el origen del servidor de fixtures estaba escrito a mano (5290) en `tests/e2e/comun.ts` y 14 e2e fallaban al cambiar el puerto (el 5290 daba `EACCES` en este equipo): ahora sigue a `GARMIN_E2E_PUERTO`.
+
+**Medición comparativa final (T187): incompleta.** Se lanzó el perfil `completo` y se paró antes de terminar. Capas guardadas en `verificacion-global/` (`arranque`, `backend`, `sql`, `perfiles`, `escala`) y el avance en `medicion-parcial.txt`. Lo visto: API a 500 actividades con p50 ≈ 110–160 ms en rutas calientes y 0,9–1,6 s en recalculados (n = 5 a 50), sin comparar aún con la línea base. **`arranque.json` no sirve:** 0 muestras exitosas (frío: `CalledProcessError` ×5; reapertura: `RuntimeError` ×5). En una repetición posterior el arranque se negó porque los puertos 5180/5182 estaban ocupados por procesos huérfanos de la propia medición (`auditoria.hijo`), que se cerraron; no se llegó a repetir la capa, así que la causa del `CalledProcessError` del arranque en frío **no está diagnosticada**. Las capas web y sync no terminaron.
+
+**Pendiente de la verificación global:** repetir arranque (T187) y terminar web, escala y sync; comparar con la línea base; documentación (T189); `comprobar.py ci` (T190); conciliación (T191) y handoff (T040).

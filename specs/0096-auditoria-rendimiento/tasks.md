@@ -684,7 +684,7 @@ Dependencias: Tras C/D. Mapa fuente→vistas e invalidación por usuario/fecha/v
 
 Dependencias: Tras A/B/D; separar compilación, procesos y contenido visible. No cerrar procesos ajenos. Material de diseño aprobado: [paquete F](planificacion-futura/F-arranque/spec.borrador.md), [plan](planificacion-futura/F-arranque/plan.borrador.md), [tareas](planificacion-futura/F-arranque/tasks.borrador.md), [recepción auxiliar](planificacion-futura/F-arranque/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T102 [US11] Confirmar rutas, contratos, alcance, decisiones e interfaces de Arranque; preparar fixtures, pruebas y evidencia por pendiente. Tras A/B/D; separar compilación, procesos y contenido visible. No cerrar procesos ajenos. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T102 [US11] Confirmar rutas, contratos, alcance, decisiones e interfaces de Arranque; preparar fixtures, pruebas y evidencia por pendiente. Tras A/B/D; separar compilación, procesos y contenido visible. No cerrar procesos ajenos. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P21 — Arranque ultrarrápido (O10)
 

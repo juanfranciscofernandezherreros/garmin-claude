@@ -232,3 +232,18 @@ Pruebas ejecutadas: `test_como_json_de_js` (3), vistas y golden (`test_dashboard
 ### Decisión del propietario sobre P20 (2026-12-12)
 
 El propietario decide **mantener P20 abierto**: no se descarta. Sigue pendiente, sin implementación, y se reevalúa con el perfil residual a escala de la verificación global (SC-013). Si entonces la recomposición de vistas sigue pesando lo bastante, se diseña con el mapa de T097 y la reconstrucción total como referencia. Hasta entonces T098–T100 no se marcan.
+
+## T102 — Mapa del bloque F (2026-12-12)
+
+- **P21-A, fases** (T103), de la línea base `arranque.json` (p50, n=5): montaje 6,9 s en frío (compilar) y 0,25 s en reapertura; web lista ~1,0 s; API lista ~1,5 s; contenido visible 1,5–2,1 s después, de los cuales casi todo es la primera petición al dashboard (1,5–1,8 s: construir la lectura la primera vez); total 10,2 s en frío y 3,4 s en reapertura. `npm ci` queda fuera (se hace solo si falta o es antigua `node_modules`).
+- **P21-B, qué se hace** (T104):
+  1. `montaje.construir_dist` ya no copia de nuevo la web si `dist` ya es esa misma compilación (huella) para esa misma API, con `config.js` e `index.html` íntegros; la marca `.montado` se escribe lo último, así que una copia a medias se rehace entera. Medido aquí, sin Python arrancando: 88 → 56 ms por montaje (mediana de 5); el ahorro es pequeño.
+  2. La API prepara la primera lectura (vistas y dashboard) en un hilo al arrancar, mientras el navegador se abre. Usa la misma caché y el mismo cerrojo: una petición que llegue durante la preparación espera ese resultado y no lo repite; un fallo no se guarda y solo se registra su tipo. No retrasa el arranque (el servidor escucha tras el inicio, sin esperar al hilo).
+  3. `servidor_local` espera a que escuchen los puertos 5180 y 5182 antes de abrir el navegador (límite 60 s; si tarda más, lo abre igualmente), en vez de abrirlo nada más lanzar los procesos.
+  No se toca la detección de cambios de código ni de versión (huella y marca de código), ni el contrato.
+- **P21-C, fallos** (T105): una compilación fallida no deja `.huella` ni `.montado` (se escriben después de compilar y de copiar), así que no se sirve como buena; si un proceso propio se cierra al arrancar, no se abre el navegador, se cierra el otro y se devuelve 1; solo se miran los procesos lanzados aquí y los puertos de siempre: nada ajeno se cierra y un puerto ocupado sigue impidiendo arrancar.
+- **P21-D, pruebas** (T106): `test_montaje` (10: misma web no se copia, otra API, otra compilación, falta algo, sin huella, marca al final), `test_lanzador` (navegador tras la espera, proceso que muere, `esperar_listo`), `test_arranque_en_caliente` (calentar, error sin datos, solo con la base real, sin construcciones dobles). El benchmark en entorno propio es `python -m backend.tests.performance.auditoria` (capa `arranque`, con `exigir_reproducible` y compilación aislada de P27/P28); no se ha ejecutado.
+
+## T107 — Punto de control del bloque F (2026-12-12)
+
+Ejecutadas: pruebas de montaje, lanzador y `.bat`, arranque en caliente, contrato, arquitectura y topología (44 y 21, OK). SC-014 (arranque medido con el harness, n suficiente) queda para la verificación global: el efecto de la preparación en caliente sobre «contenido visible» y de esperar a los puertos sobre el total **no está medido**, solo razonado. T103–T106 sin `[X]` y P21 sin dar por hecho.

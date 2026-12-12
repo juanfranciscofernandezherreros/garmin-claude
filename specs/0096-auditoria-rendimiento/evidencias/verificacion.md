@@ -520,3 +520,18 @@ Datos sintéticos, `--perfil completo --capa escala --escala-tamano 20000`. Ante
 **Alcanzado:** recargas tras un cambio 3,8 veces más rápidas, respuesta de las vistas 7 veces más pequeña y la página 2 veces más rápida de ver.
 
 **No alcanzado:** el arranque en frío sigue en unos 22 s (la primera lectura completa y el primer cálculo no cambian) y la memoria no baja: sube 0,6 GB porque ahora se conserva lo ya decodificado y las fichas aparte. `/dashboard` sigue pesando 113 MB, aunque la página ya no lo pide. T196 queda a medias (una copia JSON menos) y T197 sin hacer. Para 534 actividades nada de esto se nota; el objetivo es no quedarse sin margen hasta 20 000.
+
+## T201 — leer de la base solo lo que se usa (P36, 2026-12-12)
+
+**Por qué:** los fixtures de la medición son mucho más pequeños que los datos reales. En la base local (solo agregados, ningún valor): 534 actividades con 9,3 KB de texto de resumen, 58,8 KB de detalle y 48,6 KB de series de media (292 muestras de unas 22 columnas). El cálculo lee 22 claves del resumen y 6 columnas de cada muestra. Por eso la medición con 20 000 actividades de la spec no reflejaba la lectura real: era optimista.
+
+**Qué:** `PROYECCION_DATOS` y la proyección de `series` en `PROYECCION_DETALLE` (`backend/app/repositories/garmin_data.py`) traen solo esas claves y esas columnas; los descriptores se reindexan. Referencia en Python (`proyectar_datos`, `proyectar_detalle`) y pruebas: unitarias (claves, equivalencia de filas) e integración con PostgreSQL desechable sobre 16 formas de serie (completa, sin potencia ni cadencia, descriptor repetido, sin muestras, índices no enteros, no objeto…), comparando SQL, referencia y ficha del cálculo completo. Unitarias 211 OK, integración 52 OK, contrato 44 OK, golden 2 OK.
+
+**Medido** (`verificacion-global/lectura-series-5000.txt`; series sintéticas del tamaño real: 300 muestras de 22 columnas; solo la consulta de detalle, con `tracemalloc`):
+
+| Actividades | Lectura antes | Lectura ahora | Memoria Python antes | Ahora | Ficha por actividad |
+|---|---|---|---|---|---|
+| 2000 | 10,1 s | 5,6 s | 607 MB | 293 MB | 72 → 24 KB |
+| 5000 | 24,9 s | 13,9 s | 1518 MB | 731 MB | 74 → 26 KB |
+
+**Límite:** con series reales la lectura en frío con 20 000 seguiría en torno a 56 s (extrapolado, no medido). Lo que queda es el coste de procesar el JSON en PostgreSQL y decodificarlo. La salida de la web es la misma. La solución estructural (guardar la serie compacta al sincronizar, P37) cambia el esquema y queda pendiente de tu decisión. Las lecturas siguientes no lo pagan (lectura incremental, P35).

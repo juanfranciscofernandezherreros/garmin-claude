@@ -43,7 +43,8 @@ class ProyeccionTest(unittest.TestCase):
         sql = garmin_data.PROYECCION_DETALLE
         for k in garmin_data.DETALLE_USADO:
             self.assertIn(f"'{k}'", sql)
-        self.assertEqual(sql.count("'"), 2 * len(garmin_data.DETALLE_USADO) + 4)  # + '{}' y 'object'
+        claves = re.search(r"WHERE k IN \(([^)]*)\)", sql).group(1)
+        self.assertEqual(re.findall(r"'(\w+)'", claves), list(garmin_data.DETALLE_USADO))
 
     def test_leer_todo_pide_la_proyeccion_y_conserva_la_foto_unica(self):
         con = mock.Mock()
@@ -102,3 +103,37 @@ class DetalleBajoDemandaTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DatosProyectadosTest(unittest.TestCase):
+    """Spec 0096, P36: del resumen de cada actividad solo se trae lo que el cálculo lee."""
+
+    RESUMEN = {"activityId": 1, "activityName": "x", "startTimeLocal": "2026-12-01 10:00:00", "distance": 5000.0,
+               "duration": 1500.5, "averageSpeed": 3.33, "activityType": {"typeKey": "running", "typeId": 1},
+               "fastestSplit_1000": 280.4, "fastestSplit_5000": None, "ruido": {"a": [1, 2, 3]}, "otro": "z",
+               "averageHR": 150, "avgStrideLength": 101.23456}
+
+    def test_las_claves_cubren_lo_que_lee_filas_actividades(self):
+        fuente = inspect.getsource(dg.filas_actividades)
+        leidas = set(re.findall(r'a\.get\(f?"(\w+)', fuente)) | set(re.findall(r'a\["(\w+)"\]', fuente))
+        leidas = {"activityType" if k == "activityType" else k for k in leidas}
+        self.assertTrue(set(dg.CLAVES) <= set(garmin_data.DATOS_USADOS))
+        self.assertIn("activityType", garmin_data.DATOS_USADOS)
+        for m in (1000, 1609, 5000):
+            self.assertIn(f"fastestSplit_{m}", garmin_data.DATOS_USADOS)
+        self.assertTrue(leidas <= set(garmin_data.DATOS_USADOS) | {"fastestSplit_"}, leidas)
+
+    def test_las_filas_son_las_mismas_con_el_resumen_completo_o_proyectado(self):
+        completo = [self.RESUMEN, {**self.RESUMEN, "activityId": 2, "startTimeLocal": "2026-12-02 10:00:00"}]
+        proyectado = [garmin_data.proyectar_datos(d) for d in completo]
+        self.assertEqual(dg.filas_actividades(proyectado), dg.filas_actividades(completo))
+        self.assertNotIn("ruido", proyectado[0])
+
+    def test_la_consulta_lleva_la_misma_lista_de_claves(self):
+        for k in garmin_data.DATOS_USADOS:
+            self.assertIn(f"'{k}'", garmin_data.PROYECCION_DATOS)
+        self.assertEqual(garmin_data.PROYECCION_DATOS.count("'"), 2 * len(garmin_data.DATOS_USADOS) + 4)
+
+    def test_lo_que_no_es_un_objeto_se_deja_tal_cual(self):
+        for raro in (None, [], 3, "x"):
+            self.assertEqual(garmin_data.proyectar_datos(raro), raro)

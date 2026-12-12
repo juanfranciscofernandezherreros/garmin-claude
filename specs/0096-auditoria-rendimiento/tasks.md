@@ -1178,6 +1178,10 @@ Objetivo: con 20 000 actividades (hoy 534) el recálculo en frío tarda 15–28 
 - [X] T199 [P34] Diagnosticar por qué `arranque.frio` y `arranque.reapertura` salen con 0 muestras, corregirlo y repetir la medición de P21 con cifras.
 - [X] T200 [P35] Repetir el caso de 20 000 actividades (`--escala-tamano 20000`) y comparar con evidencias/verificacion-global/escala-20000.json: tiempo en frío, RSS y tamaño de las respuestas. Registrar lo alcanzado y lo no alcanzado sin maquillar.
 
+### Bloque Q — Leer de la base solo lo que se usa (P36, aprobado por el propietario el 2026-12-12)
+
+- [X] T201 [P36] Proyectar en SQL el resumen (22 claves) y las series (6 columnas por muestra) de cada actividad, con una referencia en Python y pruebas de equivalencia contra la base desechable (series completas, sin potencia, repetidas, vacías, no objeto, índices raros) y contra `datos_garmin`. Medir lectura y memoria con series del tamaño real (300 muestras de 22 columnas) y registrar el efecto. No cambia ninguna salida.
+
 ## Fase global — verificación, documentación y entrega
 
 Ejecutar después de implementar A–N, aunque sus casillas aún estén [ ] pendientes de aceptación. No condicionar inicio de esta fase a haber marcado [X] todas las implementaciones: esa marca se obtiene por la verificación global. Las pruebas necesarias para decisiones de diseño y seguridad se habrán hecho antes. Los pasos se coordinan como una sola batería, sin duplicar subcomprobaciones de CI. Si una corrección exige nueva prueba, no es una batería rutinaria por bloque.
@@ -1227,6 +1231,7 @@ Ejecutar después de implementar A–N, aunque sus casillas aún estén [ ] pend
 | N | 0096/P1, 0096/P2, 0096/P9 | FR-028 | SC-022 | T170–T183 |
 | O | 0096/P29 | FR-015 | SC-009 | T192–T193 |
 | P | 0096/P31, 0096/P32, 0096/P33, 0096/P34, 0096/P35 | FR-015 | SC-009 | T194–T200 |
+| Q | 0096/P36 | FR-015 | SC-009 | T201 |
 | Transversal | Todas | FR-029 | SC-023 | T043, T184–T191, T040–T042 |
 
 ## Dependencias y orden (histórico T001–T039; para ampliación, T043 → A–N → batería final → T040–T042)

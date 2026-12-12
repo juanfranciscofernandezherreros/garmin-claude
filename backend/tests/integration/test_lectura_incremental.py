@@ -80,3 +80,88 @@ class LecturaIncrementalTest(BaseEfimera):
                 bd.guardar_actividad(actividad(BASE + 2))
             self.assertEqual([a["activityId"] for a in garmin_data.leer_todo()["actividades"]], [BASE + 2])
         self.assertEqual([a["activityId"] for a in garmin_data.leer_todo()["actividades"]], [BASE + 1])
+
+
+class ResumenProyectadoTest(BaseEfimera):
+    def setUp(self):
+        super().setUp()
+        garmin_data.olvidar_actividades()
+        self.addCleanup(lambda: (self.sql(f"DELETE FROM garmin.actividades WHERE id = {BASE + 50}"),
+                                 garmin_data.olvidar_actividades()))
+
+    def test_se_trae_solo_lo_que_el_calculo_lee_y_las_filas_no_cambian(self):
+        completo = actividad(BASE + 50, startTimeLocal="2026-11-24 10:00:00", fastestSplit_1000=281.25,
+                             ruido={"a": list(range(50))}, **{f"clave{i}": "x" * 40 for i in range(60)})
+        with garmin_data.BD() as bd:
+            bd.guardar_actividad(completo)
+        traida = [a for a in garmin_data.leer_todo()["actividades"] if a["activityId"] == BASE + 50][0]
+        self.assertEqual(traida, garmin_data.proyectar_datos(completo))
+        self.assertNotIn("ruido", traida)
+        self.assertEqual(dg.filas_actividades([traida]), dg.filas_actividades([completo]))
+
+
+def serie(claves, muestras=40, columnas=12, cambios=None):
+    """Una serie como la de Garmin: descriptores con su posición y muestras con todas las columnas."""
+    descriptores = [{"key": k, "metricsIndex": i, "unit": {"key": "u"}} for i, k in enumerate(claves)]
+    datos = [{"metrics": [None if (m + c) % 7 == 0 else (m * 1.5 + c if c % 2 else m + c) for c in range(columnas)]}
+             for m in range(muestras)]
+    return {"metricDescriptors": descriptores, "activityDetailMetrics": datos, "activityId": 1, **(cambios or {})}
+
+
+TODAS = ["directTimestamp", "sumDuration", "directHeartRate", "directSpeed", "directElevation", "directRunCadence",
+         "directPower", "sumDistance", "directGrade"]
+
+
+class SeriesProyectadasTest(BaseEfimera):
+    """Spec 0096, P36: el detalle que se trae de la base da exactamente las mismas fichas que el completo."""
+
+    CASOS = {
+        "completa": serie(TODAS),
+        "sin_potencia_ni_cadencia": serie([k for k in TODAS if k not in ("directPower", "directRunCadence")]),
+        "solo_tiempo": serie(["sumDuration"]),
+        "ninguna_usada": serie(["directTimestamp", "sumDistance"]),
+        "descriptor_repetido": serie(TODAS + ["directHeartRate"], columnas=12),
+        "sin_muestras": serie(TODAS, muestras=0),
+        "una_muestra": serie(TODAS, muestras=1),
+        "muchas_muestras": serie(TODAS, muestras=700),
+        "sin_descriptores": {"activityDetailMetrics": serie(TODAS)["activityDetailMetrics"]},
+        "descriptores_no_lista": {"metricDescriptors": {"a": 1}, "activityDetailMetrics": serie(TODAS)["activityDetailMetrics"]},
+        "sin_muestras_clave": {"metricDescriptors": serie(TODAS)["metricDescriptors"]},
+        "indice_no_entero": serie(TODAS, cambios={"metricDescriptors": [{"key": "sumDuration", "metricsIndex": "x"},
+                                                                         {"key": "directHeartRate", "metricsIndex": 2}]}),
+        "serie_vacia": {},
+        "serie_lista": [1, 2],
+        "serie_texto": "x",
+        "serie_nula": None,
+    }
+
+    def setUp(self):
+        super().setUp()
+        garmin_data.olvidar_actividades()
+        self.addCleanup(self.limpiar)
+
+    def limpiar(self):
+        self.sql(f"DELETE FROM garmin.actividades WHERE id >= {BASE + 200} AND id < {BASE + 300}")
+        garmin_data.olvidar_actividades()
+
+    def test_misma_ficha_con_el_detalle_completo_o_proyectado(self):
+        ids = {}
+        with garmin_data.BD() as bd:
+            for n, (nombre, s) in enumerate(self.CASOS.items()):
+                ids[nombre] = BASE + 200 + n
+                bd.guardar_actividad(actividad(ids[nombre], startTimeLocal=f"2026-10-{n + 1:02d} 10:00:00"),
+                                     detalle={"series": s, "splits": {"lapDTOs": []}, "ruido": {"a": list(range(30))}})
+        leido = garmin_data.leer_todo()["detalles"]
+        for nombre, s in self.CASOS.items():
+            with self.subTest(nombre):
+                completo = {"series": s, "splits": {"lapDTOs": []}}
+                traido = leido[ids[nombre]]
+                self.assertNotIn("ruido", traido)
+                self.assertEqual(json.loads(json.dumps(traido["series"])),
+                                 json.loads(json.dumps(garmin_data.proyectar_detalle(completo)["series"])))
+                try:
+                    esperado = dg._detalle_de(completo)
+                except (TypeError, IndexError, AttributeError):
+                    continue  # el cálculo ya fallaba con ese detalle roto: aquí no tiene que empeorar ni arreglarse
+                self.assertEqual(dg._detalle_de(traido), esperado)
+        self.assertLess(len(json.dumps(leido[ids["completa"]]["series"])), len(json.dumps(self.CASOS["completa"])) * 0.6)

@@ -226,15 +226,73 @@ def valores_bascula(pares):
 DETALLE_USADO = ("splits", "hr_zones", "weather", "series", "exercise_sets")
 _CLAVES_SQL = ", ".join(f"'{k}'" for k in DETALLE_USADO)
 # Solo las claves que el detalle tenga (sin añadir nulos); lo que no sea un objeto JSON se deja tal cual.
-PROYECCION_DETALLE = ("CASE WHEN jsonb_typeof(detalle) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, v), '{}'::jsonb) "
-                      f"FROM jsonb_each(detalle) AS e(k, v) WHERE k IN ({_CLAVES_SQL})) ELSE detalle END")
+# Las series son casi todo el detalle (≈47 KB de 57 en datos reales) y el cálculo solo lee seis columnas de cada muestra
+# (spec 0096, P36): clave de Garmin y su posición nueva, en el orden de datos_garmin._detalle_de.
+SERIES_USADAS = ("sumDuration", "directHeartRate", "directSpeed", "directElevation", "directRunCadence", "directPower")
+_VALORES_SERIES = ", ".join(f"('{k}', {i})" for i, k in enumerate(SERIES_USADAS))
+_SERIES_SQL = f"""CASE WHEN k = 'series' AND jsonb_typeof(v) = 'object' THEN (
+  WITH cols AS (
+    SELECT w.k, w.pos, (SELECT (d.x ->> 'metricsIndex')::int
+                          FROM jsonb_array_elements(CASE WHEN jsonb_typeof(v -> 'metricDescriptors') = 'array'
+                                                         THEN v -> 'metricDescriptors' ELSE '[]'::jsonb END) WITH ORDINALITY d(x, o)
+                         WHERE d.x ->> 'key' = w.k AND d.x ->> 'metricsIndex' ~ '^[0-9]{{1,6}}$' ORDER BY d.o DESC LIMIT 1) AS idx
+      FROM (VALUES {_VALORES_SERIES}) w(k, pos)),
+  usadas AS (SELECT k, idx, row_number() OVER (ORDER BY pos) - 1 AS nuevo FROM cols WHERE idx IS NOT NULL)
+  SELECT jsonb_build_object(
+    'metricDescriptors', coalesce((SELECT jsonb_agg(jsonb_build_object('key', usadas.k, 'metricsIndex', usadas.nuevo) ORDER BY usadas.nuevo)
+                                     FROM usadas), '[]'::jsonb),
+    'activityDetailMetrics', coalesce((SELECT jsonb_agg(jsonb_build_object('metrics', (
+         SELECT coalesce(jsonb_agg(CASE WHEN jsonb_typeof(s.x -> 'metrics') = 'array' THEN (s.x -> 'metrics') -> usadas.idx END
+                                   ORDER BY usadas.nuevo), '[]'::jsonb) FROM usadas)) ORDER BY s.o)
+         FROM jsonb_array_elements(CASE WHEN jsonb_typeof(v -> 'activityDetailMetrics') = 'array'
+                                        THEN v -> 'activityDetailMetrics' ELSE '[]'::jsonb END) WITH ORDINALITY s(x, o)), '[]'::jsonb))
+  ) ELSE v END"""
+# Solo las claves que el detalle tenga (sin añadir nulos); lo que no sea un objeto JSON se deja tal cual.
+PROYECCION_DETALLE = ("CASE WHEN jsonb_typeof(detalle) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, " + _SERIES_SQL +
+                      f"), '{{}}'::jsonb) FROM jsonb_each(detalle) AS e(k, v) WHERE k IN ({_CLAVES_SQL})) ELSE detalle END")
+
+
+# Lo que el cálculo lee del resumen de cada actividad (datos_garmin.filas_actividades): sus CLAVES, el tipo y los
+# mejores tramos. El resto (≈9 KB por actividad en datos reales) no se trae de la base ni se decodifica (spec 0096, P36).
+DATOS_USADOS = ("activityId", "activityName", "startTimeLocal", "distance", "duration", "calories", "averageHR",
+                "maxHR", "elevationGain", "averageSpeed", "aerobicTrainingEffect", "vO2MaxValue",
+                "activityTrainingLoad", "locationName", "avgStrideLength", "avgGroundContactTime",
+                "avgVerticalOscillation", "avgVerticalRatio", "activityType", "fastestSplit_1000",
+                "fastestSplit_1609", "fastestSplit_5000")
+_DATOS_SQL = ", ".join(f"'{k}'" for k in DATOS_USADOS)
+PROYECCION_DATOS = ("CASE WHEN jsonb_typeof(datos) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, v), '{}'::jsonb) "
+                    f"FROM jsonb_each(datos) AS e(k, v) WHERE k IN ({_DATOS_SQL})) ELSE datos END")
+
+
+def proyectar_datos(datos):
+    """Lo mismo que PROYECCION_DATOS, en Python: la referencia de las pruebas de equivalencia."""
+    if not isinstance(datos, dict):
+        return datos
+    return {k: v for k, v in datos.items() if k in DATOS_USADOS}
+
+
+def _proyectar_series(series):
+    """La serie con solo las columnas que se leen, con su posición nueva; lo que no es un objeto se deja tal cual."""
+    if not isinstance(series, dict):
+        return series
+    descriptores = series.get("metricDescriptors")
+    indices = {}
+    for d in descriptores if isinstance(descriptores, list) else []:
+        if isinstance(d, dict) and isinstance(d.get("metricsIndex"), int) and not isinstance(d.get("metricsIndex"), bool):
+            indices[d.get("key")] = d["metricsIndex"]  # si se repite, la última, como el cálculo
+    usadas = [(k, indices[k]) for k in SERIES_USADAS if k in indices]  # posición nueva = su lugar en esta lista
+    muestras = series.get("activityDetailMetrics")
+    return {"metricDescriptors": [{"key": k, "metricsIndex": n} for n, (k, _) in enumerate(usadas)],
+            "activityDetailMetrics": [{"metrics": [(m["metrics"][i] if isinstance(m.get("metrics"), list)
+                                                    and i < len(m["metrics"]) else None) for _, i in usadas]}
+                                      for m in (muestras if isinstance(muestras, list) else [])]}
 
 
 def proyectar_detalle(detalle):
     """Lo mismo que PROYECCION_DETALLE, en Python: la referencia de las pruebas de equivalencia."""
     if not isinstance(detalle, dict):
         return detalle
-    return {k: v for k, v in detalle.items() if k in DETALLE_USADO}
+    return {k: (_proyectar_series(v) if k == "series" else v) for k, v in detalle.items() if k in DETALLE_USADO}
 
 
 def leer_detalle_actividad(actividad_id):
@@ -286,7 +344,7 @@ def _actividades_incremental(con, usuario):
         else:
             sql, args = "WHERE user_id = :u AND id = ANY(:ids)", {"u": usuario, "ids": nuevas}
         marca_de = dict(marcas)
-        for i, datos, detalle in con.run(f"SELECT id, datos, {PROYECCION_DETALLE} AS detalle FROM garmin.actividades {sql}",
+        for i, datos, detalle in con.run(f"SELECT id, {PROYECCION_DATOS} AS datos, {PROYECCION_DETALLE} AS detalle FROM garmin.actividades {sql}",
                                          **args):
             traidas[i] = (marca_de[i], datos, detalle)
     vigentes = {i: (traidas.get(i) or guardadas[i]) for i, _ in marcas if i in traidas or i in guardadas}

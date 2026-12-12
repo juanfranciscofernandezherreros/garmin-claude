@@ -581,3 +581,7 @@ Tras la batería global (backend: **402 pruebas OK**, `verificacion-global/backe
 | T166–T168 | P8: snapshots y lector de pantalla (A8) |
 | T173, T180–T182 | Retirar `/dashboard` (A6), simplificar documentación, operación diaria y auditoría final: T189 y T191 |
 | T184–T191, T040–T042 | Cierre global y entrega |
+
+## T189 y T190 — documentación y comprobación final (2026-12-12)
+
+`ARQUITECTURA.md`, `CHANGELOG.md`, `docs/criterios.md` (filas SC-008 a SC-023, con veredictos honestos: ninguna «Cumple» entera salvo lo medido), `docs/fuente/ficheros.json` (30 ficheros nuevos) y `historial.json`; `docs/ingenieria-inversa.html` regenerado con `docs/generar.py`. `comprobar.py ci` en una copia limpia de la rama (`git clone --local`): **19 de 19 obligatorias en OK** (`verificacion-global/comprobar-ci.txt`); `docs` y `specs` OK. En la carpeta principal `comprobar.py docs` sigue fallando solo por los ficheros sin seguimiento `android/`, `apk/` y `connectiq/`, que no son de esta spec y no se han tocado: en una copia limpia no existen.

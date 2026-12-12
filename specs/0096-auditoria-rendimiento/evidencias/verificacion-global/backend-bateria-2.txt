@@ -6,10 +6,10 @@
 ...  fixtures cpu×1: ronda 1/1 (2 combinaciones, 2 fallos)
 .......................Exception in thread Thread-163 (vistas):
 Traceback (most recent call last):
-  File "C:\Users\juanf\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082, in _bootstrap_inner
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1082, in _bootstrap_inner
     self._context.run(self.run)
     ~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File "C:\Users\juanf\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024, in run
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1024, in run
     self._target(*self._args, **self._kwargs)
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "C:\Develop\garmin-claude\backend\app\services\dashboard_cache.py", line 91, in vistas

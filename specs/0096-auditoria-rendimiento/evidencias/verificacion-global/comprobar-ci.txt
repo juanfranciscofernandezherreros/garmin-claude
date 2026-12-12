@@ -53,7 +53,7 @@ coherencia: OK
 
 == transferencia ==
 Pruebas aisladas de la transferencia (clon temporal, sin subida)
-Clon aislado de chore/0096-auditoria-rendimiento en C:\Users\juanf\AppData\Local\Temp\prueba-0084-jk5d7hg6\copia
+Clon aislado de chore/0096-auditoria-rendimiento en C:\Users\<usuario>\AppData\Local\Temp\prueba-0084-jk5d7hg6\copia
   OK    T011 Codex ? Claude Code, válido: salida 0, esperada 0
   OK    T011 Claude Code ? Codex, válido: salida 0, esperada 0
   OK    T012 rama incorrecta: salida 1, esperada 1

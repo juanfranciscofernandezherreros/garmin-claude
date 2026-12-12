@@ -228,3 +228,7 @@ Commits: `/estado` 07039be, cliente b56a078, P18 (siguiente). Ejecutadas: contra
 ## T101 — Punto de control del bloque E (2026-12-12)
 
 Pruebas ejecutadas: `test_como_json_de_js` (3), vistas y golden (`test_dashboard_service`, `test_proyeccion_vistas`, `test_pestanas`, contrato del dashboard; 32 en total, OK). SC-013 (comparación incremental frente a total) no aplica si el propietario descarta P20; si no, queda pendiente de decisión. T097–T100 sin `[X]`: T097 (mapa) y T098/T099 (decisión) están registrados arriba, T100 no se escribe por no haber implementación.
+
+### Decisión del propietario sobre P20 (2026-12-12)
+
+El propietario decide **mantener P20 abierto**: no se descarta. Sigue pendiente, sin implementación, y se reevalúa con el perfil residual a escala de la verificación global (SC-013). Si entonces la recomposición de vistas sigue pesando lo bastante, se diseña con el mapa de T097 y la reconstrucción total como referencia. Hasta entonces T098–T100 no se marcan.

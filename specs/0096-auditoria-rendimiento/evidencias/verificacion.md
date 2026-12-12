@@ -585,3 +585,25 @@ Tras la batería global (backend: **402 pruebas OK**, `verificacion-global/backe
 ## T189 y T190 — documentación y comprobación final (2026-12-12)
 
 `ARQUITECTURA.md`, `CHANGELOG.md`, `docs/criterios.md` (filas SC-008 a SC-023, con veredictos honestos: ninguna «Cumple» entera salvo lo medido), `docs/fuente/ficheros.json` (30 ficheros nuevos) y `historial.json`; `docs/ingenieria-inversa.html` regenerado con `docs/generar.py`. `comprobar.py ci` en una copia limpia de la rama (`git clone --local`): **19 de 19 obligatorias en OK** (`verificacion-global/comprobar-ci.txt`); `docs` y `specs` OK. En la carpeta principal `comprobar.py docs` sigue fallando solo por los ficheros sin seguimiento `android/`, `apk/` y `connectiq/`, que no son de esta spec y no se han tocado: en una copia limpia no existen.
+
+## T184, T187, T070, T188, T191 — candidato, medición final y conciliación (2026-12-12)
+
+**Candidato (T184):** rama `chore/0096-auditoria-rendimiento` en `c65d0e1`, antes de esta sección. Sin Garmin ni base real, salvo el esquema aplicado con tu permiso.
+
+**Medición final (T187, T070):** `verificacion-global/arranque-final.json`, `backend-final.json` y `comparacion-final.md`, misma metodología que la línea base (datos inventados, 500 actividades, n=5, perfil base).
+
+| Medida | Línea base | Ahora |
+|---|---|---|
+| Arranque en frío, total p50 | 10,2 s | 7,2 s (n=5, 0 fallos) |
+| Reapertura, total p50 | 3,4 s | 2,3 s (n=5, 0 fallos) |
+| `/dashboard` caliente (HTTP) | 172 ms | 28 ms |
+| `/dashboard` tras invalidar | 1010 ms | 147 ms |
+| `/vistas` caliente | 168 ms | 12 ms |
+| `/vistas` tras invalidar | 1641 ms | 351 ms |
+| Cuerpo de `/vistas` | 3229 KB | 853 KB |
+
+**Límites:** las filas «frío» de la API (766 → 41 ms y 1172 → 16 ms) **no son comparables**: ahora la lectura incremental conserva las filas en memoria entre escenarios del mismo proceso, así que ese «frío» ya no lo es. Las variaciones menores del 30 % entre sesiones no demuestran nada (metodologia.md). Sin medir: perfil de CPU ×1/×4 de la web ni 20 000 actividades con las series reales (extrapolado). Las cifras de 20 000 y 5000 de las secciones anteriores siguen siendo las vigentes.
+
+**Revisión de SC-009 a SC-022 (T188):** hecha en `docs/criterios.md` con veredicto por criterio; ninguno se da por cumplido entero salvo lo medido. Defectos propios hallados y corregidos: servidor de fixtures de la medición web, copia JSON de `componer`, formato de cuatro ficheros, puerto de los e2e, y la medición con `tracemalloc` de T201.
+
+**Conciliación (T191, sin marcar hasta cerrar las tareas abiertas):** 164 de 202 tareas marcadas con su evidencia. Las 38 restantes (menos las que se cierran aquí) están en la tabla «Marcado de los bloques A–N»; son decisiones tuyas A1–A8, trabajo de P3 y P5, T180, T185/T186 incompletas y la entrega T040–T042. La auditoría independiente y tu aprobación de cierre (SC-008, SC-023) siguen pendientes.

@@ -186,3 +186,13 @@ Rama `chore/0096-auditoria-rendimiento`, avanzada por fast-forward a `origin` (b
 ## T057 — Punto de control del bloque A (2026-12-12)
 
 Commits: P10 de7ac56, P27 dd4c22a, P28 (siguiente). Pruebas escritas y pasadas solo las de su módulo (`test_navegador`, `test_procedencia`, `test_medidas`, `test_compilacion`, `test_arranque`); la aceptación SC-009 (benchmark histórico con fixtures, repetición de selección, hashes antes/después) queda para la verificación global. T045–T056 siguen sin `[X]` y P10/P27/P28 sin marcar hechos.
+
+## T058 — Mapa del bloque B (2026-12-12)
+
+- **P12**: `connection.conectar()` sigue siendo el único punto de entrada (13 consumidores sin cambios: todos llaman `close()`). Nuevo `Conjunto` (sin dependencias nuevas): máximo 4 conexiones, espera 5 s con error claro, `ROLLBACK` al devolver (equivale al cierre sin COMMIT de `training_plan.cambiar`), descarte si el rollback falla, comprobación `SELECT 1` de las que llevan más de 30 s libres. Solo lo activa el ciclo de vida de la API (`lifespan` de `crear_app`, y solo con el dashboard real); las órdenes de consola, incluida la sincronización, siguen abriendo y cerrando la suya. `usuario_actual` se sigue leyendo en cada uso: nada de un usuario queda en la conexión. Contadores en `Conjunto.estadisticas` (sin DSN).
+- **P13**: `HuellaDeCodigo` reutiliza el escaneo hasta 2 s. Latencia máxima de detección del aviso «reiniciar» tras un cambio, alta o baja de fichero: 2 s; una lectura `fresco=true` fuerza el escaneo. Sin watcher ni hilo. ETag, fecha y errores de la caché no cambian.
+- **P14**: decisión provisional, **sin cambio de código**: la huella son una conexión y dos consultas (prueba `test_huella_una_conexion`); la consulta eran 6 ms y lo caro era abrir la conexión, que P12 elimina. No se introduce TTL ni cambio de esquema. Se reevalúa con el perfil residual de la verificación global; P14 sigue sin darse por hecho.
+
+## T071 — Punto de control del bloque B (2026-12-12)
+
+Commits: P12 07f69dc, P13 c081567, P14 (prueba de no necesidad, siguiente). Ejecutadas solo las pruebas de sus módulos y las de contrato/arquitectura que tocan `crear_app` y la caché (78, OK). SC-010 (medición de conexiones y escaneos con el harness) queda para la verificación global; T059–T070 sin `[X]`.

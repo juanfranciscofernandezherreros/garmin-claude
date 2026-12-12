@@ -432,7 +432,7 @@ Dependencias: Comenzar tras T043. Prioridad: procedencia y aislamiento antes de 
 
 Dependencias: Tras preparar A. Conservar transacciones, aislamiento, rollback, ciclo de vida de pool y huella. P14 requiere perfil residual de P12/P13; medir solo el diagnóstico imprescindible, no la suite. Material de diseño aprobado: [paquete B](planificacion-futura/B-conexiones-cache/spec.borrador.md), [plan](planificacion-futura/B-conexiones-cache/plan.borrador.md), [tareas](planificacion-futura/B-conexiones-cache/tasks.borrador.md), [recepción auxiliar](planificacion-futura/B-conexiones-cache/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T058 [US7] Confirmar rutas, contratos, alcance, decisiones e interfaces de Conexiones PostgreSQL y caché; preparar fixtures, pruebas y evidencia por pendiente. Tras preparar A. Conservar transacciones, aislamiento, rollback, ciclo de vida de pool y huella. P14 requiere perfil residual de P12/P13; medir solo el diagnóstico imprescindible, no la suite. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T058 [US7] Confirmar rutas, contratos, alcance, decisiones e interfaces de Conexiones PostgreSQL y caché; preparar fixtures, pruebas y evidencia por pendiente. Tras preparar A. Conservar transacciones, aislamiento, rollback, ciclo de vida de pool y huella. P14 requiere perfil residual de P12/P13; medir solo el diagnóstico imprescindible, no la suite. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P12 — Reutilización de conexiones PostgreSQL (O01)
 

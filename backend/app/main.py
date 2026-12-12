@@ -3,6 +3,7 @@
 Arranque: .venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 5182
 Aquí se unen las piezas: los routers no conocen la base.
 """
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -36,6 +37,16 @@ def _error(estado, codigo, mensaje):
     return JSONResponse(status_code=estado, content=ApiError(code=codigo, message=mensaje).model_dump())
 
 
+def calentar(cache, log):
+    """Prepara la primera lectura mientras el navegador se abre (spec 0096, P21). Es la misma que haría la primera
+    petición, con el mismo cerrojo: si llega una petición mientras tanto, espera ese resultado y no se repite. Un fallo
+    no se guarda: la petición siguiente lo intenta de nuevo y lo cuenta ella. Solo se registra el tipo del error."""
+    try:
+        cache.vistas()
+    except Exception as e:  # noqa: BLE001
+        log.info("No se ha podido preparar la primera lectura (%s)", type(e).__name__)
+
+
 def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=repo_comidas, plan=plan_service,
               sincronizar=None, peso=repo_peso, huella=None):
     """huella(): lo que cambia cuando cambian los datos. Sin ella (y con un dashboard propio) no se cachea."""
@@ -47,6 +58,7 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
         # Conexiones reutilizables solo con la base real y mientras corre el servidor (spec 0096, P12)
         if dashboard is dashboard_service.respuesta:
             connection.iniciar_conjunto()
+            threading.Thread(target=calentar, args=(app.state.cache, log), daemon=True, name="calentar").start()
         try:
             yield
         finally:

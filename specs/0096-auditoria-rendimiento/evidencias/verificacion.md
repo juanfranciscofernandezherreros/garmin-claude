@@ -328,3 +328,52 @@ Commit `feat(0096): orden de copia, verificación y restauración…`. T159–T1
 ## T169 — Punto de control del bloque M (2026-12-12)
 
 Único cambio: puerto de Playwright. T165–T168 sin `[X]`; P8 sin dar por hecho. SC-021 queda para la verificación global (el resto de e2e se ejecutará en T186).
+
+## T170 — Mapa del bloque N y consolidación A–M (2026-12-12)
+
+Candidato de la rama `chore/0096-auditoria-rendimiento` frente a `origin/main`: 69 commits, 259 ficheros, +87 523 / −381 (casi todo fixtures regenerados y specs). Nada se ha publicado.
+
+### Estado por pendiente (qué hay hecho y qué no; ningún Pn se da por hecho hasta T191)
+
+| Pn | Bloque | Hecho en código | Sin hacer / decisión |
+|---|---|---|---|
+| P10, P27, P28 | A | Navegador sin `comprobar`, procedencia reproducible, compilación en frío aislada | Verificación con tandas repetidas (global) |
+| P12, P13, P14 | B | Conjunto de conexiones, huella de código con escaneo acotado | P14: sin cambio (una conexión por solicitud demostrada); conteos reales, global |
+| P15, P16 | C | Proyección jsonb del detalle usado; `leer_detalle_actividad` | Endpoint y cliente del detalle (T079), medición a 100–20 000 filas |
+| P17, P18 | D | `GET /estado`, la página ya no pide `/dashboard` | Ningún campo retirado (solape 1,8 %) |
+| P19 | E | `_como_json_de_js` en una pasada | Copia JSON de `proyectar`/`componer` se mantiene a propósito |
+| P20 | E | — | **Abierto por decisión del propietario**; reevaluar con el perfil a escala |
+| P21 | F | Montaje con marca, calentamiento, espera de puertos | Sin medir (SC-014) |
+| P22, P23 | G | Instancia ECharts reutilizada, `useEstable` | Perfil CPU×1/×4 en navegador |
+| P24, P25, P26 | G | — | No necesario, con medidas |
+| P11 | H | Fallo de la lista = error observable | HTTP real de `POST /sync` |
+| P3 | I | Validación del plan a dominio puro; arquitectura reforzada | Inventario completo, partir `comprobar.py`, lint/tipado (dependencias) |
+| P4, P7 | J | Guardas de CI/sin red, propiedades con semilla (halló un fallo) | Cobertura, hypothesis, mutación; job de rendimiento; check requerido en GitHub (administrativo) |
+| P5 | K | Límite de cuerpo por longitud, aislamiento con conexiones reutilizadas | **RLS sin políticas** (decisión del propietario); CSP; `pip-audit` |
+| P6 | L | `copia.py` y runbook | Registro de migraciones, RPO/RTO |
+| P8 | M | e2e axe y gráficas ejecutados (8/8) | Snapshots de píxeles, lector de pantalla |
+
+### P1 (T171–T174)
+
+- **Endpoints** (22): salud, `/dashboard`, `/estado`, `/vistas`, `/comparacion`, plan (4), notas (4), comidas (4), peso (3), báscula (3) y `POST /sync`. Datos: `leer_todo` (con proyección del detalle), plan y caché con ETag/304, invalidada por huella de datos y de código acotada.
+- **Invariantes** y su responsable: resultados deportivos y plan → pruebas golden (spec 0095, intactas); usuarios y transacciones → `test_repositories` (con el conjunto de conexiones, bloque K); errores y contrato → `test_openapi`/`test_dashboard`; ETag → `test_cache`. Ningún bloque de este informe cambió una fórmula deportiva ni el plan.
+- **Camino redundante:** `GET /dashboard` ya no lo usa la página (usa `/estado` y `/vistas`); sigue teniendo consumidores en pruebas, en el harness de medición y en el contrato aprobado. **No se retira** sin tu aprobación: documentado como candidato.
+- **Matriz final comparativa (T174):** preparada en `backend/tests/performance/auditoria` (API, SQL, CPU/RSS, bytes, escala, caché); su ejecución con los datos finales es T187.
+
+### P2 (T175–T178)
+
+- Diez pestañas × tres tamaños × dos temas: cubiertas por `charts.spec.ts`/`accesibilidad.spec.ts` (ejecutados parcialmente, M); modo conectado (único modo desde la spec 0095). Rutas y comportamiento sin cambios; la carga por pestaña usa `/estado` + `/vistas`. Perfiles CPU×1/×4: pendientes de medir (T187).
+
+### P9 (T179–T182)
+
+- **Duplicación revisada, sin retirar nada:** `ARQUITECTURA.md`, `CHANGELOG.md`, `docs/criterios.md`, `docs/fuente/*` y `specs/` son la fuente única de cada tema; los `*.borrador.md` de `planificacion-futura/` son material de diseño aprobado (no se tocan). La documentación generada se rehace con `docs/generar.py` (T189); hoy `comprobar.py docs` falla por descripciones nuevas pendientes en `docs/fuente/ficheros.json`. No se reescribe historia Git.
+- **Operación diaria, instalación, backup y recuperación:** `backend/db/README.md` (copia, ensayo de restauración, recuperación) y `CLAUDE.md`; la actualización de `ARQUITECTURA.md`/README es T189.
+- **Auditoría final (T182):** se hará en T191 comparando con `origin/main` (0095) y con las mediciones de T187; lo medido se separa de lo cualitativo.
+
+### Decisiones tuyas pendientes (resumen)
+
+1. P20: mantener abierto o descartar tras el perfil a escala. 2. RLS: políticas y `FORCE` (con copia previa). 3. Dependencias: `coverage`, `hypothesis`, `mutmut`, `ruff`/`mypy`, `pip-audit`. 4. Check requerido «CI / calidad obligatoria» en el ruleset de main. 5. RPO/RTO y registro de migraciones. 6. Retirar o no `GET /dashboard`. 7. CSP/`X-Frame-Options`. 8. Revisión humana con lector de pantalla.
+
+## T183 — Punto de control del bloque N (2026-12-12)
+
+Solo documentación. T171–T182 sin `[X]` (se cierran con T191); SC-022 queda para la verificación global.

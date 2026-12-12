@@ -1068,7 +1068,7 @@ Dependencias: Tras G; conservar contenido y estilo aprobado; matriz sintética, 
 
 Dependencias: Tras A–M implementados. Preparar comparación global y cobertura residual; no duplicar código de hijos, no cerrar padres antes de verificar todos sus alcances. Material de diseño aprobado: [paquete N](planificacion-futura/N-auditoria-final/spec.borrador.md), [plan](planificacion-futura/N-auditoria-final/plan.borrador.md), [tareas](planificacion-futura/N-auditoria-final/tasks.borrador.md), [recepción auxiliar](planificacion-futura/N-auditoria-final/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T170 [US19] Confirmar rutas, contratos, alcance, decisiones e interfaces de Consolidación y madurez; preparar fixtures, pruebas y evidencia por pendiente. Tras A–M implementados. Preparar comparación global y cobertura residual; no duplicar código de hijos, no cerrar padres antes de verificar todos sus alcances. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T170 [US19] Confirmar rutas, contratos, alcance, decisiones e interfaces de Consolidación y madurez; preparar fixtures, pruebas y evidencia por pendiente. Tras A–M implementados. Preparar comparación global y cobertura residual; no duplicar código de hijos, no cerrar padres antes de verificar todos sus alcances. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P1 — Backend, SQL, caché y cálculos (padre)
 

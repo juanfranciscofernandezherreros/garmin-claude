@@ -513,7 +513,7 @@ Dependencias: Tras preparar A. Conservar transacciones, aislamiento, rollback, c
 
 Dependencias: Tras B implementado. Inventariar campos/consumidores y snapshot consistente; detalle selectivo sin N+1, coordinar contrato con D. Material de diseño aprobado: [paquete C](planificacion-futura/C-lectura-historico/spec.borrador.md), [plan](planificacion-futura/C-lectura-historico/plan.borrador.md), [tareas](planificacion-futura/C-lectura-historico/tasks.borrador.md), [recepción auxiliar](planificacion-futura/C-lectura-historico/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T072 [US8] Confirmar rutas, contratos, alcance, decisiones e interfaces de Lectura eficiente del histórico y JSON; preparar fixtures, pruebas y evidencia por pendiente. Tras B implementado. Inventariar campos/consumidores y snapshot consistente; detalle selectivo sin N+1, coordinar contrato con D. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T072 [US8] Confirmar rutas, contratos, alcance, decisiones e interfaces de Lectura eficiente del histórico y JSON; preparar fixtures, pruebas y evidencia por pendiente. Tras B implementado. Inventariar campos/consumidores y snapshot consistente; detalle selectivo sin N+1, coordinar contrato con D. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P15 — Lectura eficiente del histórico (O04)
 

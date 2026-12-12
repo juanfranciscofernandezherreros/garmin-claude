@@ -196,3 +196,13 @@ Commits: P10 de7ac56, P27 dd4c22a, P28 (siguiente). Pruebas escritas y pasadas s
 ## T071 — Punto de control del bloque B (2026-12-12)
 
 Commits: P12 07f69dc, P13 c081567, P14 (prueba de no necesidad, siguiente). Ejecutadas solo las pruebas de sus módulos y las de contrato/arquitectura que tocan `crear_app` y la caché (78, OK). SC-010 (medición de conexiones y escaneos con el harness) queda para la verificación global; T059–T070 sin `[X]`.
+
+## T072 — Mapa del bloque C (2026-12-12)
+
+- **P15** (T073–T076): del JSON de detalle de cada actividad solo lee `datos_garmin._detalle_de` cinco claves (`splits`, `hr_zones`, `weather`, `series`, `exercise_sets`). `leer_todo` ya no trae el resto: la consulta proyecta esas claves en PostgreSQL (`PROYECCION_DETALLE`), dentro de la misma transacción `REPEATABLE READ READ ONLY`, sin añadir claves ausentes ni tocar valores no objeto. Resultado idéntico para los cálculos: pruebas con ruido, vacíos, parciales y nulos (`test_detalle_proyectado`), una que comprueba que el código no lea ninguna clave fuera de la lista, y la integración contra PostgreSQL efímero (`DatosTest`, 8 OK). Sin truncar el histórico ni cambiar orden o fechas. No se proyecta `datos` (resumen de cada actividad): pendiente de decidir con el perfil residual. La medición de filas, bytes, CPU y RSS a 100–20000 queda en la verificación global (SC-011).
+- **P16** (T077–T078, T080 parcial): inventario: la web recibe `details` ya procesado (`_detalle_de`) y las vistas lo usan para Actividad. Solo el repositorio: `leer_detalle_actividad(id)` da el detalle completo de una actividad del usuario activo (`NoExiste` si no existe o es de otro usuario o el id no es numérico; `None` si no tiene detalle). **No** se ha creado endpoint, ni cambiado `details` de `/dashboard`, ni el cliente: el contrato lo fija el bloque D (API por pestañas, P17/P18) y T079 (solicitud bajo demanda con caché, cancelación y respuesta obsoleta) se hará allí. P16 no está hecho.
+- **P19** (T081–T084): **sin cambio de código**. Evidencia existente: ~600 ms de los 680 ms de `leer_todo` eran convertir JSON (`perfiles.json`) y P15 los reduce en origen. Las conversiones restantes (copia por JSON en `vistas_service.componer`, serialización Pydantic) no se tocan sin un cProfile a escala tras P15: el instrumento (`perfiles.py`) ya los mide por separado. T083 y T084 quedan pendientes de ese perfil.
+
+## T085 — Punto de control del bloque C (2026-12-12)
+
+Commit P15/P16 (repositorio): ver historial. Pruebas ejecutadas: `test_detalle_proyectado` (10) y `DatosTest` (8, PostgreSQL efímero). SC-011 queda para la verificación global; T073–T084 sin `[X]` y P15, P16 y P19 sin dar por hechos.

@@ -9,7 +9,7 @@ Representa una carga ya interpretada. Se crea después de leer y procesar todas 
 | Campo | Tipo/regla | Descripción |
 |---|---|---|
 | `id` | UUID, requerido, único | Identificador aleatorio no adivinable de importación. |
-| `user_id` | UUID/texto de usuario actual, requerido | Propietario derivado de `connection.usuario_actual()`; nunca de la petición. |
+| `user_id` | BIGINT requerido, FK a `garmin.users.id` | Propietario derivado de `connection.usuario_actual()`; nunca de la petición. |
 | `creada_en` | timestamp UTC, requerido | Momento de procesado. |
 | `expira_en` | timestamp UTC, requerido; posterior a `creada_en` | Borrado del borrador y sus sesiones al caducar. Propuesta: 24 horas desde interpretación. |
 | `estado` | `lista`, `sin_sesiones`, `expirada` | Estado de ciclo de vida; se marca `lista` solo si terminó la interpretación. |
@@ -24,7 +24,7 @@ Hija de una importación. Es la representación revisable antes de crear.
 |---|---|---|
 | `id` | UUID, requerido, único | ID opaco para seleccionar la sesión. |
 | `importacion_id` | UUID, requerido, FK a importación | Importación de origen. |
-| `user_id` | UUID/texto, requerido | Repite el propietario para aplicar aislamiento en cada consulta. Debe coincidir con `importacion.user_id`. |
+| `user_id` | BIGINT requerido, FK a `garmin.users.id` | Repite el propietario para aplicar aislamiento en cada consulta. Debe coincidir con `Importacion.user_id`. |
 | `posicion` | entero, requerido, >= 0 | Orden en que se reconoció en el PDF. |
 | `fecha` | fecha ISO, opcional | Fecha que el modelo encontró respaldada en el documento. Ausente significa que la persona debe indicar fecha antes de publicar. |
 | `deporte` | enum; `carrera` en MVP | Deporte reconocido. Los incompatibles se conservan como no publicables y con aviso, sin conversión silenciosa. |
@@ -46,7 +46,7 @@ Registra idempotencia y el resultado externo, con el mínimo de información par
 | Campo | Tipo/regla | Descripción |
 |---|---|---|
 | `idempotency_key` | UUID requerido, clave única junto con `user_id` | Generado al abrir la confirmación; reutilizado por reintentos de la misma petición. |
-| `user_id` | UUID/texto requerido | Propietario actual; filtro obligatorio en cada lectura/escritura. |
+| `user_id` | BIGINT requerido, FK a `garmin.users.id` | Propietario actual; filtro obligatorio en cada lectura/escritura. |
 | `sesion_id` | UUID requerido | Sesión elegida. No se crea una fila si la sesión pertenece a otro usuario o importación expirada. |
 | `estado` | `en_progreso`, `programado`, `creado_sin_programar`, `resultado_desconocido`, `fallido` | Estado monotónico; un estado incierto o en progreso recuperado tras reinicio no vuelve a invocar la subida. |
 | `garmin_workout_id` | entero/texto nullable | ID devuelto por Garmin al subir; nunca se inventa. Se exige para reintentar únicamente programación. |

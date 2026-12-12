@@ -39,6 +39,8 @@ Fuentes: [salidas estructuradas de Ollama](https://ollama.com/blog/structured-ou
 
 **Rationale**: la dependencia ya está fijada por el proyecto y el paquete instalado expone operaciones de subida y programación de entrenamientos de carrera. Es una integración no oficial; las pruebas reemplazan el cliente por un doble.
 
+La referencia de `python-garminconnect` describe `upload_running_workout(workout)` y `schedule_workout(workout_id, date_str)`, y el formato de entrenamiento organiza `sportType`, `workoutSegments` y `workoutSteps`. La versión del repo está fijada en `0.3.20`; Claude debe construir el payload para esa versión y no copiar datos de una cuenta real. Fuentes: [documentación PyPI de garminconnect](https://pypi.org/project/garminconnect/), [referencia de métodos del repositorio](https://github.com/cyberjunky/python-garminconnect/blob/master/README.md), [modelo de entrenamiento](https://github.com/cyberjunky/python-garminconnect/blob/master/garminconnect/workout.py).
+
 **Límite de consistencia**: subir y programar son operaciones externas independientes. Persistir `en_progreso` antes de llamar y guardar el identificador de Garmin inmediatamente tras respuesta válida. Si programar falla, preservar `creado_sin_programar`; una posible repetición solo programa ese ID. Ante timeout/error ambiguo de subida, preservar `resultado_desconocido` y no repetir automáticamente.
 
 ## API local y tamaño de petición

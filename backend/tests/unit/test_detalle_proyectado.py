@@ -47,9 +47,13 @@ class ProyeccionTest(unittest.TestCase):
 
     def test_leer_todo_pide_la_proyeccion_y_conserva_la_foto_unica(self):
         con = mock.Mock()
-        con.run.side_effect = lambda sql, **k: [[1]] if "users" in sql else ([[None]] if "max(fecha)" in sql else [])
+        # Una actividad por traer: con la lectura incremental (spec 0096, P35) sin filas nuevas no se pide el detalle
+        con.run.side_effect = lambda sql, **k: ([[1]] if "users" in sql else [[7, "marca"]] if "actualizado::text FROM garmin.actividades" in sql
+                                                else ([[None]] if "max(fecha)" in sql else []))
+        garmin_data.olvidar_actividades()
         with mock.patch.object(connection, "conectar", return_value=con), mock.patch.object(connection, "_variable", return_value=""):
             garmin_data.leer_todo()
+        garmin_data.olvidar_actividades()
         sqls = [c.args[0] for c in con.run.call_args_list]
         self.assertTrue(sqls[0].startswith("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"))
         self.assertTrue(any("jsonb_each(detalle)" in q for q in sqls))

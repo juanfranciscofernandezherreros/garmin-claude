@@ -428,3 +428,25 @@ Ajuste lineal con 2500 y 5000: 239 KB por actividad sobre una base de 103 MB, qu
 | Web Hoy, escritorio claro, CPU×1 | carga visible 1,88 s; 113,9 MB transferidos; 44 207 nodos DOM |
 
 Conclusión: con 20 000 actividades el recálculo en frío tarda 15–28 s, el servidor usa hasta 4,7 GB y cada respuesta pesa 113 MB. Es lo que justifican P31 y P33; hoy no se optimiza nada de esto, solo se mide. Para tu volumen real conviene saber cuántas actividades hay.
+
+## T194 y T195 — línea base con 5000 actividades y lectura incremental (P35, 2026-12-12)
+
+Datos sintéticos y base desechable. Línea base completa en `verificacion-global/perfiles-5000-base.json` (`--capa perfiles --tamano 5000`, 1 repetición, con `tracemalloc`: los tiempos incluyen su sobrecoste).
+
+| Fase con 5000 actividades (antes) | Tiempo |
+|---|---|
+| `leer_todo` | 3118 ms (78 % es decodificar JSON; pico 664 MB) |
+| `componer_datos` | 996 ms |
+| `componer_vistas` | 3107 ms |
+| serializar dashboard / vistas | 181 / 161 ms |
+
+**T195.** `leer_todo` guarda lo ya decodificado por base y usuario y solo pide las filas nuevas o con `actualizado` distinto (actividades y diario). Medido sin `tracemalloc`, 5000 actividades:
+
+| Lectura | Antes | Después |
+|---|---|---|
+| Primera (todo) | 2420–3100 ms | 2431–2591 ms |
+| Sin cambios | 2420–3100 ms | **226 ms** |
+
+Salida idéntica a la lectura completa (comparada en JSON ordenado). Pruebas: `backend/tests/integration/test_lectura_incremental.py` (4 OK: equivalencia tras actualizar, insertar, borrar y cambiar el diario; mismo objeto sin cambios; los cálculos no modifican lo guardado; aislamiento entre usuarios) y la prueba unitaria de `leer_todo` adaptada. Integración 50 OK, contrato 44 OK, golden 2 OK, unitarias 207 OK.
+
+**Límite conocido:** si alguien cambia una fila con SQL directo sin poner `actualizado = now()`, la lectura guardada no se entera hasta reiniciar el servidor. Todas las escrituras de la aplicación lo ponen. `olvidar_actividades()` lo vacía.

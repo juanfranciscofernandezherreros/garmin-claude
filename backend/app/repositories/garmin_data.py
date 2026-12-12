@@ -2,6 +2,7 @@
 con upsert."""
 import json
 import logging
+import threading
 
 from app.domain.errors import NoExiste, PlanError
 from app.repositories import connection
@@ -258,6 +259,71 @@ def leer_detalle_actividad(actividad_id):
     return filas[0][0]
 
 
+# Lectura incremental (spec 0096, P35): lo ya decodificado se guarda y solo se piden las filas nuevas o cambiadas.
+# Los objetos guardados los comparte cada lectura: nadie aguas abajo los modifica (lo vigila una prueba).
+_FILAS = {}
+_CERROJO_FILAS = threading.Lock()
+
+
+def olvidar_actividades():
+    """Vacía lo guardado; la siguiente lectura trae todo otra vez (pruebas y cambios hechos fuera de la aplicación)."""
+    with _CERROJO_FILAS:
+        _FILAS.clear()
+
+
+def _actividades_incremental(con, usuario):
+    """[(datos, detalle)] por id. Una fila se vuelve a pedir si es nueva o su `actualizado` cambió (todas las
+    escrituras de la aplicación lo ponen a now()); las borradas desaparecen. Se guarda por base y por usuario."""
+    clave = (connection.url_base(), usuario)
+    marcas = con.run("SELECT id, actualizado::text FROM garmin.actividades WHERE user_id = :u ORDER BY id", u=usuario)
+    with _CERROJO_FILAS:
+        guardadas = _FILAS.get(clave) or {}
+    nuevas = [i for i, marca in marcas if i not in guardadas or guardadas[i][0] != marca]
+    traidas = {}
+    if nuevas:
+        if len(nuevas) == len(marcas):
+            sql, args = "WHERE user_id = :u", {"u": usuario}
+        else:
+            sql, args = "WHERE user_id = :u AND id = ANY(:ids)", {"u": usuario, "ids": nuevas}
+        marca_de = dict(marcas)
+        for i, datos, detalle in con.run(f"SELECT id, datos, {PROYECCION_DETALLE} AS detalle FROM garmin.actividades {sql}",
+                                         **args):
+            traidas[i] = (marca_de[i], datos, detalle)
+    vigentes = {i: (traidas.get(i) or guardadas[i]) for i, _ in marcas if i in traidas or i in guardadas}
+    with _CERROJO_FILAS:
+        _FILAS[clave] = vigentes
+    return [(vigentes[i][1], vigentes[i][2]) for i, _ in marcas if i in vigentes]
+
+
+def _diario_incremental(con, usuario):
+    """{tipo: {fecha: datos}} con la misma lectura incremental que las actividades (spec 0096, P35)."""
+    clave = (connection.url_base(), usuario, "diario")
+    marcas = con.run("SELECT tipo, fecha::text, actualizado::text FROM garmin.diario WHERE user_id = :u ORDER BY fecha",
+                     u=usuario)
+    with _CERROJO_FILAS:
+        guardadas = _FILAS.get(clave) or {}
+    cambiadas = [(t, f) for t, f, m in marcas if guardadas.get((t, f), (None,))[0] != m]
+    traidas = {}
+    if cambiadas:
+        todas = len(cambiadas) == len(marcas)
+        filas = con.run("SELECT tipo, fecha::text, datos FROM garmin.diario WHERE user_id = :u" + ("" if todas else
+                        " AND (tipo, fecha) IN (SELECT t, f::date FROM unnest(CAST(:t AS text[]), CAST(:f AS text[])) AS x(t, f))"),
+                        **({"u": usuario} if todas else {"u": usuario, "t": [t for t, _ in cambiadas],
+                                                         "f": [f for _, f in cambiadas]}))
+        marca_de = {(t, f): m for t, f, m in marcas}
+        for t, f, datos in filas:
+            traidas[(t, f)] = (marca_de[(t, f)], datos)
+    vigentes = {(t, f): (traidas.get((t, f)) or guardadas[(t, f)]) for t, f, _ in marcas
+                if (t, f) in traidas or (t, f) in guardadas}
+    with _CERROJO_FILAS:
+        _FILAS[clave] = vigentes
+    diario = {t: {} for t in DIARIOS}
+    for t, f, _ in marcas:
+        if (t, f) in vigentes:
+            diario.setdefault(t, {})[f] = vigentes[(t, f)][1]
+    return diario
+
+
 def leer_todo():
     """Todo lo que necesita el generador, pidiendo cada tabla de una vez."""
     con = connection.conectar()
@@ -265,11 +331,8 @@ def leer_todo():
         # Una sola foto de las tablas aunque haya una sincronización a la vez
         con.run("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
         usuario = connection.usuario_actual(con)
-        filas = con.run(f"SELECT datos, {PROYECCION_DETALLE} AS detalle FROM garmin.actividades WHERE user_id = :u ORDER BY id",
-                        u=usuario)
-        diario = {t: {} for t in DIARIOS}
-        for tipo, fecha, datos in con.run("SELECT tipo, fecha, datos FROM garmin.diario WHERE user_id = :u ORDER BY fecha", u=usuario):
-            diario.setdefault(tipo, {})[fecha.isoformat()] = datos
+        filas = _actividades_incremental(con, usuario)
+        diario = _diario_incremental(con, usuario)
         metricas = dict(con.run("SELECT nombre, datos FROM garmin.metricas WHERE user_id = :u", u=usuario))
         pesos = {"garmin": {}, "manual": {}}
         for fecha, origen, kg in con.run("SELECT fecha, origen, kg FROM garmin.pesos WHERE user_id = :u ORDER BY fecha", u=usuario):

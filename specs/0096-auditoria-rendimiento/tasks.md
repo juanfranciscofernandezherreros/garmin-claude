@@ -372,22 +372,22 @@ Dependencias: Comenzar tras T043. Prioridad: procedencia y aislamiento antes de 
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** `frontend/tests/lib/servidor_fixtures.py`, `frontend/tests/lib/navegador.cjs`, `frontend/tests/performance/benchmark.cjs`.
 
-- [ ] T045 [US6] [P10-A] Localizar referencia obsoleta `comprobar._buscar_navegador` y mecanismo actual de descubrimiento de navegador; reproducir de forma estática el flujo y error documentado. (FR-015)
+- [X] T045 [US6] [P10-A] Localizar referencia obsoleta `comprobar._buscar_navegador` y mecanismo actual de descubrimiento de navegador; reproducir de forma estática el flujo y error documentado. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de benchmark reparado, pruebas y guía.
   - **Verificación final (SC-009):** ejecución histórica con fixtures, JSON válido, cero errores no previstos, código de salida correcto y sin red real; registrar no comparabilidad si existe. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T046 [US6] [P10-B] Reutilizar detector existente o extraer helper de pruebas mínimo; conservar contrato de servidor fixture y puertos propios. (FR-015)
+- [X] T046 [US6] [P10-B] Reutilizar detector existente o extraer helper de pruebas mínimo; conservar contrato de servidor fixture y puertos propios. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de benchmark reparado, pruebas y guía.
   - **Verificación final (SC-009):** ejecución histórica con fixtures, JSON válido, cero errores no previstos, código de salida correcto y sin red real; registrar no comparabilidad si existe. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T047 [US6] [P10-C] Mantener CLI histórica, metodología 5 muestras y CPU ×4; separar nueva metodología si no es comparable; añadir casos de navegador ausente/puerto ocupado y limpieza. (FR-015)
+- [X] T047 [US6] [P10-C] Mantener CLI histórica, metodología 5 muestras y CPU ×4; separar nueva metodología si no es comparable; añadir casos de navegador ausente/puerto ocupado y limpieza. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de benchmark reparado, pruebas y guía.
   - **Verificación final (SC-009):** ejecución histórica con fixtures, JSON válido, cero errores no previstos, código de salida correcto y sin red real; registrar no comparabilidad si existe. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T048 [US6] [P10-D] Preparar comando documentado de ejecución y comparación con 0093/0094 solo si las condiciones son equivalentes. (FR-015)
+- [X] T048 [US6] [P10-D] Preparar comando documentado de ejecución y comparación con 0093/0094 solo si las condiciones son equivalentes. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de benchmark reparado, pruebas y guía.
   - **Verificación final (SC-009):** ejecución histórica con fixtures, JSON válido, cero errores no previstos, código de salida correcto y sin red real; registrar no comparabilidad si existe. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -396,22 +396,22 @@ Dependencias: Comenzar tras T043. Prioridad: procedencia y aislamiento antes de 
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** `backend/tests/performance/auditoria/medidas.py`, supervisor, data-model y guía.
 
-- [ ] T049 [US6] [P27-A] Definir identidad de ejecución: SHA completo de producto/medidor, versión del formato, estado de trabajo y hash de archivos permitidos del harness/fixtures; no leer .env, data/ ni paths privados. (FR-015)
+- [X] T049 [US6] [P27-A] Definir identidad de ejecución: SHA completo de producto/medidor, versión del formato, estado de trabajo y hash de archivos permitidos del harness/fixtures; no leer .env, data/ ni paths privados. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de metadatos verificables, tests, guía y evidencias nuevas identificables.
   - **Verificación final (SC-009):** reconstruir código de medición de una ejecución nueva y repetir selección; no reescribir ni certificar retroactivamente evidencias 0096 con A-002. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T050 [US6] [P27-B] Implementar modo reproducible que exija commit identificable y árbol permitido limpio, o capture huella explícita de cambios autorizados; no presentar dirty run como reproducible desde HEAD. (FR-015)
+- [X] T050 [US6] [P27-B] Implementar modo reproducible que exija commit identificable y árbol permitido limpio, o capture huella explícita de cambios autorizados; no presentar dirty run como reproducible desde HEAD. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de metadatos verificables, tests, guía y evidencias nuevas identificables.
   - **Verificación final (SC-009):** reconstruir código de medición de una ejecución nueva y repetir selección; no reescribir ni certificar retroactivamente evidencias 0096 con A-002. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T051 [US6] [P27-C] Registrar entorno, semilla, fecha, cardinalidades, configuración, comando sanitizado, n y método; actualizar validación/esquema de evidencia compatible o versionado. (FR-015)
+- [X] T051 [US6] [P27-C] Registrar entorno, semilla, fecha, cardinalidades, configuración, comando sanitizado, n y método; actualizar validación/esquema de evidencia compatible o versionado. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de metadatos verificables, tests, guía y evidencias nuevas identificables.
   - **Verificación final (SC-009):** reconstruir código de medición de una ejecución nueva y repetir selección; no reescribir ni certificar retroactivamente evidencias 0096 con A-002. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T052 [US6] [P27-D] Escribir casos de commit limpio, dirty, hash cambiado, archivo no permitido, sanitización y comparación no equivalente; preparar repetición seleccionada de baseline futura. (FR-015)
+- [X] T052 [US6] [P27-D] Escribir casos de commit limpio, dirty, hash cambiado, archivo no permitido, sanitización y comparación no equivalente; preparar repetición seleccionada de baseline futura. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de metadatos verificables, tests, guía y evidencias nuevas identificables.
   - **Verificación final (SC-009):** reconstruir código de medición de una ejecución nueva y repetir selección; no reescribir ni certificar retroactivamente evidencias 0096 con A-002. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -420,27 +420,27 @@ Dependencias: Comenzar tras T043. Prioridad: procedencia y aislamiento antes de 
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** `backend/tests/performance/auditoria/arranque.py`, `frontend/montaje.py` y harness.
 
-- [ ] T053 [US6] [P28-A] Identificar uso de `frontend/dist-react/.huella`, salida real y efecto de build fallido según A-001; definir carpeta temporal de compilación con dependencias existentes de forma segura. (FR-015)
+- [X] T053 [US6] [P28-A] Identificar uso de `frontend/dist-react/.huella`, salida real y efecto de build fallido según A-001; definir carpeta temporal de compilación con dependencias existentes de forma segura. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de compilación aislada, tests y guía.
   - **Verificación final (SC-009):** hashes de artefactos preexistentes idénticos antes/después en copia de prueba, ausencia de temporales propios tras fallo, medición reproducible; no alterar A-001 histórico. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T054 [US6] [P28-B] Adaptar harness para build y marcas exclusivamente en destino propio; si requiere cambio de producción, crear spec explícita y aprobarlo, no cambiarlo encubiertamente. (FR-015)
+- [X] T054 [US6] [P28-B] Adaptar harness para build y marcas exclusivamente en destino propio; si requiere cambio de producción, crear spec explícita y aprobarlo, no cambiarlo encubiertamente. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de compilación aislada, tests y guía.
   - **Verificación final (SC-009):** hashes de artefactos preexistentes idénticos antes/después en copia de prueba, ausencia de temporales propios tras fallo, medición reproducible; no alterar A-001 histórico. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T055 [US6] [P28-C] Asegurar propiedad de temporales/procesos, limpieza en éxito/fallo y no modificar ni borrar build local preexistente; mantener condiciones de medición realistas y distinguir preparación de cronómetro. (FR-015)
+- [X] T055 [US6] [P28-C] Asegurar propiedad de temporales/procesos, limpieza en éxito/fallo y no modificar ni borrar build local preexistente; mantener condiciones de medición realistas y distinguir preparación de cronómetro. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de compilación aislada, tests y guía.
   - **Verificación final (SC-009):** hashes de artefactos preexistentes idénticos antes/después en copia de prueba, ausencia de temporales propios tras fallo, medición reproducible; no alterar A-001 histórico. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T056 [US6] [P28-D] Escribir tests con build preexistente ficticio, compilación exitosa/fallida, excepción y puertos ocupados; preparar evidencia de integridad y repetición. (FR-015)
+- [X] T056 [US6] [P28-D] Escribir tests con build preexistente ficticio, compilación exitosa/fallida, excepción y puertos ocupados; preparar evidencia de integridad y repetición. (FR-015)
   - **Dependencias:** preparación T044, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de compilación aislada, tests y guía.
   - **Verificación final (SC-009):** hashes de artefactos preexistentes idénticos antes/después en copia de prueba, ausencia de temporales propios tras fallo, medición reproducible; no alterar A-001 histórico. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T057 [US6] Punto de control de implementación A: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-009.
+- [X] T057 [US6] Punto de control de implementación A: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-009.
 
 
 ### Bloque B — Conexiones PostgreSQL y caché (US7, FR-016, SC-010)
@@ -453,22 +453,22 @@ Dependencias: Tras preparar A. Conservar transacciones, aislamiento, rollback, c
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** `backend/app/repositories/connection.py`, ciclo de vida API, repositorios.
 
-- [ ] T059 [US7] [P12-A] Inventariar consumidores de conectar(), propiedad de conexiones, transacciones, read-only, aislamiento, excepciones y cierre; seleccionar pool acotado o alternativa mínima, justificar tamaño y dependencia si nueva. (FR-016)
+- [X] T059 [US7] [P12-A] Inventariar consumidores de conectar(), propiedad de conexiones, transacciones, read-only, aislamiento, excepciones y cierre; seleccionar pool acotado o alternativa mínima, justificar tamaño y dependencia si nueva. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de gestor y configuración acotados, tests, métricas y docs.
   - **Verificación final (SC-010):** API caliente p95 frente a 228 ms, conexión antes 80–100 ms; objetivo conjunto P12/P13 ≤60 ms p95 (tentativo), no adjudicar todo a P12; 304, invalidación, concurrencia, aislamiento, fallos y sin fuga de recursos. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T060 [US7] [P12-B] Implementar adquisición/devolución segura, rollback y limpieza de estado en todos los caminos, comprobación de conexión rota y timeout; impedir compartir transacciones entre peticiones/usuarios. (FR-016)
+- [X] T060 [US7] [P12-B] Implementar adquisición/devolución segura, rollback y limpieza de estado en todos los caminos, comprobación de conexión rota y timeout; impedir compartir transacciones entre peticiones/usuarios. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de gestor y configuración acotados, tests, métricas y docs.
   - **Verificación final (SC-010):** API caliente p95 frente a 228 ms, conexión antes 80–100 ms; objetivo conjunto P12/P13 ≤60 ms p95 (tentativo), no adjudicar todo a P12; 304, invalidación, concurrencia, aislamiento, fallos y sin fuga de recursos. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T061 [US7] [P12-C] Integrar inicio/cierre en ciclo de vida API y preservar comportamiento CLI; no desactivar TLS, defensas o filtros por usuario. Medir/recontar conexiones mediante harness, sin logs de DSN. (FR-016)
+- [X] T061 [US7] [P12-C] Integrar inicio/cierre en ciclo de vida API y preservar comportamiento CLI; no desactivar TLS, defensas o filtros por usuario. Medir/recontar conexiones mediante harness, sin logs de DSN. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de gestor y configuración acotados, tests, métricas y docs.
   - **Verificación final (SC-010):** API caliente p95 frente a 228 ms, conexión antes 80–100 ms; objetivo conjunto P12/P13 ≤60 ms p95 (tentativo), no adjudicar todo a P12; 304, invalidación, concurrencia, aislamiento, fallos y sin fuga de recursos. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T062 [US7] [P12-D] Escribir tests de concurrencia, agotamiento, reconexión, rollback, reutilización, cierre y dos usuarios sintéticos; preservar consistencia de lectura y escritura. (FR-016)
+- [X] T062 [US7] [P12-D] Escribir tests de concurrencia, agotamiento, reconexión, rollback, reutilización, cierre y dos usuarios sintéticos; preservar consistencia de lectura y escritura. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de gestor y configuración acotados, tests, métricas y docs.
   - **Verificación final (SC-010):** API caliente p95 frente a 228 ms, conexión antes 80–100 ms; objetivo conjunto P12/P13 ≤60 ms p95 (tentativo), no adjudicar todo a P12; 304, invalidación, concurrencia, aislamiento, fallos y sin fuga de recursos. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -477,22 +477,22 @@ Dependencias: Tras preparar A. Conservar transacciones, aislamiento, rollback, c
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** `backend/app/services/dashboard_cache.py` y helper de código en disco (confirmar).
 
-- [ ] T063 [US7] [P13-A] Identificar cuándo se usa la marca de código y aviso de reinicio; definir semántica de cambios, incluyendo añadir/eliminar fichero y entornos empaquetados. (FR-016)
+- [X] T063 [US7] [P13-A] Identificar cuándo se usa la marca de código y aviso de reinicio; definir semántica de cambios, incluyendo añadir/eliminar fichero y entornos empaquetados. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de implementación y pruebas, métrica de escaneo y aviso.
   - **Verificación final (SC-010):** reducir coste de 35–45 ms por petición sin perder detección acordada; comparar p50/p95/304 junto con P12 y conservar contenido. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T064 [US7] [P13-B] Diseñar cache de huella, invalidación/evento/intervalo acotado según semántica aprobada; evitar watcher o servicio innecesario. Mantener bloqueo seguro y no ocultar cambios. (FR-016)
+- [X] T064 [US7] [P13-B] Diseñar cache de huella, invalidación/evento/intervalo acotado según semántica aprobada; evitar watcher o servicio innecesario. Mantener bloqueo seguro y no ocultar cambios. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de implementación y pruebas, métrica de escaneo y aviso.
   - **Verificación final (SC-010):** reducir coste de 35–45 ms por petición sin perder detección acordada; comparar p50/p95/304 junto con P12 y conservar contenido. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T065 [US7] [P13-C] Integrar con caché dashboard/vistas y preservar ETag, fresco, fecha y error; documentar latencia máxima de detección si cambia. (FR-016)
+- [X] T065 [US7] [P13-C] Integrar con caché dashboard/vistas y preservar ETag, fresco, fecha y error; documentar latencia máxima de detección si cambia. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de implementación y pruebas, métrica de escaneo y aviso.
   - **Verificación final (SC-010):** reducir coste de 35–45 ms por petición sin perder detección acordada; comparar p50/p95/304 junto con P12 y conservar contenido. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T066 [US7] [P13-D] Escribir casos de hit repetido, cambio/alta/baja de fichero sintético, concurrencia y reinicio; instrumentar recuento de escaneos. (FR-016)
+- [X] T066 [US7] [P13-D] Escribir casos de hit repetido, cambio/alta/baja de fichero sintético, concurrencia y reinicio; instrumentar recuento de escaneos. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de implementación y pruebas, métrica de escaneo y aviso.
   - **Verificación final (SC-010):** reducir coste de 35–45 ms por petición sin perder detección acordada; comparar p50/p95/304 junto con P12 y conservar contenido. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -501,17 +501,17 @@ Dependencias: Tras preparar A. Conservar transacciones, aislamiento, rollback, c
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** `backend/app/repositories/huella.py`, caché y escrituras.
 
-- [ ] T067 [US7] [P14-A] Revisar coste residual de huella (antes ~6 ms SQL) tras reutilizar conexiones y separar consulta de conexión; decidir con evidencia si merece modificación. (FR-016)
+- [X] T067 [US7] [P14-A] Revisar coste residual de huella (antes ~6 ms SQL) tras reutilizar conexiones y separar consulta de conexión; decidir con evidencia si merece modificación. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de estudio residual, decisión aprobada y código/tests solo si justificado.
   - **Verificación final (SC-010):** huella correcta y reducción demostrada sin perder invalidaciones; si no compensa, registrar descarte motivado aprobado, no marcar como optimización implementada. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T068 [US7] [P14-B] Si merece, diseñar alternativa mínima que cubra inserciones, cambios, borrados, fechas y todas las escrituras relevantes; estudiar concurrencia y cambios fuera de aplicación sin prometer detectarlos si no son requisito. (FR-016)
+- [X] T068 [US7] [P14-B] Si merece, diseñar alternativa mínima que cubra inserciones, cambios, borrados, fechas y todas las escrituras relevantes; estudiar concurrencia y cambios fuera de aplicación sin prometer detectarlos si no son requisito. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de estudio residual, decisión aprobada y código/tests solo si justificado.
   - **Verificación final (SC-010):** huella correcta y reducción demostrada sin perder invalidaciones; si no compensa, registrar descarte motivado aprobado, no marcar como optimización implementada. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T069 [US7] [P14-C] Implementar solo opción aprobada; si exige cambios de esquema o política de caché, revisar spec/migración antes. No introducir TTL que permita obsolescencia no aprobada. (FR-016)
+- [X] T069 [US7] [P14-C] Implementar solo opción aprobada; si exige cambios de esquema o política de caché, revisar spec/migración antes. No introducir TTL que permita obsolescencia no aprobada. (FR-016)
   - **Dependencias:** preparación T058, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de estudio residual, decisión aprobada y código/tests solo si justificado.
   - **Verificación final (SC-010):** huella correcta y reducción demostrada sin perder invalidaciones; si no compensa, registrar descarte motivado aprobado, no marcar como optimización implementada. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -521,7 +521,7 @@ Dependencias: Tras preparar A. Conservar transacciones, aislamiento, rollback, c
   - **Entregable:** parte correspondiente de estudio residual, decisión aprobada y código/tests solo si justificado.
   - **Verificación final (SC-010):** huella correcta y reducción demostrada sin perder invalidaciones; si no compensa, registrar descarte motivado aprobado, no marcar como optimización implementada. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T071 [US7] Punto de control de implementación B: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-010.
+- [X] T071 [US7] Punto de control de implementación B: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-010.
 
 
 ### Bloque C — Lectura eficiente del histórico y JSON (US8, FR-017, SC-011)
@@ -534,22 +534,22 @@ Dependencias: Tras B implementado. Inventariar campos/consumidores y snapshot co
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** `backend/app/repositories/garmin_data.py`, servicios de dashboard y vistas.
 
-- [ ] T073 [US8] [P15-A] Mapear campos y detalle consumidos por cada cálculo, rango, plan y vista, con tests golden de referencia; distinguir datos imprescindibles de carga innecesaria. (FR-017)
+- [X] T073 [US8] [P15-A] Mapear campos y detalle consumidos por cada cálculo, rango, plan y vista, con tests golden de referencia; distinguir datos imprescindibles de carga innecesaria. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de repositorio/servicios optimizados, mapa de campos y golden tests.
   - **Verificación final (SC-011):** leer_todo 680 ms de referencia y reconstrucción 1–1,4 s; meta conjunta P15/P16/P19 p50 ≤600 ms con 500; reducir memoria y bytes sin cambiar cálculos, reportar p95 cuando n suficiente. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T074 [US8] [P15-B] Diseñar consultas/proyecciones selectivas y materialización por necesidad manteniendo consistencia transaccional y orden/fechas; no truncar histórico necesario para carga/forma. (FR-017)
+- [X] T074 [US8] [P15-B] Diseñar consultas/proyecciones selectivas y materialización por necesidad manteniendo consistencia transaccional y orden/fechas; no truncar histórico necesario para carga/forma. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de repositorio/servicios optimizados, mapa de campos y golden tests.
   - **Verificación final (SC-011):** leer_todo 680 ms de referencia y reconstrucción 1–1,4 s; meta conjunta P15/P16/P19 p50 ≤600 ms con 500; reducir memoria y bytes sin cambiar cálculos, reportar p95 cuando n suficiente. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T075 [US8] [P15-C] Implementar lectura optimizada y adaptar consumidores internos aprobados; evitar N+1, medir filas/bytes y conservar resultados exactos o tolerancias explícitamente aprobadas. (FR-017)
+- [X] T075 [US8] [P15-C] Implementar lectura optimizada y adaptar consumidores internos aprobados; evitar N+1, medir filas/bytes y conservar resultados exactos o tolerancias explícitamente aprobadas. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de repositorio/servicios optimizados, mapa de campos y golden tests.
   - **Verificación final (SC-011):** leer_todo 680 ms de referencia y reconstrucción 1–1,4 s; meta conjunta P15/P16/P19 p50 ≤600 ms con 500; reducir memoria y bytes sin cambiar cálculos, reportar p95 cuando n suficiente. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T076 [US8] [P15-D] Escribir pruebas de equivalencia de 100/500/2500/5000/20000 o límite, datos vacíos, métricas opcionales y detalles extensos; instrumentar CPU, RSS y lectura. (FR-017)
+- [X] T076 [US8] [P15-D] Escribir pruebas de equivalencia de 100/500/2500/5000/20000 o límite, datos vacíos, métricas opcionales y detalles extensos; instrumentar CPU, RSS y lectura. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de repositorio/servicios optimizados, mapa de campos y golden tests.
   - **Verificación final (SC-011):** leer_todo 680 ms de referencia y reconstrucción 1–1,4 s; meta conjunta P15/P16/P19 p50 ≤600 ms con 500; reducir memoria y bytes sin cambiar cálculos, reportar p95 cuando n suficiente. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -558,22 +558,22 @@ Dependencias: Tras B implementado. Inventariar campos/consumidores y snapshot co
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** repositorio de actividades, API/schemas, cliente y vista Actividad.
 
-- [ ] T077 [US8] [P16-A] Distinguir detalle usado por cálculos, resumen de lista y detalle solicitado; inventariar IDs, datos ausentes y requisitos de autorización local/usuario. (FR-017)
+- [X] T077 [US8] [P16-A] Distinguir detalle usado por cálculos, resumen de lista y detalle solicitado; inventariar IDs, datos ausentes y requisitos de autorización local/usuario. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de acceso selectivo, cliente y tests de contrato si corresponde.
   - **Verificación final (SC-011):** equivalencia de detalle y cálculos, descarga inicial reducida y latencia de detalle no degradada; no desplazar coste a una cascada de peticiones. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T078 [US8] [P16-B] Diseñar lectura por ID y, si procede, endpoint/contrato versionado o adaptación compatible aprobada; no extraer datos imprescindibles del cálculo. (FR-017)
+- [X] T078 [US8] [P16-B] Diseñar lectura por ID y, si procede, endpoint/contrato versionado o adaptación compatible aprobada; no extraer datos imprescindibles del cálculo. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de acceso selectivo, cliente y tests de contrato si corresponde.
   - **Verificación final (SC-011):** equivalencia de detalle y cálculos, descarga inicial reducida y latencia de detalle no degradada; no desplazar coste a una cascada de peticiones. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T079 [US8] [P16-C] Integrar solicitud bajo demanda con caché por ID/versión, cancelación, loading/error y protección contra respuesta obsoleta al cambiar de actividad. (FR-017)
+- [X] T079 [US8] [P16-C] Integrar solicitud bajo demanda con caché por ID/versión, cancelación, loading/error y protección contra respuesta obsoleta al cambiar de actividad. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de acceso selectivo, cliente y tests de contrato si corresponde.
   - **Verificación final (SC-011):** equivalencia de detalle y cálculos, descarga inicial reducida y latencia de detalle no degradada; no desplazar coste a una cascada de peticiones. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T080 [US8] [P16-D] Escribir pruebas de ID válido/inexistente/otro usuario, datos parciales, cambio rápido, invalidación, detalle y comparación; medir bytes iniciales frente a detalle solicitado. (FR-017)
+- [X] T080 [US8] [P16-D] Escribir pruebas de ID válido/inexistente/otro usuario, datos parciales, cambio rápido, invalidación, detalle y comparación; medir bytes iniciales frente a detalle solicitado. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de acceso selectivo, cliente y tests de contrato si corresponde.
   - **Verificación final (SC-011):** equivalencia de detalle y cálculos, descarga inicial reducida y latencia de detalle no degradada; no desplazar coste a una cascada de peticiones. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -582,27 +582,27 @@ Dependencias: Tras B implementado. Inventariar campos/consumidores y snapshot co
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas.
 
-- [ ] T081 [US8] [P19-A] Identificar conversiones pg8000/JSON, materializaciones, Pydantic, serialización y parsing duplicados con evidencia de cProfile; separar tiempos solapados. (FR-017)
+- [X] T081 [US8] [P19-A] Identificar conversiones pg8000/JSON, materializaciones, Pydantic, serialización y parsing duplicados con evidencia de cProfile; separar tiempos solapados. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios selectivos, pruebas y perfil comparativo.
   - **Verificación final (SC-011):** reducción demostrada frente a perfil leer_todo/serializar_dashboard, sin pérdida de precisión o contrato; objetivo combinado P15–P19, no sumar ganancias solapadas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T082 [US8] [P19-B] Diseñar representación única y conversiones mínimas preservando precisión, tipos, nulos, fechas y campos opcionales; no cambiar librerías sin justificación/aprobación. (FR-017)
+- [X] T082 [US8] [P19-B] Diseñar representación única y conversiones mínimas preservando precisión, tipos, nulos, fechas y campos opcionales; no cambiar librerías sin justificación/aprobación. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios selectivos, pruebas y perfil comparativo.
   - **Verificación final (SC-011):** reducción demostrada frente a perfil leer_todo/serializar_dashboard, sin pérdida de precisión o contrato; objetivo combinado P15–P19, no sumar ganancias solapadas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T083 [US8] [P19-C] Implementar eliminación de conversiones redundantes, evitar copias innecesarias y validar que no se filtran estructuras internas ni cambian contratos. (FR-017)
+- [X] T083 [US8] [P19-C] Implementar eliminación de conversiones redundantes, evitar copias innecesarias y validar que no se filtran estructuras internas ni cambian contratos. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios selectivos, pruebas y perfil comparativo.
   - **Verificación final (SC-011):** reducción demostrada frente a perfil leer_todo/serializar_dashboard, sin pérdida de precisión o contrato; objetivo combinado P15–P19, no sumar ganancias solapadas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T084 [US8] [P19-D] Escribir tests de igualdad semántica, casos límite y estructuras grandes; preparar medición de CPU, heap, RSS, bytes y coste de serialización aislado. (FR-017)
+- [X] T084 [US8] [P19-D] Escribir tests de igualdad semántica, casos límite y estructuras grandes; preparar medición de CPU, heap, RSS, bytes y coste de serialización aislado. (FR-017)
   - **Dependencias:** preparación T072, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios selectivos, pruebas y perfil comparativo.
   - **Verificación final (SC-011):** reducción demostrada frente a perfil leer_todo/serializar_dashboard, sin pérdida de precisión o contrato; objetivo combinado P15–P19, no sumar ganancias solapadas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T085 [US8] Punto de control de implementación C: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-011.
+- [X] T085 [US8] Punto de control de implementación C: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-011.
 
 
 ### Bloque D — API por pestañas y redundancia (US9, FR-018, SC-012)
@@ -615,22 +615,22 @@ Dependencias: Tras C. Inventariar contrato y duplicidad semántica antes de elim
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** routers/schemas API, `docs/openapi-v1.json`, cliente generado y `frontend/src/`.
 
-- [ ] T087 [US9] [P17-A] Matriz de los diez consumidores y campos por operación, datos compartidos, dependencias, frecuencia, caché y escrituras; definir contrato aprobado y presupuesto por pestaña. (FR-018)
+- [X] T087 [US9] [P17-A] Matriz de los diez consumidores y campos por operación, datos compartidos, dependencias, frecuencia, caché y escrituras; definir contrato aprobado y presupuesto por pestaña. (FR-018)
   - **Dependencias:** preparación T086, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de contratos aprobados, schemas, cliente, matriz de payloads.
   - **Verificación final (SC-012):** 7,4 MB con 500 y 59 MB con 5000 de referencia; meta tentativa ≤1 MB de carga inicial ordinaria con 500 (compresión/método explícitos, sin detalle solicitado); equivalencia, API check, regresión de latencia y accesibilidad. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T088 [US9] [P17-B] Diseñar respuestas selectivas, agrupación de datos comunes, claves y versiones de caché, compatibilidad o migración explícita de clientes; evitar endpoints por componente sin necesidad. (FR-018)
+- [X] T088 [US9] [P17-B] Diseñar respuestas selectivas, agrupación de datos comunes, claves y versiones de caché, compatibilidad o migración explícita de clientes; evitar endpoints por componente sin necesidad. (FR-018)
   - **Dependencias:** preparación T086, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de contratos aprobados, schemas, cliente, matriz de payloads.
   - **Verificación final (SC-012):** 7,4 MB con 500 y 59 MB con 5000 de referencia; meta tentativa ≤1 MB de carga inicial ordinaria con 500 (compresión/método explícitos, sin detalle solicitado); equivalencia, API check, regresión de latencia y accesibilidad. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T089 [US9] [P17-C] Implementar backend y cliente coordinados, tipos OpenAPI regenerados por mecanismo oficial, carga inicial y navegación sin cascadas innecesarias; conservar invalidación y estados offline/no disponible existentes. (FR-018)
+- [X] T089 [US9] [P17-C] Implementar backend y cliente coordinados, tipos OpenAPI regenerados por mecanismo oficial, carga inicial y navegación sin cascadas innecesarias; conservar invalidación y estados offline/no disponible existentes. (FR-018)
   - **Dependencias:** preparación T086, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de contratos aprobados, schemas, cliente, matriz de payloads.
   - **Verificación final (SC-012):** 7,4 MB con 500 y 59 MB con 5000 de referencia; meta tentativa ≤1 MB de carga inicial ordinaria con 500 (compresión/método explícitos, sin detalle solicitado); equivalencia, API check, regresión de latencia y accesibilidad. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T090 [US9] [P17-D] Escribir contratos, e2e de diez pestañas, escrituras con invalidación, errores, navegación rápida y compatibilidad acordada; preparar comparación de bytes y peticiones por tamaño. (FR-018)
+- [X] T090 [US9] [P17-D] Escribir contratos, e2e de diez pestañas, escrituras con invalidación, errores, navegación rápida y compatibilidad acordada; preparar comparación de bytes y peticiones por tamaño. (FR-018)
   - **Dependencias:** preparación T086, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de contratos aprobados, schemas, cliente, matriz de payloads.
   - **Verificación final (SC-012):** 7,4 MB con 500 y 59 MB con 5000 de referencia; meta tentativa ≤1 MB de carga inicial ordinaria con 500 (compresión/método explícitos, sin detalle solicitado); equivalencia, API check, regresión de latencia y accesibilidad. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -639,27 +639,27 @@ Dependencias: Tras C. Inventariar contrato y duplicidad semántica antes de elim
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. No está demostrada aún la duplicidad semántica.
 
-- [ ] T091 [US9] [P18-A] Comparar campos y valores de dashboard/vistas con fixture sintético, esquema, identidad, cardinalidad y propósito; diferenciar coincidencia de contenido de duplicidad semántica. (FR-018)
+- [X] T091 [US9] [P18-A] Comparar campos y valores de dashboard/vistas con fixture sintético, esquema, identidad, cardinalidad y propósito; diferenciar coincidencia de contenido de duplicidad semántica. (FR-018)
   - **Dependencias:** preparación T086, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de informe cuantitativo y cambio condicional.
   - **Verificación final (SC-012):** reducción medible de redundancia sin pérdida; si no confirmada, decisión de descarte aprobada y evidencia, no beneficio inventado. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T092 [US9] [P18-B] Cuantificar bytes redundantes y consumidores; proponer fuente única o referencia compartida únicamente para duplicación confirmada. (FR-018)
+- [X] T092 [US9] [P18-B] Cuantificar bytes redundantes y consumidores; proponer fuente única o referencia compartida únicamente para duplicación confirmada. (FR-018)
   - **Dependencias:** preparación T086, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de informe cuantitativo y cambio condicional.
   - **Verificación final (SC-012):** reducción medible de redundancia sin pérdida; si no confirmada, decisión de descarte aprobada y evidencia, no beneficio inventado. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T093 [US9] [P18-C] Aplicar cambio aprobado junto a contrato de P17, mantener versiones, estados y equivalencia; si no hay ganancia, no eliminar por estética. (FR-018)
+- [X] T093 [US9] [P18-C] Aplicar cambio aprobado junto a contrato de P17, mantener versiones, estados y equivalencia; si no hay ganancia, no eliminar por estética. (FR-018)
   - **Dependencias:** preparación T086, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de informe cuantitativo y cambio condicional.
   - **Verificación final (SC-012):** reducción medible de redundancia sin pérdida; si no confirmada, decisión de descarte aprobada y evidencia, no beneficio inventado. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T094 [US9] [P18-D] Escribir comprobaciones campo a campo, compatibilidad y volumen; documentar campos que permanecen duplicados por necesidad. (FR-018)
+- [X] T094 [US9] [P18-D] Escribir comprobaciones campo a campo, compatibilidad y volumen; documentar campos que permanecen duplicados por necesidad. (FR-018)
   - **Dependencias:** preparación T086, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de informe cuantitativo y cambio condicional.
   - **Verificación final (SC-012):** reducción medible de redundancia sin pérdida; si no confirmada, decisión de descarte aprobada y evidencia, no beneficio inventado. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T095 [US9] Punto de control de implementación D: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-012.
+- [X] T095 [US9] Punto de control de implementación D: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-012.
 
 
 ### Bloque E — Cálculos incrementales (US10, FR-019, SC-013)
@@ -672,7 +672,7 @@ Dependencias: Tras C/D. Mapa fuente→vistas e invalidación por usuario/fecha/v
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** servicios de dashboard/vistas y caché, dominio.
 
-- [ ] T097 [US10] [P20-A] Mapear cada vista y cálculo a entradas de actividad, diarios, peso, notas, comidas, plan, fecha y código; medir alcance de invalidaciones y dependencias transitivas. (FR-019)
+- [X] T097 [US10] [P20-A] Mapear cada vista y cálculo a entradas de actividad, diarios, peso, notas, comidas, plan, fecha y código; medir alcance de invalidaciones y dependencias transitivas. (FR-019)
   - **Dependencias:** preparación T096, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de mapa, código, tests de equivalencia.
   - **Verificación final (SC-013):** referencia composición 726 ms con 500; meta tentativa ≤250 ms para escenario equivalente, distinguir actualización parcial de reconstrucción; no presentar menor trabajo como aceleración de cálculo completo. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -692,7 +692,7 @@ Dependencias: Tras C/D. Mapa fuente→vistas e invalidación por usuario/fecha/v
   - **Entregable:** parte correspondiente de mapa, código, tests de equivalencia.
   - **Verificación final (SC-013):** referencia composición 726 ms con 500; meta tentativa ≤250 ms para escenario equivalente, distinguir actualización parcial de reconstrucción; no presentar menor trabajo como aceleración de cálculo completo. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T101 [US10] Punto de control de implementación E: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-013.
+- [X] T101 [US10] Punto de control de implementación E: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-013.
 
 
 ### Bloque F — Arranque (US11, FR-020, SC-014)
@@ -705,27 +705,27 @@ Dependencias: Tras A/B/D; separar compilación, procesos y contenido visible. No
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** `backend/app/cli/servidor_local.py`, `frontend/montaje.py`, lanzadores.
 
-- [ ] T103 [US11] [P21-A] Separar instalación, build, copia/montaje, servicios, readiness, primer dashboard y contenido visible; inventariar huellas y validez de recursos. (FR-020)
+- [X] T103 [US11] [P21-A] Separar instalación, build, copia/montaje, servicios, readiness, primer dashboard y contenido visible; inventariar huellas y validez de recursos. (FR-020)
   - **Dependencias:** preparación T102, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de mejoras lanzador/montaje, pruebas y evidencia por fase.
   - **Verificación final (SC-014):** reapertura 3,4–3,9 s → meta ≤1,5 s p50; compilación 6,6–6,9 s separada; contenido útil tras arranque meta ≤1,2 s. Mantener resultado funcional y guardas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T104 [US11] [P21-B] Reutilizar build válido, evitar montajes innecesarios y optimizar arranque de procesos solo cuando sea seguro; preservar detección de cambios de código y versión. (FR-020)
+- [X] T104 [US11] [P21-B] Reutilizar build válido, evitar montajes innecesarios y optimizar arranque de procesos solo cuando sea seguro; preservar detección de cambios de código y versión. (FR-020)
   - **Dependencias:** preparación T102, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de mejoras lanzador/montaje, pruebas y evidencia por fase.
   - **Verificación final (SC-014):** reapertura 3,4–3,9 s → meta ≤1,5 s p50; compilación 6,6–6,9 s separada; contenido útil tras arranque meta ≤1,2 s. Mantener resultado funcional y guardas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T105 [US11] [P21-C] Diseñar fallo de compilación seguro, no servir build obsoleto como nuevo, no cerrar procesos ajenos ni reutilizar puertos ocupados sin comprobación. (FR-020)
+- [X] T105 [US11] [P21-C] Diseñar fallo de compilación seguro, no servir build obsoleto como nuevo, no cerrar procesos ajenos ni reutilizar puertos ocupados sin comprobación. (FR-020)
   - **Dependencias:** preparación T102, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de mejoras lanzador/montaje, pruebas y evidencia por fase.
   - **Verificación final (SC-014):** reapertura 3,4–3,9 s → meta ≤1,5 s p50; compilación 6,6–6,9 s separada; contenido útil tras arranque meta ≤1,2 s. Mantener resultado funcional y guardas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T106 [US11] [P21-D] Escribir pruebas de build válido/obsoleto/fallido, arranque/reapertura, puertos y cierre; preparar benchmark en entorno propio. (FR-020)
+- [X] T106 [US11] [P21-D] Escribir pruebas de build válido/obsoleto/fallido, arranque/reapertura, puertos y cierre; preparar benchmark en entorno propio. (FR-020)
   - **Dependencias:** preparación T102, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de mejoras lanzador/montaje, pruebas y evidencia por fase.
   - **Verificación final (SC-014):** reapertura 3,4–3,9 s → meta ≤1,5 s p50; compilación 6,6–6,9 s separada; contenido útil tras arranque meta ≤1,2 s. Mantener resultado funcional y guardas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T107 [US11] Punto de control de implementación F: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-014.
+- [X] T107 [US11] Punto de control de implementación F: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-014.
 
 
 ### Bloque G — Frontend y gráficas (US12, FR-021, SC-015)
@@ -738,22 +738,22 @@ Dependencias: Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** localizar componentes Forma/ECharts y sus tests.
 
-- [ ] T109 [US12] [P22-A] Inventariar gráficas, series, puntos, DOM, actualizaciones, interacciones y dependencias; perfilar causas antes de decidir muestreo o renderizado. (FR-021)
+- [X] T109 [US12] [P22-A] Inventariar gráficas, series, puntos, DOM, actualizaciones, interacciones y dependencias; perfilar causas antes de decidir muestreo o renderizado. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de optimización de Forma y tests.
   - **Verificación final (SC-015):** carga móvil emulado 2,8 s → meta ≤800 ms p50; cambio móvil 1,2 s y escritorio 194 ms (meta escritorio ≤100 ms); conservar gráficos exactos, accesibilidad y ausencia de fugas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T110 [US12] [P22-B] Reducir trabajo redundante mediante configuración, actualización y montaje selectivos, reutilización de instancias y liberación al desmontar; no alterar valores ni suprimir información deportiva. (FR-021)
+- [X] T110 [US12] [P22-B] Reducir trabajo redundante mediante configuración, actualización y montaje selectivos, reutilización de instancias y liberación al desmontar; no alterar valores ni suprimir información deportiva. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de optimización de Forma y tests.
   - **Verificación final (SC-015):** carga móvil emulado 2,8 s → meta ≤800 ms p50; cambio móvil 1,2 s y escritorio 194 ms (meta escritorio ≤100 ms); conservar gráficos exactos, accesibilidad y ausencia de fugas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T111 [US12] [P22-C] Si se propone agregación visual o reducción de puntos, aprobar comportamiento, preservar extremos, tooltips, rangos y acceso al detalle; no cambiar renderer solo por moda. (FR-021)
+- [X] T111 [US12] [P22-C] Si se propone agregación visual o reducción de puntos, aprobar comportamiento, preservar extremos, tooltips, rangos y acceso al detalle; no cambiar renderer solo por moda. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de optimización de Forma y tests.
   - **Verificación final (SC-015):** carga móvil emulado 2,8 s → meta ≤800 ms p50; cambio móvil 1,2 s y escritorio 194 ms (meta escritorio ≤100 ms); conservar gráficos exactos, accesibilidad y ausencia de fugas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T112 [US12] [P22-D] Escribir pruebas de gráficas, datos vacíos, rango/tema/resize, navegación y accesibilidad; preparar perfil CPU×1/×4 y DOM/memoria. (FR-021)
+- [X] T112 [US12] [P22-D] Escribir pruebas de gráficas, datos vacíos, rango/tema/resize, navegación y accesibilidad; preparar perfil CPU×1/×4 y DOM/memoria. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de optimización de Forma y tests.
   - **Verificación final (SC-015):** carga móvil emulado 2,8 s → meta ≤800 ms p50; cambio móvil 1,2 s y escritorio 194 ms (meta escritorio ≤100 ms); conservar gráficos exactos, accesibilidad y ausencia de fugas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -762,22 +762,22 @@ Dependencias: Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** componentes, hooks, TanStack Query y estado compartido.
 
-- [ ] T113 [US12] [P23-A] Identificar renderizados repetidos y sus detonantes con perfilado; registrar componente, acción, coste y frecuencia. No envolver todo en memo indiscriminadamente. (FR-021)
+- [X] T113 [US12] [P23-A] Identificar renderizados repetidos y sus detonantes con perfilado; registrar componente, acción, coste y frecuencia. No envolver todo en memo indiscriminadamente. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios focalizados y evidencia de causa.
   - **Verificación final (SC-015):** reducción de renders/coste en escenarios identificados, sin datos obsoletos, fugas ni regresión de navegación/edición; si no mejora, retirar propuesta o justificar. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T114 [US12] [P23-B] Estabilizar props, selectores y claves cuando demostrado, separar estado local/compartido, evitar efectos que recalculen sin cambio y mantener identidad correcta. (FR-021)
+- [X] T114 [US12] [P23-B] Estabilizar props, selectores y claves cuando demostrado, separar estado local/compartido, evitar efectos que recalculen sin cambio y mantener identidad correcta. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios focalizados y evidencia de causa.
   - **Verificación final (SC-015):** reducción de renders/coste en escenarios identificados, sin datos obsoletos, fugas ni regresión de navegación/edición; si no mejora, retirar propuesta o justificar. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T115 [US12] [P23-C] Revisar suscripciones y caché cliente, cancelación y dependencia de tema/fecha; evitar stale closures y memoización costosa o incorrecta. (FR-021)
+- [X] T115 [US12] [P23-C] Revisar suscripciones y caché cliente, cancelación y dependencia de tema/fecha; evitar stale closures y memoización costosa o incorrecta. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios focalizados y evidencia de causa.
   - **Verificación final (SC-015):** reducción de renders/coste en escenarios identificados, sin datos obsoletos, fugas ni regresión de navegación/edición; si no mejora, retirar propuesta o justificar. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T116 [US12] [P23-D] Escribir tests de cambios reales, renderizado correcto, interacción y estados; preparar contador/perfil y comparar memoria/CPU sin overhead de desarrollo. (FR-021)
+- [X] T116 [US12] [P23-D] Escribir tests de cambios reales, renderizado correcto, interacción y estados; preparar contador/perfil y comparar memoria/CPU sin overhead de desarrollo. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios focalizados y evidencia de causa.
   - **Verificación final (SC-015):** reducción de renders/coste en escenarios identificados, sin datos obsoletos, fugas ni regresión de navegación/edición; si no mejora, retirar propuesta o justificar. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -786,17 +786,17 @@ Dependencias: Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** vista Actividad, filtros y detalle.
 
-- [ ] T117 [US12] [P24-A] Identificar coste de filtrado, ordenación, lista, parseo y detalle; conservar criterios y orden de resultados actuales. (FR-021)
+- [X] T117 [US12] [P24-A] Identificar coste de filtrado, ordenación, lista, parseo y detalle; conservar criterios y orden de resultados actuales. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios y pruebas de equivalencia.
   - **Verificación final (SC-015):** filtro móvil 323 ms → meta inicial ≤150 ms (aspiración ≤100); detalle móvil 787 ms → meta inicial ≤300 ms (aspiración más exigente a validar); escritorio filtro 46 ms no debe degradarse sin explicación. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T118 [US12] [P24-B] Optimizar derivación de filtros e índices en memoria/selectores si demostrados; evitar recalcular datos inalterados y no bloquear interfaz con trabajo innecesario. (FR-021)
+- [X] T118 [US12] [P24-B] Optimizar derivación de filtros e índices en memoria/selectores si demostrados; evitar recalcular datos inalterados y no bloquear interfaz con trabajo innecesario. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios y pruebas de equivalencia.
   - **Verificación final (SC-015):** filtro móvil 323 ms → meta inicial ≤150 ms (aspiración ≤100); detalle móvil 787 ms → meta inicial ≤300 ms (aspiración más exigente a validar); escritorio filtro 46 ms no debe degradarse sin explicación. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T119 [US12] [P24-C] Optimizar apertura de detalle y manejo de peticiones rápidas, estado de carga y cancelación; coordinar P16, conservar selección, teclado y scroll. (FR-021)
+- [X] T119 [US12] [P24-C] Optimizar apertura de detalle y manejo de peticiones rápidas, estado de carga y cancelación; coordinar P16, conservar selección, teclado y scroll. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de cambios y pruebas de equivalencia.
   - **Verificación final (SC-015):** filtro móvil 323 ms → meta inicial ≤150 ms (aspiración ≤100); detalle móvil 787 ms → meta inicial ≤300 ms (aspiración más exigente a validar); escritorio filtro 46 ms no debe degradarse sin explicación. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -810,12 +810,12 @@ Dependencias: Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. Condicional.
 
-- [ ] T121 [US12] [P25-A] Medir/inventariar lista extensa, coste DOM, scroll, tamaño y altura variable, foco y lector de pantalla; decidir si compensa frente a paginación o solución existente. (FR-021)
+- [X] T121 [US12] [P25-A] Medir/inventariar lista extensa, coste DOM, scroll, tamaño y altura variable, foco y lector de pantalla; decidir si compensa frente a paginación o solución existente. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de estudio y cambio condicional con tests.
   - **Verificación final (SC-015):** mejora relevante con 2500/5000 o límite, sin romper accesibilidad ni encontrar elementos; descarte motivado si coste/beneficio desfavorable. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T122 [US12] [P25-B] Diseñar ventana visible y overscan, claves estables, posición y navegación por teclado/lector de pantalla; conservar búsqueda y acceso a cualquier actividad. (FR-021)
+- [X] T122 [US12] [P25-B] Diseñar ventana visible y overscan, claves estables, posición y navegación por teclado/lector de pantalla; conservar búsqueda y acceso a cualquier actividad. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de estudio y cambio condicional con tests.
   - **Verificación final (SC-015):** mejora relevante con 2500/5000 o límite, sin romper accesibilidad ni encontrar elementos; descarte motivado si coste/beneficio desfavorable. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -834,12 +834,12 @@ Dependencias: Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** Vite, rutas/pestañas, componentes pesados.
 
-- [ ] T125 [US12] [P26-A] Inventariar chunks, dependencias y pesos brutos/comprimidos (base 1,11 MB / 358 kB); identificar componentes no usados en carga inicial y waterfall de red. (FR-021)
+- [X] T125 [US12] [P26-A] Inventariar chunks, dependencias y pesos brutos/comprimidos (base 1,11 MB / 358 kB); identificar componentes no usados en carga inicial y waterfall de red. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de chunks y guía, pruebas.
   - **Verificación final (SC-015):** reducción medible de carga inicial sin degradación injustificada de primera navegación; comparar bruto/comprimido y caché fría/caliente, no contar solo tamaño total. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T126 [US12] [P26-B] Diseñar división por rutas/componentes y precarga solo cuando compense; mantener estados de carga y evitar penalizar cambio de pestaña o duplicar dependencias. (FR-021)
+- [X] T126 [US12] [P26-B] Diseñar división por rutas/componentes y precarga solo cuando compense; mantener estados de carga y evitar penalizar cambio de pestaña o duplicar dependencias. (FR-021)
   - **Dependencias:** preparación T108, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de chunks y guía, pruebas.
   - **Verificación final (SC-015):** reducción medible de carga inicial sin degradación injustificada de primera navegación; comparar bruto/comprimido y caché fría/caliente, no contar solo tamaño total. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -854,7 +854,7 @@ Dependencias: Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia
   - **Entregable:** parte correspondiente de chunks y guía, pruebas.
   - **Verificación final (SC-015):** reducción medible de carga inicial sin degradación injustificada de primera navegación; comparar bruto/comprimido y caché fría/caliente, no contar solo tamaño total. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T129 [US12] Punto de control de implementación G: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-015.
+- [X] T129 [US12] Punto de control de implementación G: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-015.
 
 
 ### Bloque H — Sincronización fiable (US13, FR-022, SC-016)
@@ -867,27 +867,27 @@ Dependencias: Independiente, tras G por orden de ejecución o antes si bloquea u
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** `backend/app/cli/garmin_sync.py`, `backend/app/services/sync_service.py`, router sync y consumidores UI (confirmar).
 
-- [ ] T131 [US13] [P11-A] Revisar cadena de error de lista de actividades, código de salida, servicio y UI, y otros fallos parciales. Definir semántica aprobada de éxito/fallo/parcial y datos conservados. (FR-022)
+- [X] T131 [US13] [P11-A] Revisar cadena de error de lista de actividades, código de salida, servicio y UI, y otros fallos parciales. Definir semántica aprobada de éxito/fallo/parcial y datos conservados. (FR-022)
   - **Dependencias:** preparación T130, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de corrección trazable y pruebas, contrato/docs si cambia con aprobación.
   - **Verificación final (SC-016):** una lista fallida no se declara éxito total; recuperación e idempotencia, pausas sin cambios, API/UI coherentes, cero acceso Garmin real. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T132 [US13] [P11-B] Propagar fallo de lista al resultado observable sin ocultar errores; no modificar reintentos, pausas ni política de Garmin fuera del alcance aprobado. (FR-022)
+- [X] T132 [US13] [P11-B] Propagar fallo de lista al resultado observable sin ocultar errores; no modificar reintentos, pausas ni política de Garmin fuera del alcance aprobado. (FR-022)
   - **Dependencias:** preparación T130, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de corrección trazable y pruebas, contrato/docs si cambia con aprobación.
   - **Verificación final (SC-016):** una lista fallida no se declara éxito total; recuperación e idempotencia, pausas sin cambios, API/UI coherentes, cero acceso Garmin real. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T133 [US13] [P11-C] Alinear API y mensaje de UI si el contrato aprobado lo requiere; preservar escrituras parciales seguras, idempotencia y ausencia de credenciales en mensajes. (FR-022)
+- [X] T133 [US13] [P11-C] Alinear API y mensaje de UI si el contrato aprobado lo requiere; preservar escrituras parciales seguras, idempotencia y ausencia de credenciales en mensajes. (FR-022)
   - **Dependencias:** preparación T130, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de corrección trazable y pruebas, contrato/docs si cambia con aprobación.
   - **Verificación final (SC-016):** una lista fallida no se declara éxito total; recuperación e idempotencia, pausas sin cambios, API/UI coherentes, cero acceso Garmin real. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T134 [US13] [P11-D] Escribir pruebas con GarminFalso de éxito, lista fallida, timeout, detalle parcial, ejecución siguiente y concurrencia; preparar comprobación HTTP sintética de POST /sync. (FR-022)
+- [X] T134 [US13] [P11-D] Escribir pruebas con GarminFalso de éxito, lista fallida, timeout, detalle parcial, ejecución siguiente y concurrencia; preparar comprobación HTTP sintética de POST /sync. (FR-022)
   - **Dependencias:** preparación T130, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de corrección trazable y pruebas, contrato/docs si cambia con aprobación.
   - **Verificación final (SC-016):** una lista fallida no se declara éxito total; recuperación e idempotencia, pausas sin cambios, API/UI coherentes, cero acceso Garmin real. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T135 [US13] Punto de control de implementación H: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-016.
+- [X] T135 [US13] Punto de control de implementación H: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-016.
 
 
 ### Bloque I — Calidad y modularidad (US14, FR-023, SC-017)
@@ -905,7 +905,7 @@ Dependencias: Tras cambios estructurales. Mantener CLI, equivalencia, arquitectu
   - **Entregable:** parte correspondiente de módulos cohesionados, tests de arquitectura y equivalencia, CLI intacta.
   - **Verificación final (SC-017):** pruebas golden/contratos/CLI y arquitectura; test concurrente del logging; lint/tipos acordados, sin degradación de latencia ni cambios de comportamiento. No perseguir métricas de líneas por sí mismas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T138 [US14] [P3-B] Extraer validación de plan de la dependencia de `comprobar.py` a dominio puro reutilizable; conservar CLI, errores, contrato y pruebas golden; eliminar manipulación de sys.path si ya no necesaria. (FR-023)
+- [X] T138 [US14] [P3-B] Extraer validación de plan de la dependencia de `comprobar.py` a dominio puro reutilizable; conservar CLI, errores, contrato y pruebas golden; eliminar manipulación de sys.path si ya no necesaria. (FR-023)
   - **Dependencias:** preparación T136, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de módulos cohesionados, tests de arquitectura y equivalencia, CLI intacta.
   - **Verificación final (SC-017):** pruebas golden/contratos/CLI y arquitectura; test concurrente del logging; lint/tipos acordados, sin degradación de latencia ni cambios de comportamiento. No perseguir métricas de líneas por sí mismas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -920,7 +920,7 @@ Dependencias: Tras cambios estructurales. Mantener CLI, equivalencia, arquitectu
   - **Entregable:** parte correspondiente de módulos cohesionados, tests de arquitectura y equivalencia, CLI intacta.
   - **Verificación final (SC-017):** pruebas golden/contratos/CLI y arquitectura; test concurrente del logging; lint/tipos acordados, sin degradación de latencia ni cambios de comportamiento. No perseguir métricas de líneas por sí mismas. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T141 [US14] Punto de control de implementación I: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-017.
+- [X] T141 [US14] Punto de control de implementación I: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-017.
 
 
 ### Bloque J — Pruebas y CI (US15, FR-024, SC-018)
@@ -957,12 +957,12 @@ Dependencias: Tras cambios de producto; escribir pruebas y controles determinist
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas.
 
-- [ ] T147 [US15] [P7-A] Inspeccionar workflow `.github/workflows/ci.yml`, nombres estables de checks y reglas de protección vigentes; confirmar si hay otros mecanismos antes de afirmar ausencia de protección. (FR-024)
+- [X] T147 [US15] [P7-A] Inspeccionar workflow `.github/workflows/ci.yml`, nombres estables de checks y reglas de protección vigentes; confirmar si hay otros mecanismos antes de afirmar ausencia de protección. (FR-024)
   - **Dependencias:** preparación T142, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de workflow y política de CI aprobados, checks y documentación, evidencia de configuración si autorizada.
   - **Verificación final (SC-018):** PR de prueba autorizada/ejecución CI, casos de regresión deliberada detectados en fixtures y ejecución normal en verde; confirmar que el check obligatorio funciona. No afirmar CI requerida sin prueba de configuración. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T148 [US15] [P7-B] Preparar checks de regresión deterministas: bytes por escenario, conexiones/consultas, esquema de evidencia, equivalencia funcional, fixtures y ausencia de accesos reales; evitar thresholds absolutos ruidosos de tiempo. (FR-024)
+- [X] T148 [US15] [P7-B] Preparar checks de regresión deterministas: bytes por escenario, conexiones/consultas, esquema de evidencia, equivalencia funcional, fixtures y ausencia de accesos reales; evitar thresholds absolutos ruidosos de tiempo. (FR-024)
   - **Dependencias:** preparación T142, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de workflow y política de CI aprobados, checks y documentación, evidencia de configuración si autorizada.
   - **Verificación final (SC-018):** PR de prueba autorizada/ejecución CI, casos de regresión deliberada detectados en fixtures y ejecución normal en verde; confirmar que el check obligatorio funciona. No afirmar CI requerida sin prueba de configuración. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -977,7 +977,7 @@ Dependencias: Tras cambios de producto; escribir pruebas y controles determinist
   - **Entregable:** parte correspondiente de workflow y política de CI aprobados, checks y documentación, evidencia de configuración si autorizada.
   - **Verificación final (SC-018):** PR de prueba autorizada/ejecución CI, casos de regresión deliberada detectados en fixtures y ejecución normal en verde; confirmar que el check obligatorio funciona. No afirmar CI requerida sin prueba de configuración. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T151 [US15] Punto de control de implementación J: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-018.
+- [X] T151 [US15] Punto de control de implementación J: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-018.
 
 
 ### Bloque K — Seguridad y privacidad (US16, FR-025, SC-019)
@@ -990,7 +990,7 @@ Dependencias: Invariantes de seguridad desde T043 y todos los bloques; consolida
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas.
 
-- [ ] T153 [US16] [P5-A] Revisar amenazas del producto local: bind loopback, Host/Origin/CORS, cabeceras, peticiones locales, límites de cuerpo y tratamiento de errores. No asumir que una cabecera fija es autenticación; no habilitar acceso remoto. (FR-025)
+- [X] T153 [US16] [P5-A] Revisar amenazas del producto local: bind loopback, Host/Origin/CORS, cabeceras, peticiones locales, límites de cuerpo y tratamiento de errores. No asumir que una cabecera fija es autenticación; no habilitar acceso remoto. (FR-025)
   - **Dependencias:** preparación T152, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de amenazas, matriz de riesgos, remediaciones y excepciones justificadas.
   - **Verificación final (SC-019):** pruebas locales negativas Host/Origin, payload grande y errores, permisos y aislamiento, dependencias y logs sintéticos; no acceder a cuenta Garmin ni secretos del usuario. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -1010,7 +1010,7 @@ Dependencias: Invariantes de seguridad desde T043 y todos los bloques; consolida
   - **Entregable:** parte correspondiente de amenazas, matriz de riesgos, remediaciones y excepciones justificadas.
   - **Verificación final (SC-019):** pruebas locales negativas Host/Origin, payload grande y errores, permisos y aislamiento, dependencias y logs sintéticos; no acceder a cuenta Garmin ni secretos del usuario. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T157 [US16] Punto de control de implementación K: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-019.
+- [X] T157 [US16] Punto de control de implementación K: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-019.
 
 
 ### Bloque L — Backups y migraciones (US17, FR-026, SC-020)
@@ -1023,12 +1023,12 @@ Dependencias: Coordinar migraciones desde C/D/K; ensayos con base sintética, re
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Rutas:** `backend/db/`, repositorios y CLI, documentación de instalación/operación.
 
-- [ ] T159 [US17] [P6-A] Inventariar esquema, migraciones, estrategia existente y dependencias; establecer RPO/RTO y almacenamiento de copias como propuestas del propietario; identificar migraciones destructivas y prerequisitos. (FR-026)
+- [X] T159 [US17] [P6-A] Inventariar esquema, migraciones, estrategia existente y dependencias; establecer RPO/RTO y almacenamiento de copias como propuestas del propietario; identificar migraciones destructivas y prerequisitos. (FR-026)
   - **Dependencias:** preparación T158, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de procedimiento reproducible y herramientas locales aprobadas, manifiesto sin datos, informe de recuperación.
   - **Verificación final (SC-020):** backup de fixture → restaurar en otra instancia → recuentos/checksums → operación API, migración desde versiones sintéticas admitidas, fallo simulado y recuperación. RPO/RTO medidos solo en entorno de prueba. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T160 [US17] [P6-B] Diseñar backup/restauración local explícitos, validación de integridad, protección de datos y retención; probar solo clúster efímero con credenciales inventadas. No versionar dumps ni incluirlos en servicios externos. (FR-026)
+- [X] T160 [US17] [P6-B] Diseñar backup/restauración local explícitos, validación de integridad, protección de datos y retención; probar solo clúster efímero con credenciales inventadas. No versionar dumps ni incluirlos en servicios externos. (FR-026)
   - **Dependencias:** preparación T158, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de procedimiento reproducible y herramientas locales aprobadas, manifiesto sin datos, informe de recuperación.
   - **Verificación final (SC-020):** backup de fixture → restaurar en otra instancia → recuentos/checksums → operación API, migración desde versiones sintéticas admitidas, fallo simulado y recuperación. RPO/RTO medidos solo en entorno de prueba. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -1038,12 +1038,12 @@ Dependencias: Coordinar migraciones desde C/D/K; ensayos con base sintética, re
   - **Entregable:** parte correspondiente de procedimiento reproducible y herramientas locales aprobadas, manifiesto sin datos, informe de recuperación.
   - **Verificación final (SC-020):** backup de fixture → restaurar en otra instancia → recuentos/checksums → operación API, migración desde versiones sintéticas admitidas, fallo simulado y recuperación. RPO/RTO medidos solo en entorno de prueba. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T162 [US17] [P6-D] Preparar recuperación de caída de API/BD, mensajes útiles, runbook, tiempos de restauración y chequeos post-restauración; coordinar sync P11 sin ocultar fallos. (FR-026)
+- [X] T162 [US17] [P6-D] Preparar recuperación de caída de API/BD, mensajes útiles, runbook, tiempos de restauración y chequeos post-restauración; coordinar sync P11 sin ocultar fallos. (FR-026)
   - **Dependencias:** preparación T158, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de procedimiento reproducible y herramientas locales aprobadas, manifiesto sin datos, informe de recuperación.
   - **Verificación final (SC-020):** backup de fixture → restaurar en otra instancia → recuentos/checksums → operación API, migración desde versiones sintéticas admitidas, fallo simulado y recuperación. RPO/RTO medidos solo en entorno de prueba. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T163 [US17] Punto de control de implementación L: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-020.
+- [X] T163 [US17] Punto de control de implementación L: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-020.
 
 
 ### Bloque M — Diseño y accesibilidad (US18, FR-027, SC-021)
@@ -1056,7 +1056,7 @@ Dependencias: Tras G; conservar contenido y estilo aprobado; matriz sintética, 
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas.
 
-- [ ] T165 [US18] [P8-A] Inventariar diez pestañas, estados y temas; recuperar baseline 0094 y detectar cambios visuales intencionales. Definir resoluciones y fixtures estables, fuentes y animaciones controladas. (FR-027)
+- [X] T165 [US18] [P8-A] Inventariar diez pestañas, estados y temas; recuperar baseline 0094 y detectar cambios visuales intencionales. Definir resoluciones y fixtures estables, fuentes y animaciones controladas. (FR-027)
   - **Dependencias:** preparación T164, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de inventario, cambios UI aprobados, capturas/snapshots sintéticos y criterios por pestaña.
   - **Verificación final (SC-021):** matriz escritorio/tableta/móvil y temas, Playwright/axe, teclado y revisión manual registrada (no fingirla); no perder contenido ni rendimiento. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -1076,7 +1076,7 @@ Dependencias: Tras G; conservar contenido y estilo aprobado; matriz sintética, 
   - **Entregable:** parte correspondiente de inventario, cambios UI aprobados, capturas/snapshots sintéticos y criterios por pestaña.
   - **Verificación final (SC-021):** matriz escritorio/tableta/móvil y temas, Playwright/axe, teclado y revisión manual registrada (no fingirla); no perder contenido ni rendimiento. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T169 [US18] Punto de control de implementación M: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-021.
+- [X] T169 [US18] Punto de control de implementación M: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-021.
 
 
 ### Bloque N — Consolidación y madurez (US19, FR-028, SC-022)
@@ -1089,12 +1089,12 @@ Dependencias: Tras A–M implementados. Preparar comparación global y cobertura
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas. **Responsabilidad:** coordinar y verificar, no duplicar código de los hijos.
 
-- [ ] T171 [US19] [P1-A] Inventariar endpoints, dependencias de datos, conexiones, invalidación, fases SQL/JSON y cálculos; conservar referencia 0096 y mapear a hijos. (FR-028)
+- [X] T171 [US19] [P1-A] Inventariar endpoints, dependencias de datos, conexiones, invalidación, fases SQL/JSON y cálculos; conservar referencia 0096 y mapear a hijos. (FR-028)
   - **Dependencias:** preparación T170, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de mapa de cambios y comparación global; `ARQUITECTURA.md` y criterios actualizados por cada spec.
   - **Verificación final (SC-022):** equivalencia golden y contratos; comparación 100/500/2500/5000/20000 o límite reproducible; p95 caliente y p50 frío, CPU, RSS y bytes. No marcar P1 hecho hasta completar hijos y alcance restante aprobado. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T172 [US19] [P1-B] Definir invariantes: igualdad de resultados deportivos, plan, fechas, usuarios, transacciones, errores, ETag y contratos aprobados; asignar responsabilidad a cada spec. (FR-028)
+- [X] T172 [US19] [P1-B] Definir invariantes: igualdad de resultados deportivos, plan, fechas, usuarios, transacciones, errores, ETag y contratos aprobados; asignar responsabilidad a cada spec. (FR-028)
   - **Dependencias:** preparación T170, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de mapa de cambios y comparación global; `ARQUITECTURA.md` y criterios actualizados por cada spec.
   - **Verificación final (SC-022):** equivalencia golden y contratos; comparación 100/500/2500/5000/20000 o límite reproducible; p95 caliente y p50 frío, CPU, RSS y bytes. No marcar P1 hecho hasta completar hijos y alcance restante aprobado. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -1104,7 +1104,7 @@ Dependencias: Tras A–M implementados. Preparar comparación global y cobertura
   - **Entregable:** parte correspondiente de mapa de cambios y comparación global; `ARQUITECTURA.md` y criterios actualizados por cada spec.
   - **Verificación final (SC-022):** equivalencia golden y contratos; comparación 100/500/2500/5000/20000 o límite reproducible; p95 caliente y p50 frío, CPU, RSS y bytes. No marcar P1 hecho hasta completar hijos y alcance restante aprobado. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T174 [US19] [P1-D] Preparar matriz final de comparación API, SQL, CPU/RSS, bytes, escala y caché con evidencias por hijo. (FR-028)
+- [X] T174 [US19] [P1-D] Preparar matriz final de comparación API, SQL, CPU/RSS, bytes, escala y caché con evidencias por hijo. (FR-028)
   - **Dependencias:** preparación T170, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de mapa de cambios y comparación global; `ARQUITECTURA.md` y criterios actualizados por cada spec.
   - **Verificación final (SC-022):** equivalencia golden y contratos; comparación 100/500/2500/5000/20000 o límite reproducible; p95 caliente y p50 frío, CPU, RSS y bytes. No marcar P1 hecho hasta completar hijos y alcance restante aprobado. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -1113,22 +1113,22 @@ Dependencias: Tras A–M implementados. Preparar comparación global y cobertura
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas.
 
-- [ ] T175 [US19] [P2-A] Inventariar diez pestañas, fuentes de datos, queries, componentes, gráficas, estados vacíos, errores, accesibilidad y flujos de escritura existentes. (FR-028)
+- [X] T175 [US19] [P2-A] Inventariar diez pestañas, fuentes de datos, queries, componentes, gráficas, estados vacíos, errores, accesibilidad y flujos de escritura existentes. (FR-028)
   - **Dependencias:** preparación T170, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de matriz UI, mapa de datos, resultados de cada hijo.
   - **Verificación final (SC-022):** navegación, renderizado, filtro, detalle, estados, foco, teclado, consola, scroll y equivalencia; p50/p95 según n; no llamar INP de campo a latencia sintética. Cerrar solo con cobertura total aprobada. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T176 [US19] [P2-B] Coordinar contratos y caché cliente con P17, y seleccionar acciones representativas con selectores semánticos y datos inventados. (FR-028)
+- [X] T176 [US19] [P2-B] Coordinar contratos y caché cliente con P17, y seleccionar acciones representativas con selectores semánticos y datos inventados. (FR-028)
   - **Dependencias:** preparación T170, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de matriz UI, mapa de datos, resultados de cada hijo.
   - **Verificación final (SC-022):** navegación, renderizado, filtro, detalle, estados, foco, teclado, consola, scroll y equivalencia; p50/p95 según n; no llamar INP de campo a latencia sintética. Cerrar solo con cobertura total aprobada. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T177 [US19] [P2-C] Consolidar las mejoras UI sin rediseñar ni eliminar funcionalidades sin aprobación; documentar compatibilidad de rutas y comportamiento. (FR-028)
+- [X] T177 [US19] [P2-C] Consolidar las mejoras UI sin rediseñar ni eliminar funcionalidades sin aprobación; documentar compatibilidad de rutas y comportamiento. (FR-028)
   - **Dependencias:** preparación T170, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de matriz UI, mapa de datos, resultados de cada hijo.
   - **Verificación final (SC-022):** navegación, renderizado, filtro, detalle, estados, foco, teclado, consola, scroll y equivalencia; p50/p95 según n; no llamar INP de campo a latencia sintética. Cerrar solo con cobertura total aprobada. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T178 [US19] [P2-D] Preparar matriz de comparación 10 pestañas × 3 tamaños × 2 temas × 2 modos; identificar perfiles CPU ×1/×4 separados. (FR-028)
+- [X] T178 [US19] [P2-D] Preparar matriz de comparación 10 pestañas × 3 tamaños × 2 temas × 2 modos; identificar perfiles CPU ×1/×4 separados. (FR-028)
   - **Dependencias:** preparación T170, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de matriz UI, mapa de datos, resultados de cada hijo.
   - **Verificación final (SC-022):** navegación, renderizado, filtro, detalle, estados, foco, teclado, consola, scroll y equivalencia; p50/p95 según n; no llamar INP de campo a latencia sintética. Cerrar solo con cobertura total aprobada. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -1137,7 +1137,7 @@ Dependencias: Tras A–M implementados. Preparar comparación global y cobertura
 
 **Dependencias:** orden activo del bloque y las precondiciones técnicas ya descritas.
 
-- [ ] T179 [US19] [P9-A] Revisar duplicación de documentación, reglas, scripts, artefactos generados y referencias históricas; identificar única fuente de verdad y archivos que realmente pueden retirarse. (FR-028)
+- [X] T179 [US19] [P9-A] Revisar duplicación de documentación, reglas, scripts, artefactos generados y referencias históricas; identificar única fuente de verdad y archivos que realmente pueden retirarse. (FR-028)
   - **Dependencias:** preparación T170, unidades precedentes y dependencia técnica de la ficha; si un diagnóstico previo condiciona el cambio, ejecutarlo de forma aislada y registrar decisión. No ejecutar una batería por unidad.
   - **Entregable:** parte correspondiente de documentación coherente, informe comparativo y registro de pendientes restantes.
   - **Verificación final (SC-022):** comprobaciones docs/specs/reglas, enlaces y CLI, suites y auditoría independiente del commit; no prometer 10/10 si quedan riesgos o evidencia incompleta. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
@@ -1157,7 +1157,7 @@ Dependencias: Tras A–M implementados. Preparar comparación global y cobertura
   - **Entregable:** parte correspondiente de documentación coherente, informe comparativo y registro de pendientes restantes.
   - **Verificación final (SC-022):** comprobaciones docs/specs/reglas, enlaces y CLI, suites y auditoría independiente del commit; no prometer 10/10 si quedan riesgos o evidencia incompleta. Preparar los tests ahora, ejecutar aceptación al final. Para Pn-D de medición/verificación, preparar instrumento y comandos ahora, registrar resultado real en fase global. Si una unidad es condicional y no procede, documentar decisión y prueba de no necesidad, sin inventar implementación. Actualizar pendiente canónico solo al completar todo su alcance.
 
-- [ ] T183 [US19] Punto de control de implementación N: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-022.
+- [X] T183 [US19] Punto de control de implementación N: revisar diff estático, decisiones, compatibilidad, dependencias y tests escritos; commit local coherente y registro de unidades implementadas pendientes de verificación. No marcar [X] por mera escritura del código ni declarar Pn hecho. Avanzar al siguiente bloque si las precondiciones técnicas y guardas son válidas. Aceptación final: SC-022.
 
 ### Bloque O — Guarda de memoria de la escala (P29, aprobado por el propietario el 2026-12-12)
 

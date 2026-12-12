@@ -561,3 +561,23 @@ Recortar al leer era **más lento** que no recortar (PostgreSQL gasta más proce
 **T197:** perfil de `_actividad` con 5000 actividades, plano (ninguna función por encima del 6 % del recálculo); no se toca. Es un resultado de medición, no una optimización.
 
 **Defecto hallado por la batería global (corregido):** el servidor de fixtures de la medición web (`frontend/tests/lib/servidor_fixtures.py`) no servía `/vistas/actividad/ID` desde P33, y `test_web` fallaba («actividad.detalle no termina a tiempo»). Ahora sirve las fichas guardadas; `test_web` OK.
+
+## Marcado de los bloques A–N (2026-12-12)
+
+Tras la batería global (backend: **402 pruebas OK**, `verificacion-global/backend-bateria-2.txt`; frontend: `api:check`, `tsc`, `eslint`, Vitest 94 y Playwright 43 OK; la primera pasada halló dos fallos propios, corregidos: servidor de fixtures de la medición web y la copia de entrada de `componer`) se marcan **97 tareas** de A–N cuyo entregable existe y está probado, o cuya decisión de «no necesario» consta con su medida (P14, P18, P24, P25, P26). Los ficheros de pruebas de cada bloque existen y han pasado.
+
+**Quedan sin marcar, con su motivo:**
+
+| Tareas | Motivo |
+|---|---|
+| T070 | Comparación de huella y caché con el harness final: va con T187 |
+| T098–T100 | P20 abierto por decisión tuya (A1) |
+| T120, T123, T124, T127, T128 | P24–P26: sin código ni pruebas propias porque se decidió que no hacían falta |
+| T137, T139, T140 | P3: inventario completo, partir `comprobar.py` y lint/tipado (dependencias, A3) |
+| T143–T146 | P4: `coverage`, `hypothesis`, `mutmut` sin aprobar (A3) |
+| T149, T150 | P7: job de rendimiento sin crear y check requerido en GitHub (A4) |
+| T154–T156 | P5: `pip-audit` (A3), RLS sin políticas (A2) y límites en Pydantic |
+| T161 | P6: registro de migraciones y RPO/RTO (A5) |
+| T166–T168 | P8: snapshots y lector de pantalla (A8) |
+| T173, T180–T182 | Retirar `/dashboard` (A6), simplificar documentación, operación diaria y auditoría final: T189 y T191 |
+| T184–T191, T040–T042 | Cierre global y entrega |

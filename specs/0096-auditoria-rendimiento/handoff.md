@@ -4,17 +4,27 @@
 - **Rama**: chore/0096-auditoria-rendimiento
 - **Copia oficial**: C:\Develop\garmin-claude
 - **Agente emisor**: Codex
-- **Agente receptor**: Propietario
+- **Agente receptor**: Claude Code
 - **Estado**: análisis
-- **Fase completada**: auditoría independiente renovada sobre `fd14bc17427af1b4bdf58f88496f765e0faefe9b`; `audit.md` validado y commiteado en `67cec8c40dabc45084d213275695149570b39d40`. La spec está cerrada, T040–T042 completadas y SC-023 figura «Cumple» con la desviación funcional aceptada por el propietario.
-- **Siguiente tarea autorizada**: decisión del propietario sobre integrar la rama. No se autoriza push, merge ni etiqueta con este handoff.
-- **Commit base**: 67cec8c40dabc45084d213275695149570b39d40
+- **Fase completada**: auditoría independiente renovada y validada; handoff actualizado. `audit.md` audita `16fe53bdfe2902354173c084aa86b5121297a214` y su renovación está en `149277c7078563feea79068b97d1bb37767a34bd`. La spec está cerrada, T040–T042 completadas y SC-023 figura «Cumple» con la desviación funcional aceptada por el propietario.
+- **Siguiente tarea autorizada**: Claude verifica transferencia y auditoría en la copia oficial, deja al propietario el estado final listo para integrar y espera autorización explícita antes de push/merge/etiqueta.
+- **Commit base**: 149277c7078563feea79068b97d1bb37767a34bd
 - **Aprobaciones**: spec, plan y tareas aprobados; cierre autorizado y desviación de SC-023 aceptada por el propietario el 2026-12-12. La autorización de integración sigue pendiente.
-- **Comprobaciones**: `comprobar.py auditoria specs/0096-auditoria-rendimiento/audit.md` terminó con `auditoria: OK` en clon limpio. `comprobar.py transferencia` se ejecutará en la copia oficial tras este commit; sus fallos previos fueron por directorios ajenos sin seguimiento y por exigir una spec en curso durante un handoff de cierre.
+- **Comprobaciones**: la evidencia versionada registra CI 19/19, backend 402 pruebas y frontend completo. La auditoría actual da 9 superadas, 0 fallidas y 0 omitidas. Transferencia y auditoría deben repetirse tras este commit con los comandos indicados abajo; no repetir la batería global.
 - **Bloqueos**: ninguno para el cierre documental. La integración espera decisión explícita del propietario.
 - **Fecha**: 2026-12-12
 
 El contenido bajo este encabezado conserva instrucciones y estados de transferencias anteriores; no sustituye el estado vigente del handoff de cierre anterior.
+
+## Instrucciones vigentes para Claude Code
+
+La spec y el trabajo técnico ya están cerrados. No reabras tareas ni cambies `backend/`, `frontend/`, `schema.sql`, criterios o evidencias: el delta final revisado es documental. Los únicos compromisos recientes son la renovación de `audit.md` (`149277c`) y este handoff. La rama oficial es `chore/0096-auditoria-rendimiento`; `core.hooksPath` debe seguir en `.githooks`.
+
+1. En `C:\Develop\garmin-claude`, comprueba `git status --short --branch`, `git branch --show-current`, `git log -3 --oneline` y `git config --get core.hooksPath`. Debes estar en esta rama, con hooks `.githooks` y sin cambios rastreados pendientes. Los directorios `android/`, `apk/`, `connectiq/` y `frontend/dist-offline/` son ajenos y se preservan; están excluidos solo en `.git/info/exclude`, que no se versiona. No los borres, muevas ni añadas al commit.
+2. Ejecuta desde la copia oficial: ` $env:PYTHONPATH='backend'; & '.\.venv\Scripts\python.exe' comprobar.py transferencia specs/0096-auditoria-rendimiento/handoff.md` y ` $env:PYTHONPATH='backend'; & '.\.venv\Scripts\python.exe' comprobar.py auditoria specs/0096-auditoria-rendimiento/audit.md`. Ambos deben acabar en `OK`; el estado esperado del informe es `APROBADA CON OBSERVACIONES`, con 9 comprobaciones superadas. Si falla algo, no integres: corrige solo documentación/proceso dentro del alcance y vuelve a validar.
+3. No repitas backend/frontend/Playwright ni `comprobar.py ci`: sus resultados están registrados en `evidencias/verificacion-global/` y `evidencias/verificacion.md`. La última renovación no tocó código ni pruebas. La desviación de SC-023 es de riesgo funcional, fue aceptada por el propietario y no se debe reclasificar como riesgo crítico. A-001/A-002 siguen aceptadas; A-003 aceptada; A-004/A-005 corregidas.
+4. Antes de integrar, presenta el diff y los commits locales respecto al remoto y confirma el resultado de ambos validadores. La rama está por delante del remoto; comprueba el estado de la PR y de CI en GitHub solo después de recibir autorización para publicarla. No hagas push, merge ni etiqueta hasta que el propietario dé autorización explícita de integración; el cierre de la spec y la petición de preparar este handoff no sustituyen ese permiso.
+5. Si el propietario autoriza la integración, publica únicamente esta rama, espera los checks requeridos de la PR, intégrala según `.claude/rules/pasar-a-main.md`, actualiza la copia oficial por fast-forward, ejecuta las comprobaciones post-merge y crea la etiqueta anotada que corresponda. Informa los hashes, la PR, la etiqueta y los resultados. Si no hay autorización, entrega el estado listo y detente.
 
 ## Qué auditar
 

@@ -29,7 +29,6 @@ class RepoMemoria:
     resolver = staticmethod(formato.resolver)
 
     def es_valido(self, plan):
-        print("detalle del validador que no debe salir")
         return self.valido
 
     def cambiar(self, seccion, clave, datos=None, borrar=False, validar=None, antes=None):

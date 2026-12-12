@@ -2,8 +2,9 @@
 con upsert."""
 import json
 import logging
+import threading
 
-from app.domain.errors import PlanError
+from app.domain.errors import NoExiste, PlanError
 from app.repositories import connection
 
 ErrorBD = PlanError  # mismos mensajes sin la cadena de conexión
@@ -220,6 +221,183 @@ def valores_bascula(pares):
     return valores
 
 
+# Las claves del detalle que lee datos_garmin._detalle_de (spec 0096, P15). El resto del JSON de Garmin no lo usa nadie
+# y se queda en la base: no se lee ni se convierte. Una prueba comprueba que no falte ninguna.
+DETALLE_USADO = ("splits", "hr_zones", "weather", "series", "exercise_sets")
+_CLAVES_SQL = ", ".join(f"'{k}'" for k in DETALLE_USADO)
+# Las series son casi todo el detalle (≈47 KB de 57 en datos reales) y el cálculo solo lee seis columnas de cada muestra
+# (spec 0096, P36): clave de Garmin y su posición nueva, en el orden de datos_garmin._detalle_de.
+SERIES_USADAS = ("sumDuration", "directHeartRate", "directSpeed", "directElevation", "directRunCadence", "directPower")
+_VALORES_SERIES = ", ".join(f"('{k}', {i})" for i, k in enumerate(SERIES_USADAS))
+_SERIES_SQL = f"""CASE WHEN k = 'series' AND jsonb_typeof(v) = 'object' THEN (
+  WITH cols AS (
+    SELECT w.k, w.pos, (SELECT (d.x ->> 'metricsIndex')::int
+                          FROM jsonb_array_elements(CASE WHEN jsonb_typeof(v -> 'metricDescriptors') = 'array'
+                                                         THEN v -> 'metricDescriptors' ELSE '[]'::jsonb END) WITH ORDINALITY d(x, o)
+                         WHERE d.x ->> 'key' = w.k AND d.x ->> 'metricsIndex' ~ '^[0-9]{{1,6}}$' ORDER BY d.o DESC LIMIT 1) AS idx
+      FROM (VALUES {_VALORES_SERIES}) w(k, pos)),
+  usadas AS (SELECT k, idx, row_number() OVER (ORDER BY pos) - 1 AS nuevo FROM cols WHERE idx IS NOT NULL)
+  SELECT jsonb_build_object(
+    'metricDescriptors', coalesce((SELECT jsonb_agg(jsonb_build_object('key', usadas.k, 'metricsIndex', usadas.nuevo) ORDER BY usadas.nuevo)
+                                     FROM usadas), '[]'::jsonb),
+    'activityDetailMetrics', coalesce((SELECT jsonb_agg(jsonb_build_object('metrics', (
+         SELECT coalesce(jsonb_agg(CASE WHEN jsonb_typeof(s.x -> 'metrics') = 'array' THEN (s.x -> 'metrics') -> usadas.idx END
+                                   ORDER BY usadas.nuevo), '[]'::jsonb) FROM usadas)) ORDER BY s.o)
+         FROM jsonb_array_elements(CASE WHEN jsonb_typeof(v -> 'activityDetailMetrics') = 'array'
+                                        THEN v -> 'activityDetailMetrics' ELSE '[]'::jsonb END) WITH ORDINALITY s(x, o)), '[]'::jsonb))
+  ) ELSE v END"""
+# Solo las claves que el detalle tenga (sin añadir nulos); lo que no sea un objeto JSON se deja tal cual.
+# «@c@» es la columna o el parámetro con el detalle. La misma expresión es el cuerpo de garmin.compactar_detalle(d)
+# (schema.sql, lo vigila una prueba) y la de respaldo cuando la columna detalle_compacto aún no existe (spec 0096, P37).
+_PLANTILLA_DETALLE = ("CASE WHEN jsonb_typeof(@c@) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, " + _SERIES_SQL +
+                      f"), '{{}}'::jsonb) FROM jsonb_each(@c@) AS e(k, v) WHERE k IN ({_CLAVES_SQL})) ELSE @c@ END")
+PROYECCION_DETALLE = _PLANTILLA_DETALLE.replace("@c@", "detalle")
+CUERPO_COMPACTAR = _PLANTILLA_DETALLE.replace("@c@", "d")
+# Solo las claves, sin tocar las series: recortarlas al leer cuesta más que traerlas enteras (medido, T202), así que
+# sin la columna guardada se lee como antes de P36.
+PROYECCION_DETALLE_CLAVES = ("CASE WHEN jsonb_typeof(detalle) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, v), '{}'::jsonb) "
+                             f"FROM jsonb_each(detalle) AS e(k, v) WHERE k IN ({_CLAVES_SQL})) ELSE detalle END")
+# Con la columna (migración de schema.sql) se lee ya compactado; una fila sin rellenar se lee con sus claves.
+PROYECCION_DETALLE_GUARDADA = f"coalesce(detalle_compacto, {PROYECCION_DETALLE_CLAVES})"
+
+
+# Lo que el cálculo lee del resumen de cada actividad (datos_garmin.filas_actividades): sus CLAVES, el tipo y los
+# mejores tramos. El resto (≈9 KB por actividad en datos reales) no se trae de la base ni se decodifica (spec 0096, P36).
+DATOS_USADOS = ("activityId", "activityName", "startTimeLocal", "distance", "duration", "calories", "averageHR",
+                "maxHR", "elevationGain", "averageSpeed", "aerobicTrainingEffect", "vO2MaxValue",
+                "activityTrainingLoad", "locationName", "avgStrideLength", "avgGroundContactTime",
+                "avgVerticalOscillation", "avgVerticalRatio", "activityType", "fastestSplit_1000",
+                "fastestSplit_1609", "fastestSplit_5000")
+_DATOS_SQL = ", ".join(f"'{k}'" for k in DATOS_USADOS)
+PROYECCION_DATOS = ("CASE WHEN jsonb_typeof(datos) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, v), '{}'::jsonb) "
+                    f"FROM jsonb_each(datos) AS e(k, v) WHERE k IN ({_DATOS_SQL})) ELSE datos END")
+
+
+def proyectar_datos(datos):
+    """Lo mismo que PROYECCION_DATOS, en Python: la referencia de las pruebas de equivalencia."""
+    if not isinstance(datos, dict):
+        return datos
+    return {k: v for k, v in datos.items() if k in DATOS_USADOS}
+
+
+def _proyectar_series(series):
+    """La serie con solo las columnas que se leen, con su posición nueva; lo que no es un objeto se deja tal cual."""
+    if not isinstance(series, dict):
+        return series
+    descriptores = series.get("metricDescriptors")
+    indices = {}
+    for d in descriptores if isinstance(descriptores, list) else []:
+        if isinstance(d, dict) and isinstance(d.get("metricsIndex"), int) and not isinstance(d.get("metricsIndex"), bool):
+            indices[d.get("key")] = d["metricsIndex"]  # si se repite, la última, como el cálculo
+    usadas = [(k, indices[k]) for k in SERIES_USADAS if k in indices]  # posición nueva = su lugar en esta lista
+    muestras = series.get("activityDetailMetrics")
+    return {"metricDescriptors": [{"key": k, "metricsIndex": n} for n, (k, _) in enumerate(usadas)],
+            "activityDetailMetrics": [{"metrics": [(m["metrics"][i] if isinstance(m.get("metrics"), list)
+                                                    and i < len(m["metrics"]) else None) for _, i in usadas]}
+                                      for m in (muestras if isinstance(muestras, list) else [])]}
+
+
+def proyectar_detalle(detalle):
+    """Lo mismo que PROYECCION_DETALLE, en Python: la referencia de las pruebas de equivalencia."""
+    if not isinstance(detalle, dict):
+        return detalle
+    return {k: (_proyectar_series(v) if k == "series" else v) for k, v in detalle.items() if k in DETALLE_USADO}
+
+
+def leer_detalle_actividad(actividad_id):
+    """El detalle completo (sin proyectar) de una actividad del usuario activo, para pedirlo bajo demanda (spec 0096,
+    P16). NoExiste si la actividad no existe o es de otro usuario; None si existe y no tiene detalle."""
+    try:
+        actividad_id = int(actividad_id)
+    except (TypeError, ValueError):
+        raise NoExiste("Esa actividad no existe.") from None
+    con = connection.conectar()
+    try:
+        usuario = connection.usuario_actual(con)
+        filas = con.run("SELECT detalle FROM garmin.actividades WHERE user_id = :u AND id = :i", u=usuario, i=actividad_id)
+    except ErrorBD:
+        raise
+    except Exception as e:
+        raise ErrorBD(f"no se puede leer la actividad ({type(e).__name__})") from None
+    finally:
+        con.close()
+    if not filas:
+        raise NoExiste("Esa actividad no existe.")
+    return filas[0][0]
+
+
+# Lectura incremental (spec 0096, P35): lo ya decodificado se guarda y solo se piden las filas nuevas o cambiadas.
+# Los objetos guardados los comparte cada lectura: nadie aguas abajo los modifica (lo vigila una prueba).
+_FILAS = {}
+_CERROJO_FILAS = threading.Lock()
+
+
+def olvidar_actividades():
+    """Vacía lo guardado; la siguiente lectura trae todo otra vez (pruebas y cambios hechos fuera de la aplicación)."""
+    with _CERROJO_FILAS:
+        _FILAS.clear()
+
+
+def _columna_compacta(con):
+    """True si la base ya tiene garmin.actividades.detalle_compacto (se crea con backend/db/schema.sql)."""
+    return bool(con.run("SELECT 1 FROM information_schema.columns WHERE table_schema = 'garmin' "
+                        "AND table_name = 'actividades' AND column_name = 'detalle_compacto'"))
+
+
+def _actividades_incremental(con, usuario):
+    """[(datos, detalle)] por id. Una fila se vuelve a pedir si es nueva o su `actualizado` cambió (todas las
+    escrituras de la aplicación lo ponen a now()); las borradas desaparecen. Se guarda por base y por usuario."""
+    clave = (connection.url_base(), usuario)
+    marcas = con.run("SELECT id, actualizado::text FROM garmin.actividades WHERE user_id = :u ORDER BY id", u=usuario)
+    with _CERROJO_FILAS:
+        guardadas = _FILAS.get(clave) or {}
+    nuevas = [i for i, marca in marcas if i not in guardadas or guardadas[i][0] != marca]
+    traidas = {}
+    if nuevas:
+        if len(nuevas) == len(marcas):
+            sql, args = "WHERE user_id = :u", {"u": usuario}
+        else:
+            sql, args = "WHERE user_id = :u AND id = ANY(:ids)", {"u": usuario, "ids": nuevas}
+        marca_de = dict(marcas)
+        detalle_sql = PROYECCION_DETALLE_GUARDADA if _columna_compacta(con) else PROYECCION_DETALLE_CLAVES
+        for i, datos, detalle in con.run(f"SELECT id, {PROYECCION_DATOS} AS datos, {detalle_sql} AS detalle FROM garmin.actividades {sql}",
+                                         **args):
+            traidas[i] = (marca_de[i], datos, detalle)
+    vigentes = {i: (traidas.get(i) or guardadas[i]) for i, _ in marcas if i in traidas or i in guardadas}
+    with _CERROJO_FILAS:
+        _FILAS[clave] = vigentes
+    return [(vigentes[i][1], vigentes[i][2]) for i, _ in marcas if i in vigentes]
+
+
+def _diario_incremental(con, usuario):
+    """{tipo: {fecha: datos}} con la misma lectura incremental que las actividades (spec 0096, P35)."""
+    clave = (connection.url_base(), usuario, "diario")
+    marcas = con.run("SELECT tipo, fecha::text, actualizado::text FROM garmin.diario WHERE user_id = :u ORDER BY fecha",
+                     u=usuario)
+    with _CERROJO_FILAS:
+        guardadas = _FILAS.get(clave) or {}
+    cambiadas = [(t, f) for t, f, m in marcas if guardadas.get((t, f), (None,))[0] != m]
+    traidas = {}
+    if cambiadas:
+        todas = len(cambiadas) == len(marcas)
+        filas = con.run("SELECT tipo, fecha::text, datos FROM garmin.diario WHERE user_id = :u" + ("" if todas else
+                        " AND (tipo, fecha) IN (SELECT t, f::date FROM unnest(CAST(:t AS text[]), CAST(:f AS text[])) AS x(t, f))"),
+                        **({"u": usuario} if todas else {"u": usuario, "t": [t for t, _ in cambiadas],
+                                                         "f": [f for _, f in cambiadas]}))
+        marca_de = {(t, f): m for t, f, m in marcas}
+        for t, f, datos in filas:
+            traidas[(t, f)] = (marca_de[(t, f)], datos)
+    vigentes = {(t, f): (traidas.get((t, f)) or guardadas[(t, f)]) for t, f, _ in marcas
+                if (t, f) in traidas or (t, f) in guardadas}
+    with _CERROJO_FILAS:
+        _FILAS[clave] = vigentes
+    diario = {t: {} for t in DIARIOS}
+    for t, f, _ in marcas:
+        if (t, f) in vigentes:
+            diario.setdefault(t, {})[f] = vigentes[(t, f)][1]
+    return diario
+
+
 def leer_todo():
     """Todo lo que necesita el generador, pidiendo cada tabla de una vez."""
     con = connection.conectar()
@@ -227,10 +405,8 @@ def leer_todo():
         # Una sola foto de las tablas aunque haya una sincronización a la vez
         con.run("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
         usuario = connection.usuario_actual(con)
-        filas = con.run("SELECT datos, detalle FROM garmin.actividades WHERE user_id = :u ORDER BY id", u=usuario)
-        diario = {t: {} for t in DIARIOS}
-        for tipo, fecha, datos in con.run("SELECT tipo, fecha, datos FROM garmin.diario WHERE user_id = :u ORDER BY fecha", u=usuario):
-            diario.setdefault(tipo, {})[fecha.isoformat()] = datos
+        filas = _actividades_incremental(con, usuario)
+        diario = _diario_incremental(con, usuario)
         metricas = dict(con.run("SELECT nombre, datos FROM garmin.metricas WHERE user_id = :u", u=usuario))
         pesos = {"garmin": {}, "manual": {}}
         for fecha, origen, kg in con.run("SELECT fecha, origen, kg FROM garmin.pesos WHERE user_id = :u ORDER BY fecha", u=usuario):

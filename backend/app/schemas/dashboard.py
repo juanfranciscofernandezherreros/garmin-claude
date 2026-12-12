@@ -23,3 +23,13 @@ class DashboardResponse(Salida):
     plan: dict
     sync: SincronizacionResumen
     capabilities: dict
+
+
+class EstadoResponse(Salida):
+    """Lo que la página necesita de /dashboard para su cabecera y su pie: sin las actividades ni el plan (spec 0096,
+    P17). `actividades` es cuántas hay; la marca (ETag) es la misma que la de /dashboard."""
+    version: str
+    generated_at: str
+    actividades: int
+    sync: SincronizacionResumen
+    capabilities: dict

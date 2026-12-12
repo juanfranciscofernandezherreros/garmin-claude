@@ -160,11 +160,18 @@ def generar():
                 mock.patch.object(dashboard_cache, "datetime", Reloj):
             for carpeta, variante in VARIANTES.items():
                 app, filas = _app(variante)
-                rutas = ["dashboard", "vistas", "notas", "comidas", "peso", "bascula"]
+                rutas = ["dashboard", "estado", "vistas", "notas", "comidas", "peso", "bascula"]
                 if variante == "completa":
                     rutas += ["health", "plan"]
                 for ruta in rutas:
                     salida[f"{carpeta}/{ruta}.json"] = _pedir(app, "GET", ruta)
+                # La ficha de cada actividad se pide al abrirla (spec 0096, P33): {id: respuesta} de las que tienen ficha
+                fichas = {}
+                for fila in salida[f"{carpeta}/vistas.json"]["cuerpo"]["views"]["actividad"]["lista"]:
+                    r = _pedir(app, "GET", f"vistas/actividad/{fila['id']}")
+                    if r["estado"] == 200:
+                        fichas[str(fila["id"])] = r["cuerpo"]
+                salida[f"{carpeta}/fichas.json"] = {"_aviso": AVISO, "estado": 200, "cuerpo": {"fichas": fichas}}
                 if variante == "completa":
                     for nombre, caso in _comparables(app, filas).items():
                         salida[f"{carpeta}/{nombre}.json"] = caso

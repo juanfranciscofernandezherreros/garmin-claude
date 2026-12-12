@@ -54,6 +54,24 @@ class DatosTest(BaseEfimera):
             bd.borrar_actividad(3)
         self.assertEqual(self.sql("SELECT nombre FROM garmin.actividades WHERE id = 3")[0][0], "Inventada 3")
 
+    def test_con_el_conjunto_de_conexiones_cada_usuario_sigue_viendo_solo_lo_suyo(self):
+        """Spec 0096, P5-C: una conexión reutilizada no arrastra al usuario anterior ni deja nada a medias."""
+        from app.repositories import connection
+        connection.iniciar_conjunto(maximo=1)  # una sola: todas las consultas reutilizan la misma
+        self.addCleanup(connection.cerrar_conjunto)
+        with garmin_data.BD() as bd:
+            bd.guardar_actividad(actividad(31))
+            bd.poner_peso("2026-09-12", 70.0)
+        for _ in range(3):
+            with self.como(OTRO), garmin_data.BD() as bd:
+                self.assertNotIn(31, bd.ids_actividades())
+                bd.poner_peso("2026-09-12", 80.0)
+            with garmin_data.BD() as bd:
+                self.assertIn(31, bd.ids_actividades())
+        filas = self.sql("SELECT u.username, p.kg FROM garmin.pesos p JOIN garmin.users u ON u.id = p.user_id "
+                         "WHERE p.fecha = '2026-09-12' ORDER BY 1")
+        self.assertEqual([(f[0], float(f[1])) for f in filas], [("otro", 80.0), ("prueba", 70.0)])
+
     def test_pesos_de_garmin_y_a_mano(self):
         composicion = lambda dias: {"startDate": "2026-11-01", "dateWeightList": [{"calendarDate": d, "weight": 70000} for d in dias]}
         with garmin_data.BD() as bd:
@@ -89,6 +107,21 @@ class DatosTest(BaseEfimera):
         self.assertIsNotNone(todo["sync"])
         with self.como(OTRO):
             self.assertEqual(garmin_data.leer_todo()["actividades"], [])
+
+    def test_leer_todo_solo_lee_el_detalle_que_se_usa_y_el_completo_va_por_id(self):
+        completo = {"splits": {"lapDTOs": []}, "hr_zones": None, "polyline": [[1, 2]] * 50, "ruido": "z" * 100}
+        with garmin_data.BD() as bd:
+            bd.guardar_actividad(actividad(5), detalle=completo)
+            bd.guardar_actividad(actividad(6))
+        todo = garmin_data.leer_todo()
+        self.assertEqual(todo["detalles"][5], {"splits": {"lapDTOs": []}, "hr_zones": None})
+        self.assertNotIn(6, todo["detalles"])
+        self.assertEqual(garmin_data.leer_detalle_actividad(5), completo)
+        self.assertIsNone(garmin_data.leer_detalle_actividad(6))
+        with self.assertRaises(NoExiste):
+            garmin_data.leer_detalle_actividad(999)
+        with self.como(OTRO), self.assertRaises(NoExiste):
+            garmin_data.leer_detalle_actividad(5)
 
 
 class PesoTest(BaseEfimera):

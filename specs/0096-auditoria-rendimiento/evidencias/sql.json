@@ -1,0 +1,1046 @@
+{
+ "schema_version": 1,
+ "run_id": "3c547d0a937d",
+ "capa": "sql",
+ "fecha": "2026-12-10T22:17:14+01:00",
+ "commit": "5efb5ec",
+ "producto": "3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d",
+ "entorno": {
+  "sistema": "Windows 10.0.26300",
+  "procesador": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+  "logicos": 16,
+  "python": "3.14.6",
+  "ram_total_bytes": 33598844928,
+  "ram_libre_bytes": 6311084032,
+  "cpu_ocupada_pct_al_empezar": 66.1
+ },
+ "configuracion": {
+  "tamano": 500,
+  "semilla": 96,
+  "repeticiones": 5
+ },
+ "escenarios": [
+  {
+   "scenario_id": "sql.dashboard.reconstruir",
+   "condiciones": {
+    "actividades": 500,
+    "detalle": [
+     {
+      "sql": "SELECT id FROM garmin.users WHERE username = :n",
+      "veces_por_peticion": 3,
+      "filas": 1,
+      "bytes": 5,
+      "ms_p50": 2.5
+     },
+     {
+      "sql": "SELECT (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?') FROM garmin.plan WHERE user_id = :u), (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?') FROM garmin.actividades WHERE user_id = :u), (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 253,
+      "ms_p50": 6.32
+     },
+     {
+      "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
+      "veces_por_peticion": 1,
+      "filas": 0,
+      "bytes": 0,
+      "ms_p50": 0.33
+     },
+     {
+      "sql": "SELECT datos, detalle FROM garmin.actividades WHERE user_id = :u ORDER BY id",
+      "veces_por_peticion": 1,
+      "filas": 500,
+      "bytes": 6504550,
+      "ms_p50": 300.82
+     },
+     {
+      "sql": "SELECT tipo, fecha, datos FROM garmin.diario WHERE user_id = :u ORDER BY fecha",
+      "veces_por_peticion": 1,
+      "filas": 3650,
+      "bytes": 2561283,
+      "ms_p50": 250.5
+     },
+     {
+      "sql": "SELECT nombre, datos FROM garmin.metricas WHERE user_id = :u",
+      "veces_por_peticion": 1,
+      "filas": 4,
+      "bytes": 68536,
+      "ms_p50": 4.93
+     },
+     {
+      "sql": "SELECT fecha, origen, kg FROM garmin.pesos WHERE user_id = :u ORDER BY fecha",
+      "veces_por_peticion": 1,
+      "filas": 53,
+      "bytes": 1802,
+      "ms_p50": 2.58
+     },
+     {
+      "sql": "SELECT fecha, peso, puntuacion, grasa, grasa_perder, agua, visceral, osea, musculo, proteina, basal, edad FROM garmin.bascula WHERE user_id = :u ORDER BY fecha",
+      "veces_por_peticion": 1,
+      "filas": 53,
+      "bytes": 4611,
+      "ms_p50": 2.98
+     },
+     {
+      "sql": "SELECT max(fecha) FROM garmin.cargas WHERE user_id = :u",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 38,
+      "ms_p50": 2.45
+     },
+     {
+      "sql": "COMMIT",
+      "veces_por_peticion": 1,
+      "filas": 0,
+      "bytes": 0,
+      "ms_p50": 0.27
+     },
+     {
+      "sql": "SELECT seccion, clave, datos FROM garmin.plan WHERE user_id = :u",
+      "veces_por_peticion": 1,
+      "filas": 81,
+      "bytes": 10878,
+      "ms_p50": 2.73
+     }
+    ]
+   },
+   "metricas": {
+    "abrir_conexiones": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 336.98,
+     "p95": null,
+     "p99": null,
+     "min": 324.69,
+     "max": 343.869,
+     "iqr": 6.773,
+     "muestras": [
+      324.69,
+      343.869,
+      336.98,
+      335.94,
+      342.713
+     ]
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 544.576,
+     "p95": null,
+     "p99": null,
+     "min": 416.169,
+     "max": 597.919,
+     "iqr": 76.352,
+     "muestras": [
+      577.44,
+      501.088,
+      597.919,
+      416.169,
+      544.576
+     ]
+    },
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 3
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 13
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 4346
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 9151966
+    }
+   }
+  },
+  {
+   "scenario_id": "sql.dashboard.caliente",
+   "condiciones": {
+    "actividades": 500,
+    "detalle": [
+     {
+      "sql": "SELECT id FROM garmin.users WHERE username = :n",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 5,
+      "ms_p50": 2.43
+     },
+     {
+      "sql": "SELECT (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?') FROM garmin.plan WHERE user_id = :u), (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?') FROM garmin.actividades WHERE user_id = :u), (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 253,
+      "ms_p50": 9.8
+     }
+    ]
+   },
+   "metricas": {
+    "abrir_conexiones": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 117.983,
+     "p95": null,
+     "p99": null,
+     "min": 92.292,
+     "max": 152.863,
+     "iqr": 30.915,
+     "muestras": [
+      92.292,
+      117.983,
+      99.27,
+      152.863,
+      130.185
+     ]
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 12.224,
+     "p95": null,
+     "p99": null,
+     "min": 7.448,
+     "max": 22.841,
+     "iqr": 6.941,
+     "muestras": [
+      7.448,
+      9.207,
+      12.224,
+      22.841,
+      16.148
+     ]
+    },
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 1
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 2
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 2
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 258
+    }
+   }
+  },
+  {
+   "scenario_id": "sql.vistas.caliente",
+   "condiciones": {
+    "actividades": 500,
+    "detalle": [
+     {
+      "sql": "SELECT id FROM garmin.users WHERE username = :n",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 5,
+      "ms_p50": 2.92
+     },
+     {
+      "sql": "SELECT (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?') FROM garmin.plan WHERE user_id = :u), (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?') FROM garmin.actividades WHERE user_id = :u), (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 253,
+      "ms_p50": 8.71
+     }
+    ]
+   },
+   "metricas": {
+    "abrir_conexiones": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 113.521,
+     "p95": null,
+     "p99": null,
+     "min": 105.691,
+     "max": 132.321,
+     "iqr": 15.869,
+     "muestras": [
+      112.408,
+      128.277,
+      113.521,
+      132.321,
+      105.691
+     ]
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 11.791,
+     "p95": null,
+     "p99": null,
+     "min": 10.43,
+     "max": 14.116,
+     "iqr": 0.869,
+     "muestras": [
+      14.116,
+      11.324,
+      11.791,
+      12.193,
+      10.43
+     ]
+    },
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 1
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 2
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 2
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 258
+    }
+   }
+  },
+  {
+   "scenario_id": "sql.notas",
+   "condiciones": {
+    "actividades": 500,
+    "detalle": [
+     {
+      "sql": "SELECT id FROM garmin.users WHERE username = :n",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 5,
+      "ms_p50": 2.78
+     },
+     {
+      "sql": "SELECT id, fecha, texto FROM garmin.notas WHERE user_id = :u ORDER BY fecha DESC, id",
+      "veces_por_peticion": 1,
+      "filas": 53,
+      "bytes": 2200,
+      "ms_p50": 3.51
+     }
+    ]
+   },
+   "metricas": {
+    "abrir_conexiones": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 123.656,
+     "p95": null,
+     "p99": null,
+     "min": 115.194,
+     "max": 124.467,
+     "iqr": 9.087,
+     "muestras": [
+      123.656,
+      124.429,
+      115.194,
+      115.342,
+      124.467
+     ]
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 6.369,
+     "p95": null,
+     "p99": null,
+     "min": 4.607,
+     "max": 7.325,
+     "iqr": 0.472,
+     "muestras": [
+      7.325,
+      6.641,
+      4.607,
+      6.169,
+      6.369
+     ]
+    },
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 1
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 2
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 54
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 2205
+    }
+   }
+  },
+  {
+   "scenario_id": "sql.comidas",
+   "condiciones": {
+    "actividades": 500,
+    "detalle": [
+     {
+      "sql": "SELECT id FROM garmin.users WHERE username = :n",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 5,
+      "ms_p50": 2.51
+     },
+     {
+      "sql": "SELECT id, fecha, momento, texto FROM garmin.comidas WHERE user_id = :u ORDER BY fecha DESC, momento, id",
+      "veces_por_peticion": 1,
+      "filas": 365,
+      "bytes": 17302,
+      "ms_p50": 6.72
+     }
+    ]
+   },
+   "metricas": {
+    "abrir_conexiones": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 111.356,
+     "p95": null,
+     "p99": null,
+     "min": 105.356,
+     "max": 130.759,
+     "iqr": 7.82,
+     "muestras": [
+      105.356,
+      130.759,
+      118.833,
+      111.012,
+      111.356
+     ]
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 9.274,
+     "p95": null,
+     "p99": null,
+     "min": 8.293,
+     "max": 16.77,
+     "iqr": 1.654,
+     "muestras": [
+      8.293,
+      9.274,
+      16.77,
+      10.272,
+      8.618
+     ]
+    },
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 1
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 2
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 366
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 17307
+    }
+   }
+  },
+  {
+   "scenario_id": "sql.peso",
+   "condiciones": {
+    "actividades": 500,
+    "detalle": [
+     {
+      "sql": "SELECT id FROM garmin.users WHERE username = :n",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 5,
+      "ms_p50": 2.35
+     },
+     {
+      "sql": "SELECT fecha, origen, kg FROM garmin.pesos WHERE user_id = :u ORDER BY fecha, origen",
+      "veces_por_peticion": 1,
+      "filas": 53,
+      "bytes": 1802,
+      "ms_p50": 2.41
+     }
+    ]
+   },
+   "metricas": {
+    "abrir_conexiones": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 108.14,
+     "p95": null,
+     "p99": null,
+     "min": 93.334,
+     "max": 111.462,
+     "iqr": 15.301,
+     "muestras": [
+      93.334,
+      108.14,
+      95.582,
+      111.462,
+      110.882
+     ]
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 4.811,
+     "p95": null,
+     "p99": null,
+     "min": 3.736,
+     "max": 5.941,
+     "iqr": 1.002,
+     "muestras": [
+      3.736,
+      4.811,
+      5.941,
+      5.142,
+      4.141
+     ]
+    },
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 1
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 2
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 54
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 1807
+    }
+   }
+  },
+  {
+   "scenario_id": "sql.bascula",
+   "condiciones": {
+    "actividades": 500,
+    "detalle": [
+     {
+      "sql": "SELECT id FROM garmin.users WHERE username = :n",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 5,
+      "ms_p50": 2.21
+     },
+     {
+      "sql": "SELECT fecha, peso, puntuacion, grasa, grasa_perder, agua, visceral, osea, musculo, proteina, basal, edad FROM garmin.bascula WHERE user_id = :u ORDER BY fecha",
+      "veces_por_peticion": 1,
+      "filas": 53,
+      "bytes": 4611,
+      "ms_p50": 2.61
+     }
+    ]
+   },
+   "metricas": {
+    "abrir_conexiones": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 109.552,
+     "p95": null,
+     "p99": null,
+     "min": 97.459,
+     "max": 119.064,
+     "iqr": 6.511,
+     "muestras": [
+      97.459,
+      119.064,
+      109.832,
+      103.321,
+      109.552
+     ]
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 4.585,
+     "p95": null,
+     "p99": null,
+     "min": 4.248,
+     "max": 6.054,
+     "iqr": 1.438,
+     "muestras": [
+      4.248,
+      5.859,
+      4.585,
+      4.421,
+      6.054
+     ]
+    },
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 1
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 2
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 54
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 4616
+    }
+   }
+  },
+  {
+   "scenario_id": "sql.plan",
+   "condiciones": {
+    "actividades": 500,
+    "detalle": [
+     {
+      "sql": "SELECT id FROM garmin.users WHERE username = :n",
+      "veces_por_peticion": 1,
+      "filas": 1,
+      "bytes": 5,
+      "ms_p50": 2.13
+     },
+     {
+      "sql": "SELECT seccion, clave, datos FROM garmin.plan WHERE user_id = :u",
+      "veces_por_peticion": 1,
+      "filas": 81,
+      "bytes": 10878,
+      "ms_p50": 2.0
+     }
+    ]
+   },
+   "metricas": {
+    "abrir_conexiones": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 103.834,
+     "p95": null,
+     "p99": null,
+     "min": 96.556,
+     "max": 113.81,
+     "iqr": 6.538,
+     "muestras": [
+      99.161,
+      105.699,
+      113.81,
+      103.834,
+      96.556
+     ]
+    },
+    "consultas_ida_y_vuelta": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 3.949,
+     "p95": null,
+     "p99": null,
+     "min": 3.836,
+     "max": 6.209,
+     "iqr": 0.415,
+     "muestras": [
+      3.836,
+      6.209,
+      3.941,
+      4.356,
+      3.949
+     ]
+    },
+    "conexiones": {
+     "unidad": "conexiones",
+     "valor": 1
+    },
+    "consultas": {
+     "unidad": "consultas",
+     "valor": 2
+    },
+    "filas": {
+     "unidad": "filas",
+     "valor": 82
+    },
+    "volumen_aproximado": {
+     "unidad": "bytes",
+     "valor": 10883
+    }
+   }
+  }
+ ],
+ "datos": {
+  "actividades_n": 500,
+  "semilla": 96,
+  "fecha_referencia": "2026-12-10",
+  "hash": "e9edcb039ad3d96fc38d486d070e460cb180ca9970b9c9bf350637042829bed2",
+  "filas": {
+   "actividades": 500,
+   "diario": 3650,
+   "metricas": 4,
+   "pesos": 53,
+   "bascula": 53,
+   "plan": 81,
+   "notas": 53,
+   "comidas": 365
+  },
+  "tipos": {
+   "cycling": 75,
+   "hiking": 26,
+   "running": 267,
+   "strength_training": 78,
+   "walking": 54
+  },
+  "puntos_por_serie": 300
+ },
+ "planes": [
+  {
+   "sql": "SELECT id FROM garmin.users WHERE username = :n",
+   "planificacion_ms": 0.664,
+   "ejecucion_ms": 0.041,
+   "bloques_en_cache": 1,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "users",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 0.021
+    }
+   ]
+  },
+  {
+   "sql": "SELECT (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?') FROM garmin.plan WHERE user_id = :u), (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?') FROM garmin.actividades WHERE user_id = :u), (SELECT count(*)::text || '?' || coalesce(max(actualizado)::text, '?",
+   "planificacion_ms": 4.492,
+   "ejecucion_ms": 2.499,
+   "bloques_en_cache": 273,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Result",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 2.252
+    },
+    {
+     "Node Type": "Aggregate",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 0.062
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "plan",
+     "Actual Rows": 81.0,
+     "Actual Total Time": 0.044
+    },
+    {
+     "Node Type": "Aggregate",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 0.342
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "actividades",
+     "Actual Rows": 500.0,
+     "Actual Total Time": 0.265
+    },
+    {
+     "Node Type": "Aggregate",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 1.658
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "diario",
+     "Actual Rows": 3650.0,
+     "Actual Total Time": 1.257
+    },
+    {
+     "Node Type": "Aggregate",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 0.054
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "pesos",
+     "Actual Rows": 53.0,
+     "Actual Total Time": 0.043
+    },
+    {
+     "Node Type": "Aggregate",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 0.028
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "bascula",
+     "Actual Rows": 53.0,
+     "Actual Total Time": 0.02
+    },
+    {
+     "Node Type": "Aggregate",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 0.028
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "metricas",
+     "Actual Rows": 4.0,
+     "Actual Total Time": 0.021
+    },
+    {
+     "Node Type": "Aggregate",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 0.045
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "cargas",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 0.036
+    }
+   ]
+  },
+  {
+   "sql": "SELECT datos, detalle FROM garmin.actividades WHERE user_id = :u ORDER BY id",
+   "planificacion_ms": 0.352,
+   "ejecucion_ms": 0.242,
+   "bloques_en_cache": 63,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Index Scan",
+     "Relation Name": "actividades",
+     "Index Name": "actividades_pkey",
+     "Actual Rows": 500.0,
+     "Actual Total Time": 0.204
+    }
+   ]
+  },
+  {
+   "sql": "SELECT tipo, fecha, datos FROM garmin.diario WHERE user_id = :u ORDER BY fecha",
+   "planificacion_ms": 0.254,
+   "ejecucion_ms": 2.966,
+   "bloques_en_cache": 222,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Sort",
+     "Actual Rows": 3650.0,
+     "Actual Total Time": 2.634
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "diario",
+     "Actual Rows": 3650.0,
+     "Actual Total Time": 0.871
+    }
+   ]
+  },
+  {
+   "sql": "SELECT nombre, datos FROM garmin.metricas WHERE user_id = :u",
+   "planificacion_ms": 0.142,
+   "ejecucion_ms": 0.031,
+   "bloques_en_cache": 1,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "metricas",
+     "Actual Rows": 4.0,
+     "Actual Total Time": 0.016
+    }
+   ]
+  },
+  {
+   "sql": "SELECT fecha, origen, kg FROM garmin.pesos WHERE user_id = :u ORDER BY fecha",
+   "planificacion_ms": 0.17,
+   "ejecucion_ms": 0.055,
+   "bloques_en_cache": 1,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Sort",
+     "Actual Rows": 53.0,
+     "Actual Total Time": 0.039
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "pesos",
+     "Actual Rows": 53.0,
+     "Actual Total Time": 0.023
+    }
+   ]
+  },
+  {
+   "sql": "SELECT fecha, peso, puntuacion, grasa, grasa_perder, agua, visceral, osea, musculo, proteina, basal, edad FROM garmin.bascula WHERE user_id = :u ORDER BY fecha",
+   "planificacion_ms": 0.138,
+   "ejecucion_ms": 0.048,
+   "bloques_en_cache": 1,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Sort",
+     "Actual Rows": 53.0,
+     "Actual Total Time": 0.033
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "bascula",
+     "Actual Rows": 53.0,
+     "Actual Total Time": 0.018
+    }
+   ]
+  },
+  {
+   "sql": "SELECT max(fecha) FROM garmin.cargas WHERE user_id = :u",
+   "planificacion_ms": 0.167,
+   "ejecucion_ms": 0.135,
+   "bloques_en_cache": 1,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Aggregate",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 0.046
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "cargas",
+     "Actual Rows": 1.0,
+     "Actual Total Time": 0.042
+    }
+   ]
+  },
+  {
+   "sql": "SELECT seccion, clave, datos FROM garmin.plan WHERE user_id = :u",
+   "planificacion_ms": 0.138,
+   "ejecucion_ms": 0.037,
+   "bloques_en_cache": 2,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "plan",
+     "Actual Rows": 81.0,
+     "Actual Total Time": 0.025
+    }
+   ]
+  },
+  {
+   "sql": "SELECT id, fecha, texto FROM garmin.notas WHERE user_id = :u ORDER BY fecha DESC, id",
+   "planificacion_ms": 0.633,
+   "ejecucion_ms": 0.057,
+   "bloques_en_cache": 4,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Sort",
+     "Actual Rows": 53.0,
+     "Actual Total Time": 0.044
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "notas",
+     "Actual Rows": 53.0,
+     "Actual Total Time": 0.022
+    }
+   ]
+  },
+  {
+   "sql": "SELECT id, fecha, momento, texto FROM garmin.comidas WHERE user_id = :u ORDER BY fecha DESC, momento, id",
+   "planificacion_ms": 1.1,
+   "ejecucion_ms": 0.162,
+   "bloques_en_cache": 8,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Sort",
+     "Actual Rows": 365.0,
+     "Actual Total Time": 0.135
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "comidas",
+     "Actual Rows": 365.0,
+     "Actual Total Time": 0.071
+    }
+   ]
+  },
+  {
+   "sql": "SELECT fecha, origen, kg FROM garmin.pesos WHERE user_id = :u ORDER BY fecha, origen",
+   "planificacion_ms": 0.115,
+   "ejecucion_ms": 0.054,
+   "bloques_en_cache": 4,
+   "bloques_leidos": 0,
+   "nodos": [
+    {
+     "Node Type": "Sort",
+     "Actual Rows": 53.0,
+     "Actual Total Time": 0.04
+    },
+    {
+     "Node Type": "Seq Scan",
+     "Relation Name": "pesos",
+     "Actual Rows": 53.0,
+     "Actual Total Time": 0.016
+    }
+   ]
+  }
+ ],
+ "cobertura": "14 consultas distintas vistas; 12 con EXPLAIN. Quedan fuera las escrituras y las órdenes de transacción."
+}

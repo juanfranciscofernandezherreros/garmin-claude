@@ -1,5 +1,8 @@
 # Control de versiones con Git
 
+**Excepción aprobada, solo 0096:** consultar la sección «Excepción temporal aprobada: programa 0096» de la constitución y `specs/0096-auditoria-rendimiento/planificacion-futura/DECISIONES-DEFINITIVAS.md`. En esa rama se amplía la spec activa y se ejecuta A–N sin crear nuevas ramas ni pedir otra vez las aprobaciones. Pruebas de aceptación agrupadas al final de todas las implementaciones; no se aplazan hooks, seguridad, diagnósticos previos imprescindibles, validaciones focalizadas necesarias ni auditorías obligatorias. Commits locales y registro de decisiones; corrección autónoma dentro de alcance, objetivos de rendimiento no alcanzados se registran, nuevos defectos fuera de alcance al backlog. No se relajan privacidad, equivalencia, verificación ni puerta de auditoría. No push de implementación ni merge sin permiso específico. Las instrucciones ordinarias de abajo se aplican salvo esta excepción expresa, que caduca al cerrar 0096.
+
+
 Se aplica siempre (spec 0078), a **todo** cambio de ficheros del proyecto, sea del tamaño que sea. La constitución la resume en su principio VIII; el detalle está aquí. El paso final a `main` sigue la regla `pasar-a-main.md`.
 
 ## Antes de tocar nada
@@ -23,7 +26,7 @@ Se aplica siempre (spec 0078), a **todo** cambio de ficheros del proyecto, sea d
   ```
 
   Sin seguimiento de `main`, un `git push` sin argumentos nunca apunta a `main`. La primera subida, con `git push -u origin <rama>`.
-- Un cambio por rama: si aparece otro, va en otra rama (y en otra spec).
+- Un cambio por rama: si aparece otro, va en otra rama (y en otra spec), salvo la ampliación aprobada de alcance de 0096, que se trata como un único cambio.
 - Los apuntes de peso y los cambios del plan dictados en el chat se guardan en la base local, no en ficheros: no necesitan rama. Si tocan ficheros, sí.
 - Con spec, la rama la crea la extensión `git` de Spec Kit al empezar `/speckit-specify` (spec 0080): no se crea otra. Antes, desde `origin/main` y con el nombre exacto:
 

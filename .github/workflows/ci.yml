@@ -44,6 +44,10 @@ jobs:
       - name: Dependencias fijadas
         run: python -m pip install --disable-pip-version-check --no-input -r ci/requirements.txt
 
+      # Aparte: el lock exige huellas y las dependencias de desarrollo (spec 0096) van sin ellas
+      - name: Dependencias de desarrollo
+        run: python -m pip install --disable-pip-version-check --no-input -r backend/requirements-dev.txt
+
       - name: Hooks de Git del proyecto
         run: git config core.hooksPath .githooks
 

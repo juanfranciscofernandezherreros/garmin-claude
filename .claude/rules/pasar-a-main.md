@@ -1,5 +1,8 @@
 # Pasar un cambio a main («pásalo»)
 
+**0096:** el propietario no autoriza integrar el programa ampliado. Su PR abierta no concede permiso; publicar esta documentación no autoriza subir implementación ni merge. No ejecutar estos pasos para 0096 hasta aprobación específica, auditoría vigente y cierre verificado. La CI post-integración obligatoria, si se autoriza en el futuro, no es la batería histórica de mediciones y no queda suprimida por la política de pruebas finales.
+
+
 Se aplica siempre (spec 0071). Cuando el usuario diga **«pásalo»** (o algo equivalente: «súbelo», «ponlo en mi dashboard») sobre un cambio terminado, se hace **siempre igual**. Para el usuario, un cambio no está hecho hasta que lo ve en su dashboard.
 
 ## Pasos

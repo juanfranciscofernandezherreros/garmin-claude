@@ -4,13 +4,13 @@ Cada cambio del proyecto es una carpeta en `specs/NNNN-nombre-corto/`, con **4 c
 
 ## Estado del producto
 
-*Al día a 2026-12-09 (spec 0094). Se actualiza al cerrar una spec que cambie lo que hace el producto o lo que está en curso.*
+*Al día a 2026-12-12 (spec 0096). Se actualiza al cerrar una spec que cambie lo que hace el producto o lo que está en curso.*
 
 **Qué hace hoy:** descarga Garmin Connect al PostgreSQL local, que es la única base (spec 0091; `backend/app/cli/garmin_sync.py` y `garmin_details.py`, también desde el botón «Sincronizar con Garmin»), guarda en él el plan de entrenamiento hacia la Media Maratón de Madrid y enseña un dashboard en React y TypeScript de 10 pestañas con diseño premium, barra lateral y tema claro u oscuro con fuente Inter local (specs 0093 y 0094; Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas y Peso) en `http://127.0.0.1:5180`, que lee y escribe solo por la API local `/api/v1/` (127.0.0.1:5182): notas, agenda de comidas, peso, báscula, plan, comparación de dos entrenamientos y sincronización. Todo el Python de producto está en `backend/` y la página, en `frontend/`. Es la única interfaz (spec 0095): se retiraron las apps del móvil, la del reloj, el HTML sin conexión y los snapshots; la sincronización solo trae datos de Garmin. Las comprobaciones de `comprobar.py` vigilan plan, coherencia entre pestañas, topología, contrato, interfaz, specs, reglas, documentación y la política de Git. Pendiente de probar con la base y los datos reales (0091/P3).
 
 **Proceso:** Spec Kit desde la 0077, con la política de Git de la 0078 (rama por cambio, Conventional Commits, etiqueta en cada paso a `main`), que desde la 0080 se cumple sola: la extensión `git` de Spec Kit crea la rama, Claude Code no edita fuera de ella, los hooks de `.githooks/` rechazan lo que incumple y `comprobar.py git` avisa del resto. Desde la 0082, dos agentes con el mismo proceso: Codex analiza y planifica, Claude Code implementa y verifica, con el contrato común de `AGENTS.md` y la constitución 5.0.0; desde la 0084, cada transferencia deja `handoff.md` y se valida con `comprobar.py transferencia` antes de editar. Desde la 0085, cada PR contra `main` pasa en GitHub Actions la matriz de `comprobar.py ci` (check «CI / calidad obligatoria»), la misma que en local; el ruleset de `main` aún no la exige (0085/P1).
 
-**Specs sin cerrar:** ninguna.
+**Specs sin cerrar:** ninguna. La 0096 (auditoría de rendimiento hasta 20 000 actividades) está cerrada en su rama, con la PR 75 sin mergear: lectura incremental y detalle compacto en la base, vistas sin la ficha de cada actividad (`GET /api/v1/vistas/actividad/{id}`, `GET /api/v1/estado`), conexiones reutilizadas y copia de seguridad (`backend/app/cli/copia.py`). Con 20 000 actividades el arranque en frío (22 s) y la memoria (5,3 GB) no mejoran.
 
 La spec 0088 (PostgreSQL local seleccionable por entorno) está cerrada e integrada; sus tareas, comprobaciones y auditoría independiente constan en su carpeta.
 

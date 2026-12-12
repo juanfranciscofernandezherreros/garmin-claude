@@ -2,8 +2,6 @@
 
 Equivale a datos_dashboard.construir(). Las dependencias se pueden sustituir para probar sin base.
 """
-import contextlib
-import io
 import logging
 from datetime import datetime
 
@@ -34,10 +32,7 @@ def construir(datos=garmin_data, plan=training_plan, entrenador=_entrenador):
         leido = plan.leer()
     except ErrorLectura as e:
         raise ErrorDashboard(f"No se puede leer el plan: {e}.") from None
-    # El detalle de la validación no se escribe en el registro de la API
-    with contextlib.redirect_stdout(io.StringIO()):
-        valido = plan.es_valido(leido)
-    if not valido:
+    if not plan.es_valido(leido):
         raise ErrorDashboard("El plan tiene errores de formato. Corrígelos con backend\\app\\cli\\plan.py y vuelve a intentarlo.")
     try:
         dg.comprobar_textos(leido)

@@ -1,0 +1,5 @@
+# Dependencias de desarrollo (spec 0096, A3: aprobadas por el propietario el 2026-12-12). No van al producto ni al lock.
+# Cobertura:  python -m coverage run --branch --source=backend/app -m unittest discover -s backend/tests/unit -t .
+coverage==7.18.0
+hypothesis==6.173.2
+sortedcontainers==2.4.0

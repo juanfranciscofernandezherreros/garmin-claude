@@ -14,7 +14,9 @@ Los errores usan el formato ApiError existente: código estable, mensaje en espa
 |---|---|---|
 | GET | /health | Estado de proceso y versión de API, sin datos personales. |
 | GET | /dashboard | Actividades, detalles, plan, sincronización y capacidades para el dashboard. |
+| GET | /estado | Spec 0096 (P17): versión, fecha, número de actividades, sincronización y capacidades, sin el cuerpo de /dashboard. Misma marca ETag. |
 | GET | /vistas | Cálculos de pestañas compuestos por el backend. |
+| GET | /vistas/actividad/{id} | Spec 0096 (P33): la ficha de una actividad (parciales, zonas, series, ejercicios), pedida al abrirla. `/vistas` ya no lleva `actividad.detalle`. Misma marca ETag. 404 si no existe. |
 | GET | /comparacion | Comparación de actividades que consume el dashboard conectado. |
 | GET | /plan | Plan validado y su versión. |
 | GET | /notas | Notas del usuario local. |

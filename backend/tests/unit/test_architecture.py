@@ -10,14 +10,35 @@ PROHIBIDO_EN_TODO = {"ui", "frontend", "apk", "android", "connectiq"}
 CAPAS = ("api", "services", "domain", "repositories", "integrations", "schemas", "config", "cli")
 
 
+def _nombre(fichero):
+    return ".".join(fichero.relative_to(APP.parent).with_suffix("").parts)
+
+
+def _existe(modulo):
+    ruta = APP.parent.joinpath(*modulo.split("."))
+    return ruta.with_suffix(".py").exists() or (ruta / "__init__.py").exists()
+
+
 def importaciones(fichero):
+    """Los módulos que importa un fichero, absolutos: resuelve los relativos y `from paquete import modulo` (spec 0096, P3-C)."""
+    paquete = _nombre(fichero).split(".")[:-1]
     arbol = ast.parse(fichero.read_text(encoding="utf-8"))
     for nodo in ast.walk(arbol):
         if isinstance(nodo, ast.Import):
             for a in nodo.names:
                 yield a.name
-        elif isinstance(nodo, ast.ImportFrom) and nodo.module and nodo.level == 0:
-            yield nodo.module
+        elif isinstance(nodo, ast.ImportFrom):
+            if nodo.level:
+                base = paquete[: len(paquete) - nodo.level + 1]
+                modulo = ".".join(base + ([nodo.module] if nodo.module else []))
+            elif nodo.module:
+                modulo = nodo.module
+            else:
+                continue
+            yield modulo
+            for a in nodo.names:
+                if _existe(f"{modulo}.{a.name}"):
+                    yield f"{modulo}.{a.name}"
 
 
 def ficheros(carpeta):
@@ -43,7 +64,7 @@ class ArquitecturaTest(unittest.TestCase):
     def test_sin_ciclos_entre_modulos_de_app(self):
         grafo = {}
         for f in ficheros(APP):
-            nombre = ".".join(f.relative_to(APP.parent).with_suffix("").parts)
+            nombre = _nombre(f)
             grafo[nombre] = [m for m in importaciones(f) if m.startswith("app.")]
         visto, pila = set(), set()
 
@@ -60,6 +81,31 @@ class ArquitecturaTest(unittest.TestCase):
 
         for n in grafo:
             recorrer(n, [])
+
+    def test_el_dominio_no_depende_de_las_capas_de_arriba(self):
+        for f in ficheros(APP / "domain"):
+            for mod in importaciones(f):
+                partes = mod.split(".")
+                if partes[0] == "app" and len(partes) > 1:
+                    self.assertNotIn(partes[1], ("api", "services", "repositories", "integrations", "cli"),
+                                     f"{f.name} importa {mod}")
+
+    def test_la_validacion_del_plan_no_depende_de_comprobar(self):
+        for f in ficheros(APP):
+            for mod in importaciones(f):
+                self.assertNotEqual(mod.split(".")[0], "comprobar", f"{f.name} importa {mod}")
+
+    def test_se_resuelven_las_importaciones_relativas(self):
+        with self.subTest("relativa"):
+            import tempfile
+            with tempfile.TemporaryDirectory() as d:
+                f = APP / "domain" / "_prueba_relativa.py"
+                try:
+                    f.write_text("from . import errors\nfrom .calculations import util\n", encoding="utf-8")
+                    self.assertEqual(set(importaciones(f)), {"app.domain", "app.domain.errors",
+                                                             "app.domain.calculations", "app.domain.calculations.util"})
+                finally:
+                    f.unlink()
 
     def test_capas_conocidas(self):
         for f in ficheros(APP):

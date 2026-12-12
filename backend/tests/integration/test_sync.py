@@ -129,6 +129,25 @@ class SyncTest(BaseEfimera):
         self.assertIn("18 registros diarios", salida)
         self.assertIn("1 actividades nuevas", salida)
 
+    def test_si_falla_la_lista_de_actividades_no_se_dice_que_fue_bien(self):
+        """Spec 0096, P11: el fallo se ve (salida distinta de 0, sin «Sync OK»), lo demás se guarda y reintentar sirve."""
+        GarminFalso.actividades = [actividad(1, 1)]
+        GarminFalso.fallan = {"get_activities_by_date"}
+        salida = io.StringIO()
+        with self.assertRaises(SystemExit) as cierre, contextlib.redirect_stdout(salida):
+            with mock.patch.object(sys, "argv", ["prueba", "--days", "2"]):
+                self.sync.main()
+        self.assertIn("lista de actividades", str(cierre.exception))
+        self.assertNotIn("Sync OK", salida.getvalue())
+        self.assertIn("Sync INCOMPLETA", salida.getvalue())
+        self.assertIn("registros diarios", salida.getvalue())  # lo demás se ha guardado
+        self.assertEqual(self.ids(), set())
+        GarminFalso.fallan = set()
+        self.assertIn("Sync OK", self.ejecutar("--days", "2"))
+        self.assertEqual(self.ids(), {1})
+        self.assertIn("Sync OK", self.ejecutar("--days", "2"))  # repetir no duplica
+        self.assertEqual(self.ids(), {1})
+
     def test_las_borradas_en_garmin_se_conservan_sin_la_opcion(self):
         GarminFalso.actividades = [actividad(1, 3), actividad(2, 5)]
         self.ejecutar("--days", "1")

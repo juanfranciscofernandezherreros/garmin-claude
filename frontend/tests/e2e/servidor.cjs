@@ -14,8 +14,12 @@ const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 
 const leer = (ruta) => JSON.parse(fs.readFileSync(path.join(FIXTURES, ruta), 'utf8'));
 const casos = Object.fromEntries(
-  ['health', 'dashboard', 'vistas', 'notas', 'comidas', 'comparacion'].map((n) => [n, leer(`completo/${n}.json`)]),
+  ['health', 'dashboard', 'estado', 'vistas', 'notas', 'comidas', 'comparacion'].map((n) => [
+    n,
+    leer(`completo/${n}.json`),
+  ]),
 );
+const fichas = leer('completo/fichas.json').cuerpo.fichas;
 const SIN_BASE = leer('errores.json').casos.base_no_disponible;
 
 function responder(res, estado, cuerpo, cabeceras = {}) {
@@ -25,14 +29,23 @@ function responder(res, estado, cuerpo, cabeceras = {}) {
 }
 
 function api(req, res, ruta) {
-  const [recurso, id] = ruta.split('/');
+  const [recurso, id, numero] = ruta.split('/');
+  if (recurso === 'vistas' && id === 'actividad' && req.method === 'GET') {
+    const ficha = fichas[numero];
+    return ficha ? responder(res, 200, ficha) : responder(res, 404, { code: 'no_existe', message: 'No existe.' });
+  }
   const caso = casos[recurso];
   if (!caso) return responder(res, 404, { code: 'peticion', message: 'No existe.' });
   if (req.method === 'GET') {
     const marca = '"fixtures"';
-    if (recurso === 'dashboard' && req.headers['if-none-match'] === marca)
+    if ((recurso === 'dashboard' || recurso === 'estado') && req.headers['if-none-match'] === marca)
       return responder(res, 304, undefined, { ETag: marca });
-    return responder(res, caso.estado, caso.cuerpo, recurso === 'dashboard' ? { ETag: marca } : {});
+    return responder(
+      res,
+      caso.estado,
+      caso.cuerpo,
+      recurso === 'dashboard' || recurso === 'estado' ? { ETag: marca } : {},
+    );
   }
   if (recurso !== 'notas' && recurso !== 'comidas')
     return responder(res, 405, { code: 'peticion', message: 'No se puede.' });

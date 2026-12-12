@@ -3,6 +3,9 @@
 Arranque: .venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 5182
 Aquí se unen las piezas: los routers no conocen la base.
 """
+import threading
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -17,6 +20,7 @@ from app.config.logging import configurar
 from app.domain.errors import (Conflicto, ErrorDashboard, ErrorLectura, ErrorSincronizacion, NoExiste,
                                ReglaIncumplida)
 from app.repositories import comidas as repo_comidas
+from app.repositories import connection
 from app.repositories import huella as repo_huella
 from app.repositories import notas as repo_notas
 from app.repositories import peso as repo_peso
@@ -33,14 +37,42 @@ def _error(estado, codigo, mensaje):
     return JSONResponse(status_code=estado, content=ApiError(code=codigo, message=mensaje).model_dump())
 
 
+def cuerpo_aceptable(longitud, transferencia):
+    """La longitud declarada cabe en el límite. Sin longitud (troceado) no se acepta cuerpo: no se sabría cuándo parar."""
+    if longitud is None:
+        return transferencia is None
+    return longitud.isdigit() and int(longitud) <= s.MAXIMO_CUERPO_BYTES
+
+
+def calentar(cache, log):
+    """Prepara la primera lectura mientras el navegador se abre (spec 0096, P21). Es la misma que haría la primera
+    petición, con el mismo cerrojo: si llega una petición mientras tanto, espera ese resultado y no se repite. Un fallo
+    no se guarda: la petición siguiente lo intenta de nuevo y lo cuenta ella. Solo se registra el tipo del error."""
+    try:
+        cache.vistas()
+    except Exception as e:  # noqa: BLE001
+        log.info("No se ha podido preparar la primera lectura (%s)", type(e).__name__)
+
+
 def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=repo_comidas, plan=plan_service,
               sincronizar=None, peso=repo_peso, huella=None):
     """huella(): lo que cambia cuando cambian los datos. Sin ella (y con un dashboard propio) no se cachea."""
     if huella is None and dashboard is dashboard_service.respuesta:
         huella = repo_huella.leer
     log = configurar(s.Ajustes.desde_entorno().nivel_log)
+    @asynccontextmanager
+    async def ciclo(_):
+        # Conexiones reutilizables solo con la base real y mientras corre el servidor (spec 0096, P12)
+        if dashboard is dashboard_service.respuesta:
+            connection.iniciar_conjunto()
+            threading.Thread(target=calentar, args=(app.state.cache, log), daemon=True, name="calentar").start()
+        try:
+            yield
+        finally:
+            connection.cerrar_conjunto()
+
     app = FastAPI(title="API local del dashboard", version="1", docs_url=None, redoc_url=None,
-                  openapi_url="/api/v1/openapi.json")
+                  openapi_url="/api/v1/openapi.json", lifespan=ciclo)
     app.state.dashboard = dashboard
     app.state.cache = CacheDashboard(lambda: app.state.dashboard(), huella)
     app.state.pesos = Pesos(peso)
@@ -58,8 +90,12 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
                              exigir_cabecera=request.url.path not in SIN_CABECERA)
         except ApiErrorException as e:
             return _error(e.status, e.code, e.message)
-        if request.method in ("POST", "PUT", "PATCH") and len(await request.body()) > s.MAXIMO_CUERPO_BYTES:
-            return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.")
+        if request.method in ("POST", "PUT", "PATCH"):
+            # Se mira la longitud declarada antes de leer nada: un cuerpo enorme no llega a ocupar memoria (spec 0096, P5-D)
+            if not cuerpo_aceptable(request.headers.get("content-length"), request.headers.get("transfer-encoding")):
+                return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.")
+            if len(await request.body()) > s.MAXIMO_CUERPO_BYTES:
+                return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.")
         try:
             respuesta = await call_next(request)
         except Exception as e:  # noqa: BLE001 — el detalle puede llevar datos: solo el tipo

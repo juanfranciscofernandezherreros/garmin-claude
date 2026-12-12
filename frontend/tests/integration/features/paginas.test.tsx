@@ -10,7 +10,7 @@ const texto = () => document.querySelector('main')?.textContent ?? '';
 describe('estados comunes', () => {
   it('con la base caída lo dice con claridad y permite reintentar', async () => {
     const vistas = vi.fn(() => Promise.reject(new ApiError('sin_base', 'no se puede conectar con la base local')));
-    abrir('/hoy', fuenteFalsa({ vistas, dashboard: vistas }));
+    abrir('/hoy', fuenteFalsa({ vistas, estado: vistas }));
     expect(await screen.findByRole('heading', { name: 'La base de datos no está disponible' })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Reintentar' })).toBeVisible();
   });

@@ -43,6 +43,8 @@ def main():
         t0 = time.time()
         sync_service.sincronizar(bd, garmin_client.conectar(TOKENS), dias=args.days, desde_fecha=args.since,
                                  solo_actividades=args.activities_only, borrar=args.borrar_eliminadas, t0=t0)
+    except sync_service.SincronizacionIncompleta:
+        sys.exit("Error: ha fallado la lista de actividades de Garmin; lo demás se ha guardado. Vuelve a ejecutarla.")
     except garmin_data.ErrorBD as e:
         log.error("Sync interrumpida: %s", e)
         sys.exit(f"Error: {e}. La sincronización se ha interrumpido; vuelve a ejecutarla.")

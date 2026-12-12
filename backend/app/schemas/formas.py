@@ -640,7 +640,6 @@ class ActividadVista(Forma):
     tipos: dict[str, TipoActividad]
     periodos: list[Periodo]
     lista: list[FilaLista]
-    detalle: dict[str, FichaActividad]
 
 
 class SesionCorta(Forma):
@@ -1010,6 +1009,7 @@ class FilaComparacion(Forma):
 PROPIEDADES = {
     "DashboardResponse": {"data": list[Actividad], "details": dict[str, DetalleActividad], "plan": PlanDashboard},
     "VistasResponse": {"views": Vistas},
+    "DetalleActividadResponse": {"detalle": FichaActividad},
     "PlanResponse": {"plan": PlanGuardado},
     "ComparacionResponse": {"ref": Optional[Actividad], "nueva": Optional[Actividad], "filas": list[FilaComparacion]},
 }

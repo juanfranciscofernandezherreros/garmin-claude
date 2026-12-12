@@ -1,0 +1,991 @@
+{
+ "schema_version": 1,
+ "run_id": "c11c40fa12a8",
+ "capa": "sync",
+ "fecha": "2026-12-10T23:09:43+01:00",
+ "commit": "2a014bc",
+ "producto": "3d083df4e8fcdac34c8d8be8e2a4a665bd6f165d",
+ "entorno": {
+  "sistema": "Windows 10.0.26300",
+  "procesador": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+  "logicos": 16,
+  "python": "3.14.6",
+  "ram_total_bytes": 33598844928,
+  "ram_libre_bytes": 8502861824,
+  "cpu_ocupada_pct_al_empezar": 14.9
+ },
+ "configuracion": {
+  "latencia_simulada_s": 0.15,
+  "actividades_inventadas": 30
+ },
+ "escenarios": [
+  {
+   "scenario_id": "sync.representativo.primera",
+   "condiciones": {
+    "filas_al_terminar": {
+     "actividades": 30,
+     "diario": 900
+    },
+    "pausas_cumplidas": true
+   },
+   "metricas": {
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 230192.592,
+     "p95": null,
+     "p99": null,
+     "min": 230192.592,
+     "max": 230192.592,
+     "iqr": null,
+     "muestras": [
+      230192.592
+     ]
+    },
+    "garmin_sync": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 173115.392,
+     "p95": null,
+     "p99": null,
+     "min": 173115.392,
+     "max": 173115.392,
+     "iqr": null,
+     "muestras": [
+      173115.392
+     ]
+    },
+    "garmin_details": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 57077.2,
+     "p95": null,
+     "p99": null,
+     "min": 57077.2,
+     "max": 57077.2,
+     "iqr": null,
+     "muestras": [
+      57077.2
+     ]
+    },
+    "pausas_del_producto": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 66600.0,
+     "p95": null,
+     "p99": null,
+     "min": 66600.0,
+     "max": 66600.0,
+     "iqr": null,
+     "muestras": [
+      66600.0
+     ]
+    },
+    "latencia_simulada": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 161911.817,
+     "p95": null,
+     "p99": null,
+     "min": 161911.817,
+     "max": 161911.817,
+     "iqr": null,
+     "muestras": [
+      161911.817
+     ]
+    },
+    "trabajo_propio": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1680.775,
+     "p95": null,
+     "p99": null,
+     "min": 1680.775,
+     "max": 1680.775,
+     "iqr": null,
+     "muestras": [
+      1680.775
+     ]
+    },
+    "llamadas": {
+     "unidad": "llamadas",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1077,
+     "p95": null,
+     "p99": null,
+     "min": 1077,
+     "max": 1077,
+     "iqr": null,
+     "muestras": [
+      1077
+     ]
+    },
+    "pausas_pedidas": {
+     "unidad": "ms",
+     "n_intentado": 1,
+     "n_exitoso": 1,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 66600.0,
+     "p95": null,
+     "p99": null,
+     "min": 66600.0,
+     "max": 66600.0,
+     "iqr": null,
+     "muestras": [
+      66600.0
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "sync.representativo.incremental",
+   "condiciones": {
+    "filas_al_terminar": {
+     "actividades": 32,
+     "diario": 900
+    },
+    "pausas_cumplidas": true
+   },
+   "metricas": {
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 25690.319,
+     "p95": null,
+     "p99": null,
+     "min": 25686.989,
+     "max": 25699.64,
+     "iqr": null,
+     "muestras": [
+      25699.64,
+      25690.319,
+      25686.989
+     ]
+    },
+    "garmin_sync": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 21843.85,
+     "p95": null,
+     "p99": null,
+     "min": 21840.596,
+     "max": 21857.05,
+     "iqr": null,
+     "muestras": [
+      21857.05,
+      21843.85,
+      21840.596
+     ]
+    },
+    "garmin_details": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 3846.393,
+     "p95": null,
+     "p99": null,
+     "min": 3842.59,
+     "max": 3846.469,
+     "iqr": null,
+     "muestras": [
+      3842.59,
+      3846.469,
+      3846.393
+     ]
+    },
+    "pausas_del_producto": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8700.0,
+     "p95": null,
+     "p99": null,
+     "min": 8700.0,
+     "max": 8700.0,
+     "iqr": null,
+     "muestras": [
+      8700.0,
+      8700.0,
+      8700.0
+     ]
+    },
+    "latencia_simulada": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 16689.007,
+     "p95": null,
+     "p99": null,
+     "min": 16686.048,
+     "max": 16689.586,
+     "iqr": null,
+     "muestras": [
+      16689.586,
+      16686.048,
+      16689.007
+     ]
+    },
+    "trabajo_propio": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 304.271,
+     "p95": null,
+     "p99": null,
+     "min": 297.982,
+     "max": 310.054,
+     "iqr": null,
+     "muestras": [
+      310.054,
+      304.271,
+      297.982
+     ]
+    },
+    "llamadas": {
+     "unidad": "llamadas",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 111,
+     "p95": null,
+     "p99": null,
+     "min": 111,
+     "max": 111,
+     "iqr": null,
+     "muestras": [
+      111,
+      111,
+      111
+     ]
+    },
+    "pausas_pedidas": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8700.0,
+     "p95": null,
+     "p99": null,
+     "min": 8700.0,
+     "max": 8700.0,
+     "iqr": null,
+     "muestras": [
+      8700.0,
+      8700.0,
+      8700.0
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "sync.representativo.repeticion",
+   "condiciones": {
+    "filas_al_terminar": {
+     "actividades": 30,
+     "diario": 900
+    },
+    "pausas_cumplidas": true
+   },
+   "metricas": {
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 21643.161,
+     "p95": null,
+     "p99": null,
+     "min": 21613.017,
+     "max": 21653.28,
+     "iqr": null,
+     "muestras": [
+      21643.161,
+      21653.28,
+      21613.017
+     ]
+    },
+    "garmin_sync": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 21567.336,
+     "p95": null,
+     "p99": null,
+     "min": 21536.822,
+     "max": 21572.422,
+     "iqr": null,
+     "muestras": [
+      21567.336,
+      21572.422,
+      21536.822
+     ]
+    },
+    "garmin_details": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 76.195,
+     "p95": null,
+     "p99": null,
+     "min": 75.824,
+     "max": 80.857,
+     "iqr": null,
+     "muestras": [
+      75.824,
+      80.857,
+      76.195
+     ]
+    },
+    "pausas_del_producto": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 6300.0,
+     "p95": null,
+     "p99": null,
+     "min": 6300.0,
+     "max": 6300.0,
+     "iqr": null,
+     "muestras": [
+      6300.0,
+      6300.0,
+      6300.0
+     ]
+    },
+    "latencia_simulada": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 15032.308,
+     "p95": null,
+     "p99": null,
+     "min": 15031.065,
+     "max": 15032.767,
+     "iqr": null,
+     "muestras": [
+      15032.767,
+      15031.065,
+      15032.308
+     ]
+    },
+    "trabajo_propio": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 310.394,
+     "p95": null,
+     "p99": null,
+     "min": 280.709,
+     "max": 322.215,
+     "iqr": null,
+     "muestras": [
+      310.394,
+      322.215,
+      280.709
+     ]
+    },
+    "llamadas": {
+     "unidad": "llamadas",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 100,
+     "p95": null,
+     "p99": null,
+     "min": 100,
+     "max": 100,
+     "iqr": null,
+     "muestras": [
+      100,
+      100,
+      100
+     ]
+    },
+    "pausas_pedidas": {
+     "unidad": "ms",
+     "n_intentado": 3,
+     "n_exitoso": 3,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 6300.0,
+     "p95": null,
+     "p99": null,
+     "min": 6300.0,
+     "max": 6300.0,
+     "iqr": null,
+     "muestras": [
+      6300.0,
+      6300.0,
+      6300.0
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "sync.acelerado.primera",
+   "condiciones": {
+    "filas_al_terminar": {
+     "actividades": 30,
+     "diario": 900
+    },
+    "pausas_cumplidas": false
+   },
+   "metricas": {
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 689.368,
+     "p95": null,
+     "p99": null,
+     "min": 609.468,
+     "max": 840.815,
+     "iqr": 122.002,
+     "muestras": [
+      609.468,
+      689.368,
+      681.723,
+      803.726,
+      840.815
+     ]
+    },
+    "garmin_sync": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 593.955,
+     "p95": null,
+     "p99": null,
+     "min": 526.01,
+     "max": 739.284,
+     "iqr": 122.926,
+     "muestras": [
+      526.01,
+      586.676,
+      593.955,
+      709.602,
+      739.284
+     ]
+    },
+    "garmin_details": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 94.124,
+     "p95": null,
+     "p99": null,
+     "min": 83.458,
+     "max": 102.692,
+     "iqr": 13.763,
+     "muestras": [
+      83.458,
+      102.692,
+      87.768,
+      94.124,
+      101.531
+     ]
+    },
+    "pausas_del_producto": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.0,
+     "p95": null,
+     "p99": null,
+     "min": 0.0,
+     "max": 0.0,
+     "iqr": 0.0,
+     "muestras": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "latencia_simulada": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.0,
+     "p95": null,
+     "p99": null,
+     "min": 0.0,
+     "max": 0.0,
+     "iqr": 0.0,
+     "muestras": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "trabajo_propio": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 689.368,
+     "p95": null,
+     "p99": null,
+     "min": 609.468,
+     "max": 840.815,
+     "iqr": 122.002,
+     "muestras": [
+      609.468,
+      689.368,
+      681.723,
+      803.726,
+      840.815
+     ]
+    },
+    "llamadas": {
+     "unidad": "llamadas",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 1077,
+     "p95": null,
+     "p99": null,
+     "min": 1077,
+     "max": 1077,
+     "iqr": 0,
+     "muestras": [
+      1077,
+      1077,
+      1077,
+      1077,
+      1077
+     ]
+    },
+    "pausas_pedidas": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 66600.0,
+     "p95": null,
+     "p99": null,
+     "min": 66600.0,
+     "max": 66600.0,
+     "iqr": 0.0,
+     "muestras": [
+      66600.0,
+      66600.0,
+      66600.0,
+      66600.0,
+      66600.0
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "sync.acelerado.incremental",
+   "condiciones": {
+    "filas_al_terminar": {
+     "actividades": 32,
+     "diario": 900
+    },
+    "pausas_cumplidas": false
+   },
+   "metricas": {
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 251.181,
+     "p95": null,
+     "p99": null,
+     "min": 235.447,
+     "max": 289.653,
+     "iqr": 42.306,
+     "muestras": [
+      251.181,
+      282.845,
+      240.539,
+      235.447,
+      289.653
+     ]
+    },
+    "garmin_sync": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 165.17,
+     "p95": null,
+     "p99": null,
+     "min": 156.419,
+     "max": 193.421,
+     "iqr": 21.732,
+     "muestras": [
+      165.17,
+      183.756,
+      162.024,
+      156.419,
+      193.421
+     ]
+    },
+    "garmin_details": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 86.011,
+     "p95": null,
+     "p99": null,
+     "min": 78.515,
+     "max": 99.09,
+     "iqr": 17.204,
+     "muestras": [
+      86.011,
+      99.09,
+      78.515,
+      79.028,
+      96.232
+     ]
+    },
+    "pausas_del_producto": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.0,
+     "p95": null,
+     "p99": null,
+     "min": 0.0,
+     "max": 0.0,
+     "iqr": 0.0,
+     "muestras": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "latencia_simulada": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.0,
+     "p95": null,
+     "p99": null,
+     "min": 0.0,
+     "max": 0.0,
+     "iqr": 0.0,
+     "muestras": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "trabajo_propio": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 251.181,
+     "p95": null,
+     "p99": null,
+     "min": 235.447,
+     "max": 289.653,
+     "iqr": 42.306,
+     "muestras": [
+      251.181,
+      282.845,
+      240.539,
+      235.447,
+      289.653
+     ]
+    },
+    "llamadas": {
+     "unidad": "llamadas",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 111,
+     "p95": null,
+     "p99": null,
+     "min": 111,
+     "max": 111,
+     "iqr": 0,
+     "muestras": [
+      111,
+      111,
+      111,
+      111,
+      111
+     ]
+    },
+    "pausas_pedidas": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 8700.0,
+     "p95": null,
+     "p99": null,
+     "min": 8700.0,
+     "max": 8700.0,
+     "iqr": 0.0,
+     "muestras": [
+      8700.0,
+      8700.0,
+      8700.0,
+      8700.0,
+      8700.0
+     ]
+    }
+   }
+  },
+  {
+   "scenario_id": "sync.acelerado.repeticion",
+   "condiciones": {
+    "filas_al_terminar": {
+     "actividades": 30,
+     "diario": 900
+    },
+    "pausas_cumplidas": false
+   },
+   "metricas": {
+    "total": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 243.847,
+     "p95": null,
+     "p99": null,
+     "min": 206.2,
+     "max": 299.721,
+     "iqr": 38.083,
+     "muestras": [
+      243.847,
+      299.721,
+      281.809,
+      243.726,
+      206.2
+     ]
+    },
+    "garmin_sync": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 160.132,
+     "p95": null,
+     "p99": null,
+     "min": 134.148,
+     "max": 205.395,
+     "iqr": 23.573,
+     "muestras": [
+      160.132,
+      205.395,
+      179.655,
+      156.082,
+      134.148
+     ]
+    },
+    "garmin_details": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 87.644,
+     "p95": null,
+     "p99": null,
+     "min": 72.052,
+     "max": 102.154,
+     "iqr": 10.611,
+     "muestras": [
+      83.715,
+      94.326,
+      102.154,
+      87.644,
+      72.052
+     ]
+    },
+    "pausas_del_producto": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.0,
+     "p95": null,
+     "p99": null,
+     "min": 0.0,
+     "max": 0.0,
+     "iqr": 0.0,
+     "muestras": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "latencia_simulada": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 0.0,
+     "p95": null,
+     "p99": null,
+     "min": 0.0,
+     "max": 0.0,
+     "iqr": 0.0,
+     "muestras": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "trabajo_propio": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 243.847,
+     "p95": null,
+     "p99": null,
+     "min": 206.2,
+     "max": 299.721,
+     "iqr": 38.083,
+     "muestras": [
+      243.847,
+      299.721,
+      281.809,
+      243.726,
+      206.2
+     ]
+    },
+    "llamadas": {
+     "unidad": "llamadas",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 100,
+     "p95": null,
+     "p99": null,
+     "min": 100,
+     "max": 100,
+     "iqr": 0,
+     "muestras": [
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "pausas_pedidas": {
+     "unidad": "ms",
+     "n_intentado": 5,
+     "n_exitoso": 5,
+     "errores": {},
+     "metodo_percentil": "rango más cercano",
+     "p50": 6300.0,
+     "p95": null,
+     "p99": null,
+     "min": 6300.0,
+     "max": 6300.0,
+     "iqr": 0.0,
+     "muestras": [
+      6300.0,
+      6300.0,
+      6300.0,
+      6300.0,
+      6300.0
+     ]
+    }
+   }
+  }
+ ]
+}

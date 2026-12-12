@@ -2,7 +2,7 @@ import { CircleCheck, Ellipsis, Moon, Sun, SunMoon, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { PESTANAS } from '@/app/tabs';
-import { useDashboard, useVistas } from '@/data/queries';
+import { useEstado, useVistas } from '@/data/queries';
 import { cn } from '@/utils/cn';
 import { fD, fFechaHora } from '@/utils/format';
 import { Fichas } from '@/features/fichas/Fichas';
@@ -44,7 +44,7 @@ const enlace = ({ isActive }: { isActive: boolean }) =>
   );
 
 export function AppLayout() {
-  const dashboard = useDashboard();
+  const estado = useEstado();
   const vistas = useVistas();
   const { tema, cambiar } = useTheme();
   const [mas, setMas] = useState(false);
@@ -70,7 +70,7 @@ export function AppLayout() {
   const seccion = PESTANAS.find((p) => pathname.startsWith(`/${p.ruta}`)) ?? PESTANAS[0];
   const objetivo = vistas.data?.views.planPestana.media;
   const contradicciones = vistas.data?.views.coherencia ?? [];
-  const fallo = (dashboard.error ?? vistas.error) && (dashboard.data || vistas.data);
+  const fallo = (estado.error ?? vistas.error) && (estado.data || vistas.data);
   const subtitulo =
     seccion.ruta === 'hoy' ? fechaLarga() : objetivo ? `Media de Madrid · ${fD(objetivo.fecha)}` : 'Media de Madrid';
   const sinc = vistas.data?.views.salud.sincronizacion;
@@ -104,7 +104,7 @@ export function AppLayout() {
             <span className="bg-ok size-2 rounded-full" aria-hidden="true" />
             Backend: conectado
           </li>
-          {dashboard.data && <li>Actualizado {fFechaHora(dashboard.data.generated_at)}</li>}
+          {estado.data && <li>Actualizado {fFechaHora(estado.data.generated_at)}</li>}
         </ul>
       </aside>
 
@@ -127,7 +127,7 @@ export function AppLayout() {
               {sinc.texto}
             </p>
           )}
-          {dashboard.data?.capabilities.sincronizar === true && <SyncButton />}
+          {estado.data?.capabilities.sincronizar === true && <SyncButton />}
           <button
             type="button"
             onClick={cambiar}
@@ -139,7 +139,7 @@ export function AppLayout() {
           </button>
         </header>
         <main id="contenido" tabIndex={-1} className="mx-auto max-w-[1480px] px-4 pb-28 lg:px-7 lg:pb-10">
-          {dashboard.data?.capabilities.reiniciar === true && (
+          {estado.data?.capabilities.reiniciar === true && (
             <p role="status" className="border-warn bg-tarjeta mt-3 rounded-lg border px-3 py-2">
               El programa del dashboard se ha actualizado: cierra su ventana y vuelve a abrir «Abrir dashboard.bat».
             </p>
@@ -163,15 +163,15 @@ export function AppLayout() {
             </details>
           )}
           <Outlet />
-          {dashboard.data && (
+          {estado.data && (
             <footer className="text-suave mt-6 text-center text-xs">
-              Datos de Garmin Connect · {dashboard.data.data.length} actividades
+              Datos de Garmin Connect · {estado.data.actividades} actividades
               {' · '}
               <button
                 type="button"
                 className="text-acento px-1 py-2 underline"
                 onClick={() => {
-                  void dashboard.refetch();
+                  void estado.refetch();
                   void vistas.refetch();
                 }}
               >

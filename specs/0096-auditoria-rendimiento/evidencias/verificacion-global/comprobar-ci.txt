@@ -1,0 +1,192 @@
+Matriz de CI (CI / calidad obligatoria)
+
+== sintaxis-python ==
+Comprobando la sintaxis de los .py de git
+  223 ficheros
+sintaxis-python: OK
+
+== sintaxis-js ==
+Comprobando la sintaxis de los .js de git
+  26 ficheros
+sintaxis-js: OK
+
+== specs ==
+Comprobando specs en specs/
+  92 specs, 82 cerradas comprobadas
+specs: OK
+
+== reglas ==
+Comprobando las reglas de .claude/rules/
+  13 reglas, 221 ficheros .py/.bat del proyecto, 0 ficheros en .venv
+reglas: OK
+
+== docs ==
+Comprobando ingenieria-inversa.html frente al código
+  2198 nombres en <code>, 82 specs cerradas
+docs: OK
+
+== git ==
+Comprobando la política de Git
+  rama «chore/0096-auditoria-rendimiento», 92 commit(s) sobre origin/main
+git: OK
+
+== comparar ==
+Comprobando la lógica de comparar entrenamientos
+  42 casos
+comparar: OK
+
+== entrenamientos ==
+Comprobando los scripts de entrenamientos (Garmin falso, red bloqueada)
+  8 scripts ejecutados sin tocar Garmin
+entrenamientos: OK
+
+== servidor ==
+Comprobando las defensas de la API y de la sincronización (sin Garmin ni base)
+Ran 29 tests in 3.446s
+
+OK
+servidor: OK
+
+== coherencia ==
+Comprobando la coherencia entre pestañas
+coherencia: OK
+
+== transferencia ==
+Pruebas aisladas de la transferencia (clon temporal, sin subida)
+Clon aislado de chore/0096-auditoria-rendimiento en C:\Users\<usuario>\AppData\Local\Temp\prueba-0084-jk5d7hg6\copia
+  OK    T011 Codex ? Claude Code, válido: salida 0, esperada 0
+  OK    T011 Claude Code ? Codex, válido: salida 0, esperada 0
+  OK    T012 rama incorrecta: salida 1, esperada 1
+  OK    T012 tarea obsoleta: salida 1, esperada 1
+  OK    T012 campo obligatorio ausente: salida 1, esperada 1
+  OK    T012 campo sin completar: salida 1, esperada 1
+  OK    T012 estado desconocido: salida 1, esperada 1
+  OK    T012 commit base inexistente: salida 1, esperada 1
+  OK    T012 commit base de otro historial: salida 1, esperada 1
+  OK    T012 spec inexistente: salida 1, esperada 1
+  OK    T012 cambios ajenos sin confirmar: salida 1, esperada 1
+  OK    T012 hooks desactivados: salida 1, esperada 1
+  OK    T012 hooks en otra ruta: salida 1, esperada 1
+  OK    T012 aprobación del plan ausente: salida 1, esperada 1
+  OK    T012 aprobación de la spec ausente y borrador: salida 1, esperada 1
+  OK    T012 spec en borrador: salida 1, esperada 1
+  OK    T013 misma rama en otra copia de trabajo: salida 1, esperada 1
+  OK    T013 validar desde la copia concurrente: salida 1, esperada 1
+  OK    T013 sin la copia concurrente, vuelve a ser válido: salida 0, esperada 0
+  OK    T013 copia de prueba no registrada en el handoff: salida 1, esperada 1
+  OK    T014 la subida desde el clon falla (salida 128)
+  OK    T014 pre-push rechaza subir a main (salida 1)
+  OK    T014 pre-commit rechaza commits en main (salida 1)
+  OK    T014 el repositorio real conserva refs
+  OK    T014 el repositorio real conserva estado
+  OK    T014 el repositorio real conserva head
+pruebas de transferencia: OK
+
+== contrato-ci ==
+Comprobando el contrato de resultados de la matriz
+  7 casos
+contrato-ci: OK
+
+== auditoria ==
+Pruebas aisladas de la auditoría (repositorio temporal)
+Veredictos y bloqueo (historias 1 y 2)
+  OK    P1 abierto, BLOQUEADA: salida 1, esperada 1
+  OK    P0 abierto declarado APROBADA: salida 1, esperada 1
+  OK    P1 «aceptado» no vale: salida 1, esperada 1
+  OK    P2 sin aceptar: salida 1, esperada 1
+  OK    P2 y P3 aceptados: con observaciones: salida 0, esperada 0
+  OK    observaciones declaradas como APROBADA: salida 1, esperada 1
+  OK    sin hallazgos y CI superado: APROBADA: salida 0, esperada 0
+  OK    opcional omitida con motivo: salida 0, esperada 0
+  OK    omitida sin motivo: salida 1, esperada 1
+  OK    ci fallida declarada APROBADA: salida 1, esperada 1
+  OK    ci omitida declarada APROBADA: salida 1, esperada 1
+  OK    sin fila ci: salida 1, esperada 1
+Formato del informe
+  OK    campo ausente: salida 1, esperada 1
+  OK    veredicto inventado: salida 1, esperada 1
+  OK    estado en curso: salida 1, esperada 1
+  OK    estado y veredicto contradictorios: salida 1, esperada 1
+  OK    hallazgo sin evidencia: salida 1, esperada 1
+  OK    hallazgos con el mismo ID: salida 1, esperada 1
+  OK    gravedad inventada: salida 1, esperada 1
+  OK    hash abreviado: salida 1, esperada 1
+  OK    commit inexistente: salida 1, esperada 1
+  OK    sin plan.md: salida 1, esperada 1
+Riesgo (historia 4)
+  OK    menor con comprobaciones automáticas: salida 0, esperada 0
+  OK    funcional independiente: salida 0, esperada 0
+  OK    crítico sin auditoría independiente: salida 1, esperada 1
+  OK    independiente auditada por quien implementa: salida 1, esperada 1
+  OK    riesgo inventado: salida 1, esperada 1
+Vigencia, corrección y reauditoría (historia 3)
+  OK    commits de audit.md y handoff.md no invalidan: salida 0, esperada 0
+  OK    cambio sin confirmar: obsoleto: salida 1, esperada 1
+  OK    el informe anterior queda obsoleto: salida 1, esperada 1
+  OK    el mismo informe contra el commit auditado: salida 0, esperada 0
+  OK    reauditoría del commit corregido: salida 0, esperada 0
+  OK    corregido sin ciclo de corrección: salida 1, esperada 1
+  OK    corrección sin commit nuevo: salida 1, esperada 1
+  OK    corrección sin commit anterior: salida 1, esperada 1
+  OK    dos ciclos sin resolver: decide el propietario: salida 1, esperada 1
+  OK    tres ciclos: salida 1, esperada 1
+  OK    dos ciclos sin marcar la verificación final: salida 1, esperada 1
+  OK    verificación final que aprueba: salida 0, esperada 0
+  OK    un cambio deshecho después también invalida: salida 1, esperada 1
+Aislamiento
+  OK    el repositorio real conserva ramas, HEAD y estado
+pruebas de auditoría: OK
+
+== conexion ==
+Pruebas aisladas de la conexión (specs 0088 y 0091: solo la base local; .env ficticio, sin red)
+Ran 5 tests in 0.028s
+
+OK
+
+== topologia ==
+Comprobando la topología de backend y frontend
+  8 capas del backend, 3 ficheros del frontend y 83 módulos de React
+topologia: OK
+
+== retirado ==
+Comprobando que no vuelve lo retirado (Cordova, app nativa, Connect IQ y distribución offline)
+  1274 ficheros versionados, 504 revisados
+retirado: OK
+
+== backend ==
+Pruebas del backend (sin base real, sin Garmin y sin .env)
+Ran 402 tests in 216.156s
+
+OK (skipped=6)
+
+== contrato-api ==
+Comprobando el contrato generado de la API v1
+  17 rutas v1
+contrato: OK
+
+== frontend ==
+Pruebas del frontend sin navegador
+
+Resultado de la matriz:
+  OK       sintaxis-python  obligatoria  
+  OK       sintaxis-js      obligatoria  
+  OK       specs            obligatoria  
+  OK       reglas           obligatoria  
+  OK       docs             obligatoria  
+  OK       git              obligatoria  
+  OK       comparar         obligatoria  
+  OK       entrenamientos   obligatoria  
+  OK       servidor         obligatoria  
+  OK       coherencia       obligatoria  
+  OK       transferencia    obligatoria  
+  OK       contrato-ci      obligatoria  
+  OK       auditoria        obligatoria  
+  OK       conexion         obligatoria  
+  OK       topologia        obligatoria  
+  OK       retirado         obligatoria  
+  OK       backend          obligatoria  
+  OK       contrato-api     obligatoria  
+  OK       frontend         obligatoria  
+  OMITIDA  regresion        opcional     necesita Edge o Chrome y los puertos 5180–5182: se ejecuta en local (frontend/tests/*-regression.js)
+  OMITIDA  plan             opcional     lee el plan de la base: CI no tiene credenciales
+ci: OK (19/19 obligatorias en OK)

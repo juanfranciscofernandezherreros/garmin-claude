@@ -22,6 +22,38 @@ Después, `GARMIN_DB_URL` en `.env` (ver `.env.example`).
 psql -h 127.0.0.1 -U postgres -d garmin -v ON_ERROR_STOP=1 -f backend/db/schema.sql
 ```
 
+Spec 0096 (P37): `schema.sql` añade `actividades.detalle_compacto`, su función y su disparador, y rellena las filas
+anteriores (puede tardar unos segundos con muchas actividades; no cambia `actualizado`). Hazlo tras una copia verificada. Hasta
+entonces el código lee como antes.
+
 Los cambios que `schema.sql` no puede hacer solo van en `migrations/`, en orden de número. `0057_usuarios.sql` es solo
 para una base anterior a la spec 0057 (su cabecera dice cómo aplicarla). `0057_deshacer.sql` quita los usuarios y
 **borra tablas**: no forma parte de ninguna actualización.
+
+## Copia de seguridad y restauración (spec 0096, P6)
+
+La copia lleva datos de salud: se guarda **fuera** de la carpeta del proyecto (la orden lo exige), nunca en git y nunca
+en un servicio externo. Hacerla, probarla y guardarla es decisión tuya: el programa no copia nada solo.
+
+```powershell
+.\.venv\Scripts\python.exe backend\app\cli\copia.py crear D:\copias
+.\.venv\Scripts\python.exe backend\app\cli\copia.py verificar D:\copias\garmin-AAAAMMDD-HHMMSS.dump
+```
+
+**Antes de una migración**: crea y verifica una copia. Para ensayar la restauración sin tocar la base activa, crea una
+base vacía y restaura ahí (la orden se niega a restaurar sobre la activa o sobre una base con datos):
+
+```powershell
+psql -h 127.0.0.1 -U postgres -c "CREATE DATABASE garmin_prueba"
+.\.venv\Scripts\python.exe backend\app\cli\copia.py restaurar D:\copias\garmin-AAAAMMDD-HHMMSS.dump garmin_prueba
+```
+
+**Si la API o la base no responden**: comprueba que el servicio de PostgreSQL está en marcha, reinicia `Abrir dashboard.bat`
+y mira `/api/v1/health`. Si la base está dañada: restaura la última copia verificada en una base nueva, apunta
+`GARMIN_DB_URL` a ella y vuelve a sincronizar (`Actualizar dashboard.bat`); un fallo de la lista de actividades se
+ve como error, no como éxito (P11). Después de restaurar, comprueba que hay usuarios y que el dashboard abre.
+
+**Migraciones** (diseño, aún sin registro en la base): `schema.sql` es idempotente; las de `migrations/` van en orden
+de número, cada una en una transacción (`-v ON_ERROR_STOP=1`), solo tras una copia verificada, y `0057_deshacer.sql`
+nunca forma parte de una actualización. Pendiente de tu aprobación: una tabla `garmin.migraciones` con el número
+aplicado y una comprobación previa que se niegue a arrancar con un esquema más nuevo que el código.

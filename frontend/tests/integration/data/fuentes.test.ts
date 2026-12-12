@@ -36,12 +36,12 @@ describe('fuente conectada', () => {
   ] as const)('el error %s se distingue como %s', async (caso, clase) => {
     const { estado, cuerpo } = errores.casos[caso];
     const { fuente } = conectada(() => Promise.resolve(json(estado, cuerpo)));
-    await expect(fuente.dashboard()).rejects.toMatchObject({ clase, message: cuerpo.message });
+    await expect(fuente.estado()).rejects.toMatchObject({ clase, message: cuerpo.message });
   });
 
   it('sin programa detrás, lo dice y no recurre a datos de reserva', async () => {
     const { fuente } = conectada(() => Promise.reject(new TypeError('fetch failed')));
     await expect(fuente.vistas()).rejects.toMatchObject({ clase: 'sin_programa' });
-    await expect(fuente.dashboard()).rejects.toMatchObject({ clase: 'sin_programa' });
+    await expect(fuente.estado()).rejects.toMatchObject({ clase: 'sin_programa' });
   });
 });

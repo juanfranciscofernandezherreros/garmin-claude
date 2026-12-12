@@ -2,20 +2,23 @@
 import { render } from '@testing-library/react';
 import { vi } from 'vitest';
 import { App } from '@/app/App';
-import type { Comida, Dashboard, Nota, VistasRespuesta } from '@/api/types';
+import type { Comida, Estado, FichaRespuesta, Nota, VistasRespuesta } from '@/api/types';
 import type { Fuente } from '@/data/source';
-import completoDashboard from '../../tests/fixtures/completo/dashboard.json';
+import completoEstado from '../../tests/fixtures/completo/estado.json';
 import completoVistas from '../../tests/fixtures/completo/vistas.json';
-import minimoDashboard from '../../tests/fixtures/minimo/dashboard.json';
+import minimoEstado from '../../tests/fixtures/minimo/estado.json';
 import minimoVistas from '../../tests/fixtures/minimo/vistas.json';
+import completoFichas from '../../tests/fixtures/completo/fichas.json';
+import minimoFichas from '../../tests/fixtures/minimo/fichas.json';
 
 const copia = <T,>(x: unknown) => structuredClone(x) as T;
 
 export function fixtures(caso: 'completo' | 'minimo' = 'completo') {
   const completo = caso === 'completo';
   return {
-    dashboard: copia<Dashboard>((completo ? completoDashboard : minimoDashboard).cuerpo),
+    estado: copia<Estado>((completo ? completoEstado : minimoEstado).cuerpo),
     vistas: copia<VistasRespuesta>((completo ? completoVistas : minimoVistas).cuerpo),
+    fichas: copia<Record<string, FichaRespuesta>>((completo ? completoFichas : minimoFichas).cuerpo.fichas),
   };
 }
 
@@ -28,8 +31,12 @@ export function fuenteFalsa(cambios: Partial<Fuente> = {}, caso: 'completo' | 'm
     borrar: vi.fn(() => Promise.resolve({})),
   });
   return {
-    dashboard: vi.fn(() => Promise.resolve(f.dashboard)),
+    estado: vi.fn(() => Promise.resolve(f.estado)),
     vistas: vi.fn(() => Promise.resolve(f.vistas)),
+    ficha: vi.fn((id: number) => {
+      const ficha = f.fichas[String(id)];
+      return ficha ? Promise.resolve(ficha) : Promise.reject(new Error('sin ficha'));
+    }),
     comparar: vi.fn(() => Promise.reject(new Error('sin comparación en esta prueba'))),
     sincronizar: vi.fn(() => Promise.reject(new Error('sin sincronización en esta prueba'))),
     notas: apuntes<Nota>(),

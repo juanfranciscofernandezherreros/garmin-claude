@@ -33,8 +33,43 @@ PH = {"Puesta a punto": "#0ea5e9", "Recuperación": "#14b8a6", "Afinado": "#8b5c
 PERIODOS = (30, 90, 0)
 
 
+_SIN_CAMBIO = frozenset((str, int, bool, type(None)))
+_LLANOS = _SIN_CAMBIO | {float}
+_INFINITOS = (math.inf, -math.inf)
+
+
+def _flotante(o):
+    """Un float como lo escribe JavaScript: NaN e infinitos son null y los enteros no llevan «.0»."""
+    if o != o or o in _INFINITOS:
+        return None
+    return int(o) if o.is_integer() else o
+
+
 def _como_json_de_js(o):
-    """Los números como los escribe JavaScript: sin «.0» en los enteros y sin NaN."""
+    """Los números como los escribe JavaScript: sin «.0» en los enteros y sin NaN.
+
+    Un solo recorrido por tipo exacto (spec 0096, P19 y P31): las listas y los diccionarios de valores simples
+    (las series de cada actividad) se resuelven sin una llamada por elemento. Los subtipos raros (clases derivadas de
+    dict, list o float) siguen el camino general de siempre.
+    """
+    t = type(o)
+    if t is str or t is int or t is bool or o is None:
+        return o
+    if t is float:
+        return _flotante(o)
+    if t is dict:
+        salida = {}
+        for k, v in o.items():
+            tv = type(v)
+            salida[k if type(k) is str else str(k)] = v if tv in _SIN_CAMBIO else _flotante(v) if tv is float else _como_json_de_js(v)
+        return salida
+    if t is list or t is tuple:
+        tipos = set(map(type, o))
+        if tipos <= _SIN_CAMBIO:
+            return list(o)
+        if tipos <= _LLANOS:
+            return [_flotante(v) if type(v) is float else v for v in o]
+        return [_como_json_de_js(v) for v in o]
     if isinstance(o, dict):
         return {str(k): _como_json_de_js(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)):
@@ -170,6 +205,7 @@ def _actividad(D, X, hoy):
 
 def _agenda_dias(pl, D, M, hoy):
     g = ag.agenda_datos(100000, hoy, D, pl.get("health"), pl.get("stats"), M)
+    por_dia = ag.km_carrera_por_dia(D)
 
     def sesion(p, etiqueta="label"):
         return {"icono": ICO.get(p.get("t")) or "😴", etiqueta: p.get("label"), "km": p.get("km") or 0}
@@ -183,7 +219,7 @@ def _agenda_dias(pl, D, M, hoy):
                 "salud": ag.salud_dia(h, s) if (h or s) and k <= g["today"] else []}
 
     def semana(w):
-        hechos, previstos = ag.agenda_semana(w, M, D, pl["weeks"])
+        hechos, previstos = ag.agenda_semana(w, M, D, pl["weeks"], por_dia)
         fin = ps.mas_dias(w, 6)
         return {"titulo": f"Semana del {fecha_corta(w + ' 00:00')} al {fecha_corta(fin + ' 00:00')}",
                 "km": f"🏃 {fN(hechos, 1)}{' de ' + str(_redondeo_js(previstos)) if previstos else ''} km"}
@@ -238,10 +274,16 @@ def completar(datos):
     return _como_json_de_js(instantanea.completar(datos))
 
 
-def proyectar(D, X, PL, generado, hoy):
-    """Las vistas calculadas. generado: «AAAA-MM-DDTHH:MM»; hoy: «AAAA-MM-DD»."""
-    # Como en el fichero que recibía el exportador: claves de texto y nada que no sea JSON
-    D, X, pl = json.loads(json.dumps([D, X or {}, PL], ensure_ascii=False))
+def proyectar(D, X, PL, generado, hoy, normalizado=False):
+    """Las vistas calculadas. generado: «AAAA-MM-DDTHH:MM»; hoy: «AAAA-MM-DD».
+
+    normalizado: quien llama ya pasó (D, X, PL) por JSON (claves de texto, nada que no sea JSON) y no los reutiliza:
+    se evita la segunda copia (spec 0096, P31)."""
+    if normalizado:
+        D, X, pl = D, X or {}, PL
+    else:
+        # Como en el fichero que recibía el exportador: claves de texto y nada que no sea JSON
+        D, X, pl = json.loads(json.dumps([D, X or {}, PL], ensure_ascii=False))
     M = dia_plan(pl["weeks"], pl["races"], pl.get("dias"))
     ctx = (pl["weeks"], pl["races"], pl["textos"].get("sin_deficit"), pl["textos"].get("nutricion_diaria"))
     peso = pl.get("weight") or {}

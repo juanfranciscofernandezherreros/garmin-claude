@@ -1,0 +1,190 @@
+== arranque
+  arranque.frio: total p50 0 ms (n=0)
+  arranque.reapertura: total p50 0 ms (n=0)
+arranque: 2 escenarios, 2 métricas con fallos: arranque.json
+== api
+  api.asgi.health: p50 1.699 ms (n=50)
+  api.asgi.dashboard.fresco: p50 1114.103 ms (n=5)
+  api.asgi.dashboard.caliente: p50 136.712 ms (n=50)
+  api.asgi.dashboard.304: p50 141.303 ms (n=50)
+  api.asgi.vistas.caliente: p50 159.617 ms (n=50)
+  api.asgi.comparacion.valida: p50 127.399 ms (n=50)
+  api.asgi.comparacion.iguales: p50 1.722 ms (n=5)
+  api.asgi.comparacion.inexistente: p50 114.799 ms (n=5)
+  api.asgi.notas: p50 138.225 ms (n=50)
+  api.asgi.comidas: p50 123.57 ms (n=50)
+  api.asgi.peso: p50 122.986 ms (n=50)
+  api.asgi.bascula: p50 141.692 ms (n=50)
+  api.asgi.plan: p50 113.713 ms (n=50)
+  api.asgi.dashboard.invalidado: p50 1161.789 ms (n=5)
+  api.asgi.vistas.invalidado: p50 1586.178 ms (n=5)
+  api.asgi.dashboard.cambio_fecha: p50 949.605 ms (n=5)
+  api.asgi.notas.crear: p50 136.8 ms
+  api.asgi.notas.cambiar: p50 130.1 ms
+  api.asgi.notas.borrar: p50 134.1 ms
+  api.asgi.comidas.crear: p50 110.3 ms
+  api.asgi.comidas.cambiar: p50 114.7 ms
+  api.asgi.comidas.borrar: p50 112.6 ms
+  api.asgi.peso.poner: p50 122.3 ms
+  api.asgi.peso.borrar: p50 122.2 ms
+  api.asgi.bascula.poner: p50 277.5 ms
+  api.asgi.bascula.borrar: p50 134.8 ms
+  api.asgi.plan.cambiar: p50 148.7 ms
+  api.asgi.plan.borrar: p50 143.7 ms
+  api.asgi.plan.poner: p50 131.9 ms
+  api.asgi.plan.version_obsoleta: p50 128.6 ms
+  api.http.health: p50 9.852 ms (n=50)
+  api.http.dashboard.fresco: p50 776.702 ms (n=5)
+  api.http.dashboard.caliente: p50 41.103 ms (n=50)
+  api.http.dashboard.304: p50 11.715 ms (n=50)
+  api.http.vistas.caliente: p50 39.38 ms (n=50)
+  api.http.comparacion.valida: p50 14.216 ms (n=50)
+  api.http.comparacion.iguales: p50 7.916 ms (n=5)
+  api.http.comparacion.inexistente: p50 14.251 ms (n=5)
+  api.http.notas: p50 12.556 ms (n=50)
+  api.http.comidas: p50 17.731 ms (n=50)
+  api.http.peso: p50 12.139 ms (n=50)
+  api.http.bascula: p50 13.171 ms (n=50)
+  api.http.plan: p50 12.98 ms (n=50)
+  api.http.dashboard.invalidado: p50 743.392 ms (n=5)
+  api.http.vistas.invalidado: p50 1000.59 ms (n=5)
+  api.http.dashboard.concurrente8: p50 157 ms
+  api.http.notas.crear: p50 9.1 ms
+  api.http.notas.cambiar: p50 9.0 ms
+  api.http.notas.borrar: p50 8.7 ms
+  api.http.comidas.crear: p50 8.7 ms
+  api.http.comidas.cambiar: p50 9.2 ms
+  api.http.comidas.borrar: p50 8.6 ms
+  api.http.peso.poner: p50 10.1 ms
+  api.http.peso.borrar: p50 9.9 ms
+  api.http.bascula.poner: p50 12.5 ms
+  api.http.bascula.borrar: p50 8.6 ms
+  api.http.plan.cambiar: p50 17.4 ms
+  api.http.plan.borrar: p50 17.6 ms
+  api.http.plan.poner: p50 16.7 ms
+  api.http.plan.version_obsoleta: p50 11.9 ms
+  api.http.dashboard.frio: p50 968 ms (n=5)
+  api.http.vistas.frio: p50 1038 ms (n=5)
+  api.http.escasa.dashboard.fresco: p50 219.278 ms (n=5)
+  api.http.escasa.vistas: p50 29.104 ms (n=5)
+  api.http.vacia.dashboard: p50 16.574 ms (n=5)
+  api.http.vacia.notas: p50 9.892 ms (n=5)
+  api.http.vacia.comidas: p50 10.024 ms (n=5)
+  api.http.vacia.peso: p50 9.59 ms (n=5)
+  api.http.vacia.bascula: p50 11.714 ms (n=5)
+  api.http.sin_base.dashboard: p50 2083.924 ms (n=5)
+  api.http.sin_base.notas: p50 2042.125 ms (n=5)
+  api.http.sin_base.plan: p50 2034.905 ms (n=5)
+api: 72 escenarios, 0 métricas con fallos: backend.json
+== sql
+  sql.dashboard.reconstruir: 3 conexiones (353 ms), 13 consultas (505 ms), 4346 filas, 9151 kB
+  sql.dashboard.caliente: 1 conexiones (118 ms), 2 consultas (7 ms), 2 filas, 0 kB
+  sql.vistas.caliente: 1 conexiones (154 ms), 2 consultas (12 ms), 2 filas, 0 kB
+  sql.notas: 1 conexiones (115 ms), 2 consultas (4 ms), 54 filas, 2 kB
+  sql.comidas: 1 conexiones (99 ms), 2 consultas (5 ms), 366 filas, 17 kB
+  sql.peso: 1 conexiones (114 ms), 2 consultas (5 ms), 54 filas, 1 kB
+  sql.bascula: 1 conexiones (129 ms), 2 consultas (4 ms), 54 filas, 4 kB
+  sql.plan: 1 conexiones (114 ms), 2 consultas (4 ms), 82 filas, 10 kB
+sql: 8 escenarios, 0 métricas con fallos: sql.json
+== perfiles
+  perfil.abrir_conexion: 115.769 ms (CPU 31.25 ms), pico 0.3 MB
+  perfil.huella_sql: 116.031 ms (CPU 15.625 ms), pico 0.3 MB
+  perfil.escaneo_de_codigo: 30.391 ms (CPU 31.25 ms), pico 0.4 MB
+  perfil.leer_todo: 772.304 ms (CPU 593.75 ms), pico 78.6 MB
+  perfil.leer_plan: 87.697 ms (CPU 15.625 ms), pico 0.3 MB
+  perfil.validar_plan: 1.071 ms (CPU 0.0 ms), pico 0.3 MB
+  perfil.preparar_plan: 0.111 ms (CPU 0.0 ms), pico 0.0 MB
+  perfil.componer_datos: 122.09 ms (CPU 125.0 ms), pico 13.0 MB
+  perfil.entrenador: 1.295 ms (CPU 0.0 ms), pico 0.0 MB
+  perfil.crear_respuesta: 0.023 ms (CPU 0.0 ms), pico 0.0 MB
+  perfil.serializar_dashboard: 22.33 ms (CPU 15.625 ms), pico 17.8 MB
+  perfil.componer_vistas: 336.674 ms (CPU 343.75 ms), pico 46.1 MB
+  perfil.serializar_vistas: 25.716 ms (CPU 31.25 ms), pico 23.1 MB
+  perfil.conexion.como_la_aplicacion: 107.081 ms (CPU media aprox. 31.25 ms)
+  perfil.conexion.sin_tls: 102.305 ms (CPU media aprox. 0.0 ms)
+  perfil.conexion.solo_contexto_tls: 17.438 ms (CPU media aprox. 15.625 ms)
+  perfil.conexion.solo_tcp: 3.736 ms (CPU media aprox. 0.0 ms)
+  perfil.conexion.consulta_en_conexion_abierta: 0.216 ms (CPU media aprox. 0.0 ms)
+  sobrecoste de cProfile: 11%
+perfiles: 21 escenarios, 0 métricas con fallos: perfiles.json
+== web
+  fixtures cpu×1: ronda 1/10 (60 combinaciones, 0 fallos)
+  fixtures cpu×1: ronda 2/10 (60 combinaciones, 0 fallos)
+  fixtures cpu×1: ronda 3/10 (60 combinaciones, 0 fallos)
+  fixtures cpu×1: ronda 4/10 (60 combinaciones, 0 fallos)
+  fixtures cpu×1: ronda 5/10 (60 combinaciones, 0 fallos)
+  fixtures cpu×1: ronda 6/10 (60 combinaciones, 0 fallos)
+  fixtures cpu×1: ronda 7/10 (60 combinaciones, 0 fallos)
+  fixtures cpu×1: ronda 8/10 (60 combinaciones, 0 fallos)
+  fixtures cpu×1: ronda 9/10 (60 combinaciones, 0 fallos)
+  fixtures cpu×1: ronda 10/10 (60 combinaciones, 0 fallos)
+  fixtures cpu×4: ronda 1/10 (10 combinaciones, 0 fallos)
+  fixtures cpu×4: ronda 2/10 (10 combinaciones, 0 fallos)
+  fixtures cpu×4: ronda 3/10 (10 combinaciones, 0 fallos)
+  fixtures cpu×4: ronda 4/10 (10 combinaciones, 0 fallos)
+  fixtures cpu×4: ronda 5/10 (10 combinaciones, 0 fallos)
+  fixtures cpu×4: ronda 6/10 (10 combinaciones, 0 fallos)
+  fixtures cpu×4: ronda 7/10 (10 combinaciones, 0 fallos)
+  fixtures cpu×4: ronda 8/10 (10 combinaciones, 0 fallos)
+  fixtures cpu×4: ronda 9/10 (10 combinaciones, 0 fallos)
+  fixtures cpu×4: ronda 10/10 (10 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 1/10 (60 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 2/10 (60 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 3/10 (60 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 4/10 (60 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 5/10 (60 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 6/10 (60 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 7/10 (60 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 8/10 (60 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 9/10 (60 combinaciones, 3 fallos)
+  conectado cpu×1: ronda 10/10 (60 combinaciones, 63 fallos)
+fetch failed
+web: ERROR (RuntimeError: la medición web en modo conectado no ha terminado)
+== escala
+== 100 actividades (preparado en 0.8 s)
+  api.http.dashboard.frio: p50 196.994 ms (n=1)
+  api.http.dashboard.fresco: p50 185.512 ms (n=5)
+  api.http.dashboard.caliente: p50 15.838 ms (n=30)
+  api.http.dashboard.304: p50 11.385 ms (n=30)
+  api.http.vistas.primera: p50 179.089 ms (n=1)
+  api.http.vistas.caliente: p50 21.102 ms (n=30)
+  api.http.comparacion: p50 12.972 ms (n=30)
+  conectado cpu×1: ronda 1/3 (2 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 2/3 (2 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 3/3 (2 combinaciones, 0 fallos)
+== 500 actividades (preparado en 1.5 s)
+  api.http.dashboard.frio: p50 798.882 ms (n=1)
+  api.http.dashboard.fresco: p50 573.085 ms (n=5)
+  api.http.dashboard.caliente: p50 39.478 ms (n=30)
+  api.http.dashboard.304: p50 11.111 ms (n=30)
+  api.http.vistas.primera: p50 564.118 ms (n=1)
+  api.http.vistas.caliente: p50 35.391 ms (n=30)
+  api.http.comparacion: p50 10.463 ms (n=30)
+  conectado cpu×1: ronda 1/3 (2 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 2/3 (2 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 3/3 (2 combinaciones, 0 fallos)
+== 2500 actividades (preparado en 4.7 s)
+  api.http.dashboard.frio: p50 6008.077 ms (n=1)
+  api.http.dashboard.fresco: p50 3436.963 ms (n=5)
+  api.http.dashboard.caliente: p50 138.024 ms (n=20)
+  api.http.dashboard.304: p50 14.942 ms (n=20)
+  api.http.vistas.primera: p50 2492.249 ms (n=1)
+  api.http.vistas.caliente: p50 141.784 ms (n=20)
+  api.http.comparacion: p50 15.596 ms (n=20)
+  conectado cpu×1: ronda 1/3 (2 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 2/3 (2 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 3/3 (2 combinaciones, 0 fallos)
+== 5000 actividades (preparado en 9.0 s)
+  api.http.dashboard.frio: p50 9882.935 ms (n=1)
+  api.http.dashboard.fresco: p50 6292.683 ms (n=3)
+  api.http.dashboard.caliente: p50 270.035 ms (n=20)
+  api.http.dashboard.304: p50 16.829 ms (n=20)
+  api.http.vistas.primera: p50 5041.619 ms (n=1)
+  api.http.vistas.caliente: p50 211.129 ms (n=20)
+  api.http.comparacion: p50 17.497 ms (n=20)
+  conectado cpu×1: ronda 1/3 (2 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 2/3 (2 combinaciones, 0 fallos)
+  conectado cpu×1: ronda 3/3 (2 combinaciones, 0 fallos)
+  escala.20000: no ejecutado (podría pedir 8.0 GB y solo hay 7.2 GB libres)
+escala: 56 escenarios, 0 métricas con fallos: escala.json
+== sync

@@ -1,0 +1,18 @@
+{
+ "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
+ "estado": 200,
+ "cuerpo": {
+  "version": "1",
+  "generated_at": "2026-12-08T10:30:00+01:00",
+  "actividades": 5,
+  "sync": {
+   "ultima": null,
+   "estado": "desconocido"
+  },
+  "capabilities": {
+   "notas": true,
+   "comidas": true,
+   "sincronizar": true
+  }
+ }
+}

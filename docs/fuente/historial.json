@@ -87,5 +87,6 @@
  "0091": "Backend único con API y base de datos local: el PostgreSQL local es la única base; el Python de producto vive en `backend/` (órdenes en `backend/app/cli/`, esquema en `backend/db/`) y la web solo lee y escribe por `/api/v1/`.",
  "0093": "La web del dashboard pasa a React y TypeScript (Vite, TanStack Query, ECharts): diez pestañas, fichero sin conexión y APK con los datos dentro; se retira la web anterior. Las apps del móvil siguen sin actualizarse solas (spec nueva pendiente).",
  "0094": "La web gana un diseño premium: barra lateral, cabecera, navegación móvil, tema claro y oscuro con fuente Inter local y la pantalla Hoy con indicadores, semana actual y evolución. Solo frontend; sin cambios de datos.",
- "0095": "Retirada de las apps del móvil, la del reloj, el HTML sin conexión y los snapshots: la única interfaz es la web de React conectada a la API local; la sincronización solo trae datos de Garmin. Constitución 5.0.0 y guarda `comprobar.py retirado`."
+ "0095": "Retirada de las apps del móvil, la del reloj, el HTML sin conexión y los snapshots: la única interfaz es la web de React conectada a la API local; la sincronización solo trae datos de Garmin. Constitución 5.0.0 y guarda `comprobar.py retirado`.",
+ "0096": "Auditoría de rendimiento con datos inventados (arranque, API, SQL, las diez pestañas, escala y sincronización) y su ampliación: lectura incremental y detalle compacto, vistas sin la ficha de cada actividad, conexiones reutilizadas, copia de seguridad y mejoras de gráficas, hasta 20 000 actividades."
 }

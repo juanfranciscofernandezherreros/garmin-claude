@@ -7,6 +7,7 @@ como la API con los fixtures «completo» y PUERTO+2 con el error «base no disp
 Escribe una línea JSON cuando está listo y se cierra al cerrarse su entrada.
 """
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -19,10 +20,32 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 
-import comprobar  # noqa: E402
 from frontend import montaje, serve  # noqa: E402
 
 FIXTURES = ROOT / "frontend" / "tests" / "fixtures"
+NAVEGADORES = (
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+)
+
+
+def buscar_navegador(entorno=None, existe=lambda r: Path(r).exists(), cual=shutil.which):
+    """Edge o Chrome (spec 0096, P10: sustituye a comprobar._buscar_navegador, retirado en la 0095).
+
+    COMPROBAR_NAVEGADOR fija la ruta, o «ninguno» para probar el caso sin navegador. Sin navegador, None.
+    """
+    fijado = (os.environ if entorno is None else entorno).get("COMPROBAR_NAVEGADOR")
+    if fijado:
+        return None if fijado == "ninguno" or not existe(fijado) else fijado
+    for ruta in NAVEGADORES:
+        if existe(ruta):
+            return ruta
+    for nombre in ("msedge", "chrome", "google-chrome", "chromium"):
+        if cual(nombre):
+            return cual(nombre)
+    return None
 
 
 def leer(ruta):
@@ -60,16 +83,22 @@ class Api(BaseHTTPRequestHandler):
             return self._responder(404, {"code": "peticion", "message": "No existe.", "request_id": None,
                                          "field_errors": None})
         marca = '"fixtures"'
-        if nombre == "dashboard" and "fresco=true" not in self.path and self.headers.get("If-None-Match") == marca:
+        if nombre in ("dashboard", "estado") and "fresco=true" not in self.path and self.headers.get("If-None-Match") == marca:
             return self._responder(304, ETag=marca)
-        extra = {"ETag": marca} if nombre in ("dashboard", "vistas") and caso["estado"] == 200 else {}
+        extra = {"ETag": marca} if nombre in ("dashboard", "estado", "vistas") and caso["estado"] == 200 else {}
         self._responder(caso["estado"], caso["cuerpo"], **extra)
 
 
 def completas():
-    nombres = ("health", "dashboard", "vistas", "notas", "comidas", "peso", "bascula", "plan", "comparacion")
+    nombres = ("health", "dashboard", "estado", "vistas", "notas", "comidas", "peso", "bascula", "plan", "comparacion")
     casos = {n: leer(f"completo/{n}.json") for n in nombres}
-    return casos.get
+    fichas = leer("completo/fichas.json")["cuerpo"]["fichas"]
+
+    def respuesta(nombre):
+        if nombre.startswith("vistas/actividad/"):  # la ficha de una actividad se pide al abrirla (spec 0096, P33)
+            return {"estado": 200, "cuerpo": fichas[nombre.rpartition("/")[2]]} if nombre.rpartition("/")[2] in fichas else None
+        return casos.get(nombre)
+    return respuesta
 
 
 def sin_base():
@@ -97,7 +126,7 @@ def main(base):
         servir(base, partial(Callado, directory=str(carpeta)))
         servir(base + 1, partial(Api, origen=origen, respuestas=completas()))
         servir(base + 2, partial(Api, origen=origen, respuestas=sin_base()))
-        print(json.dumps({"listo": True, "navegador": comprobar._buscar_navegador(), "dist": str(carpeta)}),
+        print(json.dumps({"listo": True, "navegador": buscar_navegador(), "dist": str(carpeta)}),
               flush=True)
         sys.stdin.read()
     finally:

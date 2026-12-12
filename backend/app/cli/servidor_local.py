@@ -10,6 +10,7 @@ import os
 import socket
 import subprocess
 import sys
+import time
 import webbrowser
 from pathlib import Path
 
@@ -45,7 +46,23 @@ def _ocupado(puerto):
         return s.connect_ex((HOST, puerto)) == 0
 
 
-def abrir(en_navegador, lanzar=subprocess.Popen, ocupado=_ocupado, preparar=montar, navegador=webbrowser.open):
+def esperar_listo(procesos, ocupado=_ocupado, limite=60, dormir=time.sleep, reloj=time.monotonic):
+    """Espera a que escuchen los dos puertos (spec 0096, P21). False si un proceso propio se cierra o pasa el límite.
+
+    Solo mira los procesos que se han lanzado aquí y los puertos de siempre: no cierra ni toca nada ajeno.
+    """
+    hasta = reloj() + limite
+    while reloj() < hasta:
+        if any(p.poll() is not None for p in procesos):
+            return False
+        if all(ocupado(p) for p in (PUERTO_FRONTEND, PUERTO_API)):
+            return True
+        dormir(0.1)
+    return False
+
+
+def abrir(en_navegador, lanzar=subprocess.Popen, ocupado=_ocupado, preparar=montar, navegador=webbrowser.open,
+          esperar=esperar_listo):
     """Arranca los dos y espera; al terminar los cierra. Las pruebas cambian las piezas."""
     ocupados = [p for p in (PUERTO_FRONTEND, PUERTO_API) if ocupado(p)]
     if len(ocupados) == 2:
@@ -64,8 +81,12 @@ def abrir(en_navegador, lanzar=subprocess.Popen, ocupado=_ocupado, preparar=mont
         procesos.append(lanzar(orden_web(), cwd=RAIZ, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         procesos.append(lanzar(orden_api(), cwd=RAIZ))
         print(f"Dashboard en {DIRECCION}  (deja esta ventana abierta; ciérrala para terminar)", flush=True)
+        listo = esperar(procesos, ocupado)
+        if not listo and any(p.poll() is not None for p in procesos):
+            print("Un proceso del dashboard se ha cerrado al arrancar.")
+            return 1
         if en_navegador:
-            navegador(DIRECCION)
+            navegador(DIRECCION)  # con los puertos ya abiertos; si tarda más de lo normal, se abre igualmente
         codigo = procesos[-1].wait()
         print("La API se ha cerrado.")
         return codigo

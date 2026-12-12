@@ -1,0 +1,2 @@
+antes (series completas): 24917 ms, pico Python 1518 MB, ficha 73.5 KB/actividad
+ahora (6 columnas): 13925 ms, pico Python 731 MB, ficha 26.4 KB/actividad

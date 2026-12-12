@@ -2208,5 +2208,295 @@
   "grupo": "Pruebas",
   "que": "Comprueba que `comprobar.py coherencia` usa el dominio Python con el plan ficticio, detecta una fase sin color y no usa Node ni `ui/*.js` (spec 0095, A-03).",
   "cuando": "Al probar"
+ },
+ "backend/tests/performance/auditoria/__init__.py": {
+  "grupo": "Pruebas",
+  "que": "Paquete de la auditoría de rendimiento (spec 0096): deja la raíz y `backend/` en la ruta.",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/__main__.py": {
+  "grupo": "Pruebas",
+  "que": "La orden de la auditoría de rendimiento: perfiles, capas y salida de evidencias (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/aislamiento.py": {
+  "grupo": "Pruebas",
+  "que": "PostgreSQL desechable con marca propia y vigilante que bloquea `.env`, tokens, `data/`, la red externa y la base real (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/api.py": {
+  "grupo": "Pruebas",
+  "que": "Mide latencia, tamaño, CPU y memoria de la API, dentro del proceso y por HTTP (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/arranque.py": {
+  "grupo": "Pruebas",
+  "que": "Mide el arranque del dashboard en frío y al reabrirlo, con procesos propios (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/escala.py": {
+  "grupo": "Pruebas",
+  "que": "Repite las mediciones de API, SQL y web con 100 a 20000 actividades inventadas (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/fixtures.py": {
+  "grupo": "Pruebas",
+  "que": "Genera y carga datos inventados deterministas en cinco tamaños (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/fixtures_web.py": {
+  "grupo": "Pruebas",
+  "que": "Sirve la web con las respuestas guardadas, incluidos los casos sin base, sin datos y sin API (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/hijo.py": {
+  "grupo": "Pruebas",
+  "que": "Proceso vigilado de la API o del servidor de la web que lanza la auditoría (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/medidas.py": {
+  "grupo": "Pruebas",
+  "que": "Percentiles, resumen de muestras, datos del equipo, comparación y formato de las evidencias (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/perfiles.py": {
+  "grupo": "Pruebas",
+  "que": "Reparte el tiempo por fases internas, aísla el coste de conectar y pasa cProfile (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/servicios.py": {
+  "grupo": "Pruebas",
+  "que": "Arranca y cierra los procesos propios de una medición; si un puerto está ocupado, no empieza (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/sql.py": {
+  "grupo": "Pruebas",
+  "que": "Cuenta conexiones, consultas y filas por operación y saca el plan de las lecturas (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/sync.py": {
+  "grupo": "Pruebas",
+  "que": "Mide la sincronización con un Garmin falso, con y sin las pausas del producto (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_aislamiento.py": {
+  "grupo": "Pruebas",
+  "que": "Las guardas rechazan cualquier base o servicio real (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_arranque.py": {
+  "grupo": "Pruebas",
+  "que": "La medición del arranque no usa puertos ocupados y limpia sus procesos (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_cache.py": {
+  "grupo": "Pruebas",
+  "que": "La caché del dashboard acierta, invalida y no entrega datos viejos (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_fixtures.py": {
+  "grupo": "Pruebas",
+  "que": "Los datos inventados son deterministas y se cargan (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_medidas.py": {
+  "grupo": "Pruebas",
+  "que": "Estadística, unidades y privacidad de las evidencias (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_sincronizacion.py": {
+  "grupo": "Pruebas",
+  "que": "Cómo se comporta la sincronización ante repeticiones, fallos, tiempos agotados y concurrencia (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_sql.py": {
+  "grupo": "Pruebas",
+  "que": "El instrumento de SQL cuenta bien y nunca explica una escritura (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_web.py": {
+  "grupo": "Pruebas",
+  "que": "La medición web trata los errores como fallos, no mide servidores ajenos y no sale a la red (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/web.py": {
+  "grupo": "Pruebas",
+  "que": "Lanza la medición web con fixtures y conectada y resume las muestras (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "frontend/tests/performance/auditoria.cjs": {
+  "grupo": "Pruebas",
+  "que": "Mide en el navegador las diez pestañas en tres tamaños y dos temas (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "frontend/tests/performance/comun.cjs": {
+  "grupo": "Pruebas",
+  "que": "Navegador sin red externa y condiciones de «ya está pintado» de la auditoría (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "frontend/tests/performance/visible.cjs": {
+  "grupo": "Pruebas",
+  "que": "Una carga en frío de la web: cuánto tarda en verse el contenido (spec 0096).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/app/cli/copia.py": {
+  "grupo": "Base de datos",
+  "que": "Copia de seguridad de la base local: `crear`, `verificar` y `restaurar` (solo loopback, fuera del proyecto; spec 0096, P6).",
+  "cuando": "A mano, antes de una migración"
+ },
+ "backend/app/domain/plan_validacion.py": {
+  "grupo": "Backend",
+  "que": "Validación del plan como función pura: devuelve errores, avisos y resumen sin imprimir ni leer ficheros (spec 0096, P3).",
+  "cuando": "Al validar el plan"
+ },
+ "backend/app/repositories/plan_codigo.py": {
+  "grupo": "Backend",
+  "que": "Lee `ui/plan.js` (tipos de día y claves de referencia) para la validación del plan.",
+  "cuando": "Al validar el plan"
+ },
+ "backend/tests/integration/test_copia.py": {
+  "grupo": "Pruebas",
+  "que": "La copia de seguridad: crear, verificar y restaurar en otra base, con rechazos, sobre un PostgreSQL desechable.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/integration/test_lectura_incremental.py": {
+  "grupo": "Pruebas",
+  "que": "La lectura incremental de actividades, la proyección del detalle y el detalle compacto guardado, contra PostgreSQL desechable (spec 0096, P35–P37).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/performance/auditoria/compilacion.py": {
+  "grupo": "Pruebas",
+  "que": "Compila la web en una copia temporal para medir el arranque en frío sin tocar `dist-react` (spec 0096, P28).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/duplicidad.py": {
+  "grupo": "Pruebas",
+  "que": "Compara subárboles idénticos de dos respuestas de la API para medir bytes duplicados (spec 0096, P18).",
+  "cuando": "Al medir el rendimiento"
+ },
+ "backend/tests/performance/auditoria/test_compilacion.py": {
+  "grupo": "Pruebas",
+  "que": "La compilación aislada de la medición: copia, huella, éxito y fallo.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/performance/auditoria/test_duplicidad.py": {
+  "grupo": "Pruebas",
+  "que": "La comparación de duplicidad entre respuestas.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/performance/auditoria/test_navegador.py": {
+  "grupo": "Pruebas",
+  "que": "La búsqueda de navegador del benchmark histórico, sin depender de `comprobar.py`.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/performance/auditoria/test_procedencia.py": {
+  "grupo": "Pruebas",
+  "que": "La procedencia reproducible de las mediciones: commit, huella del medidor y árbol limpio.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_agenda_semana_indice.py": {
+  "grupo": "Pruebas",
+  "que": "`agenda_semana` con el índice de km por día da lo mismo que sin él.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_arranque_en_caliente.py": {
+  "grupo": "Pruebas",
+  "que": "La preparación de la primera lectura al arrancar la API.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_como_json_de_js.py": {
+  "grupo": "Pruebas",
+  "que": "Equivalencia de `_como_json_de_js` con la implementación anterior (NaN, infinitos, subtipos, casos al azar).",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_componer_sin_copia.py": {
+  "grupo": "Pruebas",
+  "que": "`componer` normaliza claves enteras de `details` y no modifica sus entradas.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_conjunto_conexiones.py": {
+  "grupo": "Pruebas",
+  "que": "El conjunto de conexiones: límite, espera, rollback, descarte y comprobación.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_detalle_proyectado.py": {
+  "grupo": "Pruebas",
+  "que": "La proyección del resumen y del detalle de actividad: equivalencia con ruido, vacíos y parciales.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_guarda_memoria_escala.py": {
+  "grupo": "Pruebas",
+  "que": "La guarda de memoria de la medición de escala: cabe, no cabe y memoria desconocida.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_guardas_regresion.py": {
+  "grupo": "Pruebas",
+  "que": "Guardas de CI y propiedades con semilla fija sobre la validación del plan.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_huella_de_codigo.py": {
+  "grupo": "Pruebas",
+  "que": "La huella de código reutilizada hasta 2 s y su invalidación.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_huella_una_conexion.py": {
+  "grupo": "Pruebas",
+  "que": "La huella de datos usa una conexión y dos consultas.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_limite_cuerpo.py": {
+  "grupo": "Pruebas",
+  "que": "El límite del cuerpo de las peticiones se decide por `Content-Length` antes de leerlo.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_plan_validacion.py": {
+  "grupo": "Pruebas",
+  "que": "La validación del plan como dominio puro.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_schema_detalle_compacto.py": {
+  "grupo": "Pruebas",
+  "que": "`schema.sql` lleva la misma expresión que el código para el detalle compacto y es idempotente.",
+  "cuando": "Al probar"
+ },
+ "backend/tests/unit/test_sync_launcher_fallo.py": {
+  "grupo": "Pruebas",
+  "que": "El mensaje fijo cuando falla la lista de actividades de Garmin.",
+  "cuando": "Al probar"
+ },
+ "frontend/src/components/charts/useEstable.ts": {
+  "grupo": "Frontend",
+  "que": "Mantiene la referencia de las series mientras sus valores no cambian, para no repintar las gráficas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/tests/fixtures/completo/estado.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: el estado de la cabecera.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/completo/fichas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con datos completos: la ficha de cada actividad.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/estado.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con pocos datos: el estado de la cabecera.",
+  "cuando": "Al probar"
+ },
+ "frontend/tests/fixtures/minimo/fichas.json": {
+  "grupo": "Pruebas",
+  "que": "Fixture inventado de la API con pocos datos: la ficha de cada actividad.",
+  "cuando": "Al probar"
+ },
+ "backend/requirements-dev.txt": {
+  "grupo": "Configuración",
+  "que": "Dependencias solo de desarrollo (`coverage`, `hypothesis`), aprobadas por el propietario; no van al producto ni al lock.",
+  "cuando": "Al medir cobertura o correr las propiedades"
+ },
+ "backend/tests/unit/test_propiedades.py": {
+  "grupo": "Pruebas",
+  "que": "Propiedades con `hypothesis` y semilla fija: idempotencia de `_como_json_de_js` y equivalencia del detalle proyectado.",
+  "cuando": "Al probar"
  }
 }

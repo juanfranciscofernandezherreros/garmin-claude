@@ -148,13 +148,47 @@ class LecturaTest(Base):
     def test_openapi_y_sin_pagina_de_docs_externa(self):
         estado, _, cuerpo = self.pedir("GET", "/api/v1/openapi.json")
         self.assertEqual(estado, 200)
-        self.assertEqual(set(cuerpo["paths"]), {"/api/v1/health", "/api/v1/dashboard", "/api/v1/notas",
+        self.assertEqual(set(cuerpo["paths"]), {"/api/v1/health", "/api/v1/dashboard", "/api/v1/estado", "/api/v1/notas",
                                                 "/api/v1/notas/{nota_id}", "/api/v1/comidas",
                                                 "/api/v1/comidas/{comida_id}", "/api/v1/plan", "/api/v1/sync",
-                                                "/api/v1/vistas", "/api/v1/comparacion", "/api/v1/peso",
+                                                "/api/v1/vistas", "/api/v1/vistas/actividad/{actividad_id}", "/api/v1/comparacion", "/api/v1/peso",
                                                 "/api/v1/peso/{fecha}", "/api/v1/bascula", "/api/v1/bascula/{fecha}",
                                                 "/api/v1/plan/{seccion}/{clave}"})
         self.error(self.pedir("GET", "/docs"), 404)
+
+
+class EstadoTest(Base):
+    """P17 (spec 0096): /estado da lo que la cabecera y el pie necesitan, sin el cuerpo de /dashboard."""
+
+    def setUp(self):
+        super().setUp()
+        self.app = crear_app(dashboard=fixture_dashboard, notas=self.notas, comidas=self.comidas, huella=lambda: "h")
+
+    def test_mismos_datos_que_dashboard_sin_su_cuerpo(self):
+        e_estado, _, estado = self.pedir("GET", "/api/v1/estado")
+        e_dash, _, dash = self.pedir("GET", "/api/v1/dashboard")
+        self.assertEqual((e_estado, e_dash), (200, 200))
+        self.assertEqual(set(estado), {"version", "generated_at", "actividades", "sync", "capabilities"})
+        self.assertEqual(estado["actividades"], len(dash["data"]))
+        for k in ("version", "generated_at", "sync", "capabilities"):
+            self.assertEqual(estado[k], dash[k])
+
+    def test_misma_marca_y_304(self):
+        _, cab, _ = self.pedir("GET", "/api/v1/estado")
+        _, cab_dash, _ = self.pedir("GET", "/api/v1/dashboard")
+        self.assertTrue(cab["etag"])
+        self.assertEqual(cab["etag"], cab_dash["etag"])
+        estado, cab2, cuerpo = self.pedir("GET", "/api/v1/estado", if_none_match=cab["etag"])
+        self.assertEqual((estado, cab2["etag"]), (304, cab["etag"]))
+        self.assertEqual(cuerpo, b"")
+
+    def test_fresco_ignora_la_marca(self):
+        _, cab, _ = self.pedir("GET", "/api/v1/estado")
+        self.assertEqual(self.pedir("GET", "/api/v1/estado?fresco=true", if_none_match=cab["etag"])[0], 200)
+
+    def test_exige_las_mismas_defensas(self):
+        self.assertEqual(self.pedir("GET", "/api/v1/estado", x_notas=None)[0], 403)
+        self.assertEqual(self.pedir("GET", "/api/v1/estado", host="otro.example")[0], 403)
 
 
 class SeguridadTest(Base):

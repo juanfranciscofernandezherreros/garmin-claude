@@ -99,7 +99,9 @@ RESPUESTA = respuesta_inventada()
 CASOS = [
     ("GET", "health", None, None, None),
     ("GET", "dashboard", None, None, None),
+    ("GET", "estado", None, None, None),
     ("GET", "vistas", None, None, None),
+    ("GET", "vistas/actividad/1001", None, None, None),
     ("GET", "comparacion?a=1&b=2", None, None, None),
     ("GET", "notas", None, None, None),
     ("POST", "notas", {"fecha": FECHA, "texto": "inventado"}, {"fecha": FECHA}, 422),
@@ -162,6 +164,14 @@ class CadaRutaTest(unittest.TestCase):
         casos = {(m.lower(), plantilla(r)) for m, r, *_ in CASOS}
         self.assertEqual(casos, rutas_del_openapi(crear_app().openapi()))
 
+    def test_ficha_de_actividad_inexistente_o_con_id_invalido(self):
+        """P16 (spec 0096): un id que no es de ninguna actividad da 404 y uno mal escrito 422, con la forma de error."""
+        app = self.crear()[0]
+        self.error(llamar(app, "GET", "/api/v1/vistas/actividad/999999999"), 404)
+        for ruta in ("abc", "-1", "1.5", "9999999999999999"):
+            with self.subTest(ruta):
+                self.error(llamar(app, "GET", f"/api/v1/vistas/actividad/{ruta}"), 422)
+
     def test_exito_validacion_y_error_de_cada_ruta(self):
         for metodo, ruta, valido, invalido, estado_invalido in CASOS:
             with self.subTest(metodo=metodo, ruta=ruta):
@@ -185,7 +195,7 @@ class CadaRutaTest(unittest.TestCase):
             return lanzar
 
         recurso = ruta.split("?")[0].split("/")[0]
-        if recurso in ("dashboard", "vistas", "comparacion"):
+        if recurso in ("dashboard", "estado", "vistas", "comparacion"):
             app.state.dashboard = falla(ErrorDashboard("sin datos"))
         elif recurso == "plan":
             repo.falla = PlanError("sin base")

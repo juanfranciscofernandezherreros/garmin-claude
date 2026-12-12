@@ -20,7 +20,7 @@ describe('navegación', () => {
       expect(document.querySelector('main')?.textContent).not.toMatch(/undefined|NaN|\[object/);
     }
     expect(fuente.vistas).toHaveBeenCalledTimes(1);
-    expect(fuente.dashboard).toHaveBeenCalledTimes(1);
+    expect(fuente.estado).toHaveBeenCalledTimes(1);
     expect(fuente.sincronizar).not.toHaveBeenCalled();
   });
 

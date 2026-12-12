@@ -18,9 +18,13 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 DIST = RAIZ / "dist"
 SALIDAS = {"build": "dist-react"}
-ENTRADAS = ("src", "index.html", "vite.config.ts", "package.json", "package-lock.json", "tsconfig.json",
-            "tsconfig.app.json", "tsconfig.node.json")
+# tests/fixtures: src/test/render.tsx los importa y `tsc -b` los comprueba al compilar (spec 0096, P34). Sin ellos una
+# copia aislada de la compilación (la medición del arranque en frío) no compilaba.
+ENTRADAS = ("src", "tests/fixtures", "index.html", "vite.config.ts", "package.json", "package-lock.json",
+            "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json")
+IGNORADOS = ("__pycache__",)
 HUELLA = ".huella"
+MONTADO = ".montado"  # en dist: de qué compilación y para qué API se montó (spec 0096, P21)
 ORIGEN_LOCAL = re.compile(r"http://(127\.0\.0\.1|localhost):\d{1,5}")
 
 
@@ -35,7 +39,7 @@ def huella(raiz=RAIZ):
         entrada = raiz / nombre
         ficheros = sorted(entrada.rglob("*")) if entrada.is_dir() else [entrada]
         for fichero in ficheros:
-            if fichero.is_file():
+            if fichero.is_file() and not any(p in IGNORADOS for p in fichero.relative_to(raiz).parts):
                 resumen.update(fichero.relative_to(raiz).as_posix().encode() + b"\0" + fichero.read_bytes() + b"\0")
     return resumen.hexdigest()
 
@@ -74,18 +78,40 @@ def construir_dist(destino=DIST, origen_api=None, compilado=None):
         raise ErrorMontaje("GARMIN_API_ORIGIN tiene que ser http://127.0.0.1:PUERTO o http://localhost:PUERTO")
     compilado = Path(compilado) if compilado else asegurar("build")
     destino = Path(destino)
+    config = f"window.GARMIN_API_ORIGIN={json.dumps(origen_api)};\n" if origen_api else "// API local de siempre\n"
+    marca = _marca(compilado, origen_api)
+    if marca and _montado(destino, marca, config):  # ya está montada esta compilación para esta API: no se copia de nuevo
+        return destino
     if destino.exists():  # es una carpeta generada: no quedan ficheros de la versión anterior
         shutil.rmtree(destino)
     shutil.copytree(compilado, destino, ignore=shutil.ignore_patterns(HUELLA))
-    (destino / "config.js").write_text(
-        f"window.GARMIN_API_ORIGIN={json.dumps(origen_api)};\n" if origen_api else "// API local de siempre\n",
-        encoding="utf-8", newline="\n")
+    (destino / "config.js").write_text(config, encoding="utf-8", newline="\n")
     indice = destino / "index.html"
     html = indice.read_text(encoding="utf-8")
     # config.js es un script clásico: se ejecuta antes que el módulo de la web
     indice.write_text(html.replace("<script type=\"module\"", "<script src=\"./config.js\"></script>\n    "
                                    "<script type=\"module\"", 1), encoding="utf-8", newline="\n")
+    if marca:  # lo último: una copia a medias no tiene marca y se vuelve a hacer entera
+        (destino / MONTADO).write_text(marca, encoding="utf-8", newline="\n")
     return destino
+
+
+def _marca(compilado, origen_api):
+    """Identifica lo que se monta: la huella de su compilación y la API a la que apunta. Vacía si no hay huella."""
+    try:
+        return f"{(compilado / HUELLA).read_text(encoding='utf-8')}|{origen_api or ''}"
+    except OSError:
+        return ""
+
+
+def _montado(destino, marca, config):
+    """Si destino es esa misma web, completa y sin tocar."""
+    try:
+        return ((destino / MONTADO).read_text(encoding="utf-8") == marca
+                and (destino / "config.js").read_text(encoding="utf-8") == config
+                and "config.js" in (destino / "index.html").read_text(encoding="utf-8"))
+    except OSError:
+        return False
 
 
 def main(args):

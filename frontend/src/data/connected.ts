@@ -1,12 +1,16 @@
 import { crearCliente, datos, type Cliente } from '@/api/client';
-import type { Dashboard, VistasRespuesta } from '@/api/types';
+import type { FichaRespuesta, VistasRespuesta } from '@/api/types';
 import type { Fuente } from './source';
 
 export function fuenteConectada(origen?: string, cliente: Cliente = crearCliente(origen)): Fuente {
   return {
     // openapi-fetch convierte las tuplas del esquema en listas: se recupera el tipo generado
-    dashboard: (signal) => datos(cliente.GET('/api/v1/dashboard', { signal })) as Promise<Dashboard>,
+    estado: (signal) => datos(cliente.GET('/api/v1/estado', { signal })),
     vistas: (signal) => datos(cliente.GET('/api/v1/vistas', { signal })) as Promise<VistasRespuesta>,
+    ficha: (id, signal) =>
+      datos(
+        cliente.GET('/api/v1/vistas/actividad/{actividad_id}', { params: { path: { actividad_id: id } }, signal }),
+      ) as Promise<FichaRespuesta>,
     comparar: (a, b, signal) => datos(cliente.GET('/api/v1/comparacion', { params: { query: { a, b } }, signal })),
     sincronizar: () => datos(cliente.POST('/api/v1/sync', {})),
     notas: {

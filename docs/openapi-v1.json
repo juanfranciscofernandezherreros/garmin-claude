@@ -299,13 +299,6 @@
    "ActividadVista": {
     "additionalProperties": false,
     "properties": {
-     "detalle": {
-      "additionalProperties": {
-       "$ref": "#/components/schemas/FichaActividad"
-      },
-      "title": "Detalle",
-      "type": "object"
-     },
      "lista": {
       "items": {
        "$ref": "#/components/schemas/FilaLista"
@@ -331,8 +324,7 @@
     "required": [
      "tipos",
      "periodos",
-     "lista",
-     "detalle"
+     "lista"
     ],
     "title": "ActividadVista",
     "type": "object"
@@ -2508,6 +2500,25 @@
     "title": "DetalleActividad",
     "type": "object"
    },
+   "DetalleActividadResponse": {
+    "additionalProperties": false,
+    "description": "La ficha de una actividad, pedida al abrirla (spec 0096, P33): /vistas ya no lleva el detalle de todas.",
+    "properties": {
+     "detalle": {
+      "$ref": "#/components/schemas/FichaActividad"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "detalle"
+    ],
+    "title": "DetalleActividadResponse",
+    "type": "object"
+   },
    "DiaAgenda": {
     "additionalProperties": false,
     "properties": {
@@ -2943,6 +2954,41 @@
      "filas"
     ],
     "title": "EstadoEntrenamiento",
+    "type": "object"
+   },
+   "EstadoResponse": {
+    "additionalProperties": false,
+    "description": "Lo que la página necesita de /dashboard para su cabecera y su pie: sin las actividades ni el plan (spec 0096,\nP17). `actividades` es cuántas hay; la marca (ETag) es la misma que la de /dashboard.",
+    "properties": {
+     "actividades": {
+      "title": "Actividades",
+      "type": "integer"
+     },
+     "capabilities": {
+      "additionalProperties": true,
+      "title": "Capabilities",
+      "type": "object"
+     },
+     "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+     },
+     "sync": {
+      "$ref": "#/components/schemas/SincronizacionResumen"
+     },
+     "version": {
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "version",
+     "generated_at",
+     "actividades",
+     "sync",
+     "capabilities"
+    ],
+    "title": "EstadoResponse",
     "type": "object"
    },
    "Fase": {
@@ -9246,6 +9292,99 @@
     ]
    }
   },
+  "/api/v1/estado": {
+   "get": {
+    "description": "Cabecera y pie de la página sin el cuerpo de /dashboard (2-3 MB con el histórico entero).",
+    "operationId": "estado_api_v1_estado_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "fresco",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Fresco",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-none-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-None-Match"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EstadoResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "304": {
+      "description": "Sin cambios desde la marca de If-None-Match"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Estado",
+    "tags": [
+     "dashboard"
+    ]
+   }
+  },
   "/api/v1/health": {
    "get": {
     "operationId": "health_api_v1_health_get",
@@ -10469,6 +10608,90 @@
      }
     },
     "summary": "Vistas",
+    "tags": [
+     "vistas"
+    ]
+   }
+  },
+  "/api/v1/vistas/actividad/{actividad_id}": {
+   "get": {
+    "operationId": "ficha_de_actividad_api_v1_vistas_actividad__actividad_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "actividad_id",
+      "required": true,
+      "schema": {
+       "maximum": 999999999999999,
+       "minimum": 0,
+       "title": "Actividad Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DetalleActividadResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Ficha De Actividad",
     "tags": [
      "vistas"
     ]

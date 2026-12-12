@@ -37,6 +37,13 @@ def _error(estado, codigo, mensaje):
     return JSONResponse(status_code=estado, content=ApiError(code=codigo, message=mensaje).model_dump())
 
 
+def cuerpo_aceptable(longitud, transferencia):
+    """La longitud declarada cabe en el límite. Sin longitud (troceado) no se acepta cuerpo: no se sabría cuándo parar."""
+    if longitud is None:
+        return transferencia is None
+    return longitud.isdigit() and int(longitud) <= s.MAXIMO_CUERPO_BYTES
+
+
 def calentar(cache, log):
     """Prepara la primera lectura mientras el navegador se abre (spec 0096, P21). Es la misma que haría la primera
     petición, con el mismo cerrojo: si llega una petición mientras tanto, espera ese resultado y no se repite. Un fallo
@@ -83,8 +90,12 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
                              exigir_cabecera=request.url.path not in SIN_CABECERA)
         except ApiErrorException as e:
             return _error(e.status, e.code, e.message)
-        if request.method in ("POST", "PUT", "PATCH") and len(await request.body()) > s.MAXIMO_CUERPO_BYTES:
-            return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.")
+        if request.method in ("POST", "PUT", "PATCH"):
+            # Se mira la longitud declarada antes de leer nada: un cuerpo enorme no llega a ocupar memoria (spec 0096, P5-D)
+            if not cuerpo_aceptable(request.headers.get("content-length"), request.headers.get("transfer-encoding")):
+                return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.")
+            if len(await request.body()) > s.MAXIMO_CUERPO_BYTES:
+                return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.")
         try:
             respuesta = await call_next(request)
         except Exception as e:  # noqa: BLE001 — el detalle puede llevar datos: solo el tipo

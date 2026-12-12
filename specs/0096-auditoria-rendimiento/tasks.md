@@ -846,7 +846,7 @@ Dependencias: Tras A/C/D. P22/P23/P24 según perfiles; P25/P26 solo si evidencia
 
 Dependencias: Independiente, tras G por orden de ejecución o antes si bloquea una dependencia. Garmin simulado, sin alterar pausas. Material de diseño aprobado: [paquete H](planificacion-futura/H-sincronizacion-fiable/spec.borrador.md), [plan](planificacion-futura/H-sincronizacion-fiable/plan.borrador.md), [tareas](planificacion-futura/H-sincronizacion-fiable/tasks.borrador.md), [recepción auxiliar](planificacion-futura/H-sincronizacion-fiable/quickstart.borrador.md). Estas referencias conservan el contenido y se aplican bajo DECISIONES-DEFINITIVAS.md.
 
-- [ ] T130 [US13] Confirmar rutas, contratos, alcance, decisiones e interfaces de Sincronización fiable; preparar fixtures, pruebas y evidencia por pendiente. Independiente, tras G por orden de ejecución o antes si bloquea una dependencia. Garmin simulado, sin alterar pausas. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
+- [X] T130 [US13] Confirmar rutas, contratos, alcance, decisiones e interfaces de Sincronización fiable; preparar fixtures, pruebas y evidencia por pendiente. Independiente, tras G por orden de ejecución o antes si bloquea una dependencia. Garmin simulado, sin alterar pausas. Registrar mapa y justificaciones en evidencias/verificacion.md. No ejecutar suites de aceptación.
 
 #### P11 — Sincronización informa éxito falso
 

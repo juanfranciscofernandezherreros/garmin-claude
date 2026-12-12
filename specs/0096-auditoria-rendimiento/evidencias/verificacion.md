@@ -260,3 +260,14 @@ Ejecutadas: pruebas de montaje, lanzador y `.bat`, arranque en caliente, contrat
 ## T129 — Punto de control del bloque G (2026-12-12)
 
 Commit P22/P23: `perf(0096): las gráficas reutilizan su instancia…`. Ejecutadas: vitest (94), `tsc`, `eslint`, build. SC-015 (Forma, Actividad y carga inicial medidas en escritorio y móvil emulado) queda para la verificación global; T109–T128 sin `[X]` y P22–P26 sin dar por hechos (P24/P25/P26 con decisión de no necesidad registrada, pendiente de la verificación).
+
+## T130 — Mapa del bloque H (2026-12-12)
+
+- **P11, causa** (T131): en `sync_service.sincronizar`, `intentar("activities", …)` capturaba cualquier error de `get_activities_by_date`, lo anotaba y la función seguía hasta imprimir «Sync OK» y salir con código 0; el servicio y la API devolvían `{"estado":"ok"}`.
+- **Semántica aprobada** (T131): éxito = todo bien; **incompleta** = falla la lista de actividades (lo demás se guarda, por ser independiente y con upsert); los fallos sueltos de diario, perfil o detalle siguen siendo avisos, como antes. Una lista vacía sigue sin tocar nada (ambigua, sin cambios).
+- **Cambio** (T132, T133): `SincronizacionIncompleta`; `sincronizar` termina el resto, imprime «Sync INCOMPLETA …» (no «Sync OK») y la lanza; `garmin_sync.py` sale con un mensaje y código 1; `sync_launcher.motivo` da un mensaje fijo («Garmin no ha dado la lista de actividades; lo demás se ha guardado…») sin reenviar la salida de error. Reintentos, pausas y política de Garmin sin tocar; sin credenciales en mensajes.
+- **Pruebas** (T134): integración con GarminFalso (lista fallida: salida distinta de 0, sin «Sync OK», diario guardado, sin actividades; reintento correcto y repetir sin duplicar), 3 unitarias del lanzador (mensaje fijo, error de la API, nueva sincronización posible) y la prueba de auditoría de «tiempo agotado» ajustada (ahora acaba con salida de error y sin reintento). Ejecutadas 48 pruebas: OK. Concurrencia ya cubierta por `UnaALaVezTest`. La comprobación HTTP sintética de `POST /sync` con un script fallido la cubre `test_la_api_responde_con_error_y_no_con_ok` a nivel de servicio; la HTTP real queda para la verificación global.
+
+## T135 — Punto de control del bloque H (2026-12-12)
+
+Commit `fix(0096): la sincronización no dice que fue bien…`. SC-016 (cero acceso real a Garmin, API/UI coherentes) queda para la verificación global; T131–T134 sin `[X]`, P11 sin dar por hecho. La UI muestra el mensaje de error de la API tal cual; no se ha revisado en navegador.

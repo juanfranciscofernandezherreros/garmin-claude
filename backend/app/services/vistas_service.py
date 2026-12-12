@@ -17,7 +17,7 @@ def componer(D, X, PL, momento):
     """{version, generated_at, today, views}. momento: la hora del ordenador."""
     hoy = momento.date().isoformat()
     D, X, pl = json.loads(json.dumps([D, X or {}, PL], ensure_ascii=False))
-    views = proyeccion_vistas.proyectar(D, X, pl, momento.strftime("%Y-%m-%dT%H:%M"), hoy)
+    views = proyeccion_vistas.proyectar(D, X, pl, momento.strftime("%Y-%m-%dT%H:%M"), hoy, normalizado=True)
     lista = pl["textos"].get("articulos") or []
     M = dia_plan(pl["weeks"], pl["races"], pl.get("dias"))
     views["peso"] = bascula.datos_bascula(pl.get("bascula"), hoy)

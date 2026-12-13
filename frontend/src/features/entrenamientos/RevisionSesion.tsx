@@ -28,6 +28,9 @@ const TITULO = {
   fallido: 'No se ha creado',
 } as const;
 
+const SIN_CONFIRMAR =
+  'El envío ya no figura en curso y no se puede confirmar cómo ha terminado. Míralo en Garmin Connect antes de continuar.';
+
 type Props = {
   importacionId: string;
   sesion: Sesion;
@@ -52,16 +55,41 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
   // Con un duplicado no se ha enviado nada: se puede corregir la fecha o los pasos y volver a confirmar
   const hecho = resultado !== undefined && resultado.estado !== 'fallido' && !resultado.duplicada;
   const { recargar, fallo: falloRecarga } = useRecarga();
-  const pendientes = usePendientes().data?.pendientes ?? [];
+  const consulta = usePendientes();
+  const pendientes = consulta.data?.pendientes ?? [];
   // Un envío anterior sin confirmar para ese día: se avisa antes de confirmar otro
   const dudoso = pendientes.some(
     (p) => (p.incierta || p.estado === 'en_progreso') && p.fechaProgramada === porConfirmar?.cuerpo.entrenamiento.fecha,
   );
   // «Ver en PLAN» solo cuando la ficha ya está allí: una operación en curso todavía no aparece
   const delDia = useVistas().data?.views.planPestana.diasPorFecha[resultado?.fechaProgramada ?? ''];
-  const enPlan = [...(delDia?.sesiones ?? []), ...(delDia?.pendientes ?? [])].some(
+  const ficha = [...(delDia?.sesiones ?? []), ...(delDia?.pendientes ?? [])].find(
     (s) => s.id === resultado?.idSesionPlan,
   );
+  const enPlan = ficha !== undefined;
+  // Un duplicado que se estaba enviando: el texto sigue a lo que se lee ahora, nunca a la primera respuesta. Que
+  // desaparezca de pendientes no dice cómo acabó: solo se afirma lo que se ve
+  const pendiente = pendientes.find((p) => p.idSesionPlan === resultado?.idSesionPlan);
+  const leido = !enviando && consulta.data !== undefined && !consulta.isFetching && !consulta.isError;
+  let titular = '';
+  let mensaje = resultado?.mensaje;
+  let enCamino = resultado?.estado === 'en_progreso';
+  if (resultado) {
+    titular = resultado.duplicada
+      ? 'Sesión repetida'
+      : resultado.incierta && resultado.estado === 'creado_sin_programar'
+        ? 'Creado, programación sin confirmar'
+        : TITULO[resultado.estado];
+  }
+  if (enCamino && leido) {
+    if (pendiente && pendiente.estado !== 'en_progreso') {
+      enCamino = false;
+      mensaje = pendiente.mensaje;
+    } else if (!pendiente) {
+      mensaje = ficha?.estado === 'programada' ? 'Ya tienes esta sesión en esa fecha.' : SIN_CONFIRMAR;
+      enCamino = ficha?.estado !== 'programada';
+    }
+  }
 
   useEffect(() => titulo.current?.focus(), []);
 
@@ -179,21 +207,15 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
         )}
         {resultado && (
           <div role="status" className={`mt-3 rounded-lg border-2 px-3 py-2 ${COLOR[resultado.estado]}`}>
-            <p className="font-semibold">
-              {resultado.duplicada
-                ? 'Sesión repetida'
-                : resultado.incierta && resultado.estado === 'creado_sin_programar'
-                  ? 'Creado, programación sin confirmar'
-                  : TITULO[resultado.estado]}
-            </p>
-            <p>{resultado.mensaje}</p>
+            <p className="font-semibold">{titular}</p>
+            <p>{mensaje}</p>
             {resultado.aviso && <p className="text-warn">{resultado.aviso}</p>}
             {resultado.estado === 'programado' && resultado.fechaProgramada && (
               <p className="text-suave">{fDiaLargo(resultado.fechaProgramada)}</p>
             )}
-            {resultado.estado === 'en_progreso' && !enPlan && (
+            {enCamino && !enPlan && (
               <>
-                <p className="text-suave">Al volver a la lista la verás en «Publicaciones pendientes».</p>
+                {pendiente && <p className="text-suave">Al volver a la lista la verás en «Publicaciones pendientes».</p>}
                 <Button className="mt-2" onClick={() => void recargar()}>
                   Actualizar estado
                 </Button>

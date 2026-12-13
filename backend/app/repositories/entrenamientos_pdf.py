@@ -115,6 +115,15 @@ def reservar_publicacion(clave, sesion_id, fecha):
     return _con_usuario(accion)
 
 
+def guardar_identificador(clave, garmin_workout_id):
+    """Nada más subir: si el programa se corta antes de programar, el identificador no se pierde."""
+    def accion(con, usuario):
+        con.run("UPDATE garmin.publicaciones_pdf SET garmin_workout_id = :w, actualizado_en = now() "
+                "WHERE user_id = :u AND idempotency_key = CAST(:k AS UUID) AND estado = 'en_progreso'",
+                w=str(garmin_workout_id), u=usuario, k=str(clave))
+    _con_usuario(accion)
+
+
 def marcar_publicacion(clave, estado, garmin_workout_id=None):
     """Solo avanza desde «en_progreso»: un resultado ya guardado no se cambia."""
     def accion(con, usuario):

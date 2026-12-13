@@ -68,6 +68,10 @@ La repetición de la misma clave devuelve el estado persistido y nunca inicia un
 
 Errores: `400` confirmación inválida, `404` recurso inexistente o de otro usuario, `409` clave ya asociada a otra sesión/acción concurrente, `422` esquema o entrenamiento incompatible, `503` servicio local/dependencia no disponible. Mensajes nunca incluyen token, texto PDF, respuesta Garmin íntegra ni identificador personal.
 
+## `POST /entrenamientos-pdf/publicaciones/{idempotencyKey}/programar`
+
+Sin cuerpo. Reintenta solo la programación de una publicación `creado_sin_programar`, con el identificador y la fecha guardados; nunca sube. Responde como `publicaciones`. Ya `programado`: lo devuelve sin llamar a Garmin. 404 si la clave no consta; 409 si está en curso o no hay nada que programar. Si vuelve a fallar, queda `creado_sin_programar`.
+
 ## Esquema OpenAPI
 
 Actualizar `docs/openapi-v1.json` desde el OpenAPI de FastAPI. `application/pdf` se documenta como `type: string, format: binary`; la llamada de publicación como JSON con modelos Pydantic cerrados a campos desconocidos. Regenerar `frontend/src/api/generated/schema.d.ts` desde ese documento mediante el script existente; la interfaz usa la API tipada.

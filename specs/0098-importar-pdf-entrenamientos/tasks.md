@@ -120,3 +120,11 @@ description: "Tareas para importar un PDF mensual de entrenamientos y publicar u
 - Los estados del plan se marcan `[X]` solo tras la verificación real por Claude.
 - Commits por fase y fichero según `.claude/rules/git.md`; nada de `git add .`; no push, PR, merge ni etiqueta sin autorización específica.
 - Ni el PDF del club ni un PDF real del propietario se guardan en Git o fixtures.
+
+## Correcciones de la auditoría (2026-12-13)
+
+- [X] T030 A-002: reintento idempotente de la programación (API, web y pruebas).
+- [X] T031 A-003: una casilla de más de 2.000 caracteres se avisa y no se puede crear.
+- [X] T032 A-004: nombre y deporte de la IA contrastados con el texto.
+- [X] T033 A-006: sin duración estimada para distancias sin ritmo.
+- [X] T034 A-001 y A-005: registro de la spec alineado y documentación regenerada.

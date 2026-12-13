@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — Correcciones de la auditoría (spec 0098)
+- **Qué:** botón para reintentar solo la programación; sin duración inventada para distancias sin ritmo; una casilla demasiado larga ya no se recorta en silencio; el nombre y el deporte que diga la IA se contrastan con el texto.
+- **Por qué:** hallazgos A-002, A-003, A-004 y A-006 de `audit.md`; A-001 y A-005, documentales.
+- **Ficheros:** `backend/app/`, `frontend/src/features/entrenamientos/`, `docs/openapi-v1.json` y pruebas.
+- **Verificación:** 51 pruebas focalizadas de backend, 15 de Vitest y 9 de Playwright (puerto 5411). Sin `comprobar.py ci`, por decisión del propietario. Sin tocar Garmin.
+- **Commit:** rama `feature/0098-importar-pdf-entrenamientos`, solo local.
+
 ## 2026-12-13 — La lectura del PDF, ajustada a un calendario real (spec 0098)
 - **Qué:** las casillas se sacan por la posición de cada texto (columnas de anchos distintos, número en la esquina) y la notación habitual de las series y rodajes se lee con reglas fijas; el modelo local queda para lo que no reconozcan.
 - **Por qué:** con el primer PDF real no se reconocía el calendario y `qwen3.5:4b` inventaba sesiones y mezclaba pasos.

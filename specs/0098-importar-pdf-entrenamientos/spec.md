@@ -137,3 +137,5 @@ El PDF puede contener información personal y de entrenamiento. Se procesa local
 - 2026-12-12 — creada como borrador desde `main`; pendiente de revisión y aprobación del propietario.
 - 2026-12-12 — el propietario limita las pruebas de esta funcionalidad a la batería focalizada descrita aquí; no ejecutar la suite general.
 - 2026-12-12 — el propietario aprueba la spec; revisión de claridad completada sin preguntas pendientes. Se autoriza continuar con el plan.
+- 2026-12-13 — el propietario aprueba el plan y las tareas, con retención de 24 horas para importaciones y sesiones y de 180 días para el estado de publicación.
+- 2026-12-13 — el propietario autoriza que Claude Code prepare el `handoff.md` en lugar de Codex (transferencia de la spec 0084) antes de implementar.

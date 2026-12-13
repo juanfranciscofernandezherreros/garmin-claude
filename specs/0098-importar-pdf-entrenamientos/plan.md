@@ -2,7 +2,7 @@
 
 **Carpeta**: `specs/0098-importar-pdf-entrenamientos/` | **Fecha**: 2026-12-12 | **Spec**: [spec.md](spec.md)
 
-**Estado del plan**: pendiente de aprobación del propietario. No se implementa antes del sí; al aprobarse, se registra en `spec.md`.
+**Estado del plan**: aprobado por el propietario el 2026-12-13, junto con las tareas, con retención de 24 horas para importaciones y sesiones y de 180 días para el estado de publicación (registrado en `spec.md`).
 
 **Entrada**: especificación aprobada `specs/0098-importar-pdf-entrenamientos/spec.md`.
 

@@ -1,8 +1,8 @@
 # Informe de auditoría 0099
 
 - **Spec**: 0099-plan-multisesion
-- **Commit auditado**: d20be64802fa4cb7fdf54fcf7fe5e473fc19e8f4
-- **Commit anterior**: 88c365412c192afbaa22653ac7014820db6f5b5f
+- **Commit auditado**: ff045bec98465aae1fc7b319e54a1df58be156ad
+- **Commit anterior**: d20be64802fa4cb7fdf54fcf7fe5e473fc19e8f4
 - **Auditor**: Codex
 - **Estado**: corregir
 - **Riesgo**: crítico
@@ -18,7 +18,7 @@
 
 Revisión estática de la rama `feature/0099-plan-multisesion` desde la base del traspaso `5a2a3cb`. Se contrastaron el traspaso, las aprobaciones, los requisitos, el plan, las tareas, el modelo y el contrato de vistas con la migración, la reserva, el adaptador de Garmin, la recuperación, el cumplimiento y la presentación. Los escenarios siguientes se deducen del código. No se reprodujeron en ejecución.
 
-### Segunda reauditoría y dictamen vigente
+### Segunda reauditoría (histórico de d20be64)
 
 Revisión final del segundo ciclo según AGENTS.md. Se leyó el cambio de código `cc35c60b414b16b2a24818e940cae91d2aeb4edf` y el traspaso documental de `d20be64`. La marca de verificación final identifica la fase de auditoría. Las pruebas y la CI siguen pendientes. Las secciones de ciclos anteriores se conservan como historial.
 
@@ -61,7 +61,7 @@ Se revisaron las correcciones de `325672c` y la documentación de `88c3654` fren
 | H06 | P1 | backend/app/repositories/entrenamientos_pdf.py:153-162,261-276 y backend/db/migrations/0099_plan_sesiones.sql:26-30 | El reintento omite la protección por contenido entre filas preexistentes. | Si antes de añadir huella existen dos orígenes con igual usuario, fecha y pasos, uno programado y otro en creada tras rechazo, ambos conservan huella nula. El segundo admite reintento por clave sin consultar al primero. Dos filas en creada también pueden reservarse en paralelo. | Se puede programar dos veces la misma sesión aunque se bloqueen altas nuevas. FR-005 y SC-003. Riesgo condicionado a esos datos previos, cuya existencia no se ha consultado. | Antes de reservar programación, serializar por grupo y bloquear el reintento si existe otra fila equivalente no fallida. Aplicar la misma normalización a contenido sin huella, conservar filas y señalar la conciliación. Cubrir ambos escenarios con cero llamadas adicionales mientras haya conflicto. | corregido |
 | H07 | P2 | backend/app/repositories/training_plan.py:45-53, backend/app/services/dashboard_cache.py:67-99 y backend/app/repositories/huella.py:7-14 | La caducidad de una operación no invalida las vistas. | Si se construye la caché con una operación en programando aún activa, PLAN la excluye. Tras cinco minutos sin escrituras, pendientes recalcula su incertidumbre pero ni la fecha del día ni el recuento ni la última modificación cambian. GET de vistas puede reutilizar la proyección anterior. | PLAN y Entrenamientos discrepan hasta otra invalidación. FR-007/009/012. | Hacer que la caché venza en el próximo abandono relevante y renovar la marca sin escrituras. Verificar con reloj simulado antes y después del umbral sin modificar filas. | corregido |
 | H08 | P2 | backend/app/services/publicacion_entrenamiento.py:48-60, backend/app/repositories/training_plan.py:45-52, frontend/src/features/entrenamientos/RevisionSesion.tsx:182-189 y frontend/src/features/fichas/FichaSesion.tsx:116-122 | El aviso de duplicado puede enlazar a una ficha que todavía no existe en PLAN. | Una segunda confirmación con otra clave mientras la primera sigue activa recibe en_progreso e idSesionPlan. El enlace se muestra para cualquier estado salvo fallido, pero la lectura del plan excluye en_progreso. | En una fecha sin otras entradas ni actividades no se abre ninguna ficha. Si hay otras entradas se abre el día sin la sesión solicitada. La protección frente a la doble subida sigue activa. | Mientras esté en curso, dirigir a Publicaciones pendientes y ofrecer actualizar el estado mediante lectura. Mostrar Ver en PLAN cuando la entrada esté disponible. | corregido |
-| H09 | P2 | frontend/src/features/entrenamientos/EntrenamientosPage.tsx:74,99-103, RevisionSesion.tsx:54-65,180-210 y usePublicaciones.ts:12-28 | «Actualizar estado» conserva el mensaje inicial del duplicado en curso. | La segunda confirmación recibe en_progreso. Al terminar la primera, recargar invalida vistas, estado y pendientes, pero no sustituye el resultado guardado por sesión. El texto sigue leyendo resultado.mensaje. | Tras éxito puede aparecer «se está enviando» junto a «Ver en PLAN». Tras fallo, la entrada desaparece de pendientes y de PLAN, pero se sigue remitiendo al usuario a pendientes. FR-006/009. | Resolver el estado actual por idSesionPlan al refrescar, sin reenviar la publicación. Si desaparece de ambas consultas, mostrar que no se ha podido confirmar o consultar el resultado por identificador limitado al usuario. No inferir éxito ni fallo por ausencia. | abierto |
+| H09 | P2 | frontend/src/features/entrenamientos/RevisionSesion.tsx:63-92,209-231 y usePublicaciones.ts:15-22 | Corrección parcial. El mensaje de envío puede sobrevivir a una actualización con la ficha ya programada. | Pendientes y vistas se refrescan en paralelo. Si pendientes aún devuelve en_progreso y vistas ya devuelve programada para el mismo id, ninguna rama sustituye el mensaje inicial. | Se muestra «se está enviando» junto a «Ver en PLAN» y se oculta «Actualizar estado». FR-006/009. | Dar prioridad a la ficha programada del mismo identificador frente a un pendiente en curso. Ante lecturas inconcluyentes permitir otra consulta sin reenviar la publicación. | abierto |
 
 ### Relectura del mismo ciclo
 
@@ -69,7 +69,7 @@ Se revisaron de nuevo `325672c` y `88c3654`. El segundo documenta la implementac
 
 Para H08, en la futura verificación autorizada, mantener la primera publicación en curso y confirmar desde otra importación idéntica para una fecha sin previsión. La segunda debe mostrar la operación pendiente sin enlace vacío. Tras completar la primera y refrescar mediante lectura, debe abrirse la única ficha publicada. El cliente simulado debe registrar una subida y una programación en total.
 
-## Discrepancia documental
+## Discrepancia documental original (resuelta en 5180fb9)
 
 FR-001 exige identidad independiente de la fecha. El contrato de vistas prescribe identidad por fecha para la base y `backend/app/services/proyeccion_vistas.py:140-141` construye `base-<fecha>`. Si se sustituye la previsión de ese día, el enlace identifica otra sesión. Aclarar si la identidad corresponde al día o a la sesión y alinear requisito y contrato antes de cerrar SC-001.
 
@@ -109,7 +109,7 @@ Usar PostgreSQL aislado, datos sintéticos y un cliente simulado que cuente subi
 | Interrupción en reservada antes de enviar y pérdida de la clave | Tras caducar, una nueva confirmación explícita puede continuar una sola vez. Una lectura nunca envía. |
 | Una sesión y dos actividades compatibles, o dos sesiones y una actividad compatible | Sin atribución individual ambigua. Actividades accesibles y kilómetros contados una vez. |
 
-## Veredicto
+## Veredicto anterior de d20be64
 
 `BLOQUEADA`. H01–H08 quedan corregidos por lectura. H09 queda abierto. Para su verificación futura, simular dos confirmaciones iguales, terminar la primera con éxito y repetir el escenario con rechazo. En ambos casos, actualizar desde la segunda sin más escrituras y comprobar que desaparece el mensaje de envío activo. Siguen pendientes SC-001–008, CI y la decisión sobre FR-001. Agotados los dos ciclos, corresponde al propietario decidir cómo proceder con H09. No se autoriza integración.
 
@@ -148,3 +148,25 @@ H01–H08 constan como corregidos en la auditoría. H09 está corregido en `4797
 - No se reconoce como repetida una publicación equivalente a la previsión base ni a un histórico sin pasos (0099/P3).
 - Los cambios hechos directamente en Garmin Connect no se importan (0099/P1).
 - Un envío de más de 5 minutos que otra petición dé por abandonado queda como incierto y su resultado no se guarda.
+
+## Veredicto
+
+**BLOQUEADA. H09 sigue abierto parcialmente. FR-001 queda resuelto.** Revisión adicional solicitada expresamente por el propietario tras los dos ciclos ordinarios. Alcance limitado a los cambios posteriores a `d20be64` hasta `ff045be`, incluidas las anotaciones anteriores de Claude Code, que se conservan como historial. Solo lectura estática, sin ejecución de comprobaciones ni acceso a Garmin o a la base.
+
+### H09 en 4797167
+
+La respuesta inicial se contrasta ahora con pendientes y PLAN por `idSesionPlan`. Con lecturas coherentes se muestra el resultado pendiente actualizado, se reconoce la programación confirmada o se informa de que no se conoce el desenlace si la entrada desaparece de ambas consultas. La lista invita a abrir la sesión sin afirmar que continúa el envío.
+
+Queda una secuencia posible incluso si ambas consultas terminan correctamente.
+
+1. La segunda confirmación recibe un duplicado en curso. Al actualizar, `useRecarga` solicita pendientes y vistas en paralelo.
+2. Pendientes lee la operación todavía activa. La primera publicación termina y vistas lee la ficha ya programada.
+3. En `RevisionSesion`, el pendiente existe y sigue en curso. No se entra en la rama del pendiente resuelto ni en la que exige su ausencia. El mensaje original permanece. Al mismo tiempo, la ficha activa el enlace y oculta el botón de actualización.
+
+La consecuencia es un mensaje contradictorio. No se identifica una segunda escritura en este recorrido. La corrección mínima consiste en consultar primero si la ficha del mismo identificador ya figura como programada. La mera desaparición de pendientes debe seguir sin considerarse éxito.
+
+### FR-001 en 5180fb9 y alcance de regresión
+
+La aclaración aprobada distingue la previsión base por fecha de la publicación con identidad persistente. Coincide con `contracts/vistas.md` y `backend/app/services/proyeccion_vistas.py:131-155`. La mención de FR-001 como bloqueo en el traspaso ha quedado desactualizada.
+
+No se identifican regresiones de H01–H08 en el cambio revisado. H01–H03 y H06 conservan las mismas rutas de envío, reserva y reintento. H04 mantiene la señal de incertidumbre y el mensaje del pendiente resuelto. H05 y H07 no cambian sus cálculos ni la invalidación del servidor. H08 sigue condicionando el enlace a una ficha del mismo identificador en la fecha solicitada. El problema residual de H09 afecta al texto y a la posibilidad de refrescar, no a la existencia de la ficha. La revisión no autoriza la integración.

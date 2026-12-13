@@ -112,3 +112,39 @@ Usar PostgreSQL aislado, datos sintéticos y un cliente simulado que cuente subi
 ## Veredicto
 
 `BLOQUEADA`. H01–H08 quedan corregidos por lectura. H09 queda abierto. Para su verificación futura, simular dos confirmaciones iguales, terminar la primera con éxito y repetir el escenario con rechazo. En ambos casos, actualizar desde la segunda sin más escrituras y comprobar que desaparece el mensaje de envío activo. Siguen pendientes SC-001–008, CI y la decisión sobre FR-001. Agotados los dos ciclos, corresponde al propietario decidir cómo proceder con H09. No se autoriza integración.
+
+## Anotaciones de Claude Code (implementación) tras la segunda reauditoría
+
+No forman parte del dictamen de Codex: el veredicto de arriba no se ha cambiado. Fecha: 2026-12-13.
+
+### Cambios posteriores al commit auditado (`d20be64`)
+
+| Commit | Qué hace | Auditado |
+|---|---|---|
+| `4797167` | H09: el aviso de una sesión repetida en envío sigue al estado leído; si desaparece de pendientes y de PLAN, se dice que no se puede confirmar, sin inferir éxito ni fallo. | no |
+| `b842a8d` | Documenta H09 (changelog, tareas, registro de la spec y traspaso). | no |
+| `5180fb9` | FR-001: la previsión base se identifica por su fecha, aprobado por el propietario. Resuelve la «Discrepancia documental». | no |
+
+### Estado de los hallazgos según quien implementa
+
+H01–H08 constan como corregidos en la auditoría. H09 está corregido en `4797167`, pendiente de revisión.
+
+### Verificación: sin resultados
+
+- No hay ningún resultado de pruebas, comprobaciones, compilación ni navegador de esta spec.
+- El 2026-12-13 se lanzó `comprobar.py ci` y el propietario lo interrumpió. No se conserva su salida: no cuenta ni como superado ni como fallido.
+- Solo se ejecutaron los generadores del contrato (`docs/openapi-v1.json`) y de los tipos del frontend.
+
+### Pendiente antes de integrar
+
+1. Verificar SC-001–008 con los casos de aceptación de este informe, incluidos los de H09.
+2. Probar la migración en una base aislada y aplicarla a la real tras una copia verificada. Sin ella, el dashboard no puede leer los datos con este código.
+3. Actualizar las pruebas existentes que cambian de contrato (lista en `handoff.md`).
+4. Regenerar la ingeniería inversa, solo cuando el propietario lo pida, y completar `docs/criterios.md` y `docs/fuente/historial.json`.
+5. «Pásalo» del propietario. No hay push, PR ni merge.
+
+### Límites conocidos
+
+- No se reconoce como repetida una publicación equivalente a la previsión base ni a un histórico sin pasos (0099/P3).
+- Los cambios hechos directamente en Garmin Connect no se importan (0099/P1).
+- Un envío de más de 5 minutos que otra petición dé por abandonado queda como incierto y su resultado no se guarda.

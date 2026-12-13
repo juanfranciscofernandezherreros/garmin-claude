@@ -6,12 +6,12 @@
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Codex
 - **Estado**: verificación
-- **Fase completada**: correcciones de la auditoría (T030–T034); commit auditado antes: 3a7986ae1a00c5744d2f7ab36d028289fd9ed142
-- **Siguiente tarea autorizada**: reauditoría de solo lectura de A-002, A-003, A-005 y A-006 (`audit.md`, ciclo de corrección 1; A-001 y A-004 aceptados)
-- **Commit base**: 4e70362
+- **Fase completada**: corrección de A-006 (T035) y commit de la regla de CI escrita por Codex; commit auditado antes: 31bd9f13f6a06b390343e37ec680b67999338f2d
+- **Siguiente tarea autorizada**: reauditoría de solo lectura de A-006 y del commit 887ad3f (`audit.md`, ciclo de corrección 2; el resto, corregido o aceptado)
+- **Commit base**: 6d07429
 - **Aprobaciones**: spec aprobada (2026-12-12); plan y tareas aprobados por el propietario (2026-12-13), retención de 24 horas y 180 días
-- **Comprobaciones**: 52 pruebas focalizadas de backend, 15 de Vitest, 9 de Playwright con `GARMIN_E2E_PUERTO=5411` (Windows reserva el 5290), tipos, build, `contrato` y `specs` en OK. `comprobar.py ci` no se ejecuta: el propietario lo confirma el 2026-12-13
-- **Bloqueos**: la puerta de auditoría exige CI y el propietario ha decidido no ejecutarla en esta spec; antes de integrar falta su «pásalo»
+- **Comprobaciones**: 53 pruebas focalizadas de backend y `pruebas_auditoria.py` de la 0086 en OK. La web no cambia desde la auditoría anterior (15 de Vitest y 9 de Playwright). `comprobar.py ci` no se ejecuta, por decisión del propietario. Sin probar con Garmin real el envío sin duración
+- **Bloqueos**: ninguno para auditar; antes de integrar falta el «pásalo» del propietario
 - **Fecha**: 2026-12-13
 
 ## Documentación de ingeniería inversa (norma del propietario, 2026-12-13)

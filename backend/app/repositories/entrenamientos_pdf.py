@@ -175,7 +175,8 @@ def reservar_publicacion(clave, sesion_id, fecha, contenido):
 
 def _transicion(clave, estado, fase, garmin_workout_id, desde):
     """Cambia la entrada duradera y la temporal a la vez, solo desde `desde` = (estado, fase o None). False si ya no
-    estaba así. Una publicación anterior a la 0099 no tiene entrada duradera: la gana al quedar programada (FR-013)."""
+    estaba así. Una publicación anterior a la 0099 no tiene entrada duradera: la gana al quedar programada (FR-013) o al
+    intentar programarla, para que un resultado incierto no se vuelva a ofrecer como reintento."""
     identificador = None if garmin_workout_id is None else str(garmin_workout_id)
 
     def accion(con, usuario):
@@ -197,14 +198,14 @@ def _transicion(clave, estado, fase, garmin_workout_id, desde):
                 e=estado, w=identificador, u=usuario, k=str(clave), de=desde[0])
             if duradera:
                 return True
-            if temporal and estado == "programado":
+            if temporal and (estado == "programado" or fase == "programando"):
                 con.run(
                     "INSERT INTO garmin.plan_sesiones (id, user_id, clave, origen_id, fecha, estado, fase, garmin_id, "
                     "creado_en) SELECT CAST(:i AS UUID), user_id, idempotency_key, sesion_id, fecha_programada, estado, "
-                    "'resuelta', garmin_workout_id, creado_en FROM garmin.publicaciones_pdf WHERE user_id = :u "
+                    "CAST(:fa AS TEXT), garmin_workout_id, creado_en FROM garmin.publicaciones_pdf WHERE user_id = :u "
                     "AND idempotency_key = CAST(:k AS UUID) AND fecha_programada IS NOT NULL "
                     "AND garmin_workout_id IS NOT NULL ON CONFLICT DO NOTHING",
-                    i=str(uuid.uuid4()), u=usuario, k=str(clave))
+                    i=str(uuid.uuid4()), u=usuario, k=str(clave), fa=fase)
             return bool(temporal)
         return _en_transaccion(con, cambiar)
     return _con_usuario(accion)

@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — La CI conoce las rutas nuevas (spec 0098)
+- **Qué:** la prueba de rutas publicadas incluye las tres de `entrenamientos-pdf`.
+- **Por qué:** fallaba en la CI de la PR 76; las pruebas focalizadas no la ejecutaban.
+- **Ficheros:** `backend/tests/contract/test_dashboard.py`.
+- **Verificación:** pruebas de contrato del backend y CI de la PR.
+
 ## 2026-12-13 — Cierre de la spec 0098
 - **Qué:** spec cerrada tras la auditoría `APROBADA` y el «pásalo» del propietario.
 - **Ficheros:** `specs/`, `CHANGELOG.md` y `docs/ingenieria-inversa.html` (regenerado).

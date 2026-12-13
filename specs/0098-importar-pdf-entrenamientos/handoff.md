@@ -6,10 +6,10 @@
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Codex
 - **Estado**: verificación
-- **Fase completada**: implementación T001–T029, con pruebas focalizadas y documentación
-- **Siguiente tarea autorizada**: auditoría independiente de solo lectura (`audit.md`), riesgo crítico (escribe en Garmin y añade tablas)
-- **Commit base**: dca4126
+- **Fase completada**: correcciones de la auditoría (T030–T034); commit auditado antes: 3a7986ae1a00c5744d2f7ab36d028289fd9ed142
+- **Siguiente tarea autorizada**: reauditoría de solo lectura de A-002 a A-006 (`audit.md`, ciclo de corrección 1)
+- **Commit base**: 74c3dd1
 - **Aprobaciones**: spec aprobada (2026-12-12); plan y tareas aprobados por el propietario (2026-12-13), retención de 24 horas y 180 días
-- **Comprobaciones**: 38 pruebas focalizadas de backend tras rehacer la lectura (c468421), `comprobar.py specs` en OK; del commit anterior, sin cambios de frontend: Vitest 14 y 13, Playwright 9 con axe. PDF real leído en el dashboard local con `schema.sql` aplicado. No ejecutadas las suites generales ni `comprobar.py ci`. Sin probar Garmin real
-- **Bloqueos**: ninguno. Antes de integrar: auditoría (incluye el cambio de lectura, pendiente de que el propietario lo confirme) y «pásalo»; SC-003 queda en 0098/P4
+- **Comprobaciones**: 51 pruebas focalizadas de backend, 15 de Vitest, 9 de Playwright con `GARMIN_E2E_PUERTO=5411` (Windows reserva el 5290), tipos, build, `contrato` y `specs` en OK. `comprobar.py ci` no se ejecuta: el propietario lo confirma el 2026-12-13
+- **Bloqueos**: la puerta de auditoría exige CI y el propietario ha decidido no ejecutarla en esta spec; antes de integrar falta su «pásalo»
 - **Fecha**: 2026-12-13

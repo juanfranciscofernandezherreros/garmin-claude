@@ -74,7 +74,7 @@ frontend/src/                    # PLAN, diferencias, confirmación y estado
 frontend/tests/                  # unitarias, navegador y accesibilidad
 ```
 
-**Decisión de estructura**: la consulta, comparación y aplicación serán capas separadas. Abrir PLAN nunca escribirá en Garmin. La integración externa quedará aislada para que todas las pruebas usen Garmin simulado.
+**Decisión de estructura**: la consulta, comparación y aplicación serán capas separadas. Abrir PLAN nunca escribirá en Garmin. La integración externa quedará aislada para que todas las pruebas usen Garmin simulado. La aplicación operará por diferencias seleccionadas y solo podrá crear, actualizar o marcar como cancelada; no habrá borrado físico automático.
 
 ## Puertas
 

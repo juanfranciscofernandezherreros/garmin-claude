@@ -7,3 +7,9 @@ Cada sesión expone id opaco, origen (base o publicación), título, deporte, fe
 POST /api/v1/entrenamientos-pdf/publicaciones y POST /api/v1/entrenamientos-pdf/publicaciones/{idempotencyKey}/programar conservan confirmación, autorización y campos existentes. Añadir idSesionPlan opcional, puedeReprogramar y aviso de incertidumbre. Misma clave con otra revisión devuelve conflicto sin sobrescritura. Una respuesta incierta nunca se presenta como éxito. Recuperar el estado pendiente tras recargar en Entrenamientos mediante lectura local por usuario. El reintento se inicia allí.
 
 Tras cada resultado invalidar la consulta de vistas y renovar su ETag. Si falla el refresco, ofrecer recargar datos sin repetir publicación. Mantener ?sesion=fecha para el día y añadir un parámetro de selección individual. Una ficha inexistente vuelve al día sin elegir otro elemento.
+
+## Cambios tras la auditoría
+
+- `estado` de una sesión de PLAN: `prevista`, `programada`, `creada_sin_programar`, `programacion_incierta` o `resultado_desconocido`; las tres últimas van en `pendientes`. Las publicadas de Agenda añaden `incierta`.
+- El resultado de publicar añade `duplicada`: con `true` no se ha enviado nada, `estado` e `idSesionPlan` son los de la sesión existente (puede ser `en_progreso`) y no se devuelve su clave ni su huella.
+- Cumplimiento individual `hecho` solo con una sesión y una actividad compatibles; en otro caso `sin_asignar`.

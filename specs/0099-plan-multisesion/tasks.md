@@ -48,6 +48,16 @@ Objetivo de aceptación SC-003 y SC-004. Un reintento seguro conserva la identid
 - [X] T019 Documentar comportamiento, límites y evidencias disponibles en ARQUITECTURA.md, CHANGELOG.md, docs/criterios.md y specs/README.md. Registrar SC-001–008 sin declarar superado lo no comprobado.
 - [X] T020 Registrar pendientes y cierre cuando corresponda en specs/0099-plan-multisesion/spec.md. Preparar handoff.md para auditoría independiente por riesgo crítico. Sin regenerar ingeniería inversa salvo orden expresa.
 
+## Fase 7: Corrección de la auditoría y duplicados (encargo del propietario, 2026-12-13)
+
+- [ ] T021 Exigir evidencia de rechazo tras enviar a Garmin y conservar la incertidumbre ante respuestas ilegibles. H01.
+- [ ] T022 Condicionar el cierre y cada transición al intento, la fase y la caducidad leídos. H02.
+- [ ] T023 Liberar en la nueva confirmación las reservas caducadas que no llegaron a enviar. H03.
+- [ ] T024 Impedir la publicación repetida por usuario, fecha y contenido, con índice único, migración y aviso en la web. FR-005, SC-003.
+- [ ] T025 Propagar la programación incierta y el resultado desconocido a PLAN, Agenda, Hoy y la confirmación. H04.
+- [ ] T026 Atribuir cumplimiento individual solo con una candidata en ambos sentidos. H05.
+- [ ] T027 Contrato, documentación y transferencia para la reauditoría.
+
 ## Dependencias y orden
 
 T001 → T002 → T003/T004 → T005–T008 → T009–T015 → T016–T018 → T019–T020. T008 puede avanzar tras T004. T014 y T015 pueden avanzar tras T011. Entregar las tres historias juntas para no habilitar escrituras sin recuperación.

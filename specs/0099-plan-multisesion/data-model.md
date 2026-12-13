@@ -13,6 +13,8 @@ Nueva tabla garmin.plan_sesiones. Un registro por reserva aceptada. Los campos s
 | fecha | Fecha local confirmada, sin conversión UTC |
 | contenido | JSONB con nombre, deporte y pasos validados de la versión final. Nulo solo en históricos incompletos |
 | estado | Los cinco valores de FR-006 |
+| intento | Entero desde 0; sube al reservar un reintento. Toda transición exige el intento que la inició |
+| huella | SHA-256 del deporte y los pasos normalizados (sin el nombre). Única por usuario y fecha mientras el estado no sea fallido. Interna |
 | fase | reservada, creando, creada, programando o resuelta. Distingue interrupción de rechazo confirmado |
 | garmin_id | Texto interno, obligatorio tras creación confirmada y para programar |
 | creado_en | Instante de ordenación estable, desempate por id |
@@ -31,3 +33,10 @@ Nueva tabla garmin.plan_sesiones. Un registro por reserva aceptada. Los campos s
 
 La migración solo añade `garmin.plan_sesiones` y copia filas: no cambia `garmin.plan` ni `garmin.publicaciones_pdf`. Para revertir se detienen las publicaciones nuevas y se vuelve al código anterior, que ignora la tabla. La tabla y sus filas **se conservan** (no se hace `DROP`): son la única copia de las versiones confirmadas. Al volver al código de la 0099 se puede repetir la migración: recoge las publicaciones programadas mientras tanto sin duplicar. Antes de aplicarla, copia verificada (`backend/db/README.md`).
 
+## Duplicados y recuperación (corrección de la auditoría)
+
+- La reserva compara, en la misma transacción, la huella con las filas no fallidas de ese usuario y fecha, incluidas las que tengan contenido y no huella; el índice único parcial resuelve la carrera entre dos reservas nuevas. No hay que rellenar huellas al migrar, así que el índice no puede chocar con datos existentes: las filas repetidas que hubiera se conservan y bloquean copias nuevas.
+- Las publicaciones históricas sin contenido no se pueden comparar. No se reconstruyen desde el borrador.
+- La migración recoge todas las publicaciones no fallidas con fecha. Las históricas sin programar quedan como «programación incierta»: no consta que la programación se rechazara.
+- El cierre de una operación abandonada exige el intento, la fase y la caducidad leídos. Una nueva confirmación explícita libera una reserva caducada que sigue en «reservada».
+- Grupos repetidos que conviene conciliar a mano: `SELECT fecha, count(*) FROM garmin.plan_sesiones WHERE estado <> 'fallido' AND contenido IS NOT NULL GROUP BY user_id, fecha, contenido -> 'deporte', contenido -> 'pasos' HAVING count(*) > 1;`

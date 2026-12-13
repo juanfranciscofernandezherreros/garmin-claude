@@ -61,15 +61,15 @@ Si la creación funciona y falla la programación, quiero conservar los pasos y 
 - **FR-002**: al confirmar una publicación válida, guardar en PostgreSQL local la versión definitiva junto a la reserva de la operación antes de llamar a Garmin. Si falla el guardado, no enviar nada. Usar la misma versión para crear y programar.
 - **FR-003**: preservar nombre, fecha local elegida, deporte, orden y tipo de pasos, repeticiones, condiciones de fin, unidades y ritmos. No inventar duración, hora o distancia ni sustituir lo editado por el borrador.
 - **FR-004**: incorporar cada sesión programada al plan persistente como entrada adicional sin sobrescribir la sesión base. Conservar el descanso como contexto, sin contarlo como entrenamiento. Una fecha con solo sesiones añadidas será navegable aunque quede fuera de las semanas existentes.
-- **FR-005**: vincular sesión local, usuario, publicación e identificador Garmin cuando exista. Una operación tendrá como máximo una entrada, incluso ante concurrencia. No deduplicar por nombre o fecha. La limpieza de 0098 no debe eliminar sesiones del plan ni romper su identidad.
+- **FR-005**: vincular sesión local, usuario, publicación e identificador Garmin cuando exista. Una operación tendrá como máximo una entrada, incluso ante concurrencia. **No se publica ni se programa dos veces la misma sesión** (ampliación del 2026-12-13): dos confirmaciones son la misma si coinciden usuario, fecha local, deporte y contenido deportivo definitivo (tipo, condición de fin, valor, ritmo, grupos, repeticiones y orden de los pasos), aunque cambien el nombre, el PDF, la fila de origen o la clave. No deduplicar por nombre o fecha. La limpieza de 0098 no debe eliminar sesiones del plan ni romper su identidad.
 - **FR-006**: aplicar los siguientes resultados en almacenamiento, backend e interfaz.
 
 | Estado | Presentación y recuperación |
 |---|---|
 | en_progreso | Mostrar operación pendiente en Entrenamientos e impedir otra creación para la misma acción. |
 | programado | Mostrar en PLAN con fecha confirmada, procedencia y ficha propia. |
-| creado_sin_programar | Mostrar aviso en la fecha solicitada. Reintentar únicamente la programación del identificador guardado. |
-| resultado_desconocido | Mostrar incertidumbre en Entrenamientos. No declarar programación ni repetir la subida automáticamente. |
+| creado_sin_programar | Mostrar aviso en la fecha solicitada. Si consta que no se programó, reintentar únicamente la programación del identificador guardado; si no se sabe, mostrar la incertidumbre sin ofrecer reintento. |
+| resultado_desconocido | Mostrar incertidumbre en Entrenamientos y en PLAN, fuera de lo previsto. No declarar programación ni repetir la subida automáticamente. |
 | fallido | Mostrar el rechazo confirmado sin añadir una sesión programada. Permitir un nuevo intento explícito según 0098. |
 
 - **FR-007**: si Garmin responde pero falla la actualización local, conservar la reserva y el último estado conocido. Informar de la falta de confirmación local. Recuperar la entrada existente cuando haya evidencia suficiente sin repetir escrituras inciertas.
@@ -100,7 +100,7 @@ El plan técnico concretará el esquema físico, la migración reversible y la c
 
 - **SC-001**: una sesión base y dos publicaciones distintas en la misma fecha producen tres fichas con identidades estables antes y después de reiniciar.
 - **SC-002**: el detalle coincide con todos los campos revisados incluso tras limpiar las importaciones y publicaciones temporales.
-- **SC-003**: una doble confirmación de la misma acción produce una sola subida y una sola sesión. Reintentar la programación no genera otra subida.
+- **SC-003**: una doble confirmación de la misma acción produce una sola subida y una sola sesión. Reintentar la programación no genera otra subida. Dos confirmaciones del mismo contenido y fecha desde claves u orígenes distintos, también a la vez o tras reiniciar y limpiar, producen una sola subida y una sola sesión; pasos distintos u otra fecha se admiten por separado.
 - **SC-004**: los cinco estados de FR-006 se distinguen sin presentar errores o resultados inciertos como sesiones programadas.
 - **SC-005**: la primera apertura de PLAN tras programar muestra el cambio sin recarga manual. En escritorio y a 375 px se puede abrir cada entrada del día.
 - **SC-006**: dos actividades realizadas son accesibles aunque falte plan. Cada distancia de carrera suma una vez y los objetivos permanecen intactos.
@@ -122,7 +122,8 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
 | P1 | Incorporar altas, cambios y cancelaciones realizados directamente en Garmin Connect | Análisis de sincronización | media | pendiente |
-| P2 | Detectar duplicados entre importaciones independientes del mismo PDF | 0098/P6 | media | pendiente |
+| P2 | Detectar duplicados entre importaciones independientes del mismo PDF | 0098/P6 | media | en curso (spec 0099, T024) |
+| P3 | Vincular una publicación con la previsión base equivalente para que cuente una sola vez (la base es texto libre; choca con la regla aditiva de FR-004) | Auditoría 0099 | media | pendiente |
 
 ## Registro de cambios de la spec
 
@@ -130,3 +131,4 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 - 2026-12-13 — El propietario da el visto bueno a la especificación y solicita continuar con Spec Kit. El plan técnico queda pendiente de aprobación.
 - 2026-12-13 — El propietario aprueba el plan técnico y las 20 tareas T001–T020. Autoriza a Claude Code a implementar. Por orden global del propietario, no crear ni ejecutar pruebas, CI o validadores sin petición expresa. Véase [handoff.md](handoff.md).
 - 2026-12-13 — Claude Code implementa T001–T020 en local, sin pruebas ni comprobaciones por orden del propietario. La spec sigue `en curso`: no se cierra hasta verificar SC-001–008 y la auditoría independiente.
+- 2026-12-13 — Auditoría de Codex: `BLOQUEADA` (H01–H05, véase [audit.md](audit.md)). El propietario pide corregirlos y **amplía el alcance** con la prevención de sesiones duplicadas (FR-005, SC-003, FR-006; tareas T021–T027). Sigue vigente la orden de no probar. Queda por aclarar la identidad de la previsión base (FR-001 frente al contrato).

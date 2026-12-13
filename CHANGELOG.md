@@ -13,6 +13,14 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — Importar el PDF mensual y crear una sesión en Garmin (spec 0098)
+- **Qué:** pestaña «Entrenamientos»: se carga el PDF del mes, se interpreta en este ordenador (texto con `pypdf`, pasos con Ollama), se revisa una sesión y, solo al confirmar, se crea y se programa en Garmin Connect. Tres tablas nuevas y dos rutas en `/api/v1/entrenamientos-pdf/`.
+- **Por qué:** pasar al calendario de Garmin las sesiones de carrera del plan sin copiarlas a mano.
+- **Ficheros:** `backend/app/` (API, servicios, integraciones, repositorio, esquemas), `backend/db/schema.sql`, `backend/pyproject.toml` y `requirements.lock` (`pypdf`), `frontend/src/features/entrenamientos/`, pestaña y ruta, `docs/openapi-v1.json` y pruebas.
+- **Verificación:** solo pruebas focalizadas (por encargo del propietario): 32 de backend, 14 de Vitest, 13 de navegación y 9 de Playwright con axe a 1280 y 375 px, todo con PDF inventados y la IA y Garmin simulados. Sin ejecutar las suites generales ni `comprobar.py ci`. Sin probar: el modelo local real, Garmin real y la base real.
+- **Pendiente antes de usarlo:** auditoría independiente, aplicar `schema.sql` a la base local, instalar el modelo de Ollama y reiniciar el dashboard.
+- **Commit:** rama `feature/0098-importar-pdf-entrenamientos`, solo local.
+
 ## 2026-12-12 — Optimización hasta 20 000 actividades (spec 0096, ampliación A–Q)
 - **Qué:** el panel queda preparado para 20 000 actividades (hoy 534). Lectura incremental de actividades y diario; el detalle se guarda compacto en la base (`actividades.detalle_compacto`, con disparador); `/vistas` ya no lleva la ficha de cada actividad (se pide con `GET /api/v1/vistas/actividad/{id}`); nuevo `GET /api/v1/estado`; conexiones reutilizadas; huella de código acotada; arranque con la web ya montada; gráficas que reutilizan su instancia; la sincronización no dice «ok» si falla la lista de actividades; `copia.py` para copia y restauración; límite de cuerpo por longitud; validación del plan en dominio puro.
 - **Por qué:** con 20 000 actividades la respuesta de vistas pesaba 113 MB, el recálculo tardaba 15–28 s y el servidor llegaba a 4,7 GB.

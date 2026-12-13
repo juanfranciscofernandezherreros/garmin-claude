@@ -86,11 +86,11 @@ description: "Tareas para importar un PDF mensual de entrenamientos y publicar u
 
 **Objetivo**: documentar el cambio, validar únicamente 0098 como pidió el propietario y dejar claros los límites de verificación.
 
-- [ ] T025 Actualizar `ARQUITECTURA.md`, `CHANGELOG.md` y `specs/README.md` con la pestaña, rutas, dependencias locales, almacenamiento temporal y restricciones de privacidad de 0098.
-- [ ] T026 Actualizar `docs/criterios.md` y `docs/fuente/historial.json` para `SC-001` a `SC-006`, regenerar `docs/ingenieria-inversa.html` solo mediante `python docs/generar.py` y reflejar los veredictos comprobados.
-- [ ] T027 Ejecutar solo los módulos nuevos backend de 0098, los tests Vitest de `EntrenamientosPage.test.tsx` y el Playwright focalizado de `entrenamientos-pdf.spec.ts`; registrar comandos y resultados reales. No ejecutar suites completas ni `comprobar.py ci`; si una dependencia segura no está disponible, marcar esa verificación pendiente.
-- [ ] T028 Revisar únicamente la nueva página en navegador local a escritorio y 375 px, correr axe focalizado, comprobar teclado/foco y consola; no sincronizar Garmin ni recorrer otras pestañas.
-- [ ] T029 Actualizar `spec.md` con veredictos SC-001–SC-006, cualquier limitación observada y el cierre; no marcar pruebas ni criterios sin evidencia.
+- [X] T025 Actualizar `ARQUITECTURA.md`, `CHANGELOG.md` y `specs/README.md` con la pestaña, rutas, dependencias locales, almacenamiento temporal y restricciones de privacidad de 0098.
+- [X] T026 Actualizar `docs/criterios.md` y `docs/fuente/historial.json` para `SC-001` a `SC-006`, regenerar `docs/ingenieria-inversa.html` solo mediante `python docs/generar.py` y reflejar los veredictos comprobados.
+- [X] T027 Ejecutar solo los módulos nuevos backend de 0098, los tests Vitest de `EntrenamientosPage.test.tsx` y el Playwright focalizado de `entrenamientos-pdf.spec.ts`; registrar comandos y resultados reales. No ejecutar suites completas ni `comprobar.py ci`; si una dependencia segura no está disponible, marcar esa verificación pendiente.
+- [X] T028 Revisar únicamente la nueva página en navegador local a escritorio y 375 px, correr axe focalizado, comprobar teclado/foco y consola; no sincronizar Garmin ni recorrer otras pestañas.
+- [X] T029 Actualizar `spec.md` con veredictos SC-001–SC-006, cualquier limitación observada y el cierre; no marcar pruebas ni criterios sin evidencia.
 
 ---
 

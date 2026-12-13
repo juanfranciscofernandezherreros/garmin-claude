@@ -131,6 +131,29 @@ El PDF puede contener información personal y de entrenamiento. Se procesa local
 | P1 | Interpretar PDFs escaneados mediante OCR | Alcance MVP | media | pendiente |
 | P2 | Crear de una vez todas las sesiones del mes | Alcance MVP | baja | pendiente |
 | P3 | Enviar automáticamente la sesión creada al reloj | Alcance MVP | baja | pendiente |
+| P4 | Verificar SC-003 con Garmin real, con una sesión confirmada por el propietario | Implementación | alta | pendiente |
+| P5 | Medir el modelo local real con PDF inventados | Implementación | alta | pendiente |
+| P6 | Avisar si una sesión igual (fecha y pasos) ya se creó en una importación anterior | Implementación | media | pendiente |
+
+## Veredictos y limitaciones (2026-12-13)
+
+Todo con PDF inventados, IA y Garmin simulados.
+
+| Criterio | Veredicto | Evidencia |
+|---|---|---|
+| SC-001 | Cumple (IA simulada) | `test_importador_pdf_entrenamientos.py`: fechas por casilla, varias páginas, orden de los pasos |
+| SC-002 | Cumple | `EntrenamientosPage.test.tsx` y `entrenamientos-pdf.spec.ts`: destaque sin selección automática y una sola publicación |
+| SC-003 | **Sin verificar con Garmin real** | Con Garmin simulado, `test_publicacion_entrenamiento.py` comprueba el entrenamiento y la fecha enviados |
+| SC-004 | Cumple | Sin confirmación no se llama a Garmin (backend, Vitest y Playwright) |
+| SC-005 | Cumple | PDF no válidos, avisos de ambigüedad y estados `fallido`, `creado_sin_programar` y `resultado_desconocido` |
+| SC-006 | Cumple | El PDF se trata en memoria; la IA solo admite loopback y recibe texto |
+
+Limitaciones:
+
+- El modelo local real no se ha probado: su acierto al interpretar pasos está sin medir.
+- La protección contra duplicados vale dentro de una importación. Cargar otra vez el mismo PDF crea sesiones nuevas y permite volver a crear la misma en Garmin.
+- Al salir de la pestaña se pierde la lista cargada.
+- Antes de usarlo: auditoría independiente (cambio `crítico`, escribe en Garmin), aplicar `schema.sql` a la base local y reiniciar el dashboard.
 
 ## Registro de cambios de la spec
 
@@ -139,3 +162,4 @@ El PDF puede contener información personal y de entrenamiento. Se procesa local
 - 2026-12-12 — el propietario aprueba la spec; revisión de claridad completada sin preguntas pendientes. Se autoriza continuar con el plan.
 - 2026-12-13 — el propietario aprueba el plan y las tareas, con retención de 24 horas para importaciones y sesiones y de 180 días para el estado de publicación.
 - 2026-12-13 — el propietario autoriza que Claude Code prepare el `handoff.md` en lugar de Codex (transferencia de la spec 0084) antes de implementar.
+- 2026-12-13 — implementación terminada (T001–T029) y verificada solo con pruebas focalizadas; la spec sigue `en curso` hasta la auditoría independiente.

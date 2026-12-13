@@ -2498,5 +2498,100 @@
   "grupo": "Pruebas",
   "que": "Propiedades con `hypothesis` y semilla fija: idempotencia de `_como_json_de_js` y equivalencia del detalle proyectado.",
   "cuando": "Al probar"
+ },
+ "backend/app/api/v1/entrenamientos_pdf.py": {
+  "grupo": "Backend",
+  "que": "Rutas para cargar el PDF y crear la sesión confirmada (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/app/integrations/garmin_entrenamientos.py": {
+  "grupo": "Backend",
+  "que": "Sube y programa en Garmin un entrenamiento de carrera (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/app/integrations/ollama_local.py": {
+  "grupo": "Backend",
+  "que": "Pide a Ollama, solo en este ordenador, los pasos en JSON (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/app/repositories/entrenamientos_pdf.py": {
+  "grupo": "Base de datos",
+  "que": "Importaciones, sesiones y publicaciones, por usuario y con caducidad (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/app/schemas/entrenamientos_pdf.py": {
+  "grupo": "Backend",
+  "que": "Modelos cerrados de las sesiones y las publicaciones (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/app/services/importador_pdf_entrenamientos.py": {
+  "grupo": "Backend",
+  "que": "Lee el calendario del PDF, comprueba las fechas y descarta lo que no está en el texto (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/app/services/publicacion_entrenamiento.py": {
+  "grupo": "Backend",
+  "que": "Crea la sesión confirmada sin repetir subidas ni reintentar lo incierto (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/tests/contract/test_api_entrenamientos_pdf.py": {
+  "grupo": "Pruebas",
+  "que": "Contrato, defensas y límites de las dos rutas del PDF (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/tests/unit/dobles_pdf.py": {
+  "grupo": "Pruebas",
+  "que": "IA, Garmin y repositorio simulados (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/tests/unit/pdf_sintetico.py": {
+  "grupo": "Pruebas",
+  "que": "Genera PDF de calendario inventados (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/tests/unit/test_importador_pdf_entrenamientos.py": {
+  "grupo": "Pruebas",
+  "que": "Lectura e interpretación del PDF (spec 0098).",
+  "cuando": "—"
+ },
+ "backend/tests/unit/test_publicacion_entrenamiento.py": {
+  "grupo": "Pruebas",
+  "que": "Publicación en Garmin simulado (spec 0098).",
+  "cuando": "—"
+ },
+ "frontend/src/features/entrenamientos/EditorPasos.tsx": {
+  "grupo": "Frontend",
+  "que": "Corrige, quita y añade los pasos antes de confirmar (spec 0098).",
+  "cuando": "—"
+ },
+ "frontend/src/features/entrenamientos/EntrenamientosPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Entrenamientos: cargar, filtrar y elegir (spec 0098).",
+  "cuando": "—"
+ },
+ "frontend/src/features/entrenamientos/RevisionSesion.tsx": {
+  "grupo": "Frontend",
+  "que": "Vista previa, confirmación y resultado (spec 0098).",
+  "cuando": "—"
+ },
+ "frontend/src/features/entrenamientos/api.ts": {
+  "grupo": "Frontend",
+  "que": "Las dos llamadas a la API (spec 0098).",
+  "cuando": "—"
+ },
+ "frontend/src/features/entrenamientos/pasos.ts": {
+  "grupo": "Frontend",
+  "que": "Texto de los pasos y lectura de los campos (spec 0098).",
+  "cuando": "—"
+ },
+ "frontend/tests/e2e/entrenamientos-pdf.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Navegador con la API simulada, axe y teclado (spec 0098).",
+  "cuando": "—"
+ },
+ "frontend/tests/unit/features/entrenamientos/EntrenamientosPage.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Cargar, elegir, confirmar y estados (spec 0098).",
+  "cuando": "—"
  }
 }

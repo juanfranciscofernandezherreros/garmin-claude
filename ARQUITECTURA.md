@@ -46,6 +46,8 @@ Capas: `api → services → domain`; el backend no importa `frontend/` ni `ui/`
 
 **Arranque.** `cli/servidor_local.py` monta `frontend/dist/` (ignorado por git), lanza la API y `frontend/serve.py`, y al cerrarse cierra los dos. No lee la base ni atiende peticiones.
 
+**PDF mensual de entrenamientos (spec 0098).** Pestaña «Entrenamientos» (`frontend/src/features/entrenamientos/`) y dos rutas: `POST /api/v1/entrenamientos-pdf/interpretar` (el PDF como cuerpo `application/pdf`, máximo 10 MB solo en esta ruta) y `POST /api/v1/entrenamientos-pdf/publicaciones` (cabecera `Idempotency-Key`). `services/importador_pdf_entrenamientos.py` saca el calendario con `pypdf` (la fecha sale de la casilla y se comprueba que cada fila empiece en lunes) y `integrations/ollama_local.py` pide a Ollama, solo en loopback, los pasos de cada casilla con un esquema JSON; lo que no está en el texto se descarta y se avisa. El PDF no se guarda. `services/publicacion_entrenamiento.py` solo escribe en Garmin (`integrations/garmin_entrenamientos.py`: subir y programar un entrenamiento de carrera) con `confirmada: true`; nunca reintenta una respuesta incierta y repetir la clave devuelve lo guardado. No envía el entrenamiento al reloj. Variables opcionales: `GARMIN_OLLAMA_URL`, `GARMIN_OLLAMA_MODELO` (por defecto `qwen3.5:4b`, que hay que tener instalado) y `GARMIN_OLLAMA_SEGUNDOS` (120).
+
 ### 1.2 Web de React (spec 0093)
 
 React 19, TypeScript estricto, Vite, Tailwind, TanStack Query, React Router con «#» y ECharts en SVG. Las versiones exactas están en `frontend/package-lock.json`; la versión de Node, en `frontend/.nvmrc`.
@@ -252,6 +254,8 @@ Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado 
 | `plan` y `plan_historial` | entrada del plan | Ver §6. |
 | `notas` | nota | Las de la pestaña Notas (spec 0042): `fecha` y `texto`. Las lee y escribe la API local (`/api/v1/notas`). |
 | `comidas` | apunte | La agenda de comidas de la pestaña Nutrición (spec 0064): `fecha`, `momento` (1 desayuno, 2 media mañana, 3 comida, 4 merienda, 5 cena, 6 otro) y `texto`. La lee y escribe `/api/v1/comidas` (`GET`, `POST`, `PATCH`, `DELETE`, con las mismas defensas que las notas y sin fechas futuras al crear). No forma parte de los datos generados. La pintan `cargarComidas()` y `pintarComidas()`. |
+
+**PDF de entrenamientos (spec 0098).** Tres tablas más, con `user_id` y RLS: `importaciones_pdf` y `sesiones_pdf` (lo interpretado, 24 horas) y `publicaciones_pdf` (estado de cada creación en Garmin, 180 días; como mucho una no fallida por sesión). Lo caducado se borra al escribir. Hay que aplicar `backend/db/schema.sql` antes de usar la pestaña.
 
 > **Nota:** El cálculo del dashboard usa las fechas de `stats` como índice de días para construir `PL.health`.
 
@@ -508,6 +512,7 @@ Después de la semana tipo, `dayPlan()` aplica las **sesiones por fecha** de `di
 | `ar` | Artículos | `renderAr` | Lista y lectura de `textos.articulos` (spec 0065): cada artículo con `id`, `titulo`, `fecha`, `resumen` y `bloques` (`apartado`, `parrafo`, `lista`, `tabla` y `fechas`, que usa `buscar` y `desde`). Los pinta `bloqueArticulo()`, siempre escapados; las tablas, como fichas. La parte `articulos` es opcional, `comprobar.py plan` valida su forma y `coherencia` revisa sus textos. |
 | `nu` | Nutrición | `renderNu` | «Mi agenda de comidas» (spec 0064; solo en el dashboard del ordenador). Calendario de comidas (`pintarCalNu`), calorías y carbohidratos por tipo de día (`nutDay`), menús y reglas. |
 | `ps` | Peso | `renderPs` | Báscula (spec 0060): última medición con diferencias, próxima revisión de los lunes, gráficas e historial. |
+| `entrenamientos` | Entrenamientos | `EntrenamientosPage` (React) | Spec 0098: cargar el PDF del mes, ver sus sesiones (las series de miércoles, destacadas), corregir una y crearla y programarla en Garmin con confirmación. |
 
 `setTab()` oculta las demás, muestra la elegida y llama a su render.
 

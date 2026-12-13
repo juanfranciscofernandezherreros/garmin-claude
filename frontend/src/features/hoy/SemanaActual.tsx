@@ -41,13 +41,14 @@ export function SemanaActual({ v, hoy }: { v: Vistas; hoy: string }) {
           const fecha = sumarDias(lunes, i);
           const d = v.agenda.find((x) => x.fecha === fecha);
           const actual = fecha === hoy;
+          const publicadas = v.planPestana.diasPorFecha[fecha]?.sesiones.filter((s) => s.origen !== 'base') ?? [];
           return (
             <li key={fecha}>
               <button
                 type="button"
                 onClick={() => abrirSesion(fecha)}
                 aria-current={actual ? 'date' : undefined}
-                aria-label={`${nombre} ${Number(fecha.slice(8))}: ${d ? d.titulo : 'sin plan'}${d?.km ? `, ${fR(d.km)} km` : ''}`}
+                aria-label={`${nombre} ${Number(fecha.slice(8))}: ${d ? d.titulo : 'sin plan'}${d?.km ? `, ${fR(d.km)} km` : ''}${publicadas.map((s) => `, además ${s.titulo}`).join('')}`}
                 className={cn(
                   'bg-tarjeta2 border-borde flex w-full flex-col items-center gap-1 rounded-xl border px-1 py-2 text-center text-[11px] leading-tight',
                   actual && 'border-acento shadow-[0_0_0_1px_var(--ac)]',
@@ -63,6 +64,7 @@ export function SemanaActual({ v, hoy }: { v: Vistas; hoy: string }) {
                 <span className="text-suave max-w-full truncate">
                   {d ? (d.km ? `${fR(d.km)} km` : d.tipo === 'rest' ? 'Descanso' : d.titulo) : '–'}
                 </span>
+                {publicadas.length > 0 && <span className="text-acento">+{publicadas.length}</span>}
               </button>
             </li>
           );

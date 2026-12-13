@@ -6,6 +6,7 @@ export type Sesion = components['schemas']['SesionPdf'];
 export type Importacion = components['schemas']['ImportacionPdf'];
 export type Publicacion = components['schemas']['PublicacionPdf'];
 export type Resultado = components['schemas']['ResultadoPublicacionPdf'];
+export type Pendiente = components['schemas']['PendientePublicacion'];
 export type Paso = components['schemas']['PasoPdf'];
 export type Repeticion = components['schemas']['RepeticionPdf'];
 export type PasoSesion = Paso | Repeticion;
@@ -22,6 +23,11 @@ export function interpretarPdf(fichero: File): Promise<Importacion> {
       headers: { 'Content-Type': 'application/pdf' },
     }),
   );
+}
+
+/** Lo sin resolver, leído de la base de este ordenador: no consulta a Garmin. */
+export function listarPendientes(signal?: AbortSignal) {
+  return datos(cliente().GET('/api/v1/entrenamientos-pdf/publicaciones', { signal }));
 }
 
 /** Vuelve a poner en el calendario una sesión ya creada. No sube nada. */

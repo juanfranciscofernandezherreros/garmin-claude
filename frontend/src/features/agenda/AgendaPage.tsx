@@ -10,6 +10,22 @@ import { fR } from '@/utils/format';
 
 const PASO = 30;
 
+/** Las sesiones publicadas de un día (spec 0099), cada una con su ficha. */
+function Publicadas({ fecha, lista }: { fecha: string; lista: Esquemas['PublicadaDia'][] }) {
+  const { abrirEntrada } = useFicha();
+  return lista.map((s) => (
+    <button
+      key={s.id}
+      type="button"
+      className="text-suave my-0.5 block min-h-6 text-left underline"
+      onClick={() => abrirEntrada(fecha, s.id)}
+    >
+      📋 Publicada: {s.titulo}
+      {s.programada ? '' : ' (sin programar)'}
+    </button>
+  ));
+}
+
 function Proximos({ futuros }: { futuros: Esquemas['Futuro'][] }) {
   const { abrirSesion } = useFicha();
   if (!futuros.length) return null;
@@ -21,10 +37,11 @@ function Proximos({ futuros }: { futuros: Esquemas['Futuro'][] }) {
             <button type="button" className="flex w-full gap-3 py-1 text-left" onClick={() => abrirSesion(f.fecha)}>
               <b className="min-w-16">{f.dl}</b>
               <span>
-                {f.icono} {f.label}
+                {f.icono} {f.label ?? 'Publicado'}
                 {f.km ? ` · ${fR(f.km)} km` : ''}
               </span>
             </button>
+            <Publicadas fecha={f.fecha} lista={f.publicadas} />
           </li>
         ))}
       </ul>
@@ -50,8 +67,9 @@ function Dia({ d, hoy }: { d: Esquemas['DiaAgenda']; hoy: string }) {
               {plan}
             </button>
           ) : (
-            <p className="text-suave">Fuera del plan</p>
+            !d.publicadas.length && <p className="text-suave">Fuera del plan</p>
           )}
+          <Publicadas fecha={d.fecha} lista={d.publicadas} />
         </div>
         <span className="rounded-full border px-2 py-0.5 text-xs font-semibold" style={{ borderColor: d.c }}>
           {d.v}

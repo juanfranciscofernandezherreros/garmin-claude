@@ -28,10 +28,10 @@ Objetivo de aceptación SC-001, SC-005 y SC-006. Todas las fichas deben ser acce
 - [X] T009 [US2] Crear agrupación diaria en backend/app/domain/calculations/plan_diario.py conservando dia_plan para previsión base y nutrición. Incluir descansos y fechas fuera del intervalo. FR-001, FR-004, FR-008.
 - [X] T010 [US2] Resolver correspondencias inequívocas y cumplimiento en backend/app/domain/calculations/plan_semana.py y agenda.py. Separar días, sesiones y kilómetros. FR-011, FR-012.
 - [X] T011 [US2] Exponer diasPorFecha, límites y detalle histórico según contracts/vistas.md en backend/app/services/proyeccion_vistas.py y backend/app/schemas/formas.py. Actualizar versión, docs/openapi-v1.json y frontend/src/api/generated/schema.d.ts. FR-008, FR-013.
-- [ ] T012 [US2] Mostrar recuentos, títulos, procedencia y pendientes en frontend/src/features/plan/Calendario.tsx. Sustituir la selección de la primera actividad por el acceso al día. FR-010.
-- [ ] T013 [US2] Implementar lista y detalle por identidad en frontend/src/features/fichas/FichaSesion.tsx y useFicha.ts. Preservar fecha, mes, foco, teclado y navegación móvil. FR-010.
-- [ ] T014 [P] [US2] Consumir el mismo resultado diario en frontend/src/features/hoy/HoyPage.tsx, frontend/src/features/agenda/AgendaPage.tsx y frontend/src/features/plan/Cumplimiento.tsx. FR-011, FR-012.
-- [ ] T015 [P] [US2] Invalidar vistas tras ambas acciones en frontend/src/features/entrenamientos/RevisionSesion.tsx con frontend/src/api/queryKeys.ts y etagCache.ts. Ofrecer recarga sin reenvío. FR-009.
+- [X] T012 [US2] Mostrar recuentos, títulos, procedencia y pendientes en frontend/src/features/plan/Calendario.tsx. Sustituir la selección de la primera actividad por el acceso al día. FR-010.
+- [X] T013 [US2] Implementar lista y detalle por identidad en frontend/src/features/fichas/FichaSesion.tsx y useFicha.ts. Preservar fecha, mes, foco, teclado y navegación móvil. FR-010.
+- [X] T014 [P] [US2] Consumir el mismo resultado diario en frontend/src/features/hoy/HoyPage.tsx, frontend/src/features/agenda/AgendaPage.tsx y frontend/src/features/plan/Cumplimiento.tsx. FR-011, FR-012.
+- [X] T015 [P] [US2] Invalidar vistas tras ambas acciones en frontend/src/features/entrenamientos/RevisionSesion.tsx con frontend/src/api/queryKeys.ts y etagCache.ts. Ofrecer recarga sin reenvío. FR-009.
 
 ## Fase 5: Historia 3 - Recuperar una publicación parcial (P1)
 
@@ -39,7 +39,7 @@ Objetivo de aceptación SC-003 y SC-004. Un reintento seguro conserva la identid
 
 - [X] T016 [US3] Recuperar operaciones por usuario y clave, distinguir fases abandonadas y reservar reintento condicional en backend/app/repositories/entrenamientos_pdf.py y backend/app/services/publicacion_entrenamiento.py. FR-005–007.
 - [X] T017 [US3] Exponer estado local recuperable y elegibilidad de reintento en backend/app/api/v1/entrenamientos_pdf.py y backend/app/schemas/entrenamientos_pdf.py. Sin llamadas remotas al consultar. Actualizar docs/openapi-v1.json y frontend/src/api/generated/schema.d.ts. FR-006, FR-007.
-- [ ] T018 [US3] Recuperar pendientes y mostrar incertidumbre tras recarga en frontend/src/features/entrenamientos/api.ts, EntrenamientosPage.tsx y RevisionSesion.tsx. Impedir reenvíos inciertos. FR-006, FR-007.
+- [X] T018 [US3] Recuperar pendientes y mostrar incertidumbre tras recarga en frontend/src/features/entrenamientos/api.ts, EntrenamientosPage.tsx y RevisionSesion.tsx. Impedir reenvíos inciertos. FR-006, FR-007.
 
 ## Fase 6: Registro y cierre
 

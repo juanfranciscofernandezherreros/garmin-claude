@@ -9,6 +9,7 @@ import { fDiaLargo } from '@/utils/format';
 import { publicarSesion, reprogramarSesion, type Publicacion, type Resultado, type Sesion } from './api';
 import { EditorPasos } from './EditorPasos';
 import { aBorrador, aPasos } from './pasos';
+import { usePendientes, useRecarga } from './usePublicaciones';
 
 const COLOR = {
   programado: 'border-ok',
@@ -45,6 +46,12 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
   const enCurso = useRef(false); // una doble pulsación llega antes de que la pantalla cambie
   const titulo = useRef<HTMLHeadingElement>(null);
   const hecho = resultado !== undefined && resultado.estado !== 'fallido';
+  const { recargar, fallo: falloRecarga } = useRecarga();
+  const pendientes = usePendientes().data?.pendientes ?? [];
+  // Un envío anterior sin resolver para ese día: se avisa antes de confirmar otro
+  const dudoso = pendientes.some(
+    (p) => p.estado !== 'creado_sin_programar' && p.fechaProgramada === porConfirmar?.cuerpo.entrenamiento.fecha,
+  );
 
   useEffect(() => titulo.current?.focus(), []);
 
@@ -77,6 +84,8 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
       // Sin respuesta, con un fallo del servidor o aún en curso, no se sabe cómo acabó
       setSinRespuesta(['sin_programa', 'sin_base', 'servidor', 'conflicto'].includes(error.clase) ? envio : null);
     } finally {
+      // También tras un error: lo guardado puede haber cambiado. Recargar solo lee
+      await recargar();
       enCurso.current = false;
       setEnviando(false);
     }
@@ -92,6 +101,7 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
     } catch (e) {
       setAviso(comoApiError(e).message);
     } finally {
+      await recargar();
       enCurso.current = false;
       setEnviando(false);
     }
@@ -161,14 +171,23 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
           <div role="status" className={`mt-3 rounded-lg border-2 px-3 py-2 ${COLOR[resultado.estado]}`}>
             <p className="font-semibold">{TITULO[resultado.estado]}</p>
             <p>{resultado.mensaje}</p>
+            {resultado.aviso && <p className="text-warn">{resultado.aviso}</p>}
             {resultado.estado === 'programado' && resultado.fechaProgramada && (
               <p className="text-suave">{fDiaLargo(resultado.fechaProgramada)}</p>
             )}
-            {resultado.estado === 'creado_sin_programar' && (
+            {resultado.puedeReprogramar && (
               <Button className="mt-2" disabled={enviando} onClick={() => void reprogramar(resultado.idempotencyKey)}>
                 {enviando ? 'Programando…' : 'Reintentar la programación'}
               </Button>
             )}
+          </div>
+        )}
+        {falloRecarga && (
+          <div className="mt-2">
+            <p className="text-warn">No se han podido recargar los datos. La publicación no se repite al recargar.</p>
+            <Button className="mt-2" onClick={() => void recargar()}>
+              Recargar datos
+            </Button>
           </div>
         )}
       </Card>
@@ -177,7 +196,7 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
         titulo="¿Crear esta sesión en Garmin?"
         descripcion={
           porConfirmar
-            ? `Se creará «${porConfirmar.cuerpo.entrenamiento.nombre}» en Garmin Connect y se programará el ${fDiaLargo(porConfirmar.cuerpo.entrenamiento.fecha).toLowerCase()}. Solo esta sesión.`
+            ? `Se creará «${porConfirmar.cuerpo.entrenamiento.nombre}» en Garmin Connect y se programará el ${fDiaLargo(porConfirmar.cuerpo.entrenamiento.fecha).toLowerCase()}. Solo esta sesión.${dudoso ? ' Ojo: hay un envío sin resolver para ese día; míralo en Garmin Connect antes de crear otro.' : ''}`
             : ''
         }
         confirmar="Sí, crear"

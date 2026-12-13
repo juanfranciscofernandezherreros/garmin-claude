@@ -56,6 +56,7 @@ export function Cumplimiento({ filas }: { filas: F[] }) {
                   'Larga',
                   'Carrera',
                   'Días con entreno',
+                  'Sesiones hechas',
                 ].map((c) => (
                   <Th key={c}>{c}</Th>
                 ))}
@@ -84,13 +85,15 @@ export function Cumplimiento({ filas }: { filas: F[] }) {
                     <Carrera rc={f.rc} />
                   </Td>
                   <Td>{f.plan ? `${f.done}/${f.plan}` : '–'}</Td>
+                  <Td>{f.sesiones ? `${f.sesionesHechas ?? 0}/${f.sesiones}` : '–'}</Td>
                 </tr>
               ))}
             </tbody>
           </Table>
           <p className="text-suave mt-2 text-xs">
             Sesión clave = el miércoles se corrió. Larga ✓ si llegaste al 85 % de lo previsto. «Días con entreno» cuenta
-            los días del plan (sin descansos ni libres) en los que hubo actividad.
+            los días del plan (sin descansos ni libres) en los que hubo actividad; «Sesiones hechas» cuenta cada sesión, sin
+            dar dos por hechas con una sola actividad.
           </p>
         </>
       ) : (

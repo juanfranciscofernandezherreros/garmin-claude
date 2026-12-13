@@ -9,6 +9,7 @@ import { ConVistas } from '@/components/common/QueryView';
 import { Steps } from '@/components/common/Steps';
 import { Button } from '@/components/ui/button';
 import { useFicha } from '@/features/fichas/useFicha';
+import { CUMPLIMIENTO } from '@/features/plan/dia';
 import { diasEntre, hoyIso } from '@/utils/dates';
 import { fD, fN, fR } from '@/utils/format';
 import { KpiRow } from './KpiRow';
@@ -17,8 +18,11 @@ import { ComoEstas, Veredicto } from './Recuperacion';
 import { IconoSesion, SemanaActual } from './SemanaActual';
 
 function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string }) {
-  const { abrirSesion, abrirActividad } = useFicha();
+  const { abrirSesion, abrirActividad, abrirEntrada } = useFicha();
   const p = v.agenda.find((d) => d.fecha === dia);
+  const delDia = v.planPestana.diasPorFecha[dia];
+  // Lo publicado desde Entrenamientos (spec 0099), además de la previsión del plan
+  const publicadas = [...(delDia?.sesiones ?? []), ...(delDia?.pendientes ?? [])].filter((s) => s.origen !== 'base');
   const manana = dia !== hoy;
   const r = v.salud.recuperacion;
   const estado = !p
@@ -27,7 +31,7 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
       ? 'Hecho'
       : p.pendiente
         ? 'Pendiente'
-        : p.tipo === 'rest'
+        : p.tipo === 'rest' && !publicadas.length
           ? 'Descanso'
           : 'Planificado';
   return (
@@ -77,7 +81,28 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
           )}
         </>
       ) : (
-        <p className="text-lg font-semibold">Fuera del plan</p>
+        !publicadas.length && <p className="text-lg font-semibold">Fuera del plan</p>
+      )}
+      {publicadas.length > 0 && (
+        <div className="mt-3">
+          <h3 className="mb-1 text-sm font-semibold">{p ? 'Además, publicado' : 'Publicado'}</h3>
+          <ul>
+            {publicadas.map((s) => (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  className="text-acento min-h-6 text-left underline"
+                  onClick={() => abrirEntrada(dia, s.id)}
+                >
+                  {s.icono} {s.titulo}
+                </button>{' '}
+                <span className={s.aviso ? 'text-warn' : 'text-suave'}>
+                  {s.aviso ? 'sin programar' : CUMPLIMIENTO[s.cumplimiento]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {r && (
         <div className="bg-tarjeta2 border-borde mt-3 flex items-start gap-2.5 rounded-xl border p-3 text-sm">

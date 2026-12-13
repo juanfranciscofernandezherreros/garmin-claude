@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { fDiaLargo } from '@/utils/format';
 import { interpretarPdf, MAXIMO_PDF_BYTES, type Importacion, type Resultado, type Sesion } from './api';
 import { textoPaso } from './pasos';
+import { Pendientes } from './Pendientes';
 import { RevisionSesion } from './RevisionSesion';
 
 const ESTADO = {
@@ -98,6 +99,7 @@ export function EntrenamientosPage() {
   const visibles = importacion?.sesiones.filter((s) => !soloSeries || s.destacada) ?? [];
   return (
     <Grid>
+      <Pendientes />
       <Card title="Cargar el PDF del mes" className="md:col-span-12">
         <p className="text-suave mb-3">
           Se lee en este ordenador y no se guarda. Cargarlo no crea nada en Garmin. Máximo 10 MB.

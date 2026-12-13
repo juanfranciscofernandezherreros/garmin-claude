@@ -163,6 +163,18 @@ class UsuariosTest(BaseEfimera):
         # el resultado de lo publicado sigue ahí aunque la importación haya caducado
         self.assertEqual(llamar(app, "POST", CREAR, datos, idempotency_key=clave)[2]["estado"], "programado")
 
+    def test_reintentar_la_programacion_en_la_base(self):
+        app = aplicacion(repo, GarminFalso(programar=OSError()))
+        cuerpo = cargar(app)[2]
+        datos, clave = confirmar(cuerpo["importacionId"], cuerpo["sesiones"][1]), str(uuid.uuid4())
+        self.assertEqual(llamar(app, "POST", CREAR, datos, idempotency_key=clave)[2]["estado"], "creado_sin_programar")
+        garmin = GarminFalso()
+        app, ruta = aplicacion(repo, garmin), f"{CREAR}/{clave}/programar"
+        with self.como(OTRO):
+            self.assertEqual(llamar(app, "POST", ruta)[0], 404)
+        for _ in range(2):
+            self.assertEqual(llamar(app, "POST", ruta)[2]["estado"], "programado")
+        self.assertEqual((garmin.cliente.subidas, len(garmin.cliente.programadas)), ([], 1))
 
 if __name__ == "__main__":
     unittest.main()

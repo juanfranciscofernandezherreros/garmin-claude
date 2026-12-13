@@ -17,7 +17,7 @@ Formato de cada entrada:
 - **Qué:** botón para reintentar solo la programación; sin duración inventada para distancias sin ritmo; una casilla demasiado larga ya no se recorta en silencio.
 - **Por qué:** hallazgos A-002, A-003 y A-006 de `audit.md`; A-001 y A-005, documentales; A-004 lo acepta el propietario.
 - **Ficheros:** `backend/app/`, `frontend/src/features/entrenamientos/`, `docs/openapi-v1.json` y pruebas.
-- **Verificación:** 51 pruebas focalizadas de backend (incluida la de duración), 15 de Vitest y 9 de Playwright (puerto 5411). Sin `comprobar.py ci`, por decisión del propietario. Sin tocar Garmin.
+- **Verificación:** 52 pruebas focalizadas de backend (incluida la de duración), 15 de Vitest y 9 de Playwright (puerto 5411). Sin `comprobar.py ci`, por decisión del propietario. Sin tocar Garmin.
 - **Commit:** rama `feature/0098-importar-pdf-entrenamientos`, solo local.
 
 ## 2026-12-13 — La lectura del PDF, ajustada a un calendario real (spec 0098)

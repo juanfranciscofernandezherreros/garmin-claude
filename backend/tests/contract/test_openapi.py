@@ -20,6 +20,9 @@ CONTRATO = RAIZ / "specs" / "0091-backend-api-local" / "contracts" / "api-v1.md"
 # Las dos rutas de documentación del contrato no se describen a sí mismas
 DOCUMENTACION = {("get", "/api/v1/openapi.json"), ("get", "/api/v1/docs")}
 
+# Spec 0098: las rutas del PDF no están en el contrato de la 0091; las prueba test_api_entrenamientos_pdf.py
+RUTAS_PDF = {("post", "/api/v1/entrenamientos-pdf/interpretar"), ("post", "/api/v1/entrenamientos-pdf/publicaciones")}
+
 
 def sin_nombres(ruta):
     return re.sub(r"\{\w+\}", "{id}", ruta)
@@ -46,7 +49,7 @@ class OpenApiTest(unittest.TestCase):
     def test_mismas_rutas_que_el_contrato_mas_health(self):
         contrato = rutas_del_contrato()
         self.assertTrue(DOCUMENTACION <= contrato)
-        self.assertEqual(rutas_del_openapi(self.api), contrato - DOCUMENTACION)
+        self.assertEqual(rutas_del_openapi(self.api) - RUTAS_PDF, contrato - DOCUMENTACION)
 
     def test_errores_con_la_forma_apierror_y_etiquetas(self):
         for ruta, operaciones in self.api["paths"].items():
@@ -162,7 +165,7 @@ class CadaRutaTest(unittest.TestCase):
             return "/api/v1/" + re.sub(r"/(\d{4}-\d\d-\d\d|\d+)$", "/{id}", ruta)
 
         casos = {(m.lower(), plantilla(r)) for m, r, *_ in CASOS}
-        self.assertEqual(casos, rutas_del_openapi(crear_app().openapi()))
+        self.assertEqual(casos, rutas_del_openapi(crear_app().openapi()) - RUTAS_PDF)
 
     def test_ficha_de_actividad_inexistente_o_con_id_invalido(self):
         """P16 (spec 0096): un id que no es de ninguna actividad da 404 y uno mal escrito 422, con la forma de error."""

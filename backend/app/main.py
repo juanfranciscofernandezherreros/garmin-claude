@@ -21,6 +21,7 @@ from app.domain.errors import (Conflicto, ErrorDashboard, ErrorLectura, ErrorSin
                                ReglaIncumplida)
 from app.repositories import comidas as repo_comidas
 from app.repositories import connection
+from app.repositories import entrenamientos_pdf as repo_entrenamientos
 from app.repositories import huella as repo_huella
 from app.repositories import notas as repo_notas
 from app.repositories import peso as repo_peso
@@ -28,7 +29,9 @@ from app.services import dashboard_service, plan_service
 from app.services.apuntes_service import Comidas, Notas
 from app.services.bascula_service import Bascula
 from app.services.dashboard_cache import CacheDashboard
+from app.services.importador_pdf_entrenamientos import Importador
 from app.services.peso_service import Pesos
+from app.services.publicacion_entrenamiento import Publicador
 from app.services.sync_launcher import Sincronizador
 from app.schemas.errors import ApiError
 
@@ -55,7 +58,7 @@ def calentar(cache, log):
 
 
 def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=repo_comidas, plan=plan_service,
-              sincronizar=None, peso=repo_peso, huella=None):
+              sincronizar=None, peso=repo_peso, huella=None, importador=None, publicador=None):
     """huella(): lo que cambia cuando cambian los datos. Sin ella (y con un dashboard propio) no se cachea."""
     if huella is None and dashboard is dashboard_service.respuesta:
         huella = repo_huella.leer
@@ -81,6 +84,8 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     app.state.comidas = Comidas(comidas)
     app.state.plan = plan
     app.state.sincronizar = sincronizar or Sincronizador()
+    app.state.importador = importador or Importador(repo_entrenamientos)
+    app.state.publicador = publicador or Publicador(repo_entrenamientos)
 
     @app.middleware("http")
     async def defensas(request: Request, call_next):

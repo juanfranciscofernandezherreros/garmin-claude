@@ -30,9 +30,10 @@ ETIQUETAS = [
     {"name": "bascula", "description": "Mediciones de composición corporal."},
     {"name": "plan", "description": "Plan de entrenamiento, con control de versión e historial."},
     {"name": "sync", "description": "Sincronización con Garmin: solo lectura de Garmin y sin parámetros."},
+    {"name": "entrenamientos", "description": "PDF mensual leído en este ordenador y, solo al confirmar, una sesión en Garmin."},
 ]
 _DESCRIPCION_ERROR = {400: "Petición o regla no válida", 403: "Origen, host o cabecera no permitidos",
-                      404: "El recurso no existe", 409: "Ha cambiado o ya está en marcha",
+                      404: "El recurso no existe", 413: "El PDF es demasiado grande", 409: "Ha cambiado o ya está en marcha",
                       422: "Datos que no cumplen el esquema", 500: "Error interno", 503: "Dependencia no disponible"}
 
 

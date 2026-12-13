@@ -18,7 +18,7 @@ class Cerrado(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class Ritmo(Cerrado):
+class RitmoPdf(Cerrado):
     """Objetivo de ritmo que figura en el PDF: el lento es el número mayor."""
     lento: StrictInt = Field(ge=120, le=900)
     rapido: StrictInt = Field(ge=120, le=900)
@@ -30,11 +30,11 @@ class Ritmo(Cerrado):
         return self
 
 
-class Paso(Cerrado):
+class PasoPdf(Cerrado):
     tipo: Literal["warmup", "interval", "recovery", "cooldown"]
     fin: Literal["time", "distance", "lap.button"]
     valor: Optional[float] = Field(default=None, gt=0, le=100_000, allow_inf_nan=False)
-    ritmo: Optional[Ritmo] = None
+    ritmo: Optional[RitmoPdf] = None
 
     @model_validator(mode="after")
     def _valor(self):
@@ -43,14 +43,14 @@ class Paso(Cerrado):
         return self
 
 
-class Repeticion(Cerrado):
+class RepeticionPdf(Cerrado):
     """Un solo nivel: dentro no puede haber otro grupo."""
     tipo: Literal["repeat"]
     repeticiones: StrictInt = Field(ge=2, le=99)
-    pasos: list[Paso] = Field(min_length=1, max_length=20)
+    pasos: list[PasoPdf] = Field(min_length=1, max_length=20)
 
 
-PasoSesion = Annotated[Union[Paso, Repeticion], Field(discriminator="tipo")]
+PasoSesion = Annotated[Union[PasoPdf, RepeticionPdf], Field(discriminator="tipo")]
 
 
 class SesionPdf(Cerrado):
@@ -66,13 +66,13 @@ class SesionPdf(Cerrado):
     destacada: bool
 
 
-class Importacion(Cerrado):
+class ImportacionPdf(Cerrado):
     importacionId: UUID
     expiraEn: str
     sesiones: list[SesionPdf]
 
 
-class Entrenamiento(Cerrado):
+class EntrenamientoPdf(Cerrado):
     """Lo que la persona ha revisado y quizá corregido."""
     nombre: Nombre
     fecha: date
@@ -80,14 +80,14 @@ class Entrenamiento(Cerrado):
     pasos: list[PasoSesion] = Field(min_length=1, max_length=MAXIMO_PASOS)
 
 
-class Publicacion(Cerrado):
+class PublicacionPdf(Cerrado):
     importacionId: UUID
     sesionId: UUID
     confirmada: Optional[StrictBool] = None
-    entrenamiento: Entrenamiento
+    entrenamiento: EntrenamientoPdf
 
 
-class ResultadoPublicacion(Cerrado):
+class ResultadoPublicacionPdf(Cerrado):
     idempotencyKey: UUID
     estado: EstadoPublicacion
     fechaProgramada: Optional[date]

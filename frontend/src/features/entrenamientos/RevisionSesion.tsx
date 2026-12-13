@@ -81,13 +81,17 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
         ? 'Creado, programación sin confirmar'
         : TITULO[resultado.estado];
   }
-  if (enCamino && leido) {
+  // Pendientes y PLAN se leen en paralelo: si PLAN ya la tiene programada, manda aunque pendientes aún la dé en curso
+  if (enCamino && !enviando && ficha?.estado === 'programada') {
+    enCamino = false;
+    mensaje = 'Ya tienes esta sesión en esa fecha.';
+    if (!resultado?.duplicada) titular = TITULO.programado;
+  } else if (enCamino && leido) {
     if (pendiente && pendiente.estado !== 'en_progreso') {
       enCamino = false;
       mensaje = pendiente.mensaje;
     } else if (!pendiente) {
-      mensaje = ficha?.estado === 'programada' ? 'Ya tienes esta sesión en esa fecha.' : SIN_CONFIRMAR;
-      enCamino = ficha?.estado !== 'programada';
+      mensaje = SIN_CONFIRMAR;
     }
   }
 
@@ -213,7 +217,7 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
             {resultado.estado === 'programado' && resultado.fechaProgramada && (
               <p className="text-suave">{fDiaLargo(resultado.fechaProgramada)}</p>
             )}
-            {enCamino && !enPlan && (
+            {enCamino && (
               <>
                 {pendiente && <p className="text-suave">Al volver a la lista la verás en «Publicaciones pendientes».</p>}
                 <Button className="mt-2" onClick={() => void recargar()}>

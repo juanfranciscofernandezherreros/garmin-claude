@@ -8,7 +8,7 @@
 - **Estado**: implementación
 - **Fase completada**: especificación, plan, tareas y análisis de coherencia.
 - **Siguiente tarea autorizada**: implementar T001–T043, verificar cada tarea, completar registro y cierre. Sin push, PR, merge, etiqueta ni despliegue.
-- **Commit base**: 24b5dc6
+- **Commit base**: d4961ae
 - **Comprobaciones**: análisis de coherencia ejecutado; transferencia pendiente de validación final; no se ha ejecutado código de producción.
 - **Bloqueos**: no se permite leer datos reales, usar Garmin real, hacer push, PR, merge, etiqueta ni despliegue. La ingeniería inversa se regenera al cierre.
 - **Aprobaciones**: spec y plan aprobados por el propietario; tareas autorizadas; sin autorización de integración.

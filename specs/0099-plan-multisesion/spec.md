@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-13
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: guardar en PostgreSQL local cada entrenamiento confirmado desde Entrenamientos y mostrarlo en PLAN junto a las demás sesiones del día. Conservar lo que realmente se envió, incluidas las correcciones de la vista previa.
 
@@ -122,7 +122,7 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
 | P1 | Incorporar altas, cambios y cancelaciones realizados directamente en Garmin Connect | Análisis de sincronización | media | pendiente |
-| P2 | Detectar duplicados entre importaciones independientes del mismo PDF | 0098/P6 | media | en curso (spec 0099, T024; implementado sin verificar) |
+| P2 | Detectar duplicados entre importaciones independientes del mismo PDF | 0098/P6 | media | hecho (spec 0099, T024) |
 | P3 | Vincular una publicación con la previsión base equivalente para que cuente una sola vez (la base es texto libre; choca con la regla aditiva de FR-004) | Auditoría 0099 | media | pendiente |
 
 ## Registro de cambios de la spec
@@ -140,3 +140,4 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 - 2026-12-13 — El propietario pide verificar. Claude Code pasa las pruebas en local y corrige lo que falla (T034). Siguen pendientes la reauditoría, la ingeniería inversa y el cierre.
 - 2026-12-13 — Constancia para la transferencia: el propietario aprueba la especificación (el visto bueno de la segunda entrada de este registro).
 - 2026-12-13 — El propietario pide pasar el cambio sin regenerar la ingeniería inversa: amplía el alcance para que su comprobación avise sin bloquear.
+- 2026-12-13 — cerrada: verificada en local (T034), reauditoría adicional de Codex `APROBADA` sobre abd7eed y «pásalo» del propietario. P1 y P3 quedan pendientes; la migración se aplica a la base real aparte.

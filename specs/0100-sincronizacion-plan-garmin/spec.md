@@ -91,19 +91,19 @@ Como usuario, quiero consultar el historial de descargas y sincronizaciones y re
 - **FR-002**: La descarga DEBE permitir seleccionar un intervalo de fechas y conservar la identidad externa, fecha, título, deporte, pasos disponibles y estado de disponibilidad de cada sesión.
 - **FR-003**: La descarga DEBE ser de solo lectura respecto a Garmin y DEBE poder repetirse sin duplicar registros locales equivalentes.
 - **FR-004**: El sistema DEBE conservar la última descarga válida cuando una nueva descarga falle y DEBE indicar la fecha y el estado de actualización visibles para el usuario.
-- **FR-005**: El sistema DEBE comparar el plan local y la copia descargada de Garmin por identidad externa cuando exista y por reglas conservadoras de fecha y contenido cuando no exista.
+- **FR-005**: El sistema DEBE comparar el plan local y la copia descargada de Garmin por identidad externa cuando exista y, cuando no exista, solo podrá proponer equivalencia por fecha y contenido estructurado inequívocos.
 - **FR-006**: El sistema DEBE clasificar cada diferencia como coincidente, solo local, solo Garmin, modificada, cancelada o posible duplicado, sin contar una diferencia dos veces.
 - **FR-007**: El sistema DEBE marcar como conflicto cualquier cambio concurrente en ambos lados o cualquier equivalencia que no pueda demostrar de forma segura.
-- **FR-008**: El sistema DEBE mostrar antes de escribir la dirección de cada cambio, los datos afectados, el estado actual y el resultado esperado.
+- **FR-008**: El sistema DEBE mostrar antes de escribir la dirección de cada cambio, los datos afectados, el estado actual y el resultado esperado; las operaciones permitidas serán crear, actualizar o marcar como cancelada, nunca borrar físicamente.
 - **FR-009**: El usuario DEBE poder seleccionar individualmente qué cambios aplicar y resolver explícitamente los conflictos.
-- **FR-010**: El sistema DEBE exigir confirmación explícita antes de cada grupo de escrituras en Garmin y DEBE mostrar cuántas escrituras se van a realizar.
-- **FR-011**: El sistema DEBE aplicar solo las operaciones seleccionadas y DEBE dejar intactas las no seleccionadas o no resueltas.
+- **FR-010**: El sistema DEBE exigir confirmación explícita antes de cada grupo de escrituras en Garmin y DEBE mostrar cuántas escrituras se van a realizar; descargar y comparar no podrán escribir.
+- **FR-011**: El sistema DEBE aplicar solo las diferencias seleccionadas individualmente y DEBE dejar intactas las no seleccionadas, no resueltas o posiblemente duplicadas.
 - **FR-012**: El sistema DEBE registrar cada operación con identidad local, identidad externa si existe, dirección, estado, fechas y resultado resumido.
 - **FR-013**: El sistema DEBE distinguir éxito, rechazo confirmado, error local, error remoto y resultado incierto; un resultado incierto NO DEBE permitir reenvío automático.
-- **FR-014**: El sistema DEBE permitir reintentar un rechazo confirmado cuando la operación sea segura y DEBE conservar la misma identidad local.
-- **FR-015**: El sistema DEBE impedir duplicados por usuario, fecha e identidad o contenido equivalente cuando la equivalencia sea demostrable, incluso tras reiniciar o repetir la operación.
+- **FR-014**: El sistema DEBE permitir reintentar un rechazo confirmado cuando la operación sea segura y DEBE conservar la misma identidad local; un resultado incierto exigirá consulta o resolución manual antes de cualquier reintento.
+- **FR-015**: El sistema DEBE impedir duplicados por usuario, fecha e identidad o contenido equivalente cuando la equivalencia sea demostrable, incluso tras reiniciar o repetir la operación, y DEBE pedir confirmación ante un posible duplicado.
 - **FR-016**: El sistema DEBE filtrar todas las lecturas, escrituras, comparaciones, cachés e historiales por el usuario actual.
-- **FR-017**: El sistema DEBE mantener separado el plan base de la media maratón de las sesiones descargadas o importadas; descargar o sincronizar Garmin NO DEBE cambiar objetivos, ritmos, nutrición ni volumen del plan por sí solo.
+- **FR-017**: El sistema DEBE mantener separado el plan base de la media maratón de las sesiones descargadas o importadas; descargar o sincronizar Garmin NO DEBE cambiar objetivos, ritmos, nutrición ni volumen del plan por sí solo. Vincular una sesión adicional a la previsión base requerirá acción explícita.
 - **FR-018**: El sistema DEBE ofrecer una vista de estado que indique última descarga, última comparación, operaciones pendientes, conflictos y resultados inciertos.
 - **FR-019**: La interfaz DEBE funcionar en escritorio y a 375 px sin desplazamiento horizontal, con teclado, foco visible, tema claro y tema oscuro.
 - **FR-020**: Ante una base local apagada o una respuesta inválida, el sistema DEBE mostrar un error conectado y NO DEBE usar datos de reserva ni escribir en Garmin.
@@ -139,6 +139,10 @@ Como usuario, quiero consultar el historial de descargas y sincronizaciones y re
 - El usuario seguirá siendo la autoridad para resolver conflictos; no habrá una política automática de «Garmin siempre manda» ni de «PLAN siempre manda».
 - Las sesiones descargadas no sustituirán ni borrarán el plan base. La vinculación con una previsión equivalente se hará solo si la identidad es demostrable y la regla aditiva de 0099 lo permite.
 - La sincronización podrá operar por grupos, pero cada grupo mostrará antes su alcance y requerirá confirmación explícita.
+- Las operaciones permitidas serán crear, actualizar y marcar como cancelada; no habrá borrado físico automático.
+- La desaparición en un lado se mostrará como diferencia y requerirá decisión explícita.
+- Las sesiones descargadas podrán editarse localmente; si tienen identidad Garmin, la edición podrá proponerse como actualización externa.
+- La sincronización se ejecutará por diferencias seleccionadas, no por todo el intervalo por defecto.
 - Los datos que Garmin no entregue no se reconstruirán a partir del título ni de suposiciones.
 - Las escrituras de entrenamientos en Garmin seguirán protegidas por confirmación expresa y por la separación entre consulta, comparación y aplicación.
 - La funcionalidad se diseñará para contribuir a la media maratón mediante sesiones y actividades coherentes con el plan, sin convertir carreras intermedias en objetivos ni recalcular el plan deportivo.

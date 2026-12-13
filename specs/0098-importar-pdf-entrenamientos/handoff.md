@@ -8,8 +8,8 @@
 - **Estado**: verificación
 - **Fase completada**: implementación T001–T029, con pruebas focalizadas y documentación
 - **Siguiente tarea autorizada**: auditoría independiente de solo lectura (`audit.md`), riesgo crítico (escribe en Garmin y añade tablas)
-- **Commit base**: 0db8c88
+- **Commit base**: dca4126
 - **Aprobaciones**: spec aprobada (2026-12-12); plan y tareas aprobados por el propietario (2026-12-13), retención de 24 horas y 180 días
-- **Comprobaciones**: 41 pruebas focalizadas de backend (incluida `test_openapi`), 14 de Vitest de la página, 13 de navegación, 9 de Playwright con axe (1280 y 375 px, claro y oscuro, puerto 5411), tipos, lint y build; `comprobar.py specs` y `topologia` en OK. No ejecutadas las suites generales ni `comprobar.py ci`, por encargo. Sin probar el modelo local real, Garmin real ni la base real
-- **Bloqueos**: ninguno. Antes de integrar: auditoría, «pásalo» del propietario, `schema.sql` en la base local; SC-003 queda en 0098/P4
+- **Comprobaciones**: 38 pruebas focalizadas de backend tras rehacer la lectura (c468421), `comprobar.py specs` en OK; del commit anterior, sin cambios de frontend: Vitest 14 y 13, Playwright 9 con axe. PDF real leído en el dashboard local con `schema.sql` aplicado. No ejecutadas las suites generales ni `comprobar.py ci`. Sin probar Garmin real
+- **Bloqueos**: ninguno. Antes de integrar: auditoría (incluye el cambio de lectura, pendiente de que el propietario lo confirme) y «pásalo»; SC-003 queda en 0098/P4
 - **Fecha**: 2026-12-13

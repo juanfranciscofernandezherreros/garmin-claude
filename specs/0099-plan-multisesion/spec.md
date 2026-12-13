@@ -57,7 +57,7 @@ Si la creación funciona y falla la programación, quiero conservar los pasos y 
 
 ### Requisitos funcionales
 
-- **FR-001**: admitir cero, una o varias sesiones por usuario y fecha. Cada sesión tendrá identidad estable independiente del título, la fecha y su posición. Conservar semanas, excepciones, carreras y notas existentes.
+- **FR-001**: admitir cero, una o varias sesiones por usuario y fecha. Cada sesión publicada tendrá identidad estable independiente del título, la fecha y su posición; la previsión base, que es como mucho una por día en el plan, se identifica por su fecha. Conservar semanas, excepciones, carreras y notas existentes.
 - **FR-002**: al confirmar una publicación válida, guardar en PostgreSQL local la versión definitiva junto a la reserva de la operación antes de llamar a Garmin. Si falla el guardado, no enviar nada. Usar la misma versión para crear y programar.
 - **FR-003**: preservar nombre, fecha local elegida, deporte, orden y tipo de pasos, repeticiones, condiciones de fin, unidades y ritmos. No inventar duración, hora o distancia ni sustituir lo editado por el borrador.
 - **FR-004**: incorporar cada sesión programada al plan persistente como entrada adicional sin sobrescribir la sesión base. Conservar el descanso como contexto, sin contarlo como entrenamiento. Una fecha con solo sesiones añadidas será navegable aunque quede fuera de las semanas existentes.
@@ -135,3 +135,4 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 - 2026-12-13 — Claude Code implementa T021–T027 (H01–H05 y duplicados), sin pruebas ni comprobaciones por orden del propietario. Pendiente la reauditoría.
 - 2026-12-13 — Reauditoría de Codex `BLOQUEADA` (H04, H06–H08). El propietario pide corregirlos; Claude Code implementa T028–T031, sin probar.
 - 2026-12-13 — Agotados los dos ciclos de auditoría, el propietario decide corregir H09. Claude Code implementa T032, sin probar; esta corrección no está auditada.
+- 2026-12-13 — El propietario aprueba aclarar FR-001 (la previsión base se identifica por su fecha; resuelve la discrepancia que señaló la auditoría) y ordena probar lo implementado, sin Garmin real, sin tocar la base real, sin push ni merge.

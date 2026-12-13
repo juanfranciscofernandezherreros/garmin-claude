@@ -1,6 +1,8 @@
 """Dobles para las pruebas de la spec 0098: la IA, el repositorio en memoria y Garmin. Todo inventado."""
 import uuid
 
+from app.domain.calculations.publicacion import huella
+
 
 def paso(tipo, fin, valor, evidencia, **extra):
     return {"tipo": tipo, "fin": fin, "valor": valor, "evidencia": evidencia, **extra}
@@ -42,33 +44,57 @@ class RepoMemoria:
     def leer_sesion(self, importacion_id, sesion_id):
         return self.importaciones.get(str(importacion_id), {}).get(str(sesion_id))
 
+    def _leida(self, p):
+        return dict(p, abandonada=p["estado"] == "en_progreso" and self.abandonada,
+                    con_id=bool(p["garmin_workout_id"]))
+
     def buscar_publicacion(self, clave):
         p = self.publicaciones.get(str(clave))
-        return dict(p, abandonada=p["estado"] == "en_progreso" and self.abandonada) if p else None
+        return self._leida(p) if p else None
 
-    def reservar_publicacion(self, clave, sesion_id, fecha):
-        if str(clave) in self.publicaciones or any(
-                p["sesion_id"] == str(sesion_id) and p["estado"] != "fallido" for p in self.publicaciones.values()):
+    def reservar_publicacion(self, clave, sesion_id, fecha, contenido):
+        vivas = [p for p in self.publicaciones.values() if p["estado"] != "fallido"]
+        for p in vivas:
+            if p["fecha_programada"] == str(fecha) and huella(p["contenido"]) == huella(contenido):
+                return self._leida(p)
+        if str(clave) in self.publicaciones or any(p["sesion_id"] == str(sesion_id) for p in vivas):
             return False
-        self.publicaciones[str(clave)] = {"sesion_id": str(sesion_id), "estado": "en_progreso",
-                                          "garmin_workout_id": None, "fecha_programada": str(fecha)}
+        self.publicaciones[str(clave)] = {
+            "idempotency_key": str(clave), "sesion_id": str(sesion_id), "estado": "en_progreso", "fase": "reservada",
+            "garmin_workout_id": None, "fecha_programada": str(fecha), "contenido": contenido,
+            "id_sesion_plan": str(uuid.uuid4()), "intento": 0}
         return True
 
-    def guardar_identificador(self, clave, identificador):
-        self.publicaciones[str(clave)]["garmin_workout_id"] = str(identificador)
-
-    def reservar_programacion(self, clave):
+    def _transicion(self, clave, intento, desde=None, **cambios):
         p = self.publicaciones[str(clave)]
-        if p["estado"] != "creado_sin_programar" or not p["garmin_workout_id"]:
+        if p["estado"] != "en_progreso" or p["intento"] != intento or desde not in (None, p["fase"]):
             return False
-        p["estado"] = "en_progreso"
+        p.update({k: v for k, v in cambios.items() if v is not None})
         return True
 
-    def marcar_publicacion(self, clave, estado, identificador=None):
+    def marcar_fase(self, clave, intento, fase, desde):
+        return self._transicion(clave, intento, desde, fase=fase)
+
+    def guardar_identificador(self, clave, intento, identificador):
+        return self._transicion(clave, intento, "creando", fase="creada", garmin_workout_id=str(identificador))
+
+    def cerrar_abandonada(self, clave, intento, desde, estado, fase):
+        return self.abandonada and self._transicion(clave, intento, desde, estado=estado, fase=fase)
+
+    def marcar_publicacion(self, clave, intento, estado, identificador=None, fase="resuelta"):
+        return self._transicion(clave, intento, estado=estado, fase=fase,
+                                garmin_workout_id=str(identificador) if identificador else None)
+
+    def reservar_programacion(self, clave, intento):
         p = self.publicaciones[str(clave)]
-        if p["estado"] == "en_progreso":
-            p["estado"] = estado
-            p["garmin_workout_id"] = str(identificador) if identificador else p["garmin_workout_id"]
+        if (p["estado"], p["fase"], p["intento"]) != ("creado_sin_programar", "creada", intento):
+            return None
+        p.update(estado="en_progreso", intento=intento + 1)
+        return p["intento"]
+
+    def listar_pendientes(self):
+        return [self._leida(p) for p in self.publicaciones.values()
+                if p["estado"] not in ("programado", "fallido")]
 
 
 class ClienteGarmin:

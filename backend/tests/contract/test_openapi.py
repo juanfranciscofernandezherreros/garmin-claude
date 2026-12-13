@@ -22,6 +22,7 @@ DOCUMENTACION = {("get", "/api/v1/openapi.json"), ("get", "/api/v1/docs")}
 
 # Spec 0098: las rutas del PDF no están en el contrato de la 0091; las prueba test_api_entrenamientos_pdf.py
 RUTAS_PDF = {("post", "/api/v1/entrenamientos-pdf/interpretar"), ("post", "/api/v1/entrenamientos-pdf/publicaciones"),
+             ("get", "/api/v1/entrenamientos-pdf/publicaciones"),
              ("post", "/api/v1/entrenamientos-pdf/publicaciones/{id}/programar")}
 
 

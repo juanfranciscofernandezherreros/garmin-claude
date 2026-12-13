@@ -3,7 +3,13 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/api/errors';
-import { interpretarPdf, publicarSesion, type Resultado, type Sesion } from '@/features/entrenamientos/api';
+import {
+  interpretarPdf,
+  publicarSesion,
+  reprogramarSesion,
+  type Resultado,
+  type Sesion,
+} from '@/features/entrenamientos/api';
 import { EntrenamientosPage } from '@/features/entrenamientos/EntrenamientosPage';
 import { textoPaso } from '@/features/entrenamientos/pasos';
 
@@ -11,6 +17,7 @@ vi.mock('@/features/entrenamientos/api', () => ({
   MAXIMO_PDF_BYTES: 10_000_000,
   interpretarPdf: vi.fn(),
   publicarSesion: vi.fn(),
+  reprogramarSesion: vi.fn(),
 }));
 
 const base: Omit<Sesion, 'id' | 'nombre' | 'fecha' | 'pasos'> = {
@@ -197,6 +204,17 @@ describe('Entrenamientos: revisar y crear', () => {
     expect(await screen.findByRole('status')).toHaveTextContent(titulo);
     expect(screen.queryByText('Creado y programado')).not.toBeInTheDocument();
     expect(crear()).toBeDisabled();
+  });
+
+  it('si no se pudo programar, reintenta solo la programación', async () => {
+    publicar.mockResolvedValue(resultado('creado_sin_programar'));
+    vi.mocked(reprogramarSesion).mockResolvedValue(resultado('programado'));
+    const usuario = await elegirSeries();
+    await confirmar(usuario);
+    await usuario.click(await screen.findByRole('button', { name: 'Reintentar la programación' }));
+    expect(await screen.findByText('Creado y programado')).toBeInTheDocument();
+    expect(reprogramarSesion).toHaveBeenCalledWith('k');
+    expect(publicar).toHaveBeenCalledTimes(1);
   });
 
   it('un rechazo de Garmin deja volver a intentarlo con otra clave', async () => {

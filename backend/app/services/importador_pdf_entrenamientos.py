@@ -33,9 +33,12 @@ AVISOS = {
     "sin_respaldo": "Se ha quitado algún dato que no aparece en el PDF.",
     "sin_pasos": "No se han podido sacar los pasos de esta sesión.",
     "deporte_no_compatible": "No es una sesión de carrera: no se puede crear.",
+    "deporte_sin_respaldo": "La IA cree que no es de carrera, pero el PDF no lo dice: compruébalo.",
+    "texto_demasiado_largo": "La casilla es demasiado larga para leerla entera: no se puede crear.",
     "estructura_no_compatible": "La estructura de esta sesión no se puede representar: no se puede crear.",
 }
-NO_COMPATIBLES = ("deporte_no_compatible", "estructura_no_compatible")
+NO_COMPATIBLES = ("deporte_no_compatible", "estructura_no_compatible", "texto_demasiado_largo")
+OTRO_DEPORTE = re.compile(r"\b(bici|bicicleta|ciclismo|spinning|natacion|nadar|piscina|eliptica|fuerza|gimnasio)\b", re.I)
 
 
 class PdfNoValido(Exception):
@@ -57,7 +60,11 @@ class Casilla:
 
     @property
     def texto(self):
-        return "\n".join(self.lineas)[:MAXIMO_TEXTO_CASILLA]
+        return "\n".join(self.lineas)
+
+    @property
+    def demasiado_larga(self):
+        return len(self.texto) > MAXIMO_TEXTO_CASILLA
 
 
 @dataclass(frozen=True)
@@ -354,7 +361,16 @@ def _sesion(cruda, casilla, posicion):
     except (ValidationError, TypeError, AttributeError):
         pasos = []
         avisos.add("estructura_no_compatible")
-    deporte = "carrera" if cruda.get("deporte") == "carrera" else "otro"
+    otro_deporte = OTRO_DEPORTE.search(_sin_acentos(casilla.texto))
+    deporte = "carrera" if cruda.get("deporte") == "carrera" and not otro_deporte else "otro"
+    nombre = str(cruda.get("nombre") or "").strip()
+    if cruda.get("de_la_ia"):  # ni el nombre ni el deporte se dan por buenos si el PDF no los dice
+        if _normal(nombre) not in texto:
+            nombre = casilla.lineas[0].lstrip("-* ").strip()
+        if deporte == "otro" and not otro_deporte:
+            avisos.add("deporte_sin_respaldo")
+    if casilla.demasiado_larga:
+        avisos.add("texto_demasiado_largo")
     if deporte != "carrera":
         avisos.add("deporte_no_compatible")
     if cruda.get("estructura_compatible") is False:
@@ -368,7 +384,7 @@ def _sesion(cruda, casilla, posicion):
     return {
         "id": str(uuid.uuid4()), "posicion": posicion,
         "fecha": None if "fecha_ausente" in avisos else casilla.fecha.isoformat(),
-        "deporte": deporte, "nombre": str(cruda.get("nombre") or "").strip()[:120].strip() or "Entrenamiento",
+        "deporte": deporte, "nombre": nombre[:120].strip() or "Entrenamiento",
         "pasos": pasos, "evidencias": evidencias, "avisos": [a for a in AVISOS if a in avisos],
         "publicable": not avisos, "pagina_origen": casilla.pagina, "fila_calendario": casilla.fila,
         "columna_dia": LETRAS[casilla.columna],
@@ -393,8 +409,10 @@ def _leer_casilla(lineas, texto, ia):
     conocida = notacion.interpretar(lineas)
     if conocida:
         return conocida["sesiones"]
+    if len(texto) > MAXIMO_TEXTO_CASILLA:  # a medias no se interpreta
+        return None
     try:
-        return ia(texto)["sesiones"]
+        return [{**c, "de_la_ia": True} for c in ia(texto)["sesiones"] if isinstance(c, dict)]
     except ollama_local.RespuestaNoValida:
         return None
 

@@ -57,6 +57,13 @@ class RepoMemoria:
     def guardar_identificador(self, clave, identificador):
         self.publicaciones[str(clave)]["garmin_workout_id"] = str(identificador)
 
+    def reservar_programacion(self, clave):
+        p = self.publicaciones[str(clave)]
+        if p["estado"] != "creado_sin_programar" or not p["garmin_workout_id"]:
+            return False
+        p["estado"] = "en_progreso"
+        return True
+
     def marcar_publicacion(self, clave, estado, identificador=None):
         p = self.publicaciones[str(clave)]
         if p["estado"] == "en_progreso":

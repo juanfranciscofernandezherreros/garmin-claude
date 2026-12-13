@@ -14,8 +14,8 @@ log = logging.getLogger(__name__)
 
 MENSAJES = {
     "programado": "Creado en Garmin Connect y programado en la fecha elegida.",
-    "creado_sin_programar": "Creado en Garmin Connect, pero no se ha podido programar. Prográmalo desde Garmin Connect; "
-                            "no lo vuelvas a crear.",
+    "creado_sin_programar": "Creado en Garmin Connect, pero no se ha podido programar. Mira el calendario de Garmin "
+                            "Connect y, si no está, reintenta la programación; no lo vuelvas a crear.",
     "resultado_desconocido": "No se sabe si Garmin lo ha creado. Míralo en Garmin Connect antes de volver a intentarlo.",
     "fallido": "No se ha creado nada en Garmin Connect.",
 }
@@ -40,7 +40,8 @@ class Publicador:
         if estado == "en_progreso":
             if not previa["abandonada"]:
                 raise Conflicto("La publicación sigue en curso. Espera un momento.")
-            estado = "resultado_desconocido"  # se quedó a medias (reinicio): no se vuelve a subir
+            # Se quedó a medias (reinicio): no se vuelve a subir. Con identificador consta que se creó.
+            estado = "creado_sin_programar" if previa["garmin_workout_id"] else "resultado_desconocido"
             self.repo.marcar_publicacion(clave, estado)
         return _resultado(clave, estado, previa["fecha_programada"])
 
@@ -65,6 +66,30 @@ class Publicador:
             raise Conflicto("Esta sesión ya se ha enviado a Garmin. Míralo en Garmin Connect.")
         estado, identificador = self._enviar(clave, entrenamiento)
         self.repo.marcar_publicacion(clave, estado, identificador)
+        return _resultado(clave, estado, fecha)
+
+    def reprogramar(self, clave):
+        """Vuelve a poner en el calendario lo que se creó sin programar. Nunca sube nada."""
+        previa = self.repo.buscar_publicacion(clave)
+        if not previa:
+            raise NoExiste("No consta esa publicación.")
+        estado, identificador, fecha = previa["estado"], previa["garmin_workout_id"], previa["fecha_programada"]
+        if estado == "programado":
+            return _resultado(clave, estado, fecha)
+        if estado == "en_progreso":
+            if not previa["abandonada"]:
+                raise Conflicto("La publicación sigue en curso. Espera un momento.")
+            estado = "creado_sin_programar" if identificador else "resultado_desconocido"
+            self.repo.marcar_publicacion(clave, estado)
+        if estado != "creado_sin_programar" or not identificador or not self.repo.reservar_programacion(clave):
+            raise Conflicto("Aquí no hay nada que programar. Míralo en Garmin Connect.")
+        estado = "creado_sin_programar"
+        try:
+            self.garmin.programar(self.garmin.conectar(), identificador, fecha)
+            estado = "programado"
+        except Exception as e:  # noqa: BLE001 — solo el tipo: el detalle puede llevar datos
+            log.warning("No se ha podido programar en Garmin (%s)", type(e).__name__)
+        self.repo.marcar_publicacion(clave, estado)
         return _resultado(clave, estado, fecha)
 
     def _enviar(self, clave, entrenamiento):

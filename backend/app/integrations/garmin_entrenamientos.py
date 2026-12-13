@@ -8,7 +8,6 @@ from app.integrations import garmin_client
 _TIPOS = {"warmup": (1, 1), "cooldown": (2, 2), "interval": (3, 3), "recovery": (4, 4)}  # (id, orden de Garmin)
 _FINES = {"lap.button": (1, 1), "time": (2, 2), "distance": (3, 3)}
 _CARRERA = {"sportTypeId": 1, "sportTypeKey": "running", "displayOrder": 1}
-RITMO_SUPUESTO = 360  # s/km: solo para la duración estimada de un paso por distancia sin ritmo
 
 
 class SinSesion(Exception):
@@ -47,7 +46,8 @@ def _segundos(paso):
         return paso["valor"]
     if paso["fin"] == "distance":
         ritmo = paso.get("ritmo")
-        return paso["valor"] / 1000 * ((ritmo["lento"] + ritmo["rapido"]) / 2 if ritmo else RITMO_SUPUESTO)
+        # Sin ritmo en el PDF no se inventa cuánto se tarda
+        return paso["valor"] / 1000 * (ritmo["lento"] + ritmo["rapido"]) / 2 if ritmo else 0
     return 0
 
 

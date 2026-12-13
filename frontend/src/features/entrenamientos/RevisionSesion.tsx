@@ -6,7 +6,7 @@ import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { Input, Select } from '@/components/common/Field';
 import { Button } from '@/components/ui/button';
 import { fDiaLargo } from '@/utils/format';
-import { publicarSesion, type Publicacion, type Resultado, type Sesion } from './api';
+import { publicarSesion, reprogramarSesion, type Publicacion, type Resultado, type Sesion } from './api';
 import { EditorPasos } from './EditorPasos';
 import { aBorrador, aPasos } from './pasos';
 
@@ -82,6 +82,21 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
     }
   };
 
+  const reprogramar = async (clave: string) => {
+    if (enCurso.current) return;
+    enCurso.current = true;
+    setEnviando(true);
+    setAviso('');
+    try {
+      onResultado(await reprogramarSesion(clave));
+    } catch (e) {
+      setAviso(comoApiError(e).message);
+    } finally {
+      enCurso.current = false;
+      setEnviando(false);
+    }
+  };
+
   return (
     <Grid>
       <Card className="md:col-span-12">
@@ -148,6 +163,11 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
             <p>{resultado.mensaje}</p>
             {resultado.estado === 'programado' && resultado.fechaProgramada && (
               <p className="text-suave">{fDiaLargo(resultado.fechaProgramada)}</p>
+            )}
+            {resultado.estado === 'creado_sin_programar' && (
+              <Button className="mt-2" disabled={enviando} onClick={() => void reprogramar(resultado.idempotencyKey)}>
+                {enviando ? 'Programando…' : 'Reintentar la programación'}
+              </Button>
             )}
           </div>
         )}

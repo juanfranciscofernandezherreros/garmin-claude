@@ -125,6 +125,26 @@ class PublicarTest(unittest.TestCase):
                     publicador.publicar(uuid.uuid4(), self.peticion())
                 self.assertEqual((len(garmin.cliente.subidas), garmin.cliente.programadas), (1, []))
 
+    def test_reintentar_la_programacion_no_vuelve_a_subir(self):
+        clave = uuid.uuid4()
+        Publicador(self.repo, GarminFalso(programar=error_http(500))).publicar(clave, self.peticion())
+        sigue_mal = Publicador(self.repo, GarminFalso(programar=error_http(500))).reprogramar(clave)
+        self.assertEqual(sigue_mal["estado"], "creado_sin_programar")
+        garmin = GarminFalso()
+        publicador = Publicador(self.repo, garmin)
+        for _ in range(2):
+            self.assertEqual(publicador.reprogramar(clave)["estado"], "programado")
+        self.assertEqual((garmin.cliente.subidas, garmin.cliente.programadas), ([], [("4242", "2099-01-07")]))
+
+    def test_solo_se_programa_lo_creado(self):
+        clave, garmin = uuid.uuid4(), GarminFalso()
+        with self.assertRaises(NoExiste):
+            Publicador(self.repo, garmin).reprogramar(clave)
+        Publicador(self.repo, GarminFalso(subir=TimeoutError())).publicar(clave, self.peticion())
+        with self.assertRaises(Conflicto):
+            Publicador(self.repo, garmin).reprogramar(clave)
+        self.assertEqual(garmin.conexiones, 0)
+
     def test_rechazo_y_sin_sesion_quedan_como_fallidos_y_dejan_volver_a_intentar(self):
         for garmin in (GarminFalso(subir=error_http(400)), GarminFalso(sin_sesion=True)):
             self.repo.publicaciones.clear()

@@ -24,6 +24,15 @@ export function interpretarPdf(fichero: File): Promise<Importacion> {
   );
 }
 
+/** Vuelve a poner en el calendario una sesión ya creada. No sube nada. */
+export function reprogramarSesion(clave: string): Promise<Resultado> {
+  return datos(
+    cliente().POST('/api/v1/entrenamientos-pdf/publicaciones/{idempotencyKey}/programar', {
+      params: { path: { idempotencyKey: clave } },
+    }),
+  );
+}
+
 /** Repetir la llamada con la misma clave solo devuelve lo que ya pasó: no vuelve a subir nada. */
 export function publicarSesion(clave: string, cuerpo: Publicacion): Promise<Resultado> {
   return datos(

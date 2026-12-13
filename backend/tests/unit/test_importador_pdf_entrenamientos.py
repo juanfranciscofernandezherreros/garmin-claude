@@ -194,6 +194,21 @@ class RespaldoTest(SinGarmin):
                 self.assertFalse(s["compatible"])
                 self.assertFalse(s["publicable"])
 
+    def test_una_casilla_demasiado_larga_no_se_puede_crear(self):
+        larga = ["- Series: 6 x 400 m"] + ["- 10' calentamiento."] * 110
+        casilla = imp.Casilla(1, 1, 2, None, larga)
+        self.assertTrue(casilla.demasiado_larga)
+        for cruda in (imp._leer_casilla(casilla.lineas, casilla.texto, None) or [{"deporte": "carrera"}]):
+            s = imp.presentar(imp._sesion(cruda, casilla, 0))
+            self.assertEqual((s["compatible"], s["publicable"]), (False, False))
+
+    def test_la_ia_no_se_inventa_el_nombre_ni_el_deporte(self):
+        s = self.una({**ia("Series")["sesiones"][0], "nombre": "Umbral en la montaña"})
+        self.assertEqual(s["nombre"], "Series")
+        s = self.una({**ia("Series")["sesiones"][0], "deporte": "otro"})
+        self.assertIn(imp.AVISOS["deporte_sin_respaldo"], s["avisos"])
+        self.assertFalse(s["publicable"])
+
     def test_json_no_valido_de_la_ia(self):
         def falla(texto):
             if "Rodaje" in texto:

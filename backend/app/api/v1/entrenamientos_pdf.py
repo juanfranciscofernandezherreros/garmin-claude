@@ -54,3 +54,10 @@ def publicar(publicacion: PublicacionPdf, request: Request,
         return request.app.state.publicador.publicar(idempotency_key, publicacion)
     except NoCompatible as e:
         raise ApiErrorException(422, "no_compatible", str(e)) from None
+
+
+@router.post("/publicaciones/{idempotencyKey}/programar", response_model=ResultadoPublicacionPdf,
+             responses=errores(404))
+def reprogramar(idempotencyKey: UUID, request: Request):
+    """Reintenta solo la programación de una sesión que quedó creada sin programar."""
+    return request.app.state.publicador.reprogramar(idempotencyKey)

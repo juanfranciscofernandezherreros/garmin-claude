@@ -9872,6 +9872,110 @@
     ]
    }
   },
+  "/api/v1/entrenamientos-pdf/publicaciones/{idempotencyKey}/programar": {
+   "post": {
+    "description": "Reintenta solo la programación de una sesión que quedó creada sin programar.",
+    "operationId": "reprogramar_api_v1_entrenamientos_pdf_publicaciones__idempotencyKey__programar_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "idempotencyKey",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Idempotencykey",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultadoPublicacionPdf"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Reprogramar",
+    "tags": [
+     "entrenamientos"
+    ]
+   }
+  },
   "/api/v1/estado": {
    "get": {
     "description": "Cabecera y pie de la página sin el cuerpo de /dashboard (2-3 MB con el histórico entero).",

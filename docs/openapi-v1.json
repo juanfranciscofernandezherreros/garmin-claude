@@ -989,6 +989,26 @@
     "title": "BloqueArticulo",
     "type": "object"
    },
+   "Bloqueo": {
+    "additionalProperties": false,
+    "properties": {
+     "diferenciaId": {
+      "format": "uuid",
+      "title": "Diferenciaid",
+      "type": "string"
+     },
+     "motivo": {
+      "title": "Motivo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "diferenciaId",
+     "motivo"
+    ],
+    "title": "Bloqueo",
+    "type": "object"
+   },
    "BodyBattery": {
     "additionalProperties": false,
     "properties": {
@@ -1929,6 +1949,66 @@
     "title": "Comidas",
     "type": "object"
    },
+   "ComparacionPlan": {
+    "additionalProperties": false,
+    "properties": {
+     "actualizada": {
+      "title": "Actualizada",
+      "type": "boolean"
+     },
+     "comparadaEn": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Comparadaen"
+     },
+     "desde": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Desde"
+     },
+     "diferencias": {
+      "items": {
+       "$ref": "#/components/schemas/DiferenciaPlan"
+      },
+      "title": "Diferencias",
+      "type": "array"
+     },
+     "hasta": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hasta"
+     }
+    },
+    "required": [
+     "desde",
+     "hasta",
+     "comparadaEn",
+     "actualizada",
+     "diferencias"
+    ],
+    "title": "ComparacionPlan",
+    "type": "object"
+   },
    "ComparacionResponse": {
     "additionalProperties": false,
     "properties": {
@@ -2033,6 +2113,43 @@
      "texto"
     ],
     "title": "ComparacionResponse",
+    "type": "object"
+   },
+   "Confirmacion": {
+    "additionalProperties": false,
+    "properties": {
+     "confirmada": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confirmada"
+     },
+     "escriturasGarmin": {
+      "minimum": 0.0,
+      "title": "Escriturasgarmin",
+      "type": "integer"
+     },
+     "operaciones": {
+      "items": {
+       "format": "uuid",
+       "type": "string"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Operaciones",
+      "type": "array"
+     }
+    },
+    "required": [
+     "operaciones",
+     "escriturasGarmin"
+    ],
+    "title": "Confirmacion",
     "type": "object"
    },
    "Cumplimiento": {
@@ -2224,6 +2341,59 @@
      "capabilities"
     ],
     "title": "DashboardResponse",
+    "type": "object"
+   },
+   "Descarga": {
+    "additionalProperties": false,
+    "properties": {
+     "actualizada": {
+      "title": "Actualizada",
+      "type": "boolean"
+     },
+     "consultadaEn": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Consultadaen"
+     },
+     "desde": {
+      "format": "date",
+      "title": "Desde",
+      "type": "string"
+     },
+     "hasta": {
+      "format": "date",
+      "title": "Hasta",
+      "type": "string"
+     },
+     "incompletas": {
+      "title": "Incompletas",
+      "type": "integer"
+     },
+     "sesiones": {
+      "title": "Sesiones",
+      "type": "integer"
+     },
+     "ultimoIntento": {
+      "title": "Ultimointento",
+      "type": "string"
+     }
+    },
+    "required": [
+     "desde",
+     "hasta",
+     "consultadaEn",
+     "sesiones",
+     "incompletas",
+     "actualizada",
+     "ultimoIntento"
+    ],
+    "title": "Descarga",
     "type": "object"
    },
    "DetalleActividad": {
@@ -2936,6 +3106,120 @@
     "title": "Diferencia",
     "type": "object"
    },
+   "DiferenciaPlan": {
+    "additionalProperties": false,
+    "properties": {
+     "bloqueo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bloqueo"
+     },
+     "decision": {
+      "anyOf": [
+       {
+        "enum": [
+         "conservar_plan",
+         "conservar_garmin",
+         "conservar_ambas",
+         "cancelar"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Decision"
+     },
+     "garmin": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LadoDiferencia"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Garmin"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "local": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LadoDiferencia"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Local"
+     },
+     "motivo": {
+      "title": "Motivo",
+      "type": "string"
+     },
+     "opciones": {
+      "items": {
+       "$ref": "#/components/schemas/OpcionDiferencia"
+      },
+      "title": "Opciones",
+      "type": "array"
+     },
+     "sugerida": {
+      "anyOf": [
+       {
+        "enum": [
+         "conservar_plan",
+         "conservar_garmin",
+         "conservar_ambas",
+         "cancelar"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sugerida"
+     },
+     "tipo": {
+      "enum": [
+       "coincidente",
+       "solo_local",
+       "solo_garmin",
+       "modificada",
+       "cancelada",
+       "posible_duplicado",
+       "conflicto"
+      ],
+      "title": "Tipo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "tipo",
+     "motivo",
+     "local",
+     "garmin",
+     "decision",
+     "sugerida",
+     "opciones",
+     "bloqueo"
+    ],
+    "title": "DiferenciaPlan",
+    "type": "object"
+   },
    "EntrenamientoPdf": {
     "additionalProperties": false,
     "description": "Lo que la persona ha revisado y quizá corregido.",
@@ -3110,6 +3394,54 @@
      "capabilities"
     ],
     "title": "EstadoResponse",
+    "type": "object"
+   },
+   "EstadoSincronizacion": {
+    "additionalProperties": false,
+    "properties": {
+     "comparacion": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/UltimaComparacion"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Comparacion"
+     },
+     "conflictos": {
+      "title": "Conflictos",
+      "type": "integer"
+     },
+     "descarga": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Descarga"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Descarga"
+     },
+     "inciertas": {
+      "title": "Inciertas",
+      "type": "integer"
+     },
+     "pendientes": {
+      "title": "Pendientes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "descarga",
+     "comparacion",
+     "pendientes",
+     "conflictos",
+     "inciertas"
+    ],
+    "title": "EstadoSincronizacion",
     "type": "object"
    },
    "Fase": {
@@ -4182,6 +4514,27 @@
     "title": "ImportacionPdf",
     "type": "object"
    },
+   "Intervalo": {
+    "additionalProperties": false,
+    "properties": {
+     "desde": {
+      "format": "date",
+      "title": "Desde",
+      "type": "string"
+     },
+     "hasta": {
+      "format": "date",
+      "title": "Hasta",
+      "type": "string"
+     }
+    },
+    "required": [
+     "desde",
+     "hasta"
+    ],
+    "title": "Intervalo",
+    "type": "object"
+   },
    "KmSemana": {
     "additionalProperties": false,
     "properties": {
@@ -4353,6 +4706,45 @@
     "title": "KpiUmbral",
     "type": "object"
    },
+   "LadoDiferencia": {
+    "additionalProperties": false,
+    "properties": {
+     "cancelada": {
+      "title": "Cancelada",
+      "type": "boolean"
+     },
+     "conPasos": {
+      "title": "Conpasos",
+      "type": "boolean"
+     },
+     "deporte": {
+      "enum": [
+       "carrera",
+       "otro"
+      ],
+      "title": "Deporte",
+      "type": "string"
+     },
+     "fecha": {
+      "format": "date",
+      "title": "Fecha",
+      "type": "string"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fecha",
+     "titulo",
+     "deporte",
+     "conPasos",
+     "cancelada"
+    ],
+    "title": "LadoDiferencia",
+    "type": "object"
+   },
    "Larga": {
     "additionalProperties": false,
     "properties": {
@@ -4397,6 +4789,23 @@
      "km"
     ],
     "title": "Larga",
+    "type": "object"
+   },
+   "ListaOperaciones": {
+    "additionalProperties": false,
+    "properties": {
+     "operaciones": {
+      "items": {
+       "$ref": "#/components/schemas/OperacionPlan"
+      },
+      "title": "Operaciones",
+      "type": "array"
+     }
+    },
+    "required": [
+     "operaciones"
+    ],
+    "title": "ListaOperaciones",
     "type": "object"
    },
    "Marca": {
@@ -4966,6 +5375,169 @@
      "texto"
     ],
     "title": "Objetivo",
+    "type": "object"
+   },
+   "OpcionDiferencia": {
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "enum": [
+       "conservar_plan",
+       "conservar_garmin",
+       "conservar_ambas",
+       "cancelar"
+      ],
+      "title": "Decision",
+      "type": "string"
+     },
+     "operaciones": {
+      "items": {
+       "$ref": "#/components/schemas/OperacionPrevista"
+      },
+      "title": "Operaciones",
+      "type": "array"
+     }
+    },
+    "required": [
+     "decision",
+     "operaciones"
+    ],
+    "title": "OpcionDiferencia",
+    "type": "object"
+   },
+   "OperacionPlan": {
+    "additionalProperties": false,
+    "properties": {
+     "accion": {
+      "enum": [
+       "crear",
+       "actualizar",
+       "cancelar"
+      ],
+      "title": "Accion",
+      "type": "string"
+     },
+     "actualizadaEn": {
+      "title": "Actualizadaen",
+      "type": "string"
+     },
+     "confirmadaEn": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confirmadaen"
+     },
+     "creadaEn": {
+      "title": "Creadaen",
+      "type": "string"
+     },
+     "diferenciaId": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Diferenciaid"
+     },
+     "direccion": {
+      "enum": [
+       "a_garmin",
+       "a_plan"
+      ],
+      "title": "Direccion",
+      "type": "string"
+     },
+     "estado": {
+      "enum": [
+       "pendiente",
+       "confirmada",
+       "en_curso",
+       "aplicada",
+       "rechazada",
+       "error",
+       "incierta",
+       "resuelta"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "fecha": {
+      "format": "date",
+      "title": "Fecha",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "resultado": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resultado"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "diferenciaId",
+     "accion",
+     "direccion",
+     "estado",
+     "fecha",
+     "titulo",
+     "resultado",
+     "creadaEn",
+     "confirmadaEn",
+     "actualizadaEn"
+    ],
+    "title": "OperacionPlan",
+    "type": "object"
+   },
+   "OperacionPrevista": {
+    "additionalProperties": false,
+    "properties": {
+     "accion": {
+      "enum": [
+       "crear",
+       "actualizar",
+       "cancelar"
+      ],
+      "title": "Accion",
+      "type": "string"
+     },
+     "direccion": {
+      "enum": [
+       "a_garmin",
+       "a_plan"
+      ],
+      "title": "Direccion",
+      "type": "string"
+     }
+    },
+    "required": [
+     "accion",
+     "direccion"
+    ],
+    "title": "OperacionPrevista",
     "type": "object"
    },
    "Orden": {
@@ -5980,6 +6552,36 @@
     "title": "PlanEntrada",
     "type": "object"
    },
+   "PlanGarminVista": {
+    "additionalProperties": false,
+    "description": "Lo descargado del calendario de Garmin (spec 0100).",
+    "properties": {
+     "descarga": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Descarga"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Descarga"
+     },
+     "sesiones": {
+      "items": {
+       "$ref": "#/components/schemas/SesionGarmin"
+      },
+      "title": "Sesiones",
+      "type": "array"
+     }
+    },
+    "required": [
+     "descarga",
+     "sesiones"
+    ],
+    "title": "PlanGarminVista",
+    "type": "object"
+   },
    "PlanGuardado": {
     "additionalProperties": true,
     "description": "El plan tal como está en la base (GET /plan).",
@@ -6063,6 +6665,16 @@
       },
       "title": "Fases",
       "type": "array"
+     },
+     "garmin": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PlanGarminVista"
+       },
+       {
+        "type": "null"
+       }
+      ]
      },
      "kmDia": {
       "additionalProperties": {
@@ -6345,6 +6957,25 @@
      "serie"
     ],
     "title": "PrediccionVista",
+    "type": "object"
+   },
+   "Preparacion": {
+    "additionalProperties": false,
+    "properties": {
+     "selecciones": {
+      "items": {
+       "$ref": "#/components/schemas/Seleccion"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Selecciones",
+      "type": "array"
+     }
+    },
+    "required": [
+     "selecciones"
+    ],
+    "title": "Preparacion",
     "type": "object"
    },
    "Proxima": {
@@ -6829,6 +7460,96 @@
     "title": "RepeticionPdf",
     "type": "object"
    },
+   "Resolucion": {
+    "additionalProperties": false,
+    "description": "«consultar» solo lee Garmin; «manual» apunta lo que la persona ha comprobado. Ninguna reenvía nada.",
+    "properties": {
+     "modo": {
+      "enum": [
+       "consultar",
+       "manual"
+      ],
+      "title": "Modo",
+      "type": "string"
+     },
+     "resultado": {
+      "anyOf": [
+       {
+        "enum": [
+         "aplicada",
+         "no_aplicada"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resultado"
+     }
+    },
+    "required": [
+     "modo"
+    ],
+    "title": "Resolucion",
+    "type": "object"
+   },
+   "ResultadoDescarga": {
+    "additionalProperties": false,
+    "properties": {
+     "descarga": {
+      "$ref": "#/components/schemas/Descarga"
+     },
+     "descartadas": {
+      "title": "Descartadas",
+      "type": "integer"
+     },
+     "sesiones": {
+      "items": {
+       "$ref": "#/components/schemas/SesionGarmin"
+      },
+      "title": "Sesiones",
+      "type": "array"
+     }
+    },
+    "required": [
+     "descarga",
+     "sesiones",
+     "descartadas"
+    ],
+    "title": "ResultadoDescarga",
+    "type": "object"
+   },
+   "ResultadoPreparacion": {
+    "additionalProperties": false,
+    "properties": {
+     "bloqueos": {
+      "items": {
+       "$ref": "#/components/schemas/Bloqueo"
+      },
+      "title": "Bloqueos",
+      "type": "array"
+     },
+     "escriturasGarmin": {
+      "title": "Escriturasgarmin",
+      "type": "integer"
+     },
+     "operaciones": {
+      "items": {
+       "$ref": "#/components/schemas/OperacionPlan"
+      },
+      "title": "Operaciones",
+      "type": "array"
+     }
+    },
+    "required": [
+     "operaciones",
+     "escriturasGarmin",
+     "bloqueos"
+    ],
+    "title": "ResultadoPreparacion",
+    "type": "object"
+   },
    "ResultadoPublicacionPdf": {
     "additionalProperties": false,
     "properties": {
@@ -7296,6 +8017,32 @@
      "estres"
     ],
     "title": "SaludDia",
+    "type": "object"
+   },
+   "Seleccion": {
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "enum": [
+       "conservar_plan",
+       "conservar_garmin",
+       "conservar_ambas",
+       "cancelar"
+      ],
+      "title": "Decision",
+      "type": "string"
+     },
+     "diferenciaId": {
+      "format": "uuid",
+      "title": "Diferenciaid",
+      "type": "string"
+     }
+    },
+    "required": [
+     "diferenciaId",
+     "decision"
+    ],
+    "title": "Seleccion",
     "type": "object"
    },
    "Semana": {
@@ -7915,6 +8662,93 @@
     "title": "SesionDia",
     "type": "object"
    },
+   "SesionGarmin": {
+    "additionalProperties": false,
+    "description": "Una sesión descargada: nada que Garmin no haya entregado.",
+    "properties": {
+     "cancelada": {
+      "default": false,
+      "title": "Cancelada",
+      "type": "boolean"
+     },
+     "deporte": {
+      "enum": [
+       "carrera",
+       "otro"
+      ],
+      "title": "Deporte",
+      "type": "string"
+     },
+     "desaparecida": {
+      "default": false,
+      "title": "Desaparecida",
+      "type": "boolean"
+     },
+     "detalle": {
+      "enum": [
+       "completo",
+       "incompleto"
+      ],
+      "title": "Detalle",
+      "type": "string"
+     },
+     "fecha": {
+      "format": "date",
+      "title": "Fecha",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "pasos": {
+      "anyOf": [
+       {
+        "items": {
+         "discriminator": {
+          "mapping": {
+           "cooldown": "#/components/schemas/PasoPdf",
+           "interval": "#/components/schemas/PasoPdf",
+           "recovery": "#/components/schemas/PasoPdf",
+           "repeat": "#/components/schemas/RepeticionPdf",
+           "warmup": "#/components/schemas/PasoPdf"
+          },
+          "propertyName": "tipo"
+         },
+         "oneOf": [
+          {
+           "$ref": "#/components/schemas/PasoPdf"
+          },
+          {
+           "$ref": "#/components/schemas/RepeticionPdf"
+          }
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pasos"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "fecha",
+     "titulo",
+     "deporte",
+     "pasos",
+     "detalle"
+    ],
+    "title": "SesionGarmin",
+    "type": "object"
+   },
    "SesionPdf": {
     "additionalProperties": false,
     "description": "Una sesión interpretada tal como se enseña: sin texto del PDF ni evidencias.",
@@ -8070,7 +8904,8 @@
        "programada",
        "creada_sin_programar",
        "programacion_incierta",
-       "resultado_desconocido"
+       "resultado_desconocido",
+       "cancelada"
       ],
       "title": "Estado",
       "type": "string"
@@ -8644,6 +9479,32 @@
      "carreras"
     ],
     "title": "Totales",
+    "type": "object"
+   },
+   "UltimaComparacion": {
+    "additionalProperties": false,
+    "properties": {
+     "comparadaEn": {
+      "title": "Comparadaen",
+      "type": "string"
+     },
+     "desde": {
+      "format": "date",
+      "title": "Desde",
+      "type": "string"
+     },
+     "hasta": {
+      "format": "date",
+      "title": "Hasta",
+      "type": "string"
+     }
+    },
+    "required": [
+     "desde",
+     "hasta",
+     "comparadaEn"
+    ],
+    "title": "UltimaComparacion",
     "type": "object"
    },
    "Umbral": {
@@ -11412,6 +12273,805 @@
     ]
    }
   },
+  "/api/v1/plan-garmin/comparacion": {
+   "post": {
+    "description": "Compara el plan con la copia descargada. No llama a Garmin.",
+    "operationId": "comparar_api_v1_plan_garmin_comparacion_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Intervalo"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ComparacionPlan"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Comparar",
+    "tags": [
+     "plan-garmin"
+    ]
+   }
+  },
+  "/api/v1/plan-garmin/descarga": {
+   "post": {
+    "description": "Lee el calendario de Garmin y guarda una copia local. No escribe en Garmin.",
+    "operationId": "descargar_api_v1_plan_garmin_descarga_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Intervalo"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultadoDescarga"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Descargar",
+    "tags": [
+     "plan-garmin"
+    ]
+   }
+  },
+  "/api/v1/plan-garmin/diferencias": {
+   "get": {
+    "description": "La última comparación guardada.",
+    "operationId": "diferencias_api_v1_plan_garmin_diferencias_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ComparacionPlan"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Diferencias",
+    "tags": [
+     "plan-garmin"
+    ]
+   }
+  },
+  "/api/v1/plan-garmin/estado": {
+   "get": {
+    "operationId": "estado_api_v1_plan_garmin_estado_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EstadoSincronizacion"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Estado",
+    "tags": [
+     "plan-garmin"
+    ]
+   }
+  },
+  "/api/v1/plan-garmin/operaciones": {
+   "get": {
+    "operationId": "operaciones_api_v1_plan_garmin_operaciones_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ListaOperaciones"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Operaciones",
+    "tags": [
+     "plan-garmin"
+    ]
+   }
+  },
+  "/api/v1/plan-garmin/operaciones/{idOperacion}/reintentar": {
+   "post": {
+    "description": "Devuelve a «pendiente» lo rechazado; hay que confirmarlo otra vez.",
+    "operationId": "reintentar_api_v1_plan_garmin_operaciones__idOperacion__reintentar_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "idOperacion",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Idoperacion",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperacionPlan"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Reintentar",
+    "tags": [
+     "plan-garmin"
+    ]
+   }
+  },
+  "/api/v1/plan-garmin/operaciones/{idOperacion}/resolver": {
+   "post": {
+    "description": "Consulta Garmin (solo lectura) o apunta lo comprobado a mano. Nunca reenvía.",
+    "operationId": "resolver_api_v1_plan_garmin_operaciones__idOperacion__resolver_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "idOperacion",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Idoperacion",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Resolucion"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperacionPlan"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Resolver",
+    "tags": [
+     "plan-garmin"
+    ]
+   }
+  },
+  "/api/v1/plan-garmin/sincronizacion/confirmar": {
+   "post": {
+    "operationId": "confirmar_api_v1_plan_garmin_sincronizacion_confirmar_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Confirmacion"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ListaOperaciones"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Confirmar",
+    "tags": [
+     "plan-garmin"
+    ]
+   }
+  },
+  "/api/v1/plan-garmin/sincronizacion/preparar": {
+   "post": {
+    "description": "Dice qué se haría y cuántas escrituras en Garmin son. No llama a Garmin.",
+    "operationId": "preparar_api_v1_plan_garmin_sincronizacion_preparar_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Preparacion"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultadoPreparacion"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Preparar",
+    "tags": [
+     "plan-garmin"
+    ]
+   }
+  },
   "/api/v1/plan/{seccion}/{clave}": {
    "delete": {
     "operationId": "borrar_api_v1_plan__seccion___clave__delete",
@@ -11945,6 +13605,10 @@
   {
    "description": "PDF mensual leído en este ordenador y, solo al confirmar, una sesión en Garmin.",
    "name": "entrenamientos"
+  },
+  {
+   "description": "Descargar, comparar y, solo al confirmar, sincronizar el plan con Garmin.",
+   "name": "plan-garmin"
   }
  ]
 }

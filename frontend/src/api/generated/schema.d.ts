@@ -293,6 +293,177 @@ export interface paths {
         patch: operations["cambiar_api_v1_plan_patch"];
         trace?: never;
     };
+    "/api/v1/plan-garmin/comparacion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Comparar
+         * @description Compara el plan con la copia descargada. No llama a Garmin.
+         */
+        post: operations["comparar_api_v1_plan_garmin_comparacion_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan-garmin/descarga": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Descargar
+         * @description Lee el calendario de Garmin y guarda una copia local. No escribe en Garmin.
+         */
+        post: operations["descargar_api_v1_plan_garmin_descarga_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan-garmin/diferencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Diferencias
+         * @description La última comparación guardada.
+         */
+        get: operations["diferencias_api_v1_plan_garmin_diferencias_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan-garmin/estado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Estado */
+        get: operations["estado_api_v1_plan_garmin_estado_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan-garmin/operaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Operaciones */
+        get: operations["operaciones_api_v1_plan_garmin_operaciones_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan-garmin/operaciones/{idOperacion}/reintentar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reintentar
+         * @description Devuelve a «pendiente» lo rechazado; hay que confirmarlo otra vez.
+         */
+        post: operations["reintentar_api_v1_plan_garmin_operaciones__idOperacion__reintentar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan-garmin/operaciones/{idOperacion}/resolver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolver
+         * @description Consulta Garmin (solo lectura) o apunta lo comprobado a mano. Nunca reenvía.
+         */
+        post: operations["resolver_api_v1_plan_garmin_operaciones__idOperacion__resolver_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan-garmin/sincronizacion/confirmar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirmar */
+        post: operations["confirmar_api_v1_plan_garmin_sincronizacion_confirmar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan-garmin/sincronizacion/preparar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preparar
+         * @description Dice qué se haría y cuántas escrituras en Garmin son. No llama a Garmin.
+         */
+        post: operations["preparar_api_v1_plan_garmin_sincronizacion_preparar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/plan/{seccion}/{clave}": {
         parameters: {
             query?: never;
@@ -622,6 +793,13 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** Bloqueo */
+        Bloqueo: {
+            /** Diferenciaid */
+            diferenciaId: string;
+            /** Motivo */
+            motivo: string;
+        };
         /** BodyBattery */
         BodyBattery: {
             /** Despertar */
@@ -894,6 +1072,19 @@ export interface components {
             /** Items */
             items: components["schemas"]["Comida"][];
         };
+        /** ComparacionPlan */
+        ComparacionPlan: {
+            /** Actualizada */
+            actualizada: boolean;
+            /** Comparadaen */
+            comparadaEn: string | null;
+            /** Desde */
+            desde: string | null;
+            /** Diferencias */
+            diferencias: components["schemas"]["DiferenciaPlan"][];
+            /** Hasta */
+            hasta: string | null;
+        };
         /** ComparacionResponse */
         ComparacionResponse: {
             /** Avisos */
@@ -915,6 +1106,15 @@ export interface components {
             resumen: string[];
             /** Texto */
             texto: string;
+        };
+        /** Confirmacion */
+        Confirmacion: {
+            /** Confirmada */
+            confirmada?: boolean | null;
+            /** Escriturasgarmin */
+            escriturasGarmin: number;
+            /** Operaciones */
+            operaciones: string[];
         };
         /** Cumplimiento */
         Cumplimiento: {
@@ -972,6 +1172,23 @@ export interface components {
             sync: components["schemas"]["SincronizacionResumen"];
             /** Version */
             version: string;
+        };
+        /** Descarga */
+        Descarga: {
+            /** Actualizada */
+            actualizada: boolean;
+            /** Consultadaen */
+            consultadaEn: string | null;
+            /** Desde */
+            desde: string;
+            /** Hasta */
+            hasta: string;
+            /** Incompletas */
+            incompletas: number;
+            /** Sesiones */
+            sesiones: number;
+            /** Ultimointento */
+            ultimoIntento: string;
         };
         /** DetalleActividad */
         DetalleActividad: {
@@ -1136,6 +1353,27 @@ export interface components {
             /** D */
             d: number;
         };
+        /** DiferenciaPlan */
+        DiferenciaPlan: {
+            /** Bloqueo */
+            bloqueo: string | null;
+            /** Decision */
+            decision: "conservar_plan" | "conservar_garmin" | "conservar_ambas" | "cancelar" | null;
+            /** Garmin */
+            garmin: components["schemas"]["LadoDiferencia"] | null;
+            /** Id */
+            id: string;
+            /** Local */
+            local: components["schemas"]["LadoDiferencia"] | null;
+            /** Motivo */
+            motivo: string;
+            /** Opciones */
+            opciones: components["schemas"]["OpcionDiferencia"][];
+            /** Sugerida */
+            sugerida: "conservar_plan" | "conservar_garmin" | "conservar_ambas" | "cancelar" | null;
+            /** Tipo */
+            tipo: "coincidente" | "solo_local" | "solo_garmin" | "modificada" | "cancelada" | "posible_duplicado" | "conflicto";
+        };
         /**
          * EntrenamientoPdf
          * @description Lo que la persona ha revisado y quizá corregido.
@@ -1194,6 +1432,19 @@ export interface components {
             sync: components["schemas"]["SincronizacionResumen"];
             /** Version */
             version: string;
+        };
+        /** EstadoSincronizacion */
+        EstadoSincronizacion: {
+            /** Comparacion */
+            comparacion: components["schemas"]["UltimaComparacion"] | null;
+            /** Conflictos */
+            conflictos: number;
+            /** Descarga */
+            descarga: components["schemas"]["Descarga"] | null;
+            /** Inciertas */
+            inciertas: number;
+            /** Pendientes */
+            pendientes: number;
         };
         /** Fase */
         Fase: {
@@ -1409,6 +1660,13 @@ export interface components {
             /** Sesiones */
             sesiones: components["schemas"]["SesionPdf"][];
         };
+        /** Intervalo */
+        Intervalo: {
+            /** Desde */
+            desde: string;
+            /** Hasta */
+            hasta: string;
+        };
         /** KmSemana */
         KmSemana: {
             /** Hecho */
@@ -1453,6 +1711,19 @@ export interface components {
             serie: components["schemas"]["PuntoY"][];
             ultimo: components["schemas"]["Umbral"];
         };
+        /** LadoDiferencia */
+        LadoDiferencia: {
+            /** Cancelada */
+            cancelada: boolean;
+            /** Conpasos */
+            conPasos: boolean;
+            /** Deporte */
+            deporte: "carrera" | "otro";
+            /** Fecha */
+            fecha: string;
+            /** Titulo */
+            titulo: string;
+        };
         /** Larga */
         Larga: {
             /**
@@ -1464,6 +1735,11 @@ export interface components {
             km: number | null;
             /** Mx */
             mx: number;
+        };
+        /** ListaOperaciones */
+        ListaOperaciones: {
+            /** Operaciones */
+            operaciones: components["schemas"]["OperacionPlan"][];
         };
         /** Marca */
         Marca: {
@@ -1624,6 +1900,45 @@ export interface components {
             texto: string;
         } & {
             [key: string]: unknown;
+        };
+        /** OpcionDiferencia */
+        OpcionDiferencia: {
+            /** Decision */
+            decision: "conservar_plan" | "conservar_garmin" | "conservar_ambas" | "cancelar";
+            /** Operaciones */
+            operaciones: components["schemas"]["OperacionPrevista"][];
+        };
+        /** OperacionPlan */
+        OperacionPlan: {
+            /** Accion */
+            accion: "crear" | "actualizar" | "cancelar";
+            /** Actualizadaen */
+            actualizadaEn: string;
+            /** Confirmadaen */
+            confirmadaEn: string | null;
+            /** Creadaen */
+            creadaEn: string;
+            /** Diferenciaid */
+            diferenciaId: string | null;
+            /** Direccion */
+            direccion: "a_garmin" | "a_plan";
+            /** Estado */
+            estado: "pendiente" | "confirmada" | "en_curso" | "aplicada" | "rechazada" | "error" | "incierta" | "resuelta";
+            /** Fecha */
+            fecha: string;
+            /** Id */
+            id: string;
+            /** Resultado */
+            resultado: string | null;
+            /** Titulo */
+            titulo: string;
+        };
+        /** OperacionPrevista */
+        OperacionPrevista: {
+            /** Accion */
+            accion: "crear" | "actualizar" | "cancelar";
+            /** Direccion */
+            direccion: "a_garmin" | "a_plan";
         };
         /** Orden */
         Orden: {
@@ -1918,6 +2233,16 @@ export interface components {
             expected_version: string;
         };
         /**
+         * PlanGarminVista
+         * @description Lo descargado del calendario de Garmin (spec 0100).
+         */
+        PlanGarminVista: {
+            /** Descarga */
+            descarga: components["schemas"]["Descarga"] | null;
+            /** Sesiones */
+            sesiones: components["schemas"]["SesionGarmin"][];
+        };
+        /**
          * PlanGuardado
          * @description El plan tal como está en la base (GET /plan).
          */
@@ -1957,6 +2282,7 @@ export interface components {
             };
             /** Fases */
             fases: components["schemas"]["Fase"][];
+            garmin?: components["schemas"]["PlanGarminVista"] | null;
             /** Kmdia */
             kmDia: {
                 [key: string]: number;
@@ -2023,6 +2349,11 @@ export interface components {
             nota: string;
             /** Serie */
             serie: components["schemas"]["PuntoMedia"][];
+        };
+        /** Preparacion */
+        Preparacion: {
+            /** Selecciones */
+            selecciones: components["schemas"]["Seleccion"][];
         };
         /** Proxima */
         Proxima: {
@@ -2157,6 +2488,33 @@ export interface components {
              */
             tipo: "repeat";
         };
+        /**
+         * Resolucion
+         * @description «consultar» solo lee Garmin; «manual» apunta lo que la persona ha comprobado. Ninguna reenvía nada.
+         */
+        Resolucion: {
+            /** Modo */
+            modo: "consultar" | "manual";
+            /** Resultado */
+            resultado?: "aplicada" | "no_aplicada" | null;
+        };
+        /** ResultadoDescarga */
+        ResultadoDescarga: {
+            descarga: components["schemas"]["Descarga"];
+            /** Descartadas */
+            descartadas: number;
+            /** Sesiones */
+            sesiones: components["schemas"]["SesionGarmin"][];
+        };
+        /** ResultadoPreparacion */
+        ResultadoPreparacion: {
+            /** Bloqueos */
+            bloqueos: components["schemas"]["Bloqueo"][];
+            /** Escriturasgarmin */
+            escriturasGarmin: number;
+            /** Operaciones */
+            operaciones: components["schemas"]["OperacionPlan"][];
+        };
         /** ResultadoPublicacionPdf */
         ResultadoPublicacionPdf: {
             /** Aviso */
@@ -2271,6 +2629,13 @@ export interface components {
             vfc_baja: number | null;
             /** Vfc Estado */
             vfc_estado: string | null;
+        };
+        /** Seleccion */
+        Seleccion: {
+            /** Decision */
+            decision: "conservar_plan" | "conservar_garmin" | "conservar_ambas" | "cancelar";
+            /** Diferenciaid */
+            diferenciaId: string;
         };
         /** Semana */
         Semana: {
@@ -2439,6 +2804,28 @@ export interface components {
             [key: string]: unknown;
         };
         /**
+         * SesionGarmin
+         * @description Una sesión descargada: nada que Garmin no haya entregado.
+         */
+        SesionGarmin: {
+            /** Cancelada */
+            cancelada?: boolean;
+            /** Deporte */
+            deporte: "carrera" | "otro";
+            /** Desaparecida */
+            desaparecida?: boolean;
+            /** Detalle */
+            detalle: "completo" | "incompleto";
+            /** Fecha */
+            fecha: string;
+            /** Id */
+            id: string;
+            /** Pasos */
+            pasos: (components["schemas"]["PasoPdf"] | components["schemas"]["RepeticionPdf"])[] | null;
+            /** Titulo */
+            titulo: string;
+        };
+        /**
          * SesionPdf
          * @description Una sesión interpretada tal como se enseña: sin texto del PDF ni evidencias.
          */
@@ -2497,7 +2884,7 @@ export interface components {
              * Estado
              * @enum {string}
              */
-            estado: "prevista" | "programada" | "creada_sin_programar" | "programacion_incierta" | "resultado_desconocido";
+            estado: "prevista" | "programada" | "creada_sin_programar" | "programacion_incierta" | "resultado_desconocido" | "cancelada";
             /** Fecha */
             fecha: string;
             /** Guion */
@@ -2653,6 +3040,15 @@ export interface components {
             rk: number;
             /** Rt */
             rt: number;
+        };
+        /** UltimaComparacion */
+        UltimaComparacion: {
+            /** Comparadaen */
+            comparadaEn: string;
+            /** Desde */
+            desde: string;
+            /** Hasta */
+            hasta: string;
         };
         /** Umbral */
         Umbral: {
@@ -4880,6 +5276,687 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DetalleActividadResponse"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description El recurso no existe */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    comparar_api_v1_plan_garmin_comparacion_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Intervalo"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComparacionPlan"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    descargar_api_v1_plan_garmin_descarga_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Intervalo"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultadoDescarga"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    diferencias_api_v1_plan_garmin_diferencias_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComparacionPlan"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    estado_api_v1_plan_garmin_estado_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstadoSincronizacion"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    operaciones_api_v1_plan_garmin_operaciones_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListaOperaciones"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    reintentar_api_v1_plan_garmin_operaciones__idOperacion__reintentar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                idOperacion: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperacionPlan"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description El recurso no existe */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    resolver_api_v1_plan_garmin_operaciones__idOperacion__resolver_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                idOperacion: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Resolucion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperacionPlan"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description El recurso no existe */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    confirmar_api_v1_plan_garmin_sincronizacion_confirmar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Confirmacion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListaOperaciones"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description El recurso no existe */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    preparar_api_v1_plan_garmin_sincronizacion_preparar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Preparacion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultadoPreparacion"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
                 };
             };
             /** @description Origen, host o cabecera no permitidos */

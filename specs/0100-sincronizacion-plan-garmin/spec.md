@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-13
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: ofrecer dos operaciones separadas: descargar el plan de Garmin para consultarlo en PLAN y sincronizarlo de forma explícita, segura y reversible.
 
@@ -163,3 +163,4 @@ Como usuario, quiero consultar el historial de descargas y sincronizaciones y re
 ## Registro de cambios de la spec
 
 - 2026-12-13 — creada a partir de la necesidad de separar descarga de plan y sincronización explícita con Garmin.
+- 2026-12-13 — el propietario aprueba la especificación y el plan técnico; se autoriza generar las tareas.

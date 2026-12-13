@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — Correcciones de la reauditoría (spec 0099, en curso, sin verificar)
+- **Qué:** no se reintenta la programación si hay otra publicación igual; Entrenamientos ya no dice «sin programar» cuando no se sabe; PLAN se actualiza al caducar un envío a medias; y «Ver en PLAN» solo sale cuando la ficha está.
+- **Por qué:** H04, H06, H07 y H08 de la reauditoría de Codex.
+- **Ficheros:** `backend/` (repositorios, publicador, esquemas), `frontend/src/`, `docs/openapi-v1.json`, tipos generados y `specs/0099-plan-multisesion/`.
+- **Verificación:** ninguna, por orden del propietario. Pendiente la reauditoría.
+
 ## 2026-12-13 — Correcciones de la auditoría y sin sesiones duplicadas (spec 0099, en curso, sin verificar)
 - **Qué:** una respuesta ilegible de Garmin ya no cuenta como rechazo; dos recuperaciones a la vez no programan dos veces; un envío que nunca salió no bloquea la sesión; PLAN, Hoy y Agenda enseñan lo que quedó sin confirmar; una ficha solo figura como hecha con una sola sesión y una sola actividad; y la misma sesión en la misma fecha no se vuelve a subir aunque venga de otra carga del PDF o con otro nombre.
 - **Por qué:** auditoría de Codex (H01–H05) y petición del propietario.

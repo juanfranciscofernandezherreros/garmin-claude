@@ -58,6 +58,13 @@ Objetivo de aceptación SC-003 y SC-004. Un reintento seguro conserva la identid
 - [X] T026 Atribuir cumplimiento individual solo con una candidata en ambos sentidos. H05.
 - [X] T027 Contrato, documentación y transferencia para la reauditoría.
 
+## Fase 8: Correcciones de la reauditoría
+
+- [X] T028 Bloquear el reintento cuando haya otra publicación no fallida con la misma fecha y contenido. H06.
+- [X] T029 Rotular como incierta la programación desconocida en Entrenamientos. H04.
+- [X] T030 Renovar la marca de caché al caducar una operación. H07.
+- [X] T031 Ofrecer «Ver en PLAN» solo cuando la ficha exista; en curso, actualizar estado. H08.
+
 ## Dependencias y orden
 
 T001 → T002 → T003/T004 → T005–T008 → T009–T015 → T016–T018 → T019–T020. T008 puede avanzar tras T004. T014 y T015 pueden avanzar tras T011. Entregar las tres historias juntas para no habilitar escrituras sin recuperación.

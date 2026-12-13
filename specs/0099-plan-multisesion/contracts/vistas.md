@@ -12,4 +12,5 @@ Tras cada resultado invalidar la consulta de vistas y renovar su ETag. Si falla 
 
 - `estado` de una sesión de PLAN: `prevista`, `programada`, `creada_sin_programar`, `programacion_incierta` o `resultado_desconocido`; las tres últimas van en `pendientes`. Las publicadas de Agenda añaden `incierta`.
 - El resultado de publicar añade `duplicada`: con `true` no se ha enviado nada, `estado` e `idSesionPlan` son los de la sesión existente (puede ser `en_progreso`) y no se devuelve su clave ni su huella.
+- El resultado de publicar y cada pendiente añaden `incierta` (no se sabe si se creó o si quedó programada). Con dos publicaciones iguales, `puedeReprogramar` es `false`.
 - Cumplimiento individual `hecho` solo con una sesión y una actividad compatibles; en otro caso `sin_asignar`.

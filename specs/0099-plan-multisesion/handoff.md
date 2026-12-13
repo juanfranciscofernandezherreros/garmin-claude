@@ -6,8 +6,8 @@
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Codex
 - **Estado**: verificación
-- **Fase completada**: T001–T027 implementadas en commits locales, incluidas las correcciones de `audit.md` y la prevención de duplicados (último cambio de código: 325672c). **Sin probar: no se ha ejecutado nada.** Sin push, PR ni merge.
-- **Siguiente tarea autorizada**: reauditoría de solo lectura del nuevo commit (H01–H05 y el encargo de duplicados), leyendo el código. Sin ejecutar pruebas ni comprobaciones mientras el propietario no lo pida.
+- **Fase completada**: T001–T031 implementadas en commits locales, incluidas las correcciones de la auditoría y de la primera reauditoría (último cambio de código: cc35c60). **Sin probar: no se ha ejecutado nada.** Sin push, PR ni merge.
+- **Siguiente tarea autorizada**: segunda reauditoría de solo lectura (H04, H06, H07, H08 en cc35c60), leyendo el código. Sin ejecutar pruebas ni comprobaciones mientras el propietario no lo pida.
 - **Aprobaciones**: spec, plan técnico y tareas aprobados por el propietario (2026-12-13).
 - **Bloqueos**: sin verificación no se puede integrar. Sin resolver la discrepancia que señala la auditoría: FR-001 pide una identidad independiente de la fecha y el contrato usa `base-<fecha>` para la previsión; cambiarlo es cosa del propietario.
 - **Commit base**: 5a2a3cbd09d915ce325ba32bbfae172222d97319
@@ -25,9 +25,10 @@ Todo. En particular, nunca se han ejecutado: la migración (ni contra una base r
 ## Qué mirar al verificar
 
 0. **Corrección de la auditoría**: `garmin_entrenamientos.py` (qué cuenta como rechazo), `entrenamientos_pdf.py` (transiciones por intento, liberación de reservas no enviadas, `_misma_sesion` e índice `plan_sesiones_contenido`), `publicacion.py` (huella), `publicacion_entrenamiento.py` (duplicados) y las vistas. Se toca además el caso de una operación lenta (más de 5 minutos) cerrada por otra petición: su resultado ya no se guarda y queda como incierta.
+0b. **Reauditoría**: H06 bloquea el reintento leyendo el contenido (sin candado aparte: cualquier otra fila igual no fallida lo bloquea, también a dos reintentos a la vez); H07 añade a `huella.py` el número de operaciones caducadas; H08 mira en las vistas si la ficha existe (las pruebas de `RevisionSesion` necesitan además la fuente de datos).
 1. **Orden de despliegue**: copia de la base y `backend/db/migrations/0099_plan_sesiones.sql` antes de arrancar el código nuevo; sin la tabla el dashboard no lee los datos (la huella la consulta).
 2. **Pruebas existentes que previsiblemente hay que actualizar** (no se han tocado ni ejecutado): repositorio simulado del publicador (`reservar_publicacion` recibe el contenido y devuelve True, False o la entrada duplicada; las transiciones reciben el intento; hay `marcar_fase`, `cerrar_abandonada` y `listar_pendientes`), adaptador de Garmin (`Rechazado` e identificador ilegible), cumplimiento con dos actividades, lista de rutas publicadas (nueva `GET /api/v1/entrenamientos-pdf/publicaciones`), versión de vistas (17) y sus formas, equivalencias de las vistas, pruebas de `RevisionSesion`/`EntrenamientosPage` (ahora necesitan el cliente de consultas) y de PLAN.
-3. **Cambio de comportamiento de 0098**: un fallo de programación que no sea un rechazo claro de Garmin ya no ofrece reintento. Las publicaciones anteriores sin programar lo conservan.
+3. **Cambio de comportamiento de 0098**: un fallo de programación que no sea un rechazo claro de Garmin ya no ofrece reintento. Las publicaciones anteriores sin programar tampoco: la migración las deja como «programación incierta», porque no consta que se rechazara.
 4. **Consecuencia del diseño aprobado**: si se publica la sesión que el plan ya prevé para ese día (las series del miércoles), hay dos sesiones de carrera; con una sola actividad quedan «sin asignar», el día no cuenta como completo y Hoy no pasa a mañana.
 5. **Contrato**: `describir_datos` (`backend/app/api/app.py`) comparte ahora los esquemas de pasos ya documentados por las rutas.
 6. Una operación abandonada antes de enviar se enseña como fallida; se cierra al repetir su clave o al confirmar de nuevo esa sesión.

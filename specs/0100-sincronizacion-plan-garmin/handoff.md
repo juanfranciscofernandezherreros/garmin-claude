@@ -146,3 +146,5 @@ El propietario autorizó verificar y después mandó saltarse las pruebas. Lo an
 - **Sin hacer**: `comprobar.py coherencia`, `specs`, `docs` y `ci`, revisión en navegador y accesibilidad manual.
 - Las tareas siguen en `[ ]` y la spec no se cierra.
 
+**Actualización (2026-12-14)**: repetidas, pasan Playwright (58 de 58) y `test_web` (6, una omitida). `comprobar.py ci` se interrumpió y el propietario mandó saltarse todas las pruebas restantes: `comprobar.py` (salvo `contrato`) y la revisión en navegador siguen sin hacer.
+

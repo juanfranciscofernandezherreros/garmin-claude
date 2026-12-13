@@ -17,7 +17,7 @@ Formato de cada entrada:
 - **Qué:** la pestaña PLAN descarga el calendario de Garmin (solo lectura), lo compara con el plan y aplica, previa confirmación, crear, actualizar o cancelar. Migración `0100_plan_garmin.sql`.
 - **Por qué:** lo pide el propietario.
 - **Ficheros:** `backend/`, `frontend/`, `docs/openapi-v1.json`, `ARQUITECTURA.md`, `README.md` y `backend/db/README.md`.
-- **Verificación:** **parcial**; el propietario mandó parar las pruebas. En OK: tipos, lint, formato de los ficheros tocados, 118 pruebas de Vitest y compilación; `openapi-v1.json` y `schema.d.ts` regenerados. Las 490 del backend dieron 15 fallos: se corrigieron los de contrato y de datos de prueba, y los cinco de `test_web` no se repitieron tras compilar. Playwright: 30 bien y 28 mal porque el servidor de pruebas no respondía a las rutas nuevas; añadidas, sin repetir. Sin `comprobar.py specs/ci/coherencia` ni revisión en navegador.
+- **Verificación:** **parcial**; el propietario mandó parar las pruebas. En OK: tipos, lint, formato de los ficheros tocados, 118 pruebas de Vitest y compilación; `openapi-v1.json` y `schema.d.ts` regenerados. Las 490 del backend dieron 15 fallos: se corrigieron los de contrato y de datos de prueba, y `test_web` pasa tras compilar. Playwright: 58 de 58, tras añadir las rutas nuevas al servidor de pruebas. Sin `comprobar.py specs/ci/coherencia` (`ci` se interrumpió) ni revisión en navegador.
 
 ## 2026-12-13 — La ingeniería inversa atrasada ya no bloquea (spec 0099)
 - **Qué:** `comprobar.py docs` sigue informando, pero en `ci` es opcional y en `specs` no cambia el resultado.

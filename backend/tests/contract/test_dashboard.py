@@ -153,7 +153,9 @@ class LecturaTest(Base):
                                                 "/api/v1/comidas/{comida_id}", "/api/v1/plan", "/api/v1/sync",
                                                 "/api/v1/vistas", "/api/v1/vistas/actividad/{actividad_id}", "/api/v1/comparacion", "/api/v1/peso",
                                                 "/api/v1/peso/{fecha}", "/api/v1/bascula", "/api/v1/bascula/{fecha}",
-                                                "/api/v1/plan/{seccion}/{clave}"})
+                                                "/api/v1/plan/{seccion}/{clave}", "/api/v1/entrenamientos-pdf/interpretar",
+                                                "/api/v1/entrenamientos-pdf/publicaciones",
+                                                "/api/v1/entrenamientos-pdf/publicaciones/{idempotencyKey}/programar"})
         self.error(self.pedir("GET", "/docs"), 404)
 
 

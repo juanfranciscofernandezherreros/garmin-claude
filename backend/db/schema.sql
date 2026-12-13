@@ -183,6 +183,29 @@ CREATE TRIGGER plan_historial AFTER UPDATE OR DELETE ON garmin.plan
 -- `PROYECCION_DETALLE` de backend/app/repositories/garmin_data.py (una prueba comprueba que coinciden).
 ALTER TABLE garmin.actividades ADD COLUMN IF NOT EXISTS detalle_compacto JSONB;
 
+-- Sesiones publicadas desde Entrenamientos (spec 0099): el plan duradero, aparte del plan base y de la limpieza de las
+-- tablas del PDF. El paso de las publicaciones anteriores está en migrations/0099_plan_sesiones.sql.
+CREATE TABLE IF NOT EXISTS garmin.plan_sesiones (
+    id UUID NOT NULL,
+    user_id BIGINT NOT NULL REFERENCES garmin.users (id),
+    clave UUID NOT NULL,            -- clave de publicación; sin clave ajena: sobrevive a la limpieza temporal
+    origen_id UUID NOT NULL,        -- sesión importada de la que salió
+    fecha DATE NOT NULL,
+    contenido JSONB,                -- nombre, deporte y pasos confirmados; nulo solo en históricos incompletos
+    estado TEXT NOT NULL CHECK (estado IN ('en_progreso', 'programado', 'creado_sin_programar',
+                                           'resultado_desconocido', 'fallido')),
+    fase TEXT NOT NULL CHECK (fase IN ('reservada', 'creando', 'creada', 'programando', 'resuelta')),
+    garmin_id TEXT,
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    actualizado TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, id),
+    UNIQUE (user_id, clave),
+    CHECK (estado NOT IN ('programado', 'creado_sin_programar') OR garmin_id IS NOT NULL)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS plan_sesiones_origen ON garmin.plan_sesiones (user_id, origen_id)
+    WHERE estado <> 'fallido';
+CREATE INDEX IF NOT EXISTS plan_sesiones_fecha ON garmin.plan_sesiones (user_id, fecha, id);
+
 CREATE OR REPLACE FUNCTION garmin.compactar_detalle(d JSONB) RETURNS JSONB
     LANGUAGE sql IMMUTABLE AS $$
 SELECT CASE WHEN jsonb_typeof(d) = 'object' THEN (SELECT coalesce(jsonb_object_agg(k, CASE WHEN k = 'series' AND jsonb_typeof(v) = 'object' THEN (
@@ -235,6 +258,7 @@ ALTER TABLE garmin.plan_historial ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.importaciones_pdf ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.sesiones_pdf ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.publicaciones_pdf ENABLE ROW LEVEL SECURITY;
+ALTER TABLE garmin.plan_sesiones ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON SCHEMA garmin FROM PUBLIC;
 REVOKE ALL ON FUNCTION garmin.guardar_historial_plan() FROM PUBLIC;

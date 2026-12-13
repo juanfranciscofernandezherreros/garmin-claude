@@ -26,3 +26,8 @@ Nueva tabla garmin.plan_sesiones. Un registro por reserva aceptada. Los campos s
 - Fallo de programación con creación confirmada a creado_sin_programar. Si la programación pudo completarse, conservar fase programando y avisar de incertidumbre. No ofrecer reintento hasta confirmar que falta programar. Reservar un reintento permitido con actualización condicional y usar el mismo garmin_id.
 - Ante fallo de persistencia tras una llamada, conservar la última fase confirmada. No asumir que una operación abandonada no tuvo efecto. No hacer reenvíos al leer.
 - Migrar programados con identidad y fecha por usuario y clave, de forma repetible. Conservar fecha e identificador, sin inventar el contenido. Identificar detalles ausentes en la vista. No modificar el plan base ni los datos históricos de origen.
+
+## Reversión
+
+La migración solo añade `garmin.plan_sesiones` y copia filas: no cambia `garmin.plan` ni `garmin.publicaciones_pdf`. Para revertir se detienen las publicaciones nuevas y se vuelve al código anterior, que ignora la tabla. La tabla y sus filas **se conservan** (no se hace `DROP`): son la única copia de las versiones confirmadas. Al volver al código de la 0099 se puede repetir la migración: recoge las publicaciones programadas mientras tanto sin duplicar. Antes de aplicarla, copia verificada (`backend/db/README.md`).
+

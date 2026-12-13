@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-13
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: guardar en PostgreSQL local cada entrenamiento confirmado desde Entrenamientos y mostrarlo en PLAN junto a las demás sesiones del día. Conservar lo que realmente se envió, incluidas las correcciones de la vista previa.
 

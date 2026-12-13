@@ -4,13 +4,13 @@
 
 ## Fase 1: Preparación
 
-- [ ] T001 Revisar los contratos de 0098 en backend/app/services/publicacion_entrenamiento.py y la retención de backend/app/repositories/entrenamientos_pdf.py frente a data-model.md.
+- [X] T001 Revisar los contratos de 0098 en backend/app/services/publicacion_entrenamiento.py y la retención de backend/app/repositories/entrenamientos_pdf.py frente a data-model.md.
 
 ## Fase 2: Base (bloquea las historias)
 
-- [ ] T002 Crear backend/db/migrations/0099_plan_sesiones.sql y actualizar backend/db/schema.sql con las restricciones de data-model.md para SesionPlan.id, SesionPlan.user_id, SesionPlan.clave, SesionPlan.origen_id, SesionPlan.fecha, SesionPlan.contenido, SesionPlan.estado, SesionPlan.fase, SesionPlan.garmin_id, SesionPlan.creado_en y SesionPlan.actualizado. FR-001–005, FR-009.
-- [ ] T003 Migrar históricos por clave sin duplicar ni reconstruir pasos en backend/db/migrations/0099_plan_sesiones.sql. Documentar reversión conservando filas en specs/0099-plan-multisesion/data-model.md. FR-013.
-- [ ] T004 [P] Añadir en backend/app/repositories/training_plan.py lectura por usuario y fecha, con orden estable y sin exponer claves internas. FR-001, FR-008.
+- [X] T002 Crear backend/db/migrations/0099_plan_sesiones.sql y actualizar backend/db/schema.sql con las restricciones de data-model.md para SesionPlan.id, SesionPlan.user_id, SesionPlan.clave, SesionPlan.origen_id, SesionPlan.fecha, SesionPlan.contenido, SesionPlan.estado, SesionPlan.fase, SesionPlan.garmin_id, SesionPlan.creado_en y SesionPlan.actualizado. FR-001–005, FR-009.
+- [X] T003 Migrar históricos por clave sin duplicar ni reconstruir pasos en backend/db/migrations/0099_plan_sesiones.sql. Documentar reversión conservando filas en specs/0099-plan-multisesion/data-model.md. FR-013.
+- [X] T004 [P] Añadir en backend/app/repositories/training_plan.py lectura por usuario y fecha, con orden estable y sin exponer claves internas. FR-001, FR-008.
 
 ## Fase 3: Historia 1 - Conservar la versión confirmada (P1)
 

@@ -12,7 +12,7 @@ Cada cambio del proyecto es una carpeta en `specs/NNNN-nombre-corto/`, con **4 c
 
 La 0098 está cerrada: la pestaña «Entrenamientos» (la undécima) importa el PDF mensual, lo lee en este ordenador (reglas fijas e IA local de respaldo) y crea y programa en Garmin Connect solo la sesión revisada y confirmada; quedan pendientes los PDF escaneados, medir el modelo local y avisar de sesiones repetidas (0098/P1, P5 y P6).
 
-**Specs sin cerrar:** la 0096 (auditoría de rendimiento hasta 20 000 actividades) está cerrada en su rama, con la PR 75 sin mergear: lectura incremental y detalle compacto en la base, vistas sin la ficha de cada actividad (`GET /api/v1/vistas/actividad/{id}`, `GET /api/v1/estado`), conexiones reutilizadas y copia de seguridad (`backend/app/cli/copia.py`). Con 20 000 actividades el arranque en frío (22 s) y la memoria (5,3 GB) no mejoran.
+**Specs sin cerrar:** la 0099 (PLAN con varias sesiones por día) está implementada en su rama, **sin verificar**, sin migración aplicada y sin integrar. Además, la 0096 (auditoría de rendimiento hasta 20 000 actividades) está cerrada en su rama, con la PR 75 sin mergear: lectura incremental y detalle compacto en la base, vistas sin la ficha de cada actividad (`GET /api/v1/vistas/actividad/{id}`, `GET /api/v1/estado`), conexiones reutilizadas y copia de seguridad (`backend/app/cli/copia.py`). Con 20 000 actividades el arranque en frío (22 s) y la memoria (5,3 GB) no mejoran.
 
 La spec 0088 (PostgreSQL local seleccionable por entorno) está cerrada e integrada; sus tareas, comprobaciones y auditoría independiente constan en su carpeta.
 

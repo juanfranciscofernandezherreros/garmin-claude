@@ -1,33 +1,34 @@
-# Transferencia de la spec 0099 a Claude Code
+# Transferencia de la spec 0099 para verificación y auditoría independiente
 
 - **Spec**: 0099-plan-multisesion
 - **Rama**: feature/0099-plan-multisesion
 - **Copia oficial**: C:\Develop\garmin-claude
-- **Agente emisor**: Codex
-- **Agente receptor**: Claude Code
-- **Estado**: tareas preparadas
-- **Fase completada**: especificación, plan, tareas y revisión documental de cobertura de FR-001 a FR-013.
-- **Siguiente tarea autorizada**: comenzar por T001 y continuar en orden con la implementación de la 0099 sin volver a pedir las aprobaciones.
+- **Agente emisor**: Claude Code
+- **Agente receptor**: auditoría independiente (riesgo crítico: persistencia y escritura externa)
+- **Estado**: implementada, sin verificar (spec `en curso`)
+- **Fase completada**: T001–T020 en commits locales. Sin push, PR ni merge.
+- **Siguiente tarea autorizada**: ninguna hasta que el propietario pida verificar o auditar.
 - **Commit base**: 5a2a3cbd09d915ce325ba32bbfae172222d97319
-- **Aprobaciones**: el propietario aprobó la spec, el plan técnico y las 20 tareas T001–T020 el 2026-12-13.
-- **Comprobaciones**: solo lectura documental. Sin pruebas, CI ni validadores. Verificación pendiente.
-- **Bloqueos**: ninguno para iniciar el desarrollo.
+- **Comprobaciones**: ninguna (orden expresa). Solo se ejecutaron los generadores del contrato (`docs/openapi-v1.json`) y de los tipos del frontend.
 - **Fecha**: 2026-12-13
 
-## Instrucción expresa del propietario para todo el proyecto
+## Instrucción expresa del propietario (sigue vigente)
 
-Solo desarrollo. Hasta que el propietario lo pida expresamente, no crear ni ejecutar tests, pruebas focalizadas o generales, comprobaciones manuales, validadores, comandos de comprobar.py (incluidos transferencia y auditoria), lint, comprobación de tipos, builds de verificación, navegador ni CI. Esta orden prevalece sobre las rutinas de verificación de Spec Kit y del repositorio. No ejecutar los escenarios de quickstart.md. No desactivar los hooks de Git.
+Solo desarrollo: sin tests, pruebas, comprobaciones manuales, `comprobar.py`, lint, builds, navegador ni CI, sin Garmin real y sin regenerar la ingeniería inversa hasta que lo pida.
 
-No presentar trabajo sin verificar como probado. Registrar por separado lo implementado y lo pendiente de verificación. Continuar con la siguiente tarea de desarrollo sin detenerse a pedir permiso para probar. No regenerar ingeniería inversa salvo orden expresa, tampoco al cerrar la spec. Sin Garmin real, sincronización, cambios en datos reales, push, PR ni merge.
+## Implementado y pendiente de verificación
 
-## Orden de trabajo
+Todo. En particular, nunca se han ejecutado: la migración (ni contra una base real ni efímera), las consultas SQL nuevas, el backend, la compilación del frontend y los escenarios de quickstart.md.
 
-Leer spec.md, plan.md, tasks.md, data-model.md y contracts/vistas.md. Al empezar, pasar la spec a en curso. Usar la rama actual y commits locales por cambio coherente.
+## Qué mirar al verificar
 
-1. **T001–T004.** Preparar el esquema y la migración de garmin.plan_sesiones. Mantener el plan base y separar la duración de los registros del ciclo de limpieza del PDF. No ejecutar la migración contra la base real. Para históricos incompletos, indicar que falta el detalle sin reconstruirlo del borrador.
-2. **T005–T008.** Guardar la revisión definitiva y reservar la publicación en una única transacción antes de cualquier envío. Usar esa versión para crear y programar. Sin reserva confirmada no debe haber envío. Propagar los datos a la instantánea e incluir la nueva tabla en la huella de caché.
-3. **T009–T015.** Combinar por fecha el plan base, las sesiones adicionales y las actividades realizadas en GET /api/v1/vistas. Conservar todas las entradas y abrir cada ficha por identidad. Actualizar PLAN, Hoy, Agenda, cumplimiento y la consulta del frontend. Si no se sabe qué actividad corresponde a cada sesión, dejar el cumplimiento individual sin asignar.
-4. **T016–T018.** Recuperar la operación por usuario y clave. Si solo falló la programación y se conoce el identificador, reutilizarlo. Si el resultado es incierto, avisar sin reenviar. Refrescar la vista tras ambas operaciones sin repetir la publicación.
-5. **T019–T020.** Documentar cambios y límites con la evidencia disponible. Separar cierre documental e integración. No declarar superados los escenarios pendientes.
+1. **Orden de despliegue**: copia de la base y `backend/db/migrations/0099_plan_sesiones.sql` antes de arrancar el código nuevo; sin la tabla el dashboard no lee los datos (la huella la consulta).
+2. **Pruebas existentes que previsiblemente hay que actualizar** (no se han tocado ni ejecutado): repositorio simulado del publicador (`reservar_publicacion` recibe el contenido; hay `marcar_fase` y `listar_pendientes`), lista de rutas publicadas (nueva `GET /api/v1/entrenamientos-pdf/publicaciones`), versión de vistas (17) y sus formas, equivalencias de las vistas, pruebas de `RevisionSesion`/`EntrenamientosPage` (ahora necesitan el cliente de consultas) y de PLAN.
+3. **Cambio de comportamiento de 0098**: un fallo de programación que no sea un rechazo claro de Garmin ya no ofrece reintento. Las publicaciones anteriores sin programar lo conservan.
+4. **Consecuencia del diseño aprobado**: si se publica la sesión que el plan ya prevé para ese día (las series del miércoles), hay dos sesiones de carrera; con una sola actividad quedan «sin asignar», el día no cuenta como completo y Hoy no pasa a mañana.
+5. **Contrato**: `describir_datos` (`backend/app/api/app.py`) comparte ahora los esquemas de pasos ya documentados por las rutas.
+6. Una operación abandonada antes de enviar se enseña como fallida pero solo se cierra en la base al repetir su clave.
 
-Quedan fuera la importación de cambios hechos directamente en Garmin Connect y la deduplicación entre importaciones independientes de un PDF.
+## Para cerrar la spec
+
+Verificar SC-001–008, filas en `docs/criterios.md` y `docs/fuente/historial.json`, regenerar la ingeniería inversa (solo a petición), auditoría independiente y «pásalo».

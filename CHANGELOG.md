@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — PLAN con varias sesiones por día (spec 0099, en curso, sin verificar)
+- **Qué:** lo publicado desde Entrenamientos se guarda en la base con la versión confirmada y aparece en PLAN, Hoy y Agenda junto a la previsión, con su propia ficha; lo que quedó sin programar o sin resolver se recupera en Entrenamientos y solo se reintenta la programación cuando consta que faltaba.
+- **Por qué:** petición del propietario: consultar juntas las sesiones de un día sin perder el plan ni lo que de verdad se envió.
+- **Ficheros:** `backend/` (esquema, migración `0099_plan_sesiones.sql`, repositorios, publicador, vistas), `frontend/src/`, `docs/openapi-v1.json`, tipos generados y `specs/0099-plan-multisesion/`.
+- **Verificación:** ninguna, por orden del propietario (sin pruebas, comprobaciones, lint, builds ni navegador). El contrato y los tipos se regeneraron con sus generadores. La ingeniería inversa no se ha regenerado.
+- **Antes de usarlo:** copia de la base y aplicar `backend/db/migrations/0099_plan_sesiones.sql`.
+
 ## 2026-12-13 — La CI conoce las rutas nuevas (spec 0098)
 - **Qué:** la prueba de rutas publicadas incluye las tres de `entrenamientos-pdf`.
 - **Por qué:** fallaba en la CI de la PR 76; las pruebas focalizadas no la ejecutaban.

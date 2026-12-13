@@ -43,8 +43,8 @@ Objetivo de aceptación SC-003 y SC-004. Un reintento seguro conserva la identid
 
 ## Fase 6: Registro y cierre
 
-- [ ] T019 Documentar comportamiento, límites y evidencias disponibles en ARQUITECTURA.md, CHANGELOG.md, docs/criterios.md y specs/README.md. Registrar SC-001–008 sin declarar superado lo no comprobado.
-- [ ] T020 Registrar pendientes y cierre cuando corresponda en specs/0099-plan-multisesion/spec.md. Preparar handoff.md para auditoría independiente por riesgo crítico. Sin regenerar ingeniería inversa salvo orden expresa.
+- [X] T019 Documentar comportamiento, límites y evidencias disponibles en ARQUITECTURA.md, CHANGELOG.md, docs/criterios.md y specs/README.md. Registrar SC-001–008 sin declarar superado lo no comprobado.
+- [X] T020 Registrar pendientes y cierre cuando corresponda en specs/0099-plan-multisesion/spec.md. Preparar handoff.md para auditoría independiente por riesgo crítico. Sin regenerar ingeniería inversa salvo orden expresa.
 
 ## Dependencias y orden
 

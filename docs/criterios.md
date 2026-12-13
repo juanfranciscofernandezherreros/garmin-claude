@@ -694,3 +694,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | FR-012 | Resultado `superada`, `fallida` u `omitida` con motivo | Recuento separado |
 
 Ejemplos de clasificación (FR-011): una errata en el README es `menor` y basta con CI; cambiar cómo se calcula un resumen es `funcional` y se razona si necesita auditoría; cambiar la escritura en Supabase o la protección de `main` es `crítico` y exige auditoría independiente. No se eligen modelos automáticamente.
+
+## Pendientes de veredicto
+
+La spec 0099 sigue en curso y **sin verificar** por orden del propietario: SC-001 a SC-008 están implementados, pero ninguno se ha comprobado y no tienen todavía fila en la tabla. Al verificarlos se añade una fila por cada uno.

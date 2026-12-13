@@ -2,11 +2,11 @@
  "_aviso": "Datos inventados (spec 0093). Se genera con frontend/tests/fixtures/generar.py: no editar a mano.",
  "estado": 200,
  "cuerpo": {
-  "version": 16,
+  "version": 17,
   "generated_at": "2026-12-08T10:30:00+01:00",
   "today": "2026-12-08",
   "views": {
-   "version": 16,
+   "version": 17,
    "generado": "2026-12-08T10:30",
    "hoy": "2026-12-08",
    "agenda": [
@@ -1589,7 +1589,8 @@
       "c": "#94a3b8",
       "txt": "Hoy toca carrera Zara inventada (10 km). Mañana toca series 🔒 (8 km).",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-12-07",
@@ -1610,7 +1611,8 @@
         "texto": "🏃 Carrera sintética 4 · 9,02 km · 55:00 · 6:06 /km · FC 148 · TE 3,6"
        }
       ],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-12-06",
@@ -1631,7 +1633,8 @@
         "texto": "🏃 Carrera sintética 3 · 6,30 km · 37:30 · 5:57 /km · FC 152 · TE 3,0"
        }
       ],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-12-05",
@@ -1647,7 +1650,8 @@
       "c": "var(--bad)",
       "txt": "No registraste la sesión prevista («Tirada larga»). No hace falta recuperarla: sigue el plan.",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-12-04",
@@ -1668,7 +1672,8 @@
         "texto": "🏃 Carrera sintética 2 · 6,11 km · 35:00 · 5:44 /km · FC 158 · TE 3,4"
        }
       ],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-12-03",
@@ -1684,7 +1689,8 @@
       "c": "#94a3b8",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-12-02",
@@ -1705,7 +1711,8 @@
         "texto": "🏃 Carrera sintética 1 · 4,47 km · 25:00 · 5:36 /km · FC 150 · TE 3,1"
        }
       ],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-12-01",
@@ -1721,7 +1728,8 @@
       "c": "var(--bad)",
       "txt": "No registraste la sesión prevista («Rodaje fácil + rectas»). No hace falta recuperarla: sigue el plan.",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-30",
@@ -1737,7 +1745,8 @@
       "c": "#94a3b8",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-29",
@@ -1749,7 +1758,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-28",
@@ -1761,7 +1771,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-27",
@@ -1773,7 +1784,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-26",
@@ -1785,7 +1797,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-25",
@@ -1797,7 +1810,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-24",
@@ -1809,7 +1823,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-23",
@@ -1821,7 +1836,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-22",
@@ -1833,7 +1849,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-21",
@@ -1845,7 +1862,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-20",
@@ -1857,7 +1875,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-19",
@@ -1869,7 +1888,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-18",
@@ -1881,7 +1901,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-17",
@@ -1893,7 +1914,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-16",
@@ -1905,7 +1927,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-15",
@@ -1917,7 +1940,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-14",
@@ -1929,7 +1953,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-13",
@@ -1941,7 +1966,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-12",
@@ -1953,7 +1979,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-11",
@@ -1965,7 +1992,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-10",
@@ -1977,7 +2005,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-09",
@@ -1989,7 +2018,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-08",
@@ -2001,7 +2031,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-07",
@@ -2013,7 +2044,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-06",
@@ -2025,7 +2057,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-05",
@@ -2037,7 +2070,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-04",
@@ -2049,7 +2083,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-03",
@@ -2061,7 +2096,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-02",
@@ -2073,7 +2109,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-11-01",
@@ -2085,7 +2122,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-31",
@@ -2097,7 +2135,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-30",
@@ -2109,7 +2148,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-29",
@@ -2121,7 +2161,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-28",
@@ -2133,7 +2174,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-27",
@@ -2145,7 +2187,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-26",
@@ -2157,7 +2200,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-25",
@@ -2169,7 +2213,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-24",
@@ -2181,7 +2226,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-23",
@@ -2193,7 +2239,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-22",
@@ -2205,7 +2252,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-21",
@@ -2217,7 +2265,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-20",
@@ -2229,7 +2278,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-19",
@@ -2241,7 +2291,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-18",
@@ -2253,7 +2304,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-17",
@@ -2265,7 +2317,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-16",
@@ -2277,7 +2330,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-15",
@@ -2289,7 +2343,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-14",
@@ -2301,7 +2356,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-13",
@@ -2313,7 +2369,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-12",
@@ -2325,7 +2382,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-11",
@@ -2337,7 +2395,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-10",
@@ -2349,7 +2408,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-09",
@@ -2361,7 +2421,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-08",
@@ -2373,7 +2434,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-07",
@@ -2385,7 +2447,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-06",
@@ -2397,7 +2460,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-05",
@@ -2409,7 +2473,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-04",
@@ -2421,7 +2486,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-03",
@@ -2433,7 +2499,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-02",
@@ -2445,7 +2512,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-10-01",
@@ -2457,7 +2525,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-30",
@@ -2469,7 +2538,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-29",
@@ -2481,7 +2551,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-28",
@@ -2493,7 +2564,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-27",
@@ -2505,7 +2577,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-26",
@@ -2517,7 +2590,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-25",
@@ -2529,7 +2603,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-24",
@@ -2541,7 +2616,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-23",
@@ -2553,7 +2629,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-22",
@@ -2565,7 +2642,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-21",
@@ -2577,7 +2655,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-20",
@@ -2589,7 +2668,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-19",
@@ -2601,7 +2681,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-18",
@@ -2613,7 +2694,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-17",
@@ -2625,7 +2707,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-16",
@@ -2637,7 +2720,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-15",
@@ -2649,7 +2733,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-14",
@@ -2661,7 +2746,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-13",
@@ -2673,7 +2759,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-12",
@@ -2685,7 +2772,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-11",
@@ -2697,7 +2785,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-10",
@@ -2709,7 +2798,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-09",
@@ -2721,7 +2811,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-08",
@@ -2733,7 +2824,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-07",
@@ -2745,7 +2837,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-06",
@@ -2757,7 +2850,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-05",
@@ -2769,7 +2863,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-04",
@@ -2781,7 +2876,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-03",
@@ -2793,7 +2889,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-02",
@@ -2805,7 +2902,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-09-01",
@@ -2817,7 +2915,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-08-31",
@@ -2829,7 +2928,8 @@
       "c": "var(--neutral)",
       "txt": "",
       "acts": [],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      },
      {
       "fecha": "2026-08-30",
@@ -2846,7 +2946,8 @@
         "texto": "🏋️ Fuerza · 1h 00m"
        }
       ],
-      "salud": []
+      "salud": [],
+      "publicadas": []
      }
     ],
     "semanas": {
@@ -2919,6 +3020,7 @@
      {
       "fecha": "2026-12-09",
       "dl": "Mié 9",
+      "publicadas": [],
       "icono": "⚡",
       "label": "Series 🔒",
       "km": 8
@@ -2926,6 +3028,7 @@
      {
       "fecha": "2026-12-10",
       "dl": "Jue 10",
+      "publicadas": [],
       "icono": "😴",
       "label": "Descanso (semana de recuperación)",
       "km": 0
@@ -4403,8 +4506,449 @@
    "planPestana": {
     "objetivo": "Objetivo ficticio de 1:59 a 5:38/km.",
     "semanaTipo": "Semana tipo ficticia. Pulsa cualquier día del calendario para ver qué hacer y qué comer.",
-    "mesDesde": "2026-11",
+    "mesDesde": "2026-08",
     "mesHasta": "2026-12",
+    "diasPorFecha": {
+     "2026-08-30": {
+      "sesiones": [],
+      "pendientes": [],
+      "actividadesIds": [
+       2000
+      ]
+     },
+     "2026-11-30": {
+      "sesiones": [
+       {
+        "id": "base-2026-11-30",
+        "origen": "base",
+        "titulo": "Descanso",
+        "deporte": "descanso",
+        "fecha": "2026-11-30",
+        "estado": "prevista",
+        "tipo": "rest",
+        "color": "#94a3b8",
+        "icono": "",
+        "km": 0,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "no_cuenta",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": []
+     },
+     "2026-12-01": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-01",
+        "origen": "base",
+        "titulo": "Rodaje fácil + rectas",
+        "deporte": "carrera",
+        "fecha": "2026-12-01",
+        "estado": "prevista",
+        "tipo": "e",
+        "color": "#14b8a6",
+        "icono": "🏃",
+        "km": 8,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         },
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "no_hecho",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": []
+     },
+     "2026-12-02": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-02",
+        "origen": "base",
+        "titulo": "series ficticias",
+        "deporte": "carrera",
+        "fecha": "2026-12-02",
+        "estado": "prevista",
+        "tipo": "q",
+        "color": "#f97316",
+        "icono": "⚡",
+        "km": 10,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "hecho",
+        "actividadId": 1001,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": [
+       1001
+      ]
+     },
+     "2026-12-03": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-03",
+        "origen": "base",
+        "titulo": "Descanso (semana de carrera)",
+        "deporte": "descanso",
+        "fecha": "2026-12-03",
+        "estado": "prevista",
+        "tipo": "rest",
+        "color": "#94a3b8",
+        "icono": "",
+        "km": 0,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "no_cuenta",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": []
+     },
+     "2026-12-04": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-04",
+        "origen": "base",
+        "titulo": "Pilates",
+        "deporte": "otro",
+        "fecha": "2026-12-04",
+        "estado": "prevista",
+        "tipo": "px",
+        "color": "#ec4899",
+        "icono": "🧘",
+        "km": 0,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "no_hecho",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": [
+       1002
+      ]
+     },
+     "2026-12-05": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-05",
+        "origen": "base",
+        "titulo": "Tirada larga",
+        "deporte": "carrera",
+        "fecha": "2026-12-05",
+        "estado": "prevista",
+        "tipo": "l",
+        "color": "#6366f1",
+        "icono": "🛣️",
+        "km": 12,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "no_hecho",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": []
+     },
+     "2026-12-06": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-06",
+        "origen": "base",
+        "titulo": "Libre: senderismo, bici o descanso",
+        "deporte": "descanso",
+        "fecha": "2026-12-06",
+        "estado": "prevista",
+        "tipo": "x",
+        "color": "#0ea5e9",
+        "icono": "🥾",
+        "km": 0,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "no_cuenta",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": [
+       1003
+      ]
+     },
+     "2026-12-07": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-07",
+        "origen": "base",
+        "titulo": "Descanso / movilidad (vienes de carrera)",
+        "deporte": "descanso",
+        "fecha": "2026-12-07",
+        "estado": "prevista",
+        "tipo": "rest",
+        "color": "#94a3b8",
+        "icono": "",
+        "km": 0,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "no_cuenta",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": [
+       1004
+      ]
+     },
+     "2026-12-08": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-08",
+        "origen": "base",
+        "titulo": "Carrera Zara inventada",
+        "deporte": "carrera",
+        "fecha": "2026-12-08",
+        "estado": "prevista",
+        "tipo": "r",
+        "color": "#ef4444",
+        "icono": "🏁",
+        "km": 10,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "pendiente",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": []
+     },
+     "2026-12-09": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-09",
+        "origen": "base",
+        "titulo": "Series 🔒",
+        "deporte": "carrera",
+        "fecha": "2026-12-09",
+        "estado": "prevista",
+        "tipo": "q",
+        "color": "#f97316",
+        "icono": "⚡",
+        "km": 8,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "pendiente",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": []
+     },
+     "2026-12-10": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-10",
+        "origen": "base",
+        "titulo": "Descanso (semana de recuperación)",
+        "deporte": "descanso",
+        "fecha": "2026-12-10",
+        "estado": "prevista",
+        "tipo": "rest",
+        "color": "#94a3b8",
+        "icono": "",
+        "km": 0,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "no_cuenta",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": []
+     },
+     "2026-12-11": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-11",
+        "origen": "base",
+        "titulo": "Pilates",
+        "deporte": "otro",
+        "fecha": "2026-12-11",
+        "estado": "prevista",
+        "tipo": "px",
+        "color": "#ec4899",
+        "icono": "🧘",
+        "km": 0,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "pendiente",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": []
+     },
+     "2026-12-12": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-12",
+        "origen": "base",
+        "titulo": "DIF, Pilates o cycling suave",
+        "deporte": "otro",
+        "fecha": "2026-12-12",
+        "estado": "prevista",
+        "tipo": "bk",
+        "color": "#22c55e",
+        "icono": "🚴",
+        "km": 0,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "pendiente",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": []
+     },
+     "2026-12-13": {
+      "sesiones": [
+       {
+        "id": "base-2026-12-13",
+        "origen": "base",
+        "titulo": "Libre: senderismo, bici o descanso",
+        "deporte": "descanso",
+        "fecha": "2026-12-13",
+        "estado": "prevista",
+        "tipo": "x",
+        "color": "#0ea5e9",
+        "icono": "🥾",
+        "km": 0,
+        "club": false,
+        "detalleDisponible": true,
+        "guion": [
+         {
+          "titulo": "Título sintético",
+          "texto": "Texto sintético."
+         }
+        ],
+        "pasos": [],
+        "cumplimiento": "no_cuenta",
+        "actividadId": null,
+        "aviso": null
+       }
+      ],
+      "pendientes": [],
+      "actividadesIds": []
+     }
+    },
     "fases": [
      {
       "fechas": "30 nov – 28 dic",
@@ -4495,7 +5039,9 @@
       "l": null,
       "rc": null,
       "plan": 0,
-      "done": 0
+      "done": 0,
+      "sesiones": 0,
+      "sesionesHechas": 0
      },
      {
       "n": 0,
@@ -4514,7 +5060,9 @@
       },
       "rc": null,
       "plan": 4,
-      "done": 2
+      "done": 2,
+      "sesiones": 4,
+      "sesionesHechas": 1
      }
     ],
     "ritmos": [
@@ -4733,6 +5281,58 @@
     ]
    },
    "kmSemanas": {
+    "2026-07-27": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-08-03": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-08-10": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-08-17": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-08-24": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-08-31": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-09-07": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-09-14": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-09-21": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-09-28": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-10-05": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-10-12": {
+     "plan": 0,
+     "hecho": 0
+    },
+    "2026-10-19": {
+     "plan": 0,
+     "hecho": 0
+    },
     "2026-10-26": {
      "plan": 0,
      "hecho": 0

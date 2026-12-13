@@ -92,8 +92,8 @@ export function Cumplimiento({ filas }: { filas: F[] }) {
           </Table>
           <p className="text-suave mt-2 text-xs">
             Sesión clave = el miércoles se corrió. Larga ✓ si llegaste al 85 % de lo previsto. «Días con entreno» cuenta
-            los días del plan (sin descansos ni libres) en los que hubo actividad; «Sesiones hechas» cuenta cada sesión, sin
-            dar dos por hechas con una sola actividad.
+            los días del plan (sin descansos ni libres) en los que hubo actividad; «Sesiones hechas» cuenta cada sesión,
+            sin dar dos por hechas con una sola actividad.
           </p>
         </>
       ) : (

@@ -51,16 +51,14 @@ export function Pendientes() {
           <li key={p.idempotencyKey} className="border-warn rounded-lg border p-3">
             <p className="font-semibold break-words">
               {p.nombre ?? 'Detalle original no disponible'} ·{' '}
-              {p.incierta && p.estado === 'creado_sin_programar' ? 'Creada, programación sin confirmar' : TITULO[p.estado]}
+              {p.incierta && p.estado === 'creado_sin_programar'
+                ? 'Creada, programación sin confirmar'
+                : TITULO[p.estado]}
             </p>
             {p.fechaProgramada && <p className="text-suave text-sm">{fDiaLargo(p.fechaProgramada)}</p>}
             <p>{p.mensaje}</p>
             {p.puedeReprogramar && (
-              <Button
-                className="mt-2"
-                disabled={enviando !== ''}
-                onClick={() => void reprogramar(p.idempotencyKey)}
-              >
+              <Button className="mt-2" disabled={enviando !== ''} onClick={() => void reprogramar(p.idempotencyKey)}>
                 {enviando === p.idempotencyKey ? 'Programando…' : 'Reintentar la programación'}
               </Button>
             )}

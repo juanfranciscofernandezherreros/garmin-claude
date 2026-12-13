@@ -112,7 +112,7 @@ function Publicada({ e }: { e: Entrada }) {
 
 /** La ficha de un día: con una sola sesión, su detalle; con varias, la lista para elegir (spec 0099). */
 export function FichaSesion({ v, fecha }: { v: Vistas; fecha: string }) {
-  const { entrada, cerrar, abrirEntrada, abrirSesion, abrirActividad } = useFicha();
+  const { entrada, cerrar, abrirEntrada, abrirSesion } = useFicha();
   const dia = v.planPestana.diasPorFecha[fecha];
   if (!dia) return null;
   const entradas = [...dia.sesiones, ...dia.pendientes];

@@ -32,7 +32,7 @@ const SESIONES = [
 
 const PDF = { name: 'mes-inventado.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 inventado') };
 
-/** Simula las dos rutas y apunta cada publicación. `estado` es lo que «contesta Garmin». */
+/** Simula las rutas y apunta cada publicación (leer las pendientes no es publicar). `estado` es lo que «contesta Garmin». */
 async function simular(page: Page, estado = 'programado') {
   const publicaciones: { clave: string; cuerpo: unknown }[] = [];
   await page.route('**/api/v1/entrenamientos-pdf/interpretar', (ruta) =>
@@ -46,6 +46,7 @@ async function simular(page: Page, estado = 'programado') {
   );
   await page.route('**/api/v1/entrenamientos-pdf/publicaciones', (ruta) => {
     const peticion = ruta.request();
+    if (peticion.method() === 'GET') return ruta.fulfill({ json: { pendientes: [] } });
     publicaciones.push({ clave: peticion.headers()['idempotency-key'] ?? '', cuerpo: peticion.postDataJSON() });
     return ruta.fulfill({
       json: {

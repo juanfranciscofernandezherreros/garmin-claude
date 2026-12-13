@@ -219,7 +219,9 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
             )}
             {enCamino && (
               <>
-                {pendiente && <p className="text-suave">Al volver a la lista la verás en «Publicaciones pendientes».</p>}
+                {pendiente && (
+                  <p className="text-suave">Al volver a la lista la verás en «Publicaciones pendientes».</p>
+                )}
                 <Button className="mt-2" onClick={() => void recargar()}>
                   Actualizar estado
                 </Button>

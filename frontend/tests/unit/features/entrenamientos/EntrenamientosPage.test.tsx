@@ -1,10 +1,13 @@
 // Spec 0098: cargar, elegir, revisar y crear, con la API simulada y datos inventados.
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/api/errors';
+import { Providers } from '@/app/providers';
 import {
   interpretarPdf,
+  listarPendientes,
   publicarSesion,
   reprogramarSesion,
   type Resultado,
@@ -12,12 +15,14 @@ import {
 } from '@/features/entrenamientos/api';
 import { EntrenamientosPage } from '@/features/entrenamientos/EntrenamientosPage';
 import { textoPaso } from '@/features/entrenamientos/pasos';
+import { fuenteFalsa } from '@/test/render';
 
 vi.mock('@/features/entrenamientos/api', () => ({
   MAXIMO_PDF_BYTES: 10_000_000,
   interpretarPdf: vi.fn(),
   publicarSesion: vi.fn(),
   reprogramarSesion: vi.fn(),
+  listarPendientes: vi.fn(),
 }));
 
 const base: Omit<Sesion, 'id' | 'nombre' | 'fecha' | 'pasos'> = {
@@ -78,12 +83,19 @@ const publicar = vi.mocked(publicarSesion);
 beforeEach(() => {
   interpretar.mockReset();
   publicar.mockReset();
+  vi.mocked(listarPendientes).mockResolvedValue({ pendientes: [] });
   interpretar.mockResolvedValue({ importacionId: 'imp', expiraEn: '2099-01-01T00:00:00Z', sesiones: SESIONES });
 });
 
 async function cargar(fichero = new File(['%PDF-1.4'], 'mes.pdf', { type: 'application/pdf' })) {
   const usuario = userEvent.setup({ applyAccept: false });
-  render(<EntrenamientosPage />);
+  render(
+    <Providers fuente={fuenteFalsa()}>
+      <MemoryRouter>
+        <EntrenamientosPage />
+      </MemoryRouter>
+    </Providers>,
+  );
   await usuario.upload(screen.getByLabelText('PDF del mes'), fichero);
   await usuario.click(screen.getByRole('button', { name: 'Leer PDF' }));
   return usuario;
@@ -207,7 +219,7 @@ describe('Entrenamientos: revisar y crear', () => {
   });
 
   it('si no se pudo programar, reintenta solo la programación', async () => {
-    publicar.mockResolvedValue(resultado('creado_sin_programar'));
+    publicar.mockResolvedValue({ ...resultado('creado_sin_programar'), puedeReprogramar: true });
     vi.mocked(reprogramarSesion).mockResolvedValue(resultado('programado'));
     const usuario = await elegirSeries();
     await confirmar(usuario);

@@ -65,7 +65,7 @@ def correspondencias(sesiones, actividades, fecha, hoy):
             if not suyas:
                 salida[s["id"]] = ("pendiente" if fecha >= hoy else "no_hecho", None)
             elif len(grupo) == 1 and len(suyas) == 1:
-                salida[s["id"]] = ("hecho", suyas[0]["activityId"])
+                salida[s["id"]] = ("hecho", suyas[0].get("activityId"))
             else:
                 salida[s["id"]] = ("sin_asignar", None)
     return salida, hechas, previstas

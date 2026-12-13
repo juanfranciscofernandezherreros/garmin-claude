@@ -1,7 +1,7 @@
 """Algo que cambia cuando cambia cualquier dato del dashboard (spec 0090): filas y última modificación de cada tabla."""
 from app.repositories import connection
 
-TABLAS = ("plan", "actividades", "diario", "pesos", "bascula", "metricas")
+TABLAS = ("plan", "actividades", "diario", "pesos", "bascula", "metricas", "plan_sesiones")
 
 
 def leer():

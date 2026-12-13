@@ -19,15 +19,15 @@ Objetivo de aceptación SC-001, SC-002, SC-007 y SC-008. Sesiones editadas recup
 - [X] T005 [US1] Reservar publicación y contenido final en una transacción en backend/app/repositories/entrenamientos_pdf.py. Resolver concurrencia y claves con contenido distinto. FR-002–005.
 - [X] T006 [US1] Usar la revisión guardada en backend/app/services/publicacion_entrenamiento.py, persistir fases antes de llamadas y resultados después según data-model.md. FR-002, FR-003, FR-006, FR-007.
 - [X] T007 [US1] Separar limpieza temporal y retención del plan en backend/app/repositories/entrenamientos_pdf.py, conservando operaciones inciertas. FR-005.
-- [ ] T008 [P] [US1] Propagar sesiones en backend/app/services/dashboard_service.py, backend/app/schemas/dashboard.py y backend/app/services/vistas_service.py. Incluir la tabla en backend/app/repositories/huella.py y renovar la instantánea de backend/app/services/dashboard_cache.py. FR-008, FR-009.
+- [X] T008 [P] [US1] Propagar sesiones en backend/app/services/dashboard_service.py, backend/app/schemas/dashboard.py y backend/app/services/vistas_service.py. Incluir la tabla en backend/app/repositories/huella.py y renovar la instantánea de backend/app/services/dashboard_cache.py. FR-008, FR-009.
 
 ## Fase 4: Historia 2 - Consultar todo el día (P1)
 
 Objetivo de aceptación SC-001, SC-005 y SC-006. Todas las fichas deben ser accesibles y cada actividad contará una vez.
 
-- [ ] T009 [US2] Crear agrupación diaria en backend/app/domain/calculations/plan_diario.py conservando dia_plan para previsión base y nutrición. Incluir descansos y fechas fuera del intervalo. FR-001, FR-004, FR-008.
-- [ ] T010 [US2] Resolver correspondencias inequívocas y cumplimiento en backend/app/domain/calculations/plan_semana.py y agenda.py. Separar días, sesiones y kilómetros. FR-011, FR-012.
-- [ ] T011 [US2] Exponer diasPorFecha, límites y detalle histórico según contracts/vistas.md en backend/app/services/proyeccion_vistas.py y backend/app/schemas/formas.py. Actualizar versión, docs/openapi-v1.json y frontend/src/api/generated/schema.d.ts. FR-008, FR-013.
+- [X] T009 [US2] Crear agrupación diaria en backend/app/domain/calculations/plan_diario.py conservando dia_plan para previsión base y nutrición. Incluir descansos y fechas fuera del intervalo. FR-001, FR-004, FR-008.
+- [X] T010 [US2] Resolver correspondencias inequívocas y cumplimiento en backend/app/domain/calculations/plan_semana.py y agenda.py. Separar días, sesiones y kilómetros. FR-011, FR-012.
+- [X] T011 [US2] Exponer diasPorFecha, límites y detalle histórico según contracts/vistas.md en backend/app/services/proyeccion_vistas.py y backend/app/schemas/formas.py. Actualizar versión, docs/openapi-v1.json y frontend/src/api/generated/schema.d.ts. FR-008, FR-013.
 - [ ] T012 [US2] Mostrar recuentos, títulos, procedencia y pendientes en frontend/src/features/plan/Calendario.tsx. Sustituir la selección de la primera actividad por el acceso al día. FR-010.
 - [ ] T013 [US2] Implementar lista y detalle por identidad en frontend/src/features/fichas/FichaSesion.tsx y useFicha.ts. Preservar fecha, mes, foco, teclado y navegación móvil. FR-010.
 - [ ] T014 [P] [US2] Consumir el mismo resultado diario en frontend/src/features/hoy/HoyPage.tsx, frontend/src/features/agenda/AgendaPage.tsx y frontend/src/features/plan/Cumplimiento.tsx. FR-011, FR-012.
@@ -38,7 +38,7 @@ Objetivo de aceptación SC-001, SC-005 y SC-006. Todas las fichas deben ser acce
 Objetivo de aceptación SC-003 y SC-004. Un reintento seguro conserva la identidad y solo programa.
 
 - [X] T016 [US3] Recuperar operaciones por usuario y clave, distinguir fases abandonadas y reservar reintento condicional en backend/app/repositories/entrenamientos_pdf.py y backend/app/services/publicacion_entrenamiento.py. FR-005–007.
-- [ ] T017 [US3] Exponer estado local recuperable y elegibilidad de reintento en backend/app/api/v1/entrenamientos_pdf.py y backend/app/schemas/entrenamientos_pdf.py. Sin llamadas remotas al consultar. Actualizar docs/openapi-v1.json y frontend/src/api/generated/schema.d.ts. FR-006, FR-007.
+- [X] T017 [US3] Exponer estado local recuperable y elegibilidad de reintento en backend/app/api/v1/entrenamientos_pdf.py y backend/app/schemas/entrenamientos_pdf.py. Sin llamadas remotas al consultar. Actualizar docs/openapi-v1.json y frontend/src/api/generated/schema.d.ts. FR-006, FR-007.
 - [ ] T018 [US3] Recuperar pendientes y mostrar incertidumbre tras recarga en frontend/src/features/entrenamientos/api.ts, EntrenamientosPage.tsx y RevisionSesion.tsx. Impedir reenvíos inciertos. FR-006, FR-007.
 
 ## Fase 6: Registro y cierre

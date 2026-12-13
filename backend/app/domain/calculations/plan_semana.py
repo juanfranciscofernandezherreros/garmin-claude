@@ -39,6 +39,44 @@ def sesion_hecha(p, actividades):
     return any(run_js(r.get("type")) == correr for r in actividades)
 
 
+def deporte_de(p):
+    """Deporte de una sesión base: «descanso» si no cuenta como entrenamiento (descanso y libre)."""
+    if not p or p.get("t") in ("rest", "x"):
+        return "descanso"
+    return "carrera" if p.get("t") in ("q", "e", "l", "r") else "otro"
+
+
+def correspondencias(sesiones, actividades, fecha, hoy):
+    """Qué sesión de un día se puede dar por hecha (spec 0099, FR-011). sesiones: [{"id", "deporte"}].
+
+    Devuelve ({id: (cumplimiento, actividadId)}, hechas, previstas). Solo se asigna una actividad cuando hay una
+    pareja inequívoca de deporte; con varias sesiones del mismo deporte no se atribuye a ninguna. Una actividad nunca
+    cuenta para dos sesiones."""
+    salida = {s["id"]: ("no_cuenta", None) for s in sesiones}
+    hechas = previstas = 0
+    for correr in (True, False):
+        grupo = [s for s in sesiones if s["deporte"] == ("carrera" if correr else "otro")]
+        if not grupo:
+            continue
+        suyas = [r for r in actividades if run_js(r.get("type")) == correr]
+        previstas += len(grupo)
+        hechas += min(len(grupo), len(suyas))
+        for s in grupo:
+            if not suyas:
+                salida[s["id"]] = ("pendiente" if fecha >= hoy else "no_hecho", None)
+            elif len(grupo) == 1:
+                salida[s["id"]] = ("hecho", suyas[0]["activityId"] if len(suyas) == 1 else None)
+            else:
+                salida[s["id"]] = ("sin_asignar", None)
+    return salida, hechas, previstas
+
+
+def sesiones_del_dia(fecha, p, publicadas):
+    """Las sesiones que cuentan o dan contexto un día, con la identidad que usa la web."""
+    base = [{"id": "base-" + fecha, "deporte": deporte_de(p)}] if p else []
+    return base + [{"id": s["id"], "deporte": "carrera"} for s in publicadas]
+
+
 def hechas_del_dia(d, fecha):
     return sorted((r for r in d if r["startTimeLocal"][:10] == fecha), key=lambda r: r["startTimeLocal"])
 
@@ -128,8 +166,11 @@ def km_a_km(p):
 
 # ---------- cumplimiento semanal ----------
 
-def cumplimiento(pl, d, hoy):
-    """Km previstos frente a hechos, sesión clave, larga, carrera y días con entreno, de la semana más reciente."""
+def cumplimiento(pl, d, hoy, publicadas=None):
+    """Km previstos frente a hechos, sesión clave, larga, carrera y días con entreno, de la semana más reciente.
+
+    publicadas: {fecha: [sesiones programadas]} (spec 0099). Con ello se añade el recuento de sesiones, aparte del de
+    días; los kilómetros y los objetivos no cambian."""
     m = dia_plan(pl["weeks"], pl["races"], pl.get("dias"))
     por_dia, km_semana = {}, {}
     for r in d:
@@ -142,6 +183,7 @@ def cumplimiento(pl, d, hoy):
     for w in reversed([w for w in pl["weeks"] if w["lunes"] <= hoy]):
         ds = [mas_dias(w["lunes"], i) for i in range(7)]
         previstos, hechos, clave, larga, carrera = 0, 0, None, None, None
+        sesiones = sesiones_hechas = 0
         for k in ds:
             p = m.get(k)
             if not p:
@@ -151,7 +193,14 @@ def cumplimiento(pl, d, hoy):
             pasado = k < hoy or bool(actividades)
             if not pasado:
                 continue
-            if p.get("t") not in ("rest", "x"):
+            extra = (publicadas or {}).get(k) or []
+            _, n_hechas, n_previstas = correspondencias(sesiones_del_dia(k, p, extra), actividades, k, hoy)
+            sesiones += n_previstas
+            sesiones_hechas += n_hechas
+            if extra:
+                previstos += 1
+                hechos += 1 if n_hechas else 0
+            elif p.get("t") not in ("rest", "x"):
                 previstos += 1
                 hechos += 1 if actividades else 0
             if p.get("t") == "q":
@@ -167,5 +216,6 @@ def cumplimiento(pl, d, hoy):
         pct = _redondeo_js(ak / w["km"] * 100) if w["km"] else 0
         salida.append({"n": w["n"], "lunes": w["lunes"], "fase": w["fase"], "live": ds[6] >= hoy, "ak": ak,
                        "pk": w["km"], "pct": pct, "col": "ok" if pct >= 90 else "warn" if pct >= 70 else "bad",
-                       "q": clave, "l": larga, "rc": carrera, "plan": previstos, "done": hechos})
+                       "q": clave, "l": larga, "rc": carrera, "plan": previstos, "done": hechos,
+                       **({} if publicadas is None else {"sesiones": sesiones, "sesionesHechas": sesiones_hechas})})
     return salida

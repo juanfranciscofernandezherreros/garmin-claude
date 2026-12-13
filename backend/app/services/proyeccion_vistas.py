@@ -15,12 +15,12 @@ from app.domain.calculations import nutricion as nu
 from app.domain.calculations import plan_pasos, salud
 from app.domain.calculations import plan_semana as ps
 from app.domain.calculations.formato_es import fecha_corta, fN
-from app.domain.calculations.plan_diario import _redondeo_js, dia_plan, nut_dia
+from app.domain.calculations.plan_diario import _redondeo_js, agrupar_dias, dia_plan, nut_dia
 from app.domain.calculations.resumen import vol_barras
 from app.domain.calculations.tipos_actividad import T
 
 # Versión del formato de las vistas: súbela si cambia lo que sirve /api/v1/vistas
-VERSION = 16
+VERSION = 17
 
 # Color e icono de cada tipo de sesión y color de cada fase (ui/plan.js)
 COL = {"end": "#f43f5e", "gym": "#a855f7", "rest": "#94a3b8", "str": "#8b5cf6", "hx": "#eab308", "q": "#f97316",
@@ -31,6 +31,9 @@ PH = {"Puesta a punto": "#0ea5e9", "Recuperación": "#14b8a6", "Afinado": "#8b5c
       "Descarga": "#94a3b8", "Específica": "#f97316", "Específico": "#f97316", "Transición": "#eab308",
       "Pico específico": "#ec4899", "Competición": "#ef4444", "Carrera": "#ef4444"}
 PERIODOS = (30, 90, 0)
+# Sesiones publicadas desde Entrenamientos (spec 0099): aspecto propio, para distinguir la procedencia
+COL_PUBLICADA, ICO_PUBLICADA = "#38bdf8", "📋"
+AVISO_SIN_PROGRAMAR = "Creada en Garmin Connect, sin programar. Revísala en Entrenamientos."
 
 
 _SIN_CAMBIO = frozenset((str, int, bool, type(None)))
@@ -86,17 +89,28 @@ def _km(p):
     return km if isinstance(km, (int, float)) and not isinstance(km, bool) else 0
 
 
-def _agenda(pl, D, M, ctx):
+def _correspondencias(dias, hoy):
+    """Por fecha: ({id de sesión: (cumplimiento, actividadId)}, hechas, previstas)."""
+    return {f: ps.correspondencias(ps.sesiones_del_dia(f, d["base"], d["sesiones"]), d["actividades"], f, hoy)
+            for f, d in dias.items()}
+
+
+def _agenda(pl, D, M, ctx, por_fecha, corr):
     semanas = {w["n"]: w for w in pl["weeks"]}
     dias = []
     for fecha in sorted(M):
         p = M[fecha]
+        if por_fecha[fecha]["sesiones"]:  # el día está hecho solo si lo están todas sus sesiones
+            _, n_hechas, n_previstas = corr[fecha]
+            hecho = 0 < n_previstas <= n_hechas
+        else:
+            hecho = ps.sesion_hecha(p, [r for r in D if r["startTimeLocal"][:10] == fecha])
         wk, comida = semanas.get(p.get("w")), nut_dia(fecha, p, *ctx)
         dias.append({
             "fecha": fecha, "tipo": p.get("t"), "titulo": p.get("label"), "km": _km(p), "semana": p.get("w"),
             "fase": wk["fase"] if wk else "", "color": COL.get(p.get("t")) or "#94a3b8", "icono": ICO.get(p.get("t"), ""),
             "club": ps.es_club(p), "pendiente": bool(p.get("locked")),
-            "hecho": ps.sesion_hecha(p, [r for r in D if r["startTimeLocal"][:10] == fecha]),
+            "hecho": hecho,
             "macro": ps.subtitulo_fase(pl, fecha, wk), "etiqueta": ps.etiqueta_semana(wk) if wk else "",
             "kmAKm": ps.km_a_km(p),
             "pasos": [{"titulo": str(a), "texto": str(b)} for a, b in plan_pasos.pasos(pl, p, wk, fecha, M)] if wk else [],
@@ -104,6 +118,39 @@ def _agenda(pl, D, M, ctx):
                        "motivo": comida["why"]} if comida else None,
         })
     return dias
+
+
+def _dias_por_fecha(agenda, por_fecha, corr):
+    """Todo lo de cada fecha para PLAN (spec 0099, contracts/vistas.md): sesiones, pendientes y actividades."""
+    base = {a["fecha"]: a for a in agenda}
+
+    def publicada(s, fecha, estado, cumplimiento, actividad, aviso=None):
+        titulo = s["nombre"] or "Sesión publicada"
+        return {"id": s["id"], "origen": "publicacion", "titulo": titulo, "deporte": "carrera", "fecha": fecha,
+                "estado": estado, "tipo": None, "color": COL_PUBLICADA, "icono": ICO_PUBLICADA, "km": None,
+                "club": ps.es_club({"label": titulo}), "detalleDisponible": s["pasos"] is not None, "guion": [],
+                "pasos": s["pasos"] or [], "cumplimiento": cumplimiento, "actividadId": actividad, "aviso": aviso}
+
+    salida = {}
+    for fecha in sorted(por_fecha):
+        d, hecho = por_fecha[fecha], corr[fecha][0]
+        sesiones = []
+        a, p = base.get(fecha), d["base"]
+        if a:
+            cumplimiento, actividad = hecho["base-" + fecha]
+            sesiones.append({"id": "base-" + fecha, "origen": "base", "titulo": a["titulo"] or "Sesión",
+                             "deporte": ps.deporte_de(p), "fecha": fecha, "estado": "prevista", "tipo": a["tipo"],
+                             "color": a["color"], "icono": a["icono"], "km": a["km"], "club": a["club"],
+                             "detalleDisponible": True, "guion": a["pasos"], "pasos": [],
+                             "cumplimiento": cumplimiento, "actividadId": actividad, "aviso": None})
+        sesiones += [publicada(s, fecha, "programada", *hecho[s["id"]]) for s in d["sesiones"]]
+        salida[fecha] = {
+            "sesiones": sesiones,
+            "pendientes": [publicada(s, fecha, "creada_sin_programar", "no_cuenta", None, AVISO_SIN_PROGRAMAR)
+                           for s in d["pendientes"]],
+            "actividadesIds": [r["activityId"] for r in d["actividades"]],
+        }
+    return salida
 
 
 def _hechas(D):
@@ -203,20 +250,33 @@ def _actividad(D, X, hoy):
     }
 
 
-def _agenda_dias(pl, D, M, hoy):
-    g = ag.agenda_datos(100000, hoy, D, pl.get("health"), pl.get("stats"), M)
+def _agenda_dias(pl, D, M, hoy, por_fecha, corr):
+    extra = {f: [s["nombre"] or "Sesión publicada" for s in d["sesiones"]]
+             for f, d in por_fecha.items() if d["sesiones"]}
+    g = ag.agenda_datos(100000, hoy, D, pl.get("health"), pl.get("stats"), M, extra)
     por_dia = ag.km_carrera_por_dia(D)
 
     def sesion(p, etiqueta="label"):
         return {"icono": ICO.get(p.get("t")) or "😴", etiqueta: p.get("label"), "km": p.get("km") or 0}
 
+    def publicadas(k):
+        d = por_fecha.get(k) or {}
+        return [{"id": s["id"], "titulo": s["nombre"] or "Sesión publicada", "programada": programada}
+                for lista, programada in ((d.get("sesiones") or [], True), (d.get("pendientes") or [], False))
+                for s in lista]
+
     def dia(x):
         k, p, h, s, valoracion = x["k"], x["p"], x["h"], x["s"], x["R"]
+        if extra.get(k):
+            descanso = ps.deporte_de(p) == "descanso"
+            _, n_hechas, n_previstas = corr[k]
+            titulos = ([] if descanso else [p.get("label")]) + extra[k]
+            valoracion = ag.valorar_varias(valoracion, titulos, n_hechas, n_previstas, k, g["today"], descanso)
         return {"fecha": k, "semana": ps.lunes_de(k), "dl": ag.dia_largo(k), "esHoy": k == g["today"],
                 "plan": sesion(p) if p else None,
                 "v": valoracion["v"], "c": valoracion["c"], "txt": valoracion["txt"],
                 "acts": [{"id": r["activityId"], "texto": ag.linea_actividad(r)} for r in x["a"]],
-                "salud": ag.salud_dia(h, s) if (h or s) and k <= g["today"] else []}
+                "salud": ag.salud_dia(h, s) if (h or s) and k <= g["today"] else [], "publicadas": publicadas(k)}
 
     def semana(w):
         hechos, previstos = ag.agenda_semana(w, M, D, pl["weeks"], por_dia)
@@ -226,11 +286,16 @@ def _agenda_dias(pl, D, M, hoy):
 
     return {"hoy": g["today"], "dias": [dia(x) for x in g["dias"]],
             "semanas": {w: semana(w) for w in dict.fromkeys(ps.lunes_de(x["k"]) for x in g["dias"])},
-            "futuros": [{"fecha": k, "dl": ag.dia_corto(k), **sesion(M[k])} for k in g["fut"]]}
+            "futuros": [{"fecha": k, "dl": ag.dia_corto(k), "publicadas": publicadas(k),
+                         **(sesion(M[k]) if M.get(k) else {"icono": ICO_PUBLICADA, "label": None, "km": 0})}
+                        for k in g["fut"]]}
 
 
-def _plan_pestana(pl, D, hoy):
+def _plan_pestana(pl, D, hoy, por_fecha, dias_por_fecha):
     textos, tx = ps.textos_plan(pl), pl["textos"]
+    publicadas = {f: d["sesiones"] for f, d in por_fecha.items() if d["sesiones"]}
+    # El calendario llega hasta la primera y la última fecha con algo (sesión o actividad)
+    con_algo = [f[:7] for f, d in dias_por_fecha.items() if d["sesiones"] or d["pendientes"] or d["actividadesIds"]]
     inicio = date.fromisoformat(hoy)
 
     def faltan(fecha):
@@ -238,15 +303,16 @@ def _plan_pestana(pl, D, hoy):
 
     media = next((r for r in pl["races"] if r["nombre"].startswith("Media")), None)
     return {
-        "objetivo": textos["objetivo"], "semanaTipo": textos["semanaTipo"], "mesDesde": textos["meses"][0],
-        "mesHasta": textos["meses"][1],
+        "objetivo": textos["objetivo"], "semanaTipo": textos["semanaTipo"],
+        "mesDesde": min([textos["meses"][0], *con_algo]), "mesHasta": max([textos["meses"][1], *con_algo]),
+        "diasPorFecha": dias_por_fecha,
         "fases": [{"fechas": f, "nombre": n, "texto": t} for f, n, t in textos["fases"]],
         "coloresFase": PH,
         "semanaActual": ps.semana_actual(pl, hoy),
         "media": {"fecha": media["fecha"], "dias": max(0, faltan(media["fecha"]))} if media else None,
         "proximas": [{"nombre": r["nombre"], "distancia": r.get("distancia"), "provisional": bool(r.get("provisional")),
                       "fecha": r["fecha"], "dias": faltan(r["fecha"])} for r in pl["races"] if faltan(r["fecha"]) >= 0],
-        "cumplimiento": ps.cumplimiento(pl, D, hoy),
+        "cumplimiento": ps.cumplimiento(pl, D, hoy, publicadas),
         "ritmos": [{"nombre": n, "ritmo": r} for n, r in tx["ritmos"]], "ritmosNota": tx.get("ritmos_nota"),
         "claves": [{"titulo": t, "texto": x} for t, x in tx["claves"]],
         "kmDia": {k: sum(r["distance"] / 1000 for r in a) for k, a in ps.carreras_por_dia(D).items()},
@@ -274,11 +340,11 @@ def completar(datos):
     return _como_json_de_js(instantanea.completar(datos))
 
 
-def proyectar(D, X, PL, generado, hoy, normalizado=False):
+def proyectar(D, X, PL, generado, hoy, normalizado=False, sesiones=None):
     """Las vistas calculadas. generado: «AAAA-MM-DDTHH:MM»; hoy: «AAAA-MM-DD».
 
     normalizado: quien llama ya pasó (D, X, PL) por JSON (claves de texto, nada que no sea JSON) y no los reutiliza:
-    se evita la segunda copia (spec 0096, P31)."""
+    se evita la segunda copia (spec 0096, P31). sesiones: las publicadas (spec 0099)."""
     if normalizado:
         D, X, pl = D, X or {}, PL
     else:
@@ -287,22 +353,25 @@ def proyectar(D, X, PL, generado, hoy, normalizado=False):
     M = dia_plan(pl["weeks"], pl["races"], pl.get("dias"))
     ctx = (pl["weeks"], pl["races"], pl["textos"].get("sin_deficit"), pl["textos"].get("nutricion_diaria"))
     peso = pl.get("weight") or {}
+    por_fecha = agrupar_dias(M, sesiones, D)
+    corr = _correspondencias(por_fecha, hoy)
+    agenda = _agenda(pl, D, M, ctx, por_fecha, corr)
     return completar({
         "version": VERSION, "generado": generado, "hoy": hoy,
-        "agenda": _agenda(pl, D, M, ctx),
+        "agenda": agenda,
         "hechas": _hechas(D),
         "salud": {"recuperacion": salud.recuperacion_datos(pl.get("health"), hoy),
                   "pasos": salud.pasos_datos(pl.get("stats"), hoy),
                   "sincronizacion": salud.sincronizacion_datos(pl.get("sync"), pl.get("stats"), hoy)},
         "forma": _forma(pl, D, hoy),
         "actividad": _actividad(D, X, hoy),
-        "agendaDias": _agenda_dias(pl, D, M, hoy),
+        "agendaDias": _agenda_dias(pl, D, M, hoy, por_fecha, corr),
         "nutricion": nu.nutricion_vista(hoy, peso.get("series"), peso.get("profile"), pl.get("stats"), pl["weeks"],
                                         pl["races"], pl.get("dias"), pl["textos"]),
         "comidaHoy": nu.comida_del_dia(hoy, M, hoy, ctx),
         # todos los días de una vez: sin «hoy», porque la app se puede abrir otro día (spec 0054)
         "calendarioComidas": nu.calendario_nutricion(hoy, M, None, ctx),
-        "planPestana": _plan_pestana(pl, D, hoy),
+        "planPestana": _plan_pestana(pl, D, hoy, por_fecha, _dias_por_fecha(agenda, por_fecha, corr)),
         "semanas": [{k: w[k] for k in ("n", "lunes", "fase", "km", "larga", "clave", "cuestas", "carrera") if k in w}
                     for w in pl["weeks"]],
         "carreras": [{"fecha": r["fecha"], "nombre": r["nombre"], "distancia": r.get("distancia"),

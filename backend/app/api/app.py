@@ -83,6 +83,13 @@ def estilos():
     return FileResponse(SWAGGER / "swagger-ui.css", media_type="text/css; charset=utf-8")
 
 
+def _sin_nulos(nodo):
+    """El esquema como lo escribe FastAPI en las rutas: sin los «default: null»."""
+    if isinstance(nodo, dict):
+        return {k: _sin_nulos(v) for k, v in nodo.items() if v is not None}
+    return [_sin_nulos(v) for v in nodo] if isinstance(nodo, list) else nodo
+
+
 def describir_datos(api):
     """Pone en el OpenAPI la forma de los datos que las respuestas declaran como objetos (spec 0093).
 
@@ -97,8 +104,11 @@ def describir_datos(api):
                 definiciones[tipo.__name__] = esquema
                 esquema = {"$ref": f"#/components/schemas/{tipo.__name__}"}
             for clave, definicion in definiciones.items():
-                if clave in componentes and clave not in propias:
+                # Una forma que ya documenta una ruta (los pasos de la 0099) se comparte si es idéntica
+                if clave in componentes and clave not in propias and componentes[clave] != _sin_nulos(definicion):
                     raise RuntimeError(f"OpenAPI: «{clave}» ya existe; cambia el nombre en schemas/formas.py")
+                if clave in componentes and clave not in propias:
+                    continue  # es de una ruta: se queda como está
                 componentes[clave] = definicion
                 propias.add(clave)
             componentes[respuesta]["properties"][nombre] = esquema

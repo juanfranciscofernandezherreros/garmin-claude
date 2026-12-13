@@ -42,8 +42,9 @@ def _sumar_dias(fecha, n):
     return _iso(date.fromisoformat(fecha[:10]) + timedelta(days=n))
 
 
-def ag_verdict(k, p, a, h, today, M, D):
-    """Valoración de un día: texto corto (v), color (c) y explicación (txt). p: sesión del plan; a: actividades."""
+def ag_verdict(k, p, a, h, today, M, D, extra=None):
+    """Valoración de un día: texto corto (v), color (c) y explicación (txt). p: sesión del plan; a: actividades;
+    extra: {fecha: [títulos publicados]} (spec 0099), para anunciar lo de mañana entero."""
     runs = [r for r in a if run_js(r["type"])]
     other = [r for r in a if not run_js(r["type"])]
     km = sum(r["distance"] / 1000 for r in runs)
@@ -162,8 +163,14 @@ def ag_verdict(k, p, a, h, today, M, D):
     N = M.get(nk)
     yd = _sumar_dias(today, -1)
     hoy_hecho = nk == today and any(r["startTimeLocal"][:10] == today for r in D)
+    mas = (extra or {}).get(nk) or []
+    if not N and mas:
+        N = {"t": "q", "label": mas[0]}
+        mas = mas[1:]
+    elif mas and N["t"] in ("rest", "x"):
+        N, mas = {"t": "q", "label": mas[0]}, mas[1:]
     if N and k >= yd and not hoy_hecho:
-        lb = _lc(N["label"])
+        lb = " y ".join([_lc(N["label"])] + [_lc(x) for x in mas])
         pre = "Hoy toca" if nk == today else "Mañana toca"
         loaded = bool(hard) or max_te >= 3.5 or bad
         if loaded:
@@ -179,7 +186,23 @@ def ag_verdict(k, p, a, h, today, M, D):
     return {"v": v, "c": c, "txt": " ".join(T)}
 
 
-def agenda_datos(n, hoy, D, health, stats, M):
+def valorar_varias(R, titulos, hechas, previstas, k, today, descanso):
+    """La valoración de un día con sesiones publicadas (spec 0099): cuenta sesiones y no atribuye una actividad a una
+    sesión cuando no se sabe. descanso: la previsión base no es un entrenamiento."""
+    if k > today or not previstas or (previstas == 1 and not descanso):
+        return R
+    if hechas >= previstas:
+        v, c = ("Cumplido" if previstas == 1 else f"Cumplido ({previstas} sesiones)"), "var(--ok)"
+    elif hechas:
+        v, c = f"{hechas} de {previstas} sesiones", "var(--warn)"
+    elif k == today:
+        v, c = "Pendiente", "#94a3b8"
+    else:
+        v, c = "No hecho", "var(--bad)"
+    return {"v": v, "c": c, "txt": "Previsto: " + " y ".join(f"«{t}»" for t in titulos) + "."}
+
+
+def agenda_datos(n, hoy, D, health, stats, M, extra=None):
     """Días desde hoy hacia atrás (n como máximo) con su plan, actividades, salud y valoración."""
     H = {}
     for r in health or []:
@@ -200,12 +223,12 @@ def agenda_datos(n, hoy, D, health, stats, M):
         if k < first:
             break
         ks.append(k)
-    fut = [k for k in (_sumar_dias(hoy, 1), _sumar_dias(hoy, 2)) if M.get(k)]
+    fut = [k for k in (_sumar_dias(hoy, 1), _sumar_dias(hoy, 2)) if M.get(k) or (extra or {}).get(k)]
     dias = []
     for k in ks:
         p, a = M.get(k), A.get(k, [])
         dias.append({"k": k, "p": p, "a": a, "h": H.get(k), "s": S.get(k),
-                     "R": ag_verdict(k, p, a, H.get(k), hoy, M, D)})
+                     "R": ag_verdict(k, p, a, H.get(k), hoy, M, D, extra)})
     return {"today": hoy, "first": first, "ks": ks, "fut": fut, "dias": dias,
             "mas": bool(ks) and ks[-1] > first}
 

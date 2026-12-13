@@ -92,3 +92,23 @@ class ResultadoPublicacionPdf(Cerrado):
     estado: EstadoPublicacion
     fechaProgramada: Optional[date]
     mensaje: str
+    idSesionPlan: Optional[UUID] = None
+    puedeReprogramar: bool = False
+    aviso: Optional[str] = None
+
+
+class PendientePublicacion(Cerrado):
+    """Una publicación sin resolver o sin programar, recuperada de la base (spec 0099)."""
+    idempotencyKey: UUID
+    idSesionPlan: Optional[UUID]
+    nombre: Optional[str]
+    detalleDisponible: bool
+    fechaProgramada: Optional[date]
+    estado: Literal["en_progreso", "creado_sin_programar", "resultado_desconocido"]
+    puedeReprogramar: bool
+    mensaje: str
+    aviso: Optional[str] = None
+
+
+class PendientesPublicacion(Cerrado):
+    pendientes: list[PendientePublicacion]

@@ -16,9 +16,9 @@
 
 Objetivo de aceptación SC-001, SC-002, SC-007 y SC-008. Sesiones editadas recuperables tras la limpieza.
 
-- [ ] T005 [US1] Reservar publicación y contenido final en una transacción en backend/app/repositories/entrenamientos_pdf.py. Resolver concurrencia y claves con contenido distinto. FR-002–005.
-- [ ] T006 [US1] Usar la revisión guardada en backend/app/services/publicacion_entrenamiento.py, persistir fases antes de llamadas y resultados después según data-model.md. FR-002, FR-003, FR-006, FR-007.
-- [ ] T007 [US1] Separar limpieza temporal y retención del plan en backend/app/repositories/entrenamientos_pdf.py, conservando operaciones inciertas. FR-005.
+- [X] T005 [US1] Reservar publicación y contenido final en una transacción en backend/app/repositories/entrenamientos_pdf.py. Resolver concurrencia y claves con contenido distinto. FR-002–005.
+- [X] T006 [US1] Usar la revisión guardada en backend/app/services/publicacion_entrenamiento.py, persistir fases antes de llamadas y resultados después según data-model.md. FR-002, FR-003, FR-006, FR-007.
+- [X] T007 [US1] Separar limpieza temporal y retención del plan en backend/app/repositories/entrenamientos_pdf.py, conservando operaciones inciertas. FR-005.
 - [ ] T008 [P] [US1] Propagar sesiones en backend/app/services/dashboard_service.py, backend/app/schemas/dashboard.py y backend/app/services/vistas_service.py. Incluir la tabla en backend/app/repositories/huella.py y renovar la instantánea de backend/app/services/dashboard_cache.py. FR-008, FR-009.
 
 ## Fase 4: Historia 2 - Consultar todo el día (P1)
@@ -37,7 +37,7 @@ Objetivo de aceptación SC-001, SC-005 y SC-006. Todas las fichas deben ser acce
 
 Objetivo de aceptación SC-003 y SC-004. Un reintento seguro conserva la identidad y solo programa.
 
-- [ ] T016 [US3] Recuperar operaciones por usuario y clave, distinguir fases abandonadas y reservar reintento condicional en backend/app/repositories/entrenamientos_pdf.py y backend/app/services/publicacion_entrenamiento.py. FR-005–007.
+- [X] T016 [US3] Recuperar operaciones por usuario y clave, distinguir fases abandonadas y reservar reintento condicional en backend/app/repositories/entrenamientos_pdf.py y backend/app/services/publicacion_entrenamiento.py. FR-005–007.
 - [ ] T017 [US3] Exponer estado local recuperable y elegibilidad de reintento en backend/app/api/v1/entrenamientos_pdf.py y backend/app/schemas/entrenamientos_pdf.py. Sin llamadas remotas al consultar. Actualizar docs/openapi-v1.json y frontend/src/api/generated/schema.d.ts. FR-006, FR-007.
 - [ ] T018 [US3] Recuperar pendientes y mostrar incertidumbre tras recarga en frontend/src/features/entrenamientos/api.ts, EntrenamientosPage.tsx y RevisionSesion.tsx. Impedir reenvíos inciertos. FR-006, FR-007.
 

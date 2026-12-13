@@ -114,4 +114,10 @@ class Garmin:
             raise
 
     def programar(self, api, identificador, fecha):
-        api.schedule_workout(identificador, fecha)
+        """Rechazado si consta que no se programó; con cualquier otro error no se sabe (spec 0099)."""
+        try:
+            api.schedule_workout(identificador, fecha)
+        except Exception as e:
+            if _rechazo(e):
+                raise Rechazado from None
+            raise

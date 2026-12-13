@@ -12,7 +12,8 @@ from app.api.app import errores
 from app.api.errors import ApiErrorException
 from app.config import settings as s
 from app.integrations.ollama_local import IaNoDisponible
-from app.schemas.entrenamientos_pdf import ImportacionPdf, PublicacionPdf, ResultadoPublicacionPdf
+from app.schemas.entrenamientos_pdf import (ImportacionPdf, PendientesPublicacion, PublicacionPdf,
+                                          ResultadoPublicacionPdf)
 from app.services.importador_pdf_entrenamientos import PdfNoValido, SinSesiones
 from app.services.publicacion_entrenamiento import NoCompatible
 
@@ -45,6 +46,12 @@ async def interpretar(request: Request):
         raise ApiErrorException(422, "sin_sesiones", str(e)) from None
     except IaNoDisponible as e:
         raise ApiErrorException(503, "sin_ia", str(e)) from None
+
+
+@router.get("/publicaciones", response_model=PendientesPublicacion)
+def pendientes(request: Request):
+    """Publicaciones sin resolver o sin programar. Solo lee la base local."""
+    return request.app.state.publicador.pendientes()
 
 
 @router.post("/publicaciones", response_model=ResultadoPublicacionPdf, responses=errores(404))

@@ -3145,8 +3145,7 @@
        {
         "type": "null"
        }
-      ],
-      "title": "Garmin"
+      ]
      },
      "id": {
       "format": "uuid",
@@ -3161,8 +3160,7 @@
        {
         "type": "null"
        }
-      ],
-      "title": "Local"
+      ]
      },
      "motivo": {
       "title": "Motivo",
@@ -3407,8 +3405,7 @@
        {
         "type": "null"
        }
-      ],
-      "title": "Comparacion"
+      ]
      },
      "conflictos": {
       "title": "Conflictos",
@@ -3422,8 +3419,7 @@
        {
         "type": "null"
        }
-      ],
-      "title": "Descarga"
+      ]
      },
      "inciertas": {
       "title": "Inciertas",
@@ -6564,8 +6560,7 @@
        {
         "type": "null"
        }
-      ],
-      "title": "Descarga"
+      ]
      },
      "sesiones": {
       "items": {
@@ -6674,7 +6669,8 @@
        {
         "type": "null"
        }
-      ]
+      ],
+      "default": null
      },
      "kmDia": {
       "additionalProperties": {

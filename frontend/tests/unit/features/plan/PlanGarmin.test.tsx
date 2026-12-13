@@ -6,6 +6,7 @@ import { Providers } from '@/app/providers';
 import type { Vistas } from '@/api/types';
 import * as api from '@/features/plan/api';
 import { PlanGarmin } from '@/features/plan/PlanGarmin';
+import { fuenteFalsa } from '@/test/render';
 
 vi.mock('@/features/plan/api');
 
@@ -21,7 +22,7 @@ const descarga = {
 };
 const pintar = () =>
   render(
-    <Providers>
+    <Providers fuente={fuenteFalsa()}>
       <PlanGarmin v={vistas} />
     </Providers>,
   );

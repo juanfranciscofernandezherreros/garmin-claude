@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Providers } from '@/app/providers';
 import * as api from '@/features/plan/api';
 import { SincronizarPlanGarmin } from '@/features/plan/SincronizarPlanGarmin';
+import { fuenteFalsa } from '@/test/render';
 
 vi.mock('@/features/plan/api');
 
@@ -23,7 +24,7 @@ const operacion: api.Operacion = {
 };
 const pintar = () =>
   render(
-    <Providers>
+    <Providers fuente={fuenteFalsa()}>
       <SincronizarPlanGarmin selecciones={[{ diferenciaId: 'd1', decision: 'conservar_plan' }]} onHecho={() => {}} />
     </Providers>,
   );

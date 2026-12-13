@@ -82,7 +82,7 @@ export function ComparacionPlanGarmin({ intervalo }: { intervalo: Intervalo }) {
   const { data, error } = useDiferencias();
   const recargar = useRecargaPlanGarmin();
   const [filtro, setFiltro] = useState<'pendientes' | Diferencia['tipo']>('pendientes');
-  const [elegidas, setElegidas] = useState<Record<string, Decision>>({});
+  const [elegidas, setElegidas] = useState<Record<string, Decision | undefined>>({});
   const [comparando, setComparando] = useState(false);
   const [aviso, setAviso] = useState('');
 
@@ -104,7 +104,10 @@ export function ComparacionPlanGarmin({ intervalo }: { intervalo: Intervalo }) {
   const lista = todas.filter((d) =>
     filtro === 'pendientes' ? d.tipo !== 'coincidente' && d.decision !== 'conservar_ambas' : d.tipo === filtro,
   );
-  const selecciones = todas.flatMap((d) => (elegidas[d.id] ? [{ diferenciaId: d.id, decision: elegidas[d.id]! }] : []));
+  const selecciones = todas.flatMap((d) => {
+    const decision = elegidas[d.id];
+    return decision ? [{ diferenciaId: d.id, decision }] : [];
+  });
 
   return (
     <Card title="Sincronizar plan" id="garmin-diferencias" className="md:col-span-12">
@@ -149,12 +152,7 @@ export function ComparacionPlanGarmin({ intervalo }: { intervalo: Intervalo }) {
                   d={d}
                   elegida={elegidas[d.id] ?? ''}
                   elegir={(v) =>
-                    setElegidas((previas) => {
-                      const nuevas = { ...previas };
-                      if (v) nuevas[d.id] = v as Decision;
-                      else delete nuevas[d.id];
-                      return nuevas;
-                    })
+                    setElegidas((previas) => ({ ...previas, [d.id]: (v || undefined) as Decision | undefined }))
                   }
                 />
               ))}

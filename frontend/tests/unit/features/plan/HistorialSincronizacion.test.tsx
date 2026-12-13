@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Providers } from '@/app/providers';
 import * as api from '@/features/plan/api';
 import { HistorialSincronizacion } from '@/features/plan/HistorialSincronizacion';
+import { fuenteFalsa } from '@/test/render';
 
 vi.mock('@/features/plan/api');
 
@@ -23,7 +24,7 @@ const operacion = (estado: api.Operacion['estado']): api.Operacion => ({
 });
 const pintar = () =>
   render(
-    <Providers>
+    <Providers fuente={fuenteFalsa()}>
       <HistorialSincronizacion />
     </Providers>,
   );

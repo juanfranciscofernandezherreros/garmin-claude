@@ -795,7 +795,10 @@ export interface components {
         };
         /** Bloqueo */
         Bloqueo: {
-            /** Diferenciaid */
+            /**
+             * Diferenciaid
+             * Format: uuid
+             */
             diferenciaId: string;
             /** Motivo */
             motivo: string;
@@ -1179,9 +1182,15 @@ export interface components {
             actualizada: boolean;
             /** Consultadaen */
             consultadaEn: string | null;
-            /** Desde */
+            /**
+             * Desde
+             * Format: date
+             */
             desde: string;
-            /** Hasta */
+            /**
+             * Hasta
+             * Format: date
+             */
             hasta: string;
             /** Incompletas */
             incompletas: number;
@@ -1358,20 +1367,24 @@ export interface components {
             /** Bloqueo */
             bloqueo: string | null;
             /** Decision */
-            decision: "conservar_plan" | "conservar_garmin" | "conservar_ambas" | "cancelar" | null;
-            /** Garmin */
+            decision: ("conservar_plan" | "conservar_garmin" | "conservar_ambas" | "cancelar") | null;
             garmin: components["schemas"]["LadoDiferencia"] | null;
-            /** Id */
+            /**
+             * Id
+             * Format: uuid
+             */
             id: string;
-            /** Local */
             local: components["schemas"]["LadoDiferencia"] | null;
             /** Motivo */
             motivo: string;
             /** Opciones */
             opciones: components["schemas"]["OpcionDiferencia"][];
             /** Sugerida */
-            sugerida: "conservar_plan" | "conservar_garmin" | "conservar_ambas" | "cancelar" | null;
-            /** Tipo */
+            sugerida: ("conservar_plan" | "conservar_garmin" | "conservar_ambas" | "cancelar") | null;
+            /**
+             * Tipo
+             * @enum {string}
+             */
             tipo: "coincidente" | "solo_local" | "solo_garmin" | "modificada" | "cancelada" | "posible_duplicado" | "conflicto";
         };
         /**
@@ -1435,11 +1448,9 @@ export interface components {
         };
         /** EstadoSincronizacion */
         EstadoSincronizacion: {
-            /** Comparacion */
             comparacion: components["schemas"]["UltimaComparacion"] | null;
             /** Conflictos */
             conflictos: number;
-            /** Descarga */
             descarga: components["schemas"]["Descarga"] | null;
             /** Inciertas */
             inciertas: number;
@@ -1662,9 +1673,15 @@ export interface components {
         };
         /** Intervalo */
         Intervalo: {
-            /** Desde */
+            /**
+             * Desde
+             * Format: date
+             */
             desde: string;
-            /** Hasta */
+            /**
+             * Hasta
+             * Format: date
+             */
             hasta: string;
         };
         /** KmSemana */
@@ -1717,9 +1734,15 @@ export interface components {
             cancelada: boolean;
             /** Conpasos */
             conPasos: boolean;
-            /** Deporte */
+            /**
+             * Deporte
+             * @enum {string}
+             */
             deporte: "carrera" | "otro";
-            /** Fecha */
+            /**
+             * Fecha
+             * Format: date
+             */
             fecha: string;
             /** Titulo */
             titulo: string;
@@ -1903,14 +1926,20 @@ export interface components {
         };
         /** OpcionDiferencia */
         OpcionDiferencia: {
-            /** Decision */
+            /**
+             * Decision
+             * @enum {string}
+             */
             decision: "conservar_plan" | "conservar_garmin" | "conservar_ambas" | "cancelar";
             /** Operaciones */
             operaciones: components["schemas"]["OperacionPrevista"][];
         };
         /** OperacionPlan */
         OperacionPlan: {
-            /** Accion */
+            /**
+             * Accion
+             * @enum {string}
+             */
             accion: "crear" | "actualizar" | "cancelar";
             /** Actualizadaen */
             actualizadaEn: string;
@@ -1920,13 +1949,25 @@ export interface components {
             creadaEn: string;
             /** Diferenciaid */
             diferenciaId: string | null;
-            /** Direccion */
+            /**
+             * Direccion
+             * @enum {string}
+             */
             direccion: "a_garmin" | "a_plan";
-            /** Estado */
+            /**
+             * Estado
+             * @enum {string}
+             */
             estado: "pendiente" | "confirmada" | "en_curso" | "aplicada" | "rechazada" | "error" | "incierta" | "resuelta";
-            /** Fecha */
+            /**
+             * Fecha
+             * Format: date
+             */
             fecha: string;
-            /** Id */
+            /**
+             * Id
+             * Format: uuid
+             */
             id: string;
             /** Resultado */
             resultado: string | null;
@@ -1935,9 +1976,15 @@ export interface components {
         };
         /** OperacionPrevista */
         OperacionPrevista: {
-            /** Accion */
+            /**
+             * Accion
+             * @enum {string}
+             */
             accion: "crear" | "actualizar" | "cancelar";
-            /** Direccion */
+            /**
+             * Direccion
+             * @enum {string}
+             */
             direccion: "a_garmin" | "a_plan";
         };
         /** Orden */
@@ -2237,7 +2284,6 @@ export interface components {
          * @description Lo descargado del calendario de Garmin (spec 0100).
          */
         PlanGarminVista: {
-            /** Descarga */
             descarga: components["schemas"]["Descarga"] | null;
             /** Sesiones */
             sesiones: components["schemas"]["SesionGarmin"][];
@@ -2282,6 +2328,7 @@ export interface components {
             };
             /** Fases */
             fases: components["schemas"]["Fase"][];
+            /** @default null */
             garmin?: components["schemas"]["PlanGarminVista"] | null;
             /** Kmdia */
             kmDia: {
@@ -2493,10 +2540,13 @@ export interface components {
          * @description «consultar» solo lee Garmin; «manual» apunta lo que la persona ha comprobado. Ninguna reenvía nada.
          */
         Resolucion: {
-            /** Modo */
+            /**
+             * Modo
+             * @enum {string}
+             */
             modo: "consultar" | "manual";
             /** Resultado */
-            resultado?: "aplicada" | "no_aplicada" | null;
+            resultado?: ("aplicada" | "no_aplicada") | null;
         };
         /** ResultadoDescarga */
         ResultadoDescarga: {
@@ -2632,9 +2682,15 @@ export interface components {
         };
         /** Seleccion */
         Seleccion: {
-            /** Decision */
+            /**
+             * Decision
+             * @enum {string}
+             */
             decision: "conservar_plan" | "conservar_garmin" | "conservar_ambas" | "cancelar";
-            /** Diferenciaid */
+            /**
+             * Diferenciaid
+             * Format: uuid
+             */
             diferenciaId: string;
         };
         /** Semana */
@@ -2808,17 +2864,35 @@ export interface components {
          * @description Una sesión descargada: nada que Garmin no haya entregado.
          */
         SesionGarmin: {
-            /** Cancelada */
+            /**
+             * Cancelada
+             * @default false
+             */
             cancelada?: boolean;
-            /** Deporte */
+            /**
+             * Deporte
+             * @enum {string}
+             */
             deporte: "carrera" | "otro";
-            /** Desaparecida */
+            /**
+             * Desaparecida
+             * @default false
+             */
             desaparecida?: boolean;
-            /** Detalle */
+            /**
+             * Detalle
+             * @enum {string}
+             */
             detalle: "completo" | "incompleto";
-            /** Fecha */
+            /**
+             * Fecha
+             * Format: date
+             */
             fecha: string;
-            /** Id */
+            /**
+             * Id
+             * Format: uuid
+             */
             id: string;
             /** Pasos */
             pasos: (components["schemas"]["PasoPdf"] | components["schemas"]["RepeticionPdf"])[] | null;
@@ -3045,9 +3119,15 @@ export interface components {
         UltimaComparacion: {
             /** Comparadaen */
             comparadaEn: string;
-            /** Desde */
+            /**
+             * Desde
+             * Format: date
+             */
             desde: string;
-            /** Hasta */
+            /**
+             * Hasta
+             * Format: date
+             */
             hasta: string;
         };
         /** Umbral */
@@ -4964,367 +5044,6 @@ export interface operations {
             };
         };
     };
-    poner_api_v1_plan__seccion___clave__put: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                seccion: "carreras" | "semanas" | "detalle" | "dias" | "textos";
-                clave: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PlanEntrada"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PlanVersion"];
-                };
-            };
-            /** @description Petición o regla no válida */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Origen, host o cabecera no permitidos */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Ha cambiado o ya está en marcha */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Datos que no cumplen el esquema */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Error interno */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Dependencia no disponible */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-        };
-    };
-    borrar_api_v1_plan__seccion___clave__delete: {
-        parameters: {
-            query: {
-                expected_version: string;
-            };
-            header?: never;
-            path: {
-                seccion: "carreras" | "semanas" | "detalle" | "dias" | "textos";
-                clave: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PlanVersion"];
-                };
-            };
-            /** @description Petición o regla no válida */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Origen, host o cabecera no permitidos */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description El recurso no existe */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Ha cambiado o ya está en marcha */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Datos que no cumplen el esquema */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Error interno */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Dependencia no disponible */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-        };
-    };
-    sincronizar_api_v1_sync_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["SyncPeticion"] | null;
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SyncResponse"];
-                };
-            };
-            /** @description Petición o regla no válida */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Origen, host o cabecera no permitidos */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Ha cambiado o ya está en marcha */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Datos que no cumplen el esquema */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Error interno */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Dependencia no disponible */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-        };
-    };
-    vistas_api_v1_vistas_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VistasResponse"];
-                };
-            };
-            /** @description Origen, host o cabecera no permitidos */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Error interno */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Dependencia no disponible */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-        };
-    };
-    ficha_de_actividad_api_v1_vistas_actividad__actividad_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                actividad_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DetalleActividadResponse"];
-                };
-            };
-            /** @description Origen, host o cabecera no permitidos */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description El recurso no existe */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Datos que no cumplen el esquema */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Error interno */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-            /** @description Dependencia no disponible */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiError"];
-                };
-            };
-        };
-    };
     comparar_api_v1_plan_garmin_comparacion_post: {
         parameters: {
             query?: never;
@@ -5957,6 +5676,367 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description El recurso no existe */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    poner_api_v1_plan__seccion___clave__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                seccion: "carreras" | "semanas" | "detalle" | "dias" | "textos";
+                clave: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanVersion"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    borrar_api_v1_plan__seccion___clave__delete: {
+        parameters: {
+            query: {
+                expected_version: string;
+            };
+            header?: never;
+            path: {
+                seccion: "carreras" | "semanas" | "detalle" | "dias" | "textos";
+                clave: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanVersion"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description El recurso no existe */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    sincronizar_api_v1_sync_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SyncPeticion"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncResponse"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    vistas_api_v1_vistas_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VistasResponse"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ficha_de_actividad_api_v1_vistas_actividad__actividad_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                actividad_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetalleActividadResponse"];
                 };
             };
             /** @description Origen, host o cabecera no permitidos */

@@ -136,3 +136,13 @@ Claude Code puede implementar, corregir dentro del alcance aprobado, probar y do
 - **Interpretaciones para revisar**: Garmin no tiene estado «cancelada», así que se renombra con «Cancelada · »; la comparación solo mira las sesiones estructuradas (`plan_sesiones`), no la previsión base, y no hay acción para vincularlas a ella; un entrenamiento programado en varias fechas no se actualiza ni se cancela; recrear una sesión desaparecida sube una plantilla nueva.
 - **Antes de usarlo**: aplicar `backend/db/migrations/0100_plan_garmin.sql` tras una copia verificada.
 
+## Verificación parcial y parada (2026-12-13)
+
+El propietario autorizó verificar y después mandó saltarse las pruebas. Lo anterior sobre «sin verificar nada» queda sustituido por esto:
+
+- **En OK**: tipos, lint, formato (ficheros tocados), Vitest (118), compilación, `comprobar.py contrato` y regeneración de `schema.d.ts`.
+- **Backend**: 490 pruebas con 15 fallos. Corregidos los de contrato y los de datos de prueba (una sesión local sin `garmin_id` y la migración 0100 tras recrear la tabla); repetidos esos módulos, solo quedaban cinco de `tests.performance.auditoria.test_web`, que se ejecutaron sin `frontend/dist` y no se repitieron después de compilar.
+- **Playwright**: 30 bien y 28 mal por las rutas `plan-garmin` sin respuesta en `tests/e2e/servidor.cjs`; añadidas, sin repetir. El puerto 5290 está reservado por Windows: usar `GARMIN_E2E_PUERTO`.
+- **Sin hacer**: `comprobar.py coherencia`, `specs`, `docs` y `ci`, revisión en navegador y accesibilidad manual.
+- Las tareas siguen en `[ ]` y la spec no se cierra.
+

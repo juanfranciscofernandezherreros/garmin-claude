@@ -30,8 +30,8 @@ class AplicacionTest(BaseEfimera):
 
     def sesion_local(self, fecha, nombre="Rodaje"):
         self.sql("INSERT INTO garmin.plan_sesiones (id, user_id, clave, origen_id, fecha, contenido, estado, fase, "
-                 "huella) SELECT CAST(:i AS UUID), id, gen_random_uuid(), gen_random_uuid(), CAST(:f AS DATE), "
-                 "CAST(:c AS JSONB), 'programado', 'resuelta', :h FROM garmin.users WHERE username = 'prueba'",
+                 "garmin_id, huella) SELECT CAST(:i AS UUID), id, gen_random_uuid(), gen_random_uuid(), CAST(:f AS DATE), "
+                 "CAST(:c AS JSONB), 'programado', 'resuelta', 'manual-sin-garmin', :h FROM garmin.users WHERE username = 'prueba'",
                  i=str(uuid.uuid4()), f=fecha, c=json.dumps({"nombre": nombre, "deporte": "carrera", "pasos": pasos()}),
                  h=str(uuid.uuid4()))
 

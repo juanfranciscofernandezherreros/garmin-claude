@@ -164,4 +164,4 @@ Limitaciones:
 - 2026-12-13 — el propietario autoriza que Claude Code prepare el `handoff.md` en lugar de Codex (transferencia de la spec 0084) antes de implementar.
 - 2026-12-13 — implementación terminada (T001–T029) y verificada solo con pruebas focalizadas; la spec sigue `en curso` hasta la auditoría independiente.
 - 2026-12-13 — probando con un PDF real, la lectura se rehace por posición y con reglas fijas para la notación habitual, con la IA local solo como respaldo (el propietario aclara a la auditoría que es desarrollo dentro del diseño aprobado).
-- 2026-12-13 — auditoría de Codex `BLOQUEADA` (A-001 aceptado; A-002 a A-006). El propietario decide: reintento de la programación, no inventar la duración y no ejecutar `comprobar.py ci`. Corregidos en T030–T034.
+- 2026-12-13 — auditoría de Codex `BLOQUEADA` (A-001 y A-004 aceptados por el propietario; A-002, A-003, A-005 y A-006 abiertos). El propietario decide: reintento de la programación, no inventar la duración y no ejecutar `comprobar.py ci`. Corregidos en T030–T034.

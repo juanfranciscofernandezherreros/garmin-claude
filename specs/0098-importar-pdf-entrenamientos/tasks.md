@@ -125,6 +125,6 @@ description: "Tareas para importar un PDF mensual de entrenamientos y publicar u
 
 - [X] T030 A-002: reintento idempotente de la programación (API, web y pruebas).
 - [X] T031 A-003: una casilla de más de 2.000 caracteres se avisa y no se puede crear.
-- [X] T032 A-004: nombre y deporte de la IA contrastados con el texto.
+- [X] T032 A-004: aceptado por el propietario como limitación del respaldo con IA; sin cambios.
 - [X] T033 A-006: sin duración estimada para distancias sin ritmo.
 - [X] T034 A-001 y A-005: registro de la spec alineado y documentación regenerada.

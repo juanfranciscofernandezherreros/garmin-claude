@@ -2,7 +2,7 @@
 
 **Carpeta**: `specs/0100-sincronizacion-plan-garmin/` | **Fecha**: 2026-12-13 | **Spec**: [spec.md](spec.md)
 
-**Estado**: borrador pendiente de aprobación del plan
+**Estado**: aprobado por el propietario el 2026-12-13
 
 ## Resumen
 
@@ -78,6 +78,6 @@ frontend/tests/                  # unitarias, navegador y accesibilidad
 
 ## Puertas
 
-- La spec permanece en `borrador` hasta aprobación explícita.
-- Este plan queda pendiente de aprobación antes de generar `tasks.md`.
+- La spec queda en `aprobada` tras la aprobación explícita del propietario.
+- Este plan queda aprobado y permite generar `tasks.md`.
 - La implementación no comienza con este plan; requiere aprobación de spec y plan.

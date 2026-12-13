@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — Correcciones de la auditoría y sin sesiones duplicadas (spec 0099, en curso, sin verificar)
+- **Qué:** una respuesta ilegible de Garmin ya no cuenta como rechazo; dos recuperaciones a la vez no programan dos veces; un envío que nunca salió no bloquea la sesión; PLAN, Hoy y Agenda enseñan lo que quedó sin confirmar; una ficha solo figura como hecha con una sola sesión y una sola actividad; y la misma sesión en la misma fecha no se vuelve a subir aunque venga de otra carga del PDF o con otro nombre.
+- **Por qué:** auditoría de Codex (H01–H05) y petición del propietario.
+- **Ficheros:** `backend/` (adaptador, repositorios, publicador, esquema y migración, vistas), `frontend/src/`, `docs/openapi-v1.json`, tipos generados y `specs/0099-plan-multisesion/`.
+- **Verificación:** ninguna, por orden del propietario. Pendiente la reauditoría.
+
 ## 2026-12-13 — PLAN con varias sesiones por día (spec 0099, en curso, sin verificar)
 - **Qué:** lo publicado desde Entrenamientos se guarda en la base con la versión confirmada y aparece en PLAN, Hoy y Agenda junto a la previsión, con su propia ficha; lo que quedó sin programar o sin resolver se recupera en Entrenamientos y solo se reintenta la programación cuando consta que faltaba.
 - **Por qué:** petición del propietario: consultar juntas las sesiones de un día sin perder el plan ni lo que de verdad se envió.

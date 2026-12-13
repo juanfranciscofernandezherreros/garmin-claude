@@ -122,7 +122,7 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
 | P1 | Incorporar altas, cambios y cancelaciones realizados directamente en Garmin Connect | Análisis de sincronización | media | pendiente |
-| P2 | Detectar duplicados entre importaciones independientes del mismo PDF | 0098/P6 | media | en curso (spec 0099, T024) |
+| P2 | Detectar duplicados entre importaciones independientes del mismo PDF | 0098/P6 | media | en curso (spec 0099, T024; implementado sin verificar) |
 | P3 | Vincular una publicación con la previsión base equivalente para que cuente una sola vez (la base es texto libre; choca con la regla aditiva de FR-004) | Auditoría 0099 | media | pendiente |
 
 ## Registro de cambios de la spec
@@ -132,3 +132,4 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 - 2026-12-13 — El propietario aprueba el plan técnico y las 20 tareas T001–T020. Autoriza a Claude Code a implementar. Por orden global del propietario, no crear ni ejecutar pruebas, CI o validadores sin petición expresa. Véase [handoff.md](handoff.md).
 - 2026-12-13 — Claude Code implementa T001–T020 en local, sin pruebas ni comprobaciones por orden del propietario. La spec sigue `en curso`: no se cierra hasta verificar SC-001–008 y la auditoría independiente.
 - 2026-12-13 — Auditoría de Codex: `BLOQUEADA` (H01–H05, véase [audit.md](audit.md)). El propietario pide corregirlos y **amplía el alcance** con la prevención de sesiones duplicadas (FR-005, SC-003, FR-006; tareas T021–T027). Sigue vigente la orden de no probar. Queda por aclarar la identidad de la previsión base (FR-001 frente al contrato).
+- 2026-12-13 — Claude Code implementa T021–T027 (H01–H05 y duplicados), sin pruebas ni comprobaciones por orden del propietario. Pendiente la reauditoría.

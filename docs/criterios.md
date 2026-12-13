@@ -697,4 +697,4 @@ Ejemplos de clasificación (FR-011): una errata en el README es `menor` y basta 
 
 ## Pendientes de veredicto
 
-La spec 0099 sigue en curso y **sin verificar** por orden del propietario: SC-001 a SC-008 están implementados, pero ninguno se ha comprobado y no tienen todavía fila en la tabla. Al verificarlos se añade una fila por cada uno.
+La spec 0099 sigue en curso y **sin verificar** por orden del propietario: SC-001 a SC-008 están implementados (incluida la ampliación de SC-003 contra duplicados, con los casos de aceptación de `audit.md`), pero ninguno se ha comprobado y no tienen todavía fila en la tabla. Al verificarlos se añade una fila por cada uno.

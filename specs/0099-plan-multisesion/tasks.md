@@ -50,13 +50,13 @@ Objetivo de aceptación SC-003 y SC-004. Un reintento seguro conserva la identid
 
 ## Fase 7: Corrección de la auditoría y duplicados (encargo del propietario, 2026-12-13)
 
-- [ ] T021 Exigir evidencia de rechazo tras enviar a Garmin y conservar la incertidumbre ante respuestas ilegibles. H01.
-- [ ] T022 Condicionar el cierre y cada transición al intento, la fase y la caducidad leídos. H02.
-- [ ] T023 Liberar en la nueva confirmación las reservas caducadas que no llegaron a enviar. H03.
-- [ ] T024 Impedir la publicación repetida por usuario, fecha y contenido, con índice único, migración y aviso en la web. FR-005, SC-003.
-- [ ] T025 Propagar la programación incierta y el resultado desconocido a PLAN, Agenda, Hoy y la confirmación. H04.
-- [ ] T026 Atribuir cumplimiento individual solo con una candidata en ambos sentidos. H05.
-- [ ] T027 Contrato, documentación y transferencia para la reauditoría.
+- [X] T021 Exigir evidencia de rechazo tras enviar a Garmin y conservar la incertidumbre ante respuestas ilegibles. H01.
+- [X] T022 Condicionar el cierre y cada transición al intento, la fase y la caducidad leídos. H02.
+- [X] T023 Liberar en la nueva confirmación las reservas caducadas que no llegaron a enviar. H03.
+- [X] T024 Impedir la publicación repetida por usuario, fecha y contenido, con índice único, migración y aviso en la web. FR-005, SC-003.
+- [X] T025 Propagar la programación incierta y el resultado desconocido a PLAN, Agenda, Hoy y la confirmación. H04.
+- [X] T026 Atribuir cumplimiento individual solo con una candidata en ambos sentidos. H05.
+- [X] T027 Contrato, documentación y transferencia para la reauditoría.
 
 ## Dependencias y orden
 

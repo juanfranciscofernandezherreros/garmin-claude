@@ -1,0 +1,55 @@
+# Tareas 0099 — PLAN multisesión
+
+Pendientes de aprobación del plan. Los escenarios de quickstart.md describen aceptación futura. No ejecutar pruebas ni validadores sin instrucción expresa.
+
+## Fase 1: Preparación
+
+- [ ] T001 Revisar los contratos de 0098 en backend/app/services/publicacion_entrenamiento.py y la retención de backend/app/repositories/entrenamientos_pdf.py frente a data-model.md.
+
+## Fase 2: Base (bloquea las historias)
+
+- [ ] T002 Crear backend/db/migrations/0099_plan_sesiones.sql y actualizar backend/db/schema.sql con las restricciones de data-model.md para SesionPlan.id, SesionPlan.user_id, SesionPlan.clave, SesionPlan.origen_id, SesionPlan.fecha, SesionPlan.contenido, SesionPlan.estado, SesionPlan.fase, SesionPlan.garmin_id, SesionPlan.creado_en y SesionPlan.actualizado. FR-001–005, FR-009.
+- [ ] T003 Migrar históricos por clave sin duplicar ni reconstruir pasos en backend/db/migrations/0099_plan_sesiones.sql. Documentar reversión conservando filas en specs/0099-plan-multisesion/data-model.md. FR-013.
+- [ ] T004 [P] Añadir en backend/app/repositories/training_plan.py lectura por usuario y fecha, con orden estable y sin exponer claves internas. FR-001, FR-008.
+
+## Fase 3: Historia 1 - Conservar la versión confirmada (P1)
+
+Objetivo de aceptación SC-001, SC-002, SC-007 y SC-008. Sesiones editadas recuperables tras la limpieza.
+
+- [ ] T005 [US1] Reservar publicación y contenido final en una transacción en backend/app/repositories/entrenamientos_pdf.py. Resolver concurrencia y claves con contenido distinto. FR-002–005.
+- [ ] T006 [US1] Usar la revisión guardada en backend/app/services/publicacion_entrenamiento.py, persistir fases antes de llamadas y resultados después según data-model.md. FR-002, FR-003, FR-006, FR-007.
+- [ ] T007 [US1] Separar limpieza temporal y retención del plan en backend/app/repositories/entrenamientos_pdf.py, conservando operaciones inciertas. FR-005.
+- [ ] T008 [P] [US1] Propagar sesiones en backend/app/services/dashboard_service.py, backend/app/schemas/dashboard.py y backend/app/services/vistas_service.py. Incluir la tabla en backend/app/repositories/huella.py y renovar la instantánea de backend/app/services/dashboard_cache.py. FR-008, FR-009.
+
+## Fase 4: Historia 2 - Consultar todo el día (P1)
+
+Objetivo de aceptación SC-001, SC-005 y SC-006. Todas las fichas deben ser accesibles y cada actividad contará una vez.
+
+- [ ] T009 [US2] Crear agrupación diaria en backend/app/domain/calculations/plan_diario.py conservando dia_plan para previsión base y nutrición. Incluir descansos y fechas fuera del intervalo. FR-001, FR-004, FR-008.
+- [ ] T010 [US2] Resolver correspondencias inequívocas y cumplimiento en backend/app/domain/calculations/plan_semana.py y agenda.py. Separar días, sesiones y kilómetros. FR-011, FR-012.
+- [ ] T011 [US2] Exponer diasPorFecha, límites y detalle histórico según contracts/vistas.md en backend/app/services/proyeccion_vistas.py y backend/app/schemas/formas.py. Actualizar versión, docs/openapi-v1.json y frontend/src/api/generated/schema.d.ts. FR-008, FR-013.
+- [ ] T012 [US2] Mostrar recuentos, títulos, procedencia y pendientes en frontend/src/features/plan/Calendario.tsx. Sustituir la selección de la primera actividad por el acceso al día. FR-010.
+- [ ] T013 [US2] Implementar lista y detalle por identidad en frontend/src/features/fichas/FichaSesion.tsx y useFicha.ts. Preservar fecha, mes, foco, teclado y navegación móvil. FR-010.
+- [ ] T014 [P] [US2] Consumir el mismo resultado diario en frontend/src/features/hoy/HoyPage.tsx, frontend/src/features/agenda/AgendaPage.tsx y frontend/src/features/plan/Cumplimiento.tsx. FR-011, FR-012.
+- [ ] T015 [P] [US2] Invalidar vistas tras ambas acciones en frontend/src/features/entrenamientos/RevisionSesion.tsx con frontend/src/api/queryKeys.ts y etagCache.ts. Ofrecer recarga sin reenvío. FR-009.
+
+## Fase 5: Historia 3 - Recuperar una publicación parcial (P1)
+
+Objetivo de aceptación SC-003 y SC-004. Un reintento seguro conserva la identidad y solo programa.
+
+- [ ] T016 [US3] Recuperar operaciones por usuario y clave, distinguir fases abandonadas y reservar reintento condicional en backend/app/repositories/entrenamientos_pdf.py y backend/app/services/publicacion_entrenamiento.py. FR-005–007.
+- [ ] T017 [US3] Exponer estado local recuperable y elegibilidad de reintento en backend/app/api/v1/entrenamientos_pdf.py y backend/app/schemas/entrenamientos_pdf.py. Sin llamadas remotas al consultar. Actualizar docs/openapi-v1.json y frontend/src/api/generated/schema.d.ts. FR-006, FR-007.
+- [ ] T018 [US3] Recuperar pendientes y mostrar incertidumbre tras recarga en frontend/src/features/entrenamientos/api.ts, EntrenamientosPage.tsx y RevisionSesion.tsx. Impedir reenvíos inciertos. FR-006, FR-007.
+
+## Fase 6: Registro y cierre
+
+- [ ] T019 Documentar comportamiento, límites y evidencias disponibles en ARQUITECTURA.md, CHANGELOG.md, docs/criterios.md y specs/README.md. Registrar SC-001–008 sin declarar superado lo no comprobado.
+- [ ] T020 Registrar pendientes y cierre cuando corresponda en specs/0099-plan-multisesion/spec.md. Preparar handoff.md para auditoría independiente por riesgo crítico. Sin regenerar ingeniería inversa salvo orden expresa.
+
+## Dependencias y orden
+
+T001 → T002 → T003/T004 → T005–T008 → T009–T015 → T016–T018 → T019–T020. T008 puede avanzar tras T004. T014 y T015 pueden avanzar tras T011. Entregar las tres historias juntas para no habilitar escrituras sin recuperación.
+
+## Notas
+
+[P] indica trabajo separable. Claude Code implementará tras la aprobación del plan. No modificar objetivos deportivos ni programar cargas automáticas.

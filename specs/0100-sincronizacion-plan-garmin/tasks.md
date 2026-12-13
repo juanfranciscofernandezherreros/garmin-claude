@@ -21,10 +21,10 @@
 
 **Objetivo**: persistencia, aislamiento, idempotencia y estados comunes.
 
-- [ ] T005 Crear la migración aditiva y el esquema de copia, diferencias, operaciones y estado de descarga en `backend/db/migrations/0100_plan_garmin.sql` y `backend/db/schema.sql`.
-- [ ] T006 Implementar el repositorio de sesiones Garmin y estado de descarga, filtrado por usuario e intervalo, en `backend/app/repositories/plan_garmin.py`.
-- [ ] T007 Implementar el repositorio de diferencias y operaciones con transiciones condicionadas por intento, usuario y estado en `backend/app/repositories/sincronizacion_plan.py`.
-- [ ] T008 [P] Implementar normalización, huellas, equivalencia inequívoca y clasificación de desapariciones sin borrado físico en `backend/app/domain/calculations/comparacion_plan.py`.
+- [ ] T005 Crear la migración aditiva según `data-model.md` para `CopiaSesionGarmin.garmin_id`, `CopiaSesionGarmin.estado_detalle`, `DiferenciaPlanGarmin.tipo`, `DiferenciaPlanGarmin.decision`, `OperacionPlanGarmin.estado`, `OperacionPlanGarmin.intento` y `EstadoDescargaPlan` en `backend/db/migrations/0100_plan_garmin.sql` y `backend/db/schema.sql`.
+- [ ] T006 Implementar el repositorio según `data-model.md` para `CopiaSesionGarmin.user_id`, `CopiaSesionGarmin.fecha`, `CopiaSesionGarmin.consultada_en` y `EstadoDescargaPlan` en `backend/app/repositories/plan_garmin.py`, filtrado por usuario e intervalo.
+- [ ] T007 Implementar el repositorio según `data-model.md` para `DiferenciaPlanGarmin.huella_local`, `DiferenciaPlanGarmin.huella_garmin`, `DiferenciaPlanGarmin.comparada_en`, `OperacionPlanGarmin.confirmada_en`, `OperacionPlanGarmin.resultado_resumido` y sus transiciones condicionadas por usuario, estado e intento en `backend/app/repositories/sincronizacion_plan.py`.
+- [ ] T008 [P] Implementar normalización, huellas, equivalencia inequívoca y clasificación de desapariciones sin borrado físico según `DiferenciaPlanGarmin.tipo` y `DiferenciaPlanGarmin.decision` de `data-model.md` en `backend/app/domain/calculations/comparacion_plan.py`.
 - [ ] T009 Añadir pruebas de migración, aislamiento, reejecución, unicidad y transiciones inciertas en `backend/tests/integration/test_sincronizacion_plan.py`.
 
 **Punto de control**: la base no duplica sesiones, filtra por usuario y no permite transiciones obsoletas.
@@ -81,7 +81,7 @@
 - [ ] T029 [US3] Mostrar progreso y resultado individual sin reenvío automático en `frontend/src/features/plan/EstadoSincronizacion.tsx`.
 - [ ] T030 [US3] Invalidar PLAN, comparación y estado tras una aplicación confirmada en `frontend/src/api/queryKeys.ts` y `frontend/src/features/plan/usePlanGarmin.ts`.
 - [ ] T031 [US3] Cubrir confirmación parcial, no escritura previa, idempotencia, concurrencia, posibles duplicados, cancelación lógica y resultado incierto en `backend/tests/integration/test_aplicacion_plan_garmin.py`.
-- [ ] T032 [US3] Cubrir confirmación, conflictos, interrupción y ausencia de doble envío en `frontend/tests/unit/features/plan/SincronizarPlanGarmin.test.tsx` y `frontend/tests/e2e/plan-garmin.spec.ts`.
+- [ ] T032 [US3] Cubrir confirmación, conflictos, interrupción, ausencia de doble envío y acceso a pendientes, conflictos y resultados inciertos en menos de tres acciones, en escritorio y a 375 px, en `frontend/tests/unit/features/plan/SincronizarPlanGarmin.test.tsx` y `frontend/tests/e2e/plan-garmin.spec.ts`.
 
 **Punto de control**: solo se escriben operaciones seleccionadas y confirmadas; las inciertas no se reenvían automáticamente.
 

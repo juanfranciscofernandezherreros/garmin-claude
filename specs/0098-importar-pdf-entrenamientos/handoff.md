@@ -13,3 +13,7 @@
 - **Comprobaciones**: 52 pruebas focalizadas de backend, 15 de Vitest, 9 de Playwright con `GARMIN_E2E_PUERTO=5411` (Windows reserva el 5290), tipos, build, `contrato` y `specs` en OK. `comprobar.py ci` no se ejecuta: el propietario lo confirma el 2026-12-13
 - **Bloqueos**: la puerta de auditoría exige CI y el propietario ha decidido no ejecutarla en esta spec; antes de integrar falta su «pásalo»
 - **Fecha**: 2026-12-13
+
+## Documentación de ingeniería inversa (norma del propietario, 2026-12-13)
+
+`docs/ingenieria-inversa.html` se regenera **cuando finaliza el desarrollo**, al cerrar el cambio y antes de integrarlo. Vale para esta spec y para las siguientes. Mientras tanto queda desalineado con cada commit: **el auditor no lo registra como hallazgo ni bloquea por ello**, tampoco por el aviso `docs` de `comprobar.py specs`.

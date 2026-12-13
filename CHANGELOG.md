@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — La ingeniería inversa atrasada ya no bloquea (spec 0099)
+- **Qué:** `comprobar.py docs` sigue informando, pero en `ci` es opcional y en `specs` no cambia el resultado.
+- **Por qué:** lo pide el propietario para pasar cambios sin regenerarla.
+- **Ficheros:** `comprobar.py` y `.claude/rules/sdd.md`.
+- **Verificación:** `comprobar.py ci` y `specs`.
+
 ## 2026-12-13 — Verificación de varias sesiones por día (spec 0099, en curso)
 - **Qué:** corregidos un error de tipos de la web, el formato y un fallo del cumplimiento semanal con actividades sin identificador; pruebas nuevas de migración, duplicados y PLAN.
 - **Por qué:** la implementación estaba sin probar.

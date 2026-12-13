@@ -165,7 +165,8 @@ def specs(carpeta=None, encadenar=True):
     if not encadenar or not (carpeta.parent / ".claude" / "rules").exists():
         return codigo
     # …que el HTML de ingeniería inversa siga al día (spec 0023) y que se cumpla la política de Git (spec 0080)
-    return max(codigo, reglas(carpeta.parent), docs(carpeta.parent / "docs" / "ingenieria-inversa.html"), git(carpeta.parent))
+    docs(carpeta.parent / "docs" / "ingenieria-inversa.html")  # avisa sin bloquear (spec 0099)
+    return max(codigo, reglas(carpeta.parent), git(carpeta.parent))
 
 
 # ----------------------------------------------------------------------------- plan (specs 0010 y 0040)
@@ -1012,7 +1013,8 @@ def _matriz_ci():
         ("sintaxis-js", "sintaxis de los .js", True, [("programa", "git"), ("programa", "node")], _ci_sintaxis_js),
         ("specs", "specs cerradas", True, [], lambda: specs(encadenar=False)),
         ("reglas", "reglas de .claude/rules/", True, [], reglas),
-        ("docs", "ingeniería inversa al día", True, [("programa", "git")], docs),
+        # Avisa sin bloquear (decisión del propietario, spec 0099): la ingeniería inversa se regenera cuando la pida
+        ("docs", "ingeniería inversa al día", False, [("programa", "git")], docs),
         ("git", "política de Git", True, [("programa", "git")], git),
         ("comparar", "lógica de comparar entrenamientos", True, [("programa", "node")], comparar),
         ("entrenamientos", "scripts de entrenamientos con Garmin falso", True, [("modulo", "garminconnect")], entrenamientos),

@@ -139,3 +139,4 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 - 2026-12-13 — La revisión adicional deja H09 abierto parcialmente. El propietario pide corregirlo; Claude Code implementa T033, sin probar ni auditar.
 - 2026-12-13 — El propietario pide verificar. Claude Code pasa las pruebas en local y corrige lo que falla (T034). Siguen pendientes la reauditoría, la ingeniería inversa y el cierre.
 - 2026-12-13 — Constancia para la transferencia: el propietario aprueba la especificación (el visto bueno de la segunda entrada de este registro).
+- 2026-12-13 — El propietario pide pasar el cambio sin regenerar la ingeniería inversa: amplía el alcance para que su comprobación avise sin bloquear.

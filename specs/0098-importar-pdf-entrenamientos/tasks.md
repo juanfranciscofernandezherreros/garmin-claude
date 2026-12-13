@@ -128,3 +128,4 @@ description: "Tareas para importar un PDF mensual de entrenamientos y publicar u
 - [X] T032 A-004: aceptado por el propietario como limitación del respaldo con IA; sin cambios.
 - [X] T033 A-006: sin duración estimada para distancias sin ritmo.
 - [X] T034 A-001 y A-005: registro de la spec alineado y documentación regenerada.
+- [X] T035 A-006: sin ningún tiempo en el PDF, la sesión se envía sin duración estimada.

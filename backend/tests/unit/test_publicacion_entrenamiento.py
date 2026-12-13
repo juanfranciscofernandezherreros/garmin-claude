@@ -130,6 +130,13 @@ class PublicarTest(unittest.TestCase):
                  {"tipo": "recovery", "fin": "time", "valor": 90, "ritmo": None}]
         self.assertEqual(g.construir("Series", pasos).estimatedDurationInSecs, 90)
 
+    def test_solo_distancias_sin_ritmo_se_envia_sin_duracion(self):
+        pasos = [{"tipo": "repeat", "repeticiones": 6,
+                  "pasos": [{"tipo": "interval", "fin": "distance", "valor": 1000, "ritmo": None}]}]
+        garmin = GarminFalso()
+        garmin.subir(garmin.conectar(), "Series", pasos)
+        self.assertNotIn("estimatedDurationInSecs", garmin.cliente.subidas[0])
+
     def test_reintentar_la_programacion_no_vuelve_a_subir(self):
         clave = uuid.uuid4()
         Publicador(self.repo, GarminFalso(programar=error_http(500))).publicar(clave, self.peticion())

@@ -74,7 +74,7 @@ def construir(nombre, pasos):
             "endConditionValue": float(paso["repeticiones"]), "smartRepeat": False,
         })
     return RunningWorkout(
-        workoutName=nombre, estimatedDurationInSecs=max(1, int(sum(_segundos(p) for p in pasos))),
+        workoutName=nombre, estimatedDurationInSecs=int(sum(_segundos(p) for p in pasos)),
         workoutSegments=[WorkoutSegment(segmentOrder=1, sportType=_CARRERA, workoutSteps=convertidos)])
 
 
@@ -85,6 +85,14 @@ def _rechazo(error):
         return True
     estado = getattr(getattr(error, "response", None), "status_code", None)
     return isinstance(estado, int) and 400 <= estado < 500 and estado != 408
+
+
+def cuerpo(nombre, pasos):
+    """Lo que se envía a Garmin. Si el PDF no da ningún tiempo, va sin duración estimada."""
+    datos = construir(nombre, pasos).to_dict()
+    if not datos["estimatedDurationInSecs"]:
+        del datos["estimatedDurationInSecs"]
+    return datos
 
 
 class Garmin:
@@ -99,7 +107,7 @@ class Garmin:
     def subir(self, api, nombre, pasos):
         """Sube el entrenamiento y devuelve su identificador; Rechazado si consta que no se creó."""
         try:
-            return api.upload_running_workout(construir(nombre, pasos))["workoutId"]
+            return api.upload_workout(cuerpo(nombre, pasos))["workoutId"]
         except Exception as e:
             if _rechazo(e) and not isinstance(e, KeyError):
                 raise Rechazado from None

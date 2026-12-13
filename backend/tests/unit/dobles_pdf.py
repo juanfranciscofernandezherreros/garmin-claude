@@ -77,8 +77,8 @@ class ClienteGarmin:
     def __init__(self, **fallos):
         self.fallos, self.subidas, self.programadas = fallos, [], []
 
-    def upload_running_workout(self, workout):
-        self.subidas.append(workout.to_dict())
+    def upload_workout(self, cuerpo):
+        self.subidas.append(cuerpo)
         if "subir" in self.fallos:
             raise self.fallos["subir"]
         return {"workoutId": 4242}

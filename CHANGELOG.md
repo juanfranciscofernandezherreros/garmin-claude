@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — Sin duración inventada y CI opcional en la auditoría (spec 0098)
+- **Qué:** una sesión sin ningún tiempo se envía a Garmin sin duración estimada (antes, 1 segundo). Además, `comprobar.py auditoria` admite la CI omitida con motivo; vale para todas las specs.
+- **Por qué:** hallazgo A-006 de `audit.md`; lo segundo, por decisión del propietario (cambio de la regla de la 0086 incluido aquí).
+- **Ficheros:** `backend/app/integrations/garmin_entrenamientos.py`, `comprobar.py`, `specs/0086-auditoria-independiente/pruebas_auditoria.py`, `docs/criterios.md` y pruebas.
+- **Verificación:** pruebas focalizadas y las de la auditoría, con Garmin simulado. Sin probar con Garmin real el envío sin duración.
+- **Commit:** rama `feature/0098-importar-pdf-entrenamientos`, solo local.
+
 ## 2026-12-13 — Correcciones de la auditoría (spec 0098)
 - **Qué:** botón para reintentar solo la programación; sin duración inventada para distancias sin ritmo; una casilla demasiado larga ya no se recorta en silencio.
 - **Por qué:** hallazgos A-002, A-003 y A-006 de `audit.md`; A-001 y A-005, documentales; A-004 lo acepta el propietario.

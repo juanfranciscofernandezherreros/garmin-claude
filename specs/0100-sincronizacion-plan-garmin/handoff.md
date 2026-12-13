@@ -14,6 +14,21 @@
 - **Aprobaciones**: spec y plan aprobados por el propietario; tareas autorizadas; sin autorización de integración.
 - **Fecha**: 2026-12-13
 
+## Instrucción expresa del propietario: solo implementación
+
+Hasta nueva orden explícita del propietario, Claude Code **NO DEBE ejecutar ninguna verificación**. Esto incluye tests unitarios o de integración, pruebas con PostgreSQL, pruebas frontend, Vitest, Playwright, accesibilidad, lint, tipos, compilación, builds, navegador, `comprobar.py`, validadores, CI, `comprobar.py transferencia` y cualquier prueba manual.
+
+Durante este periodo:
+
+- solo puede implementar las tareas aprobadas y corregir errores evidentes de implementación dentro del alcance;
+- debe dejar todas las tareas en `[ ]`, aunque el código esté escrito;
+- no puede declarar criterios superados, cerrar la spec ni completar la fase de registro y cierre;
+- debe documentar que la verificación queda pendiente;
+- no puede usar Garmin real, la base real, `.env`, `.garmin_tokens` ni `data/`;
+- no puede hacer push, PR, merge, etiqueta o despliegue.
+
+La fase de pruebas y comprobaciones se reanudará únicamente cuando el propietario lo solicite expresamente.
+
 ## Aprobaciones y comprobaciones previas
 
 - `spec.md` está en estado `aprobada`.
@@ -100,13 +115,13 @@ En caso de contradicción, manda la constitución; después la spec aprobada; de
 - Marcar `[X]` solo después de comprobar la tarea.
 - No usar `--no-verify`, reset, clean, rebase, push o merge.
 
-## Verificación obligatoria
+## Verificación pendiente, no ejecutar todavía
 
-Ejecutar y registrar resultado, pendiente o motivo de no ejecución para migración y PostgreSQL desechable; backend con dobles; `comprobar.py coherencia`, `contrato`, `topologia`, `specs`, `docs` y `ci`; tipos, lint, Vitest, compilación, Playwright, accesibilidad; revisión en escritorio y 375 px, ambos temas, teclado y consola limpia; y todos los escenarios de `quickstart.md`. Comprobar expresamente que descargar, comparar y abrir PLAN no escriben en Garmin. Lo no ejecutado queda pendiente.
+Quedan pendientes, y no deben ejecutarse todavía: migración y PostgreSQL desechable; backend con dobles; `comprobar.py coherencia`, `contrato`, `topologia`, `specs`, `docs` y `ci`; tipos, lint, Vitest, compilación, Playwright, accesibilidad; revisión en escritorio y 375 px, ambos temas, teclado y consola limpia; y todos los escenarios de `quickstart.md`.
 
 ## Cierre esperado
 
-Todas las tareas T001–T043 deben estar `[X]` con evidencia. Actualizar `ARQUITECTURA.md`, `CHANGELOG.md`, `docs/criterios.md`, `docs/fuente/historial.json` y `specs/README.md` cuando aplique; ejecutar `docs/generar.py`, `comprobar.py specs` y `comprobar.py docs`; actualizar este handoff con el commit final y `Agente receptor: Codex`; y pasar `spec.md` a `cerrada` solo al completar el cierre.
+Cuando el propietario autorice la verificación, todas las tareas T001–T043 deberán estar `[X]` con evidencia. Solo entonces se actualizarán `ARQUITECTURA.md`, `CHANGELOG.md`, `docs/criterios.md`, `docs/fuente/historial.json` y `specs/README.md` cuando aplique; se ejecutarán `docs/generar.py`, `comprobar.py specs` y `comprobar.py docs`; se actualizará este handoff con el commit final y `Agente receptor: Codex`; y `spec.md` pasará a `cerrada`.
 
 ## Límites de autoridad
 

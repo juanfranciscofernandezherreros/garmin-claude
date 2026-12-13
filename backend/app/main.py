@@ -21,6 +21,7 @@ from app.domain.errors import (Conflicto, ErrorDashboard, ErrorLectura, ErrorSin
                                ReglaIncumplida)
 from app.repositories import comidas as repo_comidas
 from app.repositories import connection
+from app.repositories import entrenamientos_pdf as repo_entrenamientos
 from app.repositories import huella as repo_huella
 from app.repositories import notas as repo_notas
 from app.repositories import peso as repo_peso
@@ -28,7 +29,9 @@ from app.services import dashboard_service, plan_service
 from app.services.apuntes_service import Comidas, Notas
 from app.services.bascula_service import Bascula
 from app.services.dashboard_cache import CacheDashboard
+from app.services.importador_pdf_entrenamientos import Importador
 from app.services.peso_service import Pesos
+from app.services.publicacion_entrenamiento import Publicador
 from app.services.sync_launcher import Sincronizador
 from app.schemas.errors import ApiError
 
@@ -55,7 +58,7 @@ def calentar(cache, log):
 
 
 def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=repo_comidas, plan=plan_service,
-              sincronizar=None, peso=repo_peso, huella=None):
+              sincronizar=None, peso=repo_peso, huella=None, importador=None, publicador=None):
     """huella(): lo que cambia cuando cambian los datos. Sin ella (y con un dashboard propio) no se cachea."""
     if huella is None and dashboard is dashboard_service.respuesta:
         huella = repo_huella.leer
@@ -81,6 +84,8 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     app.state.comidas = Comidas(comidas)
     app.state.plan = plan
     app.state.sincronizar = sincronizar or Sincronizador()
+    app.state.importador = importador or Importador(repo_entrenamientos)
+    app.state.publicador = publicador or Publicador(repo_entrenamientos)
 
     @app.middleware("http")
     async def defensas(request: Request, call_next):
@@ -90,7 +95,14 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
                              exigir_cabecera=request.url.path not in SIN_CABECERA)
         except ApiErrorException as e:
             return _error(e.status, e.code, e.message)
-        if request.method in ("POST", "PUT", "PATCH"):
+        if request.method == "POST" and request.url.path == s.RUTA_PDF:
+            # Aquí solo lo declarado: el cuerpo lo lee la ruta, contando, para no pasar del límite (spec 0098)
+            longitud = request.headers.get("content-length")
+            if longitud is None or not longitud.isdigit() or request.headers.get("transfer-encoding"):
+                return _error(400, "pdf_no_valido", "Falta el tamaño del fichero.")
+            if int(longitud) > s.MAXIMO_PDF_BYTES:
+                return _error(413, "demasiado_grande", "El PDF supera los 10 MB.")
+        elif request.method in ("POST", "PUT", "PATCH"):
             # Se mira la longitud declarada antes de leer nada: un cuerpo enorme no llega a ocupar memoria (spec 0096, P5-D)
             if not cuerpo_aceptable(request.headers.get("content-length"), request.headers.get("transfer-encoding")):
                 return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.")
@@ -108,7 +120,7 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     # El último añadido es el de fuera: así también los errores llevan las cabeceras CORS
     app.add_middleware(CORSMiddleware, allow_origins=sorted(s.ORIGENES_PERMITIDOS),
                        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-                       allow_headers=[s.CABECERA_LOCAL, "Content-Type", "If-None-Match"], expose_headers=["ETag"])
+                       allow_headers=[s.CABECERA_LOCAL, "Content-Type", "If-None-Match", "Idempotency-Key"], expose_headers=["ETag"])
     registrar_manejadores(app)
 
     for clase, estado, codigo in ((ReglaIncumplida, 400, "regla"), (NoExiste, 404, "no_existe"),

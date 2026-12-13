@@ -17,6 +17,9 @@ VALOR_CABECERA_LOCAL = "1"
 # Límites: texto de notas y comidas, y tamaño del cuerpo de una petición.
 MAXIMO_TEXTO = 2000
 MAXIMO_CUERPO_BYTES = 20000
+# Spec 0098: la única ruta que admite más, y solo para un PDF (10 MB, inclusive).
+RUTA_PDF = "/api/v1/entrenamientos-pdf/interpretar"
+MAXIMO_PDF_BYTES = 10_000_000
 NIVELES_LOG = frozenset({"DEBUG", "INFO", "WARNING", "ERROR"})
 
 

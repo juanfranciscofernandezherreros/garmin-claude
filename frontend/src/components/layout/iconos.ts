@@ -5,6 +5,7 @@ import {
   ClipboardList,
   House,
   LayoutDashboard,
+  FileUp,
   Scale,
   StickyNote,
   TrendingUp,
@@ -24,6 +25,7 @@ export const ICONO_SECCION: Record<string, LucideIcon> = {
   nutricion: Utensils,
   notas: StickyNote,
   peso: Scale,
+  entrenamientos: FileUp,
 };
 
 /** Las cuatro secciones fijas de la barra inferior móvil; el resto está en «Más». */

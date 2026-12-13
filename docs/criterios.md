@@ -671,6 +671,12 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0096 | SC-021 | Bloque M: regresión visual y accesibilidad. | Cumple en parte | Playwright con axe en las diez pestañas, claro y oscuro, 43 OK; sin snapshots ni revisión con lector de pantalla (A8) |
 | 0096 | SC-022 | Bloque N: consolidación y comparación con la línea base. | Cumple en parte | Inventario, invariantes y matriz preparados; medición comparativa de 20 000 hecha, comparación final completa pendiente (T187) |
 | 0096 | SC-023 | Verificación global completa, documentación regenerada, transferencia y auditoría independiente válidas. | Cumple | Batería backend 402 y frontend OK, `comprobar.py ci` 19/19 en copia limpia, documentación regenerada, handoff y auditoría independiente `APROBADA CON OBSERVACIONES`. Desviación aceptada por el propietario (2026-12-12): la auditoría se clasificó de riesgo funcional, no crítico |
+| 0098 | SC-001 | La lista presenta todas las sesiones legibles del PDF sintético con su fecha y el orden de sus pasos. | Cumple | `test_importador_pdf_entrenamientos.py` (IA simulada) |
+| 0098 | SC-002 | Se localiza y selecciona una sesión de series de miércoles sin seleccionar ni publicar el resto. | Cumple | `EntrenamientosPage.test.tsx` y `entrenamientos-pdf.spec.ts` |
+| 0098 | SC-003 | La sesión confirmada aparece en Garmin y queda programada en la fecha elegida. | Cumple | Comprobado por el propietario con Garmin real; el contenido enviado, en `test_publicacion_entrenamiento.py` |
+| 0098 | SC-004 | Cargar, interpretar, seleccionar, editar y cancelar no escriben en Garmin. | Cumple | `test_publicacion_entrenamiento.py`, Vitest y Playwright |
+| 0098 | SC-005 | Un PDF ilegible, una sesión ambigua o un error de Garmin se muestran y nunca cuentan como publicación hecha. | Cumple | Pruebas de importador, API, publicación y web |
+| 0098 | SC-006 | El PDF original no queda almacenado ni sale del ordenador. | Cumple | Se trata en memoria; `ollama_local.py` solo admite loopback (`test_solo_este_ordenador`) |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 
@@ -680,7 +686,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 |---|---|---|
 | FR-003 | Lista de artefactos y diff en `audit.md` de la 0086; la revisión en sí la hace el auditor | No es determinista |
 | FR-004, SC-002 | Campos del informe y las ocho columnas de cada hallazgo | Falta algo → salida 1 |
-| FR-005, SC-004 | Sin hallazgos pendientes y fila `ci` obligatoria superada | `APROBADA` |
+| FR-005, SC-004 | Sin hallazgos pendientes; fila `ci` presente y las comprobaciones marcadas obligatorias superadas | `APROBADA` |
 | FR-006, SC-003 | P0 o P1 sin corregir, P2 o P3 sin aceptar, u obligatoria fallida u omitida | `BLOQUEADA` |
 | FR-006 | Solo P2 o P3 aceptados | `APROBADA CON OBSERVACIONES` |
 | FR-007, SC-005 | Cambios posteriores al commit auditado fuera de `audit.md` y `handoff.md` | Informe obsoleto |

@@ -38,5 +38,6 @@
  "peso": [
   "PesoPage",
   "Mediciones de la báscula (spec 0060): última medición con la diferencia respecto a la anterior en cada valor, próxima revisión de los lunes, gráficas de peso y músculo y de grasa y agua, e historial."
- ]
+ ],
+ "entrenamientos": ["EntrenamientosPage", "Cargar el PDF del mes, ver sus sesiones, revisar una y crearla y programarla en Garmin con confirmación (spec 0098)."]
 }

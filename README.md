@@ -104,6 +104,10 @@ La sincronización también recoge lo que cambia (últimos 30 días de actividad
 
 El detalle de cada fallo queda en `sync.log`.
 
+## Entrenamientos desde un PDF (spec 0098)
+
+La pestaña **Entrenamientos** lee el PDF del mes en tu ordenador, enseña sus sesiones y crea en Garmin Connect la que elijas, solo cuando confirmas. Necesita [Ollama](https://ollama.com) en marcha con el modelo `qwen3.5:4b` (o el que pongas en `GARMIN_OLLAMA_MODELO`), el esquema de `backend/db/schema.sql` aplicado y la sesión de Garmin iniciada (`backend/app/cli/garmin_login.py`). El PDF no se guarda.
+
 ## Cómo está repartido (specs 0089 y 0091)
 
 Todo el programa está en `backend/` (API local, cálculos, base, Garmin y órdenes en `backend/app/cli/`) y la página en `frontend/`, que solo pinta lo que le da la API. `Abrir dashboard.bat` arranca los dos: la API en `127.0.0.1:5182` y la página en `127.0.0.1:5180`. Ninguno de los dos escucha fuera de tu ordenador. Instalar o actualizar sus dependencias: `.\.venv\Scripts\python.exe -m pip install -r backend\requirements.lock`.

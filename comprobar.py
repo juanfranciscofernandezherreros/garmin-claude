@@ -564,8 +564,6 @@ def _auditoria_comprobaciones(filas, errores):
             bloqueos.append(f"comprobación obligatoria «{nombre}» {resultado}")
     if "ci" not in vistas:
         errores.append("falta la comprobación «ci»")
-    elif vistas["ci"][0] != "sí":
-        errores.append("la comprobación «ci» es obligatoria")
     cuenta = {r: sum(v[1] == r for v in vistas.values()) for r in ("superada", "fallida", "omitida")}
     print("  comprobaciones: " + ", ".join(f"{n} {r}(s)" for r, n in cuenta.items()))
     return bloqueos

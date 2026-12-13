@@ -100,6 +100,55 @@ CREATE TABLE IF NOT EXISTS garmin.comidas (
 );
 CREATE INDEX IF NOT EXISTS comidas_usuario ON garmin.comidas (user_id, fecha);
 
+-- Importar el PDF mensual (spec 0098): la interpretación estructurada, nunca el PDF ni su texto completo. Las lee y
+-- escribe app/repositories/entrenamientos_pdf.py. Importaciones y sesiones caducan a las 24 horas; el estado de cada
+-- publicación se guarda 180 días y no depende de la sesión (no lleva clave ajena a ella) para sobrevivir a su caducidad.
+CREATE TABLE IF NOT EXISTS garmin.importaciones_pdf (
+    id UUID PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES garmin.users (id),
+    creada_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    expira_en TIMESTAMPTZ NOT NULL,
+    estado TEXT NOT NULL CHECK (estado IN ('lista', 'sin_sesiones', 'expirada')),
+    UNIQUE (id, user_id),
+    CHECK (expira_en > creada_en)
+);
+CREATE INDEX IF NOT EXISTS importaciones_pdf_usuario ON garmin.importaciones_pdf (user_id, expira_en);
+
+CREATE TABLE IF NOT EXISTS garmin.sesiones_pdf (
+    id UUID PRIMARY KEY,
+    importacion_id UUID NOT NULL,
+    user_id BIGINT NOT NULL REFERENCES garmin.users (id),
+    posicion INTEGER NOT NULL CHECK (posicion >= 0),
+    fecha DATE,
+    deporte TEXT NOT NULL CHECK (deporte IN ('carrera', 'otro')),
+    pagina_origen INTEGER NOT NULL CHECK (pagina_origen >= 1),
+    fila_calendario INTEGER NOT NULL CHECK (fila_calendario >= 1),
+    columna_dia TEXT NOT NULL CHECK (columna_dia IN ('L', 'M', 'X', 'J', 'V', 'S', 'D')),
+    nombre TEXT NOT NULL CHECK (length(btrim(nombre)) >= 1 AND length(nombre) <= 120),
+    pasos JSONB NOT NULL,
+    evidencias JSONB NOT NULL,
+    avisos JSONB NOT NULL,
+    publicable BOOLEAN NOT NULL,
+    FOREIGN KEY (importacion_id, user_id) REFERENCES garmin.importaciones_pdf (id, user_id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS sesiones_pdf_usuario ON garmin.sesiones_pdf (user_id, importacion_id, posicion);
+
+CREATE TABLE IF NOT EXISTS garmin.publicaciones_pdf (
+    idempotency_key UUID NOT NULL,
+    user_id BIGINT NOT NULL REFERENCES garmin.users (id),
+    sesion_id UUID NOT NULL,
+    estado TEXT NOT NULL CHECK (estado IN ('en_progreso', 'programado', 'creado_sin_programar',
+                                           'resultado_desconocido', 'fallido')),
+    garmin_workout_id TEXT,
+    fecha_programada DATE,
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    actualizado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, idempotency_key)
+);
+-- Una sesión no se sube dos veces: solo una publicación que falló del todo deja repetirla con otra clave
+CREATE UNIQUE INDEX IF NOT EXISTS publicaciones_pdf_sesion ON garmin.publicaciones_pdf (user_id, sesion_id)
+    WHERE estado <> 'fallido';
+
 -- El plan de entrenamiento: fuente única (la lee y la escribe app/repositories/training_plan.py)
 CREATE TABLE IF NOT EXISTS garmin.plan (
     user_id BIGINT NOT NULL REFERENCES garmin.users (id),
@@ -183,6 +232,9 @@ ALTER TABLE garmin.notas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.comidas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.plan ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.plan_historial ENABLE ROW LEVEL SECURITY;
+ALTER TABLE garmin.importaciones_pdf ENABLE ROW LEVEL SECURITY;
+ALTER TABLE garmin.sesiones_pdf ENABLE ROW LEVEL SECURITY;
+ALTER TABLE garmin.publicaciones_pdf ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON SCHEMA garmin FROM PUBLIC;
 REVOKE ALL ON FUNCTION garmin.guardar_historial_plan() FROM PUBLIC;

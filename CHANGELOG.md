@@ -13,6 +13,39 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — Cierre de la spec 0098
+- **Qué:** spec cerrada tras la auditoría `APROBADA` y el «pásalo» del propietario.
+- **Ficheros:** `specs/`, `CHANGELOG.md` y `docs/ingenieria-inversa.html` (regenerado).
+
+## 2026-12-13 — Sin duración inventada y CI opcional en la auditoría (spec 0098)
+- **Qué:** una sesión sin ningún tiempo se envía a Garmin sin duración estimada (antes, 1 segundo). Además, `comprobar.py auditoria` admite la CI omitida con motivo; vale para todas las specs.
+- **Por qué:** hallazgo A-006 de `audit.md`; lo segundo, por decisión del propietario (cambio de la regla de la 0086 incluido aquí).
+- **Ficheros:** `backend/app/integrations/garmin_entrenamientos.py`, `comprobar.py`, `specs/0086-auditoria-independiente/pruebas_auditoria.py`, `docs/criterios.md` y pruebas.
+- **Verificación:** pruebas focalizadas y las de la auditoría, con Garmin simulado. Sin probar con Garmin real el envío sin duración.
+- **Commit:** rama `feature/0098-importar-pdf-entrenamientos`, solo local.
+
+## 2026-12-13 — Correcciones de la auditoría (spec 0098)
+- **Qué:** botón para reintentar solo la programación; sin duración inventada para distancias sin ritmo; una casilla demasiado larga ya no se recorta en silencio.
+- **Por qué:** hallazgos A-002, A-003 y A-006 de `audit.md`; A-001 y A-005, documentales; A-004 lo acepta el propietario.
+- **Ficheros:** `backend/app/`, `frontend/src/features/entrenamientos/`, `docs/openapi-v1.json` y pruebas.
+- **Verificación:** 52 pruebas focalizadas de backend (incluida la de duración), 15 de Vitest y 9 de Playwright (puerto 5411). Sin `comprobar.py ci`, por decisión del propietario. Sin tocar Garmin.
+- **Commit:** rama `feature/0098-importar-pdf-entrenamientos`, solo local.
+
+## 2026-12-13 — La lectura del PDF, ajustada a un calendario real (spec 0098)
+- **Qué:** las casillas se sacan por la posición de cada texto (columnas de anchos distintos, número en la esquina) y la notación habitual de las series y rodajes se lee con reglas fijas; el modelo local queda para lo que no reconozcan.
+- **Por qué:** con el primer PDF real no se reconocía el calendario y `qwen3.5:4b` inventaba sesiones y mezclaba pasos.
+- **Ficheros:** `backend/app/services/importador_pdf_entrenamientos.py`, `notacion_entrenamientos.py` y sus pruebas.
+- **Verificación:** 38 pruebas focalizadas de backend y el PDF real cargado en el dashboard local (31 días en su fecha). Sin crear nada en Garmin.
+- **Commit:** rama `feature/0098-importar-pdf-entrenamientos`, solo local.
+
+## 2026-12-13 — Importar el PDF mensual y crear una sesión en Garmin (spec 0098)
+- **Qué:** pestaña «Entrenamientos»: se carga el PDF del mes, se interpreta en este ordenador (texto con `pypdf`, pasos con Ollama), se revisa una sesión y, solo al confirmar, se crea y se programa en Garmin Connect. Tres tablas nuevas y dos rutas en `/api/v1/entrenamientos-pdf/`.
+- **Por qué:** pasar al calendario de Garmin las sesiones de carrera del plan sin copiarlas a mano.
+- **Ficheros:** `backend/app/` (API, servicios, integraciones, repositorio, esquemas), `backend/db/schema.sql`, `backend/pyproject.toml` y `requirements.lock` (`pypdf`), `frontend/src/features/entrenamientos/`, pestaña y ruta, `docs/openapi-v1.json` y pruebas.
+- **Verificación:** solo pruebas focalizadas (por encargo del propietario): 32 de backend, 14 de Vitest, 13 de navegación y 9 de Playwright con axe a 1280 y 375 px, todo con PDF inventados y la IA y Garmin simulados. Sin ejecutar las suites generales ni `comprobar.py ci`. Sin probar: el modelo local real, Garmin real y la base real.
+- **Pendiente antes de usarlo:** auditoría independiente, aplicar `schema.sql` a la base local, instalar el modelo de Ollama y reiniciar el dashboard.
+- **Commit:** rama `feature/0098-importar-pdf-entrenamientos`, solo local.
+
 ## 2026-12-12 — Optimización hasta 20 000 actividades (spec 0096, ampliación A–Q)
 - **Qué:** el panel queda preparado para 20 000 actividades (hoy 534). Lectura incremental de actividades y diario; el detalle se guarda compacto en la base (`actividades.detalle_compacto`, con disparador); `/vistas` ya no lleva la ficha de cada actividad (se pide con `GET /api/v1/vistas/actividad/{id}`); nuevo `GET /api/v1/estado`; conexiones reutilizadas; huella de código acotada; arranque con la web ya montada; gráficas que reutilizan su instancia; la sincronización no dice «ok» si falla la lista de actividades; `copia.py` para copia y restauración; límite de cuerpo por longitud; validación del plan en dominio puro.
 - **Por qué:** con 20 000 actividades la respuesta de vistas pesaba 113 MB, el recálculo tardaba 15–28 s y el servidor llegaba a 4,7 GB.

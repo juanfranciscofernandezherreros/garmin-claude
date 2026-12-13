@@ -2871,6 +2871,62 @@
     "title": "Diferencia",
     "type": "object"
    },
+   "EntrenamientoPdf": {
+    "additionalProperties": false,
+    "description": "Lo que la persona ha revisado y quizá corregido.",
+    "properties": {
+     "deporte": {
+      "const": "carrera",
+      "title": "Deporte",
+      "type": "string"
+     },
+     "fecha": {
+      "format": "date",
+      "title": "Fecha",
+      "type": "string"
+     },
+     "nombre": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Nombre",
+      "type": "string"
+     },
+     "pasos": {
+      "items": {
+       "discriminator": {
+        "mapping": {
+         "cooldown": "#/components/schemas/PasoPdf",
+         "interval": "#/components/schemas/PasoPdf",
+         "recovery": "#/components/schemas/PasoPdf",
+         "repeat": "#/components/schemas/RepeticionPdf",
+         "warmup": "#/components/schemas/PasoPdf"
+        },
+        "propertyName": "tipo"
+       },
+       "oneOf": [
+        {
+         "$ref": "#/components/schemas/PasoPdf"
+        },
+        {
+         "$ref": "#/components/schemas/RepeticionPdf"
+        }
+       ]
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Pasos",
+      "type": "array"
+     }
+    },
+    "required": [
+     "nombre",
+     "fecha",
+     "deporte",
+     "pasos"
+    ],
+    "title": "EntrenamientoPdf",
+    "type": "object"
+   },
    "Equilibrio": {
     "additionalProperties": false,
     "properties": {
@@ -4025,6 +4081,34 @@
     "title": "Hecha",
     "type": "object"
    },
+   "ImportacionPdf": {
+    "additionalProperties": false,
+    "properties": {
+     "expiraEn": {
+      "title": "Expiraen",
+      "type": "string"
+     },
+     "importacionId": {
+      "format": "uuid",
+      "title": "Importacionid",
+      "type": "string"
+     },
+     "sesiones": {
+      "items": {
+       "$ref": "#/components/schemas/SesionPdf"
+      },
+      "title": "Sesiones",
+      "type": "array"
+     }
+    },
+    "required": [
+     "importacionId",
+     "expiraEn",
+     "sesiones"
+    ],
+    "title": "ImportacionPdf",
+    "type": "object"
+   },
    "KmSemana": {
     "additionalProperties": false,
     "properties": {
@@ -4869,6 +4953,59 @@
      "texto"
     ],
     "title": "Paso",
+    "type": "object"
+   },
+   "PasoPdf": {
+    "additionalProperties": false,
+    "properties": {
+     "fin": {
+      "enum": [
+       "time",
+       "distance",
+       "lap.button"
+      ],
+      "title": "Fin",
+      "type": "string"
+     },
+     "ritmo": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RitmoPdf"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "tipo": {
+      "enum": [
+       "warmup",
+       "interval",
+       "recovery",
+       "cooldown"
+      ],
+      "title": "Tipo",
+      "type": "string"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 100000.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valor"
+     }
+    },
+    "required": [
+     "tipo",
+     "fin"
+    ],
+    "title": "PasoPdf",
     "type": "object"
    },
    "Pasos30": {
@@ -6058,6 +6195,42 @@
     "title": "Proxima",
     "type": "object"
    },
+   "PublicacionPdf": {
+    "additionalProperties": false,
+    "properties": {
+     "confirmada": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confirmada"
+     },
+     "entrenamiento": {
+      "$ref": "#/components/schemas/EntrenamientoPdf"
+     },
+     "importacionId": {
+      "format": "uuid",
+      "title": "Importacionid",
+      "type": "string"
+     },
+     "sesionId": {
+      "format": "uuid",
+      "title": "Sesionid",
+      "type": "string"
+     }
+    },
+    "required": [
+     "importacionId",
+     "sesionId",
+     "entrenamiento"
+    ],
+    "title": "PublicacionPdf",
+    "type": "object"
+   },
    "Pulso": {
     "additionalProperties": false,
     "properties": {
@@ -6401,6 +6574,83 @@
     "title": "Recuperacion",
     "type": "object"
    },
+   "RepeticionPdf": {
+    "additionalProperties": false,
+    "description": "Un solo nivel: dentro no puede haber otro grupo.",
+    "properties": {
+     "pasos": {
+      "items": {
+       "$ref": "#/components/schemas/PasoPdf"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Pasos",
+      "type": "array"
+     },
+     "repeticiones": {
+      "maximum": 99.0,
+      "minimum": 2.0,
+      "title": "Repeticiones",
+      "type": "integer"
+     },
+     "tipo": {
+      "const": "repeat",
+      "title": "Tipo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "tipo",
+     "repeticiones",
+     "pasos"
+    ],
+    "title": "RepeticionPdf",
+    "type": "object"
+   },
+   "ResultadoPublicacionPdf": {
+    "additionalProperties": false,
+    "properties": {
+     "estado": {
+      "enum": [
+       "programado",
+       "creado_sin_programar",
+       "resultado_desconocido",
+       "fallido"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "fechaProgramada": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fechaprogramada"
+     },
+     "idempotencyKey": {
+      "format": "uuid",
+      "title": "Idempotencykey",
+      "type": "string"
+     },
+     "mensaje": {
+      "title": "Mensaje",
+      "type": "string"
+     }
+    },
+    "required": [
+     "idempotencyKey",
+     "estado",
+     "fechaProgramada",
+     "mensaje"
+    ],
+    "title": "ResultadoPublicacionPdf",
+    "type": "object"
+   },
    "Resumen": {
     "additionalProperties": false,
     "properties": {
@@ -6505,6 +6755,30 @@
      "ritmo"
     ],
     "title": "Ritmo",
+    "type": "object"
+   },
+   "RitmoPdf": {
+    "additionalProperties": false,
+    "description": "Objetivo de ritmo que figura en el PDF: el lento es el número mayor.",
+    "properties": {
+     "lento": {
+      "maximum": 900.0,
+      "minimum": 120.0,
+      "title": "Lento",
+      "type": "integer"
+     },
+     "rapido": {
+      "maximum": 900.0,
+      "minimum": 120.0,
+      "title": "Rapido",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "lento",
+     "rapido"
+    ],
+    "title": "RitmoPdf",
     "type": "object"
    },
    "Salud": {
@@ -7378,6 +7652,97 @@
      "label"
     ],
     "title": "SesionDia",
+    "type": "object"
+   },
+   "SesionPdf": {
+    "additionalProperties": false,
+    "description": "Una sesión interpretada tal como se enseña: sin texto del PDF ni evidencias.",
+    "properties": {
+     "avisos": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Avisos",
+      "type": "array"
+     },
+     "compatible": {
+      "title": "Compatible",
+      "type": "boolean"
+     },
+     "deporte": {
+      "enum": [
+       "carrera",
+       "otro"
+      ],
+      "title": "Deporte",
+      "type": "string"
+     },
+     "destacada": {
+      "title": "Destacada",
+      "type": "boolean"
+     },
+     "fecha": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fecha"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "pasos": {
+      "items": {
+       "discriminator": {
+        "mapping": {
+         "cooldown": "#/components/schemas/PasoPdf",
+         "interval": "#/components/schemas/PasoPdf",
+         "recovery": "#/components/schemas/PasoPdf",
+         "repeat": "#/components/schemas/RepeticionPdf",
+         "warmup": "#/components/schemas/PasoPdf"
+        },
+        "propertyName": "tipo"
+       },
+       "oneOf": [
+        {
+         "$ref": "#/components/schemas/PasoPdf"
+        },
+        {
+         "$ref": "#/components/schemas/RepeticionPdf"
+        }
+       ]
+      },
+      "title": "Pasos",
+      "type": "array"
+     },
+     "publicable": {
+      "title": "Publicable",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "fecha",
+     "deporte",
+     "nombre",
+     "pasos",
+     "avisos",
+     "publicable",
+     "compatible",
+     "destacada"
+    ],
+    "title": "SesionPdf",
     "type": "object"
    },
    "Sincronizacion": {
@@ -9292,6 +9657,325 @@
     ]
    }
   },
+  "/api/v1/entrenamientos-pdf/interpretar": {
+   "post": {
+    "operationId": "interpretar_api_v1_entrenamientos_pdf_interpretar_post",
+    "requestBody": {
+     "content": {
+      "application/pdf": {
+       "schema": {
+        "format": "binary",
+        "type": "string"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportacionPdf"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El PDF es demasiado grande"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Interpretar",
+    "tags": [
+     "entrenamientos"
+    ]
+   }
+  },
+  "/api/v1/entrenamientos-pdf/publicaciones": {
+   "post": {
+    "operationId": "publicar_api_v1_entrenamientos_pdf_publicaciones_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PublicacionPdf"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultadoPublicacionPdf"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Publicar",
+    "tags": [
+     "entrenamientos"
+    ]
+   }
+  },
+  "/api/v1/entrenamientos-pdf/publicaciones/{idempotencyKey}/programar": {
+   "post": {
+    "description": "Reintenta solo la programación de una sesión que quedó creada sin programar.",
+    "operationId": "reprogramar_api_v1_entrenamientos_pdf_publicaciones__idempotencyKey__programar_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "idempotencyKey",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Idempotencykey",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultadoPublicacionPdf"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Reprogramar",
+    "tags": [
+     "entrenamientos"
+    ]
+   }
+  },
   "/api/v1/estado": {
    "get": {
     "description": "Cabecera y pie de la página sin el cuerpo de /dashboard (2-3 MB con el histórico entero).",
@@ -10744,6 +11428,10 @@
   {
    "description": "Sincronización con Garmin: solo lectura de Garmin y sin parámetros.",
    "name": "sync"
+  },
+  {
+   "description": "PDF mensual leído en este ordenador y, solo al confirmar, una sesión en Garmin.",
+   "name": "entrenamientos"
   }
  ]
 }

@@ -69,5 +69,34 @@ class DerivadasTest(unittest.TestCase):
         self.assertEqual(self.datos["actividad"]["detalle"]["2"]["zonasPct"], [])
 
 
+class VariasSesionesTest(unittest.TestCase):
+    """Spec 0099 (SC-001 y SC-006): la previsión y dos publicaciones el mismo día son tres fichas estables."""
+
+    def test_tres_fichas_y_los_totales_no_cambian_la_prevision(self):
+        D, X, PL = entradas()
+        sin = proyeccion_vistas.proyectar(D, X, PL, GENERADO, HOY.isoformat())
+        fecha = next(f for f, d in sin["planPestana"]["diasPorFecha"].items() if d["sesiones"])
+        publicadas = [{"id": i, "fecha": fecha, "estado": estado, "nombre": "Series", "pasos": []}
+                      for i, estado in (("uno", "programado"), ("dos", "programado"), ("tres", "resultado_desconocido"))]
+        con = proyeccion_vistas.proyectar(D, X, PL, GENERADO, HOY.isoformat(), sesiones=publicadas)
+        dia = con["planPestana"]["diasPorFecha"][fecha]
+        self.assertEqual([s["id"] for s in dia["sesiones"]], ["base-" + fecha, "uno", "dos"])
+        self.assertEqual([s["id"] for s in dia["pendientes"]], ["tres"])
+        self.assertEqual(con["kmSemanas"], sin["kmSemanas"])  # publicar no cambia kilómetros ni objetivos
+        json.dumps(con, allow_nan=False)
+
+    def test_dos_actividades_sin_prevision_y_una_publicacion_sin_detalle(self):
+        """SC-006 y SC-008: las dos actividades se alcanzan y el histórico sin pasos se declara incompleto."""
+        D, X, PL = entradas()
+        fecha = "2099-06-01"
+        D += [{**D[0], "activityId": i, "startTimeLocal": fecha + " 08:00:00"} for i in (9001, 9002)]
+        historica = {"id": "vieja", "fecha": fecha, "estado": "programado", "nombre": None, "pasos": None}
+        dia = proyeccion_vistas.proyectar(D, X, PL, GENERADO, HOY.isoformat(),
+                                          sesiones=[historica])["planPestana"]["diasPorFecha"][fecha]
+        self.assertEqual(sorted(dia["actividadesIds"]), [9001, 9002])
+        ficha, = dia["sesiones"]
+        self.assertEqual((ficha["id"], ficha["detalleDisponible"], ficha["pasos"]), ("vieja", False, []))
+
+
 if __name__ == "__main__":
     unittest.main()

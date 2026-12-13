@@ -1,4 +1,5 @@
 """Spec 0099: la migración, la lectura del plan y los casos de aceptación contra una base efímera y Garmin simulado."""
+import threading
 import uuid
 from unittest import mock
 
@@ -83,7 +84,29 @@ class PlanSesionesTest(BaseEfimera):
         self.assertEqual((len(garmin.cliente.subidas), len(garmin.cliente.programadas)), (1, 1))
         self.assertEqual(self.sql("SELECT count(*) FROM garmin.plan_sesiones")[0][0], 1)
         sesion, = training_plan.leer_sesiones()
-        self.assertEqual((sesion["estado"], sesion["fecha"], sesion["nombre"]), ("programado", FECHA, "Series"))
+        self.assertEqual((sesion["estado"], sesion["fecha"], sesion["nombre"], sesion["pasos"]),
+                         ("programado", FECHA, "Series", pasos()))
+
+    def test_dos_confirmaciones_iguales_a_la_vez_suben_una_sola(self):
+        garmin = GarminFalso()
+        publicador = Publicador(repo, garmin)
+        for vuelta in range(5):
+            self.sql("DELETE FROM garmin.plan_sesiones")
+            garmin.cliente.subidas.clear()
+            peticiones = [self.peticion(), self.peticion()]
+            salida, barrera = [], threading.Barrier(2)
+
+            def confirmar(peticion):
+                barrera.wait()
+                salida.append(publicador.publicar(uuid.uuid4(), peticion))
+
+            hilos = [threading.Thread(target=confirmar, args=(p,)) for p in peticiones]
+            for h in hilos:
+                h.start()
+            for h in hilos:
+                h.join(timeout=60)
+            self.assertEqual((sorted(r["duplicada"] for r in salida), len(garmin.cliente.subidas)),
+                             ([False, True], 1), vuelta)
 
     def test_lo_distinto_otra_fecha_y_otro_usuario_se_admiten(self):
         garmin = GarminFalso()

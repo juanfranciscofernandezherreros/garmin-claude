@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-12
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: cargar un PDF pequeño con todos los entrenamientos del mes, leerlo completo, elegir el entrenamiento que se quiere crear (normalmente las series del miércoles) y crear ese entrenamiento en Garmin con ayuda de IA.
 
@@ -165,3 +165,4 @@ Limitaciones:
 - 2026-12-13 — implementación terminada (T001–T029) y verificada solo con pruebas focalizadas; la spec sigue `en curso` hasta la auditoría independiente.
 - 2026-12-13 — probando con un PDF real, la lectura se rehace por posición y con reglas fijas para la notación habitual, con la IA local solo como respaldo (el propietario aclara a la auditoría que es desarrollo dentro del diseño aprobado).
 - 2026-12-13 — auditoría de Codex `BLOQUEADA` (A-001 y A-004 aceptados por el propietario; A-002, A-003, A-005 y A-006 abiertos). El propietario decide: reintento de la programación, no inventar la duración y no ejecutar `comprobar.py ci`. Corregidos en T030–T034.
+- 2026-12-13 — cerrada: auditoría de Codex `APROBADA` sobre f01cf87 (CI local omitida por decisión del propietario) y «pásalo» del propietario. P1, P2, P3, P5 y P6 quedan pendientes.

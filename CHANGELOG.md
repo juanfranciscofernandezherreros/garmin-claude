@@ -13,6 +13,10 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — Cierre de la spec 0098
+- **Qué:** spec cerrada tras la auditoría `APROBADA` y el «pásalo» del propietario.
+- **Ficheros:** `specs/`, `CHANGELOG.md` y `docs/ingenieria-inversa.html` (regenerado).
+
 ## 2026-12-13 — Sin duración inventada y CI opcional en la auditoría (spec 0098)
 - **Qué:** una sesión sin ningún tiempo se envía a Garmin sin duración estimada (antes, 1 segundo). Además, `comprobar.py auditoria` admite la CI omitida con motivo; vale para todas las specs.
 - **Por qué:** hallazgo A-006 de `audit.md`; lo segundo, por decisión del propietario (cambio de la regla de la 0086 incluido aquí).

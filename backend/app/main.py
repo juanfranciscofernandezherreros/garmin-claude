@@ -90,7 +90,14 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
                              exigir_cabecera=request.url.path not in SIN_CABECERA)
         except ApiErrorException as e:
             return _error(e.status, e.code, e.message)
-        if request.method in ("POST", "PUT", "PATCH"):
+        if request.method == "POST" and request.url.path == s.RUTA_PDF:
+            # Aquí solo lo declarado: el cuerpo lo lee la ruta, contando, para no pasar del límite (spec 0098)
+            longitud = request.headers.get("content-length")
+            if longitud is None or not longitud.isdigit() or request.headers.get("transfer-encoding"):
+                return _error(400, "pdf_no_valido", "Falta el tamaño del fichero.")
+            if int(longitud) > s.MAXIMO_PDF_BYTES:
+                return _error(413, "demasiado_grande", "El PDF supera los 10 MB.")
+        elif request.method in ("POST", "PUT", "PATCH"):
             # Se mira la longitud declarada antes de leer nada: un cuerpo enorme no llega a ocupar memoria (spec 0096, P5-D)
             if not cuerpo_aceptable(request.headers.get("content-length"), request.headers.get("transfer-encoding")):
                 return _error(400, "demasiado_grande", "Petición vacía o demasiado grande.")
@@ -108,7 +115,7 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     # El último añadido es el de fuera: así también los errores llevan las cabeceras CORS
     app.add_middleware(CORSMiddleware, allow_origins=sorted(s.ORIGENES_PERMITIDOS),
                        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-                       allow_headers=[s.CABECERA_LOCAL, "Content-Type", "If-None-Match"], expose_headers=["ETag"])
+                       allow_headers=[s.CABECERA_LOCAL, "Content-Type", "If-None-Match", "Idempotency-Key"], expose_headers=["ETag"])
     registrar_manejadores(app)
 
     for clase, estado, codigo in ((ReglaIncumplida, 400, "regla"), (NoExiste, 404, "no_existe"),

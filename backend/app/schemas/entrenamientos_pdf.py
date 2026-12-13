@@ -1,0 +1,94 @@
+"""Modelos cerrados de la importación del PDF mensual y de su publicación (spec 0098).
+
+Los pasos son los mismos al interpretar, al guardar y al confirmar: el servidor vuelve a validarlos siempre. Duración en
+segundos, distancia en metros y ritmo en segundos por kilómetro.
+"""
+from datetime import date
+from typing import Annotated, Literal, Optional, Union
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StringConstraints, model_validator
+
+MAXIMO_PASOS = 100
+Nombre = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+EstadoPublicacion = Literal["programado", "creado_sin_programar", "resultado_desconocido", "fallido"]
+
+
+class Cerrado(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Ritmo(Cerrado):
+    """Objetivo de ritmo que figura en el PDF: el lento es el número mayor."""
+    lento: StrictInt = Field(ge=120, le=900)
+    rapido: StrictInt = Field(ge=120, le=900)
+
+    @model_validator(mode="after")
+    def _orden(self):
+        if self.rapido > self.lento:
+            raise ValueError("el ritmo rápido no puede ser más lento que el lento")
+        return self
+
+
+class Paso(Cerrado):
+    tipo: Literal["warmup", "interval", "recovery", "cooldown"]
+    fin: Literal["time", "distance", "lap.button"]
+    valor: Optional[float] = Field(default=None, gt=0, le=100_000, allow_inf_nan=False)
+    ritmo: Optional[Ritmo] = None
+
+    @model_validator(mode="after")
+    def _valor(self):
+        if (self.fin == "lap.button") != (self.valor is None):
+            raise ValueError("tiempo y distancia llevan valor; el botón de vuelta, no")
+        return self
+
+
+class Repeticion(Cerrado):
+    """Un solo nivel: dentro no puede haber otro grupo."""
+    tipo: Literal["repeat"]
+    repeticiones: StrictInt = Field(ge=2, le=99)
+    pasos: list[Paso] = Field(min_length=1, max_length=20)
+
+
+PasoSesion = Annotated[Union[Paso, Repeticion], Field(discriminator="tipo")]
+
+
+class SesionPdf(Cerrado):
+    """Una sesión interpretada tal como se enseña: sin texto del PDF ni evidencias."""
+    id: UUID
+    fecha: Optional[date]
+    deporte: Literal["carrera", "otro"]
+    nombre: str
+    pasos: list[PasoSesion]
+    avisos: list[str]
+    publicable: bool
+    compatible: bool
+    destacada: bool
+
+
+class Importacion(Cerrado):
+    importacionId: UUID
+    expiraEn: str
+    sesiones: list[SesionPdf]
+
+
+class Entrenamiento(Cerrado):
+    """Lo que la persona ha revisado y quizá corregido."""
+    nombre: Nombre
+    fecha: date
+    deporte: Literal["carrera"]
+    pasos: list[PasoSesion] = Field(min_length=1, max_length=MAXIMO_PASOS)
+
+
+class Publicacion(Cerrado):
+    importacionId: UUID
+    sesionId: UUID
+    confirmada: Optional[StrictBool] = None
+    entrenamiento: Entrenamiento
+
+
+class ResultadoPublicacion(Cerrado):
+    idempotencyKey: UUID
+    estado: EstadoPublicacion
+    fechaProgramada: Optional[date]
+    mensaje: str

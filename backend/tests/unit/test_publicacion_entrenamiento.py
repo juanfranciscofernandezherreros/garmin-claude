@@ -83,8 +83,9 @@ class PublicarTest(unittest.TestCase):
         publicador = Publicador(self.repo, garmin)
         primera = publicador.publicar(clave, self.peticion())
         self.assertEqual(publicador.publicar(clave, self.peticion()), primera)
-        with self.assertRaises(Conflicto):
-            publicador.publicar(uuid.uuid4(), self.peticion())
+        otra = publicador.publicar(uuid.uuid4(), self.peticion(nombre="Otro nombre"))
+        self.assertEqual((otra["duplicada"], otra["estado"], otra["idSesionPlan"]),
+                         (True, "programado", primera["idSesionPlan"]))
         self.assertEqual(len(garmin.cliente.subidas), 1)
 
     def test_clave_usada_con_otra_sesion(self):
@@ -94,15 +95,22 @@ class PublicarTest(unittest.TestCase):
         with self.assertRaises(Conflicto):
             publicador.publicar(clave, self.peticion().model_copy(update={"sesionId": uuid.uuid4()}))
 
-    def test_en_curso_no_se_repite_y_a_medias_queda_desconocido(self):
-        garmin, clave = GarminFalso(), uuid.uuid4()
-        publicador = Publicador(self.repo, garmin)
-        self.repo.reservar_publicacion(clave, self.sesion["id"], "2099-01-07")
-        with self.assertRaises(Conflicto):
-            publicador.publicar(clave, self.peticion())
-        self.repo.abandonada = True
-        self.assertEqual(publicador.publicar(clave, self.peticion())["estado"], "resultado_desconocido")
-        self.assertEqual(garmin.conexiones, 0)
+    def test_en_curso_no_se_repite_y_a_medias_queda_como_conste(self):
+        contenido = self.peticion().entrenamiento.model_dump(mode="json")
+        del contenido["fecha"]
+        for fase, estado in (("reservada", "fallido"), ("creando", "resultado_desconocido")):
+            with self.subTest(fase=fase):
+                self.repo.publicaciones.clear()
+                self.repo.abandonada = False
+                garmin, clave = GarminFalso(), uuid.uuid4()
+                publicador = Publicador(self.repo, garmin)
+                self.repo.reservar_publicacion(clave, self.sesion["id"], "2099-01-07", contenido)
+                self.repo.publicaciones[str(clave)]["fase"] = fase
+                with self.assertRaises(Conflicto):
+                    publicador.publicar(clave, self.peticion())
+                self.repo.abandonada = True
+                self.assertEqual(publicador.publicar(clave, self.peticion())["estado"], estado)
+                self.assertEqual(garmin.conexiones, 0)
 
     def test_programacion_fallida_es_exito_parcial_y_no_vuelve_a_subir(self):
         garmin, clave = GarminFalso(programar=error_http(500)), uuid.uuid4()
@@ -121,8 +129,7 @@ class PublicarTest(unittest.TestCase):
                 publicador = Publicador(self.repo, garmin)
                 for _ in range(2):
                     self.assertEqual(publicador.publicar(clave, self.peticion())["estado"], "resultado_desconocido")
-                with self.assertRaises(Conflicto):
-                    publicador.publicar(uuid.uuid4(), self.peticion())
+                self.assertTrue(publicador.publicar(uuid.uuid4(), self.peticion())["duplicada"])
                 self.assertEqual((len(garmin.cliente.subidas), garmin.cliente.programadas), (1, []))
 
     def test_sin_ritmo_no_se_inventa_la_duracion(self):
@@ -139,14 +146,22 @@ class PublicarTest(unittest.TestCase):
 
     def test_reintentar_la_programacion_no_vuelve_a_subir(self):
         clave = uuid.uuid4()
-        Publicador(self.repo, GarminFalso(programar=error_http(500))).publicar(clave, self.peticion())
-        sigue_mal = Publicador(self.repo, GarminFalso(programar=error_http(500))).reprogramar(clave)
+        Publicador(self.repo, GarminFalso(programar=error_http(400))).publicar(clave, self.peticion())
+        sigue_mal = Publicador(self.repo, GarminFalso(programar=error_http(400))).reprogramar(clave)
         self.assertEqual(sigue_mal["estado"], "creado_sin_programar")
         garmin = GarminFalso()
         publicador = Publicador(self.repo, garmin)
         for _ in range(2):
             self.assertEqual(publicador.reprogramar(clave)["estado"], "programado")
         self.assertEqual((garmin.cliente.subidas, garmin.cliente.programadas), ([], [("4242", "2099-01-07")]))
+
+    def test_una_programacion_incierta_no_se_reintenta(self):
+        clave, garmin = uuid.uuid4(), GarminFalso()
+        r = Publicador(self.repo, GarminFalso(programar=error_http(500))).publicar(clave, self.peticion())
+        self.assertEqual((r["estado"], r["incierta"], r["puedeReprogramar"]), ("creado_sin_programar", True, False))
+        with self.assertRaises(Conflicto):
+            Publicador(self.repo, garmin).reprogramar(clave)
+        self.assertEqual(garmin.conexiones, 0)
 
     def test_solo_se_programa_lo_creado(self):
         clave, garmin = uuid.uuid4(), GarminFalso()

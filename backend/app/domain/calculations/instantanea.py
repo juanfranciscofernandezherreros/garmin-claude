@@ -11,9 +11,11 @@ def _lunes(d):
     return d - timedelta(days=d.weekday())
 
 
-def _tarjetas(agenda):
-    """El día que enseña la tarjeta Hoy en cada fecha: el siguiente si lo de ese día está hecho y está en el plan."""
-    fechas = {d["fecha"] for d in agenda}
+def _tarjetas(agenda, con_sesiones=()):
+    """El día que enseña la tarjeta Hoy en cada fecha: el siguiente si lo de ese día está hecho y está en el plan.
+
+    con_sesiones: fechas con sesiones publicadas, que también cuentan como «en el plan» (spec 0099)."""
+    fechas = {d["fecha"] for d in agenda} | set(con_sesiones)
     salida = []
     for d in agenda:
         siguiente = (date.fromisoformat(d["fecha"]) + timedelta(days=1)).isoformat()
@@ -64,7 +66,9 @@ def _detalle(detalle):
 
 def completar(datos):
     """La instantánea con sus cifras derivadas. No modifica la que recibe."""
-    salida = {**datos, "agenda": _tarjetas(datos.get("agenda") or []), "kmSemanas": _km_semanas(datos)}
+    dias = (datos.get("planPestana") or {}).get("diasPorFecha") or {}
+    publicadas = [f for f, d in dias.items() if any(s["origen"] == "publicacion" for s in d["sesiones"])]
+    salida = {**datos, "agenda": _tarjetas(datos.get("agenda") or [], publicadas), "kmSemanas": _km_semanas(datos)}
     forma = datos.get("forma")
     if forma:
         salida["forma"] = {**forma, "pasos30": [{**r, "pct": _pct(r.get("pasos") or 0, r.get("objetivo"))}

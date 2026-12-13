@@ -14,7 +14,7 @@ from backend.tests.contract.test_dashboard import llamar
 from backend.tests.integration.pg_efimero import ESQUEMA, OTRO, BaseEfimera
 from backend.tests.unit.dobles_pdf import RepoMemoria, ia
 from backend.tests.unit.pdf_sintetico import RODAJE, SEMANAS, SERIES, calendario, pdf
-from backend.tests.unit.test_publicacion_entrenamiento import GarminFalso
+from backend.tests.unit.test_publicacion_entrenamiento import GarminFalso, error_http
 
 CARGA = "/api/v1/entrenamientos-pdf/interpretar"
 CREAR = "/api/v1/entrenamientos-pdf/publicaciones"
@@ -141,6 +141,9 @@ class RutasTest(unittest.TestCase):
 class UsuariosTest(BaseEfimera):
     """La base de verdad (desechable): lo de un usuario no existe para otro y lo caducado se borra."""
 
+    def setUp(self):  # las dos pruebas publican la misma sesión: cada una parte de un plan vacío (spec 0099)
+        self.sql("DELETE FROM garmin.plan_sesiones")
+
     def test_aislamiento_y_caducidad(self):
         self.aplicar(ESQUEMA)  # se puede volver a aplicar
         garmin = GarminFalso()
@@ -152,8 +155,8 @@ class UsuariosTest(BaseEfimera):
             self.assertEqual(llamar(app, "POST", CREAR, datos, idempotency_key=clave)[0], 404)
         self.assertEqual(garmin.conexiones, 0)
         self.assertEqual(llamar(app, "POST", CREAR, datos, idempotency_key=clave)[2]["estado"], "programado")
-        estado = llamar(app, "POST", CREAR, datos, idempotency_key=str(uuid.uuid4()))[0]
-        self.assertEqual((estado, len(garmin.cliente.subidas)), (409, 1))
+        estado, _, repetida = llamar(app, "POST", CREAR, datos, idempotency_key=str(uuid.uuid4()))
+        self.assertEqual((estado, repetida["duplicada"], len(garmin.cliente.subidas)), (200, True, 1))
         self.sql("UPDATE garmin.importaciones_pdf SET creada_en = now() - interval '2 days', "
                  "expira_en = now() - interval '1 day'")
         otra = llamar(app, "POST", CREAR, {**datos, "sesionId": cuerpo["sesiones"][0]["id"]},
@@ -164,7 +167,7 @@ class UsuariosTest(BaseEfimera):
         self.assertEqual(llamar(app, "POST", CREAR, datos, idempotency_key=clave)[2]["estado"], "programado")
 
     def test_reintentar_la_programacion_en_la_base(self):
-        app = aplicacion(repo, GarminFalso(programar=OSError()))
+        app = aplicacion(repo, GarminFalso(programar=error_http(400)))
         cuerpo = cargar(app)[2]
         datos, clave = confirmar(cuerpo["importacionId"], cuerpo["sesiones"][1]), str(uuid.uuid4())
         self.assertEqual(llamar(app, "POST", CREAR, datos, idempotency_key=clave)[2]["estado"], "creado_sin_programar")

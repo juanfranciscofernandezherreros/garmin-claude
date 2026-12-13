@@ -677,6 +677,14 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0098 | SC-004 | Cargar, interpretar, seleccionar, editar y cancelar no escriben en Garmin. | Cumple | `test_publicacion_entrenamiento.py`, Vitest y Playwright |
 | 0098 | SC-005 | Un PDF ilegible, una sesión ambigua o un error de Garmin se muestran y nunca cuentan como publicación hecha. | Cumple | Pruebas de importador, API, publicación y web |
 | 0098 | SC-006 | El PDF original no queda almacenado ni sale del ordenador. | Cumple | Se trata en memoria; `ollama_local.py` solo admite loopback (`test_solo_este_ordenador`) |
+| 0099 | SC-001 | Una sesión base y dos publicaciones el mismo día dan tres fichas con identidades estables. | Cumple | `test_proyeccion_vistas.py` y `test_plan_sesiones.py` |
+| 0099 | SC-002 | El detalle coincide con lo revisado aun tras limpiar lo temporal. | Cumple | `test_plan_sesiones.py` (base efímera) |
+| 0099 | SC-003 | La misma sesión se sube una sola vez, también a la vez, tras limpiar o desde otro origen; reprogramar no sube. | Cumple | `test_plan_sesiones.py` y `test_publicacion_entrenamiento.py`, Garmin simulado |
+| 0099 | SC-004 | Los estados se distinguen sin dar por programado lo fallido o incierto. | Cumple | Pruebas de publicación, Vitest y Playwright |
+| 0099 | SC-005 | PLAN muestra el cambio sin recarga manual y cada entrada se abre en escritorio y a 375 px. | Cumple | `plan-varias-sesiones.spec.ts`; el refresco, por la invalidación de la caché, sin prueba de punta a punta |
+| 0099 | SC-006 | Las actividades son accesibles sin plan y los objetivos no cambian. | Cumple | `test_proyeccion_vistas.py` |
+| 0099 | SC-007 | Nadie ve sesiones ajenas; consultar y migrar no escriben en Garmin. | Cumple | `test_plan_sesiones.py`; la migración es solo SQL |
+| 0099 | SC-008 | Un histórico sin versión se identifica como incompleto. | Cumple | `test_plan_sesiones.py` (migración) y `test_proyeccion_vistas.py` |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 
@@ -694,3 +702,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | FR-012 | Resultado `superada`, `fallida` u `omitida` con motivo | Recuento separado |
 
 Ejemplos de clasificación (FR-011): una errata en el README es `menor` y basta con CI; cambiar cómo se calcula un resumen es `funcional` y se razona si necesita auditoría; cambiar la escritura en Supabase o la protección de `main` es `crítico` y exige auditoría independiente. No se eligen modelos automáticamente.
+
+## Pendientes de veredicto
+
+La spec 0099 sigue en curso y **sin verificar** por orden del propietario: SC-001 a SC-008 están implementados (incluida la ampliación de SC-003 contra duplicados, con los casos de aceptación de `audit.md`), pero ninguno se ha comprobado y no tienen todavía fila en la tabla. Al verificarlos se añade una fila por cada uno.

@@ -133,7 +133,7 @@ El PDF puede contener información personal y de entrenamiento. Se procesa local
 | P3 | Enviar automáticamente la sesión creada al reloj | Alcance MVP | baja | pendiente |
 | P4 | Verificar SC-003 con Garmin real, con una sesión confirmada por el propietario | Implementación | alta | hecho (spec 0098) |
 | P5 | Medir el modelo local real con PDF inventados | Implementación | alta | pendiente |
-| P6 | Avisar si una sesión igual (fecha y pasos) ya se creó en una importación anterior | Implementación | media | pendiente |
+| P6 | Avisar si una sesión igual (fecha y pasos) ya se creó en una importación anterior | Implementación | media | hecho (spec 0099, T024) |
 
 ## Veredictos y limitaciones (2026-12-13)
 

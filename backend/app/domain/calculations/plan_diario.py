@@ -141,6 +141,26 @@ def dia_plan(semanas, carreras, dias):
     return M
 
 
+def agrupar_dias(M, sesiones, actividades):
+    """Todo lo de cada fecha (spec 0099): la previsión base de dia_plan, las sesiones publicadas y lo realizado.
+
+    Devuelve {fecha: {"base": sesión o None, "sesiones": [...], "pendientes": [...], "actividades": [...]}} con la unión
+    de las fechas. `sesiones` llega en orden de incorporación; las que no constan programadas van a «pendientes».
+    No cambia la previsión base: la nutrición y los kilómetros siguen saliendo de dia_plan."""
+    dias = {}
+
+    def dia(fecha):
+        return dias.setdefault(fecha, {"base": M.get(fecha), "sesiones": [], "pendientes": [], "actividades": []})
+
+    for fecha in M:
+        dia(fecha)
+    for s in sesiones or []:
+        dia(s["fecha"])["sesiones" if s["estado"] == "programado" else "pendientes"].append(s)
+    for r in sorted(actividades, key=lambda r: r["startTimeLocal"]):
+        dia(r["startTimeLocal"][:10])["actividades"].append(r)
+    return dias
+
+
 def motivo_sin_deficit(fecha, p, semanas, carreras, sin_deficit):
     """Por qué esa comida no tiene déficit: semana de carrera, o un periodo de «sin_deficit». Si no, ''."""
     w = next((x for x in semanas if x["n"] == p.get("w")), None)

@@ -26,6 +26,13 @@ Spec 0096 (P37): `schema.sql` añade `actividades.detalle_compacto`, su función
 anteriores (puede tardar unos segundos con muchas actividades; no cambia `actualizado`). Hazlo tras una copia verificada. Hasta
 entonces el código lee como antes.
 
+Spec 0099: **antes de arrancar el código nuevo** aplica la migración (tras una copia verificada). Crea
+`garmin.plan_sesiones` y recoge las publicaciones no fallidas con fecha; sin la tabla el dashboard no puede leer los datos.
+
+```powershell
+psql -h 127.0.0.1 -U postgres -d garmin -v ON_ERROR_STOP=1 -f backend/db/migrations/0099_plan_sesiones.sql
+```
+
 Los cambios que `schema.sql` no puede hacer solo van en `migrations/`, en orden de número. `0057_usuarios.sql` es solo
 para una base anterior a la spec 0057 (su cabecera dice cómo aplicarla). `0057_deshacer.sql` quita los usuarios y
 **borra tablas**: no forma parte de ninguna actualización.

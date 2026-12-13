@@ -36,7 +36,7 @@ Tienen `spec.md`, `backlog.md` y `tareas.md` (plantilla en `specs/_plantilla/`).
 - Número de 4 cifras en cada carpeta y `create-new-feature.ps1` con `{0:0000}` (una actualización de Spec Kit lo devolvería a 3).
 - Specs antiguas cerradas: criterios marcados, tareas `hecha`, backlog citado en `hecho` y «Revisión al cierre».
 - Specs de Spec Kit cerradas: `spec.md`, `plan.md` y `tasks.md`; ninguna tarea sin `[X]`; ningún `[NEEDS CLARIFICATION]`; línea de cierre en el registro; pendientes citados en `hecho`.
-- `docs/ingenieria-inversa.html` al día (spec 0024) y las reglas (spec 0020).
+- Las reglas (spec 0020). `docs/ingenieria-inversa.html` atrasado (spec 0024) **avisa sin bloquear** (spec 0099): se regenera cuando el propietario lo pida.
 
 ## Excepciones
 

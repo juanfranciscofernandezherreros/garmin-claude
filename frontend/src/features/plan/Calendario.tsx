@@ -3,6 +3,7 @@ import type { Vistas } from '@/api/types';
 import { Card } from '@/components/common/Card';
 import { Button } from '@/components/ui/button';
 import { useFicha } from '@/features/fichas/useFicha';
+import { entrenamientos, procedencia, PENDIENTE } from './dia';
 import { hoyIso, iso, sumarDias } from '@/utils/dates';
 import { fDiaLargo, fN, fR } from '@/utils/format';
 import { cn } from '@/utils/cn';
@@ -32,13 +33,19 @@ export function Calendario({ v }: { v: Vistas }) {
   const hoy = hoyIso();
   const [mes, setMes] = useState(() => [hoy.slice(0, 7), mesDesde, mesHasta].sort()[1] ?? mesDesde);
   const { abrirSesion, abrirActividad } = useFicha();
-  const dias = new Map(v.agenda.map((d) => [d.fecha, d]));
+  const dias = v.planPestana.diasPorFecha;
   const titulo = new Date(`${mes}-01T00:00`).toLocaleDateString('es', { month: 'long', year: 'numeric' });
 
   const abrir = (k: string) => {
-    if (dias.has(k)) return abrirSesion(k);
-    const hecha = v.hechas[k]?.[0];
-    if (hecha) abrirActividad(hecha.id);
+    const d = dias[k];
+    if (!d) return;
+    const [unica, ...mas] = d.actividadesIds;
+    // Sin sesiones y con una sola actividad no hace falta la lista del día
+    if (!d.sesiones.length && !d.pendientes.length) {
+      if (unica != null && !mas.length) return abrirActividad(unica);
+      if (unica == null) return;
+    }
+    abrirSesion(k);
   };
 
   return (
@@ -70,34 +77,58 @@ export function Calendario({ v }: { v: Vistas }) {
           return [
             ...DIAS.map((_, i) => {
               const k = sumarDias(lunes, i);
-              const p = dias.get(k);
+              const d = dias[k];
               const km = kmDia[k];
-              const sesion = p && p.tipo !== 'rest' ? p : null;
+              const sesiones = d ? entrenamientos(d.sesiones) : [];
+              const pendientes = d?.pendientes ?? [];
+              const actividades = d?.actividadesIds.length ?? 0;
+              const vacio = !d || (!d.sesiones.length && !pendientes.length && !actividades);
+              const descripcion = [
+                ...sesiones.map((s) => `${s.titulo} (${procedencia(s)})`),
+                ...pendientes.map((s) => `${s.titulo}, ${PENDIENTE[s.estado] ?? 'sin confirmar'}`),
+                ...(sesiones.length || pendientes.length ? [] : (d?.sesiones.map((s) => s.titulo) ?? [])),
+              ];
               return (
                 <button
                   key={k}
                   type="button"
                   onClick={() => abrir(k)}
-                  disabled={!p && !v.hechas[k]}
-                  aria-label={`${fDiaLargo(k)}${p ? `: ${p.titulo}` : ''}${km != null ? `, ${fN(km)} km hechos` : ''}`}
+                  disabled={vacio}
+                  aria-label={`${fDiaLargo(k)}${descripcion.length ? `: ${descripcion.join('; ')}` : ''}${
+                    km != null ? `, ${fN(km)} km hechos` : actividades ? `, ${actividades} actividades` : ''
+                  }`}
                   aria-current={k === hoy ? 'date' : undefined}
                   className={cn(
                     'bg-tarjeta border-borde flex min-h-16 min-w-0 flex-col items-stretch gap-0.5 overflow-hidden rounded-lg border p-1 text-left',
                     k.slice(0, 7) !== mes && 'bg-fondo border-dashed',
                     k === hoy && 'border-acento border-2',
-                    p?.tipo === 'r' && 'border-bad',
-                    p?.club && 'border-club',
+                    sesiones.some((s) => s.tipo === 'r') && 'border-bad',
+                    sesiones.some((s) => s.club) && 'border-club',
                   )}
                 >
                   <span className="text-suave text-xs">{Number(k.slice(8))}</span>
-                  {sesion && (
-                    <span className="min-w-0 border-l-2 pl-1 text-[11px]" style={{ borderColor: sesion.color }}>
-                      {sesion.club && <em className="text-club block font-bold not-italic">CLUB</em>}
-                      <span className="hidden truncate sm:block">{sesion.titulo}</span>
+                  {sesiones.length > 1 && <b className="text-[11px] sm:hidden">{sesiones.length} ses.</b>}
+                  {sesiones.map((s) => (
+                    <span
+                      key={s.id}
+                      className={cn('min-w-0 border-l-2 pl-1 text-[11px]', sesiones.length > 1 && 'hidden sm:block')}
+                      style={{ borderColor: s.color }}
+                    >
+                      {s.club && <em className="text-club block font-bold not-italic">CLUB</em>}
+                      <span className="hidden truncate sm:block">{s.titulo}</span>
+                      {s.origen === 'publicacion' && (
+                        <span className="text-suave hidden truncate sm:block">Publicada</span>
+                      )}
                       <b>
-                        {sesion.icono}
-                        {sesion.km ? ` ${fR(sesion.km)}` : ''}
+                        {s.icono}
+                        {s.km ? ` ${fR(s.km)}` : ''}
                       </b>
+                    </span>
+                  ))}
+                  {pendientes.length > 0 && (
+                    <span className="text-warn text-[11px]">
+                      ⚠{' '}
+                      {pendientes.every((s) => s.estado === 'creada_sin_programar') ? 'sin programar' : 'sin confirmar'}
                     </span>
                   )}
                   {km != null && <span className="text-ok text-[11px]">✓ {fN(km)}</span>}
@@ -118,7 +149,8 @@ export function Calendario({ v }: { v: Vistas }) {
       </div>
       <p className="text-suave mt-2 text-xs">
         Pulsa un día para ver qué hacer · ⚡ calidad · 🏃 rodaje · 🛣️ larga · 🔥 funcional · 💪 funcional fuerza · 🧘
-        Pilates · 🚴 cycling · 🥾 libre · 🏋️ fuerza · 🏁 carrera · ✓ hecho · CLUB en lila: entrenamiento con el club
+        Pilates · 🚴 cycling · 🥾 libre · 🏋️ fuerza · 🏁 carrera · 📋 publicada · ✓ hecho · CLUB en lila: entrenamiento
+        con el club
       </p>
     </Card>
   );

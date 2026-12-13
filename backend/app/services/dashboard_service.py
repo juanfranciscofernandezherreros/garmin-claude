@@ -50,12 +50,18 @@ def construir(datos=garmin_data, plan=training_plan, entrenador=_entrenador):
 
 
 def respuesta(ahora=None, **dependencias):
-    return componer_respuesta(*construir(**dependencias), ahora or datetime.now().astimezone())
+    construido = construir(**dependencias)
+    leer = getattr(dependencias.get("plan", training_plan), "leer_sesiones", None)
+    try:
+        sesiones = leer() if leer else []
+    except ErrorLectura as e:
+        raise ErrorDashboard(f"No se puede leer el plan: {e}.") from None
+    return componer_respuesta(*construido, ahora or datetime.now().astimezone(), sesiones)
 
 
-def componer_respuesta(filas, detalle, pl, momento):
+def componer_respuesta(filas, detalle, pl, momento, sesiones=None):
     """La respuesta de /dashboard con datos ya construidos: la usan la API y el snapshot del dashboard (spec 0093)."""
     return DashboardResponse(
         version=VERSION, generated_at=momento.isoformat(timespec="seconds"), data=filas, details=detalle, plan=pl,
         sync=SincronizacionResumen(ultima=pl["sync"], estado="disponible" if pl["sync"] else "desconocido"),
-        capabilities=dict(CAPACIDADES))
+        capabilities=dict(CAPACIDADES), sesiones=list(sesiones or []))

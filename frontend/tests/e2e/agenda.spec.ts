@@ -14,6 +14,10 @@ test('de la agenda a la sesión del plan y vuelta, y de un mes a otro en el cale
   const antes = await titulo.textContent();
   await page.getByRole('button', { name: 'Mes anterior' }).click();
   await expect(titulo).not.toHaveText(antes ?? '');
-  await expect(page.getByRole('button', { name: 'Mes anterior' })).toBeDisabled();
+  // El calendario llega hasta el primer mes con algo, también actividades anteriores al plan (spec 0099)
+  const anterior = page.getByRole('button', { name: 'Mes anterior' });
+  for (let i = 0; i < 24 && (await anterior.isEnabled()); i++) await anterior.click();
+  await expect(anterior).toBeDisabled();
+  await expect(titulo).toContainText('agosto de 2026');
   expect(visto.errores).toEqual([]);
 });

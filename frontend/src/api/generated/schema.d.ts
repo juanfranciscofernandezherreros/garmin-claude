@@ -133,7 +133,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Pendientes
+         * @description Publicaciones sin resolver o sin programar. Solo lee la base local.
+         */
+        get: operations["pendientes_api_v1_entrenamientos_pdf_publicaciones_get"];
         put?: never;
         /** Publicar */
         post: operations["publicar_api_v1_entrenamientos_pdf_publicaciones_post"];
@@ -941,6 +945,16 @@ export interface components {
             /** Q */
             q: boolean | null;
             rc: components["schemas"]["CarreraSemana"] | null;
+            /**
+             * Sesiones
+             * @default null
+             */
+            sesiones?: number | null;
+            /**
+             * Sesioneshechas
+             * @default null
+             */
+            sesionesHechas?: number | null;
         };
         /** DashboardResponse */
         DashboardResponse: {
@@ -1022,6 +1036,8 @@ export interface components {
             /** Fecha */
             fecha: string;
             plan: components["schemas"]["SesionCorta"] | null;
+            /** Publicadas */
+            publicadas: components["schemas"]["PublicadaDia"][];
             /** Salud */
             salud: [
                 string,
@@ -1094,6 +1110,15 @@ export interface components {
             fecha: string;
             /** Label */
             label: string;
+        };
+        /** DiaPlan */
+        DiaPlan: {
+            /** Actividadesids */
+            actividadesIds: number[];
+            /** Pendientes */
+            pendientes: components["schemas"]["SesionPlanDia"][];
+            /** Sesiones */
+            sesiones: components["schemas"]["SesionPlanDia"][];
         };
         /** DiaSemana */
         DiaSemana: {
@@ -1337,6 +1362,8 @@ export interface components {
             km: number;
             /** Label */
             label: string | null;
+            /** Publicadas */
+            publicadas: components["schemas"]["PublicadaDia"][];
         };
         /** HealthResponse */
         HealthResponse: {
@@ -1699,6 +1726,43 @@ export interface components {
             /** Textokcal */
             textoKcal: string;
         };
+        /**
+         * PendientePublicacion
+         * @description Una publicación sin resolver o sin programar, recuperada de la base (spec 0099).
+         */
+        PendientePublicacion: {
+            /** Aviso */
+            aviso?: string | null;
+            /** Detalledisponible */
+            detalleDisponible: boolean;
+            /**
+             * Estado
+             * @enum {string}
+             */
+            estado: "en_progreso" | "creado_sin_programar" | "resultado_desconocido";
+            /** Fechaprogramada */
+            fechaProgramada: string | null;
+            /** Idsesionplan */
+            idSesionPlan: string | null;
+            /**
+             * Idempotencykey
+             * Format: uuid
+             */
+            idempotencyKey: string;
+            /** Incierta */
+            incierta: boolean;
+            /** Mensaje */
+            mensaje: string;
+            /** Nombre */
+            nombre: string | null;
+            /** Puedereprogramar */
+            puedeReprogramar: boolean;
+        };
+        /** PendientesPublicacion */
+        PendientesPublicacion: {
+            /** Pendientes */
+            pendientes: components["schemas"]["PendientePublicacion"][];
+        };
         /** Periodo */
         Periodo: {
             /** Combos */
@@ -1887,6 +1951,10 @@ export interface components {
             };
             /** Cumplimiento */
             cumplimiento: components["schemas"]["Cumplimiento"][];
+            /** Diasporfecha */
+            diasPorFecha: {
+                [key: string]: components["schemas"]["DiaPlan"];
+            };
             /** Fases */
             fases: components["schemas"]["Fase"][];
             /** Kmdia */
@@ -1985,6 +2053,17 @@ export interface components {
              */
             sesionId: string;
         };
+        /** PublicadaDia */
+        PublicadaDia: {
+            /** Id */
+            id: string;
+            /** Incierta */
+            incierta: boolean;
+            /** Programada */
+            programada: boolean;
+            /** Titulo */
+            titulo: string;
+        };
         /** Pulso */
         Pulso: {
             dif: components["schemas"]["Diferencia"] | null;
@@ -2080,20 +2159,39 @@ export interface components {
         };
         /** ResultadoPublicacionPdf */
         ResultadoPublicacionPdf: {
+            /** Aviso */
+            aviso?: string | null;
+            /**
+             * Duplicada
+             * @default false
+             */
+            duplicada?: boolean;
             /**
              * Estado
              * @enum {string}
              */
-            estado: "programado" | "creado_sin_programar" | "resultado_desconocido" | "fallido";
+            estado: "en_progreso" | "programado" | "creado_sin_programar" | "resultado_desconocido" | "fallido";
             /** Fechaprogramada */
             fechaProgramada: string | null;
+            /** Idsesionplan */
+            idSesionPlan?: string | null;
             /**
              * Idempotencykey
              * Format: uuid
              */
             idempotencyKey: string;
+            /**
+             * Incierta
+             * @default false
+             */
+            incierta?: boolean;
             /** Mensaje */
             mensaje: string;
+            /**
+             * Puedereprogramar
+             * @default false
+             */
+            puedeReprogramar?: boolean;
         };
         /** Resumen */
         Resumen: {
@@ -2369,6 +2467,58 @@ export interface components {
             pasos: (components["schemas"]["PasoPdf"] | components["schemas"]["RepeticionPdf"])[];
             /** Publicable */
             publicable: boolean;
+        };
+        /**
+         * SesionPlanDia
+         * @description Una sesión de un día en PLAN (spec 0099). guion: momento y texto de la base; pasos: los publicados.
+         */
+        SesionPlanDia: {
+            /** Actividadid */
+            actividadId: number | null;
+            /** Aviso */
+            aviso: string | null;
+            /** Club */
+            club: boolean;
+            /** Color */
+            color: string;
+            /**
+             * Cumplimiento
+             * @enum {string}
+             */
+            cumplimiento: "hecho" | "pendiente" | "no_hecho" | "sin_asignar" | "no_cuenta";
+            /**
+             * Deporte
+             * @enum {string}
+             */
+            deporte: "carrera" | "otro" | "descanso";
+            /** Detalledisponible */
+            detalleDisponible: boolean;
+            /**
+             * Estado
+             * @enum {string}
+             */
+            estado: "prevista" | "programada" | "creada_sin_programar" | "programacion_incierta" | "resultado_desconocido";
+            /** Fecha */
+            fecha: string;
+            /** Guion */
+            guion: components["schemas"]["Paso"][];
+            /** Icono */
+            icono: string;
+            /** Id */
+            id: string;
+            /** Km */
+            km: number | null;
+            /**
+             * Origen
+             * @enum {string}
+             */
+            origen: "base" | "publicacion";
+            /** Pasos */
+            pasos: (components["schemas"]["PasoPdf"] | components["schemas"]["RepeticionPdf"])[];
+            /** Tipo */
+            tipo: string | null;
+            /** Titulo */
+            titulo: string;
         };
         /** Sincronizacion */
         Sincronizacion: {
@@ -3357,6 +3507,80 @@ export interface operations {
             };
             /** @description El PDF es demasiado grande */
             413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    pendientes_api_v1_entrenamientos_pdf_publicaciones_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PendientesPublicacion"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

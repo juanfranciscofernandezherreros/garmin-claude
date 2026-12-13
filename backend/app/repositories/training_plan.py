@@ -1,9 +1,12 @@
 """El plan en la base (spec 0089, T014 y T029): lo que hacía plan_bd.py. El historial lo escribe la base sola."""
 import json
+from datetime import datetime, timezone
 
 from app.domain import plan_formato as formato, plan_validacion
+from app.domain.calculations.publicacion import situacion
 from app.domain.errors import Conflicto, NoExiste, PlanError, PlanInvalido
 from app.repositories import connection, plan_codigo
+from app.repositories.entrenamientos_pdf import MINUTOS_EN_CURSO
 
 
 def leer_remoto(con, usuario):
@@ -21,6 +24,37 @@ def leer():
         raise PlanError(f"no se puede leer el plan ({type(e).__name__})") from None
     finally:
         con.close()
+
+
+def leer_sesiones():
+    """Sesiones publicadas que el plan enseña (spec 0099), por fecha y orden de incorporación. estado: «programado»
+    o lo que queda sin confirmar («creado_sin_programar», «programacion_incierta», «resultado_desconocido»). No salen
+    la clave de publicación ni el identificador de Garmin."""
+    con = connection.conectar()
+    try:
+        filas = con.run(
+            "SELECT id, fecha, contenido, estado, fase, garmin_id IS NOT NULL, actualizado FROM garmin.plan_sesiones "
+            "WHERE user_id = :u AND estado <> 'fallido' "
+            "ORDER BY fecha, creado_en, id", u=connection.usuario_actual(con))
+    except PlanError:
+        raise
+    except Exception as e:
+        raise PlanError(f"no se pueden leer las sesiones del plan ({type(e).__name__})") from None
+    finally:
+        con.close()
+    ahora, sesiones = datetime.now(timezone.utc), []
+    for identificador, fecha, contenido, estado, fase, con_id, actualizado in filas:
+        abandonada = (ahora - actualizado).total_seconds() > MINUTOS_EN_CURSO * 60
+        estado, fase = situacion({"estado": estado, "fase": fase, "abandonada": abandonada, "con_id": con_id})
+        if estado == "creado_sin_programar" and fase == "programando":
+            estado = "programacion_incierta"
+        if estado not in ("programado", "creado_sin_programar", "programacion_incierta", "resultado_desconocido"):
+            continue
+        contenido = json.loads(contenido) if isinstance(contenido, str) else contenido
+        sesiones.append({"id": str(identificador), "fecha": fecha.isoformat(), "estado": estado,
+                         "nombre": contenido["nombre"] if contenido else None,
+                         "pasos": contenido["pasos"] if contenido else None})
+    return sesiones
 
 
 def resolver(plan):

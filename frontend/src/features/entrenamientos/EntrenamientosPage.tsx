@@ -8,9 +8,11 @@ import { Button } from '@/components/ui/button';
 import { fDiaLargo } from '@/utils/format';
 import { interpretarPdf, MAXIMO_PDF_BYTES, type Importacion, type Resultado, type Sesion } from './api';
 import { textoPaso } from './pasos';
+import { Pendientes } from './Pendientes';
 import { RevisionSesion } from './RevisionSesion';
 
 const ESTADO = {
+  en_progreso: 'En curso',
   programado: 'Ya creada y programada',
   creado_sin_programar: 'Creada, sin programar',
   resultado_desconocido: 'Resultado desconocido: míralo en Garmin Connect',
@@ -41,7 +43,17 @@ function Fila({ sesion, resultado, onElegir }: { sesion: Sesion; resultado?: Res
             {a}
           </p>
         ))}
-        {resultado && <p className="text-sm font-medium">{ESTADO[resultado.estado]}</p>}
+        {resultado && (
+          <p className="text-sm font-medium">
+            {resultado.duplicada
+              ? resultado.estado === 'en_progreso'
+                ? 'Repetida: ábrela para ver cómo va'
+                : 'Ya está publicada o en camino'
+              : resultado.incierta && resultado.estado === 'creado_sin_programar'
+                ? 'Creada, sin confirmar si está programada'
+                : ESTADO[resultado.estado]}
+          </p>
+        )}
         {sesion.compatible ? (
           <Button onClick={onElegir} aria-label={`Revisar ${sesion.nombre}, ${fecha}`}>
             {sesion.publicable ? 'Revisar y crear' : 'Revisar y corregir'}
@@ -98,6 +110,7 @@ export function EntrenamientosPage() {
   const visibles = importacion?.sesiones.filter((s) => !soloSeries || s.destacada) ?? [];
   return (
     <Grid>
+      <Pendientes />
       <Card title="Cargar el PDF del mes" className="md:col-span-12">
         <p className="text-suave mb-3">
           Se lee en este ordenador y no se guarda. Cargarlo no crea nada en Garmin. Máximo 10 MB.

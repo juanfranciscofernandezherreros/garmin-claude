@@ -2,6 +2,9 @@
 details, plan, sync y capabilities. data/details/plan conservan la forma semántica de api/datos (D, X, PL)."""
 from typing import Literal, Optional
 
+from pydantic import Field
+from pydantic.json_schema import SkipJsonSchema
+
 from app.schemas.common import Salida
 
 
@@ -23,6 +26,8 @@ class DashboardResponse(Salida):
     plan: dict
     sync: SincronizacionResumen
     capabilities: dict
+    # Sesiones publicadas (spec 0099): van de la lectura a las vistas y no salen en /dashboard
+    sesiones: SkipJsonSchema[list] = Field(default_factory=list, exclude=True)
 
 
 class EstadoResponse(Salida):

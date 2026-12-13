@@ -2135,6 +2135,30 @@
         "type": "null"
        }
       ]
+     },
+     "sesiones": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sesiones"
+     },
+     "sesionesHechas": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sesioneshechas"
      }
     },
     "required": [
@@ -2555,6 +2579,13 @@
        }
       ]
      },
+     "publicadas": {
+      "items": {
+       "$ref": "#/components/schemas/PublicadaDia"
+      },
+      "title": "Publicadas",
+      "type": "array"
+     },
      "salud": {
       "items": {
        "maxItems": 3,
@@ -2598,7 +2629,8 @@
      "c",
      "txt",
      "acts",
-     "salud"
+     "salud",
+     "publicadas"
     ],
     "title": "DiaAgenda",
     "type": "object"
@@ -2812,6 +2844,39 @@
      "label"
     ],
     "title": "DiaFecha",
+    "type": "object"
+   },
+   "DiaPlan": {
+    "additionalProperties": false,
+    "properties": {
+     "actividadesIds": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Actividadesids",
+      "type": "array"
+     },
+     "pendientes": {
+      "items": {
+       "$ref": "#/components/schemas/SesionPlanDia"
+      },
+      "title": "Pendientes",
+      "type": "array"
+     },
+     "sesiones": {
+      "items": {
+       "$ref": "#/components/schemas/SesionPlanDia"
+      },
+      "title": "Sesiones",
+      "type": "array"
+     }
+    },
+    "required": [
+     "sesiones",
+     "pendientes",
+     "actividadesIds"
+    ],
+    "title": "DiaPlan",
     "type": "object"
    },
    "DiaSemana": {
@@ -3968,6 +4033,13 @@
        }
       ],
       "title": "Label"
+     },
+     "publicadas": {
+      "items": {
+       "$ref": "#/components/schemas/PublicadaDia"
+      },
+      "title": "Publicadas",
+      "type": "array"
      }
     },
     "required": [
@@ -3975,7 +4047,8 @@
      "dl",
      "icono",
      "label",
-     "km"
+     "km",
+     "publicadas"
     ],
     "title": "Futuro",
     "type": "object"
@@ -5287,6 +5360,118 @@
     "title": "PasosHoy",
     "type": "object"
    },
+   "PendientePublicacion": {
+    "additionalProperties": false,
+    "description": "Una publicación sin resolver o sin programar, recuperada de la base (spec 0099).",
+    "properties": {
+     "aviso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aviso"
+     },
+     "detalleDisponible": {
+      "title": "Detalledisponible",
+      "type": "boolean"
+     },
+     "estado": {
+      "enum": [
+       "en_progreso",
+       "creado_sin_programar",
+       "resultado_desconocido"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "fechaProgramada": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fechaprogramada"
+     },
+     "idSesionPlan": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Idsesionplan"
+     },
+     "idempotencyKey": {
+      "format": "uuid",
+      "title": "Idempotencykey",
+      "type": "string"
+     },
+     "incierta": {
+      "title": "Incierta",
+      "type": "boolean"
+     },
+     "mensaje": {
+      "title": "Mensaje",
+      "type": "string"
+     },
+     "nombre": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nombre"
+     },
+     "puedeReprogramar": {
+      "title": "Puedereprogramar",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "idempotencyKey",
+     "idSesionPlan",
+     "nombre",
+     "detalleDisponible",
+     "fechaProgramada",
+     "estado",
+     "puedeReprogramar",
+     "incierta",
+     "mensaje"
+    ],
+    "title": "PendientePublicacion",
+    "type": "object"
+   },
+   "PendientesPublicacion": {
+    "additionalProperties": false,
+    "properties": {
+     "pendientes": {
+      "items": {
+       "$ref": "#/components/schemas/PendientePublicacion"
+      },
+      "title": "Pendientes",
+      "type": "array"
+     }
+    },
+    "required": [
+     "pendientes"
+    ],
+    "title": "PendientesPublicacion",
+    "type": "object"
+   },
    "Periodo": {
     "additionalProperties": false,
     "properties": {
@@ -5865,6 +6050,13 @@
       "title": "Cumplimiento",
       "type": "array"
      },
+     "diasPorFecha": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/DiaPlan"
+      },
+      "title": "Diasporfecha",
+      "type": "object"
+     },
      "fases": {
       "items": {
        "$ref": "#/components/schemas/Fase"
@@ -5970,7 +6162,8 @@
      "ritmosNota",
      "claves",
      "kmDia",
-     "zaraKm"
+     "zaraKm",
+     "diasPorFecha"
     ],
     "title": "PlanPestana",
     "type": "object"
@@ -6229,6 +6422,35 @@
      "entrenamiento"
     ],
     "title": "PublicacionPdf",
+    "type": "object"
+   },
+   "PublicadaDia": {
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "incierta": {
+      "title": "Incierta",
+      "type": "boolean"
+     },
+     "programada": {
+      "title": "Programada",
+      "type": "boolean"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "titulo",
+     "programada",
+     "incierta"
+    ],
+    "title": "PublicadaDia",
     "type": "object"
    },
    "Pulso": {
@@ -6610,8 +6832,25 @@
    "ResultadoPublicacionPdf": {
     "additionalProperties": false,
     "properties": {
+     "aviso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aviso"
+     },
+     "duplicada": {
+      "default": false,
+      "title": "Duplicada",
+      "type": "boolean"
+     },
      "estado": {
       "enum": [
+       "en_progreso",
        "programado",
        "creado_sin_programar",
        "resultado_desconocido",
@@ -6632,14 +6871,36 @@
       ],
       "title": "Fechaprogramada"
      },
+     "idSesionPlan": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Idsesionplan"
+     },
      "idempotencyKey": {
       "format": "uuid",
       "title": "Idempotencykey",
       "type": "string"
      },
+     "incierta": {
+      "default": false,
+      "title": "Incierta",
+      "type": "boolean"
+     },
      "mensaje": {
       "title": "Mensaje",
       "type": "string"
+     },
+     "puedeReprogramar": {
+      "default": false,
+      "title": "Puedereprogramar",
+      "type": "boolean"
      }
     },
     "required": [
@@ -7743,6 +8004,178 @@
      "destacada"
     ],
     "title": "SesionPdf",
+    "type": "object"
+   },
+   "SesionPlanDia": {
+    "additionalProperties": false,
+    "description": "Una sesión de un día en PLAN (spec 0099). guion: momento y texto de la base; pasos: los publicados.",
+    "properties": {
+     "actividadId": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actividadid"
+     },
+     "aviso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aviso"
+     },
+     "club": {
+      "title": "Club",
+      "type": "boolean"
+     },
+     "color": {
+      "title": "Color",
+      "type": "string"
+     },
+     "cumplimiento": {
+      "enum": [
+       "hecho",
+       "pendiente",
+       "no_hecho",
+       "sin_asignar",
+       "no_cuenta"
+      ],
+      "title": "Cumplimiento",
+      "type": "string"
+     },
+     "deporte": {
+      "enum": [
+       "carrera",
+       "otro",
+       "descanso"
+      ],
+      "title": "Deporte",
+      "type": "string"
+     },
+     "detalleDisponible": {
+      "title": "Detalledisponible",
+      "type": "boolean"
+     },
+     "estado": {
+      "enum": [
+       "prevista",
+       "programada",
+       "creada_sin_programar",
+       "programacion_incierta",
+       "resultado_desconocido"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "guion": {
+      "items": {
+       "$ref": "#/components/schemas/Paso"
+      },
+      "title": "Guion",
+      "type": "array"
+     },
+     "icono": {
+      "title": "Icono",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Km"
+     },
+     "origen": {
+      "enum": [
+       "base",
+       "publicacion"
+      ],
+      "title": "Origen",
+      "type": "string"
+     },
+     "pasos": {
+      "items": {
+       "discriminator": {
+        "mapping": {
+         "cooldown": "#/components/schemas/PasoPdf",
+         "interval": "#/components/schemas/PasoPdf",
+         "recovery": "#/components/schemas/PasoPdf",
+         "repeat": "#/components/schemas/RepeticionPdf",
+         "warmup": "#/components/schemas/PasoPdf"
+        },
+        "propertyName": "tipo"
+       },
+       "oneOf": [
+        {
+         "$ref": "#/components/schemas/PasoPdf"
+        },
+        {
+         "$ref": "#/components/schemas/RepeticionPdf"
+        }
+       ]
+      },
+      "title": "Pasos",
+      "type": "array"
+     },
+     "tipo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tipo"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "origen",
+     "titulo",
+     "deporte",
+     "fecha",
+     "estado",
+     "tipo",
+     "color",
+     "icono",
+     "km",
+     "club",
+     "detalleDisponible",
+     "guion",
+     "pasos",
+     "cumplimiento",
+     "actividadId",
+     "aviso"
+    ],
+    "title": "SesionPlanDia",
     "type": "object"
    },
    "Sincronizacion": {
@@ -9760,6 +10193,86 @@
    }
   },
   "/api/v1/entrenamientos-pdf/publicaciones": {
+   "get": {
+    "description": "Publicaciones sin resolver o sin programar. Solo lee la base local.",
+    "operationId": "pendientes_api_v1_entrenamientos_pdf_publicaciones_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PendientesPublicacion"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Pendientes",
+    "tags": [
+     "entrenamientos"
+    ]
+   },
    "post": {
     "operationId": "publicar_api_v1_entrenamientos_pdf_publicaciones_post",
     "parameters": [

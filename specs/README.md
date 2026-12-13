@@ -4,7 +4,7 @@ Cada cambio del proyecto es una carpeta en `specs/NNNN-nombre-corto/`, con **4 c
 
 ## Estado del producto
 
-*Al día a 2026-12-13 (spec 0098). Se actualiza al cerrar una spec que cambie lo que hace el producto o lo que está en curso.*
+*Al día a 2026-12-13 (spec 0099). Se actualiza al cerrar una spec que cambie lo que hace el producto o lo que está en curso.*
 
 **Qué hace hoy:** descarga Garmin Connect al PostgreSQL local, que es la única base (spec 0091; `backend/app/cli/garmin_sync.py` y `garmin_details.py`, también desde el botón «Sincronizar con Garmin»), guarda en él el plan de entrenamiento hacia la Media Maratón de Madrid y enseña un dashboard en React y TypeScript de 11 pestañas con diseño premium, barra lateral y tema claro u oscuro con fuente Inter local (specs 0093 y 0094; Hoy, Resumen, Agenda, Forma, Actividad, Plan, Artículos, Nutrición, Notas, Peso y Entrenamientos) en `http://127.0.0.1:5180`, que lee y escribe solo por la API local `/api/v1/` (127.0.0.1:5182): notas, agenda de comidas, peso, báscula, plan, comparación de dos entrenamientos y sincronización. Todo el Python de producto está en `backend/` y la página, en `frontend/`. Es la única interfaz (spec 0095): se retiraron las apps del móvil, la del reloj, el HTML sin conexión y los snapshots; la sincronización solo trae datos de Garmin. Las comprobaciones de `comprobar.py` vigilan plan, coherencia entre pestañas, topología, contrato, interfaz, specs, reglas, documentación y la política de Git. Pendiente de probar con la base y los datos reales (0091/P3).
 
@@ -12,7 +12,9 @@ Cada cambio del proyecto es una carpeta en `specs/NNNN-nombre-corto/`, con **4 c
 
 La 0098 está cerrada: la pestaña «Entrenamientos» (la undécima) importa el PDF mensual, lo lee en este ordenador (reglas fijas e IA local de respaldo) y crea y programa en Garmin Connect solo la sesión revisada y confirmada; quedan pendientes los PDF escaneados, medir el modelo local y avisar de sesiones repetidas (0098/P1, P5 y P6).
 
-**Specs sin cerrar:** la 0096 (auditoría de rendimiento hasta 20 000 actividades) está cerrada en su rama, con la PR 75 sin mergear: lectura incremental y detalle compacto en la base, vistas sin la ficha de cada actividad (`GET /api/v1/vistas/actividad/{id}`, `GET /api/v1/estado`), conexiones reutilizadas y copia de seguridad (`backend/app/cli/copia.py`). Con 20 000 actividades el arranque en frío (22 s) y la memoria (5,3 GB) no mejoran.
+La 0099 está cerrada: PLAN, Hoy y Agenda enseñan varias sesiones por día, incluidas las creadas desde «Entrenamientos», y la misma sesión no se publica dos veces; quedan pendientes los cambios hechos en Garmin Connect y la equivalencia con la previsión base (0099/P1 y P3). Necesita la migración `backend/db/migrations/0099_plan_sesiones.sql`.
+
+La 0096 (auditoría de rendimiento hasta 20 000 actividades) está cerrada e integrada: lectura incremental y detalle compacto en la base, vistas sin la ficha de cada actividad (`GET /api/v1/vistas/actividad/{id}`, `GET /api/v1/estado`), conexiones reutilizadas y copia de seguridad (`backend/app/cli/copia.py`). Con 20 000 actividades el arranque en frío (22 s) y la memoria (5,3 GB) no mejoran.
 
 La spec 0088 (PostgreSQL local seleccionable por entorno) está cerrada e integrada; sus tareas, comprobaciones y auditoría independiente constan en su carpeta.
 

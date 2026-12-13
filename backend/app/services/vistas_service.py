@@ -13,11 +13,12 @@ from app.domain.errors import NoExiste
 from app.services import proyeccion_vistas
 
 
-def componer(D, X, PL, momento):
-    """{version, generated_at, today, views}. momento: la hora del ordenador."""
+def componer(D, X, PL, momento, sesiones=None):
+    """{version, generated_at, today, views}. momento: la hora del ordenador; sesiones: las publicadas (spec 0099)."""
     hoy = momento.date().isoformat()
     D, X, pl = json.loads(json.dumps([D, X or {}, PL], ensure_ascii=False))
-    views = proyeccion_vistas.proyectar(D, X, pl, momento.strftime("%Y-%m-%dT%H:%M"), hoy, normalizado=True)
+    views = proyeccion_vistas.proyectar(D, X, pl, momento.strftime("%Y-%m-%dT%H:%M"), hoy, normalizado=True,
+                                       sesiones=sesiones)
     lista = pl["textos"].get("articulos") or []
     M = dia_plan(pl["weeks"], pl["races"], pl.get("dias"))
     views["peso"] = bascula.datos_bascula(pl.get("bascula"), hoy)

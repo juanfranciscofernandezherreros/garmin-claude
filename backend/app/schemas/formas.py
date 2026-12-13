@@ -8,6 +8,8 @@ from typing import Any, Literal, Optional, Union
 
 from pydantic import BaseModel, ConfigDict
 
+from app.schemas.entrenamientos_pdf import PasoSesion
+
 Num = Union[int, float]
 Texto3 = tuple[str, str, str]
 Par = tuple[str, str]
@@ -262,6 +264,41 @@ class DiaAgendaPlan(Forma):
     pasos: list[Paso]
     comida: Optional[ComidaResumen]
     tarjeta: str
+
+
+class SesionPlanDia(Forma):
+    """Una sesión de un día en PLAN (spec 0099). guion: momento y texto de la base; pasos: los publicados."""
+    id: str
+    origen: Literal["base", "publicacion"]
+    titulo: str
+    deporte: Literal["carrera", "otro", "descanso"]
+    fecha: str
+    estado: Literal["prevista", "programada", "creada_sin_programar", "programacion_incierta",
+                    "resultado_desconocido"]
+    tipo: Optional[str]
+    color: str
+    icono: str
+    km: Optional[Num]
+    club: bool
+    detalleDisponible: bool
+    guion: list[Paso]
+    pasos: list[PasoSesion]
+    cumplimiento: Literal["hecho", "pendiente", "no_hecho", "sin_asignar", "no_cuenta"]
+    actividadId: Optional[int]
+    aviso: Optional[str]
+
+
+class DiaPlan(Forma):
+    sesiones: list[SesionPlanDia]
+    pendientes: list[SesionPlanDia]
+    actividadesIds: list[int]
+
+
+class PublicadaDia(Forma):
+    id: str
+    titulo: str
+    programada: bool
+    incierta: bool  # sin confirmar: no se sabe si se creó o si quedó programada
 
 
 class Hecha(Forma):
@@ -664,6 +701,7 @@ class DiaAgenda(Forma):
     txt: str
     acts: list[ActividadDia]
     salud: list[Texto3]
+    publicadas: list[PublicadaDia]
 
 
 class SemanaAgenda(Forma):
@@ -677,6 +715,7 @@ class Futuro(Forma):
     icono: str
     label: Optional[str]
     km: Num
+    publicadas: list[PublicadaDia]
 
 
 class AgendaDias(Forma):
@@ -808,6 +847,8 @@ class Cumplimiento(Forma):
     rc: Optional[CarreraSemana]
     plan: int
     done: int
+    sesiones: Optional[int] = None
+    sesionesHechas: Optional[int] = None
 
 
 class Ritmo(Forma):
@@ -842,6 +883,7 @@ class PlanPestana(Forma):
     claves: list[Clave]
     kmDia: dict[str, Num]
     zaraKm: list[ZaraKm]
+    diasPorFecha: dict[str, DiaPlan]
 
 
 class Punto(Forma):

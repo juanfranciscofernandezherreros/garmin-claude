@@ -95,7 +95,8 @@ class CacheDashboard:
         """Las vistas sin la ficha de cada actividad (spec 0096, P33): van aparte, se piden al abrir una."""
         if self._vistas is None:
             d = self._datos
-            vistas = vistas_service.componer(d.data, d.details, d.plan, datetime.now().astimezone())
+            vistas = vistas_service.componer(d.data, d.details, d.plan, datetime.now().astimezone(),
+                                             getattr(d, "sesiones", None))
             actividad = vistas["views"]["actividad"]
             self._fichas = actividad["detalle"]
             vistas["views"]["actividad"] = {k: v for k, v in actividad.items() if k != "detalle"}

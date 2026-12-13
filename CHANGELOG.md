@@ -13,6 +13,49 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — La ingeniería inversa atrasada ya no bloquea (spec 0099)
+- **Qué:** `comprobar.py docs` sigue informando, pero en `ci` es opcional y en `specs` no cambia el resultado.
+- **Por qué:** lo pide el propietario para pasar cambios sin regenerarla.
+- **Ficheros:** `comprobar.py` y `.claude/rules/sdd.md`.
+- **Verificación:** `comprobar.py ci` y `specs`.
+
+## 2026-12-13 — Verificación de varias sesiones por día (spec 0099, en curso)
+- **Qué:** corregidos un error de tipos de la web, el formato y un fallo del cumplimiento semanal con actividades sin identificador; pruebas nuevas de migración, duplicados y PLAN.
+- **Por qué:** la implementación estaba sin probar.
+- **Ficheros:** `backend/`, `frontend/` y `specs/0099-plan-multisesion/`.
+- **Verificación:** `comprobar.py ci` 17/19 (faltan la ingeniería inversa y `git`, por lanzarse desde una copia de sesión) y 56 pruebas de navegador. Sin base real ni Garmin.
+
+## 2026-12-13 — La sesión ya programada deja de salir como «enviándose» (spec 0099, en curso, sin verificar)
+- **Qué:** si PLAN ya muestra programada la sesión repetida, el aviso lo dice aunque la lista de pendientes aún la dé en curso; mientras no conste, se puede actualizar el estado.
+- **Por qué:** H09, abierto parcialmente en la revisión adicional.
+- **Ficheros:** `frontend/src/features/entrenamientos/RevisionSesion.tsx` y `specs/0099-plan-multisesion/`.
+- **Verificación:** ninguna, por orden del propietario.
+
+## 2026-12-13 — El aviso de sesión repetida ya no se queda desfasado (spec 0099, en curso, sin verificar)
+- **Qué:** al actualizar el estado de una sesión repetida que se estaba enviando, el texto pasa a lo que se lee en ese momento; si no consta cómo acabó, se dice que no se puede confirmar.
+- **Por qué:** H09 de la reauditoría.
+- **Ficheros:** `frontend/src/features/entrenamientos/` y `specs/0099-plan-multisesion/`.
+- **Verificación:** ninguna, por orden del propietario.
+
+## 2026-12-13 — Correcciones de la reauditoría (spec 0099, en curso, sin verificar)
+- **Qué:** no se reintenta la programación si hay otra publicación igual; Entrenamientos ya no dice «sin programar» cuando no se sabe; PLAN se actualiza al caducar un envío a medias; y «Ver en PLAN» solo sale cuando la ficha está.
+- **Por qué:** H04, H06, H07 y H08 de la reauditoría de Codex.
+- **Ficheros:** `backend/` (repositorios, publicador, esquemas), `frontend/src/`, `docs/openapi-v1.json`, tipos generados y `specs/0099-plan-multisesion/`.
+- **Verificación:** ninguna, por orden del propietario. Pendiente la reauditoría.
+
+## 2026-12-13 — Correcciones de la auditoría y sin sesiones duplicadas (spec 0099, en curso, sin verificar)
+- **Qué:** una respuesta ilegible de Garmin ya no cuenta como rechazo; dos recuperaciones a la vez no programan dos veces; un envío que nunca salió no bloquea la sesión; PLAN, Hoy y Agenda enseñan lo que quedó sin confirmar; una ficha solo figura como hecha con una sola sesión y una sola actividad; y la misma sesión en la misma fecha no se vuelve a subir aunque venga de otra carga del PDF o con otro nombre.
+- **Por qué:** auditoría de Codex (H01–H05) y petición del propietario.
+- **Ficheros:** `backend/` (adaptador, repositorios, publicador, esquema y migración, vistas), `frontend/src/`, `docs/openapi-v1.json`, tipos generados y `specs/0099-plan-multisesion/`.
+- **Verificación:** ninguna, por orden del propietario. Pendiente la reauditoría.
+
+## 2026-12-13 — PLAN con varias sesiones por día (spec 0099, en curso, sin verificar)
+- **Qué:** lo publicado desde Entrenamientos se guarda en la base con la versión confirmada y aparece en PLAN, Hoy y Agenda junto a la previsión, con su propia ficha; lo que quedó sin programar o sin resolver se recupera en Entrenamientos y solo se reintenta la programación cuando consta que faltaba.
+- **Por qué:** petición del propietario: consultar juntas las sesiones de un día sin perder el plan ni lo que de verdad se envió.
+- **Ficheros:** `backend/` (esquema, migración `0099_plan_sesiones.sql`, repositorios, publicador, vistas), `frontend/src/`, `docs/openapi-v1.json`, tipos generados y `specs/0099-plan-multisesion/`.
+- **Verificación:** ninguna, por orden del propietario (sin pruebas, comprobaciones, lint, builds ni navegador). El contrato y los tipos se regeneraron con sus generadores. La ingeniería inversa no se ha regenerado.
+- **Antes de usarlo:** copia de la base y aplicar `backend/db/migrations/0099_plan_sesiones.sql`.
+
 ## 2026-12-13 — La CI conoce las rutas nuevas (spec 0098)
 - **Qué:** la prueba de rutas publicadas incluye las tres de `entrenamientos-pdf`.
 - **Por qué:** fallaba en la CI de la PR 76; las pruebas focalizadas no la ejecutaban.

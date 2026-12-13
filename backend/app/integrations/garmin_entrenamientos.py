@@ -3,6 +3,8 @@
 Usa los tokens que ya gestiona garmin_auth; nada de aquí se expone ni se registra. Cada operación se llama una sola vez:
 si no se sabe cómo ha terminado, quien llama no la repite.
 """
+from datetime import date
+
 from app.integrations import garmin_client
 
 _TIPOS = {"warmup": (1, 1), "cooldown": (2, 2), "interval": (3, 3), "recovery": (4, 4)}  # (id, orden de Garmin)
@@ -79,12 +81,23 @@ def construir(nombre, pasos):
 
 
 def _rechazo(error):
-    """Si el error demuestra que Garmin no ha hecho nada (respuesta 4xx, límite o sesión caducada)."""
+    """Si el error de una llamada ya hecha demuestra que Garmin no ha hecho nada: una respuesta 4xx, el límite de
+    peticiones o la sesión rechazada. Un fallo al leer la respuesta (ValueError, TypeError, KeyError) no lo demuestra."""
     from garminconnect import GarminConnectAuthenticationError, GarminConnectTooManyRequestsError
-    if isinstance(error, (GarminConnectAuthenticationError, GarminConnectTooManyRequestsError, ValueError, TypeError)):
+    if isinstance(error, (GarminConnectAuthenticationError, GarminConnectTooManyRequestsError)):
         return True
     estado = getattr(getattr(error, "response", None), "status_code", None)
     return isinstance(estado, int) and 400 <= estado < 500 and estado != 408
+
+
+def _identificador(respuesta):
+    """El identificador del entrenamiento creado, o None si la respuesta no lo trae de forma legible."""
+    valor = respuesta.get("workoutId") if isinstance(respuesta, dict) else None
+    if isinstance(valor, int) and not isinstance(valor, bool) and valor > 0:
+        return valor
+    if isinstance(valor, str) and valor.isascii() and valor.isdigit() and int(valor) > 0:
+        return valor
+    return None
 
 
 def cuerpo(nombre, pasos):
@@ -105,13 +118,31 @@ class Garmin:
             raise SinSesion from None
 
     def subir(self, api, nombre, pasos):
-        """Sube el entrenamiento y devuelve su identificador; Rechazado si consta que no se creó."""
+        """Sube el entrenamiento y devuelve su identificador, o None si no se sabe cuál es; Rechazado si consta que no
+        se creó."""
         try:
-            return api.upload_workout(cuerpo(nombre, pasos))["workoutId"]
+            datos = cuerpo(nombre, pasos)
+        except Exception:  # noqa: BLE001 — antes de enviar: no se ha creado nada
+            raise Rechazado from None
+        try:
+            respuesta = api.upload_workout(datos)
         except Exception as e:
-            if _rechazo(e) and not isinstance(e, KeyError):
+            if _rechazo(e):
                 raise Rechazado from None
             raise
+        return _identificador(respuesta)
 
     def programar(self, api, identificador, fecha):
-        api.schedule_workout(identificador, fecha)
+        """Rechazado si consta que no se programó; con cualquier otro error no se sabe (spec 0099)."""
+        try:  # lo que la librería validaría antes de enviar
+            date.fromisoformat(str(fecha))
+            if int(str(identificador)) <= 0:
+                raise ValueError
+        except ValueError:
+            raise Rechazado from None
+        try:
+            api.schedule_workout(identificador, str(fecha))
+        except Exception as e:
+            if _rechazo(e):
+                raise Rechazado from None
+            raise

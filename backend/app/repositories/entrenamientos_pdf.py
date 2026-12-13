@@ -127,13 +127,27 @@ def _en_transaccion(con, accion):
         raise
 
 
+def _repetida(con, usuario, clave):
+    """Si hay otra entrada no fallida con la misma fecha y el mismo contenido que la de esa clave. Se calcula del
+    contenido, así que vale para las filas sin huella. Con dos iguales ninguna se reintenta: se concilian a mano."""
+    propia = con.run("SELECT fecha, contenido FROM garmin.plan_sesiones WHERE user_id = :u AND clave = CAST(:k AS UUID)",
+                     u=usuario, k=str(clave))
+    if not propia or propia[0][1] is None:
+        return False
+    fecha, marca = propia[0][0], huella(_json(propia[0][1]))
+    return any(huella(_json(otro)) == marca for (otro,) in con.run(
+        "SELECT contenido FROM garmin.plan_sesiones WHERE user_id = :u AND fecha = CAST(:f AS DATE) "
+        "AND clave <> CAST(:k AS UUID) AND estado <> 'fallido' AND contenido IS NOT NULL",
+        u=usuario, f=str(fecha), k=str(clave)))
+
+
 def buscar_publicacion(clave):
     """La entrada duradera manda; si no la hay, la publicación temporal anterior."""
     def accion(con, usuario):
         filas = con.run(f"SELECT {_DURADERA} FROM garmin.plan_sesiones WHERE user_id = :u AND clave = CAST(:k AS UUID)",
                         u=usuario, k=str(clave))
         if filas:
-            return _duradera(filas[0])
+            return {**_duradera(filas[0]), "repetida": _repetida(con, usuario, clave)}
         filas = con.run(f"SELECT {_PUBLICACION} FROM garmin.publicaciones_pdf WHERE user_id = :u "
                         "AND idempotency_key = CAST(:k AS UUID)", u=usuario, k=str(clave))
         return _temporal(filas[0]) if filas else None
@@ -143,10 +157,11 @@ def buscar_publicacion(clave):
 def listar_pendientes():
     """Lo que sigue sin resolver o sin programar, lo más reciente primero. Solo lee."""
     def accion(con, usuario):
-        return [_duradera(f) for f in con.run(
+        filas = con.run(
             f"SELECT {_DURADERA} FROM garmin.plan_sesiones WHERE user_id = :u "
             "AND estado IN ('en_progreso', 'creado_sin_programar', 'resultado_desconocido') "
-            "ORDER BY creado_en DESC, id", u=usuario)]
+            "ORDER BY creado_en DESC, id", u=usuario)
+        return [{**_duradera(f), "repetida": _repetida(con, usuario, f[0])} for f in filas]
     return _con_usuario(accion)
 
 
@@ -157,7 +172,7 @@ def _misma_sesion(con, usuario, fecha, marca):
                      "ORDER BY (fase = 'reservada'), creado_en, id", u=usuario, f=str(fecha)):
         previa = _duradera(f)
         if huella(previa["contenido"]) == marca:
-            return previa
+            return {**previa, "repetida": _repetida(con, usuario, f[0])}
     return None
 
 
@@ -259,10 +274,12 @@ def marcar_publicacion(clave, intento, estado, garmin_workout_id=None, fase="res
 
 
 def reservar_programacion(clave, intento):
-    """Abre un reintento de programación y devuelve su número; None si otra petición se ha adelantado o si no consta
-    que la programación faltara."""
+    """Abre un reintento de programación y devuelve su número; None si otra petición se ha adelantado, si no consta
+    que la programación faltara o si hay otra publicación igual (mismo día y contenido)."""
     def accion(con, usuario):
         def reservar():
+            if _repetida(con, usuario, clave):
+                return None
             filas = con.run(
                 "UPDATE garmin.plan_sesiones SET estado = 'en_progreso', intento = intento + 1, actualizado = now() "
                 "WHERE user_id = :u AND clave = CAST(:k AS UUID) AND estado = 'creado_sin_programar' "

@@ -5417,6 +5417,10 @@
       "title": "Idempotencykey",
       "type": "string"
      },
+     "incierta": {
+      "title": "Incierta",
+      "type": "boolean"
+     },
      "mensaje": {
       "title": "Mensaje",
       "type": "string"
@@ -5445,6 +5449,7 @@
      "fechaProgramada",
      "estado",
      "puedeReprogramar",
+     "incierta",
      "mensaje"
     ],
     "title": "PendientePublicacion",
@@ -6882,6 +6887,11 @@
       "format": "uuid",
       "title": "Idempotencykey",
       "type": "string"
+     },
+     "incierta": {
+      "default": false,
+      "title": "Incierta",
+      "type": "boolean"
      },
      "mensaje": {
       "title": "Mensaje",

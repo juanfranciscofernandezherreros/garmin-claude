@@ -50,7 +50,8 @@ export function Pendientes() {
         {lista.map((p) => (
           <li key={p.idempotencyKey} className="border-warn rounded-lg border p-3">
             <p className="font-semibold break-words">
-              {p.nombre ?? 'Detalle original no disponible'} · {TITULO[p.estado]}
+              {p.nombre ?? 'Detalle original no disponible'} ·{' '}
+              {p.incierta && p.estado === 'creado_sin_programar' ? 'Creada, programación sin confirmar' : TITULO[p.estado]}
             </p>
             {p.fechaProgramada && <p className="text-suave text-sm">{fDiaLargo(p.fechaProgramada)}</p>}
             <p>{p.mensaje}</p>

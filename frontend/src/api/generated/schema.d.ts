@@ -1749,6 +1749,8 @@ export interface components {
              * Format: uuid
              */
             idempotencyKey: string;
+            /** Incierta */
+            incierta: boolean;
             /** Mensaje */
             mensaje: string;
             /** Nombre */
@@ -2178,6 +2180,11 @@ export interface components {
              * Format: uuid
              */
             idempotencyKey: string;
+            /**
+             * Incierta
+             * @default false
+             */
+            incierta?: boolean;
             /** Mensaje */
             mensaje: string;
             /**

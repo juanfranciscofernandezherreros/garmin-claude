@@ -45,7 +45,11 @@ function Fila({ sesion, resultado, onElegir }: { sesion: Sesion; resultado?: Res
         ))}
         {resultado && (
           <p className="text-sm font-medium">
-            {resultado.duplicada ? 'Ya está publicada o en camino' : ESTADO[resultado.estado]}
+            {resultado.duplicada
+              ? 'Ya está publicada o en camino'
+              : resultado.incierta && resultado.estado === 'creado_sin_programar'
+                ? 'Creada, sin confirmar si está programada'
+                : ESTADO[resultado.estado]}
           </p>
         )}
         {sesion.compatible ? (

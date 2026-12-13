@@ -6,6 +6,7 @@ import { Card, Grid } from '@/components/common/Card';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { Input, Select } from '@/components/common/Field';
 import { Button } from '@/components/ui/button';
+import { useVistas } from '@/data/queries';
 import { fDiaLargo } from '@/utils/format';
 import { publicarSesion, reprogramarSesion, type Publicacion, type Resultado, type Sesion } from './api';
 import { EditorPasos } from './EditorPasos';
@@ -52,9 +53,14 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
   const hecho = resultado !== undefined && resultado.estado !== 'fallido' && !resultado.duplicada;
   const { recargar, fallo: falloRecarga } = useRecarga();
   const pendientes = usePendientes().data?.pendientes ?? [];
-  // Un envío anterior sin confirmar para ese día (todo lo que no admite reintento): se avisa antes de confirmar otro
+  // Un envío anterior sin confirmar para ese día: se avisa antes de confirmar otro
   const dudoso = pendientes.some(
-    (p) => !p.puedeReprogramar && p.fechaProgramada === porConfirmar?.cuerpo.entrenamiento.fecha,
+    (p) => (p.incierta || p.estado === 'en_progreso') && p.fechaProgramada === porConfirmar?.cuerpo.entrenamiento.fecha,
+  );
+  // «Ver en PLAN» solo cuando la ficha ya está allí: una operación en curso todavía no aparece
+  const delDia = useVistas().data?.views.planPestana.diasPorFecha[resultado?.fechaProgramada ?? ''];
+  const enPlan = [...(delDia?.sesiones ?? []), ...(delDia?.pendientes ?? [])].some(
+    (s) => s.id === resultado?.idSesionPlan,
   );
 
   useEffect(() => titulo.current?.focus(), []);
@@ -173,13 +179,27 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
         )}
         {resultado && (
           <div role="status" className={`mt-3 rounded-lg border-2 px-3 py-2 ${COLOR[resultado.estado]}`}>
-            <p className="font-semibold">{resultado.duplicada ? 'Sesión repetida' : TITULO[resultado.estado]}</p>
+            <p className="font-semibold">
+              {resultado.duplicada
+                ? 'Sesión repetida'
+                : resultado.incierta && resultado.estado === 'creado_sin_programar'
+                  ? 'Creado, programación sin confirmar'
+                  : TITULO[resultado.estado]}
+            </p>
             <p>{resultado.mensaje}</p>
             {resultado.aviso && <p className="text-warn">{resultado.aviso}</p>}
             {resultado.estado === 'programado' && resultado.fechaProgramada && (
               <p className="text-suave">{fDiaLargo(resultado.fechaProgramada)}</p>
             )}
-            {resultado.idSesionPlan && resultado.fechaProgramada && resultado.estado !== 'fallido' && (
+            {resultado.estado === 'en_progreso' && !enPlan && (
+              <>
+                <p className="text-suave">Al volver a la lista la verás en «Publicaciones pendientes».</p>
+                <Button className="mt-2" onClick={() => void recargar()}>
+                  Actualizar estado
+                </Button>
+              </>
+            )}
+            {enPlan && (
               <Link
                 className="text-acento inline-block min-h-6 underline"
                 to={`/plan?sesion=${resultado.fechaProgramada}&entrada=${resultado.idSesionPlan}`}

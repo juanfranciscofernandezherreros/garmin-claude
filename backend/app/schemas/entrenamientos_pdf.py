@@ -95,6 +95,7 @@ class ResultadoPublicacionPdf(Cerrado):
     idSesionPlan: Optional[UUID] = None
     puedeReprogramar: bool = False
     aviso: Optional[str] = None
+    incierta: bool = False  # no se sabe si se creó o si quedó programada
     duplicada: bool = False  # ya existía la misma sesión: no se ha enviado nada
 
 
@@ -107,6 +108,7 @@ class PendientePublicacion(Cerrado):
     fechaProgramada: Optional[date]
     estado: Literal["en_progreso", "creado_sin_programar", "resultado_desconocido"]
     puedeReprogramar: bool
+    incierta: bool
     mensaje: str
     aviso: Optional[str] = None
 

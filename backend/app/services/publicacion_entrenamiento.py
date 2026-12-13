@@ -29,6 +29,10 @@ DUPLICADA_SIN_PROGRAMAR = ("Ya creaste esta sesión para esa fecha y falta progr
                            "pendientes». No se ha enviado nada.")
 DUPLICADA_SIN_CONFIRMAR = ("Hay un envío sin confirmar de esta sesión. Revisa Garmin Connect antes de continuar. No se "
                            "ha enviado nada.")
+DUPLICADA_EN_CURSO = ("Esta sesión se está enviando. Mírala en «Publicaciones pendientes» y actualiza el estado. No "
+                      "se ha enviado nada más.")
+REPETIDA = ("Hay otra publicación igual para ese día. No se reintenta: revisa las dos en el calendario de Garmin "
+            "Connect.")
 SIN_CONFIRMACION = ("No se ha podido guardar el resultado en este ordenador. No repitas la creación: míralo en Garmin "
                     "Connect.")
 
@@ -37,21 +41,27 @@ class NoCompatible(Exception):
     """La sesión interpretada no se puede publicar."""
 
 
-def _resultado(clave, estado, fecha, fase=None, con_id=False, id_sesion_plan=None, aviso=None):
+def _resultado(clave, estado, fecha, fase=None, con_id=False, id_sesion_plan=None, aviso=None, repetida=False):
     puede = puede_reprogramar(estado, fase, con_id)
-    incierta = estado == "creado_sin_programar" and fase == "programando"
-    return {"idempotencyKey": str(clave), "estado": estado, "fechaProgramada": fecha,
-            "mensaje": PROGRAMACION_INCIERTA if incierta else MENSAJES[estado], "idSesionPlan": id_sesion_plan,
-            "puedeReprogramar": puede and aviso is None, "aviso": aviso, "duplicada": False}
+    sin_saber = estado == "creado_sin_programar" and fase == "programando"
+    if sin_saber:
+        mensaje = PROGRAMACION_INCIERTA
+    else:
+        mensaje = REPETIDA if puede and repetida else MENSAJES[estado]
+    return {"idempotencyKey": str(clave), "estado": estado, "fechaProgramada": fecha, "mensaje": mensaje,
+            "idSesionPlan": id_sesion_plan, "puedeReprogramar": puede and aviso is None and not repetida,
+            "aviso": aviso, "incierta": sin_saber or estado == "resultado_desconocido", "duplicada": False}
 
 
 def _duplicada(clave, existente):
     """La misma sesión ya está publicada o en camino: se dice cómo está, sin su clave y sin enviar nada."""
     estado, fase = situacion(existente)
-    if estado == "programado":
+    if estado == "en_progreso":
+        mensaje = DUPLICADA_EN_CURSO
+    elif estado == "programado":
         mensaje = DUPLICADA_PROGRAMADA
     elif puede_reprogramar(estado, fase, existente["con_id"]):
-        mensaje = DUPLICADA_SIN_PROGRAMAR
+        mensaje = REPETIDA if existente.get("repetida") else DUPLICADA_SIN_PROGRAMAR
     else:
         mensaje = DUPLICADA_SIN_CONFIRMAR
     resultado = _resultado(clave, estado, existente["fecha_programada"], fase,
@@ -90,7 +100,8 @@ class Publicador:
             if cerrada[0] == "en_progreso":
                 raise Conflicto("La publicación sigue en curso. Espera un momento.")
         estado, fase = cerrada
-        return _resultado(clave, estado, previa["fecha_programada"], fase, previa["con_id"], previa["id_sesion_plan"])
+        return _resultado(clave, estado, previa["fecha_programada"], fase, previa["con_id"], previa["id_sesion_plan"],
+                          repetida=previa.get("repetida", False))
 
     def publicar(self, clave, peticion):
         if peticion.confirmada is not True:
@@ -138,7 +149,8 @@ class Publicador:
         if id_plan and puede_reprogramar(estado, fase, identificador):
             intento = self.repo.reservar_programacion(clave, previa["intento"])
         if intento is None:
-            raise Conflicto("Aquí no hay nada que programar. Míralo en Garmin Connect.")
+            raise Conflicto(REPETIDA if previa.get("repetida") else
+                            "Aquí no hay nada que programar. Míralo en Garmin Connect.")
         estado, fase = "creado_sin_programar", "creada"
         try:
             api = self.garmin.conectar()
@@ -159,7 +171,7 @@ class Publicador:
                 continue
             contenido = previa["contenido"]
             resultado = _resultado(previa["idempotency_key"], estado, previa["fecha_programada"], fase,
-                                   previa["con_id"], previa["id_sesion_plan"])
+                                   previa["con_id"], previa["id_sesion_plan"], repetida=previa.get("repetida", False))
             del resultado["duplicada"]
             resultado.update(nombre=contenido["nombre"] if contenido else None, detalleDisponible=contenido is not None)
             salida.append(resultado)

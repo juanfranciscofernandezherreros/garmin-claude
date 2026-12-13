@@ -12,6 +12,7 @@ import { Pendientes } from './Pendientes';
 import { RevisionSesion } from './RevisionSesion';
 
 const ESTADO = {
+  en_progreso: 'En curso',
   programado: 'Ya creada y programada',
   creado_sin_programar: 'Creada, sin programar',
   resultado_desconocido: 'Resultado desconocido: míralo en Garmin Connect',
@@ -42,7 +43,11 @@ function Fila({ sesion, resultado, onElegir }: { sesion: Sesion; resultado?: Res
             {a}
           </p>
         ))}
-        {resultado && <p className="text-sm font-medium">{ESTADO[resultado.estado]}</p>}
+        {resultado && (
+          <p className="text-sm font-medium">
+            {resultado.duplicada ? 'Ya está publicada o en camino' : ESTADO[resultado.estado]}
+          </p>
+        )}
         {sesion.compatible ? (
           <Button onClick={onElegir} aria-label={`Revisar ${sesion.nombre}, ${fecha}`}>
             {sesion.publicable ? 'Revisar y crear' : 'Revisar y corregir'}

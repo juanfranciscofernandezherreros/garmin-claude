@@ -27,7 +27,7 @@ anteriores (puede tardar unos segundos con muchas actividades; no cambia `actual
 entonces el código lee como antes.
 
 Spec 0099: **antes de arrancar el código nuevo** aplica la migración (tras una copia verificada). Crea
-`garmin.plan_sesiones` y recoge las publicaciones ya programadas; sin la tabla el dashboard no puede leer los datos.
+`garmin.plan_sesiones` y recoge las publicaciones no fallidas con fecha; sin la tabla el dashboard no puede leer los datos.
 
 ```powershell
 psql -h 127.0.0.1 -U postgres -d garmin -v ON_ERROR_STOP=1 -f backend/db/migrations/0099_plan_sesiones.sql

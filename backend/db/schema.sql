@@ -196,6 +196,8 @@ CREATE TABLE IF NOT EXISTS garmin.plan_sesiones (
                                            'resultado_desconocido', 'fallido')),
     fase TEXT NOT NULL CHECK (fase IN ('reservada', 'creando', 'creada', 'programando', 'resuelta')),
     garmin_id TEXT,
+    intento INTEGER NOT NULL DEFAULT 0,  -- sube con cada reintento; ata las transiciones a quien las empezó
+    huella TEXT,                    -- deporte y pasos normalizados; no se expone
     creado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
     actualizado TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, id),
@@ -205,6 +207,11 @@ CREATE TABLE IF NOT EXISTS garmin.plan_sesiones (
 CREATE UNIQUE INDEX IF NOT EXISTS plan_sesiones_origen ON garmin.plan_sesiones (user_id, origen_id)
     WHERE estado <> 'fallido';
 CREATE INDEX IF NOT EXISTS plan_sesiones_fecha ON garmin.plan_sesiones (user_id, fecha, id);
+-- La misma sesión no se sube dos veces (FR-005): solo un fallo seguro libera la fecha y el contenido
+ALTER TABLE garmin.plan_sesiones ADD COLUMN IF NOT EXISTS intento INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE garmin.plan_sesiones ADD COLUMN IF NOT EXISTS huella TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS plan_sesiones_contenido ON garmin.plan_sesiones (user_id, fecha, huella)
+    WHERE estado <> 'fallido' AND huella IS NOT NULL;
 
 CREATE OR REPLACE FUNCTION garmin.compactar_detalle(d JSONB) RETURNS JSONB
     LANGUAGE sql IMMUTABLE AS $$

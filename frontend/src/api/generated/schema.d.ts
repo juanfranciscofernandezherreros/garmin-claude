@@ -2055,6 +2055,8 @@ export interface components {
         PublicadaDia: {
             /** Id */
             id: string;
+            /** Incierta */
+            incierta: boolean;
             /** Programada */
             programada: boolean;
             /** Titulo */
@@ -2158,10 +2160,15 @@ export interface components {
             /** Aviso */
             aviso?: string | null;
             /**
+             * Duplicada
+             * @default false
+             */
+            duplicada?: boolean;
+            /**
              * Estado
              * @enum {string}
              */
-            estado: "programado" | "creado_sin_programar" | "resultado_desconocido" | "fallido";
+            estado: "en_progreso" | "programado" | "creado_sin_programar" | "resultado_desconocido" | "fallido";
             /** Fechaprogramada */
             fechaProgramada: string | null;
             /** Idsesionplan */
@@ -2483,7 +2490,7 @@ export interface components {
              * Estado
              * @enum {string}
              */
-            estado: "prevista" | "programada" | "creada_sin_programar";
+            estado: "prevista" | "programada" | "creada_sin_programar" | "programacion_incierta" | "resultado_desconocido";
             /** Fecha */
             fecha: string;
             /** Guion */

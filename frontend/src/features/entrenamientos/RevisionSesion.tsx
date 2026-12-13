@@ -1,5 +1,6 @@
 // Vista previa de una sesión: revisar, corregir y, solo con confirmación, crearla en Garmin (spec 0098).
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link } from 'react-router';
 import { comoApiError } from '@/api/errors';
 import { Card, Grid } from '@/components/common/Card';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
@@ -12,12 +13,14 @@ import { aBorrador, aPasos } from './pasos';
 import { usePendientes, useRecarga } from './usePublicaciones';
 
 const COLOR = {
+  en_progreso: 'border-warn',
   programado: 'border-ok',
   creado_sin_programar: 'border-warn',
   resultado_desconocido: 'border-warn',
   fallido: 'border-bad',
 } as const;
 const TITULO = {
+  en_progreso: 'En curso',
   programado: 'Creado y programado',
   creado_sin_programar: 'Creado, sin programar',
   resultado_desconocido: 'Resultado desconocido',
@@ -45,12 +48,13 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
   const [aviso, setAviso] = useState('');
   const enCurso = useRef(false); // una doble pulsación llega antes de que la pantalla cambie
   const titulo = useRef<HTMLHeadingElement>(null);
-  const hecho = resultado !== undefined && resultado.estado !== 'fallido';
+  // Con un duplicado no se ha enviado nada: se puede corregir la fecha o los pasos y volver a confirmar
+  const hecho = resultado !== undefined && resultado.estado !== 'fallido' && !resultado.duplicada;
   const { recargar, fallo: falloRecarga } = useRecarga();
   const pendientes = usePendientes().data?.pendientes ?? [];
-  // Un envío anterior sin resolver para ese día: se avisa antes de confirmar otro
+  // Un envío anterior sin confirmar para ese día (todo lo que no admite reintento): se avisa antes de confirmar otro
   const dudoso = pendientes.some(
-    (p) => p.estado !== 'creado_sin_programar' && p.fechaProgramada === porConfirmar?.cuerpo.entrenamiento.fecha,
+    (p) => !p.puedeReprogramar && p.fechaProgramada === porConfirmar?.cuerpo.entrenamiento.fecha,
   );
 
   useEffect(() => titulo.current?.focus(), []);
@@ -169,11 +173,19 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
         )}
         {resultado && (
           <div role="status" className={`mt-3 rounded-lg border-2 px-3 py-2 ${COLOR[resultado.estado]}`}>
-            <p className="font-semibold">{TITULO[resultado.estado]}</p>
+            <p className="font-semibold">{resultado.duplicada ? 'Sesión repetida' : TITULO[resultado.estado]}</p>
             <p>{resultado.mensaje}</p>
             {resultado.aviso && <p className="text-warn">{resultado.aviso}</p>}
             {resultado.estado === 'programado' && resultado.fechaProgramada && (
               <p className="text-suave">{fDiaLargo(resultado.fechaProgramada)}</p>
+            )}
+            {resultado.idSesionPlan && resultado.fechaProgramada && resultado.estado !== 'fallido' && (
+              <Link
+                className="text-acento inline-block min-h-6 underline"
+                to={`/plan?sesion=${resultado.fechaProgramada}&entrada=${resultado.idSesionPlan}`}
+              >
+                Ver en PLAN
+              </Link>
             )}
             {resultado.puedeReprogramar && (
               <Button className="mt-2" disabled={enviando} onClick={() => void reprogramar(resultado.idempotencyKey)}>

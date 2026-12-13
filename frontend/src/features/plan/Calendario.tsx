@@ -3,7 +3,7 @@ import type { Vistas } from '@/api/types';
 import { Card } from '@/components/common/Card';
 import { Button } from '@/components/ui/button';
 import { useFicha } from '@/features/fichas/useFicha';
-import { entrenamientos, procedencia } from './dia';
+import { entrenamientos, procedencia, PENDIENTE } from './dia';
 import { hoyIso, iso, sumarDias } from '@/utils/dates';
 import { fDiaLargo, fN, fR } from '@/utils/format';
 import { cn } from '@/utils/cn';
@@ -85,7 +85,7 @@ export function Calendario({ v }: { v: Vistas }) {
               const vacio = !d || (!d.sesiones.length && !pendientes.length && !actividades);
               const descripcion = [
                 ...sesiones.map((s) => `${s.titulo} (${procedencia(s)})`),
-                ...pendientes.map((s) => `${s.titulo}, sin programar`),
+                ...pendientes.map((s) => `${s.titulo}, ${PENDIENTE[s.estado] ?? 'sin confirmar'}`),
                 ...(sesiones.length || pendientes.length ? [] : (d?.sesiones.map((s) => s.titulo) ?? [])),
               ];
               return (
@@ -123,7 +123,11 @@ export function Calendario({ v }: { v: Vistas }) {
                       </b>
                     </span>
                   ))}
-                  {pendientes.length > 0 && <span className="text-warn text-[11px]">⚠ sin programar</span>}
+                  {pendientes.length > 0 && (
+                    <span className="text-warn text-[11px]">
+                      ⚠ {pendientes.every((s) => s.estado === 'creada_sin_programar') ? 'sin programar' : 'sin confirmar'}
+                    </span>
+                  )}
                   {km != null && <span className="text-ok text-[11px]">✓ {fN(km)}</span>}
                 </button>
               );

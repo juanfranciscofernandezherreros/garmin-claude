@@ -21,7 +21,7 @@ function Publicadas({ fecha, lista }: { fecha: string; lista: Esquemas['Publicad
       onClick={() => abrirEntrada(fecha, s.id)}
     >
       📋 Publicada: {s.titulo}
-      {s.programada ? '' : ' (sin programar)'}
+      {s.programada ? '' : s.incierta ? ' (sin confirmar)' : ' (sin programar)'}
     </button>
   ));
 }

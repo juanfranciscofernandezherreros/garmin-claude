@@ -49,9 +49,9 @@ def deporte_de(p):
 def correspondencias(sesiones, actividades, fecha, hoy):
     """Qué sesión de un día se puede dar por hecha (spec 0099, FR-011). sesiones: [{"id", "deporte"}].
 
-    Devuelve ({id: (cumplimiento, actividadId)}, hechas, previstas). Solo se asigna una actividad cuando hay una
-    pareja inequívoca de deporte; con varias sesiones del mismo deporte no se atribuye a ninguna. Una actividad nunca
-    cuenta para dos sesiones."""
+    Devuelve ({id: (cumplimiento, actividadId)}, hechas, previstas). Una sesión solo se da por hecha con una pareja
+    inequívoca en los dos sentidos: una sesión y una actividad de su deporte. Si hay varias de cualquiera de los dos
+    lados queda sin asignar, aunque el recuento del día sí las cuente. Una actividad nunca cuenta para dos sesiones."""
     salida = {s["id"]: ("no_cuenta", None) for s in sesiones}
     hechas = previstas = 0
     for correr in (True, False):
@@ -64,8 +64,8 @@ def correspondencias(sesiones, actividades, fecha, hoy):
         for s in grupo:
             if not suyas:
                 salida[s["id"]] = ("pendiente" if fecha >= hoy else "no_hecho", None)
-            elif len(grupo) == 1:
-                salida[s["id"]] = ("hecho", suyas[0]["activityId"] if len(suyas) == 1 else None)
+            elif len(grupo) == 1 and len(suyas) == 1:
+                salida[s["id"]] = ("hecho", suyas[0]["activityId"])
             else:
                 salida[s["id"]] = ("sin_asignar", None)
     return salida, hechas, previstas

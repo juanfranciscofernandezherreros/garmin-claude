@@ -9,7 +9,7 @@ import { ConVistas } from '@/components/common/QueryView';
 import { Steps } from '@/components/common/Steps';
 import { Button } from '@/components/ui/button';
 import { useFicha } from '@/features/fichas/useFicha';
-import { CUMPLIMIENTO } from '@/features/plan/dia';
+import { CUMPLIMIENTO, PENDIENTE } from '@/features/plan/dia';
 import { diasEntre, hoyIso } from '@/utils/dates';
 import { fD, fN, fR } from '@/utils/format';
 import { KpiRow } from './KpiRow';
@@ -97,7 +97,7 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
                   {s.icono} {s.titulo}
                 </button>{' '}
                 <span className={s.aviso ? 'text-warn' : 'text-suave'}>
-                  {s.aviso ? 'sin programar' : CUMPLIMIENTO[s.cumplimiento]}
+                  {PENDIENTE[s.estado] ?? CUMPLIMIENTO[s.cumplimiento]}
                 </span>
               </li>
             ))}

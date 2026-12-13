@@ -6426,6 +6426,10 @@
       "title": "Id",
       "type": "string"
      },
+     "incierta": {
+      "title": "Incierta",
+      "type": "boolean"
+     },
      "programada": {
       "title": "Programada",
       "type": "boolean"
@@ -6438,7 +6442,8 @@
     "required": [
      "id",
      "titulo",
-     "programada"
+     "programada",
+     "incierta"
     ],
     "title": "PublicadaDia",
     "type": "object"
@@ -6833,8 +6838,14 @@
       ],
       "title": "Aviso"
      },
+     "duplicada": {
+      "default": false,
+      "title": "Duplicada",
+      "type": "boolean"
+     },
      "estado": {
       "enum": [
+       "en_progreso",
        "programado",
        "creado_sin_programar",
        "resultado_desconocido",
@@ -8047,7 +8058,9 @@
       "enum": [
        "prevista",
        "programada",
-       "creada_sin_programar"
+       "creada_sin_programar",
+       "programacion_incierta",
+       "resultado_desconocido"
       ],
       "title": "Estado",
       "type": "string"

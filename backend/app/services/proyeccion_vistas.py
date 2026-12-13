@@ -33,7 +33,15 @@ PH = {"Puesta a punto": "#0ea5e9", "Recuperación": "#14b8a6", "Afinado": "#8b5c
 PERIODOS = (30, 90, 0)
 # Sesiones publicadas desde Entrenamientos (spec 0099): aspecto propio, para distinguir la procedencia
 COL_PUBLICADA, ICO_PUBLICADA = "#38bdf8", "📋"
-AVISO_SIN_PROGRAMAR = "Creada en Garmin Connect, sin programar. Revísala en Entrenamientos."
+# Lo que no consta programado: estado en PLAN y aviso según lo que se sepa (la clave es el estado guardado)
+PENDIENTE = {
+    "creado_sin_programar": ("creada_sin_programar",
+                             "Creada en Garmin Connect, sin programar. Revísala en Entrenamientos."),
+    "programacion_incierta": ("programacion_incierta",
+                              "No se sabe si ha quedado programada. Míralo en el calendario de Garmin Connect."),
+    "resultado_desconocido": ("resultado_desconocido",
+                              "No se sabe si se ha creado. Míralo en Garmin Connect antes de crear otra."),
+}
 
 
 _SIN_CAMBIO = frozenset((str, int, bool, type(None)))
@@ -146,7 +154,7 @@ def _dias_por_fecha(agenda, por_fecha, corr):
         sesiones += [publicada(s, fecha, "programada", *hecho[s["id"]]) for s in d["sesiones"]]
         salida[fecha] = {
             "sesiones": sesiones,
-            "pendientes": [publicada(s, fecha, "creada_sin_programar", "no_cuenta", None, AVISO_SIN_PROGRAMAR)
+            "pendientes": [publicada(s, fecha, PENDIENTE[s["estado"]][0], "no_cuenta", None, PENDIENTE[s["estado"]][1])
                            for s in d["pendientes"]],
             "actividadesIds": [r["activityId"] for r in d["actividades"]],
         }
@@ -261,7 +269,8 @@ def _agenda_dias(pl, D, M, hoy, por_fecha, corr):
 
     def publicadas(k):
         d = por_fecha.get(k) or {}
-        return [{"id": s["id"], "titulo": s["nombre"] or "Sesión publicada", "programada": programada}
+        return [{"id": s["id"], "titulo": s["nombre"] or "Sesión publicada", "programada": programada,
+                 "incierta": s["estado"] in ("programacion_incierta", "resultado_desconocido")}
                 for lista, programada in ((d.get("sesiones") or [], True), (d.get("pendientes") or [], False))
                 for s in lista]
 

@@ -7,8 +7,15 @@ export const CUMPLIMIENTO: Record<Entrada['cumplimiento'], string> = {
   hecho: 'Hecho',
   pendiente: 'Pendiente',
   no_hecho: 'No hecho',
-  sin_asignar: 'Sin asignar: no se sabe qué actividad es de cada sesión',
+  sin_asignar: 'Sin asignar: no se sabe qué actividad corresponde',
   no_cuenta: '',
+};
+
+/** Lo que no consta programado, en corto. */
+export const PENDIENTE: Partial<Record<Entrada['estado'], string>> = {
+  creada_sin_programar: 'sin programar',
+  programacion_incierta: 'programación sin confirmar',
+  resultado_desconocido: 'resultado desconocido',
 };
 
 export const procedencia = (e: Entrada) => (e.origen === 'base' ? 'Plan' : 'Publicada desde Entrenamientos');

@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, String
 
 MAXIMO_PASOS = 100
 Nombre = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
-EstadoPublicacion = Literal["programado", "creado_sin_programar", "resultado_desconocido", "fallido"]
+EstadoPublicacion = Literal["en_progreso", "programado", "creado_sin_programar", "resultado_desconocido", "fallido"]
 
 
 class Cerrado(BaseModel):
@@ -95,6 +95,7 @@ class ResultadoPublicacionPdf(Cerrado):
     idSesionPlan: Optional[UUID] = None
     puedeReprogramar: bool = False
     aviso: Optional[str] = None
+    duplicada: bool = False  # ya existía la misma sesión: no se ha enviado nada
 
 
 class PendientePublicacion(Cerrado):

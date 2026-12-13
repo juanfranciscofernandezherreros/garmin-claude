@@ -27,13 +27,14 @@ def leer():
 
 
 def leer_sesiones():
-    """Sesiones publicadas que el plan enseña (spec 0099): las programadas y las creadas sin programar, por fecha y
-    orden de incorporación. No salen la clave de publicación ni el identificador de Garmin."""
+    """Sesiones publicadas que el plan enseña (spec 0099), por fecha y orden de incorporación. estado: «programado»
+    o lo que queda sin confirmar («creado_sin_programar», «programacion_incierta», «resultado_desconocido»). No salen
+    la clave de publicación ni el identificador de Garmin."""
     con = connection.conectar()
     try:
         filas = con.run(
             "SELECT id, fecha, contenido, estado, fase, garmin_id IS NOT NULL, actualizado FROM garmin.plan_sesiones "
-            "WHERE user_id = :u AND estado IN ('en_progreso', 'programado', 'creado_sin_programar') "
+            "WHERE user_id = :u AND estado <> 'fallido' "
             "ORDER BY fecha, creado_en, id", u=connection.usuario_actual(con))
     except PlanError:
         raise
@@ -44,8 +45,10 @@ def leer_sesiones():
     ahora, sesiones = datetime.now(timezone.utc), []
     for identificador, fecha, contenido, estado, fase, con_id, actualizado in filas:
         abandonada = (ahora - actualizado).total_seconds() > MINUTOS_EN_CURSO * 60
-        estado, _ = situacion({"estado": estado, "fase": fase, "abandonada": abandonada, "con_id": con_id})
-        if estado not in ("programado", "creado_sin_programar"):
+        estado, fase = situacion({"estado": estado, "fase": fase, "abandonada": abandonada, "con_id": con_id})
+        if estado == "creado_sin_programar" and fase == "programando":
+            estado = "programacion_incierta"
+        if estado not in ("programado", "creado_sin_programar", "programacion_incierta", "resultado_desconocido"):
             continue
         contenido = json.loads(contenido) if isinstance(contenido, str) else contenido
         sesiones.append({"id": str(identificador), "fecha": fecha.isoformat(), "estado": estado,

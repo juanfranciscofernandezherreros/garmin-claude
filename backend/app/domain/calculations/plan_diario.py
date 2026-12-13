@@ -145,7 +145,7 @@ def agrupar_dias(M, sesiones, actividades):
     """Todo lo de cada fecha (spec 0099): la previsión base de dia_plan, las sesiones publicadas y lo realizado.
 
     Devuelve {fecha: {"base": sesión o None, "sesiones": [...], "pendientes": [...], "actividades": [...]}} con la unión
-    de las fechas. `sesiones` llega en orden de incorporación; las creadas sin programar van a «pendientes».
+    de las fechas. `sesiones` llega en orden de incorporación; las que no constan programadas van a «pendientes».
     No cambia la previsión base: la nutrición y los kilómetros siguen saliendo de dia_plan."""
     dias = {}
 

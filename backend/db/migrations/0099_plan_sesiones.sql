@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS garmin.plan_sesiones (
                                            'resultado_desconocido', 'fallido')),
     fase TEXT NOT NULL CHECK (fase IN ('reservada', 'creando', 'creada', 'programando', 'resuelta')),
     garmin_id TEXT,
+    intento INTEGER NOT NULL DEFAULT 0,  -- sube con cada reintento; ata las transiciones a quien las empezó
+    huella TEXT,                    -- deporte y pasos normalizados; no se expone
     creado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
     actualizado TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, id),
@@ -22,14 +24,25 @@ CREATE TABLE IF NOT EXISTS garmin.plan_sesiones (
 CREATE UNIQUE INDEX IF NOT EXISTS plan_sesiones_origen ON garmin.plan_sesiones (user_id, origen_id)
     WHERE estado <> 'fallido';
 CREATE INDEX IF NOT EXISTS plan_sesiones_fecha ON garmin.plan_sesiones (user_id, fecha, id);
+-- La misma sesión no se sube dos veces (FR-005): solo un fallo seguro libera la fecha y el contenido
+ALTER TABLE garmin.plan_sesiones ADD COLUMN IF NOT EXISTS intento INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE garmin.plan_sesiones ADD COLUMN IF NOT EXISTS huella TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS plan_sesiones_contenido ON garmin.plan_sesiones (user_id, fecha, huella)
+    WHERE estado <> 'fallido' AND huella IS NOT NULL;
 ALTER TABLE garmin.plan_sesiones ENABLE ROW LEVEL SECURITY;
 
--- Históricos programados con fecha e identificador (FR-013): una fila por usuario y clave, sin inventar el contenido.
-INSERT INTO garmin.plan_sesiones (id, user_id, clave, origen_id, fecha, contenido, estado, fase, garmin_id, creado_en)
-SELECT gen_random_uuid(), p.user_id, p.idempotency_key, p.sesion_id, p.fecha_programada, NULL, 'programado',
-       'resuelta', p.garmin_workout_id, p.creado_en
+-- Publicaciones anteriores no fallidas y con fecha (FR-013): una fila por usuario y clave, sin inventar el contenido.
+-- No consta que ninguna programación se rechazara: las que quedaron sin programar no ofrecen reintento.
+INSERT INTO garmin.plan_sesiones (id, user_id, clave, origen_id, fecha, contenido, estado, fase, garmin_id, creado_en,
+                                  actualizado)
+SELECT gen_random_uuid(), p.user_id, p.idempotency_key, p.sesion_id, p.fecha_programada, NULL, p.estado,
+       CASE p.estado WHEN 'programado' THEN 'resuelta' WHEN 'creado_sin_programar' THEN 'programando'
+                     WHEN 'resultado_desconocido' THEN 'creando'
+                     ELSE CASE WHEN p.garmin_workout_id IS NULL THEN 'creando' ELSE 'programando' END END,
+       p.garmin_workout_id, p.creado_en, p.actualizado_en
   FROM garmin.publicaciones_pdf p
- WHERE p.estado = 'programado' AND p.fecha_programada IS NOT NULL AND p.garmin_workout_id IS NOT NULL
+ WHERE p.estado <> 'fallido' AND p.fecha_programada IS NOT NULL
+   AND (p.garmin_workout_id IS NOT NULL OR p.estado NOT IN ('programado', 'creado_sin_programar'))
 ON CONFLICT DO NOTHING;
 
 COMMIT;

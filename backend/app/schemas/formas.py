@@ -273,7 +273,8 @@ class SesionPlanDia(Forma):
     titulo: str
     deporte: Literal["carrera", "otro", "descanso"]
     fecha: str
-    estado: Literal["prevista", "programada", "creada_sin_programar"]
+    estado: Literal["prevista", "programada", "creada_sin_programar", "programacion_incierta",
+                    "resultado_desconocido"]
     tipo: Optional[str]
     color: str
     icono: str
@@ -297,6 +298,7 @@ class PublicadaDia(Forma):
     id: str
     titulo: str
     programada: bool
+    incierta: bool  # sin confirmar: no se sabe si se creó o si quedó programada
 
 
 class Hecha(Forma):

@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-12
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: cargar un PDF pequeño con todos los entrenamientos del mes, leerlo completo, elegir el entrenamiento que se quiere crear (normalmente las series del miércoles) y crear ese entrenamiento en Garmin con ayuda de IA.
 

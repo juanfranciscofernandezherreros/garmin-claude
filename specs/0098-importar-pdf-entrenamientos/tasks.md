@@ -24,7 +24,7 @@ description: "Tareas para importar un PDF mensual de entrenamientos y publicar u
 
 **Objetivo**: incorporar la dependencia de extracción PDF sin tocar datos ni servicios reales.
 
-- [ ] T001 Añadir `pypdf==7.3.1` compatible con Python 3.14 a `backend/pyproject.toml` y resolver `backend/requirements.lock`; no instalar OCR ni dependencias IA cloud.
+- [X] T001 Añadir `pypdf==7.3.1` compatible con Python 3.14 a `backend/pyproject.toml` y resolver `backend/requirements.lock`; no instalar OCR ni dependencias IA cloud.
 
 ---
 

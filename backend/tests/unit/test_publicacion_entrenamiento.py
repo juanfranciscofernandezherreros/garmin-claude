@@ -8,12 +8,12 @@ from garminconnect import GarminConnectConnectionError
 from app.domain.errors import Conflicto, NoExiste, ReglaIncumplida
 from app.integrations import garmin_entrenamientos as g
 from app.schemas.entrenamientos_pdf import PublicacionPdf
-from app.services.importador_pdf_entrenamientos import sesiones_de
+from app.services.importador_pdf_entrenamientos import extraer_paginas, sesiones_de
 from app.services.publicacion_entrenamiento import NoCompatible, Publicador
 from backend.tests.unit.dobles_pdf import ClienteGarmin, RepoMemoria, ia
+from backend.tests.unit.pdf_sintetico import SERIES, calendario, pdf
 
-PAGINA = ("ENERO 2099\n   L    M    X    J    V    S    D\n   5    6    7    8    9    10   11\n"
-          "            Series\n            6 x 400 m\n            rec 90 seg")
+PDF = pdf([calendario("ENERO 2099", [[5, 6, 7, 8, 9, 10, 11]], {(0, 2): SERIES})])
 
 
 class GarminFalso(g.Garmin):
@@ -42,7 +42,7 @@ class PublicarTest(unittest.TestCase):
             red.start()
             self.addCleanup(red.stop)
         self.repo = RepoMemoria()
-        sesiones = sesiones_de([PAGINA], ia)
+        sesiones = sesiones_de(extraer_paginas(PDF), ia)
         self.importacion, _ = self.repo.guardar_importacion(sesiones)
         self.sesion = sesiones[0]
 

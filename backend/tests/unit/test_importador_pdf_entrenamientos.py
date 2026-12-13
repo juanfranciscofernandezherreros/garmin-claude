@@ -3,6 +3,7 @@ import io
 import json
 import unittest
 import urllib.error
+from dataclasses import replace
 from unittest import mock
 
 from app.integrations import ollama_local
@@ -71,9 +72,23 @@ class CalendarioTest(SinGarmin):
         self.assertFalse(s["publicable"])
 
     def test_caracteres_mal_extraidos_se_avisan(self):
-        texto = ("ENERO 2099\n   L    M    X    J    V    S    D\n   5    6    7    8    9    10   11\n"
-                 "             Series �")
-        self.assertIn("texto_ambiguo", imp.sesiones_de([texto], ia)[0]["avisos"])
+        paginas = imp.extraer_paginas(pdf([hoja(sesiones={(1, 2): ["Series"]}, pie=())]))
+        paginas[0] = [replace(p, texto="Series \ufffd") if p.texto == "Series" else p for p in paginas[0]]
+        self.assertIn("texto_ambiguo", imp.sesiones_de(paginas, ia)[0]["avisos"])
+
+    def test_columnas_de_anchos_distintos_con_el_numero_en_la_esquina(self):
+        bordes = [30, 175, 232, 402, 460, 520, 715, 806]  # como un calendario real: X ancha y M, J, V estrechas
+        textos = [(300, 560, "CLUB INVENTADO - ENERO 2099")]
+        textos += [((a + b) // 2, 520, d) for d, a, b in zip(imp.LETRAS, bordes, bordes[1:])]
+        for y, dias in ((500, SEMANAS[0]), (420, SEMANAS[1])):
+            textos += [(b - 12, y, str(d)) for d, b in zip(dias, bordes[1:])]
+        textos += [(bordes[0] + 4, 390, "Rodaje largo por la orilla"), (bordes[2] + 4, 395, "Series en la pista"),
+                   (bordes[2] + 4, 383, "6 x 400 m"), (bordes[3] + 4, 390, "Descanso"), (bordes[5] + 60, 385, "Trote")]
+        casillas = imp.casillas(imp.extraer_paginas(pdf([textos])))
+        self.assertEqual([(c.fecha.isoformat(), imp.LETRAS[c.columna], c.lineas, c.ambigua) for c in casillas], [
+            ("2099-01-05", "L", ["Rodaje largo por la orilla"], False),
+            ("2099-01-07", "X", ["Series en la pista", "6 x 400 m"], False),
+            ("2099-01-08", "J", ["Descanso"], False), ("2099-01-10", "S", ["Trote"], False)])
 
     def test_pdf_no_valido(self):
         from pypdf import PdfReader, PdfWriter
@@ -92,6 +107,52 @@ class CalendarioTest(SinGarmin):
         with self.assertRaises(imp.SinSesiones):
             imp.Importador(repo, ia).interpretar(pdf([hoja(sesiones={(2, 6): ["Descanso"]})]))
         self.assertEqual(repo.importaciones, {})
+
+
+class NotacionTest(SinGarmin):
+    """La notación de los calendarios de club se lee sin IA."""
+
+    def una(self, *lineas):
+        def sin_ia(_):
+            raise AssertionError("no tenía que preguntar a la IA")
+        resultado = interpretar(pdf([hoja(sesiones={(1, 2): list(lineas)}, pie=())]), sin_ia)
+        return resultado["sesiones"][0]
+
+    def resumen(self, pasos):
+        return [(p["repeticiones"], self.resumen(p["pasos"])) if p["tipo"] == "repeat" else (p["tipo"], p["valor"])
+                for p in pasos]
+
+    def test_series_encadenadas_con_su_descanso(self):
+        s = self.una("- Calentamiento y TC.", "- Series: 1 x 1.200 (rec 2:30) +", "3 x 300 (rec 1:15)",
+                     "- Soltar 3' y estiramientos")
+        self.assertEqual((s["fecha"], s["publicable"], s["destacada"]), ("2099-01-07", True, True))
+        self.assertEqual(self.resumen(s["pasos"]), [
+            ("warmup", None), ("interval", 1200), ("recovery", 150),
+            (3, [("interval", 300), ("recovery", 75)]), ("cooldown", 180)])
+
+    def test_bloques_se_avisan_para_revisarlos(self):
+        s = self.una("- Series: 2 x (800 + 400)", "(rec 2') Bloque 3:00")
+        self.assertEqual(self.resumen(s["pasos"]), [
+            (2, [("interval", 800), ("recovery", 120), ("interval", 400), ("recovery", 180)])])
+        self.assertFalse(s["publicable"])
+        self.assertTrue(s["compatible"])
+
+    def test_rodaje_sin_contar_la_cadencia_como_duracion(self):
+        s = self.una("- 12' calentamiento.", "- Rodaje controlado 25' subiendo cada 5' de ritmo", "- Estiramientos.")
+        self.assertEqual(self.resumen(s["pasos"]), [("warmup", 720), ("interval", 1500)])
+        self.assertEqual(s["nombre"], "Rodaje 25 min")
+
+    def test_una_carrera_o_un_descanso_no_llegan_a_la_ia(self):
+        s = self.una("TROFEO INVENTADO", "10 km")
+        self.assertEqual((s["deporte"], s["compatible"], s["pasos"]), ("otro", False, []))
+        casilla = imp.casillas(imp.extraer_paginas(pdf([hoja(sesiones={(1, 2): ["Descanso"]}, pie=())])))
+        self.assertEqual(imp._leer_casilla(casilla[0].lineas, casilla[0].texto, None), [])
+
+    def test_lo_que_no_se_entiende_entero_va_a_la_ia(self):
+        preguntado = []
+        interpretar(pdf([hoja(sesiones={(1, 2): ["- Series: 6 x 400 en cuesta fuerte"]}, pie=())]),
+                    lambda texto: preguntado.append(texto) or ia("Series"))
+        self.assertEqual(preguntado, ["- Series: 6 x 400 en cuesta fuerte"])
 
 
 class RespaldoTest(SinGarmin):

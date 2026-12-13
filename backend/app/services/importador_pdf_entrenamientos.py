@@ -16,6 +16,7 @@ from pydantic import TypeAdapter, ValidationError
 
 from app.integrations import ollama_local
 from app.schemas.entrenamientos_pdf import MAXIMO_PASOS, PasoSesion
+from app.services import notacion_entrenamientos as notacion
 
 LETRAS = ("L", "M", "X", "J", "V", "S", "D")
 NOMBRES_DIA = ("LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES", "SABADO", "DOMINGO")
@@ -59,8 +60,84 @@ class Casilla:
         return "\n".join(self.lineas)[:MAXIMO_TEXTO_CASILLA]
 
 
+@dataclass(frozen=True)
+class Palabra:
+    """Una palabra de la hoja: de dónde a dónde va, su línea base y su letra."""
+    x0: float
+    x1: float
+    y: float
+    alto: float
+    texto: str
+
+
+def _palabras(pagina, lector):
+    """Las palabras con su posición real. Usa el analizador de disposición de pypdf (versión fijada)."""
+    from pypdf.generic import ContentStream
+    from pypdf._text_extraction._layout_mode import _fixed_width_page as disposicion
+    contenido = pagina.get("/Contents")
+    if contenido is None:
+        return []
+    fuentes = pagina._layout_mode_fonts()
+    ordenes = iter(ContentStream(contenido.get_object(), lector, "bytes").operations)
+    estado, trozos = disposicion.TextStateManager(), []
+    for operandos, orden in ordenes:
+        if orden in (b"BT", b"q"):
+            _, nuevos = disposicion.recurse_to_target_op(
+                ordenes, estado, b"ET" if orden == b"BT" else b"Q", fuentes, False)
+            trozos.extend(nuevos)
+        elif orden == b"Tf":
+            disposicion.set_font_operation(estado, fuentes, operandos)
+        else:
+            estado.set_state_param(orden, operandos)
+
+    letras, inclinadas, anterior = [], [], False
+    for trozo in trozos:
+        if not trozo.text:
+            continue
+        inclinada = abs(trozo.transform[1]) > 0.01
+        if inclinada:  # un rótulo en diagonal («Navidad») es una sola palabra donde empieza
+            if anterior and abs(trozo.tx - inclinadas[-1][1]) < trozo.font_height and abs(
+                    trozo.ty - inclinadas[-1][5]) < trozo.font_height * 1.5:
+                inclinadas[-1][1:2] = [trozo.displaced_tx]
+                inclinadas[-1][4] += trozo.text
+                inclinadas[-1][5] = trozo.ty
+            else:
+                inclinadas.append([trozo.tx, trozo.displaced_tx, trozo.ty, trozo.font_height, trozo.text, trozo.ty])
+        else:
+            paso = (trozo.displaced_tx - trozo.tx) / len(trozo.text)
+            letras.extend(Palabra(trozo.tx + i * paso, trozo.tx + (i + 1) * paso, trozo.ty, trozo.font_height, c)
+                          for i, c in enumerate(trozo.text))
+        anterior = inclinada
+
+    palabras = [Palabra(*datos[:5]) for datos in inclinadas]
+    for linea in _lineas(letras):
+        actual = None
+        for letra in linea:
+            if actual and (letra.texto.isspace() or letra.x0 - actual.x1 > letra.alto * 0.18):
+                palabras.append(actual)
+                actual = None
+            if letra.texto.isspace():
+                continue
+            actual = letra if not actual else Palabra(actual.x0, letra.x1, actual.y, actual.alto,
+                                                       actual.texto + letra.texto)
+        if actual:
+            palabras.append(actual)
+    return palabras
+
+
+def _lineas(palabras):
+    """Las palabras agrupadas por línea base, de arriba abajo y de izquierda a derecha."""
+    lineas = []
+    for p in sorted(palabras, key=lambda p: -p.y):
+        if lineas and abs(lineas[-1][0].y - p.y) <= 2:
+            lineas[-1].append(p)
+        else:
+            lineas.append([p])
+    return [sorted(linea, key=lambda p: p.x0) for linea in lineas]
+
+
 def extraer_paginas(datos):
-    """El texto de cada página, en orden y con su disposición (columnas como espacios)."""
+    """Las palabras de cada página, con su posición."""
     from pypdf import PdfReader
     logging.getLogger("pypdf").setLevel(logging.CRITICAL)  # sus avisos pueden repetir contenido del documento
     if not datos.startswith(b"%PDF-"):
@@ -69,12 +146,12 @@ def extraer_paginas(datos):
         lector = PdfReader(io.BytesIO(datos))
         if lector.is_encrypted:
             raise PdfNoValido("El PDF está protegido con contraseña.")
-        paginas = [p.extract_text(extraction_mode="layout") or "" for p in lector.pages]
+        paginas = [_palabras(p, lector) for p in lector.pages]
     except PdfNoValido:
         raise
     except Exception:  # noqa: BLE001 — un PDF dañado puede fallar de muchas formas; el detalle no se cuenta
         raise PdfNoValido("El PDF está dañado o no se puede leer.") from None
-    if not any(p.strip() for p in paginas):
+    if not any(paginas):
         raise PdfNoValido("El PDF no tiene texto legible (¿está escaneado?).")
     return paginas
 
@@ -85,20 +162,33 @@ def _sin_acentos(texto):
 
 def _cabecera(linea):
     """Los centros de las siete columnas si la línea es la cabecera de días."""
-    fichas = list(re.finditer(r"\S+", linea))
-    for i in range(len(fichas) - 6):
-        siete = tuple(_sin_acentos(f[0]).upper() for f in fichas[i:i + 7])
+    for i in range(len(linea) - 6):
+        siete = tuple(_sin_acentos(p.texto).upper() for p in linea[i:i + 7])
         if siete in (LETRAS, NOMBRES_DIA):
-            return [(f.start() + f.end()) / 2 for f in fichas[i:i + 7]]
+            return [(p.x0 + p.x1) / 2 for p in linea[i:i + 7]]
     return None
 
 
+def _numeros(linea):
+    """True si la línea es la fila de números de una semana."""
+    return 3 <= len(linea) <= 7 and all(p.texto.isdigit() and 1 <= int(p.texto) <= 31 for p in linea)
+
+
 class _Columnas:
-    def __init__(self, centros):
-        self.centros = centros
-        self.ancho = (centros[-1] - centros[0]) / 6
-        medios = [(a + b) / 2 for a, b in zip(centros, centros[1:])]
-        self.bordes = [centros[0] - self.ancho / 2, *medios, centros[-1] + self.ancho / 2]
+    """Los bordes de las siete columnas. Con el número centrado, a medio camino entre las letras de la cabecera; con
+    el número en la esquina derecha (columnas de anchos distintos), el borde es donde acaba cada número."""
+
+    def __init__(self, centros, filas):
+        completas = [f for f in filas if len(f) == 7]
+        derechas = [max(f[i].x1 for f in completas) for i in range(7)] if completas else []
+        alto = completas[0][0].alto if completas else 0
+        if derechas and all(d - c > alto * 1.5 for d, c in zip(derechas, centros)):
+            margen = alto * 0.4
+            self.bordes = [2 * centros[0] - derechas[0] - margen, *(d + margen for d in derechas)]
+        else:
+            ancho = (centros[-1] - centros[0]) / 6
+            medios = [(a + b) / 2 for a, b in zip(centros, centros[1:])]
+            self.bordes = [centros[0] - ancho / 2, *medios, centros[-1] + ancho / 2]
 
     def de(self, posicion):
         for i in range(7):
@@ -106,22 +196,27 @@ class _Columnas:
                 return i
         return 6
 
-
-def _numeros(linea, columnas):
-    """{columna: día} si la línea es la fila de números de una semana."""
-    fichas = list(re.finditer(r"\S+", linea))
-    if len(fichas) < 3 or not all(f[0].isdigit() and 1 <= int(f[0]) <= 31 for f in fichas):
-        return None
-    dias = {columnas.de((f.start() + f.end()) / 2): int(f[0]) for f in fichas}
-    return dias if len(dias) == len(fichas) else None
+    def ancho(self, i):
+        return self.bordes[i + 1] - self.bordes[i]
 
 
 def _mes_y_anio(lineas):
-    texto = _sin_acentos("\n".join(lineas)).lower()
+    texto = _sin_acentos(" ".join(p.texto for linea in lineas for p in linea)).lower()
     meses = {m for m in MESES if re.search(rf"\b{m}\b", texto)}
     anios = set(re.findall(r"\b(20\d\d)\b", texto))
     return (MESES.index(meses.pop()) + 1 if len(meses) == 1 else None,
             int(anios.pop()) if len(anios) == 1 else None)
+
+
+def _segmentos(linea):
+    """Las palabras seguidas (separadas por un espacio normal) de una línea."""
+    segmentos = []
+    for p in linea:
+        if segmentos and p.x0 - segmentos[-1][-1].x1 <= p.alto * 0.7:
+            segmentos[-1].append(p)
+        else:
+            segmentos.append([p])
+    return segmentos
 
 
 def _lunes(dias, mes, anio, anterior, primera):
@@ -145,54 +240,55 @@ def _lunes(dias, mes, anio, anterior, primera):
 
 def casillas(paginas):
     """Las casillas con texto de todos los calendarios del documento, en orden de página, fila y columna."""
-    resultado, columnas, mes, anio, lunes, fila = [], None, None, None, None, 0
+    resultado, centros, mes, anio, lunes, fila = [], None, None, None, None, 0
     for numero, pagina in enumerate(paginas, 1):
-        lineas = pagina.splitlines()
+        lineas = _lineas(pagina)
         inicio = 0
         for i, linea in enumerate(lineas):
-            centros = _cabecera(linea)
-            if centros:
-                columnas, inicio = _Columnas(centros), i + 1
+            encontrados = _cabecera(linea)
+            if encontrados:
+                centros, inicio = encontrados, i + 1
                 m, a = _mes_y_anio(lineas[:i])
                 mes, anio = m or mes, a or anio
                 break
-        if not columnas:
+        filas = [i for i in range(inicio, len(lineas)) if _numeros(lineas[i])]
+        if not centros or not filas:
             continue
-        semana, huecos, con_texto = {}, 0, False
-        filas = [i for i in range(inicio, len(lineas)) if _numeros(lineas[i], columnas)]
-        for i in range(filas[0] if filas else len(lineas), len(lineas)):
+        columnas = _Columnas(centros, [lineas[i] for i in filas])
+        alturas = [lineas[i][0].y for i in filas]
+        suelo = alturas[-1] - min(a - b for a, b in zip(alturas, alturas[1:])) if len(filas) > 1 else None
+        semana = {}
+        for i in range(filas[0], len(lineas)):
+            linea = lineas[i]
             if i in filas:
-                dias = _numeros(lineas[i], columnas)
-                lunes = _lunes(dias, mes, anio, lunes, fila == 0)
+                dias = {columnas.de((p.x0 + p.x1) / 2): int(p.texto) for p in linea}
+                lunes = _lunes(dias, mes, anio, lunes, fila == 0) if len(dias) == len(linea) else None
                 fila += 1
                 semana = {c: Casilla(numero, fila, c, lunes + timedelta(days=c) if lunes else None) for c in range(7)}
                 resultado.extend(semana.values())
-                huecos, con_texto = 0, False
                 continue
-            trozos = list(re.finditer(r"\S+(?: \S+)*", lineas[i]))
-            if not trozos:
-                huecos += 1
-                continue
-            ultima = i > filas[-1]
-            if ultima and (FIN_CALENDARIO.match(trozos[0][0]) or (con_texto and huecos >= 4)
-                           or any(t.end() - t.start() > columnas.ancho * 2.2 for t in trozos)):
+            if i > filas[-1] and ((suelo is not None and linea[0].y <= suelo) or FIN_CALENDARIO.match(linea[0].texto)):
                 break  # leyenda o pie de la hoja: no es de ningún día
-            huecos, con_texto = 0, True
-            for t in trozos:
-                primera, final = columnas.de(t.start()), columnas.de(t.end() - 1)
-                destino = columnas.de((t.start() + t.end()) / 2)
-                if final > primera and t.end() - t.start() > columnas.ancho * 1.15:
+            textos = {}
+            for segmento in _segmentos(linea):
+                x0, x1 = segmento[0].x0, segmento[-1].x1
+                primera, final = columnas.de(x0), columnas.de(x1)
+                destino = columnas.de((x0 + x1) / 2)
+                if final > primera and x1 - x0 > columnas.ancho(primera) * 1.15:
                     destino = primera
                     for c in range(primera, final + 1):
                         semana[c].ambigua = True
-                semana[destino].lineas.append(t[0])
-    if not columnas or not fila:
+                textos.setdefault(destino, []).extend(p.texto for p in segmento)
+            for c, palabras in textos.items():
+                semana[c].lineas.append(" ".join(palabras))
+    if not centros or not fila:
         raise PdfNoValido("No se reconoce un calendario mensual con las columnas L M X J V S D.")
     return [c for c in resultado if c.lineas]
 
 
 def _normal(texto):
-    return " ".join(str(texto).casefold().split())
+    texto = str(texto).translate(dict.fromkeys((0x2019, 0x2018, 0x2032, 0x60, 0xB4), "'"))  # el modelo cambia las comillas al copiar
+    return " ".join(texto.casefold().split())
 
 
 def _numeros_de(texto):
@@ -263,7 +359,7 @@ def _sesion(cruda, casilla, posicion):
         avisos.add("deporte_no_compatible")
     if cruda.get("estructura_compatible") is False:
         avisos.add("estructura_no_compatible")
-    if not pasos:
+    if not pasos and deporte == "carrera":
         avisos.add("sin_pasos")
     if casilla.ambigua or cruda.get("ambiguo") or "�" in casilla.texto:
         avisos.add("texto_ambiguo")
@@ -289,16 +385,27 @@ def presentar(sesion):
             "destacada": compatible and series and sesion["columna_dia"] == "X"}
 
 
+def _leer_casilla(lineas, texto, ia):
+    """Las sesiones de una casilla, o None si nadie la entiende. Lo que no es de correr no llega a la IA."""
+    if not notacion.es_entrenamiento(lineas):
+        nombre = notacion.nombre_de_otra(lineas)
+        return [{"nombre": nombre, "deporte": "otro", "pasos": []}] if nombre else []
+    conocida = notacion.interpretar(lineas)
+    if conocida:
+        return conocida["sesiones"]
+    try:
+        return ia(texto)["sesiones"]
+    except ollama_local.RespuestaNoValida:
+        return None
+
+
 def sesiones_de(paginas, ia):
     """Las sesiones de todas las casillas, ordenadas como aparecen. Las casillas iguales se preguntan una vez."""
     sesiones, respuestas, fallos = [], {}, 0
     for casilla in casillas(paginas):
         texto = casilla.texto
         if texto not in respuestas:
-            try:
-                respuestas[texto] = ia(texto)["sesiones"]
-            except ollama_local.RespuestaNoValida:
-                respuestas[texto] = None
+            respuestas[texto] = _leer_casilla(casilla.lineas, texto, ia)
         crudas = respuestas[texto]
         if crudas is None:
             fallos += 1

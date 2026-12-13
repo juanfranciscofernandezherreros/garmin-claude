@@ -24,7 +24,7 @@
 - [ ] T005 Crear la migración aditiva y el esquema de copia, diferencias, operaciones y estado de descarga en `backend/db/migrations/0100_plan_garmin.sql` y `backend/db/schema.sql`.
 - [ ] T006 Implementar el repositorio de sesiones Garmin y estado de descarga, filtrado por usuario e intervalo, en `backend/app/repositories/plan_garmin.py`.
 - [ ] T007 Implementar el repositorio de diferencias y operaciones con transiciones condicionadas por intento, usuario y estado en `backend/app/repositories/sincronizacion_plan.py`.
-- [ ] T008 [P] Implementar normalización, huellas y reglas conservadoras de equivalencia en `backend/app/domain/calculations/comparacion_plan.py`.
+- [ ] T008 [P] Implementar normalización, huellas, equivalencia inequívoca y clasificación de desapariciones sin borrado físico en `backend/app/domain/calculations/comparacion_plan.py`.
 - [ ] T009 Añadir pruebas de migración, aislamiento, reejecución, unicidad y transiciones inciertas en `backend/tests/integration/test_sincronizacion_plan.py`.
 
 **Punto de control**: la base no duplica sesiones, filtra por usuario y no permite transiciones obsoletas.
@@ -55,10 +55,10 @@
 
 **Prueba independiente**: fixture con coincidencia, solo local, solo Garmin, modificación, cancelación, posible duplicado y conflicto concurrente.
 
-- [ ] T017 [US2] Implementar la comparación por identidad y huella conservadora en `backend/app/services/comparacion_plan_garmin.py`.
+- [ ] T017 [US2] Implementar la comparación por identidad y huella conservadora, separando coincidente, modificación, cancelación, posible duplicado y conflicto en `backend/app/services/comparacion_plan_garmin.py`.
 - [ ] T018 [US2] Exponer diferencias, conflictos y decisiones pendientes en `backend/app/api/v1/plan_garmin.py`.
 - [ ] T019 [US2] Integrar el cálculo de diferencias con las vistas de PLAN sin sustituir el plan base en `backend/app/services/proyeccion_vistas.py`.
-- [ ] T020 [US2] Crear la pantalla de diferencias con filtros, procedencia, estado y resolución explícita en `frontend/src/features/plan/ComparacionPlanGarmin.tsx`.
+- [ ] T020 [US2] Crear la pantalla de diferencias con filtros, procedencia, estado, dirección prevista y resolución explícita de conservar PLAN, conservar Garmin, conservar ambas o cancelar en `frontend/src/features/plan/ComparacionPlanGarmin.tsx`.
 - [ ] T021 [US2] Añadir el cliente y consultas de comparación en `frontend/src/features/plan/api.ts` y `frontend/src/features/plan/usePlanGarmin.ts`.
 - [ ] T022 [US2] Cubrir las seis categorías, conflictos, posibles duplicados y aislamiento en `backend/tests/unit/test_comparacion_plan_garmin.py` y `backend/tests/contract/test_plan_garmin.py`.
 
@@ -73,14 +73,14 @@
 **Prueba independiente**: seleccionar operaciones en ambas direcciones, confirmar parcialmente, interrumpir y repetir.
 
 - [ ] T023 [US3] Implementar la preparación de operaciones y el resumen previo sin llamadas externas en `backend/app/services/sincronizacion_plan.py`.
-- [ ] T024 [US3] Implementar la aplicación de cambios locales y la actualización de sesiones descargadas en `backend/app/services/sincronizacion_plan.py` y `backend/app/repositories/plan_garmin.py`.
+- [ ] T024 [US3] Implementar la aplicación por diferencia seleccionada, con acciones de crear, actualizar o cancelación lógica, sin borrar físicamente, en `backend/app/services/sincronizacion_plan.py` y `backend/app/repositories/plan_garmin.py`.
 - [ ] T025 [US3] Implementar las transiciones previas y posteriores a cada llamada Garmin, incluida la incertidumbre, en `backend/app/services/sincronizacion_plan.py`.
-- [ ] T026 [US3] Añadir escrituras Garmin simulables para crear, actualizar, cancelar o confirmar sesiones en `backend/app/integrations/garmin_plan.py`.
+- [ ] T026 [US3] Añadir escrituras Garmin simulables para crear, actualizar o cancelar sesiones, sin borrado físico automático, en `backend/app/integrations/garmin_plan.py`.
 - [ ] T027 [US3] Exponer preparación, confirmación y resolución de operaciones inciertas en `backend/app/api/v1/plan_garmin.py`.
 - [ ] T028 [US3] Crear el diálogo de confirmación, selección individual, contador y bloqueo de conflictos en `frontend/src/features/plan/SincronizarPlanGarmin.tsx`.
 - [ ] T029 [US3] Mostrar progreso y resultado individual sin reenvío automático en `frontend/src/features/plan/EstadoSincronizacion.tsx`.
 - [ ] T030 [US3] Invalidar PLAN, comparación y estado tras una aplicación confirmada en `frontend/src/api/queryKeys.ts` y `frontend/src/features/plan/usePlanGarmin.ts`.
-- [ ] T031 [US3] Cubrir confirmación parcial, no escritura previa, idempotencia, concurrencia y resultado incierto en `backend/tests/integration/test_aplicacion_plan_garmin.py`.
+- [ ] T031 [US3] Cubrir confirmación parcial, no escritura previa, idempotencia, concurrencia, posibles duplicados, cancelación lógica y resultado incierto en `backend/tests/integration/test_aplicacion_plan_garmin.py`.
 - [ ] T032 [US3] Cubrir confirmación, conflictos, interrupción y ausencia de doble envío en `frontend/tests/unit/features/plan/SincronizarPlanGarmin.test.tsx` y `frontend/tests/e2e/plan-garmin.spec.ts`.
 
 **Punto de control**: solo se escriben operaciones seleccionadas y confirmadas; las inciertas no se reenvían automáticamente.

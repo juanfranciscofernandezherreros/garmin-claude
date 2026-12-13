@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — La lectura del PDF, ajustada a un calendario real (spec 0098)
+- **Qué:** las casillas se sacan por la posición de cada texto (columnas de anchos distintos, número en la esquina) y la notación habitual de las series y rodajes se lee con reglas fijas; el modelo local queda para lo que no reconozcan.
+- **Por qué:** con el primer PDF real no se reconocía el calendario y `qwen3.5:4b` inventaba sesiones y mezclaba pasos.
+- **Ficheros:** `backend/app/services/importador_pdf_entrenamientos.py`, `notacion_entrenamientos.py` y sus pruebas.
+- **Verificación:** 38 pruebas focalizadas de backend y el PDF real cargado en el dashboard local (31 días en su fecha). Sin crear nada en Garmin.
+- **Commit:** rama `feature/0098-importar-pdf-entrenamientos`, solo local.
+
 ## 2026-12-13 — Importar el PDF mensual y crear una sesión en Garmin (spec 0098)
 - **Qué:** pestaña «Entrenamientos»: se carga el PDF del mes, se interpreta en este ordenador (texto con `pypdf`, pasos con Ollama), se revisa una sesión y, solo al confirmar, se crea y se programa en Garmin Connect. Tres tablas nuevas y dos rutas en `/api/v1/entrenamientos-pdf/`.
 - **Por qué:** pasar al calendario de Garmin las sesiones de carrera del plan sin copiarlas a mano.

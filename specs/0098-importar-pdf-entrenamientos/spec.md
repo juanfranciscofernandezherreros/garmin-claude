@@ -150,7 +150,7 @@ Todo con PDF inventados, IA y Garmin simulados.
 
 Limitaciones:
 
-- El modelo local real no se ha probado: su acierto al interpretar pasos está sin medir.
+- El modelo local `qwen3.5:4b`, probado con un PDF real, interpreta mal los pasos; por eso la notación habitual se lee con reglas fijas y el modelo solo ve lo que no reconozcan.
 - La protección contra duplicados vale dentro de una importación. Cargar otra vez el mismo PDF crea sesiones nuevas y permite volver a crear la misma en Garmin.
 - Al salir de la pestaña se pierde la lista cargada.
 - Antes de usarlo: auditoría independiente (cambio `crítico`, escribe en Garmin), aplicar `schema.sql` a la base local y reiniciar el dashboard.
@@ -163,3 +163,4 @@ Limitaciones:
 - 2026-12-13 — el propietario aprueba el plan y las tareas, con retención de 24 horas para importaciones y sesiones y de 180 días para el estado de publicación.
 - 2026-12-13 — el propietario autoriza que Claude Code prepare el `handoff.md` en lugar de Codex (transferencia de la spec 0084) antes de implementar.
 - 2026-12-13 — implementación terminada (T001–T029) y verificada solo con pruebas focalizadas; la spec sigue `en curso` hasta la auditoría independiente.
+- 2026-12-13 — probando con un PDF real, la lectura se rehace por posición y con reglas fijas para la notación habitual, con la IA local solo como respaldo (cambia el plan; pendiente de que el propietario lo confirme).

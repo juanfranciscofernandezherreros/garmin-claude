@@ -2593,5 +2593,10 @@
   "grupo": "Pruebas",
   "que": "Cargar, elegir, confirmar y estados (spec 0098).",
   "cuando": "—"
+ },
+ "backend/app/services/notacion_entrenamientos.py": {
+  "grupo": "Backend",
+  "que": "Lee con reglas fijas la notación de series y rodajes de un calendario de club (spec 0098).",
+  "cuando": "—"
  }
 }

@@ -15,7 +15,7 @@ import {
 } from '@/features/entrenamientos/api';
 import { EntrenamientosPage } from '@/features/entrenamientos/EntrenamientosPage';
 import { textoPaso } from '@/features/entrenamientos/pasos';
-import { fuenteFalsa } from '@/test/render';
+import { fixtures, fuenteFalsa } from '@/test/render';
 
 vi.mock('@/features/entrenamientos/api', () => ({
   MAXIMO_PDF_BYTES: 10_000_000,
@@ -87,10 +87,13 @@ beforeEach(() => {
   interpretar.mockResolvedValue({ importacionId: 'imp', expiraEn: '2099-01-01T00:00:00Z', sesiones: SESIONES });
 });
 
-async function cargar(fichero = new File(['%PDF-1.4'], 'mes.pdf', { type: 'application/pdf' })) {
+async function cargar(
+  fichero = new File(['%PDF-1.4'], 'mes.pdf', { type: 'application/pdf' }),
+  fuente = fuenteFalsa(),
+) {
   const usuario = userEvent.setup({ applyAccept: false });
   render(
-    <Providers fuente={fuenteFalsa()}>
+    <Providers fuente={fuente}>
       <MemoryRouter>
         <EntrenamientosPage />
       </MemoryRouter>
@@ -250,6 +253,57 @@ describe('Entrenamientos: revisar y crear', () => {
     await usuario.click(screen.getByRole('button', { name: 'Comprobar el resultado' }));
     expect(await screen.findByRole('status')).toHaveTextContent('Creado y programado');
     expect(publicar.mock.calls[1]).toEqual(publicar.mock.calls[0]);
+  });
+});
+
+describe('Entrenamientos: sesión repetida (spec 0099, H09)', () => {
+  const repetida: Resultado = { ...resultado('en_progreso'), idSesionPlan: 'ficha-1', duplicada: true };
+
+  async function confirmarRepetida(estadoEnPlan: 'programada' | 'creada_sin_programar') {
+    const f = fixtures();
+    const dias = f.vistas.views.planPestana.diasPorFecha;
+    const modelo = Object.values(dias).flatMap((d) => d.sesiones)[0];
+    if (!modelo) throw new Error('las fixtures no traen ninguna sesión');
+    dias['2099-01-08'] = {
+      sesiones: [{ ...modelo, id: 'ficha-1', estado: estadoEnPlan }],
+      pendientes: [],
+      actividadesIds: [],
+    };
+    // Pendientes todavía la da en curso: se lee a la vez que las vistas
+    vi.mocked(listarPendientes).mockResolvedValue({
+      pendientes: [
+        {
+          ...repetida,
+          estado: 'en_progreso',
+          nombre: 'Series',
+          detalleDisponible: true,
+          idSesionPlan: 'ficha-1',
+          incierta: false,
+          puedeReprogramar: false,
+        },
+      ],
+    });
+    publicar.mockResolvedValue(repetida);
+    const usuario = userEvent.setup({ applyAccept: false });
+    await cargar(undefined, fuenteFalsa({ vistas: () => Promise.resolve(f.vistas) }));
+    await usuario.click(await screen.findByRole('button', { name: /^Revisar Series/ }));
+    await confirmar(usuario);
+  }
+
+  it('si PLAN ya la tiene programada, lo dice aunque pendientes la dé en curso', async () => {
+    await confirmarRepetida('programada');
+    expect(await screen.findByText('Ya tienes esta sesión en esa fecha.')).toBeInTheDocument();
+    expect(screen.queryByText('Mensaje de en_progreso.')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver en PLAN' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Actualizar estado' })).not.toBeInTheDocument();
+    expect(publicar).toHaveBeenCalledTimes(1);
+  });
+
+  it('mientras no conste programada, deja actualizar el estado sin volver a enviar', async () => {
+    await confirmarRepetida('creada_sin_programar');
+    const actualizar = await screen.findByRole('button', { name: 'Actualizar estado' });
+    await userEvent.click(actualizar);
+    expect(publicar).toHaveBeenCalledTimes(1);
   });
 });
 

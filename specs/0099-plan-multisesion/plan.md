@@ -1,6 +1,6 @@
 # Plan de implementación: varias sesiones diarias en PLAN
 
-**Estado**: pendiente de aprobación del propietario
+**Estado**: aprobado por el propietario el 2026-12-13 junto con T001–T020. Implementación autorizada para Claude Code según [handoff.md](handoff.md).
 **Rama**: feature/0099-plan-multisesion
 **Spec**: [0099](spec.md)
 

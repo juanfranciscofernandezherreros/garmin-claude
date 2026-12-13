@@ -128,3 +128,4 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 
 - 2026-12-13 — Borrador inicial para revisión del propietario.
 - 2026-12-13 — El propietario da el visto bueno a la especificación y solicita continuar con Spec Kit. El plan técnico queda pendiente de aprobación.
+- 2026-12-13 — El propietario aprueba el plan técnico y las 20 tareas T001–T020. Autoriza a Claude Code a implementar. Por orden global del propietario, no crear ni ejecutar pruebas, CI o validadores sin petición expresa. Véase [handoff.md](handoff.md).

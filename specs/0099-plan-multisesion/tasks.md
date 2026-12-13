@@ -1,6 +1,6 @@
 # Tareas 0099 — PLAN multisesión
 
-Pendientes de aprobación del plan. Los escenarios de quickstart.md describen aceptación futura. No ejecutar pruebas ni validadores sin instrucción expresa.
+**Aprobadas T001–T020 junto con el plan el 2026-12-13.** Claude Code puede empezar por T001 según [handoff.md](handoff.md). No crear ni ejecutar pruebas, CI o validadores sin petición expresa. Los escenarios de quickstart.md son solo referencia.
 
 ## Fase 1: Preparación
 
@@ -52,4 +52,4 @@ T001 → T002 → T003/T004 → T005–T008 → T009–T015 → T016–T018 → 
 
 ## Notas
 
-[P] indica trabajo separable. Claude Code implementará tras la aprobación del plan. No modificar objetivos deportivos ni programar cargas automáticas.
+[P] indica trabajo separable. No modificar objetivos deportivos ni programar cargas automáticas.

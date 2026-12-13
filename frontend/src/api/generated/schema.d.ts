@@ -109,6 +109,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/entrenamientos-pdf/interpretar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Interpretar */
+        post: operations["interpretar_api_v1_entrenamientos_pdf_interpretar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/entrenamientos-pdf/publicaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publicar */
+        post: operations["publicar_api_v1_entrenamientos_pdf_publicaciones_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/estado": {
         parameters: {
             query?: never;
@@ -1057,6 +1091,26 @@ export interface components {
             /** D */
             d: number;
         };
+        /**
+         * EntrenamientoPdf
+         * @description Lo que la persona ha revisado y quizá corregido.
+         */
+        EntrenamientoPdf: {
+            /**
+             * Deporte
+             * @constant
+             */
+            deporte: "carrera";
+            /**
+             * Fecha
+             * Format: date
+             */
+            fecha: string;
+            /** Nombre */
+            nombre: string;
+            /** Pasos */
+            pasos: (components["schemas"]["PasoPdf"] | components["schemas"]["RepeticionPdf"])[];
+        };
         /** Equilibrio */
         Equilibrio: {
             /** Fecha */
@@ -1296,6 +1350,18 @@ export interface components {
             /** Tipo */
             tipo: string | null;
         };
+        /** ImportacionPdf */
+        ImportacionPdf: {
+            /** Expiraen */
+            expiraEn: string;
+            /**
+             * Importacionid
+             * Format: uuid
+             */
+            importacionId: string;
+            /** Sesiones */
+            sesiones: components["schemas"]["SesionPdf"][];
+        };
         /** KmSemana */
         KmSemana: {
             /** Hecho */
@@ -1529,6 +1595,22 @@ export interface components {
             texto: string;
             /** Titulo */
             titulo: string;
+        };
+        /** PasoPdf */
+        PasoPdf: {
+            /**
+             * Fin
+             * @enum {string}
+             */
+            fin: "time" | "distance" | "lap.button";
+            ritmo?: components["schemas"]["RitmoPdf"] | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "cooldown" | "interval" | "recovery" | "warmup";
+            /** Valor */
+            valor?: number | null;
         };
         /** Pasos30 */
         Pasos30: {
@@ -1867,6 +1949,22 @@ export interface components {
             /** Provisional */
             provisional: boolean;
         };
+        /** PublicacionPdf */
+        PublicacionPdf: {
+            /** Confirmada */
+            confirmada?: boolean | null;
+            entrenamiento: components["schemas"]["EntrenamientoPdf"];
+            /**
+             * Importacionid
+             * Format: uuid
+             */
+            importacionId: string;
+            /**
+             * Sesionid
+             * Format: uuid
+             */
+            sesionId: string;
+        };
         /** Pulso */
         Pulso: {
             dif: components["schemas"]["Diferencia"] | null;
@@ -1945,6 +2043,38 @@ export interface components {
             titulo: string;
             vfc: components["schemas"]["Vfc"] | null;
         };
+        /**
+         * RepeticionPdf
+         * @description Un solo nivel: dentro no puede haber otro grupo.
+         */
+        RepeticionPdf: {
+            /** Pasos */
+            pasos: components["schemas"]["PasoPdf"][];
+            /** Repeticiones */
+            repeticiones: number;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "repeat";
+        };
+        /** ResultadoPublicacionPdf */
+        ResultadoPublicacionPdf: {
+            /**
+             * Estado
+             * @enum {string}
+             */
+            estado: "programado" | "creado_sin_programar" | "resultado_desconocido" | "fallido";
+            /** Fechaprogramada */
+            fechaProgramada: string | null;
+            /**
+             * Idempotencykey
+             * Format: uuid
+             */
+            idempotencyKey: string;
+            /** Mensaje */
+            mensaje: string;
+        };
         /** Resumen */
         Resumen: {
             /** Bien */
@@ -1974,6 +2104,16 @@ export interface components {
             nombre: string;
             /** Ritmo */
             ritmo: string;
+        };
+        /**
+         * RitmoPdf
+         * @description Objetivo de ritmo que figura en el PDF: el lento es el número mayor.
+         */
+        RitmoPdf: {
+            /** Lento */
+            lento: number;
+            /** Rapido */
+            rapido: number;
         };
         /** Salud */
         Salud: {
@@ -2179,6 +2319,36 @@ export interface components {
             t: string;
         } & {
             [key: string]: unknown;
+        };
+        /**
+         * SesionPdf
+         * @description Una sesión interpretada tal como se enseña: sin texto del PDF ni evidencias.
+         */
+        SesionPdf: {
+            /** Avisos */
+            avisos: string[];
+            /** Compatible */
+            compatible: boolean;
+            /**
+             * Deporte
+             * @enum {string}
+             */
+            deporte: "carrera" | "otro";
+            /** Destacada */
+            destacada: boolean;
+            /** Fecha */
+            fecha: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Nombre */
+            nombre: string;
+            /** Pasos */
+            pasos: (components["schemas"]["PasoPdf"] | components["schemas"]["RepeticionPdf"])[];
+            /** Publicable */
+            publicable: boolean;
         };
         /** Sincronizacion */
         Sincronizacion: {
@@ -3080,6 +3250,182 @@ export interface operations {
             };
             /** @description Origen, host o cabecera no permitidos */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    interpretar_api_v1_entrenamientos_pdf_interpretar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/pdf": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportacionPdf"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description El PDF es demasiado grande */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    publicar_api_v1_entrenamientos_pdf_publicaciones_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublicacionPdf"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultadoPublicacionPdf"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description El recurso no existe */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

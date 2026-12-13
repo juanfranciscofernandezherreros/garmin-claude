@@ -3,6 +3,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { ActivityListPage } from '@/features/actividad/ActivityListPage';
 import { AgendaPage } from '@/features/agenda/AgendaPage';
 import { ArticulosPage } from '@/features/articulos/ArticulosPage';
+import { EntrenamientosPage } from '@/features/entrenamientos/EntrenamientosPage';
 import { FormaPage } from '@/features/forma/FormaPage';
 import { HoyPage } from '@/features/hoy/HoyPage';
 import { NotasPage } from '@/features/notas/NotasPage';
@@ -26,6 +27,7 @@ export function Rutas() {
         <Route path="nutricion" element={<NutricionPage />} />
         <Route path="notas" element={<NotasPage />} />
         <Route path="peso" element={<PesoPage />} />
+        <Route path="entrenamientos" element={<EntrenamientosPage />} />
         <Route path="*" element={<Navigate to="/hoy" replace />} />
       </Route>
     </Routes>

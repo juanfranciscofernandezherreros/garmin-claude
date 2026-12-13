@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — El aviso de sesión repetida ya no se queda desfasado (spec 0099, en curso, sin verificar)
+- **Qué:** al actualizar el estado de una sesión repetida que se estaba enviando, el texto pasa a lo que se lee en ese momento; si no consta cómo acabó, se dice que no se puede confirmar.
+- **Por qué:** H09 de la reauditoría.
+- **Ficheros:** `frontend/src/features/entrenamientos/` y `specs/0099-plan-multisesion/`.
+- **Verificación:** ninguna, por orden del propietario.
+
 ## 2026-12-13 — Correcciones de la reauditoría (spec 0099, en curso, sin verificar)
 - **Qué:** no se reintenta la programación si hay otra publicación igual; Entrenamientos ya no dice «sin programar» cuando no se sabe; PLAN se actualiza al caducar un envío a medias; y «Ver en PLAN» solo sale cuando la ficha está.
 - **Por qué:** H04, H06, H07 y H08 de la reauditoría de Codex.

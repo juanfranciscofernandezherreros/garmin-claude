@@ -134,3 +134,4 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 - 2026-12-13 — Auditoría de Codex: `BLOQUEADA` (H01–H05, véase [audit.md](audit.md)). El propietario pide corregirlos y **amplía el alcance** con la prevención de sesiones duplicadas (FR-005, SC-003, FR-006; tareas T021–T027). Sigue vigente la orden de no probar. Queda por aclarar la identidad de la previsión base (FR-001 frente al contrato).
 - 2026-12-13 — Claude Code implementa T021–T027 (H01–H05 y duplicados), sin pruebas ni comprobaciones por orden del propietario. Pendiente la reauditoría.
 - 2026-12-13 — Reauditoría de Codex `BLOQUEADA` (H04, H06–H08). El propietario pide corregirlos; Claude Code implementa T028–T031, sin probar.
+- 2026-12-13 — Agotados los dos ciclos de auditoría, el propietario decide corregir H09. Claude Code implementa T032, sin probar; esta corrección no está auditada.

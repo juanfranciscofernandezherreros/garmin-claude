@@ -6,8 +6,8 @@
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Codex
 - **Estado**: verificación
-- **Fase completada**: T001–T031 implementadas en commits locales, incluidas las correcciones de la auditoría y de la primera reauditoría (último cambio de código: cc35c60). **Sin probar: no se ha ejecutado nada.** Sin push, PR ni merge.
-- **Siguiente tarea autorizada**: segunda reauditoría de solo lectura (H04, H06, H07, H08 en cc35c60), leyendo el código. Sin ejecutar pruebas ni comprobaciones mientras el propietario no lo pida.
+- **Fase completada**: T001–T032 implementadas en commits locales (último cambio de código: 4797167, H09, **posterior a la última auditoría**). **Sin probar: no se ha ejecutado nada.** Sin push, PR ni merge.
+- **Siguiente tarea autorizada**: la que decida el propietario (ciclos de auditoría agotados): verificación y, si la pide, revisión de 4797167. Sin ejecutar pruebas ni comprobaciones mientras no lo pida.
 - **Aprobaciones**: spec, plan técnico y tareas aprobados por el propietario (2026-12-13).
 - **Bloqueos**: sin verificación no se puede integrar. Sin resolver la discrepancia que señala la auditoría: FR-001 pide una identidad independiente de la fecha y el contrato usa `base-<fecha>` para la previsión; cambiarlo es cosa del propietario.
 - **Commit base**: 5a2a3cbd09d915ce325ba32bbfae172222d97319

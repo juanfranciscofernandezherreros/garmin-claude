@@ -65,6 +65,8 @@ Objetivo de aceptación SC-003 y SC-004. Un reintento seguro conserva la identid
 - [X] T030 Renovar la marca de caché al caducar una operación. H07.
 - [X] T031 Ofrecer «Ver en PLAN» solo cuando la ficha exista; en curso, actualizar estado. H08.
 
+- [X] T032 Hacer que el aviso de un duplicado en curso siga al estado leído, sin inferir éxito ni fallo por ausencia. H09.
+
 ## Dependencias y orden
 
 T001 → T002 → T003/T004 → T005–T008 → T009–T015 → T016–T018 → T019–T020. T008 puede avanzar tras T004. T014 y T015 pueden avanzar tras T011. Entregar las tres historias juntas para no habilitar escrituras sin recuperación.

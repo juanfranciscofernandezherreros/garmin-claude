@@ -9,7 +9,7 @@
 - **Fase completada**: T001–T034. Verificada en local el 2026-12-13 (último cambio de código de producto: 4f1699d). Sin push, PR ni merge.
 - **Siguiente tarea autorizada**: la que decida el propietario: reauditoría de 23a2e57 y de lo corregido al verificar (desde e805cce hasta 7363c80), regenerar la ingeniería inversa y cerrar.
 - **Aprobaciones**: spec, plan técnico y tareas aprobados por el propietario (2026-12-13).
-- **Bloqueos**: la auditoría sigue en `BLOQUEADA` (no ha revisado los cambios posteriores); `comprobar.py docs` falla hasta describir los ficheros nuevos en `docs/fuente/ficheros.json` y regenerar la ingeniería inversa (no es un hallazgo: se hace al acabar el desarrollo). La migración no está aplicada a la base real. Los commits de la verificación están en `fix/0099-verificacion` y hay que pasarlos a esta rama.
+- **Bloqueos**: la auditoría sigue en `BLOQUEADA` (no ha revisado los cambios posteriores); `comprobar.py docs` falla hasta describir los ficheros nuevos en `docs/fuente/ficheros.json` y regenerar la ingeniería inversa (no es un hallazgo: se hace al acabar el desarrollo). La migración no está aplicada a la base real. Los commits de la verificación ya están en esta rama.
 - **Commit base**: 5a2a3cbd09d915ce325ba32bbfae172222d97319
 - **Comprobaciones**: `comprobar.py ci` 17/19 obligatorias en OK (fallan `docs`, por lo anterior, y `git`, solo porque se lanzó desde una copia de trabajo de sesión; `comprobar.py git` en la carpeta principal da OK); 462 pruebas del backend; web: tipos, lint, 112 unitarias, compilación y 56 de navegador.
 - **Fecha**: 2026-12-13

@@ -28,6 +28,8 @@ class DashboardResponse(Salida):
     capabilities: dict
     # Sesiones publicadas (spec 0099): van de la lectura a las vistas y no salen en /dashboard
     sesiones: SkipJsonSchema[list] = Field(default_factory=list, exclude=True)
+    # La copia del calendario de Garmin (spec 0100): igual, solo para las vistas
+    garmin: SkipJsonSchema[Optional[dict]] = Field(default=None, exclude=True)
 
 
 class EstadoResponse(Salida):

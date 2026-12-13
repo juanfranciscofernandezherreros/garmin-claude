@@ -4,10 +4,12 @@
 - **Rama**: feature/0099-plan-multisesion
 - **Copia oficial**: C:\Develop\garmin-claude
 - **Agente emisor**: Claude Code
-- **Agente receptor**: auditoría independiente (riesgo crítico: persistencia y escritura externa)
-- **Estado**: implementada, sin verificar (spec `en curso`)
-- **Fase completada**: T001–T020 en commits locales. Sin push, PR ni merge.
-- **Siguiente tarea autorizada**: ninguna hasta que el propietario pida verificar o auditar.
+- **Agente receptor**: Codex
+- **Estado**: verificación
+- **Fase completada**: T001–T020 implementadas en commits locales (último cambio de código: 6a87b87). **Sin probar: no se ha ejecutado nada.** Sin push, PR ni merge.
+- **Siguiente tarea autorizada**: revisión de solo lectura de la implementación (auditoría por riesgo crítico, `AGENTS.md`), leyendo el código. Sin ejecutar pruebas ni comprobaciones mientras el propietario no lo pida.
+- **Aprobaciones**: spec, plan técnico y tareas aprobados por el propietario (2026-12-13).
+- **Bloqueos**: sin verificación no se puede integrar.
 - **Commit base**: 5a2a3cbd09d915ce325ba32bbfae172222d97319
 - **Comprobaciones**: ninguna (orden expresa). Solo se ejecutaron los generadores del contrato (`docs/openapi-v1.json`) y de los tipos del frontend.
 - **Fecha**: 2026-12-13

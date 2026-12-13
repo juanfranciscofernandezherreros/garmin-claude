@@ -2,6 +2,8 @@
 
 **Aprobadas T001–T020 junto con el plan el 2026-12-13.** Claude Code puede empezar por T001 según [handoff.md](handoff.md). No crear ni ejecutar pruebas, CI o validadores sin petición expresa. Los escenarios de quickstart.md son solo referencia.
 
+**Aviso:** en esta spec `[X]` significa **implementada, no verificada**. No se ha ejecutado nada, por orden del propietario (excepción a `AGENTS.md` §6); la verificación de todas sigue pendiente. Véase [handoff.md](handoff.md).
+
 ## Fase 1: Preparación
 
 - [X] T001 Revisar los contratos de 0098 en backend/app/services/publicacion_entrenamiento.py y la retención de backend/app/repositories/entrenamientos_pdf.py frente a data-model.md.

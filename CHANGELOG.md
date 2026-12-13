@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — La sesión ya programada deja de salir como «enviándose» (spec 0099, en curso, sin verificar)
+- **Qué:** si PLAN ya muestra programada la sesión repetida, el aviso lo dice aunque la lista de pendientes aún la dé en curso; mientras no conste, se puede actualizar el estado.
+- **Por qué:** H09, abierto parcialmente en la revisión adicional.
+- **Ficheros:** `frontend/src/features/entrenamientos/RevisionSesion.tsx` y `specs/0099-plan-multisesion/`.
+- **Verificación:** ninguna, por orden del propietario.
+
 ## 2026-12-13 — El aviso de sesión repetida ya no se queda desfasado (spec 0099, en curso, sin verificar)
 - **Qué:** al actualizar el estado de una sesión repetida que se estaba enviando, el texto pasa a lo que se lee en ese momento; si no consta cómo acabó, se dice que no se puede confirmar.
 - **Por qué:** H09 de la reauditoría.

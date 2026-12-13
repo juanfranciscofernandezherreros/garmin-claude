@@ -6,10 +6,10 @@
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Codex
 - **Estado**: verificación
-- **Fase completada**: T001–T032 implementadas en commits locales (último cambio de código: 4797167, H09, **posterior a la última auditoría**). **Sin probar: no se ha ejecutado nada.** Sin push, PR ni merge.
-- **Siguiente tarea autorizada**: la que decida el propietario (ciclos de auditoría agotados): verificación y, si la pide, revisión de 4797167. Sin ejecutar pruebas ni comprobaciones mientras no lo pida.
+- **Fase completada**: T001–T033 implementadas en commits locales (último cambio de código: 23a2e57, H09, **posterior a la última auditoría**). **Sin probar: no se ha ejecutado nada.** Sin push, PR ni merge.
+- **Siguiente tarea autorizada**: la que decida el propietario (ciclos de auditoría agotados): verificación y, si la pide, revisión de 23a2e57. Sin ejecutar pruebas ni comprobaciones mientras no lo pida.
 - **Aprobaciones**: spec, plan técnico y tareas aprobados por el propietario (2026-12-13).
-- **Bloqueos**: sin verificación no se puede integrar. Sin resolver la discrepancia que señala la auditoría: FR-001 pide una identidad independiente de la fecha y el contrato usa `base-<fecha>` para la previsión; cambiarlo es cosa del propietario.
+- **Bloqueos**: sin verificación no se puede integrar. La auditoría sigue en `BLOQUEADA` porque no ha revisado la última corrección de H09. FR-001 está resuelto (5180fb9).
 - **Commit base**: 5a2a3cbd09d915ce325ba32bbfae172222d97319
 - **Comprobaciones**: ninguna (orden expresa). Solo se ejecutaron los generadores del contrato (`docs/openapi-v1.json`) y de los tipos del frontend.
 - **Fecha**: 2026-12-13

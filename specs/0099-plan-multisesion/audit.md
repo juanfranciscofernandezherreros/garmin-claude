@@ -1,5 +1,32 @@
 # Informe de auditoría 0099
 
+## Reauditoría adicional posterior a ff045be
+
+- **Commit auditado**: `abd7eed` (HEAD de `feature/0099-plan-multisesion`), incluyendo `23a2e57`, `4f1699d` y los cambios de verificación posteriores.
+- **Alcance**: revisión estática de los cambios posteriores a `ff045be`, pruebas nuevas y documentación de transferencia. La ingeniería inversa queda fuera por instrucción expresa y no constituye hallazgo.
+- **Resultado**: no se han encontrado hallazgos nuevos ni regresiones en H09 o en el cálculo de cumplimiento.
+- **Veredicto de esta reauditoría**: **APROBADA**.
+
+### Evidencia
+
+- H09: `RevisionSesion.tsx` da prioridad a la ficha de PLAN con estado `programada` frente a un pendiente `en_progreso`; mientras no conste ese estado, conserva «Actualizar estado» y no reenvía. La prueba añadida cubre ambos caminos y pasa: **17/17**.
+- Cumplimiento: `plan_semana.py` usa `suyas[0].get("activityId")`, por lo que una pareja inequívoca sin identificador no provoca `KeyError` y conserva el cumplimiento sin inventar un identificador.
+- Las pruebas nuevas de integración cubren migración, aislamiento, duplicados, envíos simultáneos, reintentos, reservas abandonadas, históricos sin detalle y varias sesiones por día; la revisión de sus dobles y fixtures es coherente con el contrato actualizado.
+- La rama revisada es `feature/0099-plan-multisesion`, está limpia y mantiene activos `.githooks` (`pre-commit`, `commit-msg`, `pre-push`). No se han modificado ficheros de producción.
+
+### Comprobaciones ejecutadas
+
+| Comprobación | Resultado | Nota |
+|---|---|---|
+| Revisión estática de `ff045be..HEAD` | OK | Incluye H09, `plan_semana.py` y pruebas nuevas. |
+| Prueba focalizada frontend H09 | OK | Vitest: 1 fichero, 17 pruebas. |
+| Pruebas backend | Pendiente | `pytest` no está instalado en `.venv`; el intento alternativo con `unittest` no resuelve el paquete `app` con esa invocación. |
+| Base real, Garmin real, `.env`, `data/` | No ejecutado | Prohibido por el alcance autorizado. |
+| Ingeniería inversa | No ejecutado | Pendiente a propósito; no bloquea esta auditoría. |
+| Push, merge | No ejecutado | No autorizados. |
+
+La aprobación de esta reauditoría no cierra la spec ni autoriza integrar la rama: siguen siendo necesarias las comprobaciones pendientes y el cierre documental indicado en `handoff.md`.
+
 - **Spec**: 0099-plan-multisesion
 - **Commit auditado**: ff045bec98465aae1fc7b319e54a1df58be156ad
 - **Commit anterior**: d20be64802fa4cb7fdf54fcf7fe5e473fc19e8f4

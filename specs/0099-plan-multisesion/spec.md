@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-13
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: guardar en PostgreSQL local cada entrenamiento confirmado desde Entrenamientos y mostrarlo en PLAN junto a las demás sesiones del día. Conservar lo que realmente se envió, incluidas las correcciones de la vista previa.
 
@@ -126,4 +126,5 @@ Guardar solo los campos deportivos necesarios y referencias internas en PostgreS
 
 ## Registro de cambios de la spec
 
-- 2026-12-13 — Borrador inicial para revisión del propietario. Sin aprobación ni implementación.
+- 2026-12-13 — Borrador inicial para revisión del propietario.
+- 2026-12-13 — El propietario da el visto bueno a la especificación y solicita continuar con Spec Kit. El plan técnico queda pendiente de aprobación.

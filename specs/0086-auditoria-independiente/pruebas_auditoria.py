@@ -107,6 +107,9 @@ def main():
         caso(repo, "P2 y P3 aceptados: con observaciones", informe(repo, defecto, aceptado, veredicto="APROBADA CON OBSERVACIONES"), 0)
         caso(repo, "observaciones declaradas como APROBADA", informe(repo, defecto, aceptado), 1, "APROBADA CON OBSERVACIONES")
         caso(repo, "sin hallazgos y CI superado: APROBADA", informe(repo, defecto), 0)
+        ci_omitida = (("ci", "no", "omitida", "no ejecutada por decisión del propietario"),)
+        caso(repo, "CI omitida con motivo: APROBADA", informe(repo, defecto, comprobaciones=ci_omitida), 0,
+             "1 omitida(s)")
         omitida = (("ci", "sí", "superada", ""), ("navegador", "no", "omitida", "sin dashboard"))
         caso(repo, "opcional omitida con motivo", informe(repo, defecto, comprobaciones=omitida), 0, "1 omitida(s)")
         caso(repo, "omitida sin motivo", informe(repo, defecto, comprobaciones=(("ci", "sí", "superada", ""), ("x", "no", "omitida", ""))),

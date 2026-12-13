@@ -686,7 +686,7 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 |---|---|---|
 | FR-003 | Lista de artefactos y diff en `audit.md` de la 0086; la revisión en sí la hace el auditor | No es determinista |
 | FR-004, SC-002 | Campos del informe y las ocho columnas de cada hallazgo | Falta algo → salida 1 |
-| FR-005, SC-004 | Sin hallazgos pendientes y fila `ci` obligatoria superada | `APROBADA` |
+| FR-005, SC-004 | Sin hallazgos pendientes; fila `ci` presente y las comprobaciones marcadas obligatorias superadas | `APROBADA` |
 | FR-006, SC-003 | P0 o P1 sin corregir, P2 o P3 sin aceptar, u obligatoria fallida u omitida | `BLOQUEADA` |
 | FR-006 | Solo P2 o P3 aceptados | `APROBADA CON OBSERVACIONES` |
 | FR-007, SC-005 | Cambios posteriores al commit auditado fuera de `audit.md` y `handoff.md` | Informe obsoleto |

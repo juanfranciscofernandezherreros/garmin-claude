@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — Descargar y sincronizar el plan con Garmin (spec 0100, en curso)
+- **Qué:** la pestaña PLAN descarga el calendario de Garmin (solo lectura), lo compara con el plan y aplica, previa confirmación, crear, actualizar o cancelar. Migración `0100_plan_garmin.sql`.
+- **Por qué:** lo pide el propietario.
+- **Ficheros:** `backend/`, `frontend/`, `docs/openapi-v1.json`, `ARQUITECTURA.md`, `README.md` y `backend/db/README.md`.
+- **Verificación:** **ninguna**, por instrucción del propietario: no se ha ejecutado ningún test, comprobación ni compilación. `docs/openapi-v1.json` y `schema.d.ts` se editaron a mano y hay que regenerarlos.
+
 ## 2026-12-13 — La ingeniería inversa atrasada ya no bloquea (spec 0099)
 - **Qué:** `comprobar.py docs` sigue informando, pero en `ci` es opcional y en `specs` no cambia el resultado.
 - **Por qué:** lo pide el propietario para pasar cambios sin regenerarla.

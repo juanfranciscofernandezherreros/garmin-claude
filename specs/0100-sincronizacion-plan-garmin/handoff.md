@@ -126,3 +126,13 @@ Cuando el propietario autorice la verificación, todas las tareas T001–T043 de
 ## Límites de autoridad
 
 Claude Code puede implementar, corregir dentro del alcance aprobado, probar y documentar. No puede cambiar requisitos, leer datos reales, sincronizar Garmin real, hacer push, abrir PR, mezclar, etiquetar ni desplegar. Los defectos fuera de alcance se registran como pendientes y se detiene la parte afectada si cambia el comportamiento aprobado.
+
+## Estado tras la implementación (Claude Code, 2026-12-13)
+
+- **Código escrito** para T001–T036 y documentación de T040–T041. Todas las tareas siguen en `[ ]`.
+- **Sin verificar nada**: no se ha ejecutado ningún test, lint, tipos, compilación, PostgreSQL desechable, navegador, `comprobar.py` ni `comprobar.py transferencia`. Ningún criterio se da por superado y la spec no se cierra.
+- **Rama**: `feature/0100-sincronizacion-plan-garmin-implementacion`, salida de `2b00e64`, porque la rama de la spec está ocupada en la carpeta principal.
+- **Pendiente**: T037–T039, T042 y T043; regenerar `docs/openapi-v1.json` (`comprobar.py contrato actualizar`) y `schema.d.ts`; revisar `docs/criterios.md`, `historial.json` y la ingeniería inversa al cierre.
+- **Interpretaciones para revisar**: Garmin no tiene estado «cancelada», así que se renombra con «Cancelada · »; la comparación solo mira las sesiones estructuradas (`plan_sesiones`), no la previsión base, y no hay acción para vincularlas a ella; un entrenamiento programado en varias fechas no se actualiza ni se cancela; recrear una sesión desaparecida sube una plantilla nueva.
+- **Antes de usarlo**: aplicar `backend/db/migrations/0100_plan_garmin.sql` tras una copia verificada.
+

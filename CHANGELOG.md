@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-13 — Verificación de varias sesiones por día (spec 0099, en curso)
+- **Qué:** corregidos un error de tipos de la web, el formato y un fallo del cumplimiento semanal con actividades sin identificador; pruebas nuevas de migración, duplicados y PLAN.
+- **Por qué:** la implementación estaba sin probar.
+- **Ficheros:** `backend/`, `frontend/` y `specs/0099-plan-multisesion/`.
+- **Verificación:** `comprobar.py ci` 17/19 (faltan la ingeniería inversa y `git`, por lanzarse desde una copia de sesión) y 56 pruebas de navegador. Sin base real ni Garmin.
+
 ## 2026-12-13 — La sesión ya programada deja de salir como «enviándose» (spec 0099, en curso, sin verificar)
 - **Qué:** si PLAN ya muestra programada la sesión repetida, el aviso lo dice aunque la lista de pendientes aún la dé en curso; mientras no conste, se puede actualizar el estado.
 - **Por qué:** H09, abierto parcialmente en la revisión adicional.

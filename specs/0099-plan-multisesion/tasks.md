@@ -67,6 +67,7 @@ Objetivo de aceptación SC-003 y SC-004. Un reintento seguro conserva la identid
 
 - [X] T032 Hacer que el aviso de un duplicado en curso siga al estado leído, sin inferir éxito ni fallo por ausencia. H09.
 - [X] T033 Si PLAN ya muestra programada la ficha, que mande sobre un pendiente en curso y permitir otra consulta mientras no conste el desenlace. H09.
+- [X] T034 Verificar la implementación con datos sintéticos y corregir lo que falle. SC-001–008.
 
 ## Dependencias y orden
 

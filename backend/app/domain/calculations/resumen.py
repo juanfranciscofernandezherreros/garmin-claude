@@ -67,8 +67,6 @@ def coach(rows, det, plan, today=None, lthr=None):
                      and (plan.get("dias") or {}).get(today.isoformat(), {}).get("t") != "l")
     desde = today + timedelta(days=1) if domingo_libre else today
     cur = next((w for w in weeks if _d(w["lunes"]) <= desde < _d(w["lunes"]) + timedelta(days=7)), None)
-    nxt4 = [w for w in weeks if _d(w["lunes"]) >= (_d(cur["lunes"]) if cur else desde)][:4]
-    plan4 = _avg([w["km"] for w in nxt4]) or 0
     next_long = next((w for w in weeks if w["larga"] > 0 and _fecha_larga(w, plan) >= desde), None)
 
     # ---------------- volumen y constancia ----------------
@@ -82,19 +80,20 @@ def coach(rows, det, plan, today=None, lthr=None):
     last_run = runs[0] if runs else None
     days_since = (today - _d(last_run["startTimeLocal"])).days if last_run else None
 
-    if plan4 and avg4 < plan4 * 0.7:
+    pasadas = [w for w in weeks if wk_start - timedelta(days=28) <= _d(w["lunes"]) < wk_start]
+    previsto = _avg([w["km"] for w in pasadas]) or 0
+    hecho = km_entre(runs, _d(min(w["lunes"] for w in pasadas)), wk_start) / len(pasadas) if pasadas else 0
+    comparado = (f"{_km(hecho)} km/semana de media en las últimas semanas completas, "
+                 f"frente a ~{_km(previsto)} km previstos en ellas")
+    if previsto and hecho < previsto * 0.7:
         watch.append(["📉", "Volumen por debajo del plan",
-                      f"Media de {_km(avg4)} km/semana en las últimas 4 semanas"
-                      + (f" (antes rondabas {_km(km_prev)})" if km_prev > avg4 * 1.3 else "")
-                      + f". El plan pide ~{_km(plan4)} km/semana el próximo mes: súbelo poco a poco, "
-                        "sin pasar de un 10–15 % más cada semana."])
-    elif plan4 and avg4 < plan4 * 0.9:
+                      comparado + (f" (antes rondabas {_km(km_prev)})" if km_prev > hecho * 1.3 else "")
+                      + ". Súbelo poco a poco, sin pasar de un 10–15 % más cada semana."])
+    elif previsto and hecho < previsto * 0.9:
         info.append(["📈", "Volumen algo por debajo del plan",
-                     f"{_km(avg4)} km/semana de media en 4 semanas, frente a ~{_km(plan4)} km previstos. "
-                     "Vas bien encaminado: suma un rodaje suave corto si te ves con fuerzas."])
-    elif plan4:
-        good.append(["📈", "Volumen en línea con el plan",
-                     f"{_km(avg4)} km/semana de media en 4 semanas, frente a ~{_km(plan4)} km previstos."])
+                     comparado + ". Vas bien encaminado: suma un rodaje suave corto si te ves con fuerzas."])
+    elif previsto:
+        good.append(["📈", "Volumen en línea con el plan", comparado + "."])
 
     if n14 >= 5:
         good.append(["📅", "Constancia", f"{n14} salidas a correr en las últimas 2 semanas."])
@@ -262,13 +261,6 @@ def coach(rows, det, plan, today=None, lthr=None):
             actions.append(["🏁", "Carrera", race])
         if extra:
             actions.append(["⛰️", "Cuestas / fuerza", extra])
-    top = [w for w in watch if w[0] in ("😴", "❤️", "📉")]
-    for w in top[:2]:
-        tip = {"😴": "Esta semana: acuéstate 30 min antes al menos 4 noches.",
-               "❤️": "Los rodajes de esta semana, en Z2: si el pulso pasa de Z2, camina 30 s.",
-               "📉": f"No recuperes el volumen de golpe: esta semana {_km(min(plan4, avg4 * 1.15 + 2))} km es suficiente."}[w[0]]
-        actions.append([w[0], w[1], tip])
-
     # ---------------- veredicto y mensaje ----------------
     nw = len(watch)
     level = 0 if nw <= 1 else 1 if nw <= 3 else 2
@@ -295,12 +287,6 @@ def coach(rows, det, plan, today=None, lthr=None):
             msg.append("Es momento de construir: constancia por encima de heroicidades.")
         elif phase in ("Puesta a punto", "Afinado", "Carrera", "Descarga"):
             msg.append("Menos volumen y la misma chispa: llega a la carrera con ganas, no cansado.")
-    focus = {"❤️": "hacer los rodajes suaves de verdad, en Z2", "😴": "dormir más", "📉": "recuperar el volumen poco a poco",
-             "🛣️": "alargar la tirada larga", "📅": "salir a correr más a menudo", "🏋️": "volver a la fuerza",
-             "💓": "descansar hasta que la VFC se equilibre", "🫀": "vigilar la fatiga", "🫁": "reconstruir la base aeróbica"}
-    if watch:
-        f = [focus[w[0]] for w in watch[:2] if w[0] in focus]
-        msg.append("Lo que más te va a hacer mejorar ahora: " + " y ".join(f) + ".")
     if nx:
         msg.append(f"Próximo objetivo: {nx['nombre']} en {nx_days} días.")
 

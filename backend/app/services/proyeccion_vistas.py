@@ -330,9 +330,18 @@ def _plan_pestana(pl, D, hoy, por_fecha, dias_por_fecha):
     }
 
 
-def _resumen(coach):
+def _resumen(coach, por_fecha, hoy):
     if not coach:
         return None
+    acciones = coach.get("actions") or []
+    # Si el plan tiene sesiones en lo que queda de semana, mandan sobre la previsión semanal (spec 0099)
+    dia = date.fromisoformat(hoy)
+    quedan = [dia + timedelta(days=i) for i in range(7 - dia.weekday())]
+    mias = [f"{('Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom')[d.weekday()]} {d.day}: {s['nombre'] or 'Sesión'}"
+            for d in quedan for s in por_fecha.get(d.isoformat(), {}).get("sesiones", [])]
+    if mias:
+        acciones = [["📅", "Tus sesiones de esta semana", " · ".join(mias)]] + [
+            a for a in acciones if not (a[1].startswith("Sesión clave") or a[1] == "Tirada larga")]
 
     def puntos(lista):
         return [{"icono": i, "titulo": t, "texto": x} for i, t, x in lista or []]
@@ -340,7 +349,7 @@ def _resumen(coach):
     return {"fecha": coach.get("date"), "titulo": coach["verdict"][1], "color": coach["verdict"][0],
             "frases": coach.get("msg_partes") or [coach.get("msg")],
             "kpi": [{"valor": v, "texto": t} for v, t in coach.get("kpi") or []],
-            "prioridades": puntos(coach.get("actions")), "bien": puntos(coach.get("good")),
+            "prioridades": puntos(acciones), "bien": puntos(coach.get("good")),
             "vigilar": puntos(coach.get("watch")), "notas": puntos(coach.get("info")),
             "volumen": vol_barras(coach.get("vol") or [])}
 
@@ -387,5 +396,5 @@ def proyectar(D, X, PL, generado, hoy, normalizado=False, sesiones=None):
                     for w in pl["weeks"]],
         "carreras": [{"fecha": r["fecha"], "nombre": r["nombre"], "distancia": r.get("distancia"),
                       "provisional": bool(r.get("provisional"))} for r in pl["races"]],
-        "resumen": _resumen(pl.get("coach")),
+        "resumen": _resumen(pl.get("coach"), por_fecha, hoy),
     })

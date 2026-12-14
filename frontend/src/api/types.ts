@@ -11,6 +11,7 @@ export type Comparacion = Esquemas['ComparacionResponse'];
 export type Nota = Esquemas['Nota'];
 export type Comida = Esquemas['Comida'];
 export type Registro = Esquemas['Registro'];
+export type Recalculo = Esquemas['Recalculo'];
 export type RegistroDatos = Esquemas['RegistroDatos'];
 export type NotaNueva = Esquemas['NotaNueva'];
 export type NotaCambio = Esquemas['NotaCambio'];

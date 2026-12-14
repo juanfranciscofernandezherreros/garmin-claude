@@ -14,6 +14,7 @@ import { diasEntre, hoyIso } from '@/utils/dates';
 import { fD, fN, fR } from '@/utils/format';
 import { KpiRow } from './KpiRow';
 import { PasosHoy } from './PasosHoy';
+import { Recalcular } from './Recalcular';
 import { ComoEstas, Veredicto } from './Recuperacion';
 import { IconoSesion, SemanaActual } from './SemanaActual';
 
@@ -234,6 +235,9 @@ function Hoy({ v }: { v: Vistas }) {
 
   return (
     <>
+      <div className="mt-4">
+        <Recalcular />
+      </div>
       {sincronizacion.aviso && (
         <p className="text-warn mt-3">
           <b>{sincronizacion.aviso}</b>

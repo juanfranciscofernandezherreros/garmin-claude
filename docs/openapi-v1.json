@@ -1209,6 +1209,40 @@
     "title": "Cambio",
     "type": "object"
    },
+   "CambioDia": {
+    "additionalProperties": false,
+    "properties": {
+     "antes": {
+      "title": "Antes",
+      "type": "string"
+     },
+     "despues": {
+      "title": "Despues",
+      "type": "string"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "km_antes": {
+      "title": "Km Antes",
+      "type": "number"
+     },
+     "km_despues": {
+      "title": "Km Despues",
+      "type": "number"
+     }
+    },
+    "required": [
+     "fecha",
+     "antes",
+     "despues",
+     "km_antes",
+     "km_despues"
+    ],
+    "title": "CambioDia",
+    "type": "object"
+   },
    "CambioVo2": {
     "additionalProperties": false,
     "properties": {
@@ -6704,6 +6738,65 @@
     "title": "PuntoY",
     "type": "object"
    },
+   "Recalculo": {
+    "additionalProperties": false,
+    "properties": {
+     "cambios": {
+      "items": {
+       "$ref": "#/components/schemas/CambioDia"
+      },
+      "title": "Cambios",
+      "type": "array"
+     },
+     "cumplimiento": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cumplimiento"
+     },
+     "estado": {
+      "enum": [
+       "sin_cambios",
+       "propuesta",
+       "parar"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "garmin_fallos": {
+      "title": "Garmin Fallos",
+      "type": "integer"
+     },
+     "motivo": {
+      "title": "Motivo",
+      "type": "string"
+     },
+     "semaforo": {
+      "enum": [
+       "verde",
+       "amarillo",
+       "rojo"
+      ],
+      "title": "Semaforo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "estado",
+     "motivo",
+     "cumplimiento",
+     "semaforo",
+     "cambios",
+     "garmin_fallos"
+    ],
+    "title": "Recalculo",
+    "type": "object"
+   },
    "Record": {
     "additionalProperties": false,
     "properties": {
@@ -12112,6 +12205,146 @@
     ]
    }
   },
+  "/api/v1/recalculo": {
+   "get": {
+    "operationId": "proponer_api_v1_recalculo_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Recalculo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Proponer",
+    "tags": [
+     "recalculo"
+    ]
+   },
+   "post": {
+    "operationId": "aplicar_api_v1_recalculo_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Recalculo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Aplicar",
+    "tags": [
+     "recalculo"
+    ]
+   }
+  },
   "/api/v1/seguimiento": {
    "get": {
     "operationId": "listar_api_v1_seguimiento_get",
@@ -12617,6 +12850,10 @@
   {
    "description": "Notas del usuario.",
    "name": "notas"
+  },
+  {
+   "description": "Recalcular las dos semanas siguientes.",
+   "name": "recalculo"
   },
   {
    "description": "Registro diario de entrenamiento y recuperación.",

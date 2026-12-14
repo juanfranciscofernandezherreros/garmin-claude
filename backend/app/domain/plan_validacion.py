@@ -10,7 +10,7 @@ from typing import NamedTuple
 
 # Variantes de clase funcional (`fv`). Se usan en `dayPlan()` y `steps()` de ui/plan.js (spec 0033).
 VARIANTES_FV = {"full", "soft", "up", "gap", "strong19"}
-CAMPOS_DIA = {"t", "label", "km", "w", "st", "fv", "nota"}
+CAMPOS_DIA = {"t", "label", "km", "w", "st", "fv", "nota", "orig"}  # «orig»: antes de recalcular (0103)
 CAMPOS_CARRERA = ("fecha", "nombre", "distancia", "provisional")
 
 
@@ -213,7 +213,7 @@ def validar(p: dict, tipos: set, usadas_ts: set, usadas_tf: set, origen: str = "
             if nombre in s and not ok(s[nombre]): errores.append(f"{sitio}: «{nombre}» no válido: {json.dumps(s[nombre], ensure_ascii=False)}")
         # «calidad» (spec 0048): km de la sesión del miércoles; opcional
         if "calidad" in s and not _num(s["calidad"]): errores.append(f"{sitio}: «calidad» debe ser un número")
-        raros = set(s) - set(tipos_sem) - {"calidad"}
+        raros = set(s) - set(tipos_sem) - {"calidad", "km_orig", "larga_orig"}
         if raros: avisos.append(f"{sitio}: campo desconocido {', '.join(sorted(raros))} (¿errata?); se ignora")
         n = s.get("n")
         if isinstance(n, int) and not isinstance(n, bool):

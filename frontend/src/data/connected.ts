@@ -20,6 +20,10 @@ export function fuenteConectada(origen?: string, cliente: Cliente = crearCliente
         datos(cliente.PATCH('/api/v1/notas/{nota_id}', { params: { path: { nota_id: id } }, body })),
       borrar: (id) => datos(cliente.DELETE('/api/v1/notas/{nota_id}', { params: { path: { nota_id: id } } })),
     },
+    recalculo: {
+      proponer: () => datos(cliente.GET('/api/v1/recalculo', {})),
+      aplicar: () => datos(cliente.POST('/api/v1/recalculo', {})),
+    },
     seguimiento: {
       listar: async (signal) => (await datos(cliente.GET('/api/v1/seguimiento', { signal }))).items,
       guardar: (r) =>

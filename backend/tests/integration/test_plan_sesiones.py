@@ -66,6 +66,7 @@ class PlanSesionesTest(BaseEfimera):
                 claves[clave] = (estado, fase)
         self.aplicar(MIGRACION)
         self.aplicar(MIGRACION)
+        self.aplicar(MIGRACION.with_name("0100_plan_garmin.sql"))  # la tabla recreada vuelve a tener `cancelada_en`
         self.assertEqual({str(k): (e, f) for k, e, f in self.sql(
             "SELECT clave, estado, fase FROM garmin.plan_sesiones")}, claves)
         self.assertEqual(self.sql("SELECT count(*) FROM garmin.plan_sesiones WHERE contenido IS NOT NULL")[0][0], 0)

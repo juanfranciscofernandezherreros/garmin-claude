@@ -128,7 +128,11 @@ export function Calendario({ v }: { v: Vistas }) {
                   {pendientes.length > 0 && (
                     <span className="text-warn text-[11px]">
                       ⚠{' '}
-                      {pendientes.every((s) => s.estado === 'creada_sin_programar') ? 'sin programar' : 'sin confirmar'}
+                      {pendientes.every((s) => s.estado === 'cancelada')
+                        ? 'cancelada'
+                        : pendientes.every((s) => s.estado === 'creada_sin_programar')
+                          ? 'sin programar'
+                          : 'sin confirmar'}
                     </span>
                   )}
                   {km != null && <span className="text-ok text-[11px]">✓ {fN(km)}</span>}

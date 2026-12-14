@@ -2,7 +2,8 @@
 from fastapi import APIRouter
 
 from app.api.app import errores
-from app.api.v1 import bascula, comidas, dashboard, entrenamientos_pdf, notas, peso, plan, sync, vistas
+from app.api.v1 import (bascula, comidas, dashboard, entrenamientos_pdf, notas, peso, plan, plan_garmin, sync,
+                        vistas)
 
 router = APIRouter(prefix="/api/v1")
 router.include_router(dashboard.router, responses=errores(403, 422, 500, 503))
@@ -12,5 +13,6 @@ router.include_router(comidas.router, responses=errores(400, 403, 422, 500, 503)
 router.include_router(peso.router, responses=errores(400, 403, 422, 500, 503))
 router.include_router(bascula.router, responses=errores(400, 403, 422, 500, 503))
 router.include_router(plan.router, responses=errores(400, 403, 409, 422, 500, 503))
+router.include_router(plan_garmin.router, responses=errores(400, 403, 422, 500, 503))
 router.include_router(sync.router, responses=errores(400, 403, 409, 422, 500, 503))
 router.include_router(entrenamientos_pdf.router, responses=errores(400, 403, 409, 422, 500, 503))

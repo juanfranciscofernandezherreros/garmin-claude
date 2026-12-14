@@ -16,6 +16,7 @@ export const PENDIENTE: Partial<Record<Entrada['estado'], string>> = {
   creada_sin_programar: 'sin programar',
   programacion_incierta: 'programación sin confirmar',
   resultado_desconocido: 'resultado desconocido',
+  cancelada: 'cancelada',
 };
 
 export const procedencia = (e: Entrada) => (e.origen === 'base' ? 'Plan' : 'Publicada desde Entrenamientos');

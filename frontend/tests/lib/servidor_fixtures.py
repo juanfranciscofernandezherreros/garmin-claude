@@ -89,10 +89,20 @@ class Api(BaseHTTPRequestHandler):
         self._responder(caso["estado"], caso["cuerpo"], **extra)
 
 
+def plan_garmin_vacio():
+    """Sin nada descargado, comparado ni aplicado."""
+    cuerpos = {"estado": {"descarga": None, "comparacion": None, "pendientes": 0, "conflictos": 0, "inciertas": 0},
+               "diferencias": {"desde": None, "hasta": None, "comparadaEn": None, "actualizada": True,
+                               "diferencias": []},
+               "operaciones": {"operaciones": []}}
+    return {f"plan-garmin/{n}": {"estado": 200, "cuerpo": c} for n, c in cuerpos.items()}
+
+
 def completas():
     nombres = ("health", "dashboard", "estado", "vistas", "notas", "comidas", "peso", "bascula", "plan", "comparacion")
     casos = {n: leer(f"completo/{n}.json") for n in nombres}
     fichas = leer("completo/fichas.json")["cuerpo"]["fichas"]
+    casos |= plan_garmin_vacio()  # spec 0100: PLAN consulta la sincronización al abrirse
 
     def respuesta(nombre):
         if nombre.startswith("vistas/actividad/"):  # la ficha de una actividad se pide al abrirla (spec 0096, P33)

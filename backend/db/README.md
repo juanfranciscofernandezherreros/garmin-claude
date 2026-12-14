@@ -33,6 +33,13 @@ Spec 0099: **antes de arrancar el código nuevo** aplica la migración (tras una
 psql -h 127.0.0.1 -U postgres -d garmin -v ON_ERROR_STOP=1 -f backend/db/migrations/0099_plan_sesiones.sql
 ```
 
+Spec 0100: **antes de arrancar el código nuevo** aplica la migración (tras una copia verificada). Añade
+`plan_sesiones.cancelada_en` y las tablas `plan_garmin_*`; sin ella el dashboard no puede leer los datos.
+
+```powershell
+psql -h 127.0.0.1 -U postgres -d garmin -v ON_ERROR_STOP=1 -f backend/db/migrations/0100_plan_garmin.sql
+```
+
 Los cambios que `schema.sql` no puede hacer solo van en `migrations/`, en orden de número. `0057_usuarios.sql` es solo
 para una base anterior a la spec 0057 (su cabecera dice cómo aplicarla). `0057_deshacer.sql` quita los usuarios y
 **borra tablas**: no forma parte de ninguna actualización.

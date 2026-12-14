@@ -96,7 +96,7 @@ class CacheDashboard:
         if self._vistas is None:
             d = self._datos
             vistas = vistas_service.componer(d.data, d.details, d.plan, datetime.now().astimezone(),
-                                             getattr(d, "sesiones", None))
+                                             getattr(d, "sesiones", None), getattr(d, "garmin", None))
             actividad = vistas["views"]["actividad"]
             self._fichas = actividad["detalle"]
             vistas["views"]["actividad"] = {k: v for k, v in actividad.items() if k != "detalle"}

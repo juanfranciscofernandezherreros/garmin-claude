@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-14 — PLAN pinta en negrita lo marcado en el objetivo (sin spec)
+- **Qué:** «Para qué es este plan» muestra en negrita los trozos marcados con `<b>` en el objetivo, en vez de enseñar las etiquetas. El resto de HTML se sigue pintando como texto.
+- **Por qué:** las etiquetas salían escritas en la pestaña.
+- **Ficheros:** `frontend/src/features/plan/PlanPage.tsx` y `frontend/tests/integration/features/paginas.test.tsx`.
+- **Verificación:** pruebas, tipos y lint de la web, y la pestaña en el navegador.
+
 ## 2026-12-14 — La prueba de PLAN ya no depende del día (spec 0100, en curso)
 - **Qué:** la prueba que abre la sesión de hoy desde el calendario fija el reloj en el día de sus datos inventados.
 - **Por qué:** fallaba en la CI de GitHub en cuanto el día real no era el de los datos.

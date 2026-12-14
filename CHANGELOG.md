@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-14 — «Conservar ambas» guarda en el plan (spec 0100)
+- **Qué:** «Conservar ambas» crea en el plan la sesión de Garmin que no está (también en un posible duplicado); deja de ofrecerse en las que solo están en el plan. Una sesión borrada se puede volver a crear.
+- **Por qué:** antes solo guardaba la decisión y no se veía nada; y lo borrado respondía «Ya está aplicada».
+- **Ficheros:** `comparacion_plan.py`, `sincronizacion_plan.py`, sus pruebas y spec 0100.
+- **Verificación:** pruebas del plan y suite del backend. Sin escrituras en Garmin.
+- **Commit:** `fix(0100)`.
+
 ## 2026-12-14 — Borrar es borrar (spec 0100, FR-008)
 - **Qué:** «Borrar del plan» elimina la sesión de la base en lugar de marcarla como cancelada; ya no se cambia el nombre del entrenamiento en Garmin. Migración que borra las ya marcadas.
 - **Por qué:** lo pide el propietario: borrar no es ocultar ni marcar.

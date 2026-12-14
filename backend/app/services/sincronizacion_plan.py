@@ -100,8 +100,10 @@ class SincronizadorPlan:
             self.registro.decidir(identificador, decision)
             self.registro.descartar_pendientes(dif["par"])
             for p in previstas:
-                if self.registro.ya_aplicada(dif["par"], p["accion"], p["direccion"], dif["huella_local"],
-                                             dif["huella_garmin"]):
+                # Crear en el plan se puede repetir: la sesión se puede haber borrado; `crear_local` evita duplicados
+                creacion_local = (p["accion"], p["direccion"]) == ("crear", "a_plan")
+                if not creacion_local and self.registro.ya_aplicada(
+                        dif["par"], p["accion"], p["direccion"], dif["huella_local"], dif["huella_garmin"]):
                     bloqueos.append({"diferenciaId": identificador, "motivo": "Ya está aplicada."})
                     continue
                 # Se enseña lo que se va a escribir: al cancelar, el lado que cambia; si no, el de origen

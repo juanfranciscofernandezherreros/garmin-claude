@@ -54,6 +54,20 @@ class AplicacionTest(BaseEfimera):
         with self.assertRaises(Conflicto):
             self.sincronizador.confirmar([o["id"] for o in hechas], 0, True)
 
+    def test_una_sesion_borrada_se_puede_volver_a_crear_desde_garmin(self):
+        def montar():
+            return self.montar(calendario=[entrada("2099-03-05")], entrenamientos={"101": detalle()})
+
+        def filas():
+            return self.sql("SELECT count(*) FROM garmin.plan_sesiones")[0][0]
+
+        self.aplicar_todo(montar(), {"solo_garmin": "conservar_ambas"})
+        self.assertEqual(filas(), 1)
+        self.sql("DELETE FROM garmin.plan_sesiones")
+        self.aplicar_todo(montar(), {"solo_garmin": "conservar_garmin"})
+        self.assertEqual(filas(), 1)
+        self.assertEqual(self.garmin.cliente.escrituras, [])
+
     def test_cancelar_en_el_plan_borra_la_fila(self):
         self.sesion_local("2099-03-03")
         self.aplicar_todo(self.montar(), {"solo_local": "cancelar"})

@@ -142,6 +142,7 @@
 ## Cambio posterior
 
 - [ ] T044 Borrar de verdad (FR-008): borrar la fila en lugar de marcarla, dejar de poner «Cancelada ·» en Garmin y limpiar las ya marcadas.
+- [ ] T045 «Conservar ambas» guarda en el plan la sesión de Garmin; lo borrado se puede volver a crear (FR-008).
 
 ## Notas
 

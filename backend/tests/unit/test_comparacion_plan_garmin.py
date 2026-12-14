@@ -55,6 +55,16 @@ class ComparacionTest(unittest.TestCase):
             for o in opciones:
                 self.assertLessEqual({x["accion"] for x in o["operaciones"]}, {"crear", "actualizar", "cancelar"})
 
+    def test_conservar_ambas_guarda_en_el_plan_lo_de_garmin(self):
+        crear = [{"accion": "crear", "direccion": "a_plan"}]
+        self.assertEqual(cp.operaciones("solo_garmin", "solo_garmin", None, remota("2099-03-02"), "conservar_ambas"), crear)
+        self.assertEqual(cp.operaciones("posible_duplicado", "posible_duplicado", local("2099-03-02"),
+                                        remota("2099-03-02"), "conservar_ambas"), crear)
+        self.assertEqual(cp.operaciones("modificada", "distintas", local("2099-03-02"), remota("2099-03-02"),
+                                        "conservar_ambas"), [])
+        with self.assertRaises(cp.Bloqueada):
+            cp.operaciones("solo_local", "solo_local", local("2099-03-02"), None, "conservar_ambas")
+
     def test_una_plantilla_en_varias_fechas_no_se_cambia(self):
         with self.assertRaises(cp.Bloqueada):
             cp.operaciones("modificada", "distintas", local("2099-03-02"), remota("2099-03-02"), "conservar_plan",

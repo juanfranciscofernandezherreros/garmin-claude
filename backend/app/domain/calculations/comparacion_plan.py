@@ -125,10 +125,16 @@ def operaciones(tipo, motivo, local, garmin, decision, compartido=False):
     """[{accion, direccion}] de una decisión, o Bloqueada. «cancelar» borra del plan; nunca de Garmin."""
     if tipo == "coincidente" or motivo == "publicacion_sin_resolver":
         raise Bloqueada("No hay nada que aplicar.")
-    if decision == "conservar_ambas":
-        return []
     salida = []
-    if decision == "cancelar":
+    if decision == "conservar_ambas":
+        if tipo == "solo_local":
+            raise Bloqueada("Solo está en el plan.")
+        if local is not None and tipo != "posible_duplicado" or motivo == "duplicada_en_plan":
+            return []  # las dos versiones ya están, cada una en su lado
+        if not activa_garmin(garmin):
+            raise Bloqueada("No está en Garmin.")
+        salida.append(("crear", "a_plan"))  # lo de Garmin se guarda en el plan, sin tocar lo que ya hubiera
+    elif decision == "cancelar":
         if activa_local(local):
             salida.append(("cancelar", "a_plan"))
     elif decision == "conservar_plan":

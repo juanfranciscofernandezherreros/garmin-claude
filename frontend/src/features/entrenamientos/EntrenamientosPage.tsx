@@ -6,10 +6,18 @@ import { Input, Select } from '@/components/common/Field';
 import { EmptyState } from '@/components/common/States';
 import { Button } from '@/components/ui/button';
 import { fDiaLargo } from '@/utils/format';
-import { interpretarPdf, MAXIMO_PDF_BYTES, type Importacion, type Resultado, type Sesion } from './api';
+import {
+  interpretarPdf,
+  MAXIMO_PDF_BYTES,
+  publicarSesion,
+  type Importacion,
+  type Resultado,
+  type Sesion,
+} from './api';
 import { textoPaso } from './pasos';
 import { Pendientes } from './Pendientes';
 import { RevisionSesion } from './RevisionSesion';
+import { useRecarga } from './usePublicaciones';
 
 const ESTADO = {
   en_progreso: 'En curso',
@@ -19,7 +27,9 @@ const ESTADO = {
   fallido: 'No se pudo crear',
 } as const;
 
-function Fila({ sesion, resultado, onElegir }: { sesion: Sesion; resultado?: Resultado; onElegir(): void }) {
+type PropsFila = { sesion: Sesion; resultado?: Resultado; ocupado: boolean; onElegir(): void };
+
+function Fila({ sesion, resultado, ocupado, onElegir }: PropsFila) {
   const fecha = sesion.fecha ? fDiaLargo(sesion.fecha) : 'Sin fecha';
   return (
     <li
@@ -55,7 +65,7 @@ function Fila({ sesion, resultado, onElegir }: { sesion: Sesion; resultado?: Res
           </p>
         )}
         {sesion.compatible ? (
-          <Button onClick={onElegir} aria-label={`Revisar ${sesion.nombre}, ${fecha}`}>
+          <Button onClick={onElegir} disabled={ocupado} aria-label={`Revisar ${sesion.nombre}, ${fecha}`}>
             {sesion.publicable ? 'Revisar y crear' : 'Revisar y corregir'}
           </Button>
         ) : (
@@ -74,6 +84,9 @@ export function EntrenamientosPage() {
   const [soloSeries, setSoloSeries] = useState(false);
   const [elegida, setElegida] = useState<string | null>(null);
   const [resultados, setResultados] = useState<Record<string, Resultado>>({});
+  const [creando, setCreando] = useState(false);
+  const [avisoTodos, setAvisoTodos] = useState('');
+  const { recargar } = useRecarga();
 
   const leer = async (e: FormEvent) => {
     e.preventDefault();
@@ -84,12 +97,51 @@ export function EntrenamientosPage() {
     setLeyendo(true);
     setImportacion(null);
     setResultados({});
+    setAvisoTodos('');
     try {
       setImportacion(await interpretarPdf(fichero));
     } catch (error) {
       setFallo(comoApiError(error).message);
     } finally {
       setLeyendo(false);
+    }
+  };
+
+  // De hoy en adelante, las que se pueden crear sin corregir nada
+  const hoy = new Date().toLocaleDateString('sv-SE');
+  const paraCrear = importacion?.sesiones.filter((s) => s.publicable && s.fecha !== null && s.fecha >= hoy) ?? [];
+
+  const crearTodos = async () => {
+    if (!importacion) return;
+    setCreando(true);
+    setAvisoTodos('');
+    let creadas = 0;
+    let repetidas = 0;
+    let conProblema = 0;
+    try {
+      for (const s of paraCrear) {
+        setAvisoTodos(`Creando ${creadas + repetidas + conProblema + 1} de ${paraCrear.length}…`);
+        const r = await publicarSesion(crypto.randomUUID(), {
+          importacionId: importacion.importacionId,
+          sesionId: s.id,
+          confirmada: true,
+          entrenamiento: { nombre: s.nombre, fecha: s.fecha!, deporte: 'carrera', pasos: s.pasos },
+        });
+        setResultados((previos) => ({ ...previos, [s.id]: r }));
+        if (r.duplicada) repetidas += 1;
+        else if (r.estado === 'programado') creadas += 1;
+        else conProblema += 1;
+      }
+      setAvisoTodos(
+        `${creadas} creados y añadidos al plan${repetidas ? `, ${repetidas} ya estaban` : ''}${
+          conProblema ? `, ${conProblema} con problema (míralo en cada sesión)` : ''
+        }.`,
+      );
+    } catch (error) {
+      setAvisoTodos(`Se ha parado tras ${creadas} creados: ${comoApiError(error).message}`);
+    } finally {
+      await recargar();
+      setCreando(false);
     }
   };
 
@@ -121,10 +173,10 @@ export function EntrenamientosPage() {
             accept="application/pdf,.pdf"
             aria-label="PDF del mes"
             className="max-w-full"
-            disabled={leyendo}
+            disabled={leyendo || creando}
             onChange={(e) => setFichero(e.target.files?.[0] ?? null)}
           />
-          <Button type="submit" variante="principal" disabled={leyendo}>
+          <Button type="submit" variante="principal" disabled={leyendo || creando}>
             Leer PDF
           </Button>
         </form>
@@ -154,12 +206,24 @@ export function EntrenamientosPage() {
               <option value="series">Series del miércoles</option>
             </Select>
           </div>
+          <div className="mb-3 flex flex-wrap items-center gap-3">
+            <Button variante="principal" disabled={creando || paraCrear.length === 0} onClick={() => void crearTodos()}>
+              Crear en Garmin y añadir al plan ({paraCrear.length})
+            </Button>
+            <p role="status">{avisoTodos}</p>
+          </div>
           {visibles.length === 0 ? (
             <EmptyState>No hay series de miércoles en este PDF.</EmptyState>
           ) : (
             <ul className="flex flex-col gap-3">
               {visibles.map((s) => (
-                <Fila key={s.id} sesion={s} resultado={resultados[s.id]} onElegir={() => setElegida(s.id)} />
+                <Fila
+                  key={s.id}
+                  sesion={s}
+                  resultado={resultados[s.id]}
+                  ocupado={creando}
+                  onElegir={() => setElegida(s.id)}
+                />
               ))}
             </ul>
           )}

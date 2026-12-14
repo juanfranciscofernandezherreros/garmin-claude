@@ -172,7 +172,8 @@ def agrupar_dias(M, sesiones, actividades):
         nombre = str((base or {}).get("label") or "")
         if base and base.get("fuerza"):
             nombre += f" + Fuerza {base['fuerza']}"
-        if s["estado"] == "programado" and base and s.get("nombre") == nombre[:120]:
+        copias = {nombre[:120]} | ({"Fuerza · 50 min"} if base and base.get("fuerza") else set())
+        if s["estado"] == "programado" and base and s.get("nombre") in copias:
             continue
         dia(s["fecha"])["sesiones" if s["estado"] == "programado" else "pendientes"].append(s)
     for r in sorted(actividades, key=lambda r: r["startTimeLocal"]):

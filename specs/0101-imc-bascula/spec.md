@@ -86,6 +86,9 @@ La pestaña Peso enseña el IMC de la última medición, su diferencia con la an
 | ID | Pendiente | Origen | Prioridad | Estado |
 |---|---|---|---|---|
 | P1 | Gráfico de evolución del IMC en la pestaña Peso | Alcance inicial | baja | pendiente |
+| P2 | Arreglar la prueba de Vitest de la pestaña Plan, que falla en `main` | Verificación (T014) | media | pendiente |
+| P3 | Poner al día la ingeniería inversa (0099, 0100 y 0101); el propietario manda dejarlo | Verificación (T018) | baja | pendiente |
+| P4 | `core.hooksPath` como ruta absoluta hace fallar `comprobar.py git` | Verificación (T014) | baja | pendiente |
 
 ## Registro de cambios de la spec
 

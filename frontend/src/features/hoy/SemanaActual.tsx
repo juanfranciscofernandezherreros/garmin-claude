@@ -43,7 +43,8 @@ export function SemanaActual({ v, hoy }: { v: Vistas; hoy: string }) {
           const actual = fecha === hoy;
           const publicadas = v.planPestana.diasPorFecha[fecha]?.sesiones.filter((s) => s.origen !== 'base') ?? [];
           // Con la previsión en descanso, manda lo que hay en el plan de Garmin o de Entrenamientos
-          const propia = !d || d.tipo === 'rest' ? publicadas[0] : undefined;
+          const delPlan = !v.planPestana.diasPorFecha[fecha]?.sesiones.some((s) => s.origen === 'base');
+          const propia = !d || d.tipo === 'rest' || delPlan ? publicadas[0] : undefined;
           const otras = publicadas.slice(propia ? 1 : 0);
           return (
             <li key={fecha}>

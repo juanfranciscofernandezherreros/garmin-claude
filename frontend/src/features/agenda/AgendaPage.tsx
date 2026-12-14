@@ -37,7 +37,7 @@ function Proximos({ futuros }: { futuros: Esquemas['Futuro'][] }) {
             <button type="button" className="flex w-full gap-3 py-1 text-left" onClick={() => abrirSesion(f.fecha)}>
               <b className="min-w-16">{f.dl}</b>
               <span>
-                {f.icono} {f.label ?? 'Entrenamiento'}
+                {f.label && `${f.icono} ${f.label}`}
                 {f.km ? ` · ${fR(f.km)} km` : ''}
               </span>
             </button>

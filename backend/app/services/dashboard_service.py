@@ -6,6 +6,7 @@ import logging
 from datetime import datetime
 
 from app.domain.calculations import datos_garmin as dg
+from app.domain.calculations.dias_garmin import con_sesiones
 from app.domain.calculations.resumen import coach
 from app.domain.errors import ErrorDashboard, ErrorLectura
 from app.repositories import garmin_data, training_plan
@@ -40,6 +41,11 @@ def construir(datos=garmin_data, plan=training_plan, entrenador=_entrenador):
     except dg.PlanInvalido as e:
         raise ErrorDashboard(str(e)) from None
     filas, detalle, pl = dg.componer(bd, interno)
+    leer = getattr(plan, "leer_sesiones", None)
+    try:  # los días con sesiones de Garmin, antes de calcular nada
+        pl = con_sesiones(pl, leer() if leer else [])
+    except ErrorLectura as e:
+        raise ErrorDashboard(f"No se puede leer el plan: {e}.") from None
     try:
         lthr = (bd["metricas"].get("perfil") or {}).get("userData", {}).get("lactateThresholdHeartRate")
         pl["coach"] = entrenador(filas, detalle, pl, lthr)

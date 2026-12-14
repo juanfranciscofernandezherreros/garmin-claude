@@ -2598,5 +2598,180 @@
   "grupo": "Backend",
   "que": "Lee con reglas fijas la notación de series y rodajes de un calendario de club (spec 0098).",
   "cuando": "—"
+ },
+ "backend/app/api/v1/plan_garmin.py": {
+  "grupo": "Backend",
+  "que": "El botón «Sincronizar» de Plan: trae el calendario de Garmin. No escribe en Garmin.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/v1/recalculo.py": {
+  "grupo": "Backend",
+  "que": "Propone (GET) y aplica (POST) el recálculo de dos semanas.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/api/v1/seguimiento.py": {
+  "grupo": "Backend",
+  "que": "Lee, guarda y borra el registro diario.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/dias_garmin.py": {
+  "grupo": "Backend",
+  "que": "Un día en descanso con sesiones de Garmin pasa a ser de entrenamiento.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/publicacion.py": {
+  "grupo": "Backend",
+  "que": "Situación de una publicación en Garmin y si cabe reintentar.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/domain/calculations/recalculo.py": {
+  "grupo": "Backend",
+  "que": "Reglas fijas para recortar o mantener las dos semanas siguientes.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/integrations/garmin_plan.py": {
+  "grupo": "Backend",
+  "que": "Lectura del calendario de Garmin.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/repositories/plan_garmin.py": {
+  "grupo": "Backend",
+  "que": "Los entrenamientos de Garmin como sesiones del plan.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/repositories/seguimiento.py": {
+  "grupo": "Backend",
+  "que": "Guarda el registro diario por usuario.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/plan_garmin.py": {
+  "grupo": "Backend",
+  "que": "Recuentos de la sincronización del plan.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/recalculo.py": {
+  "grupo": "Backend",
+  "que": "Forma de la propuesta de recálculo.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/schemas/seguimiento.py": {
+  "grupo": "Backend",
+  "que": "Forma y límites del registro diario.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/recalculo_service.py": {
+  "grupo": "Backend",
+  "que": "Aplica el recálculo en el plan y en Garmin.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/app/services/sincronizacion_plan.py": {
+  "grupo": "Backend",
+  "que": "Lleva el calendario de Garmin a la base.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/db/migrations/0099_plan_sesiones.sql": {
+  "grupo": "Base de datos",
+  "que": "Sesiones publicadas del plan.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/db/migrations/0100_un_solo_boton.sql": {
+  "grupo": "Base de datos",
+  "que": "Borra las tablas de la comparación anterior (no se puede deshacer).",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/db/migrations/0101_imc_bascula.sql": {
+  "grupo": "Base de datos",
+  "que": "Añade el IMC a la báscula.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/db/migrations/0102_seguimiento.sql": {
+  "grupo": "Base de datos",
+  "que": "Tabla del registro diario.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/entrenamientos/Pendientes.tsx": {
+  "grupo": "Frontend",
+  "que": "Publicaciones sin resolver o sin programar.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/entrenamientos/usePublicaciones.ts": {
+  "grupo": "Frontend",
+  "que": "Qué queda por resolver y qué se recarga.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/hoy/Recalcular.tsx": {
+  "grupo": "Frontend",
+  "que": "Botón «Recalcular» de Hoy: propone y, al aceptar, aplica.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/plan/SincronizarPlan.tsx": {
+  "grupo": "Frontend",
+  "que": "Botón «Sincronizar» de Plan.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/plan/dia.ts": {
+  "grupo": "Frontend",
+  "que": "Textos de las sesiones de un día.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/seguimiento/Datos.tsx": {
+  "grupo": "Frontend",
+  "que": "Exportar e importar el registro en CSV.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/seguimiento/RegistroDia.tsx": {
+  "grupo": "Frontend",
+  "que": "Registro de un día, rellenado con lo de Garmin.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/seguimiento/SeguimientoPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Pestaña Seguimiento.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/seguimiento/Semanas.tsx": {
+  "grupo": "Frontend",
+  "que": "Plan frente a realidad por semana.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/seguimiento/Simulador.tsx": {
+  "grupo": "Frontend",
+  "que": "Ritmos y parciales para un tiempo de media.",
+  "cuando": "Al usar el dashboard"
+ },
+ "frontend/src/features/seguimiento/reglas.ts": {
+  "grupo": "Frontend",
+  "que": "Semáforo, ritmos y CSV.",
+  "cuando": "Al usar el dashboard"
+ },
+ "backend/tests/contract/test_plan_garmin.py": {
+  "grupo": "Pruebas",
+  "que": "Contrato del botón «Sincronizar» de Plan.",
+  "cuando": "Pruebas"
+ },
+ "backend/tests/fixtures/plan_garmin.py": {
+  "grupo": "Pruebas",
+  "que": "Calendario de Garmin inventado.",
+  "cuando": "Pruebas"
+ },
+ "backend/tests/integration/test_plan_sesiones.py": {
+  "grupo": "Pruebas",
+  "que": "Sesiones del plan en la base.",
+  "cuando": "Pruebas"
+ },
+ "backend/tests/integration/test_sincronizacion_plan.py": {
+  "grupo": "Pruebas",
+  "que": "Sincronización del plan de punta a punta.",
+  "cuando": "Pruebas"
+ },
+ "backend/tests/unit/dobles_plan_garmin.py": {
+  "grupo": "Pruebas",
+  "que": "Dobles de Garmin para las pruebas del plan.",
+  "cuando": "Pruebas"
+ },
+ "frontend/tests/e2e/plan-varias-sesiones.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Plan con varias sesiones por día.",
+  "cuando": "Pruebas"
  }
 }

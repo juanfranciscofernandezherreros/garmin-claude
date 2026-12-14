@@ -13,6 +13,12 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-14 — La prueba de PLAN ya no depende del día (spec 0100, en curso)
+- **Qué:** la prueba que abre la sesión de hoy desde el calendario fija el reloj en el día de sus datos inventados.
+- **Por qué:** fallaba en la CI de GitHub en cuanto el día real no era el de los datos.
+- **Ficheros:** `frontend/tests/integration/features/paginas.test.tsx`.
+- **Verificación:** Vitest 118 de 118 y tipos en OK.
+
 ## 2026-12-14 — IMC en la báscula (spec 0101, en curso)
 - **Qué:** la medición de la báscula admite el IMC (opcional, de 10 a 80) y la pestaña Peso lo enseña con su diferencia y en el historial.
 - **Por qué:** lo pide el propietario.

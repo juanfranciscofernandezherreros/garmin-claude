@@ -41,13 +41,20 @@ describe('Plan', () => {
   it('enseña los textos y ritmos del backend y abre la sesión sin cambiarla', async () => {
     const usuario = userEvent.setup();
     const p = fixtures().vistas.views;
-    abrir('/plan');
-    await screen.findByText(p.planPestana.objetivo);
-    for (const r of p.planPestana.ritmos) expect(texto()).toContain(r.ritmo);
-    const dia = document.querySelector<HTMLElement>('button[aria-current="date"]');
-    await usuario.click(dia as HTMLElement);
-    const hoy = p.agenda.find((d) => d.fecha === p.hoy);
-    expect(await screen.findByRole('dialog')).toHaveTextContent(hoy?.pasos[0]?.texto ?? '');
+    // El calendario marca el día del reloj: se fija en el de los datos inventados para que no dependa de cuándo se pase.
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(`${p.hoy}T12:00`) });
+    try {
+      abrir('/plan');
+      await screen.findByText(p.planPestana.objetivo);
+      for (const r of p.planPestana.ritmos) expect(texto()).toContain(r.ritmo);
+      const dia = document.querySelector<HTMLElement>('button[aria-current="date"]');
+      await usuario.click(dia as HTMLElement);
+      const hoy = p.agenda.find((d) => d.fecha === p.hoy);
+      expect(hoy?.pasos[0]?.texto).toBeTruthy();
+      expect(await screen.findByRole('dialog')).toHaveTextContent(hoy?.pasos[0]?.texto ?? '');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

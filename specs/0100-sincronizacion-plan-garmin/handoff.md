@@ -148,3 +148,5 @@ El propietario autorizó verificar y después mandó saltarse las pruebas. Lo an
 
 **Actualización (2026-12-14)**: repetidas, pasan Playwright (58 de 58) y `test_web` (6, una omitida). `comprobar.py ci` se interrumpió y el propietario mandó saltarse todas las pruebas restantes: `comprobar.py` (salvo `contrato`) y la revisión en navegador siguen sin hacer.
 
+
+**Integración (2026-12-14)**: el propietario manda mezclar en `main` sin verificar. La spec queda abierta: faltan T037–T039, T042 y T043 y las comprobaciones de `comprobar.py` (salvo `contrato`).

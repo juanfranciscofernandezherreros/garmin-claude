@@ -169,3 +169,4 @@ Como usuario, quiero consultar el historial de descargas y sincronizaciones y re
 - 2026-12-13 — creada a partir de la necesidad de separar descarga de plan y sincronización explícita con Garmin.
 - 2026-12-13 — el propietario aprueba la especificación y el plan técnico; se autoriza generar las tareas.
 - 2026-12-13 — el propietario aprueba el plan técnico de la spec 0100 y autoriza la implementación posterior a través de Claude Code.
+- 2026-12-14 — el propietario manda integrar en main sin terminar la verificación (decisión expresa); las tareas siguen en [ ] y la spec no se cierra.

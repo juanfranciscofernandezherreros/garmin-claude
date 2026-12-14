@@ -95,3 +95,4 @@ La pestaña Peso enseña el IMC de la última medición, su diferencia con la an
 - 2026-12-14 — creada.
 - 2026-12-14 — el propietario aprueba la especificación.
 - 2026-12-14 — el propietario aprueba el plan técnico («apruebo el plan»).
+- 2026-12-14 — el propietario manda pasarla a main («pasalo»), con los dos fallos ajenos en rojo y sin auditoría independiente; la spec queda en curso.

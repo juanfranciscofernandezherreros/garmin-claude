@@ -89,7 +89,7 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
       )}
       {publicadas.length > 0 && (
         <div className="mt-3">
-          <h3 className="mb-1 text-sm font-semibold">{p && !enDescanso ? 'Además, publicado' : 'En el plan'}</h3>
+          <h3 className="mb-1 text-sm font-semibold">{p && !enDescanso ? 'Además' : 'En el plan'}</h3>
           <ul>
             {publicadas.map((s) => (
               <li key={s.id}>

@@ -141,6 +141,15 @@ def dia_plan(semanas, carreras, dias):
     return M
 
 
+def separar_fuerza(M):
+    """«Rodaje 4 km + Fuerza A» son dos actividades: la previsión queda con la carrera y la fuerza va aparte."""
+    for fecha, p in M.items():
+        m = re.search(r" \+ Fuerza ([AB])$", str(p.get("label") or ""))
+        if m:
+            M[fecha] = {**p, "label": p["label"][:m.start()], "fuerza": m[1]}
+    return M
+
+
 def agrupar_dias(M, sesiones, actividades):
     """Todo lo de cada fecha (spec 0099): la previsión base de dia_plan, las sesiones publicadas y lo realizado.
 
@@ -152,12 +161,18 @@ def agrupar_dias(M, sesiones, actividades):
     def dia(fecha):
         return dias.setdefault(fecha, {"base": M.get(fecha), "sesiones": [], "pendientes": [], "actividades": []})
 
-    for fecha in M:
+    for fecha, p in M.items():
         dia(fecha)
+        if p.get("fuerza"):
+            dias[fecha]["sesiones"].append({"id": "fuerza-" + fecha, "fecha": fecha, "nombre": "Fuerza · 50 min",
+                                            "deporte": "otro", "estado": "programado", "pasos": []})
     for s in sesiones or []:
         # La copia en Garmin de la sesión del plan (mismo día y nombre) no es otra sesión: no se cuenta dos veces
         base = M.get(s["fecha"])
-        if s["estado"] == "programado" and base and s.get("nombre") == str(base.get("label") or "")[:120]:
+        nombre = str((base or {}).get("label") or "")
+        if base and base.get("fuerza"):
+            nombre += f" + Fuerza {base['fuerza']}"
+        if s["estado"] == "programado" and base and s.get("nombre") == nombre[:120]:
             continue
         dia(s["fecha"])["sesiones" if s["estado"] == "programado" else "pendientes"].append(s)
     for r in sorted(actividades, key=lambda r: r["startTimeLocal"]):

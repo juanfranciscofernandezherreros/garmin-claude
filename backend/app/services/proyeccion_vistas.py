@@ -15,7 +15,7 @@ from app.domain.calculations import nutricion as nu
 from app.domain.calculations import plan_pasos, salud
 from app.domain.calculations import plan_semana as ps
 from app.domain.calculations.formato_es import fecha_corta, fN
-from app.domain.calculations.plan_diario import _redondeo_js, agrupar_dias, dia_plan, nut_dia
+from app.domain.calculations.plan_diario import _redondeo_js, agrupar_dias, separar_fuerza, dia_plan, nut_dia
 from app.domain.calculations.resumen import vol_barras
 from app.domain.calculations.tipos_actividad import T
 
@@ -139,9 +139,11 @@ def _dias_por_fecha(agenda, por_fecha, corr):
 
     def publicada(s, fecha, estado, cumplimiento, actividad, aviso=None):
         titulo = s["nombre"] or "Sesión publicada"
+        fuerza = s["id"].startswith("fuerza-")
         return {"id": s["id"], "origen": "publicacion", "titulo": titulo, "deporte": s.get("deporte", "carrera"),
                 "fecha": fecha,
-                "estado": estado, "tipo": None, "color": COL_PUBLICADA, "icono": ICO_PUBLICADA, "km": None,
+                "estado": estado, "tipo": None, "color": "#a855f7" if fuerza else COL_PUBLICADA,
+                "icono": "🏋️" if fuerza else ICO_PUBLICADA, "km": None,
                 "club": ps.es_club({"label": titulo}), "detalleDisponible": bool(s["pasos"]), "guion": [],
                 "pasos": s["pasos"] or [], "cumplimiento": cumplimiento, "actividadId": actividad, "aviso": aviso}
 
@@ -375,7 +377,7 @@ def proyectar(D, X, PL, generado, hoy, normalizado=False, sesiones=None):
     else:
         # Como en el fichero que recibía el exportador: claves de texto y nada que no sea JSON
         D, X, pl = json.loads(json.dumps([D, X or {}, PL], ensure_ascii=False))
-    M = dia_plan(pl["weeks"], pl["races"], pl.get("dias"))
+    M = separar_fuerza(dia_plan(pl["weeks"], pl["races"], pl.get("dias")))
     ctx = (pl["weeks"], pl["races"], pl["textos"].get("sin_deficit"), pl["textos"].get("nutricion_diaria"))
     peso = pl.get("weight") or {}
     por_fecha = agrupar_dias(M, sesiones, D)

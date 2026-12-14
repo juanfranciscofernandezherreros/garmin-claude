@@ -5,6 +5,7 @@ import { ConVistas } from '@/components/common/QueryView';
 import { EmptyState } from '@/components/common/States';
 import { Button } from '@/components/ui/button';
 import { useFicha } from '@/features/fichas/useFicha';
+import { esFuerza } from '@/features/plan/dia';
 import { hoyIso } from '@/utils/dates';
 import { fR } from '@/utils/format';
 
@@ -20,7 +21,7 @@ function Publicadas({ fecha, lista }: { fecha: string; lista: Esquemas['Publicad
       className="text-suave my-0.5 block min-h-6 text-left underline"
       onClick={() => abrirEntrada(fecha, s.id)}
     >
-      📋 {s.titulo}
+      {esFuerza(s) ? '🏋️' : '📋'} {s.titulo}
       {s.programada ? '' : s.incierta ? ' (sin confirmar)' : ' (sin programar)'}
     </button>
   ));

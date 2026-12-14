@@ -18,7 +18,10 @@ export const PENDIENTE: Partial<Record<Entrada['estado'], string>> = {
   resultado_desconocido: 'resultado desconocido',
 };
 
-export const procedencia = (e: Entrada) => (e.origen === 'base' ? 'Plan' : 'Garmin');
+/** La fuerza del plan va como actividad aparte de la carrera: no viene de Garmin. */
+export const esFuerza = (e: { id: string }) => e.id.startsWith('fuerza-');
+
+export const procedencia = (e: Entrada) => (e.origen === 'base' || esFuerza(e) ? 'Plan' : 'Garmin');
 
 /** Las sesiones que cuentan como entrenamiento: el descanso y el libre son solo contexto. */
 export const entrenamientos = (sesiones: Entrada[]) => sesiones.filter((s) => s.cumplimiento !== 'no_cuenta');

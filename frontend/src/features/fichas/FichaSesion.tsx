@@ -5,7 +5,7 @@ import { Steps } from '@/components/common/Steps';
 import { Table, Td, Th } from '@/components/common/Table';
 import { Button } from '@/components/ui/button';
 import { textoPaso } from '@/features/entrenamientos/pasos';
-import { CUMPLIMIENTO, procedencia, type Entrada } from '@/features/plan/dia';
+import { esFuerza, CUMPLIMIENTO, procedencia, type Entrada } from '@/features/plan/dia';
 import { fD, fDiaLargo, fR } from '@/utils/format';
 import { useFicha } from './useFicha';
 
@@ -86,12 +86,14 @@ function Publicada({ e }: { e: Entrada }) {
     <>
       <p className="text-suave mb-3">
         {fD(e.fecha)} · {procedencia(e)}
-        {e.estado === 'programada' ? ' · programada en Garmin Connect' : ''}
+        {e.estado === 'programada' && !esFuerza(e) ? ' · programada en Garmin Connect' : ''}
       </p>
       {e.aviso && <p className="text-warn mb-3">{e.aviso}</p>}
       {CUMPLIMIENTO[e.cumplimiento] && <p className="mb-3 font-medium">{CUMPLIMIENTO[e.cumplimiento]}</p>}
       <Card title="Qué hacer">
-        {e.detalleDisponible ? (
+        {esFuerza(e) ? (
+          <p>Entrenamiento de fuerza de 50 min</p>
+        ) : e.detalleDisponible ? (
           <ol className="list-decimal pl-5 break-words">
             {e.pasos.map((p, i) => (
               <li key={i}>{textoPaso(p)}</li>

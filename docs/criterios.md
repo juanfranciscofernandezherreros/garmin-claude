@@ -685,6 +685,10 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0099 | SC-006 | Las actividades son accesibles sin plan y los objetivos no cambian. | Cumple | `test_proyeccion_vistas.py` |
 | 0099 | SC-007 | Nadie ve sesiones ajenas; consultar y migrar no escriben en Garmin. | Cumple | `test_plan_sesiones.py`; la migración es solo SQL |
 | 0099 | SC-008 | Un histórico sin versión se identifica como incompleto. | Cumple | `test_plan_sesiones.py` (migración) y `test_proyeccion_vistas.py` |
+| 0101 | SC-001 | Una medición con IMC se guarda y se lee igual | Cumple | `test_peso_plan`: `test_el_imc_se_completa_solo_y_se_redondea` |
+| 0101 | SC-002 | Las mediciones anteriores conservan sus valores | Cumple | `test_repositories`: `test_la_migracion_del_imc_conserva_las_mediciones` (PostgreSQL desechable); la base real, sin migrar |
+| 0101 | SC-003 | Peso enseña el IMC sin desbordar a 375 px ni errores de consola | Cumple | Playwright, `dashboard.spec.ts` (datos inventados) |
+| 0101 | SC-004 | `comprobar.py ci` y las pruebas de la web en OK | Pendiente | Fallos que ya están en `main`; ver `tasks.md` de la 0101 |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

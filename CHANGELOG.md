@@ -13,6 +13,14 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-14 — IMC en la báscula (spec 0101, en curso)
+- **Qué:** la medición de la báscula admite el IMC (opcional, de 10 a 80) y la pestaña Peso lo enseña con su diferencia y en el historial.
+- **Por qué:** lo pide el propietario.
+- **Ficheros:** `backend/db/schema.sql` y `migrations/0101_imc_bascula.sql`, `backend/app/`, `backend/tests/`, `frontend/tests/` y `schema.d.ts`, `docs/openapi-v1.json` y `.claude/rules/peso.md`.
+- **Verificación:** ver `specs/0101-imc-bascula/tasks.md`.
+- **Antes de usarlo:** copia verificada de la base, aplicar `0101_imc_bascula.sql` y **después** actualizar el programa; sin la columna el dashboard no carga.
+- **Commit:** rama `feature/0101-imc-bascula-plan`.
+
 ## 2026-12-13 — Descargar y sincronizar el plan con Garmin (spec 0100, en curso)
 - **Qué:** la pestaña PLAN descarga el calendario de Garmin (solo lectura), lo compara con el plan y aplica, previa confirmación, crear, actualizar o cancelar. Migración `0100_plan_garmin.sql`.
 - **Por qué:** lo pide el propietario.

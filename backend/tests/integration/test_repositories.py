@@ -161,6 +161,17 @@ class EsquemaTest(BaseEfimera):
         self.assertEqual({t: self.sql(f"SELECT count(*) FROM garmin.{t}")[0][0] for t in tablas}, antes)
         notas.borrar(nota["id"])
 
+    def test_la_migracion_del_imc_conserva_las_mediciones(self):
+        self.sql("ALTER TABLE garmin.bascula DROP COLUMN imc")
+        self.sql("INSERT INTO garmin.bascula (user_id, fecha, peso, grasa) "
+                 "SELECT min(id), DATE '2026-09-02', 70, 20 FROM garmin.users")
+        consulta = "SELECT peso, grasa FROM garmin.bascula WHERE fecha = DATE '2026-09-02'"
+        antes = self.sql(consulta)
+        for _ in range(2):
+            self.aplicar(ESQUEMA.parent / "migrations" / "0101_imc_bascula.sql")
+        self.assertEqual(self.sql(consulta), antes)
+        self.assertEqual(self.sql("SELECT imc FROM garmin.bascula WHERE fecha = DATE '2026-09-02'")[0][0], None)
+
     def test_el_esquema_no_pide_roles_externos(self):
         for fichero in [ESQUEMA, *(ESQUEMA.parent / "migrations").glob("*.sql")]:
             texto = fichero.read_text(encoding="utf-8")

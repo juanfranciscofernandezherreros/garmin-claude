@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-14
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: lo que pidió el usuario: «guárdalo a partir de ahora», sobre el IMC que da su báscula y que hoy no se puede guardar.
 
@@ -90,3 +90,4 @@ La pestaña Peso enseña el IMC de la última medición, su diferencia con la an
 ## Registro de cambios de la spec
 
 - 2026-12-14 — creada.
+- 2026-12-14 — el propietario aprueba la especificación.

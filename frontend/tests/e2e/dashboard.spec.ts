@@ -42,3 +42,13 @@ test('con la base caída hay un error claro', async ({ page }) => {
   await page.goto('/base-caida/#/hoy');
   await expect(page.getByRole('heading', { name: 'La base de datos no está disponible' })).toBeVisible();
 });
+
+test('Peso enseña el IMC en su tarjeta y en el historial, sin desbordar a 375 px', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const visto = vigilar(page);
+  await page.goto('/#/peso');
+  await expect(page.locator('main p', { hasText: /^IMC$/ })).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'IMC' })).toHaveCount(1);
+  expect(await sobrante(page)).toBeLessThanOrEqual(0);
+  expect(visto.errores).toEqual([]);
+});

@@ -155,6 +155,10 @@ def agrupar_dias(M, sesiones, actividades):
     for fecha in M:
         dia(fecha)
     for s in sesiones or []:
+        # La copia en Garmin de la sesión del plan (mismo día y nombre) no es otra sesión: no se cuenta dos veces
+        base = M.get(s["fecha"])
+        if s["estado"] == "programado" and base and s.get("nombre") == str(base.get("label") or "")[:120]:
+            continue
         dia(s["fecha"])["sesiones" if s["estado"] == "programado" else "pendientes"].append(s)
     for r in sorted(actividades, key=lambda r: r["startTimeLocal"]):
         dia(r["startTimeLocal"][:10])["actividades"].append(r)

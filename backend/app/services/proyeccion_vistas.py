@@ -105,7 +105,7 @@ def _correspondencias(dias, hoy):
 
 def _sustituido(d):
     """El «Descanso» de la previsión no cuenta si ese día hay una sesión en el plan (spec 0099)."""
-    return bool(d and d["sesiones"] and d["base"] and d["base"].get("t") == "rest")
+    return bool(d and d["sesiones"] and d["base"] and (d["base"].get("t") == "rest" or d["base"].get("garmin")))
 
 
 def _agenda(pl, D, M, ctx, por_fecha, corr):
@@ -283,7 +283,7 @@ def _agenda_dias(pl, D, M, hoy, por_fecha, corr):
     def dia(x):
         k, p, h, s, valoracion = x["k"], x["p"], x["h"], x["s"], x["R"]
         if extra.get(k):
-            descanso = ps.deporte_de(p) == "descanso"
+            descanso = ps.deporte_de(p) == "descanso" or bool(p.get("garmin"))
             _, n_hechas, n_previstas = corr[k]
             titulos = ([] if descanso else [p.get("label")]) + extra[k]
             valoracion = ag.valorar_varias(valoracion, titulos, n_hechas, n_previstas, k, g["today"], descanso)

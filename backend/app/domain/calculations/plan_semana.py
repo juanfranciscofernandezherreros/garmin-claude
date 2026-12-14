@@ -73,7 +73,7 @@ def correspondencias(sesiones, actividades, fecha, hoy):
 
 def sesiones_del_dia(fecha, p, publicadas):
     """Las sesiones que cuentan o dan contexto un día, con la identidad que usa la web."""
-    base = [{"id": "base-" + fecha, "deporte": deporte_de(p)}] if p else []
+    base = [{"id": "base-" + fecha, "deporte": deporte_de(p)}] if p and not p.get("garmin") else []
     return base + [{"id": s["id"], "deporte": s.get("deporte", "carrera")} for s in publicadas]
 
 

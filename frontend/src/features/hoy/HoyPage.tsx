@@ -24,7 +24,8 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
   // Lo publicado desde Entrenamientos (spec 0099), además de la previsión del plan
   const publicadas = [...(delDia?.sesiones ?? []), ...(delDia?.pendientes ?? [])].filter((s) => s.origen !== 'base');
   const manana = dia !== hoy;
-  const enDescanso = p?.tipo === 'rest' && publicadas.length > 0;
+  // El día sale de las sesiones del plan: la previsión no tiene entrada propia en PLAN
+  const enDescanso = publicadas.length > 0 && !delDia?.sesiones.some((s) => s.origen === 'base');
   const r = v.salud.recuperacion;
   const estado = !p
     ? null
@@ -54,7 +55,7 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
           <div className="flex flex-wrap items-start gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-2xl leading-tight font-bold">
-                {enDescanso ? publicadas.map((s) => s.titulo).join(' + ') : p.titulo}
+                {p.tipo === 'rest' && enDescanso ? publicadas.map((s) => s.titulo).join(' + ') : p.titulo}
               </p>
               {!enDescanso && p.macro && <p className="text-suave mt-0.5">{p.macro}</p>}
               <p className="text-suave mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1">

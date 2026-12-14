@@ -122,7 +122,7 @@ def _comprobar(accion, direccion, local, garmin, compartido):
 
 
 def operaciones(tipo, motivo, local, garmin, decision, compartido=False):
-    """[{accion, direccion}] de una decisión, o Bloqueada. Solo crear, actualizar o cancelar: nunca borrar."""
+    """[{accion, direccion}] de una decisión, o Bloqueada. «cancelar» borra del plan; nunca de Garmin."""
     if tipo == "coincidente" or motivo == "publicacion_sin_resolver":
         raise Bloqueada("No hay nada que aplicar.")
     if decision == "conservar_ambas":
@@ -131,14 +131,11 @@ def operaciones(tipo, motivo, local, garmin, decision, compartido=False):
     if decision == "cancelar":
         if activa_local(local):
             salida.append(("cancelar", "a_plan"))
-        if activa_garmin(garmin):
-            salida.append(("cancelar", "a_garmin"))
     elif decision == "conservar_plan":
         if local is None:
             raise Bloqueada("No está en el plan.")
         if local["cancelada"]:
-            if activa_garmin(garmin):
-                salida.append(("cancelar", "a_garmin"))
+            raise Bloqueada("No está en el plan.")
         elif garmin is not None and garmin["presente"]:
             salida.append(("actualizar", "a_garmin"))
         else:

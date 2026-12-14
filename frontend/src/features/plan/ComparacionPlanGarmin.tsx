@@ -16,7 +16,7 @@ export const TIPO: Record<Diferencia['tipo'], string> = {
   solo_local: 'Solo en el plan',
   solo_garmin: 'Solo en Garmin',
   modificada: 'Modificada',
-  cancelada: 'Cancelada',
+  cancelada: 'Borrada o cancelada',
   posible_duplicado: 'Posible duplicado',
   conflicto: 'Conflicto',
 };
@@ -24,7 +24,7 @@ const DECISION: Record<Decision, string> = {
   conservar_plan: 'Conservar PLAN',
   conservar_garmin: 'Conservar Garmin',
   conservar_ambas: 'Conservar ambas',
-  cancelar: 'Cancelar la sesión',
+  cancelar: 'Borrar del plan',
 };
 
 function Lado({ nombre, lado }: { nombre: string; lado: Diferencia['local'] }) {

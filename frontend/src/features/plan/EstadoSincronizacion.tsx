@@ -5,7 +5,7 @@ import { fDiaLargo } from '@/utils/format';
 export const ACCION: Record<Operacion['accion'], string> = {
   crear: 'Crear',
   actualizar: 'Actualizar',
-  cancelar: 'Marcar como cancelada',
+  cancelar: 'Borrar',
 };
 export const DIRECCION: Record<Operacion['direccion'], string> = { a_garmin: 'en Garmin', a_plan: 'en el plan' };
 export const ESTADO: Record<Operacion['estado'], string> = {
@@ -20,7 +20,10 @@ export const ESTADO: Record<Operacion['estado'], string> = {
 };
 
 export const textoOperacion = (o: Pick<Operacion, 'accion' | 'direccion'>) =>
-  `${ACCION[o.accion]} ${DIRECCION[o.direccion]}`;
+  // Las operaciones antiguas sobre Garmin no borraban: cambiaban el nombre.
+  o.accion === 'cancelar' && o.direccion === 'a_garmin'
+    ? 'Marcar como cancelada en Garmin'
+    : `${ACCION[o.accion]} ${DIRECCION[o.direccion]}`;
 
 export function DatosOperacion({ o }: { o: Operacion }) {
   return (

@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-14 — Borrar es borrar (spec 0100, FR-008)
+- **Qué:** «Borrar del plan» elimina la sesión de la base en lugar de marcarla como cancelada; ya no se cambia el nombre del entrenamiento en Garmin. Migración que borra las ya marcadas.
+- **Por qué:** lo pide el propietario: borrar no es ocultar ni marcar.
+- **Ficheros:** `plan_garmin.py`, `sincronizacion_plan.py`, `comparacion_plan.py`, `ComparacionPlanGarmin.tsx`, `EstadoSincronizacion.tsx`, `0100_plan_garmin_borrar_canceladas.sql`, pruebas y spec 0100.
+- **Verificación:** 33 pruebas del plan, suite del backend, compilación y 119 pruebas del frontend. Sin probar en el navegador ni contra Garmin; migración sin aplicar a la base real.
+- **Commit:** `fix(0100)`.
+
 ## 2026-12-14 — PLAN pinta en negrita lo marcado en el objetivo (sin spec)
 - **Qué:** «Para qué es este plan» muestra en negrita los trozos marcados con `<b>` en el objetivo, en vez de enseñar las etiquetas. El resto de HTML se sigue pintando como texto.
 - **Por qué:** las etiquetas salían escritas en la pestaña.

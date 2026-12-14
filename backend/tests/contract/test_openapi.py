@@ -25,11 +25,8 @@ RUTAS_PDF = {("post", "/api/v1/entrenamientos-pdf/interpretar"), ("post", "/api/
              ("get", "/api/v1/entrenamientos-pdf/publicaciones"),
              ("post", "/api/v1/entrenamientos-pdf/publicaciones/{id}/programar")}
 
-# Spec 0100: las de la sincronización del plan tampoco; las prueba test_plan_garmin.py
-RUTAS_PLAN_GARMIN = {(m, "/api/v1/plan-garmin/" + r) for m, r in (
-    ("get", "estado"), ("post", "descarga"), ("get", "diferencias"), ("post", "comparacion"),
-    ("post", "sincronizacion/preparar"), ("post", "sincronizacion/confirmar"), ("get", "operaciones"),
-    ("post", "operaciones/{id}/resolver"), ("post", "operaciones/{id}/reintentar"))}
+# Spec 0100: la del botón «Sincronizar» de PLAN tampoco; la prueba test_plan_garmin.py
+RUTAS_PLAN_GARMIN = {("post", "/api/v1/plan-garmin/sincronizacion")}
 
 
 def sin_nombres(ruta):

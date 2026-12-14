@@ -9,7 +9,6 @@ from typing import Any, Literal, Optional, Union
 from pydantic import BaseModel, ConfigDict
 
 from app.schemas.entrenamientos_pdf import PasoSesion
-from app.schemas.plan_garmin import Descarga, SesionGarmin
 
 Num = Union[int, float]
 Texto3 = tuple[str, str, str]
@@ -276,7 +275,7 @@ class SesionPlanDia(Forma):
     deporte: Literal["carrera", "otro", "descanso"]
     fecha: str
     estado: Literal["prevista", "programada", "creada_sin_programar", "programacion_incierta",
-                    "resultado_desconocido", "cancelada"]
+                    "resultado_desconocido"]
     tipo: Optional[str]
     color: str
     icono: str
@@ -869,12 +868,6 @@ class ZaraKm(Forma):
     tramo: str
 
 
-class PlanGarminVista(Forma):
-    """Lo descargado del calendario de Garmin (spec 0100)."""
-    descarga: Optional[Descarga]
-    sesiones: list[SesionGarmin]
-
-
 class PlanPestana(Forma):
     objetivo: str
     semanaTipo: str
@@ -892,7 +885,6 @@ class PlanPestana(Forma):
     kmDia: dict[str, Num]
     zaraKm: list[ZaraKm]
     diasPorFecha: dict[str, DiaPlan]
-    garmin: Optional[PlanGarminVista] = None
 
 
 class Punto(Forma):

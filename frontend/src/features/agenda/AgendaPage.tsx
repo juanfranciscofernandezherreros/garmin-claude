@@ -20,7 +20,7 @@ function Publicadas({ fecha, lista }: { fecha: string; lista: Esquemas['Publicad
       className="text-suave my-0.5 block min-h-6 text-left underline"
       onClick={() => abrirEntrada(fecha, s.id)}
     >
-      📋 Publicada: {s.titulo}
+      📋 {s.titulo}
       {s.programada ? '' : s.incierta ? ' (sin confirmar)' : ' (sin programar)'}
     </button>
   ));
@@ -37,7 +37,7 @@ function Proximos({ futuros }: { futuros: Esquemas['Futuro'][] }) {
             <button type="button" className="flex w-full gap-3 py-1 text-left" onClick={() => abrirSesion(f.fecha)}>
               <b className="min-w-16">{f.dl}</b>
               <span>
-                {f.icono} {f.label ?? 'Publicado'}
+                {f.icono} {f.label ?? 'Entrenamiento'}
                 {f.km ? ` · ${fR(f.km)} km` : ''}
               </span>
             </button>

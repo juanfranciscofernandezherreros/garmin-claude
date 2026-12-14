@@ -103,6 +103,11 @@ def _correspondencias(dias, hoy):
             for f, d in dias.items()}
 
 
+def _sustituido(d):
+    """El «Descanso» de la previsión no cuenta si ese día hay una sesión en el plan (spec 0099)."""
+    return bool(d and d["sesiones"] and d["base"] and d["base"].get("t") == "rest")
+
+
 def _agenda(pl, D, M, ctx, por_fecha, corr):
     semanas = {w["n"]: w for w in pl["weeks"]}
     dias = []
@@ -145,7 +150,7 @@ def _dias_por_fecha(agenda, por_fecha, corr):
         d, hecho = por_fecha[fecha], corr[fecha][0]
         sesiones = []
         a, p = base.get(fecha), d["base"]
-        if a:
+        if a and not _sustituido(d):
             cumplimiento, actividad = hecho["base-" + fecha]
             sesiones.append({"id": "base-" + fecha, "origen": "base", "titulo": a["titulo"] or "Sesión",
                              "deporte": ps.deporte_de(p), "fecha": fecha, "estado": "prevista", "tipo": a["tipo"],
@@ -283,7 +288,7 @@ def _agenda_dias(pl, D, M, hoy, por_fecha, corr):
             titulos = ([] if descanso else [p.get("label")]) + extra[k]
             valoracion = ag.valorar_varias(valoracion, titulos, n_hechas, n_previstas, k, g["today"], descanso)
         return {"fecha": k, "semana": ps.lunes_de(k), "dl": ag.dia_largo(k), "esHoy": k == g["today"],
-                "plan": sesion(p) if p else None,
+                "plan": sesion(p) if p and not _sustituido(por_fecha.get(k)) else None,
                 "v": valoracion["v"], "c": valoracion["c"], "txt": valoracion["txt"],
                 "acts": [{"id": r["activityId"], "texto": ag.linea_actividad(r)} for r in x["a"]],
                 "salud": ag.salud_dia(h, s) if (h or s) and k <= g["today"] else [], "publicadas": publicadas(k)}
@@ -297,7 +302,8 @@ def _agenda_dias(pl, D, M, hoy, por_fecha, corr):
     return {"hoy": g["today"], "dias": [dia(x) for x in g["dias"]],
             "semanas": {w: semana(w) for w in dict.fromkeys(ps.lunes_de(x["k"]) for x in g["dias"])},
             "futuros": [{"fecha": k, "dl": ag.dia_corto(k), "publicadas": publicadas(k),
-                         **(sesion(M[k]) if M.get(k) else {"icono": ICO_PUBLICADA, "label": None, "km": 0})}
+                         **(sesion(M[k]) if M.get(k) and not _sustituido(por_fecha.get(k))
+                            else {"icono": ICO_PUBLICADA, "label": None, "km": 0})}
                         for k in g["fut"]]}
 
 

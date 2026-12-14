@@ -14,7 +14,8 @@ function Objetivo({ v }: { v: Vistas }) {
   const s = p.semanaActual;
   return (
     <Card title="Para qué es este plan" className="border-l-acento border-l-4 md:col-span-12">
-      <p className="mb-3 text-base">{p.objetivo}</p>
+      {/* El objetivo del plan trae negritas como «<b>…</b>»; el resto se pinta como texto. */}
+      <p className="mb-3 text-base">{p.objetivo.split(/<\/?b>/).map((t, i) => (i % 2 ? <b key={i}>{t}</b> : t))}</p>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2">
         {p.fases.map((f, i) => (
           <div key={f.nombre} className="bg-fondo rounded-lg p-2.5">

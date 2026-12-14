@@ -38,6 +38,15 @@ describe('Artículos', () => {
 });
 
 describe('Plan', () => {
+  it('pone en negrita los «<b>» del objetivo sin interpretar otro HTML', async () => {
+    const f = fixtures();
+    f.vistas.views.planPestana.objetivo = 'Correr la <b>media</b> <i>sin prisa</i>';
+    abrir('/plan', fuenteFalsa({ vistas: () => Promise.resolve(f.vistas) }));
+    expect((await screen.findByText('media')).tagName).toBe('B');
+    expect(texto()).toContain('Correr la media <i>sin prisa</i>');
+    expect(document.querySelector('main i')).toBeNull();
+  });
+
   it('enseña los textos y ritmos del backend y abre la sesión sin cambiarla', async () => {
     const usuario = userEvent.setup();
     const p = fixtures().vistas.views;

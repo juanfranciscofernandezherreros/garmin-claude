@@ -10,6 +10,16 @@
 
 ## Escenarios de uso y pruebas *(obligatorio)*
 
+> **Vigente desde el 2026-12-14** (sustituye a las historias, requisitos y criterios de más abajo, que quedan como
+> historia del cambio):
+>
+> - **FR-V1**: PLAN tiene un solo botón naranja, «Sincronizar». No hay descarga aparte, comparación, decisiones,
+>   confirmaciones ni historial.
+> - **FR-V2**: al pulsarlo, los entrenamientos del calendario de Garmin desde hoy se crean en la base y salen en el
+>   Plan. En Garmin no se escribe nada.
+> - **FR-V3**: la base sigue a Garmin: lo que ha cambiado allí se pone al día y lo **futuro** que ya no está se borra
+>   de verdad. Lo de hoy y lo ya pasado se mantiene siempre. Si no se puede leer Garmin, no se toca nada.
+
 ### Historia 1 - Descargar el plan desde Garmin (Prioridad: P1)
 
 Como usuario, quiero descargar el calendario de entrenamientos de Garmin y verlo en PLAN sin modificar Garmin, para disponer de una copia local actualizada y distinguir lo que ya existe en mi plan.
@@ -172,3 +182,4 @@ Como usuario, quiero consultar el historial de descargas y sincronizaciones y re
 - 2026-12-14 — el propietario manda integrar en main sin terminar la verificación (decisión expresa); las tareas siguen en [ ] y la spec no se cierra.
 - 2026-12-14 — el propietario cambia FR-008: borrar es borrar, no ocultar ni marcar; en el dashboard y la base de datos, sin escribir en Garmin. Aprueba borrar las 6 sesiones ya marcadas como canceladas (T044).
 - 2026-12-14 — el propietario aprueba que «Conservar ambas» guarde en el plan la sesión de Garmin (T045).
+- 2026-12-14 — el propietario pide un solo botón «Sincronizar» en PLAN y borrar el resto (FR-V1 a FR-V3, T046).

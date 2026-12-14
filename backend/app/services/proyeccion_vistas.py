@@ -14,7 +14,6 @@ from app.domain.calculations import instantanea
 from app.domain.calculations import nutricion as nu
 from app.domain.calculations import plan_pasos, salud
 from app.domain.calculations import plan_semana as ps
-from app.domain.calculations.comparacion_plan import presentar_sesion
 from app.domain.calculations.formato_es import fecha_corta, fN
 from app.domain.calculations.plan_diario import _redondeo_js, agrupar_dias, dia_plan, nut_dia
 from app.domain.calculations.resumen import vol_barras
@@ -42,7 +41,6 @@ PENDIENTE = {
                               "No se sabe si ha quedado programada. Míralo en el calendario de Garmin Connect."),
     "resultado_desconocido": ("resultado_desconocido",
                               "No se sabe si se ha creado. Míralo en Garmin Connect antes de crear otra."),
-    "cancelada": ("cancelada", "Cancelada: no cuenta."),
 }
 
 
@@ -136,9 +134,10 @@ def _dias_por_fecha(agenda, por_fecha, corr):
 
     def publicada(s, fecha, estado, cumplimiento, actividad, aviso=None):
         titulo = s["nombre"] or "Sesión publicada"
-        return {"id": s["id"], "origen": "publicacion", "titulo": titulo, "deporte": "carrera", "fecha": fecha,
+        return {"id": s["id"], "origen": "publicacion", "titulo": titulo, "deporte": s.get("deporte", "carrera"),
+                "fecha": fecha,
                 "estado": estado, "tipo": None, "color": COL_PUBLICADA, "icono": ICO_PUBLICADA, "km": None,
-                "club": ps.es_club({"label": titulo}), "detalleDisponible": s["pasos"] is not None, "guion": [],
+                "club": ps.es_club({"label": titulo}), "detalleDisponible": bool(s["pasos"]), "guion": [],
                 "pasos": s["pasos"] or [], "cumplimiento": cumplimiento, "actividadId": actividad, "aviso": aviso}
 
     salida = {}
@@ -274,7 +273,7 @@ def _agenda_dias(pl, D, M, hoy, por_fecha, corr):
         return [{"id": s["id"], "titulo": s["nombre"] or "Sesión publicada", "programada": programada,
                  "incierta": s["estado"] in ("programacion_incierta", "resultado_desconocido")}
                 for lista, programada in ((d.get("sesiones") or [], True), (d.get("pendientes") or [], False))
-                for s in lista if s["estado"] != "cancelada"]
+                for s in lista]
 
     def dia(x):
         k, p, h, s, valoracion = x["k"], x["p"], x["h"], x["s"], x["R"]
@@ -331,11 +330,6 @@ def _plan_pestana(pl, D, hoy, por_fecha, dias_por_fecha):
     }
 
 
-def _plan_garmin(garmin):
-    """Las sesiones descargadas de Garmin para PLAN, sin los identificadores de Garmin."""
-    return {"descarga": garmin["descarga"], "sesiones": [presentar_sesion(s) for s in garmin["sesiones"]]}
-
-
 def _resumen(coach):
     if not coach:
         return None
@@ -356,12 +350,11 @@ def completar(datos):
     return _como_json_de_js(instantanea.completar(datos))
 
 
-def proyectar(D, X, PL, generado, hoy, normalizado=False, sesiones=None, garmin=None):
+def proyectar(D, X, PL, generado, hoy, normalizado=False, sesiones=None):
     """Las vistas calculadas. generado: «AAAA-MM-DDTHH:MM»; hoy: «AAAA-MM-DD».
 
     normalizado: quien llama ya pasó (D, X, PL) por JSON (claves de texto, nada que no sea JSON) y no los reutiliza:
-    se evita la segunda copia (spec 0096, P31). sesiones: las publicadas (spec 0099). garmin: la copia descargada del
-    calendario (spec 0100); va aparte, sin tocar la previsión base ni los días del plan."""
+    se evita la segunda copia (spec 0096, P31). sesiones: las publicadas (spec 0099) y las de Garmin (spec 0100)."""
     if normalizado:
         D, X, pl = D, X or {}, PL
     else:
@@ -374,8 +367,6 @@ def proyectar(D, X, PL, generado, hoy, normalizado=False, sesiones=None, garmin=
     corr = _correspondencias(por_fecha, hoy)
     agenda = _agenda(pl, D, M, ctx, por_fecha, corr)
     plan_pestana = _plan_pestana(pl, D, hoy, por_fecha, _dias_por_fecha(agenda, por_fecha, corr))
-    if garmin is not None:
-        plan_pestana["garmin"] = _plan_garmin(garmin)
     return completar({
         "version": VERSION, "generado": generado, "hoy": hoy,
         "agenda": agenda,

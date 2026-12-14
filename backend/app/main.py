@@ -26,13 +26,10 @@ from app.repositories import huella as repo_huella
 from app.repositories import notas as repo_notas
 from app.repositories import peso as repo_peso
 from app.repositories import plan_garmin as repo_plan_garmin
-from app.repositories import sincronizacion_plan as repo_sincronizacion
 from app.services import dashboard_service, plan_service
 from app.services.apuntes_service import Comidas, Notas
 from app.services.bascula_service import Bascula
-from app.services.comparacion_plan_garmin import Comparador
 from app.services.dashboard_cache import CacheDashboard
-from app.services.descarga_plan_garmin import Descargador
 from app.services.importador_pdf_entrenamientos import Importador
 from app.services.peso_service import Pesos
 from app.services.publicacion_entrenamiento import Publicador
@@ -60,15 +57,6 @@ def calentar(cache, log):
         cache.vistas()
     except Exception as e:  # noqa: BLE001
         log.info("No se ha podido preparar la primera lectura (%s)", type(e).__name__)
-
-
-class PlanGarmin:
-    """Las tres piezas de la sincronización del plan (spec 0100). En las pruebas se sustituyen los repos y Garmin."""
-
-    def __init__(self, plan=repo_plan_garmin, registro=repo_sincronizacion, garmin=None):
-        self.descargador = Descargador(plan, garmin)
-        self.comparador = Comparador(plan, registro)
-        self.sincronizador = SincronizadorPlan(plan, registro, garmin)
 
 
 def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=repo_comidas, plan=plan_service,
@@ -101,7 +89,7 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     app.state.sincronizar = sincronizar or Sincronizador()
     app.state.importador = importador or Importador(repo_entrenamientos)
     app.state.publicador = publicador or Publicador(repo_entrenamientos)
-    app.state.plan_garmin = plan_garmin or PlanGarmin()
+    app.state.plan_garmin = plan_garmin or SincronizadorPlan(repo_plan_garmin)
 
     @app.middleware("http")
     async def defensas(request: Request, call_next):

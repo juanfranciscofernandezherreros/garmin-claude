@@ -143,6 +143,7 @@
 
 - [ ] T044 Borrar de verdad (FR-008): borrar la fila en lugar de marcarla, dejar de poner «Cancelada ·» en Garmin y limpiar las ya marcadas.
 - [ ] T045 «Conservar ambas» guarda en el plan la sesión de Garmin; lo borrado se puede volver a crear (FR-008).
+- [ ] T046 Un solo botón «Sincronizar» (FR-V1 a FR-V3) y borrar la comparación, sus rutas, pantallas y tablas.
 
 ## Notas
 

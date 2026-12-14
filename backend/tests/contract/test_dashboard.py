@@ -156,15 +156,7 @@ class LecturaTest(Base):
                                                 "/api/v1/plan/{seccion}/{clave}", "/api/v1/entrenamientos-pdf/interpretar",
                                                 "/api/v1/entrenamientos-pdf/publicaciones",
                                                 "/api/v1/entrenamientos-pdf/publicaciones/{idempotencyKey}/programar",
-                                                "/api/v1/plan-garmin/estado",
-                                                "/api/v1/plan-garmin/descarga",
-                                                "/api/v1/plan-garmin/diferencias",
-                                                "/api/v1/plan-garmin/comparacion",
-                                                "/api/v1/plan-garmin/sincronizacion/preparar",
-                                                "/api/v1/plan-garmin/sincronizacion/confirmar",
-                                                "/api/v1/plan-garmin/operaciones",
-                                                "/api/v1/plan-garmin/operaciones/{idOperacion}/resolver",
-                                                "/api/v1/plan-garmin/operaciones/{idOperacion}/reintentar"})
+                                                "/api/v1/plan-garmin/sincronizacion"})
         self.error(self.pedir("GET", "/docs"), 404)
 
 

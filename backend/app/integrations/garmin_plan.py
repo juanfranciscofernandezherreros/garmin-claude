@@ -1,14 +1,13 @@
-"""Calendario de Garmin: leerlo y, solo con confirmación, crear, actualizar, mover o renombrar (spec 0100).
+"""Calendario de Garmin, solo lectura (spec 0100): no se escribe, ni se borra, ni se desprograma nada allí.
 
-No hay borrado ni desprogramación. Lo que Garmin no entrega queda como incompleto: no se reconstruye desde el título.
-De las respuestas solo salen los campos de cada sesión.
+Lo que Garmin no entrega no se reconstruye desde el título: la sesión queda sin pasos. De las respuestas solo salen los
+campos de cada sesión.
 """
 import time
 from datetime import date
 
 from pydantic import TypeAdapter, ValidationError
 
-from app.domain.calculations.comparacion_plan import identidad_garmin
 from app.integrations import garmin_entrenamientos as g
 from app.schemas.entrenamientos_pdf import MAXIMO_PASOS, PasoSesion
 
@@ -20,6 +19,12 @@ _FINES = ("time", "distance", "lap.button")
 
 class _NoConvertible(Exception):
     pass
+
+
+def identidad_garmin(valor):
+    """El identificador real de Garmin, o None."""
+    texto = str(valor) if valor is not None else ""
+    return texto if texto.isascii() and texto.isdigit() and int(texto) > 0 else None
 
 
 def meses(desde, hasta):
@@ -89,37 +94,18 @@ def pasos_de(detalle):
 
 
 def sesion_de(entrada, detalle):
-    """La sesión descargada (sin identidad) a partir de su entrada del calendario y, si se pudo leer, su detalle."""
+    """La sesión a partir de su entrada del calendario y, si se pudo leer, su detalle. Sin pasos legibles: []."""
     detalle = detalle if isinstance(detalle, dict) else {}
     deporte = (detalle.get("sportType") or {}).get("sportTypeKey") or entrada.get("sportTypeKey")
-    titulo = str(detalle.get("workoutName") or entrada.get("title") or "Entrenamiento de Garmin").strip()[:120]
-    pasos = pasos_de(detalle) if detalle else None
-    return {"garmin_id": identidad_garmin(entrada.get("workoutId")),
-            "programacion_id": identidad_garmin(entrada.get("id")), "fecha": entrada["date"],
-            "titulo": titulo or "Entrenamiento de Garmin", "deporte": "carrera" if deporte == "running" else "otro",
-            "pasos": pasos, "estado_detalle": "incompleto" if pasos is None else "completo"}
-
-
-def identidad(garmin_id, fecha, programacion_id, repeticion=0):
-    """Estable entre descargas y escrituras: entrenamiento y fecha; si no hay entrenamiento, la entrada."""
-    base = f"w:{garmin_id}:{fecha}" if garmin_id else f"s:{programacion_id}" if programacion_id else f"h:{fecha}"
-    return f"{base}#{repeticion}" if repeticion else base
-
-
-def con_identidad(sesiones):
-    """Pone a cada sesión su identidad; dos iguales el mismo día no se pisan."""
-    vistas, salida = {}, []
-    for s in sorted(sesiones, key=lambda s: (s["fecha"], int(s["programacion_id"] or 0))):
-        base = identidad(s["garmin_id"], s["fecha"], s["programacion_id"])
-        if not s["garmin_id"] and not s["programacion_id"]:
-            base = f"{base}:{s['titulo']}"
-        vistas[base] = vistas.get(base, -1) + 1
-        salida.append({**s, "identidad": f"{base}#{vistas[base]}" if vistas[base] else base})
-    return salida
+    nombre = str(detalle.get("workoutName") or entrada.get("title") or "").strip()[:120]
+    return {"garmin_id": identidad_garmin(entrada.get("workoutId")), "fecha": entrada["date"],
+            "nombre": nombre or "Entrenamiento de Garmin",
+            "deporte": "carrera" if deporte == "running" else "otro",
+            "pasos": (pasos_de(detalle) if detalle else None) or []}
 
 
 class Garmin(g.Garmin):
-    """Las llamadas de la 0100. En las pruebas se sustituye entera. Hereda conectar, subir y programar."""
+    """Las lecturas de la 0100. En las pruebas se sustituye entera. Hereda conectar."""
 
     pausa = staticmethod(time.sleep)
 
@@ -135,25 +121,3 @@ class Garmin(g.Garmin):
         if not isinstance(detalle, dict) or "workoutSegments" not in detalle:
             raise ValueError("entrenamiento no legible")
         return detalle
-
-    def actualizar(self, api, identificador, cuerpo):
-        """Rechazado si consta que no se cambió; con cualquier otro error no se sabe."""
-        try:
-            api.update_workout(identificador, cuerpo)
-        except Exception as e:
-            if g._rechazo(e):
-                raise g.Rechazado from None
-            raise
-
-    def mover(self, api, programacion_id, fecha):
-        try:
-            api.reschedule_workout(programacion_id, str(fecha))
-        except Exception as e:
-            if g._rechazo(e):
-                raise g.Rechazado from None
-            raise
-
-
-def cuerpo_actualizado(detalle, nombre, pasos):
-    """El entrenamiento de Garmin con el nombre y los pasos del plan; lo demás se conserva."""
-    return {**detalle, **g.cuerpo(nombre, pasos)}

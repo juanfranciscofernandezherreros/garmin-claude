@@ -24,6 +24,7 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
   // Lo publicado desde Entrenamientos (spec 0099), además de la previsión del plan
   const publicadas = [...(delDia?.sesiones ?? []), ...(delDia?.pendientes ?? [])].filter((s) => s.origen !== 'base');
   const manana = dia !== hoy;
+  const enDescanso = p?.tipo === 'rest' && publicadas.length > 0;
   const r = v.salud.recuperacion;
   const estado = !p
     ? null
@@ -52,8 +53,10 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
         <>
           <div className="flex flex-wrap items-start gap-3">
             <div className="min-w-0 flex-1">
-              <p className="text-2xl leading-tight font-bold">{p.titulo}</p>
-              {p.macro && <p className="text-suave mt-0.5">{p.macro}</p>}
+              <p className="text-2xl leading-tight font-bold">
+                {enDescanso ? publicadas.map((s) => s.titulo).join(' + ') : p.titulo}
+              </p>
+              {!enDescanso && p.macro && <p className="text-suave mt-0.5">{p.macro}</p>}
               <p className="text-suave mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1">
                 {p.km > 0 && (
                   <span className="text-texto inline-flex items-center gap-1.5">
@@ -73,7 +76,7 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
               Ver sesión
             </Button>
           </div>
-          {p.pasos.length > 0 && (
+          {!enDescanso && p.pasos.length > 0 && (
             <div className="mt-3">
               <h3 className="mb-1 text-sm font-semibold">Pasos del entrenamiento</h3>
               <Steps color={p.color} pasos={p.pasos.map((x) => [x.titulo, x.texto] as const)} />
@@ -85,7 +88,7 @@ function Entrenamiento({ v, hoy, dia }: { v: Vistas; hoy: string; dia: string })
       )}
       {publicadas.length > 0 && (
         <div className="mt-3">
-          <h3 className="mb-1 text-sm font-semibold">{p ? 'Además, publicado' : 'Publicado'}</h3>
+          <h3 className="mb-1 text-sm font-semibold">{p && !enDescanso ? 'Además, publicado' : 'En el plan'}</h3>
           <ul>
             {publicadas.map((s) => (
               <li key={s.id}>

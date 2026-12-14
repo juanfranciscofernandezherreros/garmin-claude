@@ -42,13 +42,16 @@ export function SemanaActual({ v, hoy }: { v: Vistas; hoy: string }) {
           const d = v.agenda.find((x) => x.fecha === fecha);
           const actual = fecha === hoy;
           const publicadas = v.planPestana.diasPorFecha[fecha]?.sesiones.filter((s) => s.origen !== 'base') ?? [];
+          // Con la previsión en descanso, manda lo que hay en el plan de Garmin o de Entrenamientos
+          const propia = !d || d.tipo === 'rest' ? publicadas[0] : undefined;
+          const otras = publicadas.slice(propia ? 1 : 0);
           return (
             <li key={fecha}>
               <button
                 type="button"
                 onClick={() => abrirSesion(fecha)}
                 aria-current={actual ? 'date' : undefined}
-                aria-label={`${nombre} ${Number(fecha.slice(8))}: ${d ? d.titulo : 'sin plan'}${d?.km ? `, ${fR(d.km)} km` : ''}${publicadas.map((s) => `, además ${s.titulo}`).join('')}`}
+                aria-label={`${nombre} ${Number(fecha.slice(8))}: ${propia?.titulo ?? (d ? d.titulo : 'sin plan')}${d?.km ? `, ${fR(d.km)} km` : ''}${otras.map((s) => `, además ${s.titulo}`).join('')}`}
                 className={cn(
                   'bg-tarjeta2 border-borde flex w-full flex-col items-center gap-1 rounded-xl border px-1 py-2 text-center text-[11px] leading-tight',
                   actual && 'border-acento shadow-[0_0_0_1px_var(--ac)]',
@@ -56,15 +59,17 @@ export function SemanaActual({ v, hoy }: { v: Vistas; hoy: string }) {
               >
                 <span className="text-suave">{nombre}</span>
                 <b className="text-sm">{Number(fecha.slice(8))}</b>
-                {d ? (
+                {propia ? (
+                  <IconoSesion tipo={null} titulo={propia.titulo} className="text-acento size-[18px]" />
+                ) : d ? (
                   <IconoSesion tipo={d.tipo} titulo={d.titulo} className="text-acento size-[18px]" />
                 ) : (
                   <span className="size-[18px]" />
                 )}
                 <span className="text-suave max-w-full truncate">
-                  {d ? (d.km ? `${fR(d.km)} km` : d.tipo === 'rest' ? 'Descanso' : d.titulo) : '–'}
+                  {propia ? propia.titulo : d ? (d.km ? `${fR(d.km)} km` : d.tipo === 'rest' ? 'Descanso' : d.titulo) : '–'}
                 </span>
-                {publicadas.length > 0 && <span className="text-acento">+{publicadas.length}</span>}
+                {otras.length > 0 && <span className="text-acento">+{otras.length}</span>}
               </button>
             </li>
           );

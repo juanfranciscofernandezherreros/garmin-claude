@@ -685,6 +685,11 @@ export interface components {
              */
             grasa_perder?: number | null;
             /**
+             * Imc
+             * @default null
+             */
+            imc?: number | null;
+            /**
              * Musculo
              * @default null
              */
@@ -727,6 +732,8 @@ export interface components {
             grasa?: number | null;
             /** Grasa Perder */
             grasa_perder?: number | null;
+            /** Imc */
+            imc?: number | null;
             /** Musculo */
             musculo?: number | null;
             /** Osea */
@@ -1794,6 +1801,8 @@ export interface components {
             grasa?: number | null;
             /** Grasa Perder */
             grasa_perder?: number | null;
+            /** Imc */
+            imc?: number | null;
             /** Musculo */
             musculo?: number | null;
             /** Osea */

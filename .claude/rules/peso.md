@@ -7,7 +7,7 @@ Se aplica siempre. Cuando el usuario diga su peso («hoy 78,4») o pase los dato
 - Siempre con `backend\app\cli\datos.py bascula AAAA-MM-DD campo=valor …` (spec 0060). Nunca con SQL directo ni con `backend\app\cli\datos.py peso`: `bascula` ya guarda el peso también como pesaje a mano, en la misma transacción.
 - Si solo da el peso: `peso=` y nada más. Los campos que no se dan se conservan.
 - **Fecha:** la de hoy, salvo que diga otra («ayer», «el lunes»). Nunca una fecha futura.
-- **Campos**, con estos nombres: `peso` (kg), `puntuacion`, `grasa` (%), `grasa_perder` (kg), `agua` (%), `visceral`, `osea` (kg), `musculo` (kg), `proteina` (%), `basal` (kcal), `edad`. Coma o punto decimal. Un valor que la báscula no da, no se inventa.
+- **Campos**, con estos nombres: `peso` (kg), `imc` (el que da la báscula; no se calcula), `puntuacion`, `grasa` (%), `grasa_perder` (kg), `agua` (%), `visceral`, `osea` (kg), `musculo` (kg), `proteina` (%), `basal` (kcal), `edad`. Coma o punto decimal. Un valor que la báscula no da, no se inventa.
 - Con `.venv`: `.\.venv\Scripts\python.exe backend\app\cli\datos.py bascula …`, desde la carpeta principal del proyecto.
 
 ## Antes de guardar

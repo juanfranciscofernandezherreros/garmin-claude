@@ -10,6 +10,7 @@ Numero = Optional[StrictFloat | StrictInt]
 
 class BasculaCambio(Entrada):
     peso: Numero = None
+    imc: Numero = None
     puntuacion: Numero = None
     grasa: Numero = None
     grasa_perder: Numero = None
@@ -25,6 +26,7 @@ class BasculaCambio(Entrada):
 class Medicion(Salida):
     fecha: str
     peso: Optional[float] = None
+    imc: Optional[float] = None
     puntuacion: Optional[float] = None
     grasa: Optional[float] = None
     grasa_perder: Optional[float] = None

@@ -9,6 +9,7 @@ import type {
   Nota,
   NotaCambio,
   NotaNueva,
+  Registro,
   ResultadoSync,
   VistasRespuesta,
 } from '@/api/types';
@@ -30,4 +31,9 @@ export interface Fuente {
   sincronizar(): Promise<ResultadoSync>;
   readonly notas: Apuntes<Nota, NotaNueva, NotaCambio>;
   readonly comidas: Apuntes<Comida, ComidaNueva, ComidaCambio>;
+  readonly seguimiento: {
+    listar(signal?: AbortSignal): Promise<Registro[]>;
+    guardar(registro: Registro): Promise<unknown>;
+    borrar(fecha: string): Promise<unknown>;
+  };
 }

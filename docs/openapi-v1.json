@@ -2965,6 +2965,44 @@
     "title": "Diferencia",
     "type": "object"
    },
+   "Ejercicio": {
+    "additionalProperties": false,
+    "properties": {
+     "hecho": {
+      "default": false,
+      "title": "Hecho",
+      "type": "boolean"
+     },
+     "nombre": {
+      "maxLength": 80,
+      "title": "Nombre",
+      "type": "string"
+     },
+     "peso": {
+      "default": "",
+      "maxLength": 20,
+      "title": "Peso",
+      "type": "string"
+     },
+     "reps": {
+      "default": "",
+      "maxLength": 20,
+      "title": "Reps",
+      "type": "string"
+     },
+     "rir": {
+      "default": "",
+      "maxLength": 10,
+      "title": "Rir",
+      "type": "string"
+     }
+    },
+    "required": [
+     "nombre"
+    ],
+    "title": "Ejercicio",
+    "type": "object"
+   },
    "EntrenamientoPdf": {
     "additionalProperties": false,
     "description": "Lo que la persona ha revisado y quizá corregido.",
@@ -6868,6 +6906,240 @@
      "bb"
     ],
     "title": "Recuperacion",
+    "type": "object"
+   },
+   "Registro": {
+    "additionalProperties": false,
+    "properties": {
+     "datos": {
+      "$ref": "#/components/schemas/RegistroDatos"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fecha",
+     "datos"
+    ],
+    "title": "Registro",
+    "type": "object"
+   },
+   "RegistroDatos": {
+    "additionalProperties": false,
+    "properties": {
+     "comentarios": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Comentarios",
+      "type": "string"
+     },
+     "desnivel": {
+      "anyOf": [
+       {
+        "maximum": 5000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Desnivel"
+     },
+     "dolor": {
+      "anyOf": [
+       {
+        "maximum": 10.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dolor"
+     },
+     "donde": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Donde",
+      "type": "string"
+     },
+     "ejercicios": {
+      "items": {
+       "$ref": "#/components/schemas/Ejercicio"
+      },
+      "maxItems": 20,
+      "title": "Ejercicios",
+      "type": "array"
+     },
+     "energia": {
+      "anyOf": [
+       {
+        "maximum": 10.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Energia"
+     },
+     "enfermo": {
+      "default": false,
+      "title": "Enfermo",
+      "type": "boolean"
+     },
+     "estado": {
+      "default": "pendiente",
+      "enum": [
+       "pendiente",
+       "completado",
+       "modificado",
+       "no"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "estres": {
+      "anyOf": [
+       {
+        "maximum": 10.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Estres"
+     },
+     "fatiga": {
+      "anyOf": [
+       {
+        "maximum": 10.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fatiga"
+     },
+     "fc_max": {
+      "anyOf": [
+       {
+        "maximum": 230.0,
+        "minimum": 30.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fc Max"
+     },
+     "fc_media": {
+      "anyOf": [
+       {
+        "maximum": 230.0,
+        "minimum": 30.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fc Media"
+     },
+     "geles": {
+      "anyOf": [
+       {
+        "maximum": 12.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Geles"
+     },
+     "km": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Km"
+     },
+     "minutos": {
+      "anyOf": [
+       {
+        "maximum": 600.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Minutos"
+     },
+     "rpe": {
+      "anyOf": [
+       {
+        "maximum": 10.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rpe"
+     },
+     "sueno": {
+      "anyOf": [
+       {
+        "maximum": 16.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sueno"
+     }
+    },
+    "title": "RegistroDatos",
+    "type": "object"
+   },
+   "Registros": {
+    "additionalProperties": false,
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/Registro"
+      },
+      "title": "Items",
+      "type": "array"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Registros",
     "type": "object"
    },
    "RepeticionPdf": {
@@ -11840,6 +12112,251 @@
     ]
    }
   },
+  "/api/v1/seguimiento": {
+   "get": {
+    "operationId": "listar_api_v1_seguimiento_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Registros"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Listar",
+    "tags": [
+     "seguimiento"
+    ]
+   }
+  },
+  "/api/v1/seguimiento/{fecha}": {
+   "delete": {
+    "operationId": "borrar_api_v1_seguimiento__fecha__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "fecha",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Fecha",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Registros"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Borrar",
+    "tags": [
+     "seguimiento"
+    ]
+   },
+   "put": {
+    "operationId": "guardar_api_v1_seguimiento__fecha__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "fecha",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Fecha",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegistroDatos"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Registro"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Guardar",
+    "tags": [
+     "seguimiento"
+    ]
+   }
+  },
   "/api/v1/sync": {
    "post": {
     "operationId": "sincronizar_api_v1_sync_post",
@@ -12100,6 +12617,10 @@
   {
    "description": "Notas del usuario.",
    "name": "notas"
+  },
+  {
+   "description": "Registro diario de entrenamiento y recuperación.",
+   "name": "seguimiento"
   },
   {
    "description": "Agenda de comidas.",

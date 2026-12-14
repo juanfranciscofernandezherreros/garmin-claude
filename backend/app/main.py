@@ -26,6 +26,7 @@ from app.repositories import huella as repo_huella
 from app.repositories import notas as repo_notas
 from app.repositories import peso as repo_peso
 from app.repositories import plan_garmin as repo_plan_garmin
+from app.repositories import seguimiento as repo_seguimiento
 from app.services import dashboard_service, plan_service
 from app.services.apuntes_service import Comidas, Notas
 from app.services.bascula_service import Bascula
@@ -61,7 +62,7 @@ def calentar(cache, log):
 
 def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=repo_comidas, plan=plan_service,
               sincronizar=None, peso=repo_peso, huella=None, importador=None, publicador=None,
-              plan_garmin=None):
+              plan_garmin=None, seguimiento=repo_seguimiento):
     """huella(): lo que cambia cuando cambian los datos. Sin ella (y con un dashboard propio) no se cachea."""
     if huella is None and dashboard is dashboard_service.respuesta:
         huella = repo_huella.leer
@@ -86,6 +87,7 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     app.state.notas = Notas(notas)
     app.state.comidas = Comidas(comidas)
     app.state.plan = plan
+    app.state.seguimiento = seguimiento
     app.state.sincronizar = sincronizar or Sincronizador()
     app.state.importador = importador or Importador(repo_entrenamientos)
     app.state.publicador = publicador or Publicador(repo_entrenamientos)

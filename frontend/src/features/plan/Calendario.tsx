@@ -3,7 +3,7 @@ import type { Vistas } from '@/api/types';
 import { Card } from '@/components/common/Card';
 import { Button } from '@/components/ui/button';
 import { useFicha } from '@/features/fichas/useFicha';
-import { entrenamientos, procedencia, PENDIENTE } from './dia';
+import { esFuerza, entrenamientos, procedencia, PENDIENTE } from './dia';
 import { hoyIso, iso, sumarDias } from '@/utils/dates';
 import { fDiaLargo, fN, fR } from '@/utils/format';
 import { cn } from '@/utils/cn';
@@ -116,7 +116,7 @@ export function Calendario({ v }: { v: Vistas }) {
                     >
                       {s.club && <em className="text-club block font-bold not-italic">CLUB</em>}
                       <span className="hidden truncate sm:block">{s.titulo}</span>
-                      {s.origen === 'publicacion' && (
+                      {s.origen === 'publicacion' && !esFuerza(s) && (
                         <span className="text-suave hidden truncate sm:block">Publicada</span>
                       )}
                       <b>

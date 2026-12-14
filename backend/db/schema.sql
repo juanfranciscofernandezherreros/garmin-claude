@@ -103,6 +103,15 @@ CREATE TABLE IF NOT EXISTS garmin.comidas (
 );
 CREATE INDEX IF NOT EXISTS comidas_usuario ON garmin.comidas (user_id, fecha);
 
+-- Seguimiento diario (spec 0102): lo lee y escribe app/repositories/seguimiento.py
+CREATE TABLE IF NOT EXISTS garmin.seguimiento (
+    user_id BIGINT NOT NULL REFERENCES garmin.users (id),
+    fecha DATE NOT NULL,
+    datos JSONB NOT NULL,
+    actualizado TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, fecha)
+);
+
 -- Importar el PDF mensual (spec 0098): la interpretación estructurada, nunca el PDF ni su texto completo. Las lee y
 -- escribe app/repositories/entrenamientos_pdf.py. Importaciones y sesiones caducan a las 24 horas; el estado de cada
 -- publicación se guarda 180 días y no depende de la sesión (no lleva clave ajena a ella) para sobrevivir a su caducidad.
@@ -263,6 +272,7 @@ ALTER TABLE garmin.metricas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.cargas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.notas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.comidas ENABLE ROW LEVEL SECURITY;
+ALTER TABLE garmin.seguimiento ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.plan ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.plan_historial ENABLE ROW LEVEL SECURITY;
 ALTER TABLE garmin.importaciones_pdf ENABLE ROW LEVEL SECURITY;

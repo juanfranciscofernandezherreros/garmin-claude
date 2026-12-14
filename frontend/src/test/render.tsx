@@ -41,6 +41,11 @@ export function fuenteFalsa(cambios: Partial<Fuente> = {}, caso: 'completo' | 'm
     sincronizar: vi.fn(() => Promise.reject(new Error('sin sincronización en esta prueba'))),
     notas: apuntes<Nota>(),
     comidas: apuntes<Comida>(),
+    seguimiento: {
+      listar: vi.fn(() => Promise.resolve([])),
+      guardar: vi.fn(() => Promise.resolve()),
+      borrar: vi.fn(() => Promise.resolve()),
+    },
     ...cambios,
   };
 }

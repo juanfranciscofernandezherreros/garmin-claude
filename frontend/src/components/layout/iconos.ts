@@ -2,6 +2,7 @@ import {
   Activity,
   BookOpen,
   CalendarDays,
+  CircleCheck,
   ClipboardList,
   House,
   LayoutDashboard,
@@ -26,6 +27,7 @@ export const ICONO_SECCION: Record<string, LucideIcon> = {
   notas: StickyNote,
   peso: Scale,
   entrenamientos: FileUp,
+  seguimiento: CircleCheck,
 };
 
 /** Las cuatro secciones fijas de la barra inferior móvil; el resto está en «Más». */

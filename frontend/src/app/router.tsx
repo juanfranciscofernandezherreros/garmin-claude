@@ -11,6 +11,7 @@ import { NutricionPage } from '@/features/nutricion/NutricionPage';
 import { PesoPage } from '@/features/peso/PesoPage';
 import { PlanPage } from '@/features/plan/PlanPage';
 import { ResumenPage } from '@/features/resumen/ResumenPage';
+import { SeguimientoPage } from '@/features/seguimiento/SeguimientoPage';
 
 export function Rutas() {
   return (
@@ -28,6 +29,7 @@ export function Rutas() {
         <Route path="notas" element={<NotasPage />} />
         <Route path="peso" element={<PesoPage />} />
         <Route path="entrenamientos" element={<EntrenamientosPage />} />
+        <Route path="seguimiento" element={<SeguimientoPage />} />
         <Route path="*" element={<Navigate to="/hoy" replace />} />
       </Route>
     </Routes>

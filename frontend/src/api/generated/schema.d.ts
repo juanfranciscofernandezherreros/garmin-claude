@@ -328,6 +328,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/seguimiento": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar */
+        get: operations["listar_api_v1_seguimiento_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/seguimiento/{fecha}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Guardar */
+        put: operations["guardar_api_v1_seguimiento__fecha__put"];
+        post?: never;
+        /** Borrar */
+        delete: operations["borrar_api_v1_seguimiento__fecha__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sync": {
         parameters: {
             query?: never;
@@ -1159,6 +1194,31 @@ export interface components {
             bueno: boolean;
             /** D */
             d: number;
+        };
+        /** Ejercicio */
+        Ejercicio: {
+            /**
+             * Hecho
+             * @default false
+             */
+            hecho?: boolean;
+            /** Nombre */
+            nombre: string;
+            /**
+             * Peso
+             * @default
+             */
+            peso?: string;
+            /**
+             * Reps
+             * @default
+             */
+            reps?: string;
+            /**
+             * Rir
+             * @default
+             */
+            rir?: string;
         };
         /**
          * EntrenamientoPdf
@@ -2180,6 +2240,67 @@ export interface components {
             /** Titulo */
             titulo: string;
             vfc: components["schemas"]["Vfc"] | null;
+        };
+        /** Registro */
+        Registro: {
+            datos: components["schemas"]["RegistroDatos"];
+            /** Fecha */
+            fecha: string;
+        };
+        /** RegistroDatos */
+        RegistroDatos: {
+            /**
+             * Comentarios
+             * @default
+             */
+            comentarios?: string;
+            /** Desnivel */
+            desnivel?: number | null;
+            /** Dolor */
+            dolor?: number | null;
+            /**
+             * Donde
+             * @default
+             */
+            donde?: string;
+            /** Ejercicios */
+            ejercicios?: components["schemas"]["Ejercicio"][];
+            /** Energia */
+            energia?: number | null;
+            /**
+             * Enfermo
+             * @default false
+             */
+            enfermo?: boolean;
+            /**
+             * Estado
+             * @default pendiente
+             * @enum {string}
+             */
+            estado?: "pendiente" | "completado" | "modificado" | "no";
+            /** Estres */
+            estres?: number | null;
+            /** Fatiga */
+            fatiga?: number | null;
+            /** Fc Max */
+            fc_max?: number | null;
+            /** Fc Media */
+            fc_media?: number | null;
+            /** Geles */
+            geles?: number | null;
+            /** Km */
+            km?: number | null;
+            /** Minutos */
+            minutos?: number | null;
+            /** Rpe */
+            rpe?: number | null;
+            /** Sueno */
+            sueno?: number | null;
+        };
+        /** Registros */
+        Registros: {
+            /** Items */
+            items: components["schemas"]["Registro"][];
         };
         /**
          * RepeticionPdf
@@ -4823,6 +4944,209 @@ export interface operations {
             };
             /** @description Ha cambiado o ya está en marcha */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    listar_api_v1_seguimiento_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Registros"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    guardar_api_v1_seguimiento__fecha__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fecha: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegistroDatos"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Registro"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    borrar_api_v1_seguimiento__fecha__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fecha: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Registros"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

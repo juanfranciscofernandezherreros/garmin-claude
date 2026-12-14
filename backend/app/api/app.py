@@ -25,6 +25,7 @@ ETIQUETAS = [
     {"name": "dashboard", "description": "Los datos de las diez pestañas."},
     {"name": "vistas", "description": "Resultados calculados que la página solo pinta."},
     {"name": "notas", "description": "Notas del usuario."},
+    {"name": "seguimiento", "description": "Registro diario de entrenamiento y recuperación."},
     {"name": "comidas", "description": "Agenda de comidas."},
     {"name": "peso", "description": "Pesajes de Garmin y apuntados a mano."},
     {"name": "bascula", "description": "Mediciones de composición corporal."},

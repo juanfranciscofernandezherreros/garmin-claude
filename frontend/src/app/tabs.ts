@@ -10,4 +10,5 @@ export const PESTANAS = [
   { ruta: 'notas', nombre: 'Notas' },
   { ruta: 'peso', nombre: 'Peso' },
   { ruta: 'entrenamientos', nombre: 'Entrenamientos' },
+  { ruta: 'seguimiento', nombre: 'Seguimiento' },
 ] as const;

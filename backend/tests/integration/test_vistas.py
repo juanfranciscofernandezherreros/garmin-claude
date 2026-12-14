@@ -73,6 +73,8 @@ class EquivalenciaTest(unittest.TestCase):
                     PL["bascula"] = []
                 views = normal(vistas_service.componer(D, X, PL, MOMENTO)["views"])
                 js = de_javascript(D, PL, [])
+                if "columnas" in views["peso"]:  # el IMC es posterior a ui/peso.js (spec 0101)
+                    views["peso"]["columnas"] = [c for c in views["peso"]["columnas"] if c["clave"] != "imc"]
                 for clave in ("peso", "articulos", "coherencia"):
                     self.assertEqual(diferencias(js[clave], views[clave], clave), [], clave)
 

@@ -90,5 +90,6 @@
  "0095": "Retirada de las apps del móvil, la del reloj, el HTML sin conexión y los snapshots: la única interfaz es la web de React conectada a la API local; la sincronización solo trae datos de Garmin. Constitución 5.0.0 y guarda `comprobar.py retirado`.",
  "0096": "Auditoría de rendimiento con datos inventados (arranque, API, SQL, las diez pestañas, escala y sincronización) y su ampliación: lectura incremental y detalle compacto, vistas sin la ficha de cada actividad, conexiones reutilizadas, copia de seguridad y mejoras de gráficas, hasta 20 000 actividades.",
  "0098": "Pestaña «Entrenamientos»: cargar el PDF del mes, interpretarlo en este ordenador y crear y programar en Garmin Connect la sesión revisada, solo al confirmarla.",
- "0099": "PLAN enseña varias sesiones por día: cada entrenamiento creado desde «Entrenamientos» queda guardado con su detalle y no se puede publicar dos veces la misma sesión."
+ "0099": "PLAN enseña varias sesiones por día: cada entrenamiento creado desde «Entrenamientos» queda guardado con su detalle y no se puede publicar dos veces la misma sesión.",
+ "0101": "La báscula guarda también el IMC y la pestaña Peso lo enseña."
 }

@@ -16,7 +16,7 @@ METRICAS = ("lactato", "vo2max", "predicciones", "perfil", "dispositivos", "comp
             "material", "estado_entrenamiento", "equilibrio_carga")
 
 # Campos de la báscula (spec 0060): (mínimo, máximo, decimales). Los mismos límites que la tabla.
-BASCULA = {"peso": (30, 250, 2), "puntuacion": (0, 100, 0), "grasa": (2, 70, 1), "grasa_perder": (-50, 100, 1),
+BASCULA = {"peso": (30, 250, 2), "imc": (10, 80, 1), "puntuacion": (0, 100, 0), "grasa": (2, 70, 1), "grasa_perder": (-50, 100, 1),
            "agua": (20, 80, 1), "visceral": (1, 60, 0), "osea": (0.5, 10, 2), "musculo": (10, 150, 2),
            "proteina": (5, 40, 1), "basal": (500, 5000, 0), "edad": (10, 120, 0)}
 

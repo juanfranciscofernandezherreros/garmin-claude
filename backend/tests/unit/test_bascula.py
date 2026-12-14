@@ -28,7 +28,32 @@ class BasculaTest(unittest.TestCase):
         for caso in CASOS:
             with self.subTest(variante=caso["variante"], hoy=caso["hoy"]):
                 obtenido = bc.datos_bascula(MEDICIONES[caso["variante"]], caso["hoy"])
+                # El IMC es posterior a ui/peso.js (spec 0101): sin datos, su única huella es la columna
+                if "columnas" in obtenido:
+                    obtenido["columnas"] = [c for c in obtenido["columnas"] if c["clave"] != "imc"]
                 self.assertEqual(obtenido, caso["salida"])
+
+
+class ImcTest(unittest.TestCase):
+    def campo(self, *valores):
+        mediciones = [{"fecha": f"2026-11-{3 + 7 * i:02d}", "peso": 70.0, "imc": v} for i, v in enumerate(valores)]
+        vista = bc.datos_bascula(mediciones, "2026-12-01")
+        self.assertIn("imc", [c["clave"] for c in vista["columnas"]])
+        return next((c for c in vista["campos"] if c["clave"] == "imc"), None)
+
+    def test_bajar_es_mejora_y_subir_no(self):
+        self.assertEqual((self.campo(25.0, 24.6)["dif"], self.campo(25.0, 24.6)["estado"]), (-0.4, "ok"))
+        self.assertEqual(self.campo(24.6, 25.0)["estado"], "bad")
+
+    def test_compara_con_la_anterior_que_lo_tiene(self):
+        self.assertEqual(self.campo(25.0, None, 25.0)["desde"], "2026-11-03")
+
+    def test_primera_medicion_sin_diferencia(self):
+        campo = self.campo(None, 25.0)
+        self.assertEqual((campo["dif"], campo["desde"], campo["estado"]), (None, None, None))
+
+    def test_sin_imc_en_la_ultima_no_se_inventa(self):
+        self.assertIsNone(self.campo(25.0, None))
 
 
 class ProximaRevisionTest(unittest.TestCase):

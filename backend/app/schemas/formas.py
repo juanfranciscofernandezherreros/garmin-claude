@@ -131,6 +131,7 @@ class PesoPlan(Forma):
 class Bascula(Forma):
     fecha: str
     peso: Optional[Num] = None
+    imc: Optional[Num] = None
     puntuacion: Optional[Num] = None
     grasa: Optional[Num] = None
     grasa_perder: Optional[Num] = None

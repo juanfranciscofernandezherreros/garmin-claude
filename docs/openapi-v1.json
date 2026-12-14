@@ -594,6 +594,21 @@
       "default": null,
       "title": "Grasa Perder"
      },
+     "imc": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Imc"
+     },
      "musculo": {
       "anyOf": [
        {
@@ -763,6 +778,20 @@
        }
       ],
       "title": "Grasa Perder"
+     },
+     "imc": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Imc"
      },
      "musculo": {
       "anyOf": [
@@ -4918,6 +4947,17 @@
        }
       ],
       "title": "Grasa Perder"
+     },
+     "imc": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Imc"
      },
      "musculo": {
       "anyOf": [

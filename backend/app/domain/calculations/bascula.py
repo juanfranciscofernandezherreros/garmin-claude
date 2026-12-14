@@ -9,6 +9,7 @@ from app.domain.calculations.plan_diario import _redondeo_js
 # [clave, nombre, unidad, decimales, mejor]: mejor = «menos» (bajar es bueno), «mas» (subir es bueno) o None (neutro)
 CAMPOS = [
     ("peso", "Peso", "kg", 2, "menos"),
+    ("imc", "IMC", "", 1, "menos"),
     ("puntuacion", "Puntuación corporal", "", 0, "mas"),
     ("grasa", "Grasa corporal", "%", 1, "menos"),
     ("grasa_perder", "Grasa a perder", "kg", 1, "menos"),

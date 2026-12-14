@@ -8,7 +8,7 @@ Báscula (composición corporal, spec 0060; el peso se apunta también como pesa
   python backend\\app\\cli\\datos.py basculas                              lista las mediciones
   python backend\\app\\cli\\datos.py bascula AAAA-MM-DD campo=valor ...    apunta o corrige una (los campos que no se dan se conservan)
   python backend\\app\\cli\\datos.py quitar-bascula AAAA-MM-DD             la borra (el pesaje a mano se conserva)
-  Campos: peso (kg), puntuacion, grasa (%), grasa_perder (kg), agua (%), visceral, osea (kg),
+  Campos: peso (kg), imc, puntuacion, grasa (%), grasa_perder (kg), agua (%), visceral, osea (kg),
           musculo (kg), proteina (%), basal (kcal), edad. Coma o punto decimal.
   python backend\\app\\cli\\datos.py usuario                  dice de quién son los datos y sus roles
 Todo se lee y se escribe solo para el usuario activo (spec 0057, usuario_actual).

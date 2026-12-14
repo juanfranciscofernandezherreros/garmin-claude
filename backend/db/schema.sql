@@ -62,9 +62,12 @@ CREATE TABLE IF NOT EXISTS garmin.bascula (
     proteina NUMERIC(4, 1) CHECK (proteina BETWEEN 5 AND 40),
     basal SMALLINT CHECK (basal BETWEEN 500 AND 5000),
     edad SMALLINT CHECK (edad BETWEEN 10 AND 120),
+    imc NUMERIC(4, 1) CHECK (imc BETWEEN 10 AND 80),
     actualizado TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, fecha)
 );
+-- IMC (spec 0101): para una base anterior; ver migrations/0101_imc_bascula.sql
+ALTER TABLE garmin.bascula ADD COLUMN IF NOT EXISTS imc NUMERIC(4, 1) CHECK (imc BETWEEN 10 AND 80);
 
 CREATE TABLE IF NOT EXISTS garmin.metricas (
     user_id BIGINT NOT NULL REFERENCES garmin.users (id),

@@ -64,8 +64,8 @@ def _entradas(variante):
 
 
 def _bascula():
-    return {(HOY - timedelta(days=20)).isoformat(): {"peso": 71.2, "grasa": 20.0, "basal": 1600},
-            (HOY - timedelta(days=6)).isoformat(): {"peso": 70.4, "grasa": 20.5}}
+    return {(HOY - timedelta(days=20)).isoformat(): {"peso": 71.2, "imc": 23.4, "grasa": 20.0, "basal": 1600},
+            (HOY - timedelta(days=6)).isoformat(): {"peso": 70.4, "imc": 23.1, "grasa": 20.5}}
 
 
 def _repositorios(variante):

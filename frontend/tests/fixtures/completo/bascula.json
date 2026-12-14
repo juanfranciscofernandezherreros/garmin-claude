@@ -6,6 +6,7 @@
    {
     "fecha": "2026-11-18",
     "peso": 71.2,
+    "imc": 23.4,
     "puntuacion": null,
     "grasa": 20.0,
     "grasa_perder": null,
@@ -20,6 +21,7 @@
    {
     "fecha": "2026-12-02",
     "peso": 70.4,
+    "imc": 23.1,
     "puntuacion": null,
     "grasa": 20.5,
     "grasa_perder": null,

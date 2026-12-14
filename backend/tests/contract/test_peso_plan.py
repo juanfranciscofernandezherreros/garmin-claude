@@ -2,6 +2,7 @@
 import unittest
 
 from app.main import crear_app
+from app.repositories.garmin_data import valores_bascula
 from backend.tests.contract.test_dashboard import MemoriaPeso, llamar
 from backend.tests.contract.test_plan_sync import VERSION_VIEJA, RepoMemoria, ServicioPlan
 
@@ -43,6 +44,21 @@ class BasculaTest(Base):
         self.pedir("DELETE", "bascula/" + FECHA)
         self.assertEqual(self.peso.pesos, {FECHA: 70})  # el pesaje a mano se conserva
         self.pedir("DELETE", "bascula/" + FECHA, estado=404)
+
+    def test_el_imc_se_completa_solo_y_se_redondea(self):
+        self.pedir("PUT", "bascula/" + FECHA, {"peso": 70})
+        medicion = self.pedir("PUT", "bascula/" + FECHA, {"imc": 24.66})
+        self.assertEqual((medicion["peso"], medicion["imc"]), (70, 24.7))
+        self.assertEqual(self.pedir("PUT", "bascula/" + FECHA, {"agua": 55})["imc"], 24.7)
+
+    def test_imc_no_valido_no_escribe(self):
+        for valor, estado in ((9.9, 400), (80.1, 400), ("25", 422)):
+            with self.subTest(valor=valor):
+                self.pedir("PUT", "bascula/" + FECHA, {"imc": valor}, estado=estado)
+        self.assertEqual(self.peso.basculas, {})
+
+    def test_la_orden_admite_coma_decimal(self):
+        self.assertEqual(valores_bascula(["imc=24,6"]), {"imc": 24.6})
 
     def test_valores_no_validos_no_escriben(self):
         for cuerpo, estado in (({}, 400), ({"grasa": 99}, 400), ({"inventado": 1}, 422)):

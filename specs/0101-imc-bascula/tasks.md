@@ -10,14 +10,14 @@
 
 ## Fase 2: Base (bloquea las historias)
 
-- [ ] T002 Añadir `imc` a `backend/db/schema.sql` y crear `backend/db/migrations/0101_imc_bascula.sql` (idempotente, según `data-model.md`).
+- [ ] T002 Añadir `garmin.bascula.imc` (`data-model.md`) a `backend/db/schema.sql` y crear `backend/db/migrations/0101_imc_bascula.sql` (idempotente).
 - [ ] T003 Probar en PostgreSQL desechable, en `backend/tests/integration/test_repositories.py`, la migración sobre una tabla sin `imc` con filas, dos veces, sin que cambien sus valores.
 
 ## Fase 3: Historia 1 - Apuntar el IMC con la medición (P1) 🎯 Mínimo viable
 
 **Prueba independiente**: guardar y leer una medición inventada con IMC.
 
-- [ ] T004 [US1] Añadir `"imc": (10, 80, 1)` detrás de `peso` a `BASCULA` en `backend/app/repositories/garmin_data.py`.
+- [ ] T004 [US1] Añadir `"imc": (10, 80, 1)` detrás de `peso` a `BASCULA` en `backend/app/repositories/garmin_data.py` (límites de `garmin.bascula.imc`, `data-model.md`).
 - [ ] T005 [US1] Añadir `imc` a `BasculaCambio` y `Medicion` en `backend/app/schemas/bascula.py` y a `Bascula` en `backend/app/schemas/formas.py`.
 - [ ] T006 [US1] Nombrar el campo en la ayuda de `backend/app/cli/datos.py`.
 - [ ] T007 [US1] Cubrir guardar solo el IMC, coma decimal, redondeo, conservación y rechazo fuera de rango en `backend/tests/contract/test_peso_plan.py`.

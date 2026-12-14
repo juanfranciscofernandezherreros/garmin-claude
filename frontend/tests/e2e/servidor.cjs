@@ -22,6 +22,13 @@ const casos = Object.fromEntries(
 const fichas = leer('completo/fichas.json').cuerpo.fichas;
 const SIN_BASE = leer('errores.json').casos.base_no_disponible;
 
+// Spec 0100: PLAN consulta la sincronización al abrirse. Sin nada descargado, comparado ni aplicado.
+const PLAN_GARMIN = {
+  estado: { descarga: null, comparacion: null, pendientes: 0, conflictos: 0, inciertas: 0 },
+  diferencias: { desde: null, hasta: null, comparadaEn: null, actualizada: true, diferencias: [] },
+  operaciones: { operaciones: [] },
+};
+
 function responder(res, estado, cuerpo, cabeceras = {}) {
   const datos = cuerpo === undefined ? '' : JSON.stringify(cuerpo);
   res.writeHead(estado, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...cabeceras });
@@ -34,6 +41,7 @@ function api(req, res, ruta) {
     const ficha = fichas[numero];
     return ficha ? responder(res, 200, ficha) : responder(res, 404, { code: 'no_existe', message: 'No existe.' });
   }
+  if (recurso === 'plan-garmin' && req.method === 'GET' && PLAN_GARMIN[id]) return responder(res, 200, PLAN_GARMIN[id]);
   const caso = casos[recurso];
   if (!caso) return responder(res, 404, { code: 'peticion', message: 'No existe.' });
   if (req.method === 'GET') {

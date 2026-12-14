@@ -48,6 +48,8 @@ Capas: `api → services → domain`; el backend no importa `frontend/` ni `ui/`
 
 **PDF mensual de entrenamientos (spec 0098).** Pestaña «Entrenamientos» (`frontend/src/features/entrenamientos/`) y dos rutas: `POST /api/v1/entrenamientos-pdf/interpretar` (el PDF como cuerpo `application/pdf`, máximo 10 MB solo en esta ruta) y `POST /api/v1/entrenamientos-pdf/publicaciones` (cabecera `Idempotency-Key`). `services/importador_pdf_entrenamientos.py` saca el calendario con `pypdf` a partir de la posición de cada texto (la fecha sale de la casilla y se comprueba que cada fila empiece en lunes; vale con columnas de anchos distintos y el número en la esquina). `services/notacion_entrenamientos.py` lee con reglas fijas la notación habitual («Series: 6 x 1000 m (rec 2’)», «10’ calentamiento», «55’ rodaje»); lo que no es de correr se enseña como no creable, y solo lo que las reglas no entienden entero va a `integrations/ollama_local.py`, que pide a Ollama, en loopback, los pasos con un esquema JSON; lo que no está en el texto se descarta y se avisa. El PDF no se guarda. `services/publicacion_entrenamiento.py` solo escribe en Garmin (`integrations/garmin_entrenamientos.py`: subir y programar un entrenamiento de carrera) con `confirmada: true`; nunca reintenta una subida incierta y repetir la clave devuelve lo guardado. Lo creado sin programar se puede reprogramar (`POST …/publicaciones/{clave}/programar`) sin volver a subir. No se estima la duración de una distancia sin ritmo y una casilla de más de 2.000 caracteres no se puede crear. No envía el entrenamiento al reloj. Variables opcionales: `GARMIN_OLLAMA_URL`, `GARMIN_OLLAMA_MODELO` (por defecto `qwen3.5:4b`, que hay que tener instalado) y `GARMIN_OLLAMA_SEGUNDOS` (120).
 
+**Plan y calendario de Garmin (spec 0100, implementado sin verificar).** La pestaña PLAN tiene dos acciones separadas. «Descargar plan desde Garmin» lee el calendario y los entrenamientos de un intervalo (como mucho un año) y guarda una copia local sin duplicados; no escribe en Garmin y, si falla, conserva la copia anterior y dice que no está al día. «Sincronizar plan» compara esa copia con las sesiones de `plan_sesiones` y clasifica cada una como coincidente, solo en el plan, solo en Garmin, modificada, cancelada, posible duplicado o conflicto. Nada se aplica sin elegir la decisión, ver el resumen y confirmar cuántas escrituras en Garmin son. Solo se crea, actualiza o cancela: cancelar es `cancelada_en` en el plan y el prefijo «Cancelada ·» en el nombre del entrenamiento en Garmin; no se borra ni se desprograma nada. Cada llamada va detrás de su estado guardado; si no se sabe cómo acabó queda «incierta», se comprueba o se apunta a mano y no se reenvía. La previsión base no se compara ni se escribe. Antes de arrancar este código hay que aplicar `backend/db/migrations/0100_plan_garmin.sql`.
+
 **PLAN con varias sesiones por día (spec 0099).** Cada publicación aceptada queda en `garmin.plan_sesiones` con la versión confirmada (nombre, deporte y pasos), escrita en la misma transacción que la reserva y antes de llamar a Garmin; la fase (`reservada`, `creando`, `creada`, `programando`, `resuelta`) se guarda antes de cada llamada. Solo se ofrece reprogramar cuando consta que se creó y que no se programó; un resultado incierto no se reenvía. Tras enviar, solo una respuesta de rechazo de Garmin (4xx, límite de peticiones o sesión rechazada) se trata como «no hecho»; una respuesta ilegible queda como resultado desconocido. Cada transición exige el número de intento (y, al cerrar una operación abandonada, la fase y la caducidad leídas). **La misma sesión no se publica dos veces:** la reserva compara usuario, fecha, deporte y pasos normalizados (sin el nombre), con un índice único parcial sobre su huella; solo un fallo seguro libera esa fecha y ese contenido. Si hubiera dos filas iguales anteriores, ninguna se reintenta. La marca de caché cambia también cuando una operación a medias caduca, aunque no se escriba nada. `GET /api/v1/entrenamientos-pdf/publicaciones` recupera lo pendiente leyendo solo la base. `/api/v1/vistas` (versión 17) añade `planPestana.diasPorFecha`: por fecha, la previsión base, las sesiones publicadas, las creadas sin programar y las actividades; `agenda`, la nutrición y los kilómetros previstos siguen saliendo del plan base. Una actividad solo se atribuye a una sesión cuando es la única de su deporte ese día; con varias sesiones o varias actividades, quedan «sin asignar» y el día no se da por hecho hasta que hay tantas actividades como sesiones. No se importan cambios hechos en Garmin Connect (0099/P1), ni se reconoce como repetida una publicación que equivalga a la previsión base o a un histórico sin pasos (0099/P3). Antes de arrancar este código hay que aplicar `backend/db/migrations/0099_plan_sesiones.sql`.
 
 ### 1.2 Web de React (spec 0093)
@@ -85,6 +87,22 @@ React 19, TypeScript estricto, Vite, Tailwind, TanStack Query, React Router con 
 ---
 
 ## 2. Inventario de ficheros
+
+### 2.0 Descarga, comparación y sincronización del plan (spec 0100)
+
+| Fichero | Función |
+|---|---|
+| `backend/app/api/v1/plan_garmin.py` | Rutas `/api/v1/plan-garmin`: estado, descarga, diferencias, comparación, preparar, confirmar, operaciones, resolver y reintentar. |
+| `backend/app/schemas/plan_garmin.py` | Formas de las peticiones y respuestas; ninguna lleva usuario ni credenciales. |
+| `backend/app/domain/calculations/comparacion_plan.py` | Comparación pura: huellas, identidad, categorías y operaciones que admite cada decisión. |
+| `backend/app/services/descarga_plan_garmin.py` | Descarga de solo lectura. |
+| `backend/app/services/comparacion_plan_garmin.py` | Compara la base local y guarda el resultado. |
+| `backend/app/services/sincronizacion_plan.py` | Preparar, confirmar, resolver y reintentar. |
+| `backend/app/integrations/garmin_plan.py` | Calendario de Garmin, conversión de pasos y las escrituras (actualizar y mover). |
+| `backend/app/repositories/plan_garmin.py` | Copia de Garmin, descargas y sesiones del plan. |
+| `backend/app/repositories/sincronizacion_plan.py` | Diferencias y operaciones, con transiciones condicionadas. |
+| `backend/db/migrations/0100_plan_garmin.sql` | `plan_sesiones.cancelada_en` y las cuatro tablas `plan_garmin_*`. |
+| `frontend/src/features/plan/` (`PlanGarmin`, `ComparacionPlanGarmin`, `SincronizarPlanGarmin`, `EstadoSincronizacion`, `HistorialSincronizacion`, `api.ts`, `usePlanGarmin.ts`) | La sección de PLAN. |
 
 ### 2.1 Descarga desde Garmin
 
@@ -258,6 +276,8 @@ Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado 
 | `comidas` | apunte | La agenda de comidas de la pestaña Nutrición (spec 0064): `fecha`, `momento` (1 desayuno, 2 media mañana, 3 comida, 4 merienda, 5 cena, 6 otro) y `texto`. La lee y escribe `/api/v1/comidas` (`GET`, `POST`, `PATCH`, `DELETE`, con las mismas defensas que las notas y sin fechas futuras al crear). No forma parte de los datos generados. La pintan `cargarComidas()` y `pintarComidas()`. |
 
 **PDF de entrenamientos (spec 0098).** Tres tablas más, con `user_id` y RLS: `importaciones_pdf` y `sesiones_pdf` (lo interpretado, 24 horas) y `publicaciones_pdf` (estado de cada creación en Garmin, 180 días; como mucho una no fallida por sesión). Lo caducado se borra al escribir. Hay que aplicar `backend/db/schema.sql` antes de usar la pestaña.
+
+**Plan y Garmin (spec 0100).** Cuatro tablas con `user_id` y RLS: `plan_garmin_copia` (una fila por sesión descargada; lo que desaparece queda con `presente = false`), `plan_garmin_descargas` (frescura por intervalo), `plan_garmin_diferencias` (la comparación vigente y las anteriores) y `plan_garmin_operaciones` (estado, intento y resultado; solo una abierta por pareja, acción y dirección). `plan_sesiones` gana `cancelada_en`. No se guardan respuestas completas de Garmin.
 
 **Sesiones del plan (spec 0099).** `plan_sesiones` (con `user_id` y RLS) guarda las sesiones publicadas y no sigue la caducidad de las tablas del PDF: solo se borran a los 180 días los intentos fallidos. La limpieza de `publicaciones_pdf` ya no borra las operaciones sin resolver.
 

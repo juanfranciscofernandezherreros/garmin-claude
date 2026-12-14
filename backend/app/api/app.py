@@ -31,6 +31,7 @@ ETIQUETAS = [
     {"name": "plan", "description": "Plan de entrenamiento, con control de versión e historial."},
     {"name": "sync", "description": "Sincronización con Garmin: solo lectura de Garmin y sin parámetros."},
     {"name": "entrenamientos", "description": "PDF mensual leído en este ordenador y, solo al confirmar, una sesión en Garmin."},
+    {"name": "plan-garmin", "description": "Descargar, comparar y, solo al confirmar, sincronizar el plan con Garmin."},
 ]
 _DESCRIPCION_ERROR = {400: "Petición o regla no válida", 403: "Origen, host o cabecera no permitidos",
                       404: "El recurso no existe", 413: "El PDF es demasiado grande", 409: "Ha cambiado o ya está en marcha",

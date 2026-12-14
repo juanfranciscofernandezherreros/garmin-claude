@@ -7,6 +7,7 @@ import { diasEntre, hoyIso } from '@/utils/dates';
 import { fD, fR } from '@/utils/format';
 import { Calendario } from './Calendario';
 import { Cumplimiento } from './Cumplimiento';
+import { PlanGarmin } from './PlanGarmin';
 
 function Objetivo({ v }: { v: Vistas }) {
   const p = v.planPestana;
@@ -72,6 +73,7 @@ function Plan({ v }: { v: Vistas }) {
       </Card>
       <Cumplimiento filas={p.cumplimiento} />
       <Calendario v={v} />
+      <PlanGarmin v={v} />
       <Card title="Ritmos de referencia" className="md:col-span-12">
         {p.ritmosNota && <p className="text-suave mb-2">{p.ritmosNota}</p>}
         <Metrics>

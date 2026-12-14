@@ -3,7 +3,8 @@ También cuando una publicación a medias caduca (spec 0099): pasa a verse de ot
 from app.repositories import connection
 from app.repositories.entrenamientos_pdf import MINUTOS_EN_CURSO
 
-TABLAS = ("plan", "actividades", "diario", "pesos", "bascula", "metricas", "plan_sesiones")
+TABLAS = ("plan", "actividades", "diario", "pesos", "bascula", "metricas", "plan_sesiones", "plan_garmin_copia",
+          "plan_garmin_descargas")
 
 
 def leer():

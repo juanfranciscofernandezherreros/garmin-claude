@@ -6,4 +6,9 @@ export const claves = {
   notas: ['notas'] as const,
   comidas: ['comidas'] as const,
   pendientes: ['publicaciones-pendientes'] as const,
+  // Sincronización del plan con Garmin (spec 0100): invalidar `planGarmin` alcanza a las tres consultas
+  planGarmin: ['plan-garmin'] as const,
+  planGarminEstado: ['plan-garmin', 'estado'] as const,
+  planGarminDiferencias: ['plan-garmin', 'diferencias'] as const,
+  planGarminOperaciones: ['plan-garmin', 'operaciones'] as const,
 };

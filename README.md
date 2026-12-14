@@ -108,6 +108,10 @@ El detalle de cada fallo queda en `sync.log`.
 
 La pestaña **Entrenamientos** lee el PDF del mes en tu ordenador, enseña sus sesiones y crea en Garmin Connect la que elijas, solo cuando confirmas. Necesita [Ollama](https://ollama.com) en marcha con el modelo `qwen3.5:4b` (o el que pongas en `GARMIN_OLLAMA_MODELO`), el esquema de `backend/db/schema.sql` aplicado y la sesión de Garmin iniciada (`backend/app/cli/garmin_login.py`). El PDF no se guarda.
 
+## Plan y calendario de Garmin (spec 0100, sin verificar)
+
+En la pestaña **Plan**, «Descargar plan desde Garmin» copia a tu ordenador el calendario de las fechas que elijas, sin escribir nada en Garmin. «Sincronizar plan» lo compara con el plan y enseña las diferencias; solo se aplica lo que elijas y confirmes. Nunca borra: cancelar marca la sesión en el plan y añade «Cancelada ·» al nombre en Garmin. Si no se sabe si Garmin aplicó un cambio, no se reenvía: compruébalo desde el historial. Antes de usarlo hay que aplicar `backend/db/migrations/0100_plan_garmin.sql` (ver `backend/db/README.md`).
+
 ## Cómo está repartido (specs 0089 y 0091)
 
 Todo el programa está en `backend/` (API local, cálculos, base, Garmin y órdenes en `backend/app/cli/`) y la página en `frontend/`, que solo pinta lo que le da la API. `Abrir dashboard.bat` arranca los dos: la API en `127.0.0.1:5182` y la página en `127.0.0.1:5180`. Ninguno de los dos escucha fuera de tu ordenador. Instalar o actualizar sus dependencias: `.\.venv\Scripts\python.exe -m pip install -r backend\requirements.lock`.

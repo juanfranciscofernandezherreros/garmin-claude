@@ -242,11 +242,16 @@ def enlazar_local(identificador, garmin_id):
     return con_usuario(accion, "enlazar la sesión del plan")
 
 
-def cancelar_local(identificador):
-    """Cancelación lógica: la fila se conserva."""
+def borrar_local(identificador):
+    """Borrado físico de la sesión y de su copia descargada si ya no está en Garmin (spec 0100, FR-008)."""
     def accion(con, usuario):
-        return bool(con.run(
-            "UPDATE garmin.plan_sesiones SET cancelada_en = coalesce(cancelada_en, now()), actualizado = now() "
-            "WHERE user_id = :u AND id = CAST(:i AS UUID) AND estado = 'programado' RETURNING id",
-            u=usuario, i=identificador))
-    return con_usuario(accion, "cancelar la sesión del plan")
+        filas = con.run(
+            "DELETE FROM garmin.plan_sesiones WHERE user_id = :u AND id = CAST(:i AS UUID) AND estado = 'programado' "
+            "RETURNING garmin_id", u=usuario, i=identificador)
+        if not filas:
+            return False
+        if filas[0][0]:
+            con.run("DELETE FROM garmin.plan_garmin_copia WHERE user_id = :u AND garmin_id = :g AND NOT presente",
+                    u=usuario, g=filas[0][0])
+        return True
+    return con_usuario(accion, "borrar la sesión del plan")

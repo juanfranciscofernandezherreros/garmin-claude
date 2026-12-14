@@ -139,6 +139,10 @@
 3. Sincronización segura: T023–T032, con confirmación e incertidumbre.
 4. Recuperación, accesibilidad, documentación y cierre: T033–T043.
 
+## Cambio posterior
+
+- [ ] T044 Borrar de verdad (FR-008): borrar la fila en lugar de marcarla, dejar de poner «Cancelada ·» en Garmin y limpiar las ya marcadas.
+
 ## Notas
 
 - `[P]` indica tareas paralelizables.

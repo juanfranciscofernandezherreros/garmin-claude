@@ -138,8 +138,8 @@ class RepoPlanMemoria:
         self.sesiones[identificador]["garmin_id"] = garmin_id
         return True
 
-    def cancelar_local(self, identificador):
-        self.sesiones[identificador]["cancelada"] = True
+    def borrar_local(self, identificador):
+        del self.sesiones[identificador]
         return True
 
 

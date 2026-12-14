@@ -1,8 +1,8 @@
 """Preparar, confirmar, resolver y reintentar la sincronización del plan con Garmin (spec 0100).
 
 Preparar no llama a Garmin. Nada se escribe sin confirmación y sin haber visto cuántas escrituras son. Cada llamada va
-detrás de su estado guardado: si no se sabe cómo acabó, queda «incierta» y no se reenvía. Nunca se borra ni se
-desprograma nada: cancelar es marcar en el plan o poner «Cancelada ·» al nombre en Garmin.
+detrás de su estado guardado: si no se sabe cómo acabó, queda «incierta» y no se reenvía. «Cancelar» borra
+la sesión del plan y de la base; en Garmin no se borra ni se desprograma nada.
 """
 import logging
 from datetime import date
@@ -166,7 +166,7 @@ class SincronizadorPlan:
         """Solo la base local."""
         try:
             if op["accion"] == "cancelar":
-                hecho = self.plan.cancelar_local(local["id"])
+                hecho = self.plan.borrar_local(local["id"])
             else:
                 contenido = {"nombre": cp.titulo_limpio(garmin["titulo"]), "deporte": "carrera",
                              "pasos": garmin["pasos"]}

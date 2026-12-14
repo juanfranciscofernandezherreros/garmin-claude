@@ -54,11 +54,10 @@ class AplicacionTest(BaseEfimera):
         with self.assertRaises(Conflicto):
             self.sincronizador.confirmar([o["id"] for o in hechas], 0, True)
 
-    def test_cancelar_en_el_plan_conserva_la_fila(self):
+    def test_cancelar_en_el_plan_borra_la_fila(self):
         self.sesion_local("2099-03-03")
         self.aplicar_todo(self.montar(), {"solo_local": "cancelar"})
-        total, canceladas = self.sql("SELECT count(*), count(cancelada_en) FROM garmin.plan_sesiones")[0]
-        self.assertEqual((total, canceladas), (1, 1))
+        self.assertEqual(self.sql("SELECT count(*) FROM garmin.plan_sesiones")[0][0], 0)
         self.assertEqual(self.garmin.cliente.escrituras, [])
 
     def test_lo_incierto_bloquea_la_sesion(self):

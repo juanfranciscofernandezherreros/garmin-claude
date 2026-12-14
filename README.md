@@ -4,7 +4,7 @@ Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga
 
 ## Qué incluye
 
-- **Hoy:** la sesión del día, la próxima carrera, la semana en curso y la recuperación.
+- **Hoy:** la sesión del día, la próxima carrera, la semana en curso, la recuperación y el botón **Recalcular**.
 - **Resumen:** un análisis del entrenador con veredicto, avisos, consejos y los números clave.
 - **Agenda:** una tarjeta por día con el plan, lo que hiciste, la recuperación y un resumen escrito, con consejo para el día siguiente.
 - **Forma:** zapatillas y su desgaste, estado de entrenamiento y equilibrio de carga de Garmin, VO2 máx., predicciones de carrera, umbral de lactato y peso.
@@ -14,9 +14,11 @@ Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga
 - **Nutrición:** calendario para ver qué comer cada día, calorías y carbohidratos según el tipo de día y menús de ejemplo.
 - **Mi agenda de comidas:** en Nutrición, apunta lo que comes cada día, corrígelo y consulta días anteriores (se usa en el ordenador).
 - **Notas:** agenda de notas por fecha (se usa en el ordenador).
-- **Peso:** lo que marca la báscula (peso, grasa, agua, músculo, grasa visceral y demás), con la diferencia respecto a la medición anterior, gráficas e historial. Se revisa los lunes.
+- **Peso:** lo que marca la báscula (peso, IMC, grasa, agua, músculo, grasa visceral y demás), con la diferencia respecto a la medición anterior, gráficas e historial. Se revisa los lunes.
+- **Entrenamientos:** lee el PDF del mes y crea en Garmin la sesión que elijas, solo si confirmas.
+- **Seguimiento:** cómo ha ido cada día (dolor, fatiga, sueño, comentarios y fuerza). Los km, minutos y pulso salen ya rellenados con lo de Garmin. Incluye semáforo, plan frente a realidad, simulador de ritmos y exportar a CSV.
 
-Funciona en escritorio y en móvil, con barra de navegación inferior y tema claro u oscuro.
+Funciona en escritorio y en móvil, con tema claro u oscuro. La fuerza sale como una sesión aparte de la de correr el mismo día.
 
 ## Cómo arrancarlo y tenerlo al día
 
@@ -27,15 +29,16 @@ Funciona en escritorio y en móvil, con barra de navegación inferior y tema cla
 1. Descarga de Garmin lo que falte desde la última vez y lo guarda en la base local.
 2. Descarga el detalle de las actividades nuevas.
 
-No genera ningún HTML ni compila nada. `Abrir dashboard.bat` abre el dashboard en el navegador, junto con una ventana negra.
+No genera ningún HTML ni compila nada. `Abrir dashboard.bat` cierra antes el dashboard que hubiera abierto, compila la web si ha cambiado y lo abre en el navegador, junto con una ventana negra.
 
-**Mientras esa ventana negra esté abierta, el dashboard está en `http://127.0.0.1:5180` y pide los datos a la API local.** Un cambio del plan, una nota o un pesaje se ven al cambiar de pestaña o recargar, sin generar nada; los datos nuevos de Garmin sí necesitan sincronizar: para eso está el botón redondo azul de abajo a la derecha, **«Sincronizar con Garmin»**, que trae lo último de Garmin y vuelve a pintar la página (tarda un minuto, más o menos). Al pie hay un enlace «Volver a leer» por si quieres forzar la lectura sin sincronizar. Cuando termines, cierra la ventana.
+**Mientras esa ventana negra esté abierta, el dashboard está en `http://127.0.0.1:5180` y pide los datos a la API local.** Un cambio del plan, una nota o un pesaje se ven al cambiar de pestaña o recargar; los datos nuevos de Garmin necesitan sincronizar: el botón **«Sincronizar Garmin»**, arriba a la derecha, trae lo último y vuelve a pintar la página (tarda un minuto, más o menos). Al pie hay un enlace «Volver a leer» para forzar la lectura sin sincronizar. Cuando termines, cierra la ventana.
 
 ### Qué usar en cada caso
 
 | Quiero… | Haz esto |
 |---|---|
-| Ver mis datos de hoy (por ejemplo, después de entrenar) | Primero sincroniza el reloj con Garmin Connect. Después, con el dashboard abierto, pulsa el botón azul de abajo a la derecha, «Sincronizar con Garmin» (o doble clic en `Actualizar dashboard.bat`). |
+| Ver mis datos de hoy (por ejemplo, después de entrenar) | Primero sincroniza el reloj con Garmin Connect. Después, con el dashboard abierto, pulsa «Sincronizar Garmin», arriba a la derecha (o doble clic en `Actualizar dashboard.bat`). |
+| Ajustar el plan a lo que has hecho | En **Hoy**, pulsa **Recalcular** (ver abajo). |
 | Solo abrir el dashboard, sin descargar nada | Doble clic en `Abrir dashboard.bat`. |
 | Saber si vas bien para tu objetivo de la media | Dile a Claude: «haz la revisión de la media». Sincroniza, te pregunta lo que falte y te da una recomendación. |
 | Saber si alguna pestaña dice algo que no cuadra | Dile a Claude: «revisa todas las pestañas». Las lee todas y te dice qué no cuadra, sin cambiar nada. |
@@ -99,7 +102,7 @@ La sincronización también recoge lo que cambia (últimos 30 días de actividad
 | Falta la actividad de hoy | Sincroniza el reloj con Garmin Connect y vuelve a ejecutar `Actualizar dashboard.bat`. |
 | La pestaña Notas dice que no puede guardar | Abre el dashboard con `Abrir dashboard.bat` y deja su ventana abierta. |
 | El dashboard se ve como antes de un cambio del programa | Cierra la ventana negra y vuelve a abrir el dashboard. |
-| `El puerto 5180 (o 5182) ya está en uso` | Normalmente el dashboard ya está abierto. Si acabas de actualizar el programa, cierra la ventana anterior y vuelve a abrirlo. |
+| `El puerto 5180 (o 5182) ya está en uso` | Vuelve a abrir `Abrir dashboard.bat`: cierra el anterior. Si sigue igual, el puerto lo usa otro programa. |
 | Git rechaza un commit o un push («Commit rechazado», «Push rechazado») | Es la política de Git (spec 0080): crea la rama del cambio desde `main` o escribe el mensaje como `tipo(NNNN): descripción`, según diga el aviso. Nunca `--no-verify`. |
 
 El detalle de cada fallo queda en `sync.log`.
@@ -108,9 +111,20 @@ El detalle de cada fallo queda en `sync.log`.
 
 La pestaña **Entrenamientos** lee el PDF del mes en tu ordenador, enseña sus sesiones y crea en Garmin Connect la que elijas, solo cuando confirmas. Necesita [Ollama](https://ollama.com) en marcha con el modelo `qwen3.5:4b` (o el que pongas en `GARMIN_OLLAMA_MODELO`), el esquema de `backend/db/schema.sql` aplicado y la sesión de Garmin iniciada (`backend/app/cli/garmin_login.py`). El PDF no se guarda.
 
-## Plan y calendario de Garmin (spec 0100, sin verificar)
+## Plan y calendario de Garmin (spec 0100)
 
-En la pestaña **Plan**, «Descargar plan desde Garmin» copia a tu ordenador el calendario de las fechas que elijas, sin escribir nada en Garmin. «Sincronizar plan» lo compara con el plan y enseña las diferencias; solo se aplica lo que elijas y confirmes. Nunca borra: cancelar marca la sesión en el plan y añade «Cancelada ·» al nombre en Garmin. Si no se sabe si Garmin aplicó un cambio, no se reenvía: compruébalo desde el historial. Antes de usarlo hay que aplicar `backend/db/migrations/0100_plan_garmin.sql` (ver `backend/db/README.md`).
+En la pestaña **Plan**, el botón naranja **«Sincronizar»** trae al plan lo que hay en tu calendario de Garmin: crea lo que falta, actualiza lo que ha cambiado y borra lo futuro que ya no está allí. Lo de hoy y lo pasado no se borra. No escribe nada en Garmin.
+
+## Recalcular (en Hoy)
+
+El botón **Recalcular** sincroniza, mira los kilómetros de la semana pasada y cómo estás según **Seguimiento**, y propone esta semana y la siguiente. No cambia nada hasta que pulses **«Aceptar y actualizar Garmin»**.
+
+- Con el 90 % o más de la semana y en verde, se sigue el plan.
+- Con menos, recorta rodajes y tiradas, nunca a menos de la mitad.
+- En amarillo recorta un 25 % más y cambia la calidad por rodaje suave. En rojo no recalcula.
+- No toca carreras, días pasados ni desde dos semanas antes de la media.
+
+**Fallo conocido:** si Garmin falla al aceptar, el plan queda cambiado y volver a pulsar no reintenta la subida. Revisa el aviso de fallos y el calendario del reloj.
 
 ## Cómo está repartido (specs 0089 y 0091)
 
@@ -134,6 +148,7 @@ Todo el programa está en `backend/` (API local, cálculos, base, Garmin y órde
 | `backend/` | API local, cálculos, base de datos y Garmin (specs 0089 y 0091). |
 | `backend/db/` | Esquema y migraciones de la base. |
 | `frontend/` | La web (React): pinta lo que calcula el backend; `frontend/montaje.py` la compila y `frontend/serve.py` la sirve. Para trabajar en ella: `npm ci`, `npm run test` y `npm run test:e2e` dentro de `frontend/`. |
+| `specs/` | Una carpeta por cambio. En `specs/0000-reconocimiento/` están el [mapa del sistema](specs/0000-reconocimiento/mapa-sistema.md) y la [memoria histórica](specs/0000-reconocimiento/memoria-historica.md). |
 | `comprobar.py` | Comprobación automática del formato del plan, de la guarda de lo retirado y de las specs. |
 | `scripts/entrenamientos/` | Scripts de referencia para crear entrenamientos en Garmin y enviarlos al reloj. |
 | `Abrir dashboard.bat` | Abre el dashboard en el ordenador: arranca la API y la página. |
@@ -159,7 +174,7 @@ Mantén el repositorio privado. Si lo compartes, revisa antes que no se cuele na
 
 ## Limitaciones
 
-- El plan de entrenamiento está en la base local (tabla `garmin.plan`). Se consulta y cambia con `python backend\app\cli\plan.py ver|poner|borrar`; antes de escribir se valida y, si hay un error, no se guarda nada. Cada valor anterior queda en `garmin.plan_historial`. Sin la base encendida no se puede consultar el plan ni generar el dashboard. La semana tipo (qué toca cada día) sigue en el código.
+- El plan de entrenamiento está en la base local (tabla `garmin.plan`). Se consulta y cambia con `python backend\app\cli\plan.py ver|poner|borrar`; antes de escribir se valida y, si hay un error, no se guarda nada. Cada valor anterior queda en `garmin.plan_historial`. Sin la base encendida el dashboard no enseña nada. La semana tipo (qué toca cada día) sigue en el código.
 - Todos los datos son de un usuario (`garmin.users`), con sus roles en `garmin.users_roles`. Todavía no hay inicio de sesión: con un solo usuario no hay que configurar nada; con varios, pon `GARMIN_USUARIO=nombre` en `.env`. En una instalación nueva, tras ejecutar `backend/db/schema.sql`, crea tu usuario con las dos órdenes que explica al principio. `python backend\app\cli\datos.py usuario` dice de quién son los datos.
 - Los scripts de entrenamientos están en [scripts/entrenamientos/](scripts/entrenamientos/README.md) como referencia para crear sesiones nuevas. No tocan Garmin salvo que se ejecuten con `--ejecutar`.
 - Las rutas y el entorno están pensados para Windows.

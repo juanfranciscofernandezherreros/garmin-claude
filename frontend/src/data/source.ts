@@ -9,6 +9,7 @@ import type {
   Nota,
   NotaCambio,
   NotaNueva,
+  Recalculo,
   Registro,
   ResultadoSync,
   VistasRespuesta,
@@ -31,6 +32,10 @@ export interface Fuente {
   sincronizar(): Promise<ResultadoSync>;
   readonly notas: Apuntes<Nota, NotaNueva, NotaCambio>;
   readonly comidas: Apuntes<Comida, ComidaNueva, ComidaCambio>;
+  readonly recalculo: {
+    proponer(): Promise<Recalculo>;
+    aplicar(): Promise<Recalculo>;
+  };
   readonly seguimiento: {
     listar(signal?: AbortSignal): Promise<Registro[]>;
     guardar(registro: Registro): Promise<unknown>;

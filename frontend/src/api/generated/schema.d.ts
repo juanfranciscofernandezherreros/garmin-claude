@@ -328,6 +328,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recalculo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Proponer */
+        get: operations["proponer_api_v1_recalculo_get"];
+        put?: never;
+        /** Aplicar */
+        post: operations["aplicar_api_v1_recalculo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/seguimiento": {
         parameters: {
             query?: never;
@@ -732,6 +750,19 @@ export interface components {
             fecha: string;
             /** V */
             v: number;
+        };
+        /** CambioDia */
+        CambioDia: {
+            /** Antes */
+            antes: string;
+            /** Despues */
+            despues: string;
+            /** Fecha */
+            fecha: string;
+            /** Km Antes */
+            km_antes: number;
+            /** Km Despues */
+            km_despues: number;
         };
         /** CambioVo2 */
         CambioVo2: {
@@ -2197,6 +2228,27 @@ export interface components {
             fecha: string;
             /** Y */
             y: number;
+        };
+        /** Recalculo */
+        Recalculo: {
+            /** Cambios */
+            cambios: components["schemas"]["CambioDia"][];
+            /** Cumplimiento */
+            cumplimiento: number | null;
+            /**
+             * Estado
+             * @enum {string}
+             */
+            estado: "sin_cambios" | "propuesta" | "parar";
+            /** Garmin Fallos */
+            garmin_fallos: number;
+            /** Motivo */
+            motivo: string;
+            /**
+             * Semaforo
+             * @enum {string}
+             */
+            semaforo: "verde" | "amarillo" | "rojo";
         };
         /** Record */
         Record: {
@@ -4944,6 +4996,136 @@ export interface operations {
             };
             /** @description Ha cambiado o ya está en marcha */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    proponer_api_v1_recalculo_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recalculo"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    aplicar_api_v1_recalculo_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recalculo"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

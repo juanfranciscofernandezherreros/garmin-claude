@@ -6,6 +6,25 @@ import { Button } from '@/components/ui/button';
 import { CONSEJO, reloj, semaforo } from './reglas';
 
 type Dia = Vistas['agenda'][number];
+type Hecha = NonNullable<Vistas['hechas'][string]>[number];
+
+/** Un día sin apuntar: lo que Garmin ya sabe de las carreras de ese día. */
+function deGarmin(hechas: Hecha[]): RegistroDatos {
+  const carreras = hechas.filter((h) => h.tipo === 'running' || h.tipo === 'treadmill_running');
+  const base: RegistroDatos = { estado: 'pendiente', enfermo: false, donde: '', comentarios: '' };
+  if (!carreras.length) return base;
+  const segundos = carreras.reduce((a, h) => a + h.duracion_s, 0);
+  const conPulso = carreras.filter((h) => h.fc);
+  const pulso = conPulso.reduce((a, h) => a + (h.fc ?? 0) * h.duracion_s, 0);
+  const tiempo = conPulso.reduce((a, h) => a + h.duracion_s, 0);
+  return {
+    ...base,
+    estado: 'completado',
+    km: Math.round(carreras.reduce((a, h) => a + h.km, 0) * 100) / 100,
+    minutos: Math.round(segundos / 60),
+    fc_media: tiempo ? Math.round(pulso / tiempo) : null,
+  };
+}
 type Props = {
   fecha: string;
   onFecha(fecha: string): void;
@@ -17,6 +36,8 @@ type Props = {
   onBorrar?: () => void;
   /** Lo último apuntado de cada ejercicio antes de este día, para ver la progresión. */
   anteriores: Record<string, string>;
+  /** Las actividades de Garmin de ese día. */
+  hechas: Hecha[];
 };
 
 const SESION = [
@@ -64,10 +85,9 @@ export function RegistroDia({
   onGuardar,
   onBorrar,
   anteriores,
+  hechas,
 }: Props) {
-  const [datos, setDatos] = useState<RegistroDatos>(
-    inicial ?? { estado: 'pendiente', enfermo: false, donde: '', comentarios: '' },
-  );
+  const [datos, setDatos] = useState<RegistroDatos>(() => inicial ?? deGarmin(hechas));
   const [ejercicios, setEjercicios] = useState(() => ejerciciosDe(dia, inicial?.ejercicios));
   const poner = (c: Partial<RegistroDatos>) => setDatos((d) => ({ ...d, ...c }));
   const estado = semaforo(datos);
@@ -120,6 +140,7 @@ export function RegistroDia({
           <span className="min-w-0 flex-1 font-semibold break-words">{dia?.titulo ?? 'Sin sesión en el plan'}</span>
         </div>
         <h3 className="text-sm font-semibold">Entrenamiento</h3>
+        {!inicial && datos.km != null && <p className="text-suave text-sm">Rellenado con Garmin. Revísalo y guarda.</p>}
         {numeros(SESION)}
         {datos.km && datos.minutos ? (
           <p className="text-suave text-sm">Ritmo medio: {reloj((datos.minutos * 60) / datos.km)}/km</p>

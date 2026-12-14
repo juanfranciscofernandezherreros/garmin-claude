@@ -27,7 +27,7 @@ from app.repositories import notas as repo_notas
 from app.repositories import peso as repo_peso
 from app.repositories import plan_garmin as repo_plan_garmin
 from app.repositories import seguimiento as repo_seguimiento
-from app.services import dashboard_service, plan_service
+from app.services import dashboard_service, plan_service, recalculo_service
 from app.services.apuntes_service import Comidas, Notas
 from app.services.bascula_service import Bascula
 from app.services.dashboard_cache import CacheDashboard
@@ -88,6 +88,7 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     app.state.comidas = Comidas(comidas)
     app.state.plan = plan
     app.state.seguimiento = seguimiento
+    app.state.recalculo = recalculo_service
     app.state.sincronizar = sincronizar or Sincronizador()
     app.state.importador = importador or Importador(repo_entrenamientos)
     app.state.publicador = publicador or Publicador(repo_entrenamientos)

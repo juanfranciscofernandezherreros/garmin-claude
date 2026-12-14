@@ -32,6 +32,7 @@ function Contenido({ v, registros }: { v: Vistas; registros: Registro[] }) {
     <Grid>
       <RegistroDia
         anteriores={anteriores}
+        hechas={v.hechas[fecha] ?? []}
         key={`${fecha}-${registro ? 'guardado' : 'nuevo'}`}
         fecha={fecha}
         onFecha={(f) => {

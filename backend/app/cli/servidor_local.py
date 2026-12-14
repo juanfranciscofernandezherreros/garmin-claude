@@ -6,6 +6,7 @@ Solo arranca y cierra procesos: no lee la base ni atiende peticiones. La API es 
 frontend/montaje.py en frontend/dist/ y la sirve frontend/serve.py. Al cerrar esta ventana se cierran los dos.
 """
 import argparse
+import json
 import os
 import socket
 import subprocess
@@ -46,6 +47,38 @@ def _ocupado(puerto):
         return s.connect_ex((HOST, puerto)) == 0
 
 
+def sobrantes(procesos, yo):
+    """Los procesos de un dashboard de este proyecto que siguen abiertos, sin contar este ni quienes lo han lanzado."""
+    padres = {p["ProcessId"]: p["ParentProcessId"] for p in procesos}
+    mios = {yo}
+    while padres.get(yo) and padres[yo] not in mios:
+        yo = padres[yo]
+        mios.add(yo)
+    web, api = str(FRONTEND / "serve.py").lower(), str(RAIZ / "backend").lower()
+
+    def es_del_dashboard(nombre, orden):
+        if nombre == "cmd.exe":
+            return "abrir dashboard.bat" in orden
+        return nombre == "python.exe" and ("servidor_local.py" in orden or web in orden
+                                           or ("app.main:app" in orden and api in orden))
+
+    return [p["ProcessId"] for p in procesos if p["ProcessId"] not in mios
+            and es_del_dashboard((p["Name"] or "").lower(), (p["CommandLine"] or "").lower())]
+
+
+def liberar_puertos():
+    """Cierra el dashboard que ya esté abierto (también la API que se haya quedado sola). Lo ajeno no se toca."""
+    consulta = ("[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-CimInstance Win32_Process | "
+                "Select-Object ProcessId,ParentProcessId,Name,CommandLine | ConvertTo-Json -Compress")
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", consulta], capture_output=True, encoding="utf-8",
+                           timeout=60)
+        for pid in sobrantes(json.loads(r.stdout), os.getpid()):
+            subprocess.run(["taskkill", "/F", "/PID", str(pid)], capture_output=True)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        print("No se han podido cerrar los procesos anteriores.")
+
+
 def esperar_listo(procesos, ocupado=_ocupado, limite=60, dormir=time.sleep, reloj=time.monotonic):
     """Espera a que escuchen los dos puertos (spec 0096, P21). False si un proceso propio se cierra o pasa el límite.
 
@@ -62,16 +95,19 @@ def esperar_listo(procesos, ocupado=_ocupado, limite=60, dormir=time.sleep, relo
 
 
 def abrir(en_navegador, lanzar=subprocess.Popen, ocupado=_ocupado, preparar=montar, navegador=webbrowser.open,
-          esperar=esperar_listo):
+          esperar=esperar_listo, liberar=liberar_puertos, dormir=time.sleep):
     """Arranca los dos y espera; al terminar los cierra. Las pruebas cambian las piezas."""
-    ocupados = [p for p in (PUERTO_FRONTEND, PUERTO_API) if ocupado(p)]
-    if len(ocupados) == 2:
-        if en_navegador:
-            navegador(DIRECCION)
-        print(f"El dashboard ya está abierto en {DIRECCION}")
-        return 0
+    puertos = (PUERTO_FRONTEND, PUERTO_API)
+    if any(ocupado(p) for p in puertos):
+        print("Hay un dashboard abierto: lo cierro antes de abrir.", flush=True)
+        liberar()
+        for _ in range(50):
+            if not any(ocupado(p) for p in puertos):
+                break
+            dormir(0.1)
+    ocupados = [p for p in puertos if ocupado(p)]
     if ocupados:
-        print(f"El puerto {ocupados[0]} ya está en uso: cierra el dashboard que esté abierto y vuelve a intentarlo.")
+        print(f"El puerto {ocupados[0]} lo usa otro programa: ciérralo y vuelve a intentarlo.")
         return 1
     if not preparar():
         print("No se ha podido preparar la página del dashboard.")

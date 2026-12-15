@@ -49,6 +49,41 @@ Desde la carpeta del proyecto, con la sesión de AWS iniciada (`aws login`). Los
    Variable `GARMIN_LAMBDA_PANEL=garmin-claude-panel` en el entorno de producción (`aws amplifygen3 var`), y después
    `aws amplifygen3 deploy --app garmin-claude --env production` desde una copia limpia del commit.
 
+## Cuenta de acceso (T032)
+
+Solo entra la cuenta enlazada con `garmin.users.id = 1`: el puente exige `username = 'auth:<id de Amplify>'`. La
+contraseña la escribe el propietario en un aviso oculto; no pasa por el chat, ficheros ni registros.
+
+1. Crear el usuario (pide la contraseña sin enseñarla):
+
+   ```powershell
+   aws amplifygen3 backend user create --app garmin-claude --env production --email <tu correo> --email-verified
+   ```
+
+   La salida da su `id`.
+
+2. Enlazarlo con los datos (sustituye `<id>`):
+
+   ```powershell
+   aws amplifygen3 db query --app garmin-claude --env production "UPDATE garmin.users SET username = 'auth:<id>' WHERE id = 1 RETURNING id"
+   ```
+
+   Si el `.env` del PC usa `GARMIN_USUARIO`, cambiarlo al mismo valor; sin esa variable, el PC sigue funcionando
+   (toma el único usuario).
+
+3. Cerrar los registros, para que nadie más pueda crearse una cuenta: un fichero con
+   `{"emailAndPassword": {"enabled": true, "disableSignUp": true}}` y
+
+   ```powershell
+   aws amplifygen3 env edit --app garmin-claude --env production --auth-config <fichero>
+   ```
+
+   Se aplica en el siguiente despliegue. Los usuarios se siguen creando con el paso 1.
+
+4. Entrar en `https://garmin-claude.amplify.app` con ese correo y contraseña.
+
+Para cambiar la contraseña: `aws amplifygen3 backend user edit`. Para quitar el acceso: `backend user delete`.
+
 ## Comprobar
 
 - Las 10 pestañas en `https://garmin-claude.amplify.app`, en escritorio y a 375 px, sin errores de consola.

@@ -42,10 +42,11 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 - [X] T002 [P] Verificar `backend-node/apuntes.mts` y `backend-node/api.mts` (notas, comidas, peso) contra
   `backend/app/services/apuntes_service.py` y `peso_service.py`: mismos códigos, mensajes y límites. Corregidas
   cinco diferencias y propuestas tres excepciones ([excepciones.md](excepciones.md))
-- [ ] T003 [P] Verificar el adaptador `app/api/v1/[...path]/route.js`: sesión, cookie `__Host-garmin`, propietario
-  `users.id = 1`, cabecera `X-Notas` y `Origin`
-- [ ] T004 [P] Verificar `frontend/src/api/client.ts`: en `http` local sigue llamando a `127.0.0.1:5182` y omite
-  credenciales fuera de `https`
+- [X] T003 [P] Verificar el adaptador `app/api/v1/[...path]/route.js`: sesión, cookie `__Host-garmin`, propietario
+  `users.id = 1`, cabecera `X-Notas` y `Origin`. Corregidos: límite del login sin `Content-Length`, JSON roto
+  (422 en vez de 503), forma de `ApiError` y `code` del 503 de autenticación; 9 casos con peticiones simuladas
+- [X] T004 [P] Verificar `frontend/src/api/client.ts`: en `http` local sigue llamando a `127.0.0.1:5182` y no
+  envía cookies (5180 → 5182 es otro origen); en `https` usa su propio origen
 
 **Punto de control**: lo heredado está comprobado o tiene sus correcciones apuntadas
 
@@ -82,7 +83,8 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 - [ ] T011 [US1] Pruebas negativas en `backend-node/seguridad.test.mts` para todas las rutas
 - [ ] T012 [US1] Comprobar que la API de datos directa de Amplify no da acceso al esquema `garmin`
   (`REVOKE`, roles y RLS en `migrations/`); corregir si lo da
-- [ ] T013 [US1] Protección CSRF de las escrituras y caducidad de la cookie documentadas en `ARQUITECTURA.md`
+- [ ] T013 [US1] Protección CSRF de las escrituras y caducidad de la cookie documentadas en `ARQUITECTURA.md`;
+  cierre de sesión (`/api/v1/logout`) y freno a intentos repetidos de login si Amplify no lo da (hallado en T003)
 
 **Punto de control**: nadie más que el propietario accede
 
@@ -157,7 +159,8 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
   nube, sin debilitar el modo local (D4). **Requiere aprobación del propietario**
 - [ ] T031 [US5] Despliegue de prueba en Amplify con datos sintéticos; medir duración y cuotas
 - [ ] T032 [US5] Guion de traslado en `backend-node/traslado/`: copia de la base local, restauración en Amplify,
-  relleno de `detalle_compacto` y reconciliación de recuentos por tabla. **El traslado real solo con permiso
+  `users.id = 1` con `username = 'auth:<id de Amplify>'` (lo exige el adaptador, T003) y reconciliación de
+  recuentos por tabla. **El traslado real solo con permiso
   expreso del propietario**
 - [ ] T033 [US5] Una sola fuente de escritura durante el cambio y vuelta atrás documentada
 

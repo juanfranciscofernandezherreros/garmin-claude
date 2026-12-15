@@ -19,11 +19,36 @@ async function sql(query, values) {
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'private, no-store' } });
 }
+// Misma forma que ApiError de FastAPI (spec 0103, T003).
+const fallo = (status, code, message) => json({code, message, request_id: null, field_errors: null}, status);
+const LIMITE_LOGIN = 4096;
+
+// Lee el cuerpo del login sin pasar de LIMITE_LOGIN bytes, aunque falte Content-Length. null si no es válido.
+async function credenciales(request) {
+  const lector = request.body?.getReader();
+  if (!lector) return null;
+  const partes = [];
+  let total = 0;
+  for (;;) {
+    const { value, done } = await lector.read();
+    if (done) break;
+    total += value.length;
+    if (total > LIMITE_LOGIN) { await lector.cancel(); return null; }
+    partes.push(value);
+  }
+  try {
+    const datos = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(partes)));
+    const { email, password } = datos ?? {};
+    return typeof email === 'string' && typeof password === 'string' ? { email, password } : null;
+  } catch {
+    return null;
+  }
+}
 
 async function handle(request) {
   const { pathname, origin } = new URL(request.url);
   const action = pathname.split('/').pop();
-  const deny = () => json({code:'prohibido',message:'Inicia sesión con la cuenta propietaria.'},403);
+  const deny = () => fallo(403, 'prohibido', 'Inicia sesión con la cuenta propietaria.');
   if (pathname === '/api/v1/health' && request.method === 'GET') return json({status:'ok',api_version:'v1'});
   if (request.headers.get('x-notas') !== '1' ||
       (request.method !== 'GET' && request.headers.get('origin') !== origin)) return deny();
@@ -35,15 +60,14 @@ async function handle(request) {
     const headers = {origin:base.origin,apikey:process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY,'content-type':'application/json'};
     let body;
     if (login) {
-      if (Number(request.headers.get('content-length')) > 4096) return deny();
-      const {email,password} = await request.json();
-      if (typeof email !== 'string'||typeof password !== 'string') return deny();
-      body = JSON.stringify({email,password});
+      const datos = await credenciales(request);
+      if (!datos) return fallo(422, 'validacion', 'Datos no válidos.');
+      body = JSON.stringify(datos);
     } else headers.cookie = Buffer.from(cookie,'base64url').toString();
     const auth = await fetch(new URL(login ? '/auth/sign-in/email' : '/auth/get-session', base),{
       headers, method: login?'POST':'GET',body,cache:'no-store',redirect:'error'
     });
-    if (!auth.ok) return auth.status >= 500 ? json({message:'Autenticación no disponible.'},503) : deny();
+    if (!auth.ok) return auth.status >= 500 ? fallo(503, 'sin_autenticacion', 'Autenticación no disponible.') : deny();
     const session = await auth.json();
     if (!session?.user?.id) return deny();
     const [owner] = await sql("SELECT id FROM garmin.users WHERE username=$1 AND id=1", ['auth:'+session.user.id]);
@@ -61,7 +85,7 @@ async function handle(request) {
     }
     return api(sql,async()=>Number(owner.id),origin,sync)(request);
   } catch {
-    return json({code:'sin_base',message:'No se pudo conectar con el servicio privado.'},503);
+    return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');
   }
 }
 export {handle as GET,handle as POST,handle as PUT,handle as PATCH,handle as DELETE};

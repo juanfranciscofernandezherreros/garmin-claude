@@ -1,4 +1,5 @@
 import path from 'node:path';
+import os from 'node:os';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
@@ -13,5 +14,10 @@ export default defineConfig({
   resolve: { alias: { '@': path.join(raiz, 'src') } },
   server: { host: '127.0.0.1', port: 5180, strictPort: true },
   preview: { host: '127.0.0.1', port: 5180, strictPort: true },
-  build: { outDir: 'dist-react', emptyOutDir: true, sourcemap: false },
+  cacheDir: path.join(os.tmpdir(), 'garmin-claude-vite'),
+  build: {
+    outDir: process.env.BUILD_OUT_DIR ?? path.join(os.tmpdir(), 'garmin-claude-dist'),
+    emptyOutDir: true,
+    sourcemap: false,
+  },
 });

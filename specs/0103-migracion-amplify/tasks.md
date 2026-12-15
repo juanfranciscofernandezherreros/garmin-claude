@@ -107,6 +107,10 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 
 **Prueba independiente**: el arnés de T007 en verde para cada operación
 
+> **En espera (15/12/2026)**: la decisión D2 propone ejecutar el Python en Lambda en lugar de portarlo
+> ([diseno-lambda.md](diseno-lambda.md)). Si el propietario la aprueba, T014–T022 se sustituyen por las tareas de
+> Lambda; si no, siguen como están.
+
 - [ ] T014 [P] [US2] Báscula (operaciones 14–16) en `backend-node/bascula.mts`, desde `bascula_service.py` y
   `calculations/bascula.py`
 - [ ] T015 [P] [US2] Seguimiento (17–19) en `backend-node/seguimiento.mts`, desde `repositories/seguimiento.py`

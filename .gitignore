@@ -42,3 +42,6 @@ certs/
 .specify/extensions/.cache/
 # Caché del catálogo de integraciones de Spec Kit (spec 0082)
 .specify/integrations/.cache/
+
+# Paquete de la Lambda del panel (spec 0103): se genera con infra/construir.py
+infra/build/

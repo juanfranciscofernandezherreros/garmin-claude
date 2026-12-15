@@ -1,3 +1,5 @@
+import { quitarEspacios } from "./python.mts";
+
 type Consulta = (
   sql: string,
   valores: (string | number)[],
@@ -64,7 +66,7 @@ export function apuntes(
       );
       valores.push(momento);
     }
-    const limpio = texto.trim();
+    const limpio = quitarEspacios(texto);
     validar(
       limpio && [...limpio].length <= 2000,
       "El texto debe tener entre 1 y 2000 caracteres.",

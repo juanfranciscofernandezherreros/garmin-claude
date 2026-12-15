@@ -4,6 +4,8 @@ import { api } from '../../../../backend-node/api.mts';
 import { sincronizador } from '../../../../backend-node/sync.mts';
 
 export const dynamic = 'force-dynamic';
+// pg devuelve BIGINT como texto; pg8000 (Python) como entero. Los id del contrato son enteros (spec 0103, T002).
+pg.types.setTypeParser(20, (v) => { const n = Number(v); return Number.isSafeInteger(n) ? n : v; });
 let pool;
 const sync = sincronizador(1);
 async function sql(query, values) {

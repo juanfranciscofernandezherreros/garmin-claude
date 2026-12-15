@@ -68,4 +68,25 @@ test("API privada y pesajes separados por origen", async (t) => {
   assert.deepEqual(await (await pedir("peso")).json(), {
     items: [{ fecha: "2020-01-01", kg: 71, origen: "garmin" }],
   });
+
+  // Equivalencia con FastAPI (spec 0103, T002)
+  const mala = await pedir("peso/2020-02-30", "PUT", { kg: "70" });
+  assert.equal(mala.status, 422, "el cuerpo se valida antes que la fecha");
+  assert.deepEqual(await mala.json(), {
+    code: "validacion",
+    message: "Datos no válidos.",
+    request_id: null,
+    field_errors: null,
+  });
+  assert.equal((await pedir("peso/2020-02-30", "PUT", { kg: 70 })).status, 400);
+  assert.deepEqual(await (await pedir(ruta, "PUT", { kg: 72.25 })).json(), {
+    fecha: "2020-01-01",
+    origen: "manual",
+    kg: 72.2,
+  });
+  assert.equal(
+    (await pedir("notas/1000000000000000", "PATCH", { texto: " " })).status,
+    422,
+    "id fuera de rango antes que la regla del texto",
+  );
 });

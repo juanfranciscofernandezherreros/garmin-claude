@@ -78,9 +78,11 @@ necesita aprobación; `login` es imprescindible, `resumen` debería desaparecer 
 - **Tablas**: las 18 de `main` están en la migración de la rama (`users`, `roles`, `users_roles`, `actividades`,
   `diario`, `metricas`, `cargas`, `pesos`, `bascula`, `notas`, `comidas`, `seguimiento`, `plan`,
   `plan_historial`, `plan_sesiones`, `importaciones_pdf`, `sesiones_pdf`, `publicaciones_pdf`).
-- **Diferencias**: la migración omite dos `DROP TRIGGER IF EXISTS` (inocuos en una base nueva) y el
-  `UPDATE … SET detalle = detalle` que rellena `detalle_compacto` en datos ya existentes. **Al migrar datos hay
-  que ejecutar ese relleno**, o las actividades antiguas no tendrán el detalle compacto.
+- **Diferencias** (verificado en T001): solo el comentario inicial, dos `DROP TRIGGER IF EXISTS` (inocuos en
+  una base nueva) y el `UPDATE … SET detalle = detalle` que rellena `detalle_compacto` en bases anteriores a esa
+  columna. No hace falta al importar: el disparador `actividades_detalle_compacto` es `BEFORE INSERT` y lo
+  calcula para cada fila. La migración no es idempotente (sin los `DROP`), lo que es correcto para una migración
+  que se aplica una sola vez.
 - **Aislamiento**: `main` activa RLS en las tablas sin políticas (solo entra el propietario de la base) y filtra
   cada consulta por `usuario_actual()`. La rama filtra por el `user_id` de la sesión y hace `REVOKE` al esquema
   para `PUBLIC`. **Falta demostrar** que ni una sesión anónima ni la «API de datos directa» de Amplify pueden leer

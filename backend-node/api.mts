@@ -1,4 +1,5 @@
 import { apuntes, ErrorApunte } from "./apuntes.mts";
+import { redondear1 } from "./python.mts";
 import type { sincronizador } from "./sync.mts";
 
 type Consulta = Parameters<typeof apuntes>[0];
@@ -13,8 +14,9 @@ function respuesta(datos: unknown, status = 200) {
     },
   });
 }
+// Misma forma que ApiError de FastAPI: los cuatro campos siempre presentes.
 function error(status: number, code: string, message: string) {
-  return respuesta({ code, message }, status);
+  return respuesta({ code, message, request_id: null, field_errors: null }, status);
 }
 async function cuerpo(req: Request) {
   const lector = req.body?.getReader();
@@ -102,6 +104,13 @@ export function api(
           });
         }
         if (id && (metodo === "PUT" || metodo === "DELETE")) {
+          // FastAPI valida el cuerpo (422) antes de que el servicio mire la fecha (400).
+          const body = metodo === "PUT" ? await cuerpo(req) : null;
+          if (
+            metodo === "PUT" &&
+            (typeof body?.kg !== "number" || Object.keys(body).length !== 1)
+          )
+            return error(422, "validacion", "Datos no válidos.");
           if (
             !/^\d{4}-\d\d-\d\d$/.test(id) ||
             id.startsWith("0000") ||
@@ -118,16 +127,13 @@ export function api(
               ? respuesta({ fecha: id })
               : error(404, "no_existe", "No hay ningún pesaje a mano ese día.");
           }
-          const body = await cuerpo(req);
-          if (typeof body?.kg !== "number" || Object.keys(body).length !== 1)
-            return error(422, "validacion", "Datos no válidos.");
           if (id > hoy)
             return error(
               400,
               "regla",
               "No se apunta un peso de un día que no ha llegado.",
             );
-          const kg = Number(body.kg.toFixed(1));
+          const kg = redondear1(body.kg);
           if (!(kg >= 30 && kg <= 250))
             return error(400, "regla", "El peso debe estar entre 30 y 250 kg.");
           await sql(
@@ -146,7 +152,8 @@ export function api(
         if (!id && metodo === "GET") return respuesta(await repo.listar());
         if (!id && metodo === "POST")
           return respuesta(await repo.crear(await cuerpo(req)));
-        if (id && !/^\d+$/.test(id))
+        // Como Path(ge=0, le=999_999_999_999_999) de FastAPI: 422 antes de leer el cuerpo.
+        if (id && (!/^\d+$/.test(id) || Number(id) > 999_999_999_999_999))
           return error(422, "validacion", "Datos no válidos.");
         if (id && metodo === "PATCH")
           return respuesta(await repo.cambiar(Number(id), await cuerpo(req)));

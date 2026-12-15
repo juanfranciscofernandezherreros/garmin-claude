@@ -37,10 +37,11 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 
 **Objetivo**: dejar verificado lo ya hecho antes de construir encima
 
-- [ ] T001 Verificar el esquema `migrations/20261215170000_garmin.sql` frente a `backend/db/schema.sql`: mismas 18
-  tablas, índices y restricciones; añadir el relleno de `detalle_compacto` para datos importados (mapa §5)
-- [ ] T002 [P] Verificar `backend-node/apuntes.mts` y `backend-node/api.mts` (notas, comidas, peso) contra
-  `backend/app/services/apuntes_service.py` y `peso_service.py`: mismos códigos, mensajes y límites
+- [X] T001 Verificar el esquema `migrations/20261215170000_garmin.sql` frente a `backend/db/schema.sql`: mismas 18
+  tablas, índices, restricciones, RLS y `REVOKE`; el relleno de `detalle_compacto` no hace falta (mapa §5)
+- [X] T002 [P] Verificar `backend-node/apuntes.mts` y `backend-node/api.mts` (notas, comidas, peso) contra
+  `backend/app/services/apuntes_service.py` y `peso_service.py`: mismos códigos, mensajes y límites. Corregidas
+  cinco diferencias y propuestas tres excepciones ([excepciones.md](excepciones.md))
 - [ ] T003 [P] Verificar el adaptador `app/api/v1/[...path]/route.js`: sesión, cookie `__Host-garmin`, propietario
   `users.id = 1`, cabecera `X-Notas` y `Origin`
 - [ ] T004 [P] Verificar `frontend/src/api/client.ts`: en `http` local sigue llamando a `127.0.0.1:5182` y omite

@@ -829,6 +829,15 @@ def topologia(raiz=None):
     activos = [*(base / "backend" / "app").rglob("*.py"), *base.glob("*.bat"), base / ".env.example"]
     errores += [f"{f.relative_to(base).as_posix()} nombra la base remota anterior" for f in activos
                 if f.is_file() and re.search(r"(?i)supabase", f.read_text(encoding="utf-8", errors="replace"))]
+    # Spec 0103: el modo amplify solo admite *.db.amplify.app, con TLS verificado y el token de la CLI de AWS
+    conexion = base / "backend" / "app" / "repositories" / "connection.py"
+    texto = conexion.read_text(encoding="utf-8") if conexion.is_file() else ""
+    for marca, motivo in ((r'\.db\.amplify\.app")', "solo hosts *.db.amplify.app"),
+                          ("ssl.CERT_REQUIRED", "TLS verificado"), ("check_hostname, contexto.verify_mode = True",
+                                                                   "comprobación del nombre del host"),
+                          ('"db", "token"', "token temporal de la CLI de AWS")):
+        if texto and marca not in texto:
+            errores.append(f"backend/app/repositories/connection.py ya no garantiza en modo amplify: {motivo}")
     de_react, modulos = _arquitectura_react(base)
     errores += de_react
     print(f"  {len(CAPAS_BACKEND)} capas del backend, {len(ficheros)} ficheros del frontend y {modulos} módulos de React")

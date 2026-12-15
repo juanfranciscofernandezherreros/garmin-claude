@@ -1,5 +1,7 @@
 # AGENTS.md — contrato común de los agentes
 
+**Excepción aprobada por el propietario exclusivamente para 0103-migracion-amplify.** Codex puede diseñar, implementar, probar y documentar esta migración a TypeScript sin traspaso obligatorio a Claude Code. La autorización cubre el plan inicial de 0103. Se mantienen los controles de privacidad, auditoría independiente, publicación y merge. Objetivo de 0 €/mes, sin activar servicios de pago. Esta excepción prevalece sobre las reglas de reparto de roles para 0103 y caduca al cerrar el cambio.
+
 **Excepción aprobada, solo 0096:** consultar la sección «Excepción temporal aprobada: programa 0096» de la constitución y `specs/0096-auditoria-rendimiento/planificacion-futura/DECISIONES-DEFINITIVAS.md`. En esa rama se amplía la spec activa y se ejecuta A–N sin crear nuevas ramas ni pedir otra vez las aprobaciones. Pruebas de aceptación agrupadas al final de todas las implementaciones; no se aplazan hooks, seguridad, diagnósticos previos imprescindibles, validaciones focalizadas necesarias ni auditorías obligatorias. Commits locales y registro de decisiones; corrección autónoma dentro de alcance, objetivos de rendimiento no alcanzados se registran, nuevos defectos fuera de alcance al backlog. No se relajan privacidad, equivalencia, verificación ni puerta de auditoría. No push de implementación ni merge sin permiso específico. Las instrucciones ordinarias de abajo se aplican salvo esta excepción expresa, que caduca al cerrar 0096.
 
 

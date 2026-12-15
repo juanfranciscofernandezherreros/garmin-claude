@@ -1,5 +1,8 @@
-"""La conexión solo admite la base local (specs 0088 y 0091). .env ficticio y pg8000 falso: ni red ni .env real."""
+"""La conexión solo admite la base local o la de Amplify con TLS (specs 0088, 0091 y 0103). .env ficticio, pg8000 y
+CLI de AWS falsos: ni red, ni AWS, ni .env real."""
+import json
 import os
+import ssl
 import sys
 import tempfile
 import types
@@ -14,10 +17,20 @@ CLAVE = "Cl4ve?Sec#reta"  # ficticia, con caracteres que rompen urlsplit
 CODIFICADA = "Cl4ve%3FSec%23reta"
 LOCAL = f"postgresql://postgres:{CODIFICADA}@127.0.0.1:5432/garmin"
 REMOTA = f"postgresql://postgres.x:{CODIFICADA}@aws-0-eu.pooler.example.com:5432/postgres"
+TOKEN = "token-ficticio-de-prueba"
 
 
 class ConexionTest(unittest.TestCase):
-    def conectar(self, env, fallar=False):
+    def setUp(self):
+        connection._token.update(clave=None, datos=None, hasta=0.0)
+        # Ninguna prueba ejecuta la CLI de AWS real: si alguna lo intenta sin su simulación, falla.
+        def prohibida(*_, **__):
+            raise AssertionError("una prueba ha intentado ejecutar un programa real")
+        parche = mock.patch.object(connection.subprocess, "run", prohibida)
+        parche.start()
+        self.addCleanup(parche.stop)
+
+    def conectar(self, env, fallar=False, veces=1):
         """(argumentos con los que se habría conectado, mensaje de error) con ese .env."""
         llamadas = []
 
@@ -31,12 +44,89 @@ class ConexionTest(unittest.TestCase):
             Path(carpeta, ".env").write_text(env, encoding="utf-8")
             with mock.patch.object(connection, "ROOT", Path(carpeta)), mock.patch.dict(os.environ), \
                     mock.patch.dict(sys.modules, {"pg8000": types.SimpleNamespace(native=nativa), "pg8000.native": nativa}):
-                os.environ.pop("GARMIN_DB_URL", None)
+                for v in ("GARMIN_DB_URL", "GARMIN_DB_MODO", "GARMIN_AMPLIFY_APP", "GARMIN_AMPLIFY_ENV"):
+                    os.environ.pop(v, None)
                 try:
-                    connection.conectar()
+                    for _ in range(veces):
+                        connection.conectar()
                     return llamadas, None
                 except PlanError as e:
                     return llamadas, str(e)
+
+    # ---------------------------------------------------------------- modo amplify (spec 0103, T042)
+    def amplify(self, respuesta=None, codigo=0, env="GARMIN_DB_MODO=amplify\n", **kw):
+        """Conecta en modo amplify con una CLI de AWS simulada. Devuelve (conexiones, error, órdenes de la CLI)."""
+        ordenes = []
+        datos = {"host": "garmin-claude.db.amplify.app", "port": 5432, "user": "amplify_admin", "database": "amplify",
+                 "token": TOKEN, "expiresAt": "2999-01-01T00:00:00Z"}
+        if respuesta is not None:
+            datos = respuesta
+
+        def ejecutar(orden, **_):
+            ordenes.append(orden)
+            salida = datos if isinstance(datos, str) else json.dumps({"data": datos})
+            return types.SimpleNamespace(returncode=codigo, stdout=salida, stderr=f"fallo con {TOKEN}")
+
+        with mock.patch.object(connection.subprocess, "run", ejecutar), \
+                mock.patch.object(connection.shutil, "which", lambda _: "aws"):
+            llamadas, error = self.conectar(env, **kw)
+        return llamadas, error, ordenes
+
+    def test_amplify_conecta_con_tls_verificado_y_el_token_de_la_cli(self):
+        llamadas, error, ordenes = self.amplify()
+        self.assertIsNone(error)
+        kw = llamadas[0]
+        self.assertEqual((kw["host"], kw["user"], kw["database"], kw["password"]),
+                         ("garmin-claude.db.amplify.app", "amplify_admin", "amplify", TOKEN))
+        self.assertTrue(kw["ssl_context"].check_hostname)
+        self.assertEqual(kw["ssl_context"].verify_mode, ssl.CERT_REQUIRED)
+        self.assertEqual(ordenes[0][1:], ["amplifygen3", "db", "token", "--app", "garmin-claude", "--env", "production",
+                                         "--output", "json"])
+
+    def test_amplify_reutiliza_el_token_mientras_vale(self):
+        llamadas, error, ordenes = self.amplify(veces=3)
+        self.assertEqual((len(llamadas), len(ordenes), error), (3, 1, None))
+
+    def test_amplify_ignora_la_cadena_local_y_elige_app_y_entorno(self):
+        env = f"GARMIN_DB_MODO=amplify\nGARMIN_DB_URL={LOCAL}\nGARMIN_AMPLIFY_APP=otra\nGARMIN_AMPLIFY_ENV=preview\n"
+        llamadas, error, ordenes = self.amplify(env=env)
+        self.assertIsNone(error)
+        self.assertEqual(llamadas[0]["host"], "garmin-claude.db.amplify.app")
+        self.assertIn("otra", ordenes[0])
+        self.assertIn("preview", ordenes[0])
+
+    def test_amplify_rechaza_un_host_que_no_es_de_amplify(self):
+        for host in ("evil.example.com", "garmin.db.amplify.app.evil.com", "127.0.0.1", "x.backend.amplify.app"):
+            respuesta = {"host": host, "port": 5432, "user": "u", "database": "d", "token": TOKEN,
+                         "expiresAt": "2999-01-01T00:00:00Z"}
+            llamadas, error, _ = self.amplify(respuesta)
+            self.assertEqual(llamadas, [], host)
+            self.assertIn("db.amplify.app", error)
+
+    def test_amplify_sin_sesion_de_aws_avisa_sin_mostrar_nada_de_la_cli(self):
+        llamadas, error, _ = self.amplify(codigo=1)
+        self.assertEqual(llamadas, [])
+        self.assertIn("aws login", error)
+        self.assertNotIn(TOKEN, error)
+
+    def test_amplify_respuesta_rara_o_fallo_al_conectar_no_muestran_el_token(self):
+        for rara in ("no es json", {"host": "garmin-claude.db.amplify.app"}):
+            llamadas, error, _ = self.amplify(rara)
+            self.assertEqual(llamadas, [])
+            self.assertIn("no se entiende", error)
+        llamadas, error, _ = self.amplify(fallar=True)
+        self.assertEqual(error, "no se puede conectar con la base de Amplify (ConnectionError)")
+        self.assertNotIn(TOKEN, error)
+
+    def test_un_modo_desconocido_se_rechaza(self):
+        llamadas, error = self.conectar(f"GARMIN_DB_MODO=remota\nGARMIN_DB_URL={REMOTA}\n")
+        self.assertEqual(llamadas, [])
+        self.assertIn("GARMIN_DB_MODO", error)
+
+    def test_amplify_no_admite_nombres_de_app_raros(self):
+        llamadas, error, ordenes = self.amplify(env="GARMIN_DB_MODO=amplify\nGARMIN_AMPLIFY_APP=--debug x\n")
+        self.assertEqual((llamadas, ordenes), ([], []))
+        self.assertIn("no son válidos", error)
 
     def test_los_hosts_de_loopback_conectan_sin_tls(self):
         for host in ("localhost", "127.0.0.1", "[::1]"):

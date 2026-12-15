@@ -3,7 +3,7 @@
 **Excepción aprobada, solo 0096:** consultar la sección «Excepción temporal aprobada: programa 0096» de la constitución y `specs/0096-auditoria-rendimiento/planificacion-futura/DECISIONES-DEFINITIVAS.md`. En esa rama se amplía la spec activa y se ejecuta A–N sin crear nuevas ramas ni pedir otra vez las aprobaciones. Pruebas de aceptación agrupadas al final de todas las implementaciones; no se aplazan hooks, seguridad, diagnósticos previos imprescindibles, validaciones focalizadas necesarias ni auditorías obligatorias. Commits locales y registro de decisiones; corrección autónoma dentro de alcance, objetivos de rendimiento no alcanzados se registran, nuevos defectos fuera de alcance al backlog. No se relajan privacidad, equivalencia, verificación ni puerta de auditoría. No push de implementación ni merge sin permiso específico. Las instrucciones ordinarias de abajo se aplican salvo esta excepción expresa, que caduca al cerrar 0096.
 
 
-Panel personal de entrenamiento: descarga Garmin Connect, guarda en un PostgreSQL local y genera un dashboard
+Panel personal de entrenamiento: descarga Garmin Connect, guarda en PostgreSQL (local o Amplify) y genera un dashboard
 (una sola web de React conectada a la API local) para preparar la Media Maratón de Madrid del 4 de abril de 2027.
 
 ## Stack
@@ -11,7 +11,9 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en un PostgreSQ
   cálculos, servicios, repositorios (`pg8000`, esquema `garmin`, upsert, RLS) y las órdenes en `backend/app/cli/`
   (`garmin_sync.py`, `garmin_details.py`, `garmin_login.py`, `datos.py`, `plan.py`,
   `servidor_local.py`, `dashboard_al_dia.py`). Esquema y migraciones en `backend/db/`.
-- Única base: el PostgreSQL local, `GARMIN_DB_URL` en `.env`; solo loopback, sin base remota ni de reserva.
+- Una sola base, en dos modos (`GARMIN_DB_MODO`, spec 0103): `local`, el PostgreSQL local con `GARMIN_DB_URL` y solo
+  loopback; o `amplify`, la base de Amplify (`*.db.amplify.app`, TLS verificado, token de `aws amplifygen3 db token`
+  al conectar, nunca guardado). Sin base de reserva. Garmin (sincronizar y escribir) solo desde este PC.
 - `frontend/`: web en React/TypeScript que solo pinta (spec 0093); `montaje.py` compila y deja
   `frontend/dist/` (necesita Node); `ui/*.js` solo es referencia de las pruebas de equivalencia. `comprobar.py topologia` y `contrato` lo vigilan.
 - Dashboard local: API en 127.0.0.1:5182 y página en 127.0.0.1:5180.

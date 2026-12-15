@@ -66,7 +66,7 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
   `backend/tests/unit/` sin red. **Depende de la enmienda aprobada (T030)**
 - [X] T043 `comprobar.py` (topología y privacidad): admitir el modo nube solo con esas condiciones
   (depende de T042)
-- [ ] T044 (se hace en T052) Retirar la sincronización de la nube: quitar `backend-node/garmin.mts`, `backend-node/sync.mts`, sus
+- [X] T044 (se hace en T052) Retirar la sincronización de la nube: quitar `backend-node/garmin.mts`, `backend-node/sync.mts`, sus
   pruebas y `GARMIN_PERSONAL_API_KEY`; en la nube, `POST /api/v1/sync` responde 503 `sin_sincronizar` «Sincroniza
   desde el PC» (excepción E4)
 - [X] T006 Verificar el plan gratuito de Amplify (D5): tamaño de la base con índices, límites de ejecución y
@@ -76,8 +76,8 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
   `backend/tests/fixtures/`, los pasa por Python (FastAPI con base sintética) y por TypeScript (PGlite) y compara
   las respuestas JSON
 - [ ] T008 Validación de contrato: cada respuesta TypeScript se valida contra `docs/openapi-v1.json`
-- [ ] T009 Servir el React de `frontend/` en `/` desde Next.js (`app/`, `next.config.mjs`) y mostrar el login solo
-  sin sesión (D7); retirar la página provisional `app/page.jsx` y la ruta `/api/v1/resumen` (D6)
+- [X] T009 Servir el React de `frontend/` desde Next.js y mostrar el login solo sin sesión (D7): `/` redirige a
+  `/panel/` con sesión y enseña `app/entrar.jsx` sin ella; retirada la página provisional y `/api/v1/resumen` (D6)
 - [ ] T010 Añadir `POST /api/v1/login` a `docs/openapi-v1.json` y regenerar `frontend/src/api/generated/schema`
   (D6; cambio de contrato pendiente de aprobación)
 
@@ -118,11 +118,11 @@ en [plan-lambda.md](plan-lambda.md). Las antiguas T014–T022 (portar a Node) qu
   defensas de T042; prueba con un servicio falso, sin red
 - [X] T050 [US2] Equivalencia: las mismas peticiones a la API local y a la entrada de Lambda (en local) con base
   sintética dan respuestas idénticas; respuestas grandes comprimidas (L7)
-- [ ] T051 [US2] Plantilla `infra/template.yaml` (SAM) y `infra/README.md`: función `python3.14`, rol mínimo (L5),
+- [X] T051 [US2] Plantilla `infra/template.yaml` (SAM) y `infra/README.md`: función `python3.14`, rol mínimo (L5),
   sin URL pública (L1), permiso de invocación solo para Amplify, registros 14 días
-- [ ] T052 [US2] Puente en `app/api/v1/[...path]/route.js` con `@aws-sdk/client-lambda` (L2, L8); retirar
+- [X] T052 [US2] Puente en `app/api/v1/[...path]/route.js` con `@aws-sdk/client-lambda` (L2, L8); retirar
   `backend-node/api.mts`, `apuntes.mts`, `garmin.mts`, `sync.mts` y sus pruebas (incluye T044)
-- [ ] T053 [US2] Enmienda menor del principio II (7.0.0 → 7.1.0), `privacidad.md` y `CLAUDE.md`: la API de Amplify
+- [X] T053 [US2] Enmienda menor del principio II (7.0.0 → 7.1.0), `privacidad.md` y `CLAUDE.md`: la API de Amplify
   puede ejecutar el Python de `backend/` en una Lambda privada con permisos mínimos
 - [ ] T054 [US2] Despliegue autorizado por el propietario: `sam deploy` y despliegue de Amplify; las 10 pestañas en
   `https://garmin-claude.amplify.app` (escritorio y 375 px, sin errores) y pruebas negativas (sin sesión, otra

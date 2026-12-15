@@ -47,7 +47,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build --configLoader native",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint .",

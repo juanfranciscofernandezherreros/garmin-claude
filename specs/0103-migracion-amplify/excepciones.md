@@ -9,6 +9,7 @@ motivo. Las demás diferencias encontradas se corrigen en el código y se prueba
 | E1 | Python (`date.fromisoformat`, 3.11+) también admite fechas ISO compactas o por semana (`20261215`, `2026-W50-2`) y las guarda como `AAAA-MM-DD`; TypeScript solo admite `AAAA-MM-DD` y responde 400 «La fecha no es válida.» | Notas, comidas, peso (y las rutas con fecha que se porten) | La web siempre envía `AAAA-MM-DD`; las otras formas son un efecto no buscado de Python. Igualarlas complica la validación sin beneficio | propuesta, pendiente de aprobación |
 | E2 | En un 422, FastAPI rellena `field_errors` con el mensaje de Pydantic de cada campo; TypeScript devuelve `field_errors: null` | Todas las rutas | Los mensajes de Pydantic están en inglés y dependen de su versión; la web solo enseña `message` | propuesta, pendiente de aprobación |
 | E3 | Un número decimal sin parte fraccionaria se serializa `72.0` en Python y `72` en JavaScript | Peso, báscula y cualquier campo `float` | Mismo valor numérico en JSON; la web lo lee igual | propuesta, pendiente de aprobación |
+| E4 | En la nube, sincronizar (13), plan en Garmin (31), interpretar PDF (32) y publicar o programar (34, 35) responden 503 «Solo desde el PC»; en el PC funcionan igual que hoy | Esas cinco operaciones | Decisión D1 = A (15/12/2026): Garmin y Ollama solo desde el PC | aprobada con D1 (15/12/2026) |
 
 ## Diferencias encontradas y corregidas (T002)
 

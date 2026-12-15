@@ -9,3 +9,15 @@ El propietario debe consultar y editar su panel sin depender del PC, con acceso 
 - La sincronización debe recuperar la sesión sin intervención habitual, evitar duplicados y avisar si requiere autenticar de nuevo. Ninguna prueba escribe en Garmin real.
 - La interpretación de PDF con Ollama permanece inicialmente en local. No retirar la versión local ni declarar paridad completa mientras falte esa función.
 - Verificar plan Basic, tamaño con índices y margen de crecimiento antes de migrar datos. Si falta capacidad, detener la publicación y comunicar el límite.
+
+## Decisiones del propietario
+
+| Fecha | ID | Decisión |
+|---|---|---|
+| 15/12/2026 | D1 | Opción A de [research.md](research.md): la sincronización con Garmin y las escrituras en Garmin siguen en el PC (Python) y escriben en la base de Amplify; la nube sirve el panel y los apuntes. Sincronizar, plan en Garmin y PDF responden en la nube «Solo desde el PC» (excepción E4 de [excepciones.md](excepciones.md)). |
+
+## Registro de cambios de la spec
+
+- 15/12/2026: el propietario autoriza la migración y el plan inicial.
+- 15/12/2026: inventario en [mapa.md](mapa.md) y tareas en [tasks.md](tasks.md); verificada la fase 1 (T001–T004) y la capacidad (T006).
+- 15/12/2026: decisión D1 = A tras comprobar que la API personal de Garmin es de solo lectura y no cubre todo (T005). La enmienda de la constitución que exige queda propuesta en [enmienda-constitucion.md](enmienda-constitucion.md), pendiente de aprobación.

@@ -27,8 +27,9 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 - **US1 (P1)** El propietario entra con su cuenta; una sesión anónima o de otra cuenta no lee ni cambia nada,
   tampoco por la API de datos directa.
 - **US2 (P1)** La web es la de `main`, con sus 10 pestañas, y las 35 operaciones del contrato devuelven lo mismo.
-- **US3 (P2)** La sincronización recupera la sesión sola, no duplica y avisa si hay que autenticar de nuevo.
-- **US4 (P3)** Las escrituras en Garmin piden la misma confirmación; el PDF con Ollama sigue en local.
+- **US3 (P2)** La sincronización (desde el PC, decisión D1 = A) recupera la sesión sola, no duplica y avisa si
+  hay que autenticar de nuevo.
+- **US4 (P3)** Las escrituras en Garmin y el PDF con Ollama siguen en el PC; la nube lo explica.
 - **US5 (P2)** El plan gratuito aguanta la base; los datos se trasladan con copia y recuentos verificados.
 
 ---
@@ -56,11 +57,18 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 
 **Objetivo**: viabilidad, arnés de equivalencia y el panel servido en `/`
 
-- [ ] T005 Viabilidad de Garmin en Node 24 (decisión D1 del mapa): comprobar si existe el acceso por clave
-  personal de `backend-node/garmin.mts`; si no, prototipo del flujo de tokens de `garth` con almacenamiento
-  cifrado en servidor. Sin llamadas de escritura. **Si no hay vía gratuita, se para y se consulta al propietario**.
-  Resultado: la API personal existe pero es de solo lectura y no cubre todo; **parada, pendiente de la decisión
-  D1** (opciones A–D en [research.md](research.md))
+- [X] T005 Viabilidad de Garmin en Node 24 (decisión D1 del mapa): la API personal existe pero es de solo
+  lectura y no cubre todo ([research.md](research.md)). **Decisión D1 del propietario (15/12/2026): opción A**,
+  la sincronización y las escrituras en Garmin siguen en el PC y escriben en la base de Amplify
+- [ ] T042 Modo nube de Python en `backend/app/repositories/connection.py`: con `GARMIN_DB_MODO=amplify`, el host
+  de Amplify configurado, TLS `verify-full` con el almacén del sistema y el token de `aws amplifygen3 db token`
+  pedido al conectar (válido una hora, nunca guardado); el modo local sigue igual. Pruebas sintéticas en
+  `backend/tests/unit/` sin red. **Depende de la enmienda aprobada (T030)**
+- [ ] T043 `comprobar.py` (topología y privacidad): admitir el modo nube solo con esas condiciones
+  (depende de T042)
+- [ ] T044 Retirar la sincronización de la nube: quitar `backend-node/garmin.mts`, `backend-node/sync.mts`, sus
+  pruebas y `GARMIN_PERSONAL_API_KEY`; en la nube, `POST /api/v1/sync` responde 503 `sin_sincronizar` «Sincroniza
+  desde el PC» (excepción E4)
 - [X] T006 Verificar el plan gratuito de Amplify (D5): tamaño de la base con índices, límites de ejecución y
   margen de crecimiento; anotado en [research.md](research.md) (37 MB frente a 1 GB; pausa por inactividad a
   medir en T031)
@@ -73,7 +81,7 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 - [ ] T010 Añadir `POST /api/v1/login` a `docs/openapi-v1.json` y regenerar `frontend/src/api/generated/schema`
   (D6; cambio de contrato pendiente de aprobación)
 
-**Punto de control**: Garmin viable y gratuito, arnés listo, el panel de siempre se ve en `/`
+**Punto de control**: Python conecta a Amplify desde el PC, arnés listo, el panel de siempre se ve en `/`
 
 ---
 
@@ -122,33 +130,41 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 
 ## Fase 5: Historia 3 - Sincronización (Prioridad: P2)
 
-**Objetivo**: `POST /api/v1/sync` hace lo mismo que `garmin_sync.py` y `garmin_details.py`
+**Objetivo** (opción A): `garmin_sync.py` y `garmin_details.py`, sin cambios de lógica, escriben desde el PC en
+la base de Amplify con los mismos datos que hoy
 
-**Prueba independiente**: respuestas de Garmin simuladas; mismas filas que Python y ningún duplicado
+**Prueba independiente**: con Garmin simulado, las mismas filas en una base sintética remota que en la local, sin
+duplicados al repetir
 
-- [ ] T023 [US3] Métricas diarias (stats, sueño, pulso, estrés, body battery, VFC, respiración, pasos,
-  disposición) en `backend-node/sync.mts`, desde `sync_service.py`
-- [ ] T024 [US3] Detalles de actividad (parciales, zonas, series, detalle, tiempo) y relleno de huecos
-- [ ] T025 [US3] Material, estado de entrenamiento, umbral de lactato, predicciones y VO2 máx.
-- [ ] T026 [US3] Renovación de sesión y aviso de «hay que autenticar de nuevo» sin exponer tokens al navegador
+- [ ] T023 [US3] Sincronizar contra una base de Amplify de prueba con Garmin simulado: mismas filas y upsert sin
+  duplicados (depende de T042)
+- [ ] T024 [US3] Tiempo de la sincronización con la latencia remota y la suspensión de la base tras 5 minutos sin
+  tráfico; ajustar el número de conexiones si hace falta, sin quitar las pausas entre llamadas a Garmin
+- [ ] T025 [US3] Aviso claro cuando la sesión de la CLI de AWS ha caducado («ejecuta `aws login`»), sin mostrar
+  credenciales; `Actualizar dashboard.bat` y `Abrir dashboard.bat` siguen funcionando en el PC
+- [ ] T026 [US3] El panel de la nube enseña la fecha de la última sincronización (como hoy) para saber si el PC ha
+  sincronizado
 
-**Punto de control**: la sincronización equivale a la de Python sin tocar Garmin real en las pruebas
+**Punto de control**: el PC sincroniza en Amplify igual que en local, sin tocar Garmin real en las pruebas
 
 ---
 
 ## Fase 6: Historia 4 - Escrituras en Garmin y PDF (Prioridad: P3)
 
-**Objetivo**: mismas confirmaciones; PDF solo en local
+**Objetivo** (opción A): las operaciones que tocan Garmin u Ollama siguen en el PC; la nube lo dice claramente
 
-**Prueba independiente**: cliente de Garmin simulado; ninguna llamada real
+**Prueba independiente**: en la nube, cada una responde 503 con su mensaje; en el PC, las pruebas de Python
+siguen en verde contra la base de Amplify de prueba
 
-- [ ] T027 [US4] Sincronización del plan con Garmin (31) desde `sincronizacion_plan.py` y `garmin_plan.py`, con
-  la misma confirmación
-- [ ] T028 [US4] Publicaciones (33–35) desde `publicacion_entrenamiento.py`, con idempotencia
-- [ ] T029 [US4] Interpretar PDF (32): en la nube responde «no disponible» con el error del contrato; en local
-  sigue Python con Ollama (D3)
+- [ ] T027 [US4] Plan en Garmin (31): en la nube, 503 `sin_sincronizar` «Solo desde el PC» (excepción E4); en el
+  PC, Python igual que hoy
+- [ ] T028 [US4] Publicaciones (33–35): igual que T027 para las escrituras; la lista de pendientes (33, lectura de
+  la base) sí se porta a TypeScript
+- [ ] T029 [US4] Interpretar PDF (32): en la nube 503 «Solo desde el PC» (D3); en el PC sigue Python con Ollama
+- [ ] T045 [US4] La web oculta o explica los botones que en la nube solo funcionan desde el PC (sincronizar,
+  plan en Garmin, PDF), sin cambiar su diseño en el modo local
 
-**Punto de control**: 35 de 35 operaciones tratadas; la 32 con su excepción anotada
+**Punto de control**: 35 de 35 operaciones tratadas; 31, 32, 34 y 35 (y 13) con la excepción E4
 
 ---
 
@@ -158,8 +174,12 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 
 **Prueba independiente**: despliegue de prueba con datos sintéticos; recuentos iguales tras el traslado
 
-- [ ] T030 [US5] Enmienda de la constitución (principio II) y de `.claude/rules/privacidad.md` para la variante
-  nube, sin debilitar el modo local (D4). **Requiere aprobación del propietario**
+- [ ] T030 [US5] Enmienda de la constitución (principio II), `.claude/rules/privacidad.md` y `CLAUDE.md` para el
+  modo nube, sin debilitar el modo local (D4). Texto propuesto en
+  [enmienda-constitucion.md](enmienda-constitucion.md). **Requiere aprobación del propietario**
+- [ ] T046 [US5] Identidad de AWS de mínimo privilegio para el PC (solo `signin:CreateOAuth2Token`,
+  `amplifygen3:Connect` y `amplifygen3:GetBranch` sobre la rama), en lugar de un rol con acceso a toda la cuenta;
+  la crea el propietario con una guía en `docs/`
 - [ ] T031 [US5] Despliegue de prueba en Amplify con datos sintéticos; medir duración y cuotas
 - [ ] T032 [US5] Guion de traslado en `backend-node/traslado/`: copia de la base local, restauración en Amplify,
   `users.id = 1` con `username = 'auth:<id de Amplify>'` (lo exige el adaptador, T003) y reconciliación de
@@ -192,10 +212,10 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 ## Dependencias y orden
 
 - **Fase 1**: sin dependencias
-- **Fase 2**: después de la 1; T005 y T006 deciden si se sigue
+- **Fase 2**: después de la 1; T042 y T043 esperan a la enmienda aprobada (T030); T007–T010 y T044 no
 - **US1 y US2**: después de la base; US1 primero porque protege todo lo demás
-- **US3**: después de T005; **US4**: después de US2 y US3
-- **US5**: T030 puede ir en cualquier momento; T031–T033 al final
+- **US3**: después de T042; **US4**: después de US2
+- **US5**: T030 y T046 primero (las decide el propietario); T031–T033 al final
 - **Registro y cierre**: con todas las historias hechas
 
 ## Notas

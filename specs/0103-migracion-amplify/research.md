@@ -59,6 +59,33 @@ Fuentes: [Garmin, API personal](https://developer.garmin.com/gc-developer-progra
 [garmin-connect-mcp](https://github.com/Samiu1/garmin-connect-mcp). La lista de rutas viene de una especificación
 de terceros: hay que confirmarla con una clave real antes de implementar.
 
+### Decisión
+
+**Opción A**, elegida por el propietario el 15/12/2026 (D1).
+
+### Cómo conecta el PC a la base de Amplify (opción A)
+
+- `aws amplifygen3 db token` (CLI de AWS) da host, puerto, usuario `amplify_admin`, base `amplify` y un token que
+  sirve de contraseña: se pueden abrir conexiones con él durante **una hora**. Hace falta una sesión de AWS en el
+  PC (`aws login`) con `signin:CreateOAuth2Token`, `amplifygen3:Connect` y `amplifygen3:GetBranch`.
+- TLS obligatorio: `verify-full` con el almacén de certificados del sistema. `pg8000` lo admite con un
+  `ssl.SSLContext` por defecto (no depende de libpq).
+- No está documentado cómo generar el token desde Python sin la CLI: Python llamará a la CLI y leerá su salida en
+  JSON, sin escribir el token en ningún sitio.
+- `amplify_admin` es el dueño de las tablas y no le aplica RLS: el aislamiento por usuario sigue siendo el filtro
+  `user_id` de cada consulta, como hoy.
+- La API de datos de Amplify solo sirve el esquema `public`; el esquema `garmin` no se publica (se comprueba en
+  T012).
+- La base se duerme tras 5 minutos sin tráfico y despierta en segundos; hasta 20 conexiones nuevas por segundo.
+- El token que se usó el 15/12/2026 venía de un rol con acceso a **toda la cuenta** de AWS: para el PC conviene
+  una identidad solo con esos tres permisos (T046).
+
+Fuentes: [Amplify, conectar a la base](https://docs.aws.amazon.com/amplify/latest/userguide/backend-database-connect.md),
+[CLI `amplifygen3 db token`](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/db/token.html),
+[Amplify, API de datos](https://docs.aws.amazon.com/amplify/latest/userguide/backend-data-api.md),
+[Amplify, claves y roles](https://docs.aws.amazon.com/amplify/latest/userguide/backend-keys.md),
+[Amplify, cuotas](https://docs.aws.amazon.com/amplify/latest/userguide/quotas-chapter.md).
+
 ## T006: plan gratuito de Amplify
 
 - **Plan Basic** (gratuito, sin límite de tiempo): por backend, PostgreSQL con autenticación y API de datos, 1 GB

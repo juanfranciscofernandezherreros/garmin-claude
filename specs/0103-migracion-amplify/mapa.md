@@ -96,7 +96,7 @@ Estas cuestiones no las resuelve el código; las decide el propietario antes de 
 
 | ID | Cuestión | Por qué importa | Propuesta |
 |---|---|---|---|
-| D1 | **Acceso a Garmin desde la nube** | `main` usa usuario, contraseña y MFA vía `garth`. La rama supone una «clave personal» en `personal.connectapi.garmin.com` que no está verificada | Probarlo primero (plan, paso 1). Si no existe, alternativa: portar el flujo de tokens de `garth` y guardarlos cifrados en el servidor, o dejar la sincronización en el PC escribiendo en la base de Amplify |
+| D1 | **Acceso a Garmin desde la nube** | La API personal oficial existe pero es de solo lectura y no cubre todo ([research.md](research.md)) | **Decidido el 15/12/2026: opción A**. La sincronización y las escrituras en Garmin siguen en el PC y escriben en la base de Amplify |
 | D2 | **Escrituras en Garmin desde la nube** (operaciones 31 y 33–35) | Hoy solo se hacen con confirmación expresa | Mismo control de confirmación; ninguna prueba contra Garmin real |
 | D3 | **PDF con Ollama** (operación 32) | Ollama solo existe en el PC | En la nube responder «no disponible»; seguir en local (lo dice la spec) |
 | D4 | **Constitución** (principio II) y `privacidad.md` | Prohíben base remota | Enmendarlas para la variante nube sin debilitar el modo local, antes de migrar datos reales |

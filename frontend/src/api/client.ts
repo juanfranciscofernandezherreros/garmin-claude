@@ -14,7 +14,7 @@ export function crearCliente(origen: string = ORIGEN_POR_DEFECTO, base?: Fetch) 
     baseUrl: origen.replace(/\/+$/, ''),
     headers: { 'X-Notas': '1' },
     cache: 'no-store',
-    credentials: 'omit',
+    credentials: 'same-origin',
     fetch: crearFetchConEtag(base),
   });
 }

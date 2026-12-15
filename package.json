@@ -1,8 +1,19 @@
 {
   "name": "garmin-claude",
   "private": true,
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "build": "npm --prefix frontend ci --include=dev && npm --prefix frontend run build -- --outDir ../dist"
+    "build": "npm --prefix frontend ci --include=dev && npm --prefix frontend run build -- --outDir ../public/panel && adapter-nextjs"
+  },
+  "dependencies": {
+    "@aws-amplifygen3/adapter-nextjs": "1.1.0",
+    "@aws-amplifygen3/backend-client-js": "1.0.0",
+    "@aws-amplifygen3/db-js": "1.0.0",
+    "next": "16.5.1",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

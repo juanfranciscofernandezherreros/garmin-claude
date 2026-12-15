@@ -4,7 +4,10 @@ import { ApiError, SIN_PROGRAMA, errorDeRespuesta } from './errors';
 import { crearFetchConEtag, type Fetch } from './etagCache';
 import type { paths } from './generated/schema';
 
-export const ORIGEN_POR_DEFECTO = 'http://127.0.0.1:5182';
+export const ORIGEN_POR_DEFECTO =
+  typeof window !== 'undefined' && window.location.protocol === 'https:'
+    ? window.location.origin
+    : 'http://127.0.0.1:5182';
 
 export function crearCliente(origen: string = ORIGEN_POR_DEFECTO, base?: Fetch) {
   return createClient<paths>({

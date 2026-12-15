@@ -7,6 +7,6 @@ import Entrar from './entrar.jsx';
 export const dynamic = 'force-dynamic';
 
 export default async function Inicio() {
-  if ((await cookies()).get('__Host-garmin')) redirect('/panel/');
+  if ((await cookies()).get('__Host-garmin')) redirect('/panel/index.html');
   return <Entrar />;
 }

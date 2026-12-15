@@ -15,7 +15,7 @@ export default function Entrar() {
         body: JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))), cache: 'no-store',
       });
       if (!r.ok) throw Error((await r.json().catch(() => ({}))).message || 'No se ha podido entrar.');
-      window.location.assign('/panel/');
+      window.location.assign('/panel/index.html');
     } catch (error) {
       setMensaje(error.message);
       setOcupado(false);

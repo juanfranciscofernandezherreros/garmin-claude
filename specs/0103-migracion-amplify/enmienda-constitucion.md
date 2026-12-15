@@ -1,7 +1,6 @@
 # Propuesta de enmienda de la constitución (spec 0103, T030)
 
-**Estado**: propuesta, pendiente de aprobación del propietario. Hasta que la apruebe, la constitución no se
-cambia y no se migran datos reales.
+**Estado**: aprobada por el propietario el 15/12/2026 y aplicada (constitución 7.0.0).
 
 **Versión**: 6.0.0 → 7.0.0 (mayor: cambia el principio II).
 

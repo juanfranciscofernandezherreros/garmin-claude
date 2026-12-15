@@ -60,11 +60,11 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 - [X] T005 Viabilidad de Garmin en Node 24 (decisión D1 del mapa): la API personal existe pero es de solo
   lectura y no cubre todo ([research.md](research.md)). **Decisión D1 del propietario (15/12/2026): opción A**,
   la sincronización y las escrituras en Garmin siguen en el PC y escriben en la base de Amplify
-- [ ] T042 Modo nube de Python en `backend/app/repositories/connection.py`: con `GARMIN_DB_MODO=amplify`, el host
+- [X] T042 Modo nube de Python en `backend/app/repositories/connection.py`: con `GARMIN_DB_MODO=amplify`, el host
   de Amplify configurado, TLS `verify-full` con el almacén del sistema y el token de `aws amplifygen3 db token`
   pedido al conectar (válido una hora, nunca guardado); el modo local sigue igual. Pruebas sintéticas en
   `backend/tests/unit/` sin red. **Depende de la enmienda aprobada (T030)**
-- [ ] T043 `comprobar.py` (topología y privacidad): admitir el modo nube solo con esas condiciones
+- [X] T043 `comprobar.py` (topología y privacidad): admitir el modo nube solo con esas condiciones
   (depende de T042)
 - [ ] T044 Retirar la sincronización de la nube: quitar `backend-node/garmin.mts`, `backend-node/sync.mts`, sus
   pruebas y `GARMIN_PERSONAL_API_KEY`; en la nube, `POST /api/v1/sync` responde 503 `sin_sincronizar` «Sincroniza
@@ -174,9 +174,9 @@ siguen en verde contra la base de Amplify de prueba
 
 **Prueba independiente**: despliegue de prueba con datos sintéticos; recuentos iguales tras el traslado
 
-- [ ] T030 [US5] Enmienda de la constitución (principio II), `.claude/rules/privacidad.md` y `CLAUDE.md` para el
+- [X] T030 [US5] Enmienda de la constitución (principio II), `.claude/rules/privacidad.md` y `CLAUDE.md` para el
   modo nube, sin debilitar el modo local (D4). Texto propuesto en
-  [enmienda-constitucion.md](enmienda-constitucion.md). **Requiere aprobación del propietario**
+  [enmienda-constitucion.md](enmienda-constitucion.md). **Aprobada por el propietario el 15/12/2026**
 - [ ] T046 [US5] Identidad de AWS de mínimo privilegio para el PC (solo `signin:CreateOAuth2Token`,
   `amplifygen3:Connect` y `amplifygen3:GetBranch` sobre la rama), en lugar de un rol con acceso a toda la cuenta;
   la crea el propietario con una guía en `docs/`

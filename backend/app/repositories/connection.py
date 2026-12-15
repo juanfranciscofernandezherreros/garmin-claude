@@ -1,12 +1,22 @@
-"""Conexión a la base PostgreSQL local y usuario activo (specs 0089 y 0091).
+"""Conexión a la base PostgreSQL y usuario activo (specs 0089, 0091 y 0103).
 
-Una sola base, en este ordenador: GARMIN_DB_URL (entorno o .env) con host de loopback. Cualquier otro host se rechaza
-antes de abrir la conexión; no hay otra base de reserva. Ningún error lleva la cadena de conexión.
+Una sola base, en uno de dos modos (GARMIN_DB_MODO, entorno o .env):
+- local (por defecto): GARMIN_DB_URL con host de loopback, sin TLS.
+- amplify (spec 0103): la base de Amplify del propietario. La credencial es un token temporal que da la CLI de AWS
+  (`aws amplifygen3 db token`) al conectar; no se guarda en ningún fichero. Solo hosts `*.db.amplify.app`, con TLS
+  verificado (verify-full) con el almacén de certificados del sistema.
+Cualquier otro host se rechaza antes de abrir la conexión; no hay otra base de reserva. Ningún error lleva la cadena de
+conexión ni el token.
 """
+import json
 import os
 import re
+import shutil
+import ssl
+import subprocess
 import threading
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -15,6 +25,10 @@ from app.domain.errors import PlanError
 ROOT = Path(__file__).resolve().parents[3]
 VARIABLE = "GARMIN_DB_URL"
 LOOPBACK = ("localhost", "127.0.0.1", "::1")
+MODO = "GARMIN_DB_MODO"
+HOST_AMPLIFY = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.db\.amplify\.app")
+NOMBRE_AMPLIFY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,62}")
+MARGEN_TOKEN = 300  # segundos antes de caducar en que se pide uno nuevo
 
 
 def _variable(nombre):
@@ -38,8 +52,27 @@ def partes_url(url):
             "port": int(puerto or 5432), "database": base or "postgres"}
 
 
+def modo():
+    """«local» o «amplify». Cualquier otro valor se rechaza."""
+    valor = (_variable(MODO) or "local").lower()
+    if valor not in ("local", "amplify"):
+        raise PlanError(f"{MODO} tiene que ser «local» o «amplify»")
+    return valor
+
+
+def _destino_amplify():
+    app = _variable("GARMIN_AMPLIFY_APP") or "garmin-claude"
+    entorno = _variable("GARMIN_AMPLIFY_ENV") or "production"
+    if not (NOMBRE_AMPLIFY.fullmatch(app) and NOMBRE_AMPLIFY.fullmatch(entorno)):
+        raise PlanError("GARMIN_AMPLIFY_APP o GARMIN_AMPLIFY_ENV no son válidos")
+    return app, entorno
+
+
 def url_base():
-    """La cadena de la base local."""
+    """La cadena de la base local o, en modo amplify, un identificador sin secretos de la base de Amplify."""
+    if modo() == "amplify":
+        app, entorno = _destino_amplify()
+        return f"amplify://{app}/{entorno}"
     return _variable(VARIABLE)
 
 
@@ -55,16 +88,67 @@ def parametros_conexion(url):
     return datos
 
 
+# ------------------------------------------------------------------ modo amplify (spec 0103, T042)
+_token = {"clave": None, "datos": None, "hasta": 0.0}
+_cerrojo_token = threading.Lock()
+
+
+def _pedir_token(app, entorno, ejecutar=None):
+    """Pide a la CLI de AWS la conexión y el token. Devuelve (datos de pg8000 sin ssl, segundos de validez)."""
+    ejecutar = ejecutar or subprocess.run  # se resuelve al llamar, no al definir: así se puede sustituir
+    aws = shutil.which("aws")
+    if not aws:
+        raise PlanError("falta la CLI de AWS (aws) para conectar con la base de Amplify")
+    try:
+        r = ejecutar([aws, "amplifygen3", "db", "token", "--app", app, "--env", entorno, "--output", "json"],
+                     capture_output=True, text=True, encoding="utf-8", timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        raise PlanError("no se ha podido pedir el acceso a la base de Amplify a la CLI de AWS") from None
+    if r.returncode != 0:  # su salida no se enseña: puede llevar datos de la cuenta
+        raise PlanError("la CLI de AWS no ha dado acceso a la base de Amplify: ¿ha caducado la sesión? Ejecuta «aws login»")
+    try:
+        d = json.loads(r.stdout)
+        d = d.get("data", d)
+        host, usuario, base, token = d["host"], d["user"], d["database"], d["token"]
+        puerto = int(d.get("port", 5432))
+        caduca = datetime.fromisoformat(str(d["expiresAt"]).replace("Z", "+00:00"))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise PlanError("la CLI de AWS ha devuelto una respuesta que no se entiende") from None
+    if not (isinstance(host, str) and HOST_AMPLIFY.fullmatch(host.lower())):
+        raise PlanError("la base de Amplify tiene que estar en *.db.amplify.app: no se conecta a otro host")
+    if not all(isinstance(v, str) and v for v in (usuario, base, token)) or not 0 < puerto < 65536:
+        raise PlanError("la CLI de AWS ha devuelto una respuesta que no se entiende")
+    validez = (caduca - datetime.now(timezone.utc)).total_seconds()
+    return {"host": host.lower(), "port": puerto, "user": usuario, "database": base, "password": token}, validez
+
+
+def parametros_amplify(ejecutar=None, reloj=time.monotonic):
+    """Los argumentos de pg8000 para la base de Amplify, con TLS verificado. El token se reutiliza en memoria hasta
+    MARGEN_TOKEN segundos antes de que caduque (sirve para abrir conexiones durante una hora)."""
+    app, entorno = _destino_amplify()
+    with _cerrojo_token:
+        if _token["clave"] != (app, entorno) or reloj() >= _token["hasta"]:
+            datos, validez = _pedir_token(app, entorno, ejecutar)
+            _token.update(clave=(app, entorno), datos=datos, hasta=reloj() + max(0.0, validez - MARGEN_TOKEN))
+        datos = dict(_token["datos"])
+    contexto = ssl.create_default_context()  # verify-full: certificado y nombre del host
+    contexto.check_hostname, contexto.verify_mode = True, ssl.CERT_REQUIRED
+    return {**datos, "ssl_context": contexto}
+
+
 def _abrir():
-    url = url_base()
-    if not url:
-        raise PlanError(f"falta {VARIABLE} en .env")
-    datos = parametros_conexion(url)
+    if modo() == "amplify":
+        datos, donde = parametros_amplify(), "la base de Amplify"
+    else:
+        url = url_base()
+        if not url:
+            raise PlanError(f"falta {VARIABLE} en .env")
+        datos, donde = parametros_conexion(url), "la base local"
     try:
         import pg8000.native
         return pg8000.native.Connection(timeout=20, **datos)
     except Exception as e:  # el texto de la excepción no se muestra: puede llevar datos de la conexión
-        raise PlanError(f"no se puede conectar con la base local ({type(e).__name__})") from None
+        raise PlanError(f"no se puede conectar con {donde} ({type(e).__name__})") from None
 
 
 # ------------------------------------------------------------------ reutilización (spec 0096, P12)

@@ -21,3 +21,11 @@ El propietario debe consultar y editar su panel sin depender del PC, con acceso 
 - 15/12/2026: el propietario autoriza la migración y el plan inicial.
 - 15/12/2026: inventario en [mapa.md](mapa.md) y tareas en [tasks.md](tasks.md); verificada la fase 1 (T001–T004) y la capacidad (T006).
 - 15/12/2026: decisión D1 = A tras comprobar que la API personal de Garmin es de solo lectura y no cubre todo (T005). La enmienda de la constitución que exige queda propuesta en [enmienda-constitucion.md](enmienda-constitucion.md), pendiente de aprobación.
+- 15/12/2026: el propietario aprueba la enmienda del principio II («Sí, conéctalo»); constitución 7.0.0, `privacidad.md` y `CLAUDE.md` al día. Modo `amplify` de Python (T042) y su vigilancia en `comprobar.py topologia` (T043).
+
+## Pendientes fuera de alcance
+
+| ID | Pendiente | Origen | Estado |
+|---|---|---|---|
+| P1 | `comprobar.py servidor`: 3 fallos de `test_openapi` porque `docs/openapi-v1.json` no recoge seguimiento ni recálculo (spec 0101); ya fallaban en `main` | T043 | abierto |
+| P2 | El merge #100 (0102) llevó la salida de `vite build` a una carpeta temporal, pero `frontend/montaje.py` sigue montando desde `frontend/dist-react`: una compilación nueva no llega al dashboard | arranque del 15/12/2026 | abierto |

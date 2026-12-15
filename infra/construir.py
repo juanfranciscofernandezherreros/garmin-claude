@@ -50,9 +50,24 @@ def main():
     subprocess.run([sys.executable, "-m", "pip", "install", "--require-hashes", "--no-deps", "--only-binary=:all:",
                     "--platform", "manylinux2014_aarch64", "--python-version", "3.14", "--implementation", "cp",
                     "--target", str(PAQUETE), "-r", str(fichero)], check=True)
-    shutil.copytree(RAIZ / "backend" / "app", PAQUETE / "app",
+    # La misma disposición que el proyecto: el backend busca la raíz tres carpetas por encima de sus módulos
+    # (ui/plan.js, la huella del código), así que va en backend/app y ui/plan.js junto a él.
+    shutil.copytree(RAIZ / "backend" / "app", PAQUETE / "backend" / "app",
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "cli"))
+    (PAQUETE / "ui").mkdir()
+    shutil.copy2(RAIZ / "ui" / "plan.js", PAQUETE / "ui" / "plan.js")
+    (PAQUETE / "lambda_entrada.py").write_text(ENTRADA, encoding="utf-8")
     print("Paquete listo en", PAQUETE)
+
+
+ENTRADA = '''"""Entrada de la Lambda del panel (spec 0103): pone backend/ en la ruta y llama a app.lambda_handler."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "backend"))
+
+from app.lambda_handler import handler  # noqa: E402,F401
+'''
 
 
 if __name__ == "__main__":

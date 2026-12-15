@@ -72,7 +72,7 @@ Resources:
       FunctionName: garmin-claude-panel
       Description: API del panel (backend/ de garmin-claude, spec 0103)
       CodeUri: build/paquete
-      Handler: app.lambda_handler.handler
+      Handler: lambda_entrada.handler
       Runtime: python3.14
       Architectures: [arm64]
       MemorySize: 1024

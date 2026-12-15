@@ -26,6 +26,8 @@ El propietario debe consultar y editar su panel sin depender del PC, con acceso 
 - 15/12/2026: el propietario aprueba la enmienda del principio II («Sí, conéctalo»); constitución 7.0.0, `privacidad.md` y `CLAUDE.md` al día. Modo `amplify` de Python (T042) y su vigilancia en `comprobar.py topologia` (T043).
 - 15/12/2026: la rama se despliega en producción de Amplify (solo el login provisional). Amplify no ejecuta Python, así que se propone D2 (Python en Lambda) en [diseno-lambda.md](diseno-lambda.md), pendiente de aprobación.
 - 15/12/2026: el propietario aprueba D2. Plan técnico en [plan-lambda.md](plan-lambda.md) y tareas T047–T054 en lugar de T014–T022, pendientes de aprobación del plan.
+- 15/12/2026: el propietario aprueba el plan de Lambda («Apruebo el plan»); empieza la implementación (T047).
+- 15/12/2026: T047–T050 hechas con sus pruebas focalizadas (entrada de Lambda, rutas del PC en 503, token por SigV4 y 30 operaciones iguales en local y en Lambda). Por decisión del propietario no se pasa la batería completa; queda para antes de integrar.
 
 ## Pendientes fuera de alcance
 

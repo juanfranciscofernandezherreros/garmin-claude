@@ -109,14 +109,14 @@ en [plan-lambda.md](plan-lambda.md). Las antiguas T014–T022 (portar a Node) qu
 **Prueba independiente**: mismas respuestas en la API local y en la entrada de Lambda para las 35 operaciones
 (salvo E4); las 10 pestañas en Amplify
 
-- [ ] T047 [US2] Entrada de Lambda `backend/app/lambda_handler.py` (Mangum) y modo `GARMIN_API_MODO=lambda` en
+- [X] T047 [US2] Entrada de Lambda `backend/app/lambda_handler.py` (Mangum) y modo `GARMIN_API_MODO=lambda` en
   `settings.py`, `security.py` y `main.py`: host fijo del puente, origen de Amplify, `X-Notas`, sin hilo de
   calentamiento; el modo local igual. Pruebas sin red
-- [ ] T048 [US2] Rutas del PC en Lambda (sync, plan en Garmin, PDF y publicaciones): 503 `sin_sincronizar` «Solo
+- [X] T048 [US2] Rutas del PC en Lambda (sync, plan en Garmin, PDF y publicaciones): 503 `sin_sincronizar` «Solo
   desde el PC» antes de tocar Garmin, Ollama o subprocesos (E4; sustituye T027–T029 en la nube)
-- [ ] T049 [US2] Token por SigV4 en `connection.py` cuando hay `AMPLIFY_DATABASE_HOST` (L4), con las mismas
+- [X] T049 [US2] Token por SigV4 en `connection.py` cuando hay `AMPLIFY_DATABASE_HOST` (L4), con las mismas
   defensas de T042; prueba con un servicio falso, sin red
-- [ ] T050 [US2] Equivalencia: las mismas peticiones a la API local y a la entrada de Lambda (en local) con base
+- [X] T050 [US2] Equivalencia: las mismas peticiones a la API local y a la entrada de Lambda (en local) con base
   sintética dan respuestas idénticas; respuestas grandes comprimidas (L7)
 - [ ] T051 [US2] Plantilla `infra/template.yaml` (SAM) y `infra/README.md`: función `python3.14`, rol mínimo (L5),
   sin URL pública (L1), permiso de invocación solo para Amplify, registros 14 días

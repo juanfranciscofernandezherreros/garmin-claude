@@ -26,9 +26,10 @@ class ConexionTest(unittest.TestCase):
         # Ninguna prueba ejecuta la CLI de AWS real: si alguna lo intenta sin su simulación, falla.
         def prohibida(*_, **__):
             raise AssertionError("una prueba ha intentado ejecutar un programa real")
-        parche = mock.patch.object(connection.subprocess, "run", prohibida)
-        parche.start()
-        self.addCleanup(parche.stop)
+        for objeto, nombre in ((connection.subprocess, "run"), (connection, "_firmar_y_enviar")):
+            parche = mock.patch.object(objeto, nombre, prohibida)
+            parche.start()
+            self.addCleanup(parche.stop)
 
     def conectar(self, env, fallar=False, veces=1):
         """(argumentos con los que se habría conectado, mensaje de error) con ese .env."""
@@ -44,7 +45,8 @@ class ConexionTest(unittest.TestCase):
             Path(carpeta, ".env").write_text(env, encoding="utf-8")
             with mock.patch.object(connection, "ROOT", Path(carpeta)), mock.patch.dict(os.environ), \
                     mock.patch.dict(sys.modules, {"pg8000": types.SimpleNamespace(native=nativa), "pg8000.native": nativa}):
-                for v in ("GARMIN_DB_URL", "GARMIN_DB_MODO", "GARMIN_AMPLIFY_APP", "GARMIN_AMPLIFY_ENV"):
+                for v in ("GARMIN_DB_URL", "GARMIN_DB_MODO", "GARMIN_AMPLIFY_APP", "GARMIN_AMPLIFY_ENV", *connection.RELE,
+                          connection.RAMA):
                     os.environ.pop(v, None)
                 try:
                     for _ in range(veces):
@@ -158,6 +160,88 @@ class ConexionTest(unittest.TestCase):
         llamadas, error = self.conectar("GARMIN_DB_URL=no-es-una-cadena\n")
         self.assertEqual(llamadas, [])
         self.assertIn("postgresql://", error)
+
+
+ARN = "arn:aws:amplifygen3:eu-north-1:000000000000:app/garmin-claude/environment/production/branch/production"
+RELE = {"GARMIN_DB_MODO": "amplify", "AMPLIFY_DATABASE_HOST": "rele-ficticio.db.amplify.app",
+        "AMPLIFY_DATABASE_PORT": "5432", "AMPLIFY_DATABASE_NAME": "amplify", "AMPLIFY_BACKEND_BRANCH_ARN": ARN}
+
+
+class ReleTest(unittest.TestCase):
+    """Spec 0103, D2 (T049): en Lambda el token lo da AWS Sign-In por SigV4, no la CLI. Firma y red simuladas."""
+
+    def setUp(self):
+        connection._token.update(clave=None, datos=None, hasta=0.0)
+        def prohibida(*_, **__):
+            raise AssertionError("una prueba ha intentado llamar a AWS o a un programa real")
+        for objeto, nombre in ((connection.subprocess, "run"), (connection, "_firmar_y_enviar")):
+            parche = mock.patch.object(objeto, nombre, prohibida)
+            parche.start()
+            self.addCleanup(parche.stop)
+        entorno = mock.patch.dict(os.environ, RELE)
+        entorno.start()
+        self.addCleanup(entorno.stop)
+        self.envios = []
+
+    def enviar(self, estado=200, cuerpo=None):
+        def falso(url, datos, region):
+            self.envios.append((url, json.loads(datos), region))
+            return estado, cuerpo if cuerpo is not None else json.dumps({"access_token": TOKEN, "expires_in": 900}).encode()
+        return falso
+
+    def test_pide_el_token_firmado_al_endpoint_de_la_region(self):
+        datos = connection.parametros_amplify(enviar=self.enviar())
+        self.assertEqual(self.envios, [("https://eu-north-1.oauth.signin.aws/v1/token",
+                                        {"grant_type": "client_credentials", "resource": "amplifygen3.amazonaws.com"},
+                                        "eu-north-1")])
+        self.assertEqual((datos["host"], datos["port"], datos["user"], datos["database"], datos["password"]),
+                         ("rele-ficticio.db.amplify.app", 5432, "amplify_admin", "amplify", TOKEN))
+        self.assertTrue(datos["ssl_context"].check_hostname)
+        self.assertEqual(datos["ssl_context"].verify_mode, ssl.CERT_REQUIRED)
+
+    def test_reutiliza_el_token_hasta_poco_antes_de_caducar(self):
+        reloj = [0.0]
+        for t in (0.0, 100.0, 599.0):
+            reloj[0] = t
+            connection.parametros_amplify(enviar=self.enviar(), reloj=lambda: reloj[0])
+        self.assertEqual(len(self.envios), 1)
+        reloj[0] = 601.0  # 900 s de validez menos 300 de margen
+        connection.parametros_amplify(enviar=self.enviar(), reloj=lambda: reloj[0])
+        self.assertEqual(len(self.envios), 2)
+
+    def test_no_usa_la_cli_aunque_haya_destino_de_la_cli(self):
+        with mock.patch.dict(os.environ, {"GARMIN_AMPLIFY_APP": "otra", "GARMIN_AMPLIFY_ENV": "otro"}):
+            connection.parametros_amplify(enviar=self.enviar())
+        self.assertEqual(len(self.envios), 1)
+
+    def test_rechaza_hosts_que_no_son_de_amplify(self):
+        for host in ("evil.example.com", "x.db.amplify.app.evil.com", "127.0.0.1", "x.backend.amplify.app"):
+            with self.subTest(host=host), mock.patch.dict(os.environ, {"AMPLIFY_DATABASE_HOST": host}):
+                with self.assertRaises(PlanError):
+                    connection.parametros_amplify(enviar=self.enviar())
+        self.assertEqual(self.envios, [])
+
+    def test_rechaza_rama_o_rele_mal_configurados(self):
+        for cambio in ({"AMPLIFY_BACKEND_BRANCH_ARN": ""}, {"AMPLIFY_BACKEND_BRANCH_ARN": "arn:aws:iam::1:role/x"},
+                       {"AMPLIFY_DATABASE_PORT": "0"}, {"AMPLIFY_DATABASE_PORT": "x"},
+                       {"AMPLIFY_DATABASE_NAME": "a;b"}):
+            with self.subTest(cambio=cambio), mock.patch.dict(os.environ, cambio):
+                with self.assertRaises(PlanError):
+                    connection.parametros_amplify(enviar=self.enviar())
+        self.assertEqual(self.envios, [])
+
+    def test_errores_sin_token_ni_detalle_del_servicio(self):
+        casos = [self.enviar(403, f"denegado {TOKEN} 000000000000".encode()), self.enviar(200, b"no json"),
+                 self.enviar(200, json.dumps({"access_token": "", "expires_in": 900}).encode()),
+                 self.enviar(200, json.dumps({"access_token": TOKEN, "expires_in": 0}).encode())]
+        def roto(*_):
+            raise OSError(f"fallo con {TOKEN}")
+        for enviar in (*casos, roto):
+            connection._token.update(clave=None, datos=None, hasta=0.0)
+            with self.assertRaises(PlanError) as e:
+                connection.parametros_amplify(enviar=enviar)
+            self.assertNotIn(TOKEN, str(e.exception))
+            self.assertNotIn("000000000000", str(e.exception))
 
 
 if __name__ == "__main__":

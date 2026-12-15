@@ -122,14 +122,86 @@ def _pedir_token(app, entorno, ejecutar=None):
     return {"host": host.lower(), "port": puerto, "user": usuario, "database": base, "password": token}, validez
 
 
-def parametros_amplify(ejecutar=None, reloj=time.monotonic):
+# Spec 0103, D2 (T049): dentro de Lambda no hay CLI. El token del relé de Postgres se pide a AWS Sign-In con una
+# petición firmada (SigV4) con las credenciales del rol de la función, como hace @aws-amplifygen3/db-js. El despliegue
+# de Amplify da el relé en AMPLIFY_DATABASE_HOST, _PORT y _NAME, y la rama en AMPLIFY_BACKEND_BRANCH_ARN.
+RELE = ("AMPLIFY_DATABASE_HOST", "AMPLIFY_DATABASE_PORT", "AMPLIFY_DATABASE_NAME")
+RAMA = "AMPLIFY_BACKEND_BRANCH_ARN"
+ARN_RAMA = re.compile(r"arn:aws:amplifygen3:([a-z]{2}(?:-[a-z]+)+-\d):\d{12}:app/[A-Za-z0-9_-]+/environment/"
+                      r"[A-Za-z0-9_-]+/branch/[A-Za-z0-9_-]+")
+AUDIENCIA = "amplifygen3.amazonaws.com"
+USUARIO_RELE = "amplify_admin"
+
+
+def con_rele():
+    """Si el entorno es el de un despliegue de Amplify (Lambda), que pide el token por SigV4 y no por la CLI."""
+    return bool(os.environ.get(RELE[0]))
+
+
+def _firmar_y_enviar(url, cuerpo, region):
+    """POST firmado con SigV4 (servicio «signin»). botocore viene con el runtime de Python de Lambda."""
+    import urllib.request
+
+    from botocore.auth import SigV4Auth
+    from botocore.awsrequest import AWSRequest
+    from botocore.session import Session
+
+    credenciales = Session().get_credentials()
+    if credenciales is None:
+        raise PlanError("la función no tiene credenciales de AWS para pedir acceso a la base de Amplify")
+    peticion = AWSRequest(method="POST", url=url, data=cuerpo,
+                          headers={"content-type": "application/json", "accept": "application/json"})
+    SigV4Auth(credenciales.get_frozen_credentials(), "signin", region).add_auth(peticion)
+    abrir = urllib.request.Request(url, data=cuerpo, method="POST", headers=dict(peticion.headers.items()))
+    with urllib.request.urlopen(abrir, timeout=20, context=ssl.create_default_context()) as r:  # noqa: S310
+        return r.status, r.read(65536)
+
+
+def _pedir_token_rele(enviar=None):
+    """(datos de pg8000 sin ssl, segundos de validez) del relé de Postgres de la rama, por SigV4."""
+    enviar = enviar or _firmar_y_enviar
+    host, puerto, base = (os.environ.get(n, "").strip() for n in RELE)
+    m = ARN_RAMA.fullmatch(os.environ.get(RAMA, "").strip())
+    if not m:
+        raise PlanError(f"falta {RAMA} o no es el de una rama de Amplify")
+    if not HOST_AMPLIFY.fullmatch(host.lower()):
+        raise PlanError("la base de Amplify tiene que estar en *.db.amplify.app: no se conecta a otro host")
+    if not (puerto.isdigit() and 0 < int(puerto) < 65536) or not NOMBRE_AMPLIFY.fullmatch(base):
+        raise PlanError("el relé de la base de Amplify no está bien configurado")
+    region = m.group(1)
+    cuerpo = json.dumps({"grant_type": "client_credentials", "resource": AUDIENCIA}).encode()
+    try:
+        estado, respuesta = enviar(f"https://{region}.oauth.signin.aws/v1/token", cuerpo, region)
+    except PlanError:
+        raise
+    except Exception as e:  # el detalle puede llevar datos de la cuenta: solo el tipo
+        raise PlanError(f"no se ha podido pedir acceso a la base de Amplify ({type(e).__name__})") from None
+    if estado != 200:
+        raise PlanError(f"AWS no ha dado acceso a la base de Amplify (estado {estado})")
+    try:
+        d = json.loads(respuesta)
+        token, validez = d["access_token"], d["expires_in"]
+    except (ValueError, KeyError, TypeError):
+        raise PlanError("AWS ha devuelto una respuesta que no se entiende") from None
+    if not (isinstance(token, str) and token) or not (isinstance(validez, (int, float)) and validez > 0):
+        raise PlanError("AWS ha devuelto una respuesta que no se entiende")
+    datos = {"host": host.lower(), "port": int(puerto), "user": USUARIO_RELE, "database": base, "password": token}
+    return datos, float(validez)
+
+
+def parametros_amplify(ejecutar=None, reloj=time.monotonic, enviar=None):
     """Los argumentos de pg8000 para la base de Amplify, con TLS verificado. El token se reutiliza en memoria hasta
-    MARGEN_TOKEN segundos antes de que caduque (sirve para abrir conexiones durante una hora)."""
-    app, entorno = _destino_amplify()
+    MARGEN_TOKEN segundos antes de que caduque (sirve para abrir conexiones durante una hora). En el PC lo da la CLI;
+    en Lambda (con el relé en el entorno), AWS Sign-In por SigV4."""
+    if con_rele():
+        clave, pedir = ("rele", os.environ[RELE[0]].strip().lower()), lambda: _pedir_token_rele(enviar)
+    else:
+        app, entorno = _destino_amplify()
+        clave, pedir = (app, entorno), lambda: _pedir_token(app, entorno, ejecutar)
     with _cerrojo_token:
-        if _token["clave"] != (app, entorno) or reloj() >= _token["hasta"]:
-            datos, validez = _pedir_token(app, entorno, ejecutar)
-            _token.update(clave=(app, entorno), datos=datos, hasta=reloj() + max(0.0, validez - MARGEN_TOKEN))
+        if _token["clave"] != clave or reloj() >= _token["hasta"]:
+            datos, validez = pedir()
+            _token.update(clave=clave, datos=datos, hasta=reloj() + max(0.0, validez - MARGEN_TOKEN))
         datos = dict(_token["datos"])
     contexto = ssl.create_default_context()  # verify-full: certificado y nombre del host
     contexto.check_hostname, contexto.verify_mode = True, ssl.CERT_REQUIRED

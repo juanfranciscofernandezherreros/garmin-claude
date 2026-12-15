@@ -67,12 +67,16 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     if huella is None and dashboard is dashboard_service.respuesta:
         huella = repo_huella.leer
     log = configurar(s.Ajustes.desde_entorno().nivel_log)
+    en_lambda = s.modo_api() == "lambda"  # spec 0103, D2
+    _, origenes = s.permitidos()
     @asynccontextmanager
     async def ciclo(_):
         # Conexiones reutilizables solo con la base real y mientras corre el servidor (spec 0096, P12)
         if dashboard is dashboard_service.respuesta:
             connection.iniciar_conjunto()
-            threading.Thread(target=calentar, args=(app.state.cache, log), daemon=True, name="calentar").start()
+            # En Lambda no hay navegador que esperar: la primera petición prepara la lectura
+            if not en_lambda:
+                threading.Thread(target=calentar, args=(app.state.cache, log), daemon=True, name="calentar").start()
         try:
             yield
         finally:
@@ -102,6 +106,9 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
                              exigir_cabecera=request.url.path not in SIN_CABECERA)
         except ApiErrorException as e:
             return _error(e.status, e.code, e.message)
+        if en_lambda and s.solo_desde_el_pc(request.method, request.url.path):
+            # Garmin, Ollama y los subprocesos solo desde el PC (D1, excepción E4): ni se leen el cuerpo ni se llaman
+            return _error(503, "sin_sincronizar", "Solo desde el PC.")
         if request.method == "POST" and request.url.path == s.RUTA_PDF:
             # Aquí solo lo declarado: el cuerpo lo lee la ruta, contando, para no pasar del límite (spec 0098)
             longitud = request.headers.get("content-length")
@@ -125,7 +132,7 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
         return respuesta
 
     # El último añadido es el de fuera: así también los errores llevan las cabeceras CORS
-    app.add_middleware(CORSMiddleware, allow_origins=sorted(s.ORIGENES_PERMITIDOS),
+    app.add_middleware(CORSMiddleware, allow_origins=sorted(origenes),
                        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
                        allow_headers=[s.CABECERA_LOCAL, "Content-Type", "If-None-Match", "Idempotency-Key"], expose_headers=["ETag"])
     registrar_manejadores(app)

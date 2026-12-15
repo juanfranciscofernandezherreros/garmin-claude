@@ -1,0 +1,119 @@
+"""Entrada de AWS Lambda para la misma API (spec 0103, decisión D2, T047).
+
+Solo la invoca el puente de Amplify (app/api/v1/[...path]/route.js), con permisos de AWS y después de comprobar la
+sesión de la cuenta propietaria. La función no tiene URL pública. El evento es el del puente, no el de API Gateway:
+
+    {"method": "GET", "path": "/api/v1/vistas", "query": "a=1", "headers": {"x-notas": "1"}, "body": "<base64>"}
+
+y la respuesta, {"statusCode", "headers", "body" (base64), "isBase64Encoded": true}. Solo pasan las cabeceras de la
+lista; la cookie, la autorización y cualquier otra se descartan. El host lo pone esta entrada (HOST_LAMBDA): las
+defensas de la API siguen exigiendo X-Notas y el origen de Amplify. Las respuestas de más de 1 KB van comprimidas
+con gzip para no acercarse al límite de 6 MB de Lambda. Ni el cuerpo ni las cabeceras se registran.
+"""
+import asyncio
+import base64
+import binascii
+import gzip
+import json
+
+from app.config import settings as s
+
+METODOS = frozenset({"GET", "POST", "PUT", "PATCH", "DELETE"})
+CABECERAS = frozenset({"x-notas", "origin", "if-none-match", "content-type", "idempotency-key"})
+COMPRIMIR_DESDE = 1024
+MAXIMO_RESPUESTA = 5_500_000  # por debajo de los 6 MB de Lambda, ya en base64
+MAXIMO_PETICION = s.MAXIMO_CUERPO_BYTES
+
+
+def _respuesta(estado, cabeceras, cuerpo):
+    return {"statusCode": estado, "headers": cabeceras, "body": base64.b64encode(cuerpo).decode("ascii"),
+            "isBase64Encoded": True}
+
+
+def _error(estado, codigo, mensaje):
+    cuerpo = json.dumps({"code": codigo, "message": mensaje, "request_id": None, "field_errors": None},
+                        ensure_ascii=False).encode()
+    return _respuesta(estado, {"content-type": "application/json", "cache-control": "no-store"}, cuerpo)
+
+
+def leer_evento(evento):
+    """(método, ruta, consulta, cabeceras, cuerpo) del evento del puente, o None si no tiene esa forma."""
+    if not isinstance(evento, dict):
+        return None
+    metodo, ruta, consulta = evento.get("method"), evento.get("path"), evento.get("query") or ""
+    cabeceras, cuerpo = evento.get("headers") or {}, evento.get("body")
+    if metodo not in METODOS or not isinstance(ruta, str) or not ruta.startswith("/api/v1/"):
+        return None
+    if "?" in ruta or "#" in ruta or not isinstance(consulta, str) or not isinstance(cabeceras, dict):
+        return None
+    if not all(isinstance(k, str) and isinstance(v, str) for k, v in cabeceras.items()):
+        return None
+    if cuerpo is None:
+        datos = b""
+    elif isinstance(cuerpo, str) and len(cuerpo) <= (MAXIMO_PETICION * 4) // 3 + 4:
+        try:
+            datos = base64.b64decode(cuerpo, validate=True)
+        except (binascii.Error, ValueError):
+            return None
+    else:
+        return None
+    limpias = {k.lower(): v for k, v in cabeceras.items() if k.lower() in CABECERAS}
+    return metodo, ruta, consulta, limpias, datos
+
+
+async def _llamar(app, metodo, ruta, consulta, cabeceras, datos):
+    lista = [(k.encode("latin-1"), v.encode("latin-1")) for k, v in cabeceras.items()]
+    lista += [(b"host", s.HOST_LAMBDA.encode()), (b"content-length", str(len(datos)).encode())]
+    scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": metodo, "scheme": "https",
+             "path": ruta, "raw_path": ruta.encode(), "query_string": consulta.encode("latin-1"), "root_path": "",
+             "headers": lista, "client": ("127.0.0.1", 0), "server": (s.HOST_LAMBDA, 443)}
+    mensajes, enviado = [], False
+
+    async def recibir():
+        nonlocal enviado
+        if not enviado:
+            enviado = True
+            return {"type": "http.request", "body": datos, "more_body": False}
+        return {"type": "http.disconnect"}
+
+    async def enviar(mensaje):
+        mensajes.append(mensaje)
+
+    await app(scope, recibir, enviar)
+    inicio = next(m for m in mensajes if m["type"] == "http.response.start")
+    cuerpo = b"".join(m.get("body", b"") for m in mensajes if m["type"] == "http.response.body")
+    cabeceras = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in inicio.get("headers", [])}
+    return inicio["status"], cabeceras, cuerpo
+
+
+def atender(app, evento):
+    """La respuesta de la API al evento del puente. Separada de handler() para probarla sin AWS."""
+    peticion = leer_evento(evento)
+    if peticion is None:
+        return _error(400, "peticion", "Petición no válida.")
+    try:
+        estado, cabeceras, cuerpo = asyncio.run(_llamar(app, *peticion))
+    except UnicodeError:
+        return _error(400, "peticion", "Petición no válida.")
+    cabeceras.pop("content-length", None)
+    if len(cuerpo) > COMPRIMIR_DESDE and "content-encoding" not in cabeceras:
+        cuerpo = gzip.compress(cuerpo, compresslevel=6, mtime=0)
+        cabeceras["content-encoding"] = "gzip"
+    if len(cuerpo) * 4 // 3 > MAXIMO_RESPUESTA:
+        return _error(503, "demasiado_grande", "La respuesta no cabe en la función.")
+    return _respuesta(estado, cabeceras, cuerpo)
+
+
+_app = None
+
+
+def handler(evento, contexto):  # noqa: ARG001 — firma de Lambda
+    global _app
+    if _app is None:
+        if s.modo_api() != "lambda":
+            raise RuntimeError("La entrada de Lambda exige GARMIN_API_MODO=lambda")
+        from app.main import app
+        from app.repositories import connection
+        connection.iniciar_conjunto()
+        _app = app
+    return atender(_app, evento)

@@ -1,5 +1,6 @@
 """Configuración del backend (spec 0089, T005). Solo lee el entorno; no guarda ni muestra secretos."""
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -21,6 +22,46 @@ MAXIMO_CUERPO_BYTES = 20000
 RUTA_PDF = "/api/v1/entrenamientos-pdf/interpretar"
 MAXIMO_PDF_BYTES = 10_000_000
 NIVELES_LOG = frozenset({"DEBUG", "INFO", "WARNING", "ERROR"})
+
+# Spec 0103, D2: la misma API dentro de una Lambda privada que solo invoca Amplify. Sin GARMIN_API_MODO, local.
+MODO_API = "GARMIN_API_MODO"
+ORIGEN_API = "GARMIN_API_ORIGEN"
+HOST_LAMBDA = "garmin-lambda.interno"  # el que pone la entrada de Lambda; nadie más llega a la función
+_ORIGEN_HTTPS = re.compile(r"https://[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+")
+# Lo que solo se hace desde el PC (D1, excepción E4): Garmin, Ollama y los subprocesos de sincronizar.
+RUTAS_SOLO_PC = ("/api/v1/sync", "/api/v1/plan-garmin")
+PREFIJO_PDF = "/api/v1/entrenamientos-pdf"
+
+
+def modo_api(entorno=None):
+    valores = os.environ if entorno is None else entorno
+    modo = (valores.get(MODO_API) or "local").strip().lower()
+    if modo not in ("local", "lambda"):
+        raise ValueError("GARMIN_API_MODO debe ser local o lambda")
+    return modo
+
+
+def origen_lambda(entorno=None):
+    """El origen de la web de Amplify: https y un nombre de host, sin ruta ni puerto."""
+    valores = os.environ if entorno is None else entorno
+    origen = (valores.get(ORIGEN_API) or "").strip()
+    if not _ORIGEN_HTTPS.fullmatch(origen):
+        raise ValueError("GARMIN_API_ORIGEN debe ser https://<host>")
+    return origen
+
+
+def permitidos(entorno=None):
+    """(hosts, orígenes) que acepta la API en el modo activo."""
+    if modo_api(entorno) == "lambda":
+        return frozenset({HOST_LAMBDA}), frozenset({origen_lambda(entorno)})
+    return HOSTS_PERMITIDOS, ORIGENES_PERMITIDOS
+
+
+def solo_desde_el_pc(metodo, ruta):
+    """Si la operación toca Garmin, Ollama o subprocesos: en Lambda responde «Solo desde el PC»."""
+    if any(ruta == r or ruta.startswith(r + "/") for r in RUTAS_SOLO_PC):
+        return True
+    return (ruta == PREFIJO_PDF or ruta.startswith(PREFIJO_PDF + "/")) and metodo != "GET"
 
 
 @dataclass(frozen=True)

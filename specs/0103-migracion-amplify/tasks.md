@@ -58,9 +58,12 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 
 - [ ] T005 Viabilidad de Garmin en Node 24 (decisión D1 del mapa): comprobar si existe el acceso por clave
   personal de `backend-node/garmin.mts`; si no, prototipo del flujo de tokens de `garth` con almacenamiento
-  cifrado en servidor. Sin llamadas de escritura. **Si no hay vía gratuita, se para y se consulta al propietario**
-- [ ] T006 Verificar el plan gratuito de Amplify (D5): tamaño de la base con índices, límites de ejecución y
-  margen de crecimiento; anotar el resultado en `research.md`
+  cifrado en servidor. Sin llamadas de escritura. **Si no hay vía gratuita, se para y se consulta al propietario**.
+  Resultado: la API personal existe pero es de solo lectura y no cubre todo; **parada, pendiente de la decisión
+  D1** (opciones A–D en [research.md](research.md))
+- [X] T006 Verificar el plan gratuito de Amplify (D5): tamaño de la base con índices, límites de ejecución y
+  margen de crecimiento; anotado en [research.md](research.md) (37 MB frente a 1 GB; pausa por inactividad a
+  medir en T031)
 - [ ] T007 Arnés de equivalencia en `backend-node/equivalencia/`: carga los casos de `backend/tests/golden/` y
   `backend/tests/fixtures/`, los pasa por Python (FastAPI con base sintética) y por TypeScript (PGlite) y compara
   las respuestas JSON

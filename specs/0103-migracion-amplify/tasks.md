@@ -124,7 +124,7 @@ en [plan-lambda.md](plan-lambda.md). Las antiguas T014–T022 (portar a Node) qu
   `backend-node/api.mts`, `apuntes.mts`, `garmin.mts`, `sync.mts` y sus pruebas (incluye T044)
 - [X] T053 [US2] Enmienda menor del principio II (7.0.0 → 7.1.0), `privacidad.md` y `CLAUDE.md`: la API de Amplify
   puede ejecutar el Python de `backend/` en una Lambda privada con permisos mínimos
-- [ ] T054 [US2] Despliegue autorizado por el propietario: `sam deploy` y despliegue de Amplify; las 10 pestañas en
+- [ ] T054 [US2] (desplegado el 15/12/2026; falta revisar las pestañas con sesión, tras T032) Despliegue autorizado por el propietario: `sam deploy` y despliegue de Amplify; las 10 pestañas en
   `https://garmin-claude.amplify.app` (escritorio y 375 px, sin errores) y pruebas negativas (sin sesión, otra
   cuenta, sin `X-Notas`, invocación directa sin permiso)
 

@@ -29,6 +29,7 @@ El propietario debe consultar y editar su panel sin depender del PC, con acceso 
 - 15/12/2026: el propietario aprueba el plan de Lambda («Apruebo el plan»); empieza la implementación (T047).
 - 15/12/2026: T047–T050 hechas con sus pruebas focalizadas (entrada de Lambda, rutas del PC en 503, token por SigV4 y 30 operaciones iguales en local y en Lambda). Por decisión del propietario no se pasa la batería completa; queda para antes de integrar.
 - 15/12/2026: T051–T053 y T009: plantilla y guía en `infra/` (Lambda privada y rol de mínimo privilegio para Amplify, que solo puede invocar otros servicios en modo `full`), puente en `route.js` con el cliente de Lambda, web en `/panel/` con entrada en `/`, `backend-node/` retirado (T044) y constitución 7.1.0. Sin compilar ni desplegar: T054 espera el permiso del propietario.
+- 15/12/2026: el propietario autoriza el despliegue («Sí, despliega»). Pila `garmin-claude-panel` en CloudFormation (Lambda, roles y registros; código en un bucket de S3 privado y cifrado), entorno de producción de Amplify en modo `full` con el rol propio y `GARMIN_LAMBDA_PANEL`, y web desplegada (`odxv3n8q38`). Comprobado: la Lambda lee la base (535 actividades), `/vistas` viaja comprimido, sin sesión todo da 403 y la función no tiene URL ni política pública. Falta la revisión de las 10 pestañas con sesión, que espera a la cuenta (T032).
 
 ## Pendientes fuera de alcance
 

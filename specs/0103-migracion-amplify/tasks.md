@@ -66,7 +66,7 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
   `backend/tests/unit/` sin red. **Depende de la enmienda aprobada (T030)**
 - [X] T043 `comprobar.py` (topología y privacidad): admitir el modo nube solo con esas condiciones
   (depende de T042)
-- [ ] T044 Retirar la sincronización de la nube: quitar `backend-node/garmin.mts`, `backend-node/sync.mts`, sus
+- [ ] T044 (se hace en T052) Retirar la sincronización de la nube: quitar `backend-node/garmin.mts`, `backend-node/sync.mts`, sus
   pruebas y `GARMIN_PERSONAL_API_KEY`; en la nube, `POST /api/v1/sync` responde 503 `sin_sincronizar` «Sincroniza
   desde el PC» (excepción E4)
 - [X] T006 Verificar el plan gratuito de Amplify (D5): tamaño de la base con índices, límites de ejecución y
@@ -103,32 +103,32 @@ ya están en la rama (commits `be3df6e`, `7137bc9`, `588e916`) y se marcan al ve
 
 ## Fase 4: Historia 2 - Mismas operaciones (Prioridad: P1)
 
-**Objetivo**: las 22 operaciones que faltan, con la misma salida que Python
+**Objetivo** (D2, aprobada el 15/12/2026): el mismo Python de `backend/` en Lambda, invocado solo por Amplify; plan
+en [plan-lambda.md](plan-lambda.md). Las antiguas T014–T022 (portar a Node) quedan **sustituidas**.
 
-**Prueba independiente**: el arnés de T007 en verde para cada operación
+**Prueba independiente**: mismas respuestas en la API local y en la entrada de Lambda para las 35 operaciones
+(salvo E4); las 10 pestañas en Amplify
 
-> **En espera (15/12/2026)**: la decisión D2 propone ejecutar el Python en Lambda en lugar de portarlo
-> ([diseno-lambda.md](diseno-lambda.md)). Si el propietario la aprueba, T014–T022 se sustituyen por las tareas de
-> Lambda; si no, siguen como están.
+- [ ] T047 [US2] Entrada de Lambda `backend/app/lambda_handler.py` (Mangum) y modo `GARMIN_API_MODO=lambda` en
+  `settings.py`, `security.py` y `main.py`: host fijo del puente, origen de Amplify, `X-Notas`, sin hilo de
+  calentamiento; el modo local igual. Pruebas sin red
+- [ ] T048 [US2] Rutas del PC en Lambda (sync, plan en Garmin, PDF y publicaciones): 503 `sin_sincronizar` «Solo
+  desde el PC» antes de tocar Garmin, Ollama o subprocesos (E4; sustituye T027–T029 en la nube)
+- [ ] T049 [US2] Token por SigV4 en `connection.py` cuando hay `AMPLIFY_DATABASE_HOST` (L4), con las mismas
+  defensas de T042; prueba con un servicio falso, sin red
+- [ ] T050 [US2] Equivalencia: las mismas peticiones a la API local y a la entrada de Lambda (en local) con base
+  sintética dan respuestas idénticas; respuestas grandes comprimidas (L7)
+- [ ] T051 [US2] Plantilla `infra/template.yaml` (SAM) y `infra/README.md`: función `python3.14`, rol mínimo (L5),
+  sin URL pública (L1), permiso de invocación solo para Amplify, registros 14 días
+- [ ] T052 [US2] Puente en `app/api/v1/[...path]/route.js` con `@aws-sdk/client-lambda` (L2, L8); retirar
+  `backend-node/api.mts`, `apuntes.mts`, `garmin.mts`, `sync.mts` y sus pruebas (incluye T044)
+- [ ] T053 [US2] Enmienda menor del principio II (7.0.0 → 7.1.0), `privacidad.md` y `CLAUDE.md`: la API de Amplify
+  puede ejecutar el Python de `backend/` en una Lambda privada con permisos mínimos
+- [ ] T054 [US2] Despliegue autorizado por el propietario: `sam deploy` y despliegue de Amplify; las 10 pestañas en
+  `https://garmin-claude.amplify.app` (escritorio y 375 px, sin errores) y pruebas negativas (sin sesión, otra
+  cuenta, sin `X-Notas`, invocación directa sin permiso)
 
-- [ ] T014 [P] [US2] Báscula (operaciones 14–16) en `backend-node/bascula.mts`, desde `bascula_service.py` y
-  `calculations/bascula.py`
-- [ ] T015 [P] [US2] Seguimiento (17–19) en `backend-node/seguimiento.mts`, desde `repositories/seguimiento.py`
-- [ ] T016 [US2] Plan: lectura y escrituras (20–23) en `backend-node/plan/`, desde `plan_service.py`,
-  `plan_validacion.py` y `plan_formato.py`, con su historial
-- [ ] T017 [US2] Cálculos de dominio en `backend-node/calculos/`, uno por fichero de
-  `backend/app/domain/calculations/` (formato en español, salud, forma, agenda, resumen, nutrición, peso,
-  actividad, comparar, coherencia, plan diario, semanal y pasos)
-- [ ] T018 [US2] Vistas (27) y ficha de actividad (28) en `backend-node/vistas.mts`, desde `vistas_service.py` y
-  `proyeccion_vistas.py` (depende de T017)
-- [ ] T019 [US2] Dashboard (26) con ETag y caché, y estado (30), desde `dashboard_service.py` y
-  `dashboard_cache.py` (depende de T018)
-- [ ] T020 [US2] Comparación (29) desde `calculations/comparar.py` (depende de T017)
-- [ ] T021 [US2] Recálculo (24–25) desde `recalculo_service.py` (depende de T016 y T017)
-- [ ] T022 [US2] Las 10 pestañas en el navegador contra la API TypeScript con datos sintéticos: escritorio y
-  375 px, consola sin errores, mismas cifras que con Python
-
-**Punto de control**: 34 de 35 operaciones equivalentes (la 32 se trata en US4)
+**Punto de control**: 31 de 35 operaciones iguales en la nube; 13, 31, 32, 34 y 35 con la excepción E4
 
 ---
 
@@ -218,6 +218,8 @@ siguen en verde contra la base de Amplify de prueba
 - **Fase 1**: sin dependencias
 - **Fase 2**: después de la 1; T042 y T043 esperan a la enmienda aprobada (T030); T007–T010 y T044 no
 - **US1 y US2**: después de la base; US1 primero porque protege todo lo demás
+- **US2 (Lambda)**: T047–T050 en local primero; T051–T052 después; T053 antes del despliegue; T054 al final y
+  con permiso del propietario
 - **US3**: después de T042; **US4**: después de US2
 - **US5**: T030 y T046 primero (las decide el propietario); T031–T033 al final
 - **Registro y cierre**: con todas las historias hechas

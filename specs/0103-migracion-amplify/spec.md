@@ -16,7 +16,7 @@ El propietario debe consultar y editar su panel sin depender del PC, con acceso 
 |---|---|---|
 | 15/12/2026 | D1 | Opción A de [research.md](research.md): la sincronización con Garmin y las escrituras en Garmin siguen en el PC (Python) y escriben en la base de Amplify; la nube sirve el panel y los apuntes. Sincronizar, plan en Garmin y PDF responden en la nube «Solo desde el PC» (excepción E4 de [excepciones.md](excepciones.md)). |
 
-| — | D2 | **Propuesta, pendiente de aprobación**: el Python de `backend/` en AWS Lambda, invocado solo por Amplify tras comprobar la sesión, en lugar de portarlo a Node (US2). Detalle y requisitos L1–L10 en [diseno-lambda.md](diseno-lambda.md). |
+| 15/12/2026 | D2 | **Aprobada** («Apruebo D2»): el Python de `backend/` en AWS Lambda, invocado solo por Amplify tras comprobar la sesión, en lugar de portarlo a Node (US2). Detalle y requisitos L1–L10 en [diseno-lambda.md](diseno-lambda.md). |
 
 ## Registro de cambios de la spec
 
@@ -25,6 +25,7 @@ El propietario debe consultar y editar su panel sin depender del PC, con acceso 
 - 15/12/2026: decisión D1 = A tras comprobar que la API personal de Garmin es de solo lectura y no cubre todo (T005). La enmienda de la constitución que exige queda propuesta en [enmienda-constitucion.md](enmienda-constitucion.md), pendiente de aprobación.
 - 15/12/2026: el propietario aprueba la enmienda del principio II («Sí, conéctalo»); constitución 7.0.0, `privacidad.md` y `CLAUDE.md` al día. Modo `amplify` de Python (T042) y su vigilancia en `comprobar.py topologia` (T043).
 - 15/12/2026: la rama se despliega en producción de Amplify (solo el login provisional). Amplify no ejecuta Python, así que se propone D2 (Python en Lambda) en [diseno-lambda.md](diseno-lambda.md), pendiente de aprobación.
+- 15/12/2026: el propietario aprueba D2. Plan técnico en [plan-lambda.md](plan-lambda.md) y tareas T047–T054 en lugar de T014–T022, pendientes de aprobación del plan.
 
 ## Pendientes fuera de alcance
 

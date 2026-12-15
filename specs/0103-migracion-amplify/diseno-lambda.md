@@ -1,6 +1,6 @@
 # Propuesta D2: el Python del panel en AWS Lambda (spec 0103)
 
-**Estado**: propuesta, pendiente de aprobación del propietario.
+**Estado**: aprobada por el propietario el 15/12/2026 (decisión D2). Plan en [plan-lambda.md](plan-lambda.md).
 
 **Motivo**: Amplify solo ejecuta aplicaciones de JavaScript (Next.js y similares). El panel necesita 23 rutas que
 calcula el Python de `backend/` (unas 5.600 líneas de servicios y cálculos). Portarlas a Node (US2) es largo y

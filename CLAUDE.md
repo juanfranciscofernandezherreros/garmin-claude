@@ -19,6 +19,9 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en PostgreSQL (
 - En la nube (spec 0103, D2): Amplify (Next.js, `app/`) hace el login y sirve la web en `/panel/`; su API pasa cada
   petición a la Lambda privada `garmin-claude-panel` con el mismo `backend/` (`GARMIN_API_MODO=lambda`,
   `app/lambda_handler.py`, token de la base por SigV4). Plantilla y despliegue en `infra/`.
+- Conector MCP de producción (spec 0104): `https://garmin-claude.amplify.app/mcp` (`app/mcp/route.js`,
+  `app/_lib/mcp.mjs`), solo lectura y con el token personal `GARMIN_MCP_TOKEN`, para Claude Code y Codex.
+  Pruebas: `node --test app/_lib/`. Configuración en `infra/README.md`.
 - `frontend/`: web en React/TypeScript que solo pinta (spec 0093); `montaje.py` compila y deja
   `frontend/dist/` (necesita Node); `ui/*.js` solo es referencia de las pruebas de equivalencia. `comprobar.py topologia` y `contrato` lo vigilan.
 - Dashboard local: API en 127.0.0.1:5182 y página en 127.0.0.1:5180.

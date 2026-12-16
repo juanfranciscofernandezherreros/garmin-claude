@@ -255,6 +255,15 @@ Hasta la spec 0041 los datos pasaban por ficheros en `data/` y una PostgreSQL en
 | `sync_output.log` | Salida de consola de `run_sync.bat`. |
 | `data/` | Ficheros de antes de la spec 0041. Ya no se leen ni se escriben (borrarlos es 0041/B1). |
 
+### 2.8b Conector MCP de producción (spec 0104)
+
+| Fichero | Descripción |
+|---|---|
+| `app/mcp/route.js` | `https://garmin-claude.amplify.app/mcp`: comprueba el secreto `GARMIN_MCP_TOKEN` (503 si falta), rechaza `Origin` (403) y exige `Authorization: Bearer` igual al secreto, comparando los SHA-256 en tiempo constante (401). Cuerpo ≤ 64 KB; `GET` y `DELETE`, 405. Pasa el mensaje a `mcp.mjs` y cada lectura a la Lambda como GET con `x-notas: 1`, sin credenciales. |
+| `app/_lib/mcp.mjs` | Protocolo MCP sin dependencias ni estado: `initialize` (versiones 2025-06-18, 2025-03-26 y 2024-11-05), `ping`, `tools/list` y `tools/call`; notificaciones, 202. Herramientas de solo lectura: `estado`, `vistas` (por pestaña; sin ella, la lista), `actividad`, `comparar`, `plan`, `peso`, `bascula`, `notas`, `comidas`, `seguimiento` y `recalculo`. Valida los argumentos antes de leer; errores con mensaje fijo y límite de 500 000 caracteres. |
+| `app/_lib/mcp.test.mjs` | Pruebas con `node --test app/_lib/` (datos sintéticos, sin red). |
+| `app/_lib/panel.mjs` | Invocar la Lambda privada del panel: `configurado()` e `invocarPanel(evento)` → `{status, headers, body}` (descomprimido) o `null`. Lo usan el puente `app/api/v1/[...path]/route.js` y el MCP. |
+
 ### 2.9 Aplicaciones retiradas (spec 0095)
 
 Se retiraron las apps del móvil (web empaquetada y nativa), la app del reloj, el HTML autocontenido, los snapshots y el modo sin conexión de React. Las specs antiguas quedan como historia; `comprobar.py retirado` impide que vuelvan. La única interfaz es la web de React conectada a la API local.

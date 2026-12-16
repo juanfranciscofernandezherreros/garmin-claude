@@ -689,6 +689,9 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0101 | SC-002 | Las mediciones anteriores conservan sus valores | Cumple | `test_repositories`: `test_la_migracion_del_imc_conserva_las_mediciones` (PostgreSQL desechable); la base real, sin migrar |
 | 0101 | SC-003 | Peso enseña el IMC sin desbordar a 375 px ni errores de consola | Cumple | Playwright, `dashboard.spec.ts` (datos inventados) |
 | 0101 | SC-004 | `comprobar.py ci` y las pruebas de la web en OK | Pendiente | Fallos que ya están en `main`; ver `tasks.md` de la 0101 |
+| 0104 | SC-001 | Con el token, `initialize`, `tools/list` y `tools/call` funcionan contra producción | Cumple | `tools/list` (11) y `tools/call` de `estado`, `vistas` y `plan` contra producción; `claude mcp get garmin-nube`: conectado |
+| 0104 | SC-002 | Sin token, con uno incorrecto o con `Origin`: 401 o 403 sin invocar la Lambda | Cumple | `curl` contra producción (401) y la ruta en local (401, 403) |
+| 0104 | SC-003 | Claude Code y Codex listan las herramientas de `garmin-nube` | Cumple | `claude mcp get garmin-nube` conectado; `codex mcp list` con `garmin_nube` activo |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 

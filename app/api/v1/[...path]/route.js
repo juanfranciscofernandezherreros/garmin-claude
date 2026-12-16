@@ -2,14 +2,12 @@
 // del panel (backend/ de siempre, app/lambda_handler.py). A la Lambda no le llegan ni la cookie ni las cabeceras de
 // sesión: solo las de la lista. El usuario sale de su configuración, nunca de la petición.
 import { createDatabaseConnector } from '@aws-amplifygen3/db-js';
-import { InvokeCommand, LambdaClient } from '@aws-sdk/client-lambda';
 import pg from 'pg';
-import { gunzipSync } from 'node:zlib';
+import { configurado, invocarPanel } from '../../../_lib/panel.mjs';
 
 export const dynamic = 'force-dynamic';
 pg.types.setTypeParser(20, (v) => { const n = Number(v); return Number.isSafeInteger(n) ? n : v; });
 let pool;
-let lambda;
 async function sql(query, values) {
   if (!pool) {
     const config = await createDatabaseConnector().pgConfig();
@@ -27,8 +25,6 @@ const LIMITE_LOGIN = 4096;
 const LIMITE_CUERPO = 20000;  // MAXIMO_CUERPO_BYTES del backend
 const CABECERAS = ['x-notas', 'if-none-match', 'content-type', 'idempotency-key'];
 const DE_VUELTA = ['content-type', 'etag'];
-const FUNCION = /^[A-Za-z0-9_-]{1,64}$/;
-const REGION = /^arn:aws:amplifygen3:([a-z]{2}(?:-[a-z]+)+-\d):/;
 
 // Lee el cuerpo sin pasar de `limite` bytes, aunque falte Content-Length. null si se pasa.
 async function leerCuerpo(request, limite) {
@@ -65,9 +61,7 @@ const LIMITE_PDF = 4_000_000;  // MAXIMO_PDF_NUBE_BYTES del backend (D6)
 
 // La petición, tal como la espera app/lambda_handler.py, y su respuesta.
 async function alPanel(request, origin) {
-  const funcion = process.env.GARMIN_LAMBDA_PANEL;
-  const region = REGION.exec(process.env.AMPLIFY_BACKEND_BRANCH_ARN ?? '')?.[1];
-  if (!funcion || !FUNCION.test(funcion) || !region) return fallo(503, 'sin_base', 'El panel no está configurado.');
+  if (!configurado()) return fallo(503, 'sin_base', 'El panel no está configurado.');
   const { pathname, search } = new URL(request.url);
   const esPdf = request.method === 'POST' && pathname === RUTA_PDF;
   const cuerpo = ['GET', 'DELETE'].includes(request.method) ? Buffer.alloc(0)
@@ -94,15 +88,11 @@ async function alPanel(request, origin) {
     if (!process.env.OPENAI_API_KEY) return fallo(503, 'sin_ia', 'Falta la clave de OpenAI en producción.');
     evento.clave_ia = process.env.OPENAI_API_KEY;
   }
-  lambda ??= new LambdaClient({ region });
-  const r = await lambda.send(new InvokeCommand({ FunctionName: funcion, Payload: Buffer.from(JSON.stringify(evento)) }));
-  if (r.FunctionError || !r.Payload) return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');
-  const salida = JSON.parse(Buffer.from(r.Payload).toString('utf-8'));
-  let datos = Buffer.from(salida.body ?? '', 'base64');
-  if (salida.headers?.['content-encoding'] === 'gzip') datos = gunzipSync(datos);  // la plataforma comprime ella
-  const respuesta = new Response([204, 304].includes(salida.statusCode) ? null : datos, { status: salida.statusCode });
+  const salida = await invocarPanel(evento);
+  if (!salida) return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');
+  const respuesta = new Response([204, 304].includes(salida.status) ? null : salida.body, { status: salida.status });
   for (const nombre of DE_VUELTA) {
-    if (salida.headers?.[nombre]) respuesta.headers.set(nombre, salida.headers[nombre]);
+    if (salida.headers[nombre]) respuesta.headers.set(nombre, salida.headers[nombre]);
   }
   respuesta.headers.set('Cache-Control', 'private, no-store');
   respuesta.headers.set('X-Content-Type-Options', 'nosniff');

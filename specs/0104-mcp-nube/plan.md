@@ -1,6 +1,6 @@
 # Plan técnico: conector MCP de producción
 
-**Spec**: [spec.md](spec.md) · **Rama**: `feature/0104-mcp-nube` · **Estado del plan**: propuesto
+**Spec**: [spec.md](spec.md) · **Rama**: `feature/0104-mcp-nube` · **Estado del plan**: aprobado (2026-12-16)
 
 ## Resumen
 

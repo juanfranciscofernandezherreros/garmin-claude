@@ -1,5 +1,8 @@
 <!--
 Informe de sincronización
+- Versión: 8.0.0 → 8.1.0 (menor: amplía el principio II; spec 0103, decisión D6 del propietario el 2026-12-16).
+- Principio II: en producción, interpretar un PDF de entrenamientos usa la API de OpenAI con la clave del propietario (secreto de Amplify); solo se envía el texto de cada casilla, nunca el PDF, datos de salud ni nombres. En el PC sigue Ollama.
+- Se actualiza en el mismo cambio `.claude/rules/privacidad.md`.
 - Versión: 7.1.0 → 8.0.0 (mayor: cambia una garantía del principio II; spec 0103, decisión D5 confirmada por el propietario el 2026-12-16).
 - Principio II: en producción, la Lambda privada sincroniza con Garmin iniciando sesión con el usuario y la contraseña de Garmin que el propietario pone en variables de entorno de producción. Ningún agente la pide, lee, escribe ni muestra; nunca va a git, código, ficheros ni registros. Escribir en Garmin sigue solo desde este ordenador.
 - Se actualizan en el mismo cambio `.claude/rules/privacidad.md` y `CLAUDE.md`.
@@ -51,6 +54,7 @@ Todo el entrenamiento va pensado para la media maratón objetivo de la temporada
 - Los datos viven en **una sola** base PostgreSQL, esquema `garmin`, en uno de dos modos que fija `GARMIN_DB_MODO`: **local** (spec 0091), el PostgreSQL de este ordenador, con `GARMIN_DB_URL` y solo `localhost`, `127.0.0.1` o `::1`, sin abrir el servidor de la base a la red; o **amplify** (spec 0103), la base de Amplify del propietario, solo en `*.db.amplify.app`, con TLS verificado (`verify-full`) y un token temporal que da la CLI de AWS al conectar, que nunca se guarda en `.env`, en código ni en registros. La identidad de AWS que lo pide tiene solo los permisos de conectar a esa base. Cualquier otro host se rechaza antes de conectar. No hay base de reserva ni dos bases escribiendo a la vez. La cadena de conexión nunca se muestra. Toda lectura o escritura nueva filtra por `usuario_actual()`.
 - La interfaz llega a los datos solo por la API. La API local (`backend/`) solo escucha en `127.0.0.1`, con rutas fijas, y valida host, origen y cabecera local. La API de Amplify (spec 0103) exige la sesión de la cuenta propietaria (cookie `HttpOnly`, `Secure`, `SameSite=Strict`), la cabecera `X-Notas` y su propio origen; una sesión anónima o de otra cuenta no lee ni escribe nada. Detrás de ella, el mismo Python de `backend/` puede correr en una Lambda privada (spec 0103, D2): sin URL pública, solo la invoca el servidor de Amplify después de comprobar la sesión, sin la cookie, y con un rol que solo puede pedir el token de esa base (por SigV4) y escribir sus registros. Ninguna registra el texto de las notas ni de las comidas.
 - La sincronización con Garmin (descargar) se hace desde este ordenador o, en producción, desde la Lambda privada cuando la cuenta propietaria la pide (spec 0103, D5): misma sincronización, sin argumentos de la petición y nunca con `--borrar-eliminadas`; si Garmin pide verificación, captcha o bloquea, se avisa sin datos y no se reintenta en bucle; los tokens que obtiene la nube no se escriben en ficheros ni registros. Toda **escritura** en Garmin se hace **solo desde este ordenador**, y `.garmin_tokens` no sale de él.
+- Interpretar un PDF de entrenamientos usa en el PC la IA local (Ollama) y, en producción, la API de OpenAI con la clave del propietario, guardada como secreto de Amplify (spec 0103, D6). A OpenAI solo va el texto de cada casilla del calendario con el esquema fijo; nunca el PDF, datos de salud, peso ni nombres. La clave no se lee, escribe ni muestra, y ni el texto ni la respuesta se registran.
 
 ### III. Decide el usuario
 
@@ -141,4 +145,4 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 8.0.0 | **Aprobada**: 2026-12-15 | **Último cambio**: 2026-12-16
+**Versión**: 8.1.0 | **Aprobada**: 2026-12-15 | **Último cambio**: 2026-12-16

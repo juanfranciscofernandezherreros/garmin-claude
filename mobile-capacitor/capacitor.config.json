@@ -1,0 +1,15 @@
+{
+  "appId": "com.garminclaude.panel",
+  "appName": "Garmin Claude",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "server": {
+    "url": "https://garmin-claude.amplify.app/",
+    "cleartext": false,
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

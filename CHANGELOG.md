@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-16 — Pista del 16/12 con la recuperación del club (sin spec)
+- **Qué:** la recuperación entre series pasa de 2:30 a 2:00, la del club, en el plan y en Garmin (se sustituye la sesión del mismo día).
+- **Por qué:** lo pide el usuario; los 2:30 eran una propuesta por la fatiga que no había pedido.
+- **Ficheros:** `scripts/entrenamientos/create_pista_16_12_suave.py` y su huella.
+- **Verificación:** `comprobar.py entrenamientos` y `coherencia` en OK.
+- **Commit:** `fix: recuperación de 2:00 en la pista del 16/12`.
+
 ## 2026-12-16 — Pista del 16/12 conservadora en Garmin y en el plan (sin spec)
 - **Qué:** 6×1000 progresivos de 5:55 a 5:35–5:40 /km con 2:30 de recuperación, con los tiempos por vuelta de pista. En `dias` del plan y en Garmin con `create_pista_16_12_suave.py`, que sustituye la sesión del club sin ritmos manteniendo su nombre.
 - **Por qué:** lo pide el usuario, que llega con fatiga de varias carreras.

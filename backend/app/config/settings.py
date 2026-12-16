@@ -21,6 +21,7 @@ MAXIMO_CUERPO_BYTES = 20000
 # Spec 0098: la única ruta que admite más, y solo para un PDF (10 MB, inclusive).
 RUTA_PDF = "/api/v1/entrenamientos-pdf/interpretar"
 MAXIMO_PDF_BYTES = 10_000_000
+MAXIMO_PDF_NUBE_BYTES = 4_000_000  # en Lambda: el evento no puede pasar de 6 MB, y va en base64 (D6)
 NIVELES_LOG = frozenset({"DEBUG", "INFO", "WARNING", "ERROR"})
 
 # Spec 0103, D2: la misma API dentro de una Lambda privada que solo invoca Amplify. Sin GARMIN_API_MODO, local.
@@ -61,6 +62,8 @@ def solo_desde_el_pc(metodo, ruta):
     """Si la operación toca Garmin, Ollama o subprocesos: en Lambda responde «Solo desde el PC»."""
     if any(ruta == r or ruta.startswith(r + "/") for r in RUTAS_SOLO_PC):
         return True
+    if (metodo, ruta) == ("POST", RUTA_PDF):  # leer el PDF va en la nube con OpenAI (D6)
+        return False
     return (ruta == PREFIJO_PDF or ruta.startswith(PREFIJO_PDF + "/")) and metodo != "GET"
 
 

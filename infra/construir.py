@@ -24,7 +24,9 @@ PAQUETES = ("annotated-doc", "annotated-types", "anyio", "asn1crypto", "fastapi"
             "typing-inspection", "tzdata",
             # Sincronizar en producción (spec 0103, D5): garminconnect y lo que necesita
             "garminconnect", "curl-cffi", "cffi", "pycparser", "certifi", "requests", "charset-normalizer",
-            "urllib3", "ua-generator")
+            "urllib3", "ua-generator",
+            # Leer el PDF de entrenamientos en la nube (D6): el texto lo saca pypdf; la IA es OpenAI por HTTPS
+            "pypdf")
 
 
 def requisitos(lock_texto):

@@ -95,7 +95,11 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     app.state.seguimiento = seguimiento
     app.state.recalculo = recalculo_service
     app.state.sincronizar = sincronizar or (SincronizadorNube() if en_lambda else Sincronizador())  # D5
-    app.state.importador = importador or Importador(repo_entrenamientos)
+    if importador is None:  # D6: en la nube lee el PDF con OpenAI; en el PC, con Ollama
+        from app.integrations import ia_openai
+        importador = Importador(repo_entrenamientos, ia=ia_openai.interpretar) if en_lambda \
+            else Importador(repo_entrenamientos)
+    app.state.importador = importador
     app.state.publicador = publicador or Publicador(repo_entrenamientos)
     app.state.plan_garmin = plan_garmin or SincronizadorPlan(repo_plan_garmin)
 

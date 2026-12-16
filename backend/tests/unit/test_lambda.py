@@ -53,12 +53,12 @@ class ModoTest(unittest.TestCase):
                 s.permitidos({s.MODO_API: "lambda", s.ORIGEN_API: malo})
 
     def test_que_operaciones_son_solo_del_pc(self):
-        for metodo, ruta in (("POST", "/api/v1/plan-garmin/sincronizacion"), ("POST", s.RUTA_PDF), ("POST", "/api/v1/entrenamientos-pdf/publicaciones"),
+        for metodo, ruta in (("POST", "/api/v1/plan-garmin/sincronizacion"), ("POST", "/api/v1/entrenamientos-pdf/publicaciones"),
                              ("POST", "/api/v1/entrenamientos-pdf/publicaciones/x/programar")):
             self.assertTrue(s.solo_desde_el_pc(metodo, ruta), ruta)
         for metodo, ruta in (("GET", "/api/v1/entrenamientos-pdf/publicaciones"), ("GET", "/api/v1/vistas"),
                              ("POST", "/api/v1/notas"), ("GET", "/api/v1/synchro"),
-                             ("POST", "/api/v1/sync")):  # sincronizar en la nube con D5
+                             ("POST", "/api/v1/sync"), ("POST", s.RUTA_PDF)):  # en la nube con D5 y D6
             self.assertFalse(s.solo_desde_el_pc(metodo, ruta), ruta)
 
 

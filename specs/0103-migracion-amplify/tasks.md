@@ -148,6 +148,7 @@ duplicados al repetir
   credenciales; `Actualizar dashboard.bat` y `Abrir dashboard.bat` siguen funcionando en el PC
 - [ ] T026 [US3] El panel de la nube enseña la fecha de la última sincronización (como hoy) para saber si el PC ha
   sincronizado
+- [ ] T055–T064 [US3] Sincronizar en producción (D5): tareas y diseño en [plan-sync-nube.md](plan-sync-nube.md), pendientes de aprobación del plan.
 
 **Punto de control**: el PC sincroniza en Amplify igual que en local, sin tocar Garmin real en las pruebas
 

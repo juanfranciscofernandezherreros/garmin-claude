@@ -53,12 +53,12 @@ class ModoTest(unittest.TestCase):
                 s.permitidos({s.MODO_API: "lambda", s.ORIGEN_API: malo})
 
     def test_que_operaciones_son_solo_del_pc(self):
-        for metodo, ruta in (("POST", "/api/v1/sync"), ("POST", "/api/v1/plan-garmin/sincronizacion"),
-                             ("POST", s.RUTA_PDF), ("POST", "/api/v1/entrenamientos-pdf/publicaciones"),
+        for metodo, ruta in (("POST", "/api/v1/plan-garmin/sincronizacion"), ("POST", s.RUTA_PDF), ("POST", "/api/v1/entrenamientos-pdf/publicaciones"),
                              ("POST", "/api/v1/entrenamientos-pdf/publicaciones/x/programar")):
             self.assertTrue(s.solo_desde_el_pc(metodo, ruta), ruta)
         for metodo, ruta in (("GET", "/api/v1/entrenamientos-pdf/publicaciones"), ("GET", "/api/v1/vistas"),
-                             ("POST", "/api/v1/notas"), ("GET", "/api/v1/synchro")):
+                             ("POST", "/api/v1/notas"), ("GET", "/api/v1/synchro"),
+                             ("POST", "/api/v1/sync")):  # sincronizar en la nube con D5
             self.assertFalse(s.solo_desde_el_pc(metodo, ruta), ruta)
 
 
@@ -94,8 +94,8 @@ class LambdaTest(unittest.TestCase):
         estado, _, _ = llamar(self.app, "GET", "/api/v1/notas")
         self.assertEqual(estado, 403)
 
-    def test_garmin_ollama_y_sincronizar_responden_solo_desde_el_pc(self):
-        for metodo, ruta in (("POST", "/api/v1/sync"), ("POST", "/api/v1/plan-garmin/sincronizacion"),
+    def test_escribir_en_garmin_y_ollama_responden_solo_desde_el_pc(self):
+        for metodo, ruta in (("POST", "/api/v1/plan-garmin/sincronizacion"),
                              ("POST", "/api/v1/entrenamientos-pdf/publicaciones")):
             r = self.atender(metodo, ruta, {}, origin=ORIGEN)
             self.assertEqual(r["statusCode"], 503, ruta)

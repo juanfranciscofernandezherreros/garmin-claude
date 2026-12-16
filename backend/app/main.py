@@ -36,6 +36,7 @@ from app.services.peso_service import Pesos
 from app.services.publicacion_entrenamiento import Publicador
 from app.services.sincronizacion_plan import SincronizadorPlan
 from app.services.sync_launcher import Sincronizador
+from app.services.sync_nube import SincronizadorNube
 from app.schemas.errors import ApiError
 
 
@@ -93,7 +94,7 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     app.state.plan = plan
     app.state.seguimiento = seguimiento
     app.state.recalculo = recalculo_service
-    app.state.sincronizar = sincronizar or Sincronizador()
+    app.state.sincronizar = sincronizar or (SincronizadorNube() if en_lambda else Sincronizador())  # D5
     app.state.importador = importador or Importador(repo_entrenamientos)
     app.state.publicador = publicador or Publicador(repo_entrenamientos)
     app.state.plan_garmin = plan_garmin or SincronizadorPlan(repo_plan_garmin)

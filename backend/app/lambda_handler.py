@@ -9,6 +9,10 @@ y la respuesta, {"statusCode", "headers", "body" (base64), "isBase64Encoded": tr
 lista; la cookie, la autorización y cualquier otra se descartan. El host lo pone esta entrada (HOST_LAMBDA): las
 defensas de la API siguen exigiendo X-Notas y el origen de Amplify. Las respuestas de más de 1 KB van comprimidas
 con gzip para no acercarse al límite de 6 MB de Lambda. Ni el cuerpo ni las cabeceras se registran.
+
+Solo en `POST /api/v1/sync` el puente añade `credenciales_garmin: {email, clave}` (spec 0103, D5): se separan del
+evento antes de construir la petición, no llegan a FastAPI ni a ninguna cabecera y solo las lee la sincronización
+de la nube durante esta petición. En cualquier otra ruta, el evento se rechaza.
 """
 import asyncio
 import base64
@@ -17,12 +21,14 @@ import gzip
 import json
 
 from app.config import settings as s
+from app.services.sync_nube import CREDENCIALES
 
 METODOS = frozenset({"GET", "POST", "PUT", "PATCH", "DELETE"})
 CABECERAS = frozenset({"x-notas", "origin", "if-none-match", "content-type", "idempotency-key"})
 COMPRIMIR_DESDE = 1024
 MAXIMO_RESPUESTA = 5_500_000  # por debajo de los 6 MB de Lambda, ya en base64
 MAXIMO_PETICION = s.MAXIMO_CUERPO_BYTES
+RUTA_SYNC = "/api/v1/sync"
 
 
 def _respuesta(estado, cabeceras, cuerpo):
@@ -86,15 +92,34 @@ async def _llamar(app, metodo, ruta, consulta, cabeceras, datos):
     return inicio["status"], cabeceras, cuerpo
 
 
+def credenciales(evento, metodo, ruta):
+    """(email, clave) si el evento las trae en la única ruta que las admite; None si no trae; False si no valen."""
+    datos = evento.get("credenciales_garmin")
+    if datos is None:
+        return None
+    if (metodo, ruta) != ("POST", RUTA_SYNC) or not isinstance(datos, dict):
+        return False
+    email, clave = datos.get("email"), datos.get("clave")
+    if not (isinstance(email, str) and isinstance(clave, str) and 0 < len(email) <= 320 and 0 < len(clave) <= 256):
+        return False
+    return email, clave
+
+
 def atender(app, evento):
     """La respuesta de la API al evento del puente. Separada de handler() para probarla sin AWS."""
     peticion = leer_evento(evento)
     if peticion is None:
         return _error(400, "peticion", "Petición no válida.")
+    garmin = credenciales(evento, peticion[0], peticion[1])
+    if garmin is False:
+        return _error(400, "peticion", "Petición no válida.")
+    marca = CREDENCIALES.set(garmin)
     try:
         estado, cabeceras, cuerpo = asyncio.run(_llamar(app, *peticion))
     except UnicodeError:
         return _error(400, "peticion", "Petición no válida.")
+    finally:
+        CREDENCIALES.reset(marca)
     cabeceras.pop("content-length", None)
     if len(cuerpo) > COMPRIMIR_DESDE and "content-encoding" not in cabeceras:
         cuerpo = gzip.compress(cuerpo, compresslevel=6, mtime=0)

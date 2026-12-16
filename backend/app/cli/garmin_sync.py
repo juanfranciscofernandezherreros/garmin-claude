@@ -39,6 +39,9 @@ def main():
     except garmin_data.ErrorBD as e:
         log.error("Sync: %s", e)
         sys.exit(f"Error: {e}. No se ha descargado nada.")
+    if not bd.candado_sync():  # spec 0103, D5: la nube puede estar sincronizando
+        bd.cerrar()
+        sys.exit("Ya se está sincronizando (en la nube o en otra ventana). No se ha descargado nada.")
     try:
         t0 = time.time()
         sync_service.sincronizar(bd, garmin_client.conectar(TOKENS), dias=args.days, desde_fecha=args.since,

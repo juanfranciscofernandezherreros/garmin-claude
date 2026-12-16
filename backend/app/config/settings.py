@@ -29,7 +29,7 @@ ORIGEN_API = "GARMIN_API_ORIGEN"
 HOST_LAMBDA = "garmin-lambda.interno"  # el que pone la entrada de Lambda; nadie más llega a la función
 _ORIGEN_HTTPS = re.compile(r"https://[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+")
 # Lo que solo se hace desde el PC (D1, excepción E4): Garmin, Ollama y los subprocesos de sincronizar.
-RUTAS_SOLO_PC = ("/api/v1/sync", "/api/v1/plan-garmin")
+RUTAS_SOLO_PC = ("/api/v1/plan-garmin",)  # sincronizar sale de aquí con D5 (spec 0103)
 PREFIJO_PDF = "/api/v1/entrenamientos-pdf"
 
 

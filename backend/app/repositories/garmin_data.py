@@ -7,6 +7,7 @@ import threading
 from app.domain.errors import NoExiste, PlanError
 from app.repositories import connection
 
+CANDADO_SYNC = 103_0005  # clave del candado de sincronizar (spec 0103, D5)
 ErrorBD = PlanError  # mismos mensajes sin la cadena de conexión
 log = logging.getLogger("bd")
 
@@ -47,6 +48,11 @@ class BD:
             self.con.close()
         except Exception:
             pass
+
+    def candado_sync(self):
+        """True si esta conexión coge el candado de sincronizar (spec 0103, D5): uno solo entre el PC y la nube. Se
+        suelta al cerrar la conexión."""
+        return bool(self.con.run("SELECT pg_try_advisory_lock(:k)", k=CANDADO_SYNC)[0][0])
 
     def _viva(self):
         try:
@@ -407,7 +413,8 @@ def leer_todo():
         usuario = connection.usuario_actual(con)
         filas = _actividades_incremental(con, usuario)
         diario = _diario_incremental(con, usuario)
-        metricas = dict(con.run("SELECT nombre, datos FROM garmin.metricas WHERE user_id = :u", u=usuario))
+        metricas = dict(con.run("SELECT nombre, datos FROM garmin.metricas WHERE user_id = :u "
+                                   "AND left(nombre, 1) <> '_'", u=usuario))
         pesos = {"garmin": {}, "manual": {}}
         for fecha, origen, kg in con.run("SELECT fecha, origen, kg FROM garmin.pesos WHERE user_id = :u ORDER BY fecha", u=usuario):
             pesos[origen][fecha.isoformat()] = float(kg)

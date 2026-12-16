@@ -14,6 +14,8 @@ TARDA = "La sincronización ha tardado más de 10 minutos y se ha cortado. Vuelv
 def motivo(errores):
     """Mensaje fijo para un fallo: la salida de error no se envía (puede llevar detalles de la conexión)."""
     e = errores.lower()
+    if "ya se está sincronizando" in e:
+        return "Ya se está sincronizando (en la nube o en otra ventana). Vuelve a intentarlo en unos minutos."
     if "lista de actividades" in e:
         return "Garmin no ha dado la lista de actividades; lo demás se ha guardado. Vuelve a intentarlo en unos minutos."
     if "no hay tokens" in e:

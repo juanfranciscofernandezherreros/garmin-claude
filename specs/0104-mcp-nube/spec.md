@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-16
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: lo que pidió el usuario: "quiero crear un mcp que valga para codex y claude y utilice la base de datos de amplify .... lo quiero desplegado en produccion el mcp"
 
@@ -84,3 +84,4 @@ Desde Claude Code o Codex, en cualquier ordenador donde tenga el token, el propi
 - 2026-12-16 — creada, con las decisiones M1, M2 y M3 del propietario.
 - 2026-12-16 — aprobada por el propietario («Apruebo la spec»).
 - 2026-12-16 — plan aprobado por el propietario («Apruebo el plan»); en curso.
+- 2026-12-16 — cerrada: desplegada en producción y probada con Claude Code y Codex; P1 y P2 siguen pendientes.

@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-16 — Conector MCP de producción para Claude y Codex (spec 0104)
+- **Qué:** `https://garmin-claude.amplify.app/mcp`, servidor MCP (Streamable HTTP, sin estado) con 11 herramientas de solo lectura que piden a la Lambda privada rutas GET de `/api/v1/`. Token personal `GARMIN_MCP_TOKEN` (secreto de Amplify), sin peticiones de navegador. La invocación de la Lambda pasa a `app/_lib/panel.mjs`, común con el puente.
+- **Por qué:** consultar los datos de producción desde Claude Code y Codex sin abrir el panel (decisiones M1–M3; constitución 10.0.0).
+- **Ficheros:** `app/mcp/route.js`, `app/_lib/mcp.mjs`, `app/_lib/mcp.test.mjs`, `app/_lib/panel.mjs`, `app/api/v1/[...path]/route.js`, constitución, `privacidad.md`, `CLAUDE.md`, `infra/README.md`, `ARQUITECTURA.md` y spec 0104.
+- **Verificación:** `node --test app/_lib/` (9 OK); la ruta, en local con la Lambda simulada (401, 403, 413, 405 y respuestas correctas); en producción, sin token o con uno incorrecto, 401; con el token, `tools/list` (11) y `estado`, `vistas` y `plan` con datos; conectado en Claude Code y Codex. Sin batería completa (a petición del propietario).
+- **Commit:** `feat(0104)`.
+
 ## 2026-12-14 — «Conservar ambas» guarda en el plan (spec 0100)
 - **Qué:** «Conservar ambas» crea en el plan la sesión de Garmin que no está (también en un posible duplicado); deja de ofrecerse en las que solo están en el plan. Una sesión borrada se puede volver a crear.
 - **Por qué:** antes solo guardaba la decisión y no se veía nada; y lo borrado respondía «Ya está aplicada».

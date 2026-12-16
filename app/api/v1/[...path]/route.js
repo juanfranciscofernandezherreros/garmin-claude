@@ -58,6 +58,8 @@ async function credenciales(request) {
   }
 }
 
+const RUTA_SYNC = '/api/v1/sync';
+
 // La petición, tal como la espera app/lambda_handler.py, y su respuesta.
 async function alPanel(request, origin) {
   const funcion = process.env.GARMIN_LAMBDA_PANEL;
@@ -74,6 +76,13 @@ async function alPanel(request, origin) {
   if (request.method !== 'GET') headers.origin = origin;  // ya comprobado: es el propio
   const evento = { method: request.method, path: pathname, query: search.replace(/^\?/, ''), headers,
                    body: cuerpo.length ? cuerpo.toString('base64') : null };
+  // Spec 0103, D5: solo sincronizar lleva las credenciales de Garmin (variables secretas de producción). No se
+  // registran ni salen en ninguna respuesta; ninguna otra ruta las recibe.
+  if (request.method === 'POST' && pathname === RUTA_SYNC) {
+    const email = process.env.GARMIN_EMAIL, clave = process.env.GARMIN_CLAVE;
+    if (!email || !clave) return fallo(503, 'sin_credenciales', 'Faltan las credenciales de Garmin en producción.');
+    evento.credenciales_garmin = { email, clave };
+  }
   lambda ??= new LambdaClient({ region });
   const r = await lambda.send(new InvokeCommand({ FunctionName: funcion, Payload: Buffer.from(JSON.stringify(evento)) }));
   if (r.FunctionError || !r.Payload) return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');

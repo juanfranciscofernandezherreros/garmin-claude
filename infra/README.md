@@ -84,6 +84,25 @@ contraseña la escribe el propietario en un aviso oculto; no pasa por el chat, f
 
 Para cambiar la contraseña: `aws amplifygen3 backend user edit`. Para quitar el acceso: `backend user delete`.
 
+## Credenciales de Garmin para sincronizar en producción (spec 0103, D5)
+
+Las pone **el propietario**, nunca un agente. `--secret` las pide en un aviso oculto, así que no quedan en el
+historial de la terminal:
+
+```powershell
+aws amplifygen3 var set GARMIN_EMAIL --secret --app garmin-claude --env production
+aws amplifygen3 var set GARMIN_CLAVE --secret --app garmin-claude --env production
+```
+
+Se aplican en el siguiente despliegue de Amplify. El servidor de Amplify las añade al evento de la Lambda **solo** en
+`POST /api/v1/sync`, tras comprobar la sesión; la Lambda abre la sesión con Garmin en memoria, sin guardar tokens,
+y no las registra. Si faltan, sincronizar responde 503 «Faltan las credenciales de Garmin en producción». Para
+quitarlas: `aws amplifygen3 var unset GARMIN_EMAIL` y `GARMIN_CLAVE`.
+
+Si Garmin pide verificación, rechaza el usuario o limita el acceso, la web lo dice con un mensaje fijo y la nube no
+vuelve a probar hasta pasados 30 minutos (marca `_freno_sync_nube` en `garmin.metricas`). Un solo sincronizador a
+la vez entre el PC y la nube (candado `pg_try_advisory_lock` en la base).
+
 ## Comprobar
 
 - Las 10 pestañas en `https://garmin-claude.amplify.app`, en escritorio y a 375 px, sin errores de consola.

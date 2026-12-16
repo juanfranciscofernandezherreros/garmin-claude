@@ -5,7 +5,7 @@ Uso, desde la carpeta del proyecto:  .\\.venv\\Scripts\\python.exe infra\\constr
 - Copia backend/app (sin cachés ni pruebas).
 - Instala solo lo que la API necesita en Lambda (FastAPI, pydantic y pg8000), con las versiones y los hashes de
   backend/requirements.lock, en ruedas para Linux arm64 y Python 3.14. garminconnect, pypdf y uvicorn no van:
-  Garmin, el PDF y el servidor local solo se usan en el PC (D1, excepción E4).
+  Garmin para sincronizar va también (D5); escribir en Garmin, el PDF y el servidor local solo se usan en el PC (E4).
 No sube nada ni toca AWS: eso lo hace el despliegue (infra/README.md).
 """
 import re
@@ -21,7 +21,10 @@ PAQUETE = DESTINO / "paquete"
 PAQUETES = ("annotated-doc", "annotated-types", "anyio", "asn1crypto", "fastapi", "idna", "opentelemetry-api", "pg8000",
             "pydantic",
             "pydantic-core", "python-dateutil", "scramp", "six", "starlette", "typing-extensions",
-            "typing-inspection", "tzdata")
+            "typing-inspection", "tzdata",
+            # Sincronizar en producción (spec 0103, D5): garminconnect y lo que necesita
+            "garminconnect", "curl-cffi", "cffi", "pycparser", "certifi", "requests", "charset-normalizer",
+            "urllib3", "ua-generator")
 
 
 def requisitos(lock_texto):

@@ -1,0 +1,116 @@
+# infra/: la Lambda del panel (spec 0103, D2)
+
+El Python de `backend/` corre en una Lambda **privada** (`garmin-claude-panel`): sin URL pública ni API Gateway.
+Solo la invoca el servidor de Amplify, después de comprobar la sesión de la cuenta propietaria
+(`app/api/v1/[...path]/route.js`). Sincronizar y escribir en Garmin siguen solo en el PC.
+
+| Fichero | Qué es |
+|---|---|
+| `template.yaml` | Plantilla (CloudFormation con la transformación de SAM): función, su rol, su grupo de registros y el rol del servidor de Amplify |
+| `construir.py` | Deja el paquete en `infra/build/paquete` (no va a git): `backend/app` y solo FastAPI, pydantic y pg8000, con los hashes de `backend/requirements.lock` |
+
+## Permisos (mínimo privilegio)
+
+- **Rol de la función** (`RolPanel`): escribir en su grupo de registros (14 días), `signin:CreateOAuth2Token` para
+  la audiencia de Amplify y `amplifygen3:Connect` solo sobre la rama de producción. Nada más.
+- **Rol del servidor de Amplify** (`RolAmplify`): lo mismo que la política acotada que Amplify le da hoy, más
+  `lambda:InvokeFunction` solo sobre esta función. Amplify solo deja invocar otros servicios en modo de permisos
+  `full`, y el rol que crea para ese modo tiene `PowerUserAccess`; por eso se le da este rol en su lugar.
+
+## Desplegar (solo con permiso del propietario)
+
+Desde la carpeta del proyecto, con la sesión de AWS iniciada (`aws login`). Los valores de los parámetros salen de
+`aws amplifygen3 deployment get` del despliegue activo de producción (variables `AMPLIFY_*`); no se copian aquí.
+
+1. Paquete:
+
+   ```powershell
+   .\.venv\Scripts\python.exe infra\construir.py
+   ```
+
+2. Subir el código a un bucket de S3 propio y preparar la plantilla (el paquete pasa de 50 MB sin comprimir):
+
+   ```powershell
+   aws cloudformation package --template-file infra\template.yaml --s3-bucket <bucket> --output-template-file infra\build\empaquetado.yaml
+   ```
+
+3. Crear o actualizar la pila:
+
+   ```powershell
+   aws cloudformation deploy --template-file infra\build\empaquetado.yaml --stack-name garmin-claude-panel --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --parameter-overrides RamaArn=<rama> EntornoArn=<entorno> HostBase=<host>
+   ```
+
+4. Dar a Amplify su rol y el nombre de la función, y volver a desplegar la web:
+
+   ```powershell
+   aws amplifygen3 env edit --app garmin-claude --env production --role-arn <RolServidorAmplify> --role-permissions-mode full
+   ```
+
+   Variable `GARMIN_LAMBDA_PANEL=garmin-claude-panel` en el entorno de producción (`aws amplifygen3 var`), y después
+   `aws amplifygen3 deploy --app garmin-claude --env production` desde una copia limpia del commit.
+
+## Cuenta de acceso (T032)
+
+Solo entra la cuenta enlazada con `garmin.users.id = 1`: el puente exige `username = 'auth:<id de Amplify>'`. La
+contraseña la escribe el propietario en un aviso oculto; no pasa por el chat, ficheros ni registros.
+
+1. Crear el usuario (pide la contraseña sin enseñarla):
+
+   ```powershell
+   aws amplifygen3 backend user create --app garmin-claude --env production --email <tu correo> --email-verified
+   ```
+
+   La salida da su `id`.
+
+2. Enlazarlo con los datos (sustituye `<id>`):
+
+   ```powershell
+   aws amplifygen3 db query --app garmin-claude --env production "UPDATE garmin.users SET username = 'auth:<id>' WHERE id = 1 RETURNING id"
+   ```
+
+   Si el `.env` del PC usa `GARMIN_USUARIO`, cambiarlo al mismo valor; sin esa variable, el PC sigue funcionando
+   (toma el único usuario).
+
+3. Cerrar los registros, para que nadie más pueda crearse una cuenta: un fichero con
+   `{"emailAndPassword": {"enabled": true, "disableSignUp": true}}` y
+
+   ```powershell
+   aws amplifygen3 env edit --app garmin-claude --env production --auth-config <fichero>
+   ```
+
+   Se aplica en el siguiente despliegue. Los usuarios se siguen creando con el paso 1.
+
+4. Entrar en `https://garmin-claude.amplify.app` con ese correo y contraseña.
+
+Para cambiar la contraseña: `aws amplifygen3 backend user edit`. Para quitar el acceso: `backend user delete`.
+
+## Credenciales de Garmin para sincronizar en producción (spec 0103, D5)
+
+Las pone **el propietario**, nunca un agente. `--secret` las pide en un aviso oculto, así que no quedan en el
+historial de la terminal:
+
+```powershell
+aws amplifygen3 var set GARMIN_EMAIL --secret --app garmin-claude --env production
+aws amplifygen3 var set GARMIN_CLAVE --secret --app garmin-claude --env production
+```
+
+Se aplican en el siguiente despliegue de Amplify. El servidor de Amplify las añade al evento de la Lambda **solo** en
+`POST /api/v1/sync`, tras comprobar la sesión; la Lambda abre la sesión con Garmin en memoria, sin guardar tokens,
+y no las registra. Si faltan, sincronizar responde 503 «Faltan las credenciales de Garmin en producción». Para
+quitarlas: `aws amplifygen3 var unset GARMIN_EMAIL` y `GARMIN_CLAVE`.
+
+Si Garmin pide verificación, rechaza el usuario o limita el acceso, la web lo dice con un mensaje fijo y la nube no
+vuelve a probar hasta pasados 30 minutos (marca `_freno_sync_nube` en `garmin.metricas`). Un solo sincronizador a
+la vez entre el PC y la nube (candado `pg_try_advisory_lock` en la base).
+
+## Comprobar
+
+- Las 10 pestañas en `https://garmin-claude.amplify.app`, en escritorio y a 375 px, sin errores de consola.
+- Sin sesión, con otra cuenta o sin `X-Notas`: 403. Sincronizar en la nube: 503 «Solo desde el PC».
+- `aws lambda invoke` con una identidad sin permiso: `AccessDenied`. La función no tiene URL
+  (`aws lambda get-function-url-config` da `ResourceNotFoundException`).
+
+## Volver atrás
+
+`aws amplifygen3 env edit --role-permissions-mode scoped` (y su rol anterior) y `aws cloudformation delete-stack
+--stack-name garmin-claude-panel`. Los datos no se tocan: están en la base de Amplify.

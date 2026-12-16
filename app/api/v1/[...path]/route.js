@@ -1,13 +1,15 @@
+// API de Amplify (spec 0103, D2). Comprueba la sesión de la cuenta propietaria y pasa la petición a la Lambda privada
+// del panel (backend/ de siempre, app/lambda_handler.py). A la Lambda no le llegan ni la cookie ni las cabeceras de
+// sesión: solo las de la lista. El usuario sale de su configuración, nunca de la petición.
 import { createDatabaseConnector } from '@aws-amplifygen3/db-js';
+import { InvokeCommand, LambdaClient } from '@aws-sdk/client-lambda';
 import pg from 'pg';
-import { api } from '../../../../backend-node/api.mts';
-import { sincronizador } from '../../../../backend-node/sync.mts';
+import { gunzipSync } from 'node:zlib';
 
 export const dynamic = 'force-dynamic';
-// pg devuelve BIGINT como texto; pg8000 (Python) como entero. Los id del contrato son enteros (spec 0103, T002).
 pg.types.setTypeParser(20, (v) => { const n = Number(v); return Number.isSafeInteger(n) ? n : v; });
 let pool;
-const sync = sincronizador(1);
+let lambda;
 async function sql(query, values) {
   if (!pool) {
     const config = await createDatabaseConnector().pgConfig();
@@ -22,22 +24,33 @@ function json(data, status = 200) {
 // Misma forma que ApiError de FastAPI (spec 0103, T003).
 const fallo = (status, code, message) => json({code, message, request_id: null, field_errors: null}, status);
 const LIMITE_LOGIN = 4096;
+const LIMITE_CUERPO = 20000;  // MAXIMO_CUERPO_BYTES del backend
+const CABECERAS = ['x-notas', 'if-none-match', 'content-type', 'idempotency-key'];
+const DE_VUELTA = ['content-type', 'etag'];
+const FUNCION = /^[A-Za-z0-9_-]{1,64}$/;
+const REGION = /^arn:aws:amplifygen3:([a-z]{2}(?:-[a-z]+)+-\d):/;
 
-// Lee el cuerpo del login sin pasar de LIMITE_LOGIN bytes, aunque falte Content-Length. null si no es válido.
-async function credenciales(request) {
+// Lee el cuerpo sin pasar de `limite` bytes, aunque falte Content-Length. null si se pasa.
+async function leerCuerpo(request, limite) {
   const lector = request.body?.getReader();
-  if (!lector) return null;
+  if (!lector) return Buffer.alloc(0);
   const partes = [];
   let total = 0;
   for (;;) {
     const { value, done } = await lector.read();
     if (done) break;
     total += value.length;
-    if (total > LIMITE_LOGIN) { await lector.cancel(); return null; }
+    if (total > limite) { await lector.cancel(); return null; }
     partes.push(value);
   }
+  return Buffer.concat(partes);
+}
+
+async function credenciales(request) {
+  const crudo = await leerCuerpo(request, LIMITE_LOGIN);
+  if (!crudo) return null;
   try {
-    const datos = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(partes)));
+    const datos = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(crudo));
     const { email, password } = datos ?? {};
     return typeof email === 'string' && typeof password === 'string' ? { email, password } : null;
   } catch {
@@ -45,9 +58,48 @@ async function credenciales(request) {
   }
 }
 
+const RUTA_SYNC = '/api/v1/sync';
+
+// La petición, tal como la espera app/lambda_handler.py, y su respuesta.
+async function alPanel(request, origin) {
+  const funcion = process.env.GARMIN_LAMBDA_PANEL;
+  const region = REGION.exec(process.env.AMPLIFY_BACKEND_BRANCH_ARN ?? '')?.[1];
+  if (!funcion || !FUNCION.test(funcion) || !region) return fallo(503, 'sin_base', 'El panel no está configurado.');
+  const { pathname, search } = new URL(request.url);
+  const cuerpo = ['GET', 'DELETE'].includes(request.method) ? Buffer.alloc(0) : await leerCuerpo(request, LIMITE_CUERPO);
+  if (!cuerpo) return fallo(400, 'demasiado_grande', 'Petición vacía o demasiado grande.');
+  const headers = {};
+  for (const nombre of CABECERAS) {
+    const valor = request.headers.get(nombre);
+    if (valor !== null) headers[nombre] = valor;
+  }
+  if (request.method !== 'GET') headers.origin = origin;  // ya comprobado: es el propio
+  const evento = { method: request.method, path: pathname, query: search.replace(/^\?/, ''), headers,
+                   body: cuerpo.length ? cuerpo.toString('base64') : null };
+  // Spec 0103, D5: solo sincronizar lleva las credenciales de Garmin (variables secretas de producción). No se
+  // registran ni salen en ninguna respuesta; ninguna otra ruta las recibe.
+  if (request.method === 'POST' && pathname === RUTA_SYNC) {
+    const email = process.env.GARMIN_EMAIL, clave = process.env.GARMIN_CLAVE;
+    if (!email || !clave) return fallo(503, 'sin_credenciales', 'Faltan las credenciales de Garmin en producción.');
+    evento.credenciales_garmin = { email, clave };
+  }
+  lambda ??= new LambdaClient({ region });
+  const r = await lambda.send(new InvokeCommand({ FunctionName: funcion, Payload: Buffer.from(JSON.stringify(evento)) }));
+  if (r.FunctionError || !r.Payload) return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');
+  const salida = JSON.parse(Buffer.from(r.Payload).toString('utf-8'));
+  let datos = Buffer.from(salida.body ?? '', 'base64');
+  if (salida.headers?.['content-encoding'] === 'gzip') datos = gunzipSync(datos);  // la plataforma comprime ella
+  const respuesta = new Response([204, 304].includes(salida.statusCode) ? null : datos, { status: salida.statusCode });
+  for (const nombre of DE_VUELTA) {
+    if (salida.headers?.[nombre]) respuesta.headers.set(nombre, salida.headers[nombre]);
+  }
+  respuesta.headers.set('Cache-Control', 'private, no-store');
+  respuesta.headers.set('X-Content-Type-Options', 'nosniff');
+  return respuesta;
+}
+
 async function handle(request) {
   const { pathname, origin } = new URL(request.url);
-  const action = pathname.split('/').pop();
   const deny = () => fallo(403, 'prohibido', 'Inicia sesión con la cuenta propietaria.');
   if (pathname === '/api/v1/health' && request.method === 'GET') return json({status:'ok',api_version:'v1'});
   if (request.headers.get('x-notas') !== '1' ||
@@ -79,11 +131,7 @@ async function handle(request) {
       result.headers.set('Set-Cookie','__Host-garmin='+Buffer.from(cookies.join('; ')).toString('base64url')+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=3600');
       return result;
     }
-    if (action === 'resumen' && request.method==='GET') {
-      const items=await sql('SELECT inicio,tipo,distancia_m,duracion_s FROM garmin.actividades WHERE user_id=$1 ORDER BY inicio DESC LIMIT 20',[owner.id]);
-      return json({items});
-    }
-    return api(sql,async()=>Number(owner.id),origin,sync)(request);
+    return await alPanel(request, origin);
   } catch {
     return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');
   }

@@ -1,0 +1,136 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  garmin-claude (spec 0103, D2): el Python del panel (backend/) en una Lambda privada que solo invoca el servidor de
+  Amplify, y el rol de mínimo privilegio para ese servidor. Sin URL pública ni API Gateway. Ver infra/README.md.
+
+Parameters:
+  RamaArn:
+    Type: String
+    Description: ARN de la rama de backend de Amplify (AMPLIFY_BACKEND_BRANCH_ARN de producción)
+    AllowedPattern: "arn:aws:amplifygen3:[a-z0-9-]+:[0-9]{12}:app/[A-Za-z0-9_-]+/environment/[A-Za-z0-9_-]+/branch/[A-Za-z0-9_-]+"
+  EntornoArn:
+    Type: String
+    Description: ARN del entorno de Amplify (para la caché de sus despliegues)
+    AllowedPattern: "arn:aws:amplifygen3:[a-z0-9-]+:[0-9]{12}:app/[A-Za-z0-9_-]+/environment/[A-Za-z0-9_-]+"
+  HostBase:
+    Type: String
+    Description: AMPLIFY_DATABASE_HOST del entorno (solo *.db.amplify.app)
+    AllowedPattern: "[a-z0-9-]+\\.db\\.amplify\\.app"
+  PuertoBase:
+    Type: String
+    Default: "5432"
+    AllowedPattern: "[0-9]{1,5}"
+  NombreBase:
+    Type: String
+    Default: amplify
+    AllowedPattern: "[A-Za-z0-9][A-Za-z0-9_-]{0,62}"
+  OrigenWeb:
+    Type: String
+    Description: Origen de la web de Amplify, sin barra final
+    Default: https://garmin-claude.amplify.app
+    AllowedPattern: "https://[a-z0-9.-]+"
+
+Resources:
+  RegistrosPanel:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/garmin-claude-panel
+      RetentionInDays: 14
+
+  RolPanel:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Lambda del panel (spec 0103, L5). Solo registros y conectar a la base de la rama.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId }
+      Policies:
+        - PolicyName: minimo
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "${RegistrosPanel.Arn}:*"
+              - Effect: Allow
+                Action: signin:CreateOAuth2Token
+                Resource: arn:aws:signin:*:*:service-principal/amplifygen3.amazonaws.com
+              - Effect: Allow
+                Action: amplifygen3:Connect
+                Resource: !Ref RamaArn
+
+  Panel:
+    Type: AWS::Serverless::Function
+    DependsOn: RegistrosPanel
+    Properties:
+      FunctionName: garmin-claude-panel
+      Description: API del panel (backend/ de garmin-claude, spec 0103)
+      CodeUri: build/paquete
+      Handler: lambda_entrada.handler
+      Runtime: python3.14
+      Architectures: [arm64]
+      MemorySize: 1024
+      Timeout: 600  # sincronizar en producción (D5): el mismo límite que el PC
+      Role: !GetAtt RolPanel.Arn
+      LoggingConfig:
+        LogGroup: !Ref RegistrosPanel
+      Environment:
+        Variables:
+          GARMIN_API_MODO: lambda
+          GARMIN_API_ORIGEN: !Ref OrigenWeb
+          GARMIN_API_LOG: WARNING
+          GARMIN_DB_MODO: amplify
+          AMPLIFY_BACKEND_BRANCH_ARN: !Ref RamaArn
+          AMPLIFY_DATABASE_HOST: !Ref HostBase
+          AMPLIFY_DATABASE_PORT: !Ref PuertoBase
+          AMPLIFY_DATABASE_NAME: !Ref NombreBase
+      # Sin Events ni FunctionUrlConfig: la función no tiene ninguna entrada pública (L1)
+
+  RolAmplify:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: >-
+        Servidor de Amplify de garmin-claude (spec 0103). Lo mismo que su política acotada y, además, invocar la
+        Lambda del panel. Sustituye al rol con PowerUserAccess que Amplify crea en modo full.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: amplifygen3.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId }
+      Policies:
+        - PolicyName: minimo
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:CreateLogGroup, logs:DescribeLogGroups, logs:PutLogEvents]
+                Resource: "*"
+              - Effect: Allow
+                Action: [amplifygen3:StartCacheRevalidation, amplifygen3:ResetCache]
+                Resource: !Sub "${EntornoArn}/deployment/*"
+              - Effect: Allow
+                Action: amplifygen3:Connect
+                Resource: !Ref RamaArn
+              - Effect: Allow
+                Action: signin:CreateOAuth2Token
+                Resource: arn:aws:signin:*:*:service-principal/amplifygen3.amazonaws.com
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt Panel.Arn
+
+Outputs:
+  FuncionPanel:
+    Description: Nombre de la función (GARMIN_LAMBDA_PANEL en Amplify)
+    Value: !Ref Panel
+  RolServidorAmplify:
+    Description: Rol para «aws amplifygen3 env edit --role-arn»
+    Value: !GetAtt RolAmplify.Arn

@@ -18,6 +18,8 @@ logging.basicConfig(filename=RAIZ / "sync.log", level=logging.INFO, format="%(as
 
 def main():
     with garmin_data.BD() as bd:
+        if not bd.candado_sync():  # spec 0103, D5
+            sys.exit("Ya se está sincronizando (en la nube o en otra ventana).")
         n = sync_service.completar_detalles(bd, lambda: garmin_client.conectar(TOKENS))
     logging.info("Details OK (%d completadas)", n)
     print("Listo:", n, "completadas")

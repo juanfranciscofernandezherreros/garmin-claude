@@ -59,6 +59,8 @@ async function credenciales(request) {
 }
 
 const RUTA_SYNC = '/api/v1/sync';
+const RUTA_PDF = '/api/v1/entrenamientos-pdf/interpretar';
+const LIMITE_PDF = 4_000_000;  // MAXIMO_PDF_NUBE_BYTES del backend (D6)
 
 // La petición, tal como la espera app/lambda_handler.py, y su respuesta.
 async function alPanel(request, origin) {
@@ -66,7 +68,9 @@ async function alPanel(request, origin) {
   const region = REGION.exec(process.env.AMPLIFY_BACKEND_BRANCH_ARN ?? '')?.[1];
   if (!funcion || !FUNCION.test(funcion) || !region) return fallo(503, 'sin_base', 'El panel no está configurado.');
   const { pathname, search } = new URL(request.url);
-  const cuerpo = ['GET', 'DELETE'].includes(request.method) ? Buffer.alloc(0) : await leerCuerpo(request, LIMITE_CUERPO);
+  const esPdf = request.method === 'POST' && pathname === RUTA_PDF;
+  const cuerpo = ['GET', 'DELETE'].includes(request.method) ? Buffer.alloc(0)
+    : await leerCuerpo(request, esPdf ? LIMITE_PDF : LIMITE_CUERPO);
   if (!cuerpo) return fallo(400, 'demasiado_grande', 'Petición vacía o demasiado grande.');
   const headers = {};
   for (const nombre of CABECERAS) {
@@ -82,6 +86,11 @@ async function alPanel(request, origin) {
     const email = process.env.GARMIN_EMAIL, clave = process.env.GARMIN_CLAVE;
     if (!email || !clave) return fallo(503, 'sin_credenciales', 'Faltan las credenciales de Garmin en producción.');
     evento.credenciales_garmin = { email, clave };
+  }
+  // D6: solo leer el PDF lleva la clave de OpenAI (secreto de producción); no se registra ni sale en respuestas.
+  if (esPdf) {
+    if (!process.env.OPENAI_API_KEY) return fallo(503, 'sin_ia', 'Falta la clave de OpenAI en producción.');
+    evento.clave_ia = process.env.OPENAI_API_KEY;
   }
   lambda ??= new LambdaClient({ region });
   const r = await lambda.send(new InvokeCommand({ FunctionName: funcion, Payload: Buffer.from(JSON.stringify(evento)) }));

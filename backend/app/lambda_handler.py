@@ -21,6 +21,7 @@ import gzip
 import json
 
 from app.config import settings as s
+from app.integrations.ia_openai import CLAVE as CLAVE_IA
 from app.services.sync_nube import CREDENCIALES
 
 METODOS = frozenset({"GET", "POST", "PUT", "PATCH", "DELETE"})
@@ -42,6 +43,21 @@ def _error(estado, codigo, mensaje):
     return _respuesta(estado, {"content-type": "application/json", "cache-control": "no-store"}, cuerpo)
 
 
+def _maximo(metodo, ruta):
+    """El PDF de entrenamientos puede ser mayor que el resto de cuerpos (D6)."""
+    return s.MAXIMO_PDF_NUBE_BYTES if (metodo, ruta) == ("POST", s.RUTA_PDF) else MAXIMO_PETICION
+
+
+def clave_ia(evento, metodo, ruta):
+    """La clave de OpenAI si el evento la trae en la única ruta que la admite; None si no trae; False si no vale."""
+    clave = evento.get("clave_ia")
+    if clave is None:
+        return None
+    if (metodo, ruta) != ("POST", s.RUTA_PDF) or not isinstance(clave, str) or not 0 < len(clave) <= 512:
+        return False
+    return clave
+
+
 def leer_evento(evento):
     """(método, ruta, consulta, cabeceras, cuerpo) del evento del puente, o None si no tiene esa forma."""
     if not isinstance(evento, dict):
@@ -56,7 +72,7 @@ def leer_evento(evento):
         return None
     if cuerpo is None:
         datos = b""
-    elif isinstance(cuerpo, str) and len(cuerpo) <= (MAXIMO_PETICION * 4) // 3 + 4:
+    elif isinstance(cuerpo, str) and len(cuerpo) <= (_maximo(metodo, ruta) * 4) // 3 + 4:
         try:
             datos = base64.b64decode(cuerpo, validate=True)
         except (binascii.Error, ValueError):
@@ -111,15 +127,17 @@ def atender(app, evento):
     if peticion is None:
         return _error(400, "peticion", "Petición no válida.")
     garmin = credenciales(evento, peticion[0], peticion[1])
-    if garmin is False:
+    ia = clave_ia(evento, peticion[0], peticion[1])
+    if garmin is False or ia is False:
         return _error(400, "peticion", "Petición no válida.")
-    marca = CREDENCIALES.set(garmin)
+    marca, marca_ia = CREDENCIALES.set(garmin), CLAVE_IA.set(ia)
     try:
         estado, cabeceras, cuerpo = asyncio.run(_llamar(app, *peticion))
     except UnicodeError:
         return _error(400, "peticion", "Petición no válida.")
     finally:
         CREDENCIALES.reset(marca)
+        CLAVE_IA.reset(marca_ia)
     cabeceras.pop("content-length", None)
     if len(cuerpo) > COMPRIMIR_DESDE and "content-encoding" not in cabeceras:
         cuerpo = gzip.compress(cuerpo, compresslevel=6, mtime=0)

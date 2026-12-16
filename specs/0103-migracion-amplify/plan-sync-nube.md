@@ -1,6 +1,6 @@
 # Plan técnico: sincronizar Garmin en producción (D5)
 
-**Spec**: [spec.md](spec.md) (D5) | **Diseño**: [diseno-lambda.md](diseno-lambda.md) (L5, L6) | **Estado**: pendiente de aprobación
+**Spec**: [spec.md](spec.md) (D5) | **Diseño**: [diseno-lambda.md](diseno-lambda.md) (L5, L6) | **Estado**: aprobado con B (16/12/2026, «Apruebo el plan con B»)
 
 Añade a US3 las tareas T055–T064; T023–T026 siguen, porque el PC también sincroniza. Escribir en Garmin, el plan en Garmin y el PDF siguen solo
 en el PC (E4). Ninguna prueba toca Garmin real salvo la prueba controlada T062, que lanza el propietario.
@@ -64,13 +64,13 @@ de D5 valen igual para las dos.
 
 ## Tareas (se añaden a US3)
 
-- [ ] T055 Comprobar el tiempo máximo de una petición del servidor de Amplify y elegir síncrono o asíncrono (punto 7).
-- [ ] T056 `lambda_handler.py`: sacar `credenciales_garmin` del evento a una variable de contexto; quitar `/sync` de `solo_desde_el_pc()`; pruebas.
-- [ ] T057 `SincronizadorNube` y `garmin_client.conectar_con_clave()` sin guardar tokens; errores fijos sin reintentos; freno de 30 min; pruebas con dobles.
-- [ ] T058 Pruebas de privacidad: la contraseña y el correo de prueba no aparecen en registros, errores, respuestas ni ficheros de `/tmp`.
-- [ ] T059 Candado `pg_try_advisory_lock` en la base para el PC y la nube; pruebas.
-- [ ] T060 Puente: credenciales solo en `POST /sync`; 503 si faltan; asíncrono si T055 lo pide (y su seguimiento en la web).
-- [ ] T061 `infra/`: dependencias de Garmin en `construir.py`, tiempo y memoria de la función; README con la orden para que el propietario ponga las variables.
+- [X] T055 Comprobar el tiempo máximo de una petición del servidor de Amplify y elegir síncrono o asíncrono (punto 7). Amplify no documenta ese límite: se queda **síncrono** (la web no cambia). Si la petición se corta antes, la Lambda termina igual la sincronización; se mide en T062 y, si hace falta, se pasa a asíncrono.
+- [X] T056 `lambda_handler.py`: sacar `credenciales_garmin` del evento a una variable de contexto; quitar `/sync` de `solo_desde_el_pc()`; pruebas.
+- [X] T057 `SincronizadorNube` y `garmin_client.conectar_con_clave()` sin guardar tokens; errores fijos sin reintentos; freno de 30 min; pruebas con dobles.
+- [X] T058 Pruebas de privacidad: la contraseña y el correo de prueba no aparecen en registros, errores, respuestas ni ficheros de `/tmp`.
+- [X] T059 Candado `pg_try_advisory_lock` en la base para el PC y la nube; pruebas.
+- [X] T060 Puente: credenciales solo en `POST /sync`; 503 si faltan; asíncrono si T055 lo pide (y su seguimiento en la web).
+- [X] T061 `infra/`: dependencias de Garmin en `construir.py`, tiempo y memoria de la función; README con la orden para que el propietario ponga las variables.
 - [ ] T062 Despliegue (con permiso) y **prueba controlada** que lanza el propietario: una sincronización desde la web, mirando registros sin datos.
 - [ ] T063 Si Garmin bloquea o pide verificación en T062: parar, registrarlo y volver a la spec con el propietario.
 - [ ] T064 Documentar en `ARQUITECTURA.md`, `CHANGELOG.md`, `docs/criterios.md` y `infra/README.md`.

@@ -39,3 +39,4 @@ El propietario debe consultar y editar su panel sin depender del PC, con acceso 
 |---|---|---|---|
 | P1 | `comprobar.py servidor`: 3 fallos de `test_openapi` porque `docs/openapi-v1.json` no recoge seguimiento ni recálculo (spec 0101); ya fallaban en `main` | T043 | abierto |
 | P2 | El merge #100 (0102) llevó la salida de `vite build` a una carpeta temporal, pero `frontend/montaje.py` sigue montando desde `frontend/dist-react`: una compilación nueva no llega al dashboard | arranque del 15/12/2026 | abierto |
+- 16/12/2026: el propietario aprueba el plan de la sincronización en producción con las credenciales como variables secretas de Amplify («Apruebo el plan con B»). Hechas T055–T061: credenciales solo en `POST /sync`, sincronización en la Lambda sin guardar tokens, mensajes fijos, freno de 30 min, candado común PC-nube, puente y paquete. Sin desplegar: T062 espera su permiso y las variables.

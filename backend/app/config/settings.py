@@ -58,13 +58,21 @@ def permitidos(entorno=None):
     return HOSTS_PERMITIDOS, ORIGENES_PERMITIDOS
 
 
+PREFIJO_PUBLICAR = PREFIJO_PDF + "/publicaciones"
+
+
+def con_credenciales_garmin(metodo, ruta):
+    """Las únicas peticiones que reciben el usuario y la contraseña de Garmin en la nube (D5 y D7)."""
+    return metodo == "POST" and (ruta == "/api/v1/sync" or ruta == PREFIJO_PUBLICAR
+                                 or ruta.startswith(PREFIJO_PUBLICAR + "/"))
+
+
 def solo_desde_el_pc(metodo, ruta):
     """Si la operación toca Garmin, Ollama o subprocesos: en Lambda responde «Solo desde el PC»."""
     if any(ruta == r or ruta.startswith(r + "/") for r in RUTAS_SOLO_PC):
         return True
-    if (metodo, ruta) == ("POST", RUTA_PDF):  # leer el PDF va en la nube con OpenAI (D6)
-        return False
-    return (ruta == PREFIJO_PDF or ruta.startswith(PREFIJO_PDF + "/")) and metodo != "GET"
+    # Leer el PDF (D6) y crear o programar sus entrenamientos (D7) ya van también en la nube
+    return False
 
 
 @dataclass(frozen=True)

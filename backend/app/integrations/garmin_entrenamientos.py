@@ -3,9 +3,12 @@
 Usa los tokens que ya gestiona garmin_auth; nada de aquí se expone ni se registra. Cada operación se llama una sola vez:
 si no se sabe cómo ha terminado, quien llama no la repite.
 """
+import logging
 from datetime import date
 
 from app.integrations import garmin_client
+
+log = logging.getLogger(__name__)
 
 _TIPOS = {"warmup": (1, 1), "cooldown": (2, 2), "interval": (3, 3), "recovery": (4, 4)}  # (id, orden de Garmin)
 _FINES = {"lap.button": (1, 1), "time": (2, 2), "distance": (3, 3)}
@@ -146,3 +149,17 @@ class Garmin:
             if _rechazo(e):
                 raise Rechazado from None
             raise
+
+
+class GarminNube(Garmin):
+    """En producción (spec 0103, D7): la misma sesión que sincronizar, con el usuario y la contraseña que el puente
+    pasa solo en las rutas de publicar. Si no se puede abrir, SinSesion: no se crea nada y no se reintenta."""
+
+    def conectar(self):
+        from app.services import sync_nube
+        try:
+            return sync_nube.abrir_sesion(garmin_client.conectar_con_clave)
+        except Exception as e:  # noqa: BLE001 — Frenar o ErrorSincronizacion: mensajes fijos, sin datos
+            log.warning("Sin sesión de Garmin en la nube (%s)", type(e).__name__)
+            raise SinSesion from None
+

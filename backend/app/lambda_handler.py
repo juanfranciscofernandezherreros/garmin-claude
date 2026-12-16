@@ -10,7 +10,7 @@ lista; la cookie, la autorización y cualquier otra se descartan. El host lo pon
 defensas de la API siguen exigiendo X-Notas y el origen de Amplify. Las respuestas de más de 1 KB van comprimidas
 con gzip para no acercarse al límite de 6 MB de Lambda. Ni el cuerpo ni las cabeceras se registran.
 
-Solo en `POST /api/v1/sync` el puente añade `credenciales_garmin: {email, clave}` (spec 0103, D5): se separan del
+Solo en `POST /api/v1/sync` y al publicar entrenamientos el puente añade `credenciales_garmin` (D5 y D7): se separan del
 evento antes de construir la petición, no llegan a FastAPI ni a ninguna cabecera y solo las lee la sincronización
 de la nube durante esta petición. En cualquier otra ruta, el evento se rechaza.
 """
@@ -29,7 +29,6 @@ CABECERAS = frozenset({"x-notas", "origin", "if-none-match", "content-type", "id
 COMPRIMIR_DESDE = 1024
 MAXIMO_RESPUESTA = 5_500_000  # por debajo de los 6 MB de Lambda, ya en base64
 MAXIMO_PETICION = s.MAXIMO_CUERPO_BYTES
-RUTA_SYNC = "/api/v1/sync"
 
 
 def _respuesta(estado, cabeceras, cuerpo):
@@ -113,7 +112,7 @@ def credenciales(evento, metodo, ruta):
     datos = evento.get("credenciales_garmin")
     if datos is None:
         return None
-    if (metodo, ruta) != ("POST", RUTA_SYNC) or not isinstance(datos, dict):
+    if not s.con_credenciales_garmin(metodo, ruta) or not isinstance(datos, dict):
         return False
     email, clave = datos.get("email"), datos.get("clave")
     if not (isinstance(email, str) and isinstance(clave, str) and 0 < len(email) <= 320 and 0 < len(clave) <= 256):

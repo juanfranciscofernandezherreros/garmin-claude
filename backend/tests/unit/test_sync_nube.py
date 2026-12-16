@@ -179,5 +179,43 @@ class EventoLambdaTest(unittest.TestCase):
         self.assertTrue(s.solo_desde_el_pc("POST", "/api/v1/plan-garmin/sincronizacion"))
 
 
+class PublicarNubeTest(unittest.TestCase):
+    """D7: publicar usa la misma sesión; si no se abre, SinSesion y no se crea nada."""
+
+    def setUp(self):
+        modulo = mock.MagicMock(GarminConnectAuthenticationError=ErrorAuth,
+                                GarminConnectTooManyRequestsError=ErrorLimite)
+        parche = mock.patch.dict("sys.modules", {"garminconnect": modulo})
+        parche.start()
+        self.addCleanup(parche.stop)
+
+    def test_conecta_con_las_credenciales_de_la_peticion(self):
+        from app.integrations import garmin_client, garmin_entrenamientos as g
+        marca = sync_nube.CREDENCIALES.set((EMAIL, CLAVE))
+        self.addCleanup(sync_nube.CREDENCIALES.reset, marca)
+        with mock.patch.object(garmin_client, "conectar_con_clave", return_value=("api", False)) as c:
+            self.assertEqual(g.GarminNube().conectar(), "api")
+        c.assert_called_once_with(EMAIL, CLAVE)
+
+    def test_sin_credenciales_o_con_verificacion_no_hay_sesion(self):
+        from app.integrations import garmin_client, garmin_entrenamientos as g
+        for credenciales, respuesta in ((None, ("api", False)), ((EMAIL, CLAVE), ("api", True))):
+            marca = sync_nube.CREDENCIALES.set(credenciales)
+            try:
+                with self.subTest(credenciales is None), \
+                        mock.patch.object(garmin_client, "conectar_con_clave", return_value=respuesta), \
+                        self.assertRaises(g.SinSesion):
+                    g.GarminNube().conectar()
+            finally:
+                sync_nube.CREDENCIALES.reset(marca)
+
+    def test_las_credenciales_valen_al_publicar_y_no_en_otras_rutas(self):
+        from app.config import settings as s
+        self.assertTrue(s.con_credenciales_garmin("POST", "/api/v1/entrenamientos-pdf/publicaciones"))
+        self.assertTrue(s.con_credenciales_garmin("POST", "/api/v1/entrenamientos-pdf/publicaciones/x/programar"))
+        self.assertFalse(s.con_credenciales_garmin("GET", "/api/v1/entrenamientos-pdf/publicaciones"))
+        self.assertFalse(s.con_credenciales_garmin("POST", "/api/v1/plan-garmin/sincronizacion"))
+
+
 if __name__ == "__main__":
     unittest.main()

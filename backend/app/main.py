@@ -100,7 +100,11 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
         importador = Importador(repo_entrenamientos, ia=ia_openai.interpretar) if en_lambda \
             else Importador(repo_entrenamientos)
     app.state.importador = importador
-    app.state.publicador = publicador or Publicador(repo_entrenamientos)
+    if publicador is None:  # D7: en la nube, la sesión de Garmin de sincronizar
+        from app.integrations.garmin_entrenamientos import GarminNube
+        publicador = Publicador(repo_entrenamientos, garmin=GarminNube()) if en_lambda \
+            else Publicador(repo_entrenamientos)
+    app.state.publicador = publicador
     app.state.plan_garmin = plan_garmin or SincronizadorPlan(repo_plan_garmin)
 
     @app.middleware("http")

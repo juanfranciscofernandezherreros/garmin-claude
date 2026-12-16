@@ -59,6 +59,7 @@ async function credenciales(request) {
 }
 
 const RUTA_SYNC = '/api/v1/sync';
+const RUTA_PUBLICAR = '/api/v1/entrenamientos-pdf/publicaciones';  // D7: crear y programar en Garmin
 const RUTA_PDF = '/api/v1/entrenamientos-pdf/interpretar';
 const LIMITE_PDF = 4_000_000;  // MAXIMO_PDF_NUBE_BYTES del backend (D6)
 
@@ -82,7 +83,8 @@ async function alPanel(request, origin) {
                    body: cuerpo.length ? cuerpo.toString('base64') : null };
   // Spec 0103, D5: solo sincronizar lleva las credenciales de Garmin (variables secretas de producción). No se
   // registran ni salen en ninguna respuesta; ninguna otra ruta las recibe.
-  if (request.method === 'POST' && pathname === RUTA_SYNC) {
+  if (request.method === 'POST' && (pathname === RUTA_SYNC || pathname === RUTA_PUBLICAR
+                                   || pathname.startsWith(RUTA_PUBLICAR + '/'))) {
     const email = process.env.GARMIN_EMAIL, clave = process.env.GARMIN_CLAVE;
     if (!email || !clave) return fallo(503, 'sin_credenciales', 'Faltan las credenciales de Garmin en producción.');
     evento.credenciales_garmin = { email, clave };

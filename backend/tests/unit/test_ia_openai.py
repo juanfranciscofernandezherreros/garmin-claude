@@ -96,9 +96,9 @@ class EventoPdfTest(unittest.TestCase):
                                     ("POST", self.s.RUTA_PDF, 7), ("POST", self.s.RUTA_PDF, "x" * 600)):
             self.assertIs(self.lh.clave_ia({"clave_ia": clave}, metodo, ruta), False)
 
-    def test_leer_pdf_ya_no_es_solo_del_pc_pero_publicar_si(self):
+    def test_leer_y_publicar_el_pdf_van_en_la_nube(self):
         self.assertFalse(self.s.solo_desde_el_pc("POST", self.s.RUTA_PDF))
-        self.assertTrue(self.s.solo_desde_el_pc("POST", "/api/v1/entrenamientos-pdf/publicaciones"))
+        self.assertFalse(self.s.solo_desde_el_pc("POST", "/api/v1/entrenamientos-pdf/publicaciones"))
 
 
 if __name__ == "__main__":

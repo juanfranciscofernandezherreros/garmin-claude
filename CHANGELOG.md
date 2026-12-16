@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-16 — Pista del 16/12 conservadora en Garmin y en el plan (sin spec)
+- **Qué:** 6×1000 progresivos de 5:55 a 5:35–5:40 /km con 2:30 de recuperación, con los tiempos por vuelta de pista. En `dias` del plan y en Garmin con `create_pista_16_12_suave.py`, que sustituye la sesión del club sin ritmos manteniendo su nombre.
+- **Por qué:** lo pide el usuario, que llega con fatiga de varias carreras.
+- **Ficheros:** `scripts/entrenamientos/create_pista_16_12_suave.py`, su huella en `huellas.json` y el README de la carpeta.
+- **Verificación:** `comprobar.py entrenamientos` (arnés sin red) y `comprobar.py coherencia` en OK.
+- **Commit:** `feat: pista del 16/12 conservadora`.
+
 ## 2026-12-16 — Conector MCP de producción para Claude y Codex (spec 0104)
 - **Qué:** `https://garmin-claude.amplify.app/mcp`, servidor MCP (Streamable HTTP, sin estado) con 11 herramientas de solo lectura que piden a la Lambda privada rutas GET de `/api/v1/`. Token personal `GARMIN_MCP_TOKEN` (secreto de Amplify), sin peticiones de navegador. La invocación de la Lambda pasa a `app/_lib/panel.mjs`, común con el puente.
 - **Por qué:** consultar los datos de producción desde Claude Code y Codex sin abrir el panel (decisiones M1–M3; constitución 10.0.0).

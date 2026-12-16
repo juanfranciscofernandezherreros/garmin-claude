@@ -103,6 +103,37 @@ Si Garmin pide verificación, rechaza el usuario o limita el acceso, la web lo d
 vuelve a probar hasta pasados 30 minutos (marca `_freno_sync_nube` en `garmin.metricas`). Un solo sincronizador a
 la vez entre el PC y la nube (candado `pg_try_advisory_lock` en la base).
 
+## Conector MCP de producción (spec 0104)
+
+`https://garmin-claude.amplify.app/mcp`: herramientas de **solo lectura** (estado, vistas por pestaña, actividad,
+comparar, plan, peso, báscula, notas, comidas, seguimiento y recálculo) para Claude Code y Codex. Pide el token
+personal en `Authorization: Bearer`. Sin el secreto en producción responde 503; con un token incorrecto, 401.
+
+1. **Crear el token** (en tu PowerShell; ningún agente lo ve). Lo guarda en tu variable de usuario y lo copia al
+   portapapeles:
+
+   ```powershell
+   $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); $t = ($b | ForEach-Object { $_.ToString('x2') }) -join ''; [Environment]::SetEnvironmentVariable('GARMIN_MCP_TOKEN', $t, 'User'); Set-Clipboard $t; Remove-Variable t, b
+   ```
+
+2. **Ponerlo en Amplify**: secreto `GARMIN_MCP_TOKEN` del entorno `production` (pegar del portapapeles), como
+   `OPENAI_API_KEY`, y volver a desplegar la web. Cierra y abre las terminales para que vean la variable.
+3. **Claude Code** (el token no se escribe en la configuración: se lee de la variable al conectar):
+
+   ```powershell
+   claude mcp add-json garmin-nube '{"type":"http","url":"https://garmin-claude.amplify.app/mcp","headers":{"Authorization":"Bearer ${GARMIN_MCP_TOKEN}"}}' --scope user
+   ```
+
+4. **Codex**, en `~/.codex/config.toml`:
+
+   ```toml
+   [mcp_servers.garmin_nube]
+   url = "https://garmin-claude.amplify.app/mcp"
+   bearer_token_env_var = "GARMIN_MCP_TOKEN"
+   ```
+
+Si el token se filtra, crea otro con el paso 1 y cámbialo en Amplify: el anterior deja de valer al desplegar.
+
 ## Comprobar
 
 - Las 10 pestañas en `https://garmin-claude.amplify.app`, en escritorio y a 375 px, sin errores de consola.

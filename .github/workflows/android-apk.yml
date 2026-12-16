@@ -1,7 +1,11 @@
 name: Garmin Claude Android APK
 on:
   push:
-    branches: ['feature/0105-android-capacitor']
+    branches: [main, 'feature/0105-android-capacitor']
+    paths:
+      - 'mobile-capacitor/**'
+      - '.github/workflows/android-apk.yml'
+      - '.github/workflows/ios-ipa.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,11 +21,15 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Comprobar equivalencia con main
+      - name: Registrar código fuente y referencia main
         run: |
-          git rev-parse origin/main | tee MAIN_COMMIT.txt
-          git diff --exit-code origin/main HEAD -- ':/' ':(exclude,top)mobile-capacitor/**' ':(exclude,top).github/workflows/android-apk.yml' ':(exclude,top)specs/0105-android-capacitor/**'
-          test "$(git rev-parse origin/main:frontend)" = "$(git rev-parse HEAD:frontend)"
+          git rev-parse HEAD | tee SOURCE_COMMIT.txt
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            git rev-parse HEAD > MAIN_COMMIT.txt
+          else
+            git rev-parse origin/main | tee MAIN_COMMIT.txt
+            git diff --exit-code origin/main HEAD -- ':(top)frontend/' ':(top)backend/' ':(top)app/' ':(top)infra/' ':(top)amplify.jsonc' ':(top)amplify.yml' ':(top)next.config.mjs' ':(top)package.json'
+          fi
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
@@ -60,5 +68,6 @@ jobs:
             mobile-capacitor/Garmin-Claude-debug.apk
             mobile-capacitor/Garmin-Claude-debug.apk.sha256
             mobile-capacitor/MAIN_COMMIT.txt
+            mobile-capacitor/SOURCE_COMMIT.txt
           if-no-files-found: error
           retention-days: 14

@@ -1,0 +1,75 @@
+name: Garmin Claude iOS IPA (sin firma)
+on:
+  push:
+    branches: [main, 'feature/0105-android-capacitor']
+    paths:
+      - 'mobile-capacitor/**'
+      - '.github/workflows/ios-ipa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile-capacitor
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Registrar código fuente y referencia main
+        run: |
+          git rev-parse HEAD | tee SOURCE_COMMIT.txt
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            git rev-parse HEAD > MAIN_COMMIT.txt
+          else
+            git rev-parse origin/main | tee MAIN_COMMIT.txt
+            git diff --exit-code origin/main HEAD -- ':(top)frontend/' ':(top)backend/' ':(top)app/' ':(top)infra/' ':(top)amplify.jsonc' ':(top)amplify.yml' ':(top)next.config.mjs' ':(top)package.json'
+          fi
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Comprobar Xcode y SDK
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcodebuild -version | grep -E '^Xcode (2[6-9]|[3-9][0-9])\.'
+      - name: Preparar Capacitor iOS
+        run: |
+          npm install --include=dev
+          npx --no-install cap add ios
+          npx --no-install cap sync ios
+      - name: Compilar para iPhone e iPad sin firma
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$PWD/build-ios" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            MARKETING_VERSION=0.2.0 CURRENT_PROJECT_VERSION=2 build
+      - name: Empaquetar IPA sin firma
+        run: |
+          app="$PWD/build-ios/Build/Products/Release-iphoneos/App.app"
+          test -d "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")" = "com.garminclaude.panel"
+          executable=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Info.plist")
+          test -f "$app/$executable"
+          mkdir -p Payload
+          ditto "$app" Payload/App.app
+          ditto -c -k --keepParent Payload Garmin-Claude-iOS-unsigned.ipa
+          unzip -t Garmin-Claude-iOS-unsigned.ipa
+          shasum -a 256 Garmin-Claude-iOS-unsigned.ipa > Garmin-Claude-iOS-unsigned.ipa.sha256
+          printf '%s\n' 'IPA sin firma: requiere firma y aprovisionamiento Apple antes de instalar. No es una distribución.' > IOS-LEEME.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Garmin-Claude-iOS-unsigned
+          path: |
+            mobile-capacitor/Garmin-Claude-iOS-unsigned.ipa
+            mobile-capacitor/Garmin-Claude-iOS-unsigned.ipa.sha256
+            mobile-capacitor/IOS-LEEME.txt
+            mobile-capacitor/SOURCE_COMMIT.txt
+            mobile-capacitor/MAIN_COMMIT.txt
+          if-no-files-found: error
+          retention-days: 14

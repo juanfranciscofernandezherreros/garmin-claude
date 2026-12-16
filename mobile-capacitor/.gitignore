@@ -3,3 +3,15 @@ android/
 *.apk
 *.jks
 *.keystore
+ios/
+build-ios/
+Payload/
+*.ipa
+*.xcarchive/
+*.p12
+*.mobileprovision
+*.p8
+*.sha256
+SOURCE_COMMIT.txt
+MAIN_COMMIT.txt
+IOS-LEEME.txt

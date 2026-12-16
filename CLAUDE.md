@@ -13,7 +13,8 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en PostgreSQL (
   `servidor_local.py`, `dashboard_al_dia.py`). Esquema y migraciones en `backend/db/`.
 - Una sola base, en dos modos (`GARMIN_DB_MODO`, spec 0103): `local`, el PostgreSQL local con `GARMIN_DB_URL` y solo
   loopback; o `amplify`, la base de Amplify (`*.db.amplify.app`, TLS verificado, token de `aws amplifygen3 db token`
-  al conectar, nunca guardado). Sin base de reserva. Garmin (sincronizar y escribir) solo desde este PC.
+  al conectar, nunca guardado). Sin base de reserva. Escribir en Garmin solo desde este PC; sincronizar, desde el PC o, en producción, desde la Lambda
+  con usuario y contraseña de Garmin en variables de entorno de producción que pone el propietario (spec 0103, D5).
 - En la nube (spec 0103, D2): Amplify (Next.js, `app/`) hace el login y sirve la web en `/panel/`; su API pasa cada
   petición a la Lambda privada `garmin-claude-panel` con el mismo `backend/` (`GARMIN_API_MODO=lambda`,
   `app/lambda_handler.py`, token de la base por SigV4). Plantilla y despliegue en `infra/`.

@@ -10,7 +10,7 @@ cuentas reales. **Nada acredita coste 0 €/mes**: es una simulación con topes 
 | `app/_lib/cuotas.test.mjs` y `auth.test.mjs` (límites de login y correo) | OK (32 de Node en total) |
 | `backend/tests/unit/test_infra_0106.py` (plantilla y registros sin correos ni IP) | 3 OK |
 | `test_lambda.py` (función pública solo para cuentas ordinarias desde la web) | 19 OK |
-| `medir_p95.py` (3 cuentas a la vez, 300 lecturas en caliente de estado, vistas, notas y peso por la entrada de Lambda) | p95 total 15,8 ms (objetivo ≤ 3 s) |
+| `evidencias/medir_p95.py` (3 cuentas a la vez, 300 lecturas en caliente de estado, vistas, notas y peso por la entrada de Lambda) | p95 total 15,8 ms (objetivo ≤ 3 s) |
 
 ## Diseño aplicado
 

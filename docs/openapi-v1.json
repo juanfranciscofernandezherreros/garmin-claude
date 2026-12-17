@@ -1108,6 +1108,109 @@
     "title": "Borrado",
     "type": "object"
    },
+   "BorradoBorrador": {
+    "additionalProperties": false,
+    "properties": {
+     "borrado": {
+      "title": "Borrado",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "borrado"
+    ],
+    "title": "BorradoBorrador",
+    "type": "object"
+   },
+   "BorradorEntrada": {
+    "additionalProperties": false,
+    "properties": {
+     "datos": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "items": {},
+        "type": "array"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Datos"
+     },
+     "expected_version": {
+      "maximum": 2000000000.0,
+      "minimum": 0.0,
+      "title": "Expected Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "expected_version",
+     "datos"
+    ],
+    "title": "BorradorEntrada",
+    "type": "object"
+   },
+   "BorradorPublicar": {
+    "additionalProperties": false,
+    "properties": {
+     "confirmar": {
+      "const": true,
+      "title": "Confirmar",
+      "type": "boolean"
+     },
+     "expected_version": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected Version"
+     },
+     "version_borrador": {
+      "maximum": 2000000000.0,
+      "minimum": 1.0,
+      "title": "Version Borrador",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "confirmar",
+     "version_borrador"
+    ],
+    "title": "BorradorPublicar",
+    "type": "object"
+   },
+   "BorradorResponse": {
+    "additionalProperties": false,
+    "description": "Spec 0106: el borrador propio, parcial ({sección: {clave: datos}}), con su versión.",
+    "properties": {
+     "contenido": {
+      "additionalProperties": true,
+      "title": "Contenido",
+      "type": "object"
+     },
+     "version": {
+      "title": "Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "version",
+     "contenido"
+    ],
+    "title": "BorradorResponse",
+    "type": "object"
+   },
    "CalendarioActividad": {
     "additionalProperties": false,
     "properties": {
@@ -2098,6 +2201,97 @@
     "title": "ComparacionResponse",
     "type": "object"
    },
+   "CuentaCambio": {
+    "additionalProperties": false,
+    "properties": {
+     "nombre_visible": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nombre Visible"
+     },
+     "preferencias": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferencias"
+     },
+     "quitar_nombre": {
+      "default": false,
+      "title": "Quitar Nombre",
+      "type": "boolean"
+     }
+    },
+    "title": "CuentaCambio",
+    "type": "object"
+   },
+   "CuentaResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "ambito_sesion": {
+      "title": "Ambito Sesion",
+      "type": "string"
+     },
+     "capacidades": {
+      "additionalProperties": true,
+      "title": "Capacidades",
+      "type": "object"
+     },
+     "estado": {
+      "enum": [
+       "activo",
+       "suspendido",
+       "borrando"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "nombre_visible": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nombre Visible"
+     },
+     "preferencias": {
+      "additionalProperties": true,
+      "title": "Preferencias",
+      "type": "object"
+     },
+     "privacidad": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/EstadoPrivacidad"
+      },
+      "title": "Privacidad",
+      "type": "object"
+     }
+    },
+    "required": [
+     "preferencias",
+     "estado",
+     "capacidades",
+     "privacidad",
+     "ambito_sesion"
+    ],
+    "title": "CuentaResponse",
+    "type": "object"
+   },
    "Cumplimiento": {
     "additionalProperties": false,
     "properties": {
@@ -2244,6 +2438,7 @@
    },
    "DashboardResponse": {
     "additionalProperties": false,
+    "description": "Spec 0106: `estado_datos` y `estado_plan` dicen qué hay. Con «completo» y «publicado», la forma de siempre; si\nno, `data` y `details` vacíos y `plan` nulo: nunca cifras, consejos ni el plan de otra cuenta.",
     "properties": {
      "capabilities": {
       "additionalProperties": true,
@@ -2262,12 +2457,38 @@
       },
       "type": "object"
      },
+     "estado_datos": {
+      "default": "completo",
+      "enum": [
+       "completo",
+       "parcial",
+       "sin_datos"
+      ],
+      "title": "Estado Datos",
+      "type": "string"
+     },
+     "estado_plan": {
+      "default": "publicado",
+      "enum": [
+       "publicado",
+       "ausente"
+      ],
+      "title": "Estado Plan",
+      "type": "string"
+     },
      "generated_at": {
       "title": "Generated At",
       "type": "string"
      },
      "plan": {
-      "$ref": "#/components/schemas/PlanDashboard"
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PlanDashboard"
+       },
+       {
+        "type": "null"
+       }
+      ]
      },
      "sync": {
       "$ref": "#/components/schemas/SincronizacionResumen"
@@ -3178,6 +3399,30 @@
     "title": "EstadoEntrenamiento",
     "type": "object"
    },
+   "EstadoPrivacidad": {
+    "additionalProperties": false,
+    "properties": {
+     "aceptada": {
+      "title": "Aceptada",
+      "type": "boolean"
+     },
+     "fecha": {
+      "title": "Fecha",
+      "type": "string"
+     },
+     "version_aviso": {
+      "title": "Version Aviso",
+      "type": "string"
+     }
+    },
+    "required": [
+     "aceptada",
+     "version_aviso",
+     "fecha"
+    ],
+    "title": "EstadoPrivacidad",
+    "type": "object"
+   },
    "EstadoResponse": {
     "additionalProperties": false,
     "description": "Lo que la página necesita de /dashboard para su cabecera y su pie: sin las actividades ni el plan (spec 0096,\nP17). `actividades` es cuántas hay; la marca (ETag) es la misma que la de /dashboard.",
@@ -3190,6 +3435,25 @@
       "additionalProperties": true,
       "title": "Capabilities",
       "type": "object"
+     },
+     "estado_datos": {
+      "default": "completo",
+      "enum": [
+       "completo",
+       "parcial",
+       "sin_datos"
+      ],
+      "title": "Estado Datos",
+      "type": "string"
+     },
+     "estado_plan": {
+      "default": "publicado",
+      "enum": [
+       "publicado",
+       "ausente"
+      ],
+      "title": "Estado Plan",
+      "type": "string"
      },
      "generated_at": {
       "title": "Generated At",
@@ -6493,6 +6757,35 @@
     "title": "PrediccionVista",
     "type": "object"
    },
+   "PrivacidadCambio": {
+    "additionalProperties": false,
+    "properties": {
+     "aceptada": {
+      "title": "Aceptada",
+      "type": "boolean"
+     },
+     "finalidad": {
+      "enum": [
+       "cuenta",
+       "salud"
+      ],
+      "title": "Finalidad",
+      "type": "string"
+     },
+     "version_aviso": {
+      "pattern": "^[0-9A-Za-z._-]{1,32}$",
+      "title": "Version Aviso",
+      "type": "string"
+     }
+    },
+    "required": [
+     "finalidad",
+     "aceptada",
+     "version_aviso"
+    ],
+    "title": "PrivacidadCambio",
+    "type": "object"
+   },
    "Proxima": {
     "additionalProperties": false,
     "properties": {
@@ -9449,7 +9742,27 @@
    },
    "VistasResponse": {
     "additionalProperties": false,
+    "description": "Spec 0106: sin datos o sin plan, `views` es nulo y los estados dicen por qué (la web enseña cómo empezar).",
     "properties": {
+     "estado_datos": {
+      "default": "completo",
+      "enum": [
+       "completo",
+       "parcial",
+       "sin_datos"
+      ],
+      "title": "Estado Datos",
+      "type": "string"
+     },
+     "estado_plan": {
+      "default": "publicado",
+      "enum": [
+       "publicado",
+       "ausente"
+      ],
+      "title": "Estado Plan",
+      "type": "string"
+     },
      "generated_at": {
       "title": "Generated At",
       "type": "string"
@@ -9463,7 +9776,14 @@
       "type": "integer"
      },
      "views": {
-      "$ref": "#/components/schemas/Vistas"
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Vistas"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
@@ -10441,6 +10761,237 @@
     "summary": "Comparacion",
     "tags": [
      "vistas"
+    ]
+   }
+  },
+  "/api/v1/cuenta": {
+   "get": {
+    "operationId": "leer_api_v1_cuenta_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CuentaResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Leer",
+    "tags": [
+     "cuenta"
+    ]
+   },
+   "patch": {
+    "operationId": "cambiar_api_v1_cuenta_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CuentaCambio"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CuentaResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Cambiar",
+    "tags": [
+     "cuenta"
+    ]
+   }
+  },
+  "/api/v1/cuenta/privacidad": {
+   "put": {
+    "operationId": "privacidad_api_v1_cuenta_privacidad_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PrivacidadCambio"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CuentaResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Privacidad",
+    "tags": [
+     "cuenta"
     ]
    }
   },
@@ -11690,6 +12241,7 @@
   },
   "/api/v1/plan": {
    "get": {
+    "description": "Spec 0106: 404 `sin_plan` si la cuenta todavía no tiene plan publicado (no es un error del plan).",
     "operationId": "leer_api_v1_plan_get",
     "responses": {
      "200": {
@@ -11721,6 +12273,16 @@
        }
       },
       "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
      },
      "409": {
       "content": {
@@ -11953,6 +12515,550 @@
     "summary": "Sincronizar",
     "tags": [
      "plan-garmin"
+    ]
+   }
+  },
+  "/api/v1/plan/borrador": {
+   "delete": {
+    "operationId": "borrar_borrador_api_v1_plan_borrador_delete",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "expected_version",
+      "required": true,
+      "schema": {
+       "maximum": 2000000000,
+       "minimum": 1,
+       "title": "Expected Version",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BorradoBorrador"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Borrar Borrador",
+    "tags": [
+     "plan"
+    ]
+   },
+   "get": {
+    "operationId": "leer_borrador_api_v1_plan_borrador_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BorradorResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Leer Borrador",
+    "tags": [
+     "plan"
+    ]
+   }
+  },
+  "/api/v1/plan/borrador/publicar": {
+   "post": {
+    "description": "Publica el borrador entero como plan propio, en una transacción. No escribe en Garmin. La caché lo nota sola\n(la huella incluye el plan de la cuenta).",
+    "operationId": "publicar_borrador_api_v1_plan_borrador_publicar_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BorradorPublicar"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PlanVersion"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Publicar Borrador",
+    "tags": [
+     "plan"
+    ]
+   }
+  },
+  "/api/v1/plan/borrador/{seccion}/{clave}": {
+   "delete": {
+    "operationId": "quitar_del_borrador_api_v1_plan_borrador__seccion___clave__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "seccion",
+      "required": true,
+      "schema": {
+       "enum": [
+        "carreras",
+        "semanas",
+        "detalle",
+        "dias",
+        "textos"
+       ],
+       "title": "Seccion",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "clave",
+      "required": true,
+      "schema": {
+       "maxLength": 200,
+       "minLength": 1,
+       "title": "Clave",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "expected_version",
+      "required": true,
+      "schema": {
+       "maximum": 2000000000,
+       "minimum": 1,
+       "title": "Expected Version",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BorradorResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Quitar Del Borrador",
+    "tags": [
+     "plan"
+    ]
+   },
+   "put": {
+    "operationId": "poner_en_borrador_api_v1_plan_borrador__seccion___clave__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "seccion",
+      "required": true,
+      "schema": {
+       "enum": [
+        "carreras",
+        "semanas",
+        "detalle",
+        "dias",
+        "textos"
+       ],
+       "title": "Seccion",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "clave",
+      "required": true,
+      "schema": {
+       "maxLength": 200,
+       "minLength": 1,
+       "title": "Clave",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BorradorEntrada"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BorradorResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Poner En Borrador",
+    "tags": [
+     "plan"
     ]
    }
   },

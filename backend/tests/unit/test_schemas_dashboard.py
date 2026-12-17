@@ -19,7 +19,8 @@ class DashboardSchemaTest(unittest.TestCase):
     def test_fixture_valido(self):
         r = DashboardResponse(**cargar())
         self.assertEqual(r.version, "fixture-1")
-        self.assertEqual(set(r.model_dump()), {"version", "generated_at", "data", "details", "plan", "sync", "capabilities"}) \
+        self.assertEqual(set(r.model_dump()), {"version", "generated_at", "data", "details", "plan", "sync", "capabilities",
+                                                  "estado_datos", "estado_plan"}) \
             if "generated_at" in cargar() else None
 
     def test_campo_extra_se_rechaza(self):

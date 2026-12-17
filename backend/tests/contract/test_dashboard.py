@@ -171,7 +171,7 @@ class EstadoTest(Base):
         e_estado, _, estado = self.pedir("GET", "/api/v1/estado")
         e_dash, _, dash = self.pedir("GET", "/api/v1/dashboard")
         self.assertEqual((e_estado, e_dash), (200, 200))
-        self.assertEqual(set(estado), {"version", "generated_at", "actividades", "sync", "capabilities"})
+        self.assertEqual(set(estado), {"version", "generated_at", "actividades", "sync", "capabilities", "estado_datos", "estado_plan"})
         self.assertEqual(estado["actividades"], len(dash["data"]))
         for k in ("version", "generated_at", "sync", "capabilities"):
             self.assertEqual(estado[k], dash[k])

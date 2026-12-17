@@ -1,5 +1,8 @@
 import { CircleCheck, Ellipsis, Moon, Sun, SunMoon, X } from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
+import { cerrarSesion } from '@/api/sesion';
+import { salirDeLaSesion } from '@/app/providers';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { PESTANAS } from '@/app/tabs';
 import { useEstado, useVistas } from '@/data/queries';
@@ -47,6 +50,16 @@ export function AppLayout() {
   const estado = useEstado();
   const vistas = useVistas();
   const { tema, cambiar } = useTheme();
+  const consultas = useQueryClient();
+  // Spec 0106: en la nube (https, detrás del BFF) hay sesión que cerrar; en el PC no
+  const conSesion = typeof window !== 'undefined' && window.location.protocol === 'https:';
+  const salir = async () => {
+    try {
+      await cerrarSesion();
+    } finally {
+      salirDeLaSesion(consultas);
+    }
+  };
   const [mas, setMas] = useState(false);
   const botonMas = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
@@ -68,12 +81,12 @@ export function AppLayout() {
   }, [mas]);
 
   const seccion = PESTANAS.find((p) => pathname.startsWith(`/${p.ruta}`)) ?? PESTANAS[0];
-  const objetivo = vistas.data?.views.planPestana.media;
-  const contradicciones = vistas.data?.views.coherencia ?? [];
+  const objetivo = vistas.data?.views?.planPestana.media;
+  const contradicciones = vistas.data?.views?.coherencia ?? [];
   const fallo = (estado.error ?? vistas.error) && (estado.data || vistas.data);
   const subtitulo =
     seccion.ruta === 'hoy' ? fechaLarga() : objetivo ? `Media de Madrid · ${fD(objetivo.fecha)}` : 'Media de Madrid';
-  const sinc = vistas.data?.views.salud.sincronizacion;
+  const sinc = vistas.data?.views?.salud.sincronizacion;
   const secundarias = PESTANAS.filter((p) => !(RUTAS_BARRA_MOVIL as readonly string[]).includes(p.ruta));
   const enMas = secundarias.some((p) => pathname.startsWith(`/${p.ruta}`));
 
@@ -137,6 +150,15 @@ export function AppLayout() {
           >
             <Icono className="size-4" aria-hidden="true" />
           </button>
+          {conSesion && (
+            <button
+              type="button"
+              onClick={() => void salir()}
+              className="border-borde bg-tarjeta shadow-tarjeta rounded-[10px] border px-3 py-2 text-sm"
+            >
+              Salir
+            </button>
+          )}
         </header>
         <main id="contenido" tabIndex={-1} className="mx-auto max-w-[1480px] px-4 pb-28 lg:px-7 lg:pb-10">
           {estado.data?.capabilities.reiniciar === true && (

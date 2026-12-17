@@ -27,6 +27,12 @@ RUTAS_PDF = {("post", "/api/v1/entrenamientos-pdf/interpretar"), ("post", "/api/
 
 # Spec 0100: la del botón «Sincronizar» de PLAN tampoco; la prueba test_plan_garmin.py
 RUTAS_PLAN_GARMIN = {("post", "/api/v1/plan-garmin/sincronizacion")}
+# Spec 0106: cuenta y borrador del plan; su contrato está en specs/0106-amplify-multiusuario/contracts/api.md y las
+# prueban test_multiusuario.py y test_aislamiento_multiusuario.py
+RUTAS_0106 = {("get", "/api/v1/cuenta"), ("patch", "/api/v1/cuenta"), ("put", "/api/v1/cuenta/privacidad"),
+              ("get", "/api/v1/plan/borrador"), ("delete", "/api/v1/plan/borrador"),
+              ("put", "/api/v1/plan/borrador/{}/{}"), ("delete", "/api/v1/plan/borrador/{}/{}"),
+              ("post", "/api/v1/plan/borrador/publicar")}
 
 
 def sin_nombres(ruta):
@@ -54,7 +60,7 @@ class OpenApiTest(unittest.TestCase):
     def test_mismas_rutas_que_el_contrato_mas_health(self):
         contrato = rutas_del_contrato()
         self.assertTrue(DOCUMENTACION <= contrato)
-        self.assertEqual(rutas_del_openapi(self.api) - RUTAS_PDF - RUTAS_PLAN_GARMIN, contrato - DOCUMENTACION)
+        self.assertEqual(rutas_del_openapi(self.api) - RUTAS_PDF - RUTAS_PLAN_GARMIN - RUTAS_0106, contrato - DOCUMENTACION)
 
     def test_errores_con_la_forma_apierror_y_etiquetas(self):
         for ruta, operaciones in self.api["paths"].items():

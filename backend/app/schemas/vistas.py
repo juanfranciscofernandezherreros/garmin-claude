@@ -1,14 +1,17 @@
 """Vistas calculadas y comparación (spec 0089, T057; contracts/api-v1.md)."""
-from typing import Optional
+from typing import Literal, Optional
 
 from app.schemas.common import Salida
 
 
 class VistasResponse(Salida):
+    """Spec 0106: sin datos o sin plan, `views` es nulo y los estados dicen por qué (la web enseña cómo empezar)."""
     version: int
     generated_at: str
     today: str
-    views: dict
+    views: Optional[dict]
+    estado_datos: Literal["completo", "parcial", "sin_datos"] = "completo"
+    estado_plan: Literal["publicado", "ausente"] = "publicado"
 
 
 class DetalleActividadResponse(Salida):

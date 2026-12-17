@@ -48,63 +48,106 @@ class HuellaDeCodigo:
             return self._valor
 
 
+class _Entrada:
+    """Lo último leído para una cuenta: su clave, su respuesta, sus vistas, sus fichas y su marca (ETag)."""
+    __slots__ = ("clave", "datos", "vistas", "fichas", "marca", "usada")
+
+    def __init__(self):
+        self.clave = self.datos = self.vistas = self.fichas = self.marca = None
+        self.usada = 0.0
+
+
 class CacheDashboard:
-    def __init__(self, construir, huella=None, codigo=None, hoy=date.today):
+    """Spec 0106 (T028): una entrada por cuenta, nunca compartida. La cuenta es la de la huella (su primer valor es el
+    usuario, leído con el contexto de la petición); sin huella no hay caché. Como mucho `maximo` cuentas en memoria
+    (se va la usada hace más tiempo) y cada entrada caduca a los `caduca` segundos sin usarse. La marca es al azar en
+    cada lectura y por cuenta: un ETag de una cuenta no sirve para otra."""
+
+    def __init__(self, construir, huella=None, codigo=None, hoy=date.today, maximo=16, caduca=900.0,
+                 reloj=time.monotonic):
         """construir() da la respuesta del dashboard. Sin huella no hay caché: se lee cada vez."""
         codigo = HuellaDeCodigo() if codigo is None else codigo
         self.construir, self.huella, self.codigo, self.hoy = construir, huella, codigo, hoy
+        self.maximo, self.caduca, self.reloj = maximo, caduca, reloj
         self.al_arrancar = codigo()
         self._cerrojo = threading.RLock()  # la construcción redirige la salida estándar: de una en una
-        self._olvidar()
+        self._entradas = {}
 
-    def _olvidar(self):
-        self._clave = self._datos = self._vistas = self._fichas = self.marca = None
+    @property
+    def marca(self):  # compatibilidad: la marca de la última entrada usada
+        with self._cerrojo:
+            if not self._entradas:
+                return None
+            return max(self._entradas.values(), key=lambda e: e.usada).marca
 
     def olvidar(self):
         with self._cerrojo:
-            self._olvidar()
+            self._entradas.clear()
+
+    def _entrada(self, ambito):
+        ahora = self.reloj()
+        for clave in [k for k, e in self._entradas.items() if ahora - e.usada > self.caduca]:
+            del self._entradas[clave]
+        entrada = self._entradas.get(ambito)
+        if entrada is None:
+            while len(self._entradas) >= self.maximo:
+                del self._entradas[min(self._entradas, key=lambda k: self._entradas[k].usada)]
+            entrada = self._entradas[ambito] = _Entrada()
+        entrada.usada = ahora
+        return entrada
 
     def _al_dia(self, fresco):
         if fresco and hasattr(self.codigo, "olvidar"):
             self.codigo.olvidar()  # «fresco» no se fía de lo guardado, tampoco de la marca de código
         cambiado = self.codigo() != self.al_arrancar
-        clave = None if self.huella is None else (self.hoy().isoformat(), cambiado, self.huella())
-        if fresco or clave is None or clave != self._clave:
+        huella = None if self.huella is None else self.huella()
+        ambito = huella[0] if isinstance(huella, tuple) and huella else None
+        entrada = _Entrada() if huella is None else self._entrada(ambito)
+        clave = None if huella is None else (self.hoy().isoformat(), cambiado, huella)
+        if fresco or clave is None or clave != entrada.clave:
             datos = self.construir()
             if cambiado:
                 datos = datos.model_copy(update={"capabilities": {**datos.capabilities, "reiniciar": True}})
-            self._clave, self._datos, self._vistas = clave, datos, None
-            self.marca = None if clave is None else f'"{secrets.token_hex(8)}"'
+            entrada.clave, entrada.datos, entrada.vistas, entrada.fichas = clave, datos, None, None
+            entrada.marca = None if clave is None else f'"{secrets.token_hex(8)}"'
+        return entrada
 
     def dashboard(self, fresco=False, conocida=None):
         """(marca, respuesta) o (marca, None) si quien pregunta ya tiene esa versión."""
         with self._cerrojo:
-            self._al_dia(fresco)
-            if not fresco and self.marca and conocida == self.marca:
-                return self.marca, None
-            return self.marca, self._datos
+            e = self._al_dia(fresco)
+            if not fresco and e.marca and conocida == e.marca:
+                return e.marca, None
+            return e.marca, e.datos
 
     def vistas(self):
         """(marca, vistas calculadas de lo mismo que da dashboard())."""
         with self._cerrojo:
-            self._al_dia(False)  # la página pide las dos cosas a la vez: nunca vistas de una lectura vieja
-            self._calcular_vistas()
-            return self.marca, self._vistas
+            e = self._al_dia(False)  # la página pide las dos cosas a la vez: nunca vistas de una lectura vieja
+            self._calcular_vistas(e)
+            return e.marca, e.vistas
 
-    def _calcular_vistas(self):
+    @staticmethod
+    def _calcular_vistas(e):
         """Las vistas sin la ficha de cada actividad (spec 0096, P33): van aparte, se piden al abrir una."""
-        if self._vistas is None:
-            d = self._datos
-            vistas = vistas_service.componer(d.data, d.details, d.plan, datetime.now().astimezone(),
-                                             getattr(d, "sesiones", None))
+        if e.vistas is None:
+            d = e.datos
+            momento = datetime.now().astimezone()
+            if d.plan is None or d.estado_datos != "completo":  # spec 0106: nada que calcular
+                e.fichas = {}
+                e.vistas = {"version": vistas_service.VERSION, "generated_at": momento.isoformat(timespec="seconds"),
+                            "today": momento.date().isoformat(), "views": None, "estado_datos": d.estado_datos,
+                            "estado_plan": d.estado_plan}
+                return
+            vistas = vistas_service.componer(d.data, d.details, d.plan, momento, getattr(d, "sesiones", None))
             actividad = vistas["views"]["actividad"]
-            self._fichas = actividad["detalle"]
+            e.fichas = actividad["detalle"]
             vistas["views"]["actividad"] = {k: v for k, v in actividad.items() if k != "detalle"}
-            self._vistas = vistas
+            e.vistas = vistas
 
     def ficha(self, actividad_id):
-        """(marca, ficha de la actividad) o (marca, None) si no existe."""
+        """(marca, ficha de la actividad) o (marca, None) si no existe o no es de esta cuenta."""
         with self._cerrojo:
-            self._al_dia(False)
-            self._calcular_vistas()
-            return self.marca, self._fichas.get(str(actividad_id))
+            e = self._al_dia(False)
+            self._calcular_vistas(e)
+            return e.marca, e.fichas.get(str(actividad_id))

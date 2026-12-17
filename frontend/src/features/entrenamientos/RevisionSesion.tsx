@@ -62,7 +62,7 @@ export function RevisionSesion({ importacionId, sesion, resultado, onResultado, 
     (p) => (p.incierta || p.estado === 'en_progreso') && p.fechaProgramada === porConfirmar?.cuerpo.entrenamiento.fecha,
   );
   // «Ver en PLAN» solo cuando la ficha ya está allí: una operación en curso todavía no aparece
-  const delDia = useVistas().data?.views.planPestana.diasPorFecha[resultado?.fechaProgramada ?? ''];
+  const delDia = useVistas().data?.views?.planPestana.diasPorFecha[resultado?.fechaProgramada ?? ''];
   const ficha = [...(delDia?.sesiones ?? []), ...(delDia?.pendientes ?? [])].find(
     (s) => s.id === resultado?.idSesionPlan,
   );

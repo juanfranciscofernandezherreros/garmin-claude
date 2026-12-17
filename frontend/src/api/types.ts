@@ -18,3 +18,8 @@ export type NotaCambio = Esquemas['NotaCambio'];
 export type ComidaNueva = Esquemas['ComidaNueva'];
 export type ComidaCambio = Esquemas['ComidaCambio'];
 export type ResultadoSync = Esquemas['SyncResponse'];
+// Spec 0106: una cuenta sin datos o sin plan recibe `views` nulo; el resto del panel trabaja con vistas completas
+export type VistasConDatos = VistasRespuesta & { views: Vistas };
+export type Cuenta = Esquemas['CuentaResponse'];
+export type Borrador = Esquemas['BorradorResponse'];
+export type SeccionPlan = 'carreras' | 'semanas' | 'detalle' | 'dias' | 'textos';

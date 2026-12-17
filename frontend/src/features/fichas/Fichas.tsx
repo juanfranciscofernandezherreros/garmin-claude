@@ -7,7 +7,7 @@ import { useFicha } from './useFicha';
 export function Fichas() {
   const { sesion, actividad, cerrar } = useFicha();
   const { data } = useVistas();
-  if (!data) return null;
+  if (!data?.views) return null; // spec 0106: sin vistas (cuenta nueva) no hay fichas
   if (actividad != null) return <ActivityDetail v={data.views} id={Number(actividad)} onClose={cerrar} />;
   if (sesion) return <FichaSesion v={data.views} fecha={sesion} />;
   return null;

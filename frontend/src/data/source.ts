@@ -3,7 +3,9 @@ import type {
   Comida,
   ComidaCambio,
   ComidaNueva,
+  Borrador,
   Comparacion,
+  Cuenta,
   Estado,
   FichaRespuesta,
   Nota,
@@ -12,6 +14,7 @@ import type {
   Recalculo,
   Registro,
   ResultadoSync,
+  SeccionPlan,
   VistasRespuesta,
 } from '@/api/types';
 
@@ -35,6 +38,15 @@ export interface Fuente {
   readonly recalculo: {
     proponer(): Promise<Recalculo>;
     aplicar(): Promise<Recalculo>;
+  };
+  // Spec 0106: la cuenta propia y el borrador del plan. Null si no hay borrador.
+  cuenta(signal?: AbortSignal): Promise<Cuenta>;
+  readonly borrador: {
+    leer(signal?: AbortSignal): Promise<Borrador | null>;
+    poner(seccion: SeccionPlan, clave: string, datos: unknown, version: number): Promise<Borrador>;
+    quitar(seccion: SeccionPlan, clave: string, version: number): Promise<Borrador>;
+    borrar(version: number): Promise<unknown>;
+    publicar(versionBorrador: number): Promise<unknown>;
   };
   readonly seguimiento: {
     listar(signal?: AbortSignal): Promise<Registro[]>;

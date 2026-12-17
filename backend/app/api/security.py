@@ -55,6 +55,11 @@ OPERACIONES = (
     ("DELETE", f"/api/v1/peso/{_FECHA}", TODOS),
     ("GET", "/api/v1/plan", LECTURA),
     ("PATCH", "/api/v1/plan", TODOS),
+    ("GET", "/api/v1/plan/borrador", TODOS),
+    ("PUT", f"/api/v1/plan/borrador/{_SEG}/{_CLAVE_PLAN}", TODOS),
+    ("DELETE", f"/api/v1/plan/borrador/{_SEG}/{_CLAVE_PLAN}", TODOS),
+    ("DELETE", "/api/v1/plan/borrador", TODOS),
+    ("POST", "/api/v1/plan/borrador/publicar", TODOS),
     ("PUT", f"/api/v1/plan/{_SEG}/{_CLAVE_PLAN}", TODOS),
     ("DELETE", f"/api/v1/plan/{_SEG}/{_CLAVE_PLAN}", TODOS),
     ("GET", "/api/v1/recalculo", LECTURA),
@@ -65,6 +70,9 @@ OPERACIONES = (
     ("DELETE", f"/api/v1/seguimiento/{_FECHA}", TODOS),
     ("POST", "/api/v1/sync", PROPIETARIO),
     ("GET", "/api/v1/vistas", LECTURA),
+    ("GET", "/api/v1/cuenta", TODOS),
+    ("PATCH", "/api/v1/cuenta", TODOS),
+    ("PUT", "/api/v1/cuenta/privacidad", TODOS),
     ("GET", "/api/v1/vistas/actividad/[0-9]{1,20}", LECTURA),
     # POST /api/v1/plan-garmin/sincronizacion: solo desde el PC (settings.RUTAS_SOLO_PC); en la nube, nadie
 )

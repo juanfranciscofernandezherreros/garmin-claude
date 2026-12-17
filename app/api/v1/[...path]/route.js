@@ -2,6 +2,7 @@
 // vinculada y activa (app/_lib/identidades.mjs), aplica la lista positiva de operaciones (app/_lib/autorizacion.mjs) y
 // pasa la petición a la Lambda privada con el contrato v2. A la Lambda no le llegan ni la cookie ni las cabeceras de
 // sesión: solo las de la lista. La identidad nunca sale de la petición del navegador.
+import { createHmac, randomBytes } from 'node:crypto';
 import { transaccion } from '../../../_lib/base.mjs';
 import { autorizar } from '../../../_lib/autorizacion.mjs';
 import { atenderAuth, COOKIE, identidadDeSesion, quitarCookie, RUTAS_AUTH } from '../../../_lib/auth.mjs';
@@ -10,6 +11,10 @@ import { proveedorAmplify } from '../../../_lib/sesion.mjs';
 import { configurado, eventoPanel, invocarPanel } from '../../../_lib/panel.mjs';
 
 export const dynamic = 'force-dynamic';
+// Ámbito opaco de la sesión para la web (spec 0106, T031): separa sus cachés por sesión sin decir quién es
+const CLAVE_AMBITO = randomBytes(32);
+const ambitoDe = sesion => createHmac('sha256', CLAVE_AMBITO)
+  .update(String(sesion?.session?.id ?? sesion?.session?.token ?? sesion?.user?.id ?? '')).digest('base64url').slice(0, 22);
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'private, no-store' } });
 }
@@ -131,7 +136,12 @@ async function handle(request) {
       if (ctx.cookie) r.headers.set('Set-Cookie', quitarCookie());
       return r;
     }
-    return await alPanel(request, origin, actual.identidad);
+    const respuesta = await alPanel(request, origin, actual.identidad);
+    if (pathname === '/api/v1/cuenta' && request.method !== 'DELETE' && respuesta.status === 200) {
+      const cuenta = await respuesta.json();
+      return json({ ...cuenta, ambito_sesion: ambitoDe(actual.sesion) });
+    }
+    return respuesta;
   } catch {
     return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');
   }

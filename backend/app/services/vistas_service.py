@@ -12,6 +12,8 @@ from app.domain.calculations.plan_diario import dia_plan
 from app.domain.errors import NoExiste
 from app.services import proyeccion_vistas
 
+VERSION = proyeccion_vistas.VERSION
+
 
 def componer(D, X, PL, momento, sesiones=None):
     """{version, generated_at, today, views}. momento: la hora del ordenador; sesiones: las publicadas (spec 0099)."""

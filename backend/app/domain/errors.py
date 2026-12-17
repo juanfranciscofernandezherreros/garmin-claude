@@ -21,6 +21,10 @@ class PlanError(ErrorLectura):
     """Fallo de la base o del plan que se puede enseñar al usuario (lo que plan_bd y datos_bd llaman así)."""
 
 
+class PlanAusente(PlanError):
+    """La cuenta no tiene plan publicado (spec 0106): no es un error de formato ni de la base."""
+
+
 class PlanInvalido(ReglaIncumplida, PlanError):
     """Un cambio que el plan no admite: no se escribe nada."""
 

@@ -30,3 +30,40 @@ def comprobar(identidad):
         con.close()
     if estado != "activo" or propietario != identidad.propietario:
         raise CuentaNoValida()
+
+
+# ------------------------------------------------------------------ perfil y privacidad (T031 y T049)
+AMBITO_LOCAL = "local"
+MAXIMO_PREFERENCIAS = 2048
+PREFERENCIAS = frozenset({"tema", "pestana_inicial"})
+
+
+def _vista(datos):
+    from app.services.dashboard_service import capacidades
+    return {"nombre_visible": datos["nombre_visible"], "preferencias": datos["preferencias"], "estado": datos["estado"],
+            "capacidades": capacidades(), "privacidad": datos["privacidad"], "ambito_sesion": AMBITO_LOCAL}
+
+
+def perfil(repo=None):
+    from app.repositories import cuentas
+    return _vista((repo or cuentas).leer())
+
+
+def cambiar_perfil(nombre_visible=None, preferencias=None, quitar_nombre=False, repo=None):
+    import json
+
+    from app.domain.errors import ReglaIncumplida
+    from app.repositories import cuentas
+    if nombre_visible is not None and not nombre_visible.strip():
+        raise ReglaIncumplida("El nombre visible no puede estar vacío.")
+    if preferencias is not None:
+        if set(preferencias) - PREFERENCIAS or len(json.dumps(preferencias, ensure_ascii=False)) > MAXIMO_PREFERENCIAS:
+            raise ReglaIncumplida("Esas preferencias no se admiten.")
+        if not all(isinstance(v, str) and len(v) <= 32 for v in preferencias.values()):
+            raise ReglaIncumplida("Esas preferencias no se admiten.")
+    return _vista((repo or cuentas).cambiar_perfil(nombre_visible, preferencias, quitar_nombre))
+
+
+def privacidad(finalidad, aceptada, version_aviso, repo=None):
+    from app.repositories import cuentas
+    return _vista((repo or cuentas).registrar_privacidad(finalidad, aceptada, version_aviso))

@@ -1,7 +1,7 @@
 """La forma del plan de entrenamiento (spec 0089, T027): montar, resolver y cambiar. Sin base ni red."""
 import json
 
-from app.domain.errors import PlanError, PlanInvalido
+from app.domain.errors import PlanAusente, PlanError, PlanInvalido
 
 # Forma del plan. comprobar.py docs y docs/generar.py la usan para no depender de la red.
 SECCIONES = ("carreras", "semanas", "detalle", "dias", "textos")
@@ -12,6 +12,8 @@ CAMPOS_SEMANA = ("n", "lunes", "fase", "km", "larga", "clave", "cuestas", "carre
 
 def montar(filas):
     """Filas (seccion, clave, datos) → el plan con su forma de siempre."""
+    if not filas:  # spec 0106: una cuenta nueva no tiene plan; no es lo mismo que un plan roto
+        raise PlanAusente("todavía no hay plan")
     por = {}
     for seccion, clave, datos in filas:
         por.setdefault(seccion, {})[clave] = datos

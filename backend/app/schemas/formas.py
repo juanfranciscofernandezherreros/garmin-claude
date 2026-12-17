@@ -1050,8 +1050,9 @@ class FilaComparacion(Forma):
 
 # Dónde va cada forma: respuesta -> propiedad -> tipo
 PROPIEDADES = {
-    "DashboardResponse": {"data": list[Actividad], "details": dict[str, DetalleActividad], "plan": PlanDashboard},
-    "VistasResponse": {"views": Vistas},
+    # Spec 0106: sin plan o sin datos, el plan y las vistas son nulos (estado_plan y estado_datos dicen por qué)
+    "DashboardResponse": {"data": list[Actividad], "details": dict[str, DetalleActividad], "plan": Optional[PlanDashboard]},
+    "VistasResponse": {"views": Optional[Vistas]},
     "DetalleActividadResponse": {"detalle": FichaActividad},
     "PlanResponse": {"plan": PlanGuardado},
     "ComparacionResponse": {"ref": Optional[Actividad], "nueva": Optional[Actividad], "filas": list[FilaComparacion]},

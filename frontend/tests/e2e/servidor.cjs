@@ -29,6 +29,47 @@ const PLAN_GARMIN = {
   operaciones: { operaciones: [] },
 };
 
+// Spec 0106: en /nueva/ la misma página como una cuenta recién creada (sin actividades ni plan) con un borrador en
+// memoria. Su ETag es otro: el de la cuenta de los fixtures no le sirve.
+const NUEVA = {
+  estado: {
+    ...casos.estado.cuerpo,
+    actividades: 0,
+    estado_datos: 'sin_datos',
+    estado_plan: 'ausente',
+    capabilities: { notas: true, comidas: true, sincronizar: false, publicar_garmin: false, interpretar_pdf: false },
+  },
+  vistas: { ...casos.vistas.cuerpo, views: null, estado_datos: 'sin_datos', estado_plan: 'ausente' },
+};
+let borradorNueva = null;
+
+function apiNueva(req, res, ruta) {
+  if (req.method === 'GET' && NUEVA[ruta]) return responder(res, 200, NUEVA[ruta], { ETag: '"nueva"' });
+  if (req.method === 'GET' && ['notas', 'comidas', 'seguimiento'].includes(ruta))
+    return responder(res, 200, { items: [] });
+  if (ruta === 'plan/borrador' && req.method === 'GET')
+    return borradorNueva
+      ? responder(res, 200, borradorNueva)
+      : responder(res, 404, { code: 'no_existe', message: 'No existe.' });
+  const m = /^plan\/borrador\/([a-z]+)\/(.+)$/.exec(ruta);
+  if (m && req.method === 'PUT') {
+    let texto = '';
+    req.on('data', (d) => (texto += d));
+    return req.on('end', () => {
+      const { expected_version, datos } = JSON.parse(texto);
+      if (expected_version !== (borradorNueva?.version ?? 0))
+        return responder(res, 409, { code: 'conflicto', message: 'Ha cambiado.' });
+      const contenido = { ...(borradorNueva?.contenido ?? {}) };
+      contenido[m[1]] = { ...(contenido[m[1]] ?? {}), [m[2]]: datos };
+      borradorNueva = { version: expected_version + 1, contenido };
+      return responder(res, 200, borradorNueva);
+    });
+  }
+  if (ruta === 'plan/borrador/publicar')
+    return responder(res, 400, { code: 'regla', message: 'El borrador no está completo: no se ha publicado nada.' });
+  return responder(res, 404, { code: 'no_existe', message: 'No existe.' });
+}
+
 function responder(res, estado, cuerpo, cabeceras = {}) {
   const datos = cuerpo === undefined ? '' : JSON.stringify(cuerpo);
   res.writeHead(estado, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...cabeceras });
@@ -80,9 +121,12 @@ http
   .createServer((req, res) => {
     let ruta = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
     const caida = ruta.startsWith('/base-caida/');
+    const nueva = ruta.startsWith('/nueva/');
     if (caida) ruta = ruta.slice('/base-caida'.length);
+    if (nueva) ruta = ruta.slice('/nueva'.length);
     if (ruta.startsWith('/api/v1/')) {
       if (caida) return responder(res, SIN_BASE.estado, SIN_BASE.cuerpo);
+      if (nueva) return apiNueva(req, res, ruta.slice('/api/v1/'.length));
       return api(req, res, ruta.slice('/api/v1/'.length));
     }
     const fichero = path.join(DIST, ruta === '/' ? 'index.html' : ruta);
@@ -92,7 +136,7 @@ http
     }
     let datos = fs.readFileSync(fichero);
     if (fichero.endsWith('index.html')) {
-      const origen = `http://127.0.0.1:${PUERTO}${caida ? '/base-caida' : ''}`;
+      const origen = `http://127.0.0.1:${PUERTO}${caida ? '/base-caida' : nueva ? '/nueva' : ''}`;
       datos = String(datos).replace('<head>', `<head><script>window.GARMIN_API_ORIGIN='${origen}'</script>`);
     }
     res.writeHead(200, {

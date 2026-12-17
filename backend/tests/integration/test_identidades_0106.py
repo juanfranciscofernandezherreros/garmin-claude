@@ -73,3 +73,20 @@ class Identidades0106(BaseEfimera):
     def conexion_cruda(self):
         from app.repositories import connection
         return connection._abrir()
+
+    def test_estado_de_admision_sin_datos_de_cuentas(self):
+        con = self.conexion_cruda()
+        try:
+            con.run("BEGIN")
+            con.run("SET LOCAL ROLE garmin_puente")
+            self.assertEqual(con.run("SELECT abierta, hueco FROM garmin.estado_admision()"), [[False, True]])
+            con.run("ROLLBACK")
+        finally:
+            con.close()
+        self.abrir(cupo=1)
+        identidades.admitir("sujeto-D", True)
+        con = self.conexion_cruda()
+        try:
+            self.assertEqual(con.run("SELECT abierta, hueco FROM garmin.estado_admision()"), [[True, False]])
+        finally:
+            con.close()

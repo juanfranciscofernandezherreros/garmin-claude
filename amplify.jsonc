@@ -5,5 +5,25 @@
     "build": "npm run build",
     "output_directory": ".amplify"
   },
-  "backend": {}
+  "backend": {
+    // Spec 0106 (T021): solo correo y contraseña, verificación obligatoria y altas cerradas en el proveedor. Abrirlas
+    // exige además el interruptor de garmin.admision_cuenta y la autorización del propietario (puerta G).
+    "auth": {
+      "appName": "Garmin-Claude",
+      "emailAndPassword": {
+        "enabled": true,
+        "minPasswordLength": 12,
+        "maxPasswordLength": 128,
+        "autoSignIn": false,
+        "disableSignUp": true,
+        "requireEmailVerification": true,
+        "resetPasswordTokenExpiresIn": 3600
+      },
+      "emailVerification": {
+        "sendOnSignUp": true,
+        "sendOnSignIn": false,
+        "expiresIn": 3600
+      }
+    }
+  }
 }

@@ -29,3 +29,9 @@ export async function propietarioMcp(transaccion) {
   const id = Number(filas?.[0]?.user_id);
   return Number.isSafeInteger(id) && id > 0 ? { user_id: id, rol: 'propietario' } : null;
 }
+
+// Si se admiten altas y si queda hueco, sin datos de ninguna cuenta
+export async function estadoAdmision(transaccion) {
+  const filas = await transaccion([COMO_PUENTE, ['SELECT abierta, hueco FROM garmin.estado_admision()', []]]);
+  return { abierta: filas?.[0]?.abierta === true, hueco: filas?.[0]?.hueco === true };
+}

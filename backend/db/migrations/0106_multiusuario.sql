@@ -353,6 +353,18 @@ SELECT CASE WHEN count(*) = 1 THEN min(ur.user_id) END
 $$;
 REVOKE ALL ON FUNCTION garmin.propietario_mcp() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION garmin.propietario_mcp() TO garmin_puente;
+-- Si se admiten altas ahora y si queda hueco (spec 0106, T023): el BFF lo mira antes de pedir el alta al proveedor
+CREATE OR REPLACE FUNCTION garmin.estado_admision(OUT abierta BOOLEAN, OUT hueco BOOLEAN)
+    LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+SELECT coalesce(bool_or(a.interruptor), false),
+       coalesce(bool_or((SELECT count(*) FROM garmin.identidades i WHERE NOT EXISTS (
+           SELECT 1 FROM garmin.users_roles ur JOIN garmin.roles r ON r.id = ur.role_id
+            WHERE ur.user_id = i.user_id AND r.name = 'ROLE_OWNER'))
+         < (CASE WHEN a.limites ->> 'cuentas' ~ '^[0-9]{1,6}$' THEN (a.limites ->> 'cuentas')::int ELSE 0 END)), false)
+  FROM garmin.admision_cuenta a
+$$;
+REVOKE ALL ON FUNCTION garmin.estado_admision() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION garmin.estado_admision() TO garmin_puente;
 -- <<< 0106 común
 
 -- Vínculo del propietario: ROLE_OWNER (además de los roles que ya tuviera) y, en la nube, su identidad verificada

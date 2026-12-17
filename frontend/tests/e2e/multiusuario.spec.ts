@@ -23,9 +23,21 @@ for (const ancho of [1280, 375]) {
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Publicar el plan' }).click();
     await expect(page.getByText('El borrador no está completo: no se ha publicado nada.')).toBeVisible();
-    for (const ruta of ['resumen', 'plan', 'peso', 'actividad']) {
+    for (const ruta of ['resumen', 'plan']) {
       await page.goto(`/nueva/index.html#/${ruta}`);
       await expect(page.getByRole('heading', { name: 'Crea tu planificación' })).toBeVisible();
+    }
+    // Spec 0106 (P6): sin plan, Actividad, Peso y Seguimiento funcionan con lo suyo y avisan de lo que falta
+    for (const [ruta, propio] of [
+      ['actividad', page.getByText('Todavía no hay actividades.')],
+      ['peso', page.getByText('Aún no hay mediciones de la báscula.')],
+      ['seguimiento', page.getByRole('button', { name: 'Guardar' })],
+    ] as const) {
+      await page.goto(`/nueva/index.html#/${ruta}`);
+      await expect(page.getByRole('status').filter({ hasText: 'Todavía no tienes plan' })).toBeVisible();
+      await expect(propio).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Crea tu planificación' })).toHaveCount(0);
+      expect(await sobrante(page)).toBeLessThanOrEqual(0);
     }
     // Los 404 (aún no hay borrador) y 400 (publicación rechazada) son respuestas esperadas de la API, no fallos
     expect(errores.filter((e) => !/status of (404|400)/.test(e))).toEqual([]);

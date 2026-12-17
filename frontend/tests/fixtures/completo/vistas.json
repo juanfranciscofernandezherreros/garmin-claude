@@ -6436,6 +6436,7 @@
    ]
   },
   "estado_datos": "completo",
-  "estado_plan": "publicado"
+  "estado_plan": "publicado",
+  "parciales": null
  }
 }

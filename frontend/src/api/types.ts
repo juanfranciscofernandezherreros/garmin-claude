@@ -6,6 +6,9 @@ export type Dashboard = Esquemas['DashboardResponse'];
 export type Estado = Esquemas['EstadoResponse'];
 export type VistasRespuesta = Esquemas['VistasResponse'];
 export type Vistas = Esquemas['Vistas'];
+// Spec 0106 (P6): sin plan, lo que no depende de él (actividades y báscula)
+export type VistasParciales = Esquemas['VistasParciales'];
+export type ConActividad = Pick<Vistas, 'actividad'>;
 export type FichaRespuesta = Esquemas['DetalleActividadResponse'];
 export type Comparacion = Esquemas['ComparacionResponse'];
 export type Nota = Esquemas['Nota'];

@@ -3248,6 +3248,18 @@ export interface components {
             version: number;
         };
         /**
+         * VistasParciales
+         * @description Spec 0106 (P6): sin plan o sin actividades, lo que no depende del plan.
+         */
+        VistasParciales: {
+            actividad: components["schemas"]["ActividadVista"];
+            /** Hechas */
+            hechas: {
+                [key: string]: components["schemas"]["Hecha"][];
+            };
+            peso: components["schemas"]["PesoVista"];
+        };
+        /**
          * VistasResponse
          * @description Spec 0106: sin datos o sin plan, `views` es nulo y los estados dicen por qué (la web enseña cómo empezar).
          */
@@ -3266,6 +3278,7 @@ export interface components {
             estado_plan?: "publicado" | "ausente";
             /** Generated At */
             generated_at: string;
+            parciales?: components["schemas"]["VistasParciales"] | null;
             /** Today */
             today: string;
             /** Version */

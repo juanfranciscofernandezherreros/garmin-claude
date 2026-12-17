@@ -3,6 +3,7 @@
 La marca es un valor al azar de cada lectura: no sale de los datos. También cambia con el día y cuando cambian los
 ficheros del programa, y entonces la respuesta lo avisa en capabilities.reiniciar (spec 0063).
 """
+import logging
 import secrets
 import threading
 import time
@@ -10,6 +11,8 @@ from datetime import date, datetime
 from pathlib import Path
 
 from app.services import vistas_service
+
+log = logging.getLogger("garmin.api")
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -50,10 +53,10 @@ class HuellaDeCodigo:
 
 class _Entrada:
     """Lo último leído para una cuenta: su clave, su respuesta, sus vistas, sus fichas y su marca (ETag)."""
-    __slots__ = ("clave", "datos", "vistas", "fichas", "marca", "usada")
+    __slots__ = ("clave", "datos", "vistas", "fichas", "filas", "marca", "usada")
 
     def __init__(self):
-        self.clave = self.datos = self.vistas = self.fichas = self.marca = None
+        self.clave = self.datos = self.vistas = self.fichas = self.filas = self.marca = None
         self.usada = 0.0
 
 
@@ -108,7 +111,7 @@ class CacheDashboard:
             datos = self.construir()
             if cambiado:
                 datos = datos.model_copy(update={"capabilities": {**datos.capabilities, "reiniciar": True}})
-            entrada.clave, entrada.datos, entrada.vistas, entrada.fichas = clave, datos, None, None
+            entrada.clave, entrada.datos, entrada.vistas, entrada.fichas, entrada.filas = clave, datos, None, None, None
             entrada.marca = None if clave is None else f'"{secrets.token_hex(8)}"'
         return entrada
 
@@ -137,13 +140,31 @@ class CacheDashboard:
                 e.fichas = {}
                 e.vistas = {"version": vistas_service.VERSION, "generated_at": momento.isoformat(timespec="seconds"),
                             "today": momento.date().isoformat(), "views": None, "estado_datos": d.estado_datos,
-                            "estado_plan": d.estado_plan}
+                            "estado_plan": d.estado_plan, "parciales": None}
+                try:  # spec 0106 (P6): actividades y báscula, que no dependen del plan
+                    parciales, e.filas = vistas_service.parciales(momento.date().isoformat())
+                except Exception as ex:  # noqa: BLE001 — sin parciales, el panel vacío de siempre
+                    log.warning("No se pudieron calcular las vistas parciales (%s)", type(ex).__name__)
+                    return
+                actividad = parciales["actividad"]
+                e.fichas = actividad["detalle"]
+                parciales["actividad"] = {k: v for k, v in actividad.items() if k != "detalle"}
+                e.vistas["parciales"] = parciales
                 return
             vistas = vistas_service.componer(d.data, d.details, d.plan, momento, getattr(d, "sesiones", None))
             actividad = vistas["views"]["actividad"]
             e.fichas = actividad["detalle"]
             vistas["views"]["actividad"] = {k: v for k, v in actividad.items() if k != "detalle"}
             e.vistas = vistas
+
+    def filas(self):
+        """Las actividades del usuario: las del panel o, sin plan, las de las vistas parciales (spec 0106, P6)."""
+        with self._cerrojo:
+            e = self._al_dia(False)
+            if e.datos.plan is None or e.datos.estado_datos != "completo":
+                self._calcular_vistas(e)
+                return e.filas or []
+            return e.datos.data
 
     def ficha(self, actividad_id):
         """(marca, ficha de la actividad) o (marca, None) si no existe o no es de esta cuenta."""

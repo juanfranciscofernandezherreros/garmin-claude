@@ -1,7 +1,7 @@
 // Mediciones de la báscula. Las diferencias y su estado vienen del backend. La web no escribe pesos.
 import type { Esquemas, Vistas } from '@/api/types';
 import { Card, Grid } from '@/components/common/Card';
-import { ConVistas } from '@/components/common/QueryView';
+import { ConParciales } from '@/components/common/QueryView';
 import { EmptyState } from '@/components/common/States';
 import { Table, Td, Th } from '@/components/common/Table';
 import { fD, fDiaCorto, fDiaLargo, fN } from '@/utils/format';
@@ -25,7 +25,7 @@ function Diferencia({ c }: { c: Esquemas['CampoPeso'] }) {
   );
 }
 
-function Peso({ v }: { v: Vistas }) {
+function Peso({ v }: { v: Pick<Vistas, 'peso'> }) {
   const b = v.peso;
   const revision = <p className="text-suave">Revisión de los lunes · próxima: {fDiaLargo(b.proxima)}</p>;
   if (b.vacio || !b.fecha) {
@@ -91,5 +91,5 @@ function Peso({ v }: { v: Vistas }) {
 }
 
 export function PesoPage() {
-  return <ConVistas>{(v) => <Peso v={v} />}</ConVistas>;
+  return <ConParciales>{(v) => <Peso v={v} />}</ConParciales>;
 }

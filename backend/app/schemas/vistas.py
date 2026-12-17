@@ -12,6 +12,8 @@ class VistasResponse(Salida):
     views: Optional[dict]
     estado_datos: Literal["completo", "parcial", "sin_datos"] = "completo"
     estado_plan: Literal["publicado", "ausente"] = "publicado"
+    # Spec 0106 (P6): sin plan o sin actividades, lo que no depende del plan (actividades y báscula)
+    parciales: Optional[dict] = None
 
 
 class DetalleActividadResponse(Salida):

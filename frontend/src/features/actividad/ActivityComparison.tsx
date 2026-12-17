@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { claves } from '@/api/queryKeys';
-import type { Comparacion, Esquemas, Vistas } from '@/api/types';
+import type { Comparacion, Esquemas, ConActividad } from '@/api/types';
 import { Card } from '@/components/common/Card';
 import { Drawer } from '@/components/common/Drawer';
 import { Textarea } from '@/components/common/Field';
@@ -18,7 +18,7 @@ const TOPE_BARRA = 50;
 const TONO = { ok: 'text-ok', bad: 'text-bad', neutral: '' } as const;
 const RELLENO = { ok: 'bg-ok', bad: 'bg-bad', neutral: 'bg-neutral' } as const;
 
-function Cabecera({ v, a, papel }: { v: Vistas; a: Esquemas['Actividad']; papel: string }) {
+function Cabecera({ v, a, papel }: { v: ConActividad; a: Esquemas['Actividad']; papel: string }) {
   const t = nombreTipo(v, a.type);
   return (
     <div className="bg-tarjeta border-borde min-w-0 rounded-xl border p-3">
@@ -69,7 +69,7 @@ function Copiar({ texto }: { texto: string }) {
   );
 }
 
-function Resultado({ v, c }: { v: Vistas; c: Comparacion }) {
+function Resultado({ v, c }: { v: ConActividad; c: Comparacion }) {
   if (!c.comparable || !c.ref || !c.nueva) {
     return (
       <p role="alert" className="text-warn">
@@ -150,7 +150,7 @@ function Resultado({ v, c }: { v: Vistas; c: Comparacion }) {
   );
 }
 
-export function ActivityComparison({ v, a, b, onClose }: { v: Vistas; a: number; b: number; onClose(): void }) {
+export function ActivityComparison({ v, a, b, onClose }: { v: ConActividad; a: number; b: number; onClose(): void }) {
   const fuente = useFuente();
   const { data, error, refetch, isFetching } = useQuery({
     queryKey: claves.comparacion(a, b),

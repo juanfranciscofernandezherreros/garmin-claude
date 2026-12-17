@@ -39,7 +39,22 @@ const NUEVA = {
     estado_plan: 'ausente',
     capabilities: { notas: true, comidas: true, sincronizar: false, publicar_garmin: false, interpretar_pdf: false },
   },
-  vistas: { ...casos.vistas.cuerpo, views: null, estado_datos: 'sin_datos', estado_plan: 'ausente' },
+  vistas: {
+    ...casos.vistas.cuerpo,
+    views: null,
+    estado_datos: 'sin_datos',
+    estado_plan: 'ausente',
+    // Spec 0106 (P6): lo que no depende del plan, vacío en una cuenta nueva
+    parciales: {
+      hechas: {},
+      actividad: { tipos: casos.vistas.cuerpo.views.actividad.tipos, periodos: [], lista: [] },
+      peso: {
+        vacio: true,
+        aviso: 'Aún no hay mediciones de la báscula.',
+        proxima: casos.vistas.cuerpo.views.peso.proxima,
+      },
+    },
+  },
 };
 // Cada caso de Playwright tiene su propio borrador; dos tamaños de pantalla pueden ejecutarse en paralelo.
 const borradoresNuevos = new Map();

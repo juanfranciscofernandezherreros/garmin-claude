@@ -49,6 +49,32 @@ class Aislamiento(BaseMultiusuario):
             e, _, lista = self.pedir("B", "GET", ruta)
             self.assertEqual((e, lista["items"]), (200, []), ruta)
 
+    def test_sin_plan_las_vistas_parciales_son_solo_suyas(self):
+        """P6: sin plan, actividades y báscula propias; nada del plan ni de otra cuenta."""
+        datos = ('{"activityId": %d, "activityName": "%s", "startTimeLocal": "2026-12-0%d 08:00:00", '
+                 '"activityType": {"typeKey": "running"}, "distance": 8000, "duration": 2700}')
+        for quien, ident, nombre, dia in (("A", 910001, "Rodaje inventado de A", 1), ("P", 910002, "De P", 2)):
+            self._sql_sin_rol("INSERT INTO garmin.actividades (user_id, id, inicio, tipo, nombre, datos) "
+                              "VALUES (:u, :i, :f, 'running', :n, CAST(:d AS JSONB))", u=self.ids[quien], i=ident,
+                              f=f"2026-12-0{dia} 08:00", n=nombre, d=datos % (ident, nombre, dia))
+        self._sql_sin_rol("INSERT INTO garmin.bascula (user_id, fecha, peso) VALUES (:u, '2026-12-01', 71.5)",
+                          u=self.ids["A"])
+        try:
+            e, _, v = self.pedir("A", "GET", "/api/v1/vistas")
+            self.assertEqual((e, v["views"], v["estado_plan"]), (200, None, "ausente"), v)
+            parciales = v["parciales"]
+            self.assertEqual([f["nombre"] for f in parciales["actividad"]["lista"]], ["Rodaje inventado de A"])
+            self.assertEqual(list(parciales["hechas"]), ["2026-12-01"])
+            self.assertFalse(parciales["peso"].get("vacio"))
+            self.assertEqual(self.pedir("A", "GET", "/api/v1/vistas/actividad/910001")[0], 200)
+            self.assertEqual(self.pedir("A", "GET", "/api/v1/vistas/actividad/910002")[0], 404)
+            e, _, vb = self.pedir("B", "GET", "/api/v1/vistas")
+            self.assertEqual((vb["parciales"]["actividad"]["lista"], vb["parciales"]["hechas"]), ([], {}))
+            self.assertTrue(vb["parciales"]["peso"]["vacio"])
+        finally:
+            self._sql_sin_rol("DELETE FROM garmin.actividades WHERE id IN (910001, 910002)")
+            self._sql_sin_rol("DELETE FROM garmin.bascula WHERE user_id = :u", u=self.ids["A"])
+
     def test_la_actividad_de_otra_cuenta_no_existe_para_esta(self):
         self._sql_sin_rol("INSERT INTO garmin.actividades (user_id, id, nombre, datos) VALUES (:u, 900001, 'De P', '{}')",
                           u=self.ids["P"])

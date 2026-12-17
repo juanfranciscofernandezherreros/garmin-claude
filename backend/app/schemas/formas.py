@@ -1025,6 +1025,13 @@ class Vistas(Forma):
     coherencia: list[str]
 
 
+class VistasParciales(Forma):
+    """Spec 0106 (P6): sin plan o sin actividades, lo que no depende del plan."""
+    hechas: dict[str, list[Hecha]]
+    actividad: ActividadVista
+    peso: PesoVista
+
+
 # ---------- comparación ----------
 
 class TextoFila(Forma):
@@ -1052,7 +1059,7 @@ class FilaComparacion(Forma):
 PROPIEDADES = {
     # Spec 0106: sin plan o sin datos, el plan y las vistas son nulos (estado_plan y estado_datos dicen por qué)
     "DashboardResponse": {"data": list[Actividad], "details": dict[str, DetalleActividad], "plan": Optional[PlanDashboard]},
-    "VistasResponse": {"views": Optional[Vistas]},
+    "VistasResponse": {"views": Optional[Vistas], "parciales": Optional[VistasParciales]},
     "DetalleActividadResponse": {"detalle": FichaActividad},
     "PlanResponse": {"plan": PlanGuardado},
     "ComparacionResponse": {"ref": Optional[Actividad], "nueva": Optional[Actividad], "filas": list[FilaComparacion]},

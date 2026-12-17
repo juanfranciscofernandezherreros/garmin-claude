@@ -9837,6 +9837,35 @@
     "title": "Vistas",
     "type": "object"
    },
+   "VistasParciales": {
+    "additionalProperties": false,
+    "description": "Spec 0106 (P6): sin plan o sin actividades, lo que no depende del plan.",
+    "properties": {
+     "actividad": {
+      "$ref": "#/components/schemas/ActividadVista"
+     },
+     "hechas": {
+      "additionalProperties": {
+       "items": {
+        "$ref": "#/components/schemas/Hecha"
+       },
+       "type": "array"
+      },
+      "title": "Hechas",
+      "type": "object"
+     },
+     "peso": {
+      "$ref": "#/components/schemas/PesoVista"
+     }
+    },
+    "required": [
+     "hechas",
+     "actividad",
+     "peso"
+    ],
+    "title": "VistasParciales",
+    "type": "object"
+   },
    "VistasResponse": {
     "additionalProperties": false,
     "description": "Spec 0106: sin datos o sin plan, `views` es nulo y los estados dicen por qué (la web enseña cómo empezar).",
@@ -9863,6 +9892,16 @@
      "generated_at": {
       "title": "Generated At",
       "type": "string"
+     },
+     "parciales": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/VistasParciales"
+       },
+       {
+        "type": "null"
+       }
+      ]
      },
      "today": {
       "title": "Today",

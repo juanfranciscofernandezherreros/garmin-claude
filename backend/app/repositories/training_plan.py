@@ -80,9 +80,10 @@ def cambiar(seccion, clave, datos=None, borrar=False, validar=es_valido, antes=N
     con = connection.conectar()
     try:
         usuario = connection.usuario_actual(con)
-        # Bloqueo hasta el COMMIT: dos cambios a la vez no pueden validarse sobre un plan que ya no existe
+        # Bloqueo hasta el COMMIT: dos cambios a la vez no pueden validarse sobre un plan que ya no existe. Por usuario
+        # (spec 0106): el plan de una cuenta no espera al de otra
         con.run("BEGIN")
-        con.run("LOCK TABLE garmin.plan IN EXCLUSIVE MODE")
+        con.run("SELECT pg_advisory_xact_lock(hashtextextended('garmin.plan:' || CAST(:u AS TEXT), 0))", u=usuario)
         actual = leer_remoto(con, usuario)
         if antes:
             antes(actual)

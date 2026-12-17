@@ -12,7 +12,11 @@
   "capabilities": {
    "notas": true,
    "comidas": true,
-   "sincronizar": true
-  }
+   "sincronizar": true,
+   "publicar_garmin": true,
+   "interpretar_pdf": true
+  },
+  "estado_datos": "completo",
+  "estado_plan": "publicado"
  }
 }

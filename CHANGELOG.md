@@ -13,6 +13,13 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-17 — Acceso multiusuario implementado, sin abrir (spec 0106, en curso)
+- **Qué:** registro y sesión verificada en el BFF, identidad derivada en servidor y contrato privado v2 con la Lambda, migración aditiva con RLS (`garmin_runtime`) y vínculo del propietario, lista positiva de operaciones, panel vacío y borrador del plan para cuentas nuevas, cachés por cuenta, integraciones solo del propietario, cuotas atómicas con fallo cerrado y función pública de 15 s (apagada), perfil, permiso de salud, exportación y eliminación de la cuenta propia.
+- **Por qué:** spec 0106 (plan aprobado el 2026-12-17). El registro, las operaciones públicas y la función pública siguen cerrados; nada se ha migrado ni desplegado.
+- **Ficheros:** `app/` (BFF, MCP, entrada), `backend/app/` (identidad, repositorios, servicios, API, Lambda), `backend/db/` y `migrations/`, `frontend/src/` (panel vacío, borrador, cuenta, sesión), `infra/`, pruebas y `specs/0106-amplify-multiusuario/`.
+- **Verificación:** 72 pruebas de integración 0106 sobre PostgreSQL desechable sin omitidas, 35 de Node, 128 de Vitest (1 fallo previo), 62 E2E del panel y 7 de la entrada; la batería del backend sin fallos nuevos respecto a la rama. Pendientes: Windows, CI remota, prueba en Amplify (T057), coste real (T058), textos de privacidad y auditoría por un tercero.
+- **Commit:** `feat(0106)` en `feature/0106-amplify-multiusuario`.
+
 ## 2026-12-16 — Pista del 16/12 con la recuperación del club (sin spec)
 - **Qué:** la recuperación entre series pasa de 2:30 a 2:00, la del club, en el plan y en Garmin (se sustituye la sesión del mismo día).
 - **Por qué:** lo pide el usuario; los 2:30 eran una propuesta por la fatiga que no había pedido.

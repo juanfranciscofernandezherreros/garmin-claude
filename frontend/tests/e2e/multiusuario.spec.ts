@@ -39,3 +39,15 @@ test('la cuenta con datos y la nueva no comparten nada en el navegador', async (
   // Solo la preferencia de tema: ningún dato de cuenta en el almacenamiento del navegador
   expect(await page.evaluate(() => [Object.keys(localStorage), sessionStorage.length])).toEqual([['theme'], 0]);
 });
+
+for (const tema of ['light', 'dark']) {
+  test(`cuenta nueva y mi cuenta en tema ${tema}, sin problemas de accesibilidad`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem('theme', t), tema);
+    for (const ruta of ['hoy', 'cuenta']) {
+      await page.goto(`/nueva/index.html#/${ruta}`);
+      await expect(page.locator('main h2').first()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(tema);
+      expect((await new AxeBuilder({ page }).include('main').analyze()).violations.map((v) => v.id)).toEqual([]);
+    }
+  });
+}

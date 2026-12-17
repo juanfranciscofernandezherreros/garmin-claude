@@ -5988,7 +5988,6 @@
     "color": "#d97706",
     "frases": [
      "Estás en la semana 1 del plan, fase de competición: 30 km.",
-     "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
      "Próximo objetivo: Media de prueba en 30 días."
     ],
     "kpi": [
@@ -6032,11 +6031,6 @@
       "icono": "⛰️",
       "titulo": "Cuestas / fuerza",
       "texto": "Sin cuestas"
-     },
-     {
-      "icono": "📉",
-      "titulo": "Volumen por debajo del plan",
-      "texto": "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
      }
     ],
     "bien": [
@@ -6065,7 +6059,7 @@
      {
       "icono": "📉",
       "titulo": "Volumen por debajo del plan",
-      "texto": "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
+      "texto": "17 km/semana de media en las últimas semanas completas, frente a ~30 km previstos en ellas. Súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
      },
      {
       "icono": "🏋️",
@@ -6440,6 +6434,8 @@
    "coherencia": [
     "Semana del 07/12: los días suman 18,0 km y la semana dice 30,0"
    ]
-  }
+  },
+  "estado_datos": "completo",
+  "estado_plan": "publicado"
  }
 }

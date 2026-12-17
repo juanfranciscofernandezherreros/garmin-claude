@@ -264,6 +264,44 @@ Hasta la spec 0041 los datos pasaban por ficheros en `data/` y una PostgreSQL en
 | `app/_lib/mcp.test.mjs` | Pruebas con `node --test app/_lib/` (datos sintéticos, sin red). |
 | `app/_lib/panel.mjs` | Invocar la Lambda privada del panel: `configurado()` e `invocarPanel(evento)` → `{status, headers, body}` (descomprimido) o `null`. Lo usan el puente `app/api/v1/[...path]/route.js` y el MCP. |
 
+### 2.8c Acceso multiusuario (spec 0106, implementado sin abrir)
+
+**El acceso real sigue siendo exclusivo de la cuenta propietaria**: el registro está cerrado en el proveedor
+(`amplify.jsonc`) y en la base (`garmin.admision_cuenta`), las operaciones públicas están cerradas y la función
+pública no existe hasta que se despliegue con autorización. Nada de esto se ha migrado ni desplegado.
+
+- **Identidad**: el BFF (`app/_lib/auth.mjs`, `sesion.mjs`, `identidades.mjs`) valida la sesión del proveedor en
+  servidor y obtiene la cuenta interna con `garmin.admitir_identidad` (rol `garmin_puente`, sin permiso sobre ninguna
+  tabla): vínculo único del ID inmutable del proveedor, alta bajo interruptor y cupo, nunca por correo. A la Lambda
+  le pasa el contrato privado v2 (`identidad`, `origen`, `request_id`); la Lambda lo vuelve a comprobar en la base y
+  fija la identidad en una `ContextVar` (`app/domain/identidad.py`). En la nube no hay usuario por defecto.
+- **Datos**: cada transacción asume `garmin_runtime` (sin BYPASSRLS) y fija `garmin.usuario` (`ConAmbito` en
+  `connection.py`); políticas `USING`/`WITH CHECK` por usuario en todas las tablas, `user_id` inmutable, clave
+  `(user_id, id)` en actividades. Migración `backend/db/migrations/0106_multiusuario.sql` (y su copia en
+  `migrations/`), vuelta atrás `0106_deshacer.sql` solo antes de altas.
+- **Autorización**: lista positiva idéntica en `app/_lib/autorizacion.mjs` y `backend/app/api/security.py`;
+  integraciones del propietario (sincronizar, PDF/IA, publicar, recálculo) también con `exigir_propietario`.
+- **Panel vacío**: `estado_datos`/`estado_plan` en `/dashboard`, `/estado` y `/vistas` (`views: null`); `/plan` 404
+  `sin_plan`; borrador propio (`/plan/borrador`, `plan_borradores.py`); `PanelVacio.tsx` y `PlanBorrador.tsx`.
+- **Cachés**: por cuenta y acotadas en `dashboard_cache.py` y en la lectura incremental; en la web, un 401 o «Salir»
+  vacía las consultas y recarga.
+- **Cuotas**: `app/_lib/cuotas.mjs` y `garmin.reservar_invocacion`/`reservar_intento`; topes en
+  `admision_cuenta.limites`, fallo cerrado sin evidencia de coste; función pública de 15 s en `infra/template.yaml`
+  (apagada).
+- **Cuenta**: `GET/PATCH /cuenta`, `PUT /cuenta/privacidad` (permiso de salud), exportación paginada y eliminación en
+  fases (`exportacion_cuenta.py`, `eliminacion_cuenta.py`, `app/_lib/cuenta.mjs`); página `CuentaPage.tsx`.
+
+| Fichero | Descripción |
+|---|---|
+| `app/_lib/auth.mjs`, `sesion.mjs` | Rutas de autenticación del BFF y llamadas al proveedor |
+| `app/_lib/identidades.mjs`, `base.mjs` | Puente de identidad (rol `garmin_puente`) y conexión del BFF |
+| `app/_lib/autorizacion.mjs` | Lista positiva de operaciones |
+| `app/_lib/cuotas.mjs`, `cuenta.mjs` | Reservas y ciclo de vida de la cuenta |
+| `backend/app/domain/identidad.py` | Identidad de la petición y `exigir_propietario` |
+| `backend/app/repositories/{identidades,cuentas,cuotas,plan_borradores}.py` | Repositorios 0106 |
+| `backend/app/services/{cuenta_service,exportacion_cuenta,eliminacion_cuenta,plan_borrador_service}.py` | Servicios 0106 |
+| `backend/db/migrations/0106_multiusuario.sql`, `0106_deshacer.sql` | Migración aditiva y vuelta atrás |
+
 ### 2.9 Aplicaciones retiradas (spec 0095)
 
 Se retiraron las apps del móvil (web empaquetada y nativa), la app del reloj, el HTML autocontenido, los snapshots y el modo sin conexión de React. Las specs antiguas quedan como historia; `comprobar.py retirado` impide que vuelvan. La única interfaz es la web de React conectada a la API local.

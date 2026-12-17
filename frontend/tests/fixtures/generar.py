@@ -20,7 +20,7 @@ for _ruta in (str(RAIZ), str(RAIZ / "backend")):
 sys.dont_write_bytecode = True
 
 from app.domain.calculations.resumen import coach  # noqa: E402
-from app.domain.errors import PlanError  # noqa: E402
+from app.domain.errors import ErrorDashboard, PlanError  # noqa: E402
 from app.main import crear_app  # noqa: E402
 from app.repositories import connection  # noqa: E402
 from app.schemas.dashboard import DashboardResponse, SincronizacionResumen  # noqa: E402
@@ -124,6 +124,10 @@ def _errores():
     def base_caida():
         raise PlanError("no se puede conectar con la base local (ConnectionRefusedError)")
 
+    def plan_con_errores():
+        # Spec 0106: sin actividades ya no es un error (estado_datos «sin_datos»); «sin_datos» sigue para un plan roto
+        raise ErrorDashboard("El plan tiene errores de formato. Corrígelos con backend\\app\\cli\\plan.py y vuelve a intentarlo.")
+
     def interno():
         raise RuntimeError("fallo inventado")
 
@@ -133,7 +137,7 @@ def _errores():
     casos = {
         # La API de verdad mira primero la huella de la base: con la base caída responde «sin_base» (spec 0090)
         "base_no_disponible": _pedir(crear_app(dashboard=sin_actividades, huella=base_caida), "GET", "dashboard"),
-        "sin_datos": _pedir(app, "GET", "dashboard"),
+        "sin_datos": _pedir(crear_app(dashboard=plan_con_errores, huella=None), "GET", "dashboard"),
         "validacion": _pedir(app, "POST", "notas", {"texto": "a"}),
         "regla": _pedir(app, "POST", "notas", {"fecha": HOY.isoformat(), "texto": " "}),
         "no_existe": _pedir(app, "DELETE", "notas/99"),

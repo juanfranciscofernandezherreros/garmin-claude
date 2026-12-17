@@ -47,3 +47,22 @@ Inventario derivado de `docs/openapi-v1.json` en commit base `583e472`: 35 opera
 **Otras superficies**: `GET /api/v1/openapi.json`, los tres assets de Swagger de `/api/v1/docs` conservan exposición local autorizada; en nube no se abre Swagger directo anónimo ni se permite proxificar rutas arbitrarias. `POST /api/v1/login` ya vive en el BFF y no está en el OpenAPI FastAPI. `POST /mcp` conserva token propietario, lectura y lista existente sin elegir usuario; `GET/DELETE /mcp` se mantienen no admitidos. Nuevas rutas de auth/cuenta y borrador se enumeran en [api.md](api.md). Todos los demás métodos, paths, alias, encoded separators, esquemas, host/origen o rutas no canónicas fallan cerrado; no ejecutar un prefijo de ruta como sustituto de lista positiva.
 
 **Matriz de pruebas mínima:** propietario P, usuario A, usuario B, anónimo, no verificado, revocado, propietario por token MCP, identidad ausente en evento y permiso manipulado. Para cada operación se verificará estado HTTP, cuerpo sanitizado, efectos en las dos cuentas y llamada externa esperada (cero para denegaciones). Comparar inventario automáticamente contra OpenAPI generado y vigilar cambios; una ruta nueva sin decisión queda denegada.
+
+## Implementación (T018, T055)
+
+La lista positiva está en `app/_lib/autorizacion.mjs` y `backend/app/api/security.py` (idénticas: lo comprueba
+`backend/tests/unit/test_autorizacion_0106.py`, que además exige que toda operación del OpenAPI tenga decisión).
+Diferencias con la tabla de arriba, todas en el sentido más restrictivo o pendientes de decisión:
+
+| Método | Ruta | Usuario ordinario | Propietario | MCP | Nota |
+|---|---|---|---|---|---|
+| POST | `/api/v1/recalculo` | Denegar | Propio (como hoy) | No | T038: pregunta abierta al propietario sobre pasarlo a solo PC |
+| POST | `/api/v1/plan-garmin/sincronizacion` | Denegar | Denegar en la nube | No | Solo PC (`RUTAS_SOLO_PC`); la lista lo deniega antes |
+| GET | `/api/v1/dashboard` | Propio | Propio | No | El MCP no la tiene (su lista es la de 0104) |
+
+Operaciones nuevas de 0106 (Python, detrás del BFF), todas para cualquier cuenta activa y siempre sobre la propia:
+`GET/PATCH /cuenta`, `PUT /cuenta/privacidad`, `POST/GET /cuenta/exportacion` y `POST /cuenta/eliminacion` (estas
+tres con reautenticación reciente en el BFF), `GET/DELETE /plan/borrador`, `PUT/DELETE /plan/borrador/{seccion}/{clave}`
+y `POST /plan/borrador/publicar`. Rutas del BFF (no llegan a la Lambda): `POST /login` y `POST /auth/{registro,
+verificacion/reenviar, recuperar, restablecer, salir, reautenticar}`. `GET /health` lo responde el BFF sin base.
+Cada cuenta ordinaria pasa además por la admisión de cuotas (`app/_lib/cuotas.mjs`) antes de invocar la Lambda.

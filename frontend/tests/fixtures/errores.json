@@ -14,7 +14,7 @@
    "estado": 503,
    "cuerpo": {
     "code": "sin_datos",
-    "message": "No hay actividades en la base: sincroniza antes con Garmin.",
+    "message": "El plan tiene errores de formato. Corrígelos con backend\\app\\cli\\plan.py y vuelve a intentarlo.",
     "request_id": null,
     "field_errors": null
    }

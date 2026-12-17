@@ -71,3 +71,27 @@ Los secretos existentes se añaden solo tras autenticar al propietario y comprob
 ## Verificación de contrato
 
 Generar OpenAPI desde FastAPI tras implementar, sincronizar `docs/openapi-v1.json` y tipos de `frontend/`; contrato BFF propio adicional documentado con pruebas Node, no fuente paralela de lógica de producto. Acreditar 35 operaciones existentes con matriz y todas las nuevas, cada estado HTTP, entradas omitidas/falsas, `user_id` en cabecera/query/body, token de otra cuenta, puentes directos, errores de sesión y ETag intercuenta. Las rutas del BFF no se anuncian como rutas locales inexistentes; distinguir modos en contratos y capacidades.
+
+## Implementación (T055)
+
+Las rutas de Python están en `docs/openapi-v1.json` (regenerado con `comprobar.py contrato actualizar`) y sus tipos en
+`frontend/src/api/generated/schema.d.ts` (`npm run api:types`). Diferencias con este borrador:
+
+- `POST /cuenta/eliminacion` responde **200** con `{estado: "borrando", fase}` desde la Lambda (la convención del
+  contrato es 200 para el éxito); el BFF completa la fase del proveedor y responde 200 `{estado: "eliminada"}` o 202
+  `{estado: "borrando", fase: "proveedor_pendiente"}`, quitando la cookie en ambos casos. Si queda pendiente, la
+  siguiente entrada con la contraseña la termina (410 `eliminada`).
+- Exportación: `POST /cuenta/exportacion` con `{confirmar: true}` da la primera página; `GET /cuenta/exportacion?cursor=`
+  las siguientes. Página `{tabla, filas, cursor, total_tablas, tabla_numero}`. El cursor está ligado a la cuenta, a la
+  versión de los datos y a 15 minutos (no a la sesión del proveedor).
+- Reautenticación: el BFF exige una sesión creada en los últimos 10 minutos para exportar y eliminar; si no, 401
+  `reautenticar`.
+- Borrador: `PUT /plan/borrador/{seccion}/{clave}` con `{expected_version, datos}` (0 para empezar), `DELETE` con
+  `?expected_version=`; `POST /plan/borrador/publicar` con `{confirmar: true, version_borrador, expected_version?}`.
+  Un borrador incompleto da 400 `regla` sin escribir nada.
+- `GET /plan` sin plan: 404 `sin_plan`. `/dashboard` y `/estado` añaden `estado_datos` y `estado_plan`; `/vistas`,
+  `views: null` con esos estados.
+- Privacidad: `PUT /cuenta/privacidad` con `{finalidad: "cuenta"|"salud", aceptada, version_aviso}`. Sin `salud`
+  aceptada, una cuenta ordinaria no guarda peso, báscula ni seguimiento (400 `regla`).
+- Errores del BFF: 401 `sin_sesion`/`reautenticar`/`credenciales`, 403 `prohibido`/`sin_verificar`, 410 `eliminada`,
+  422 `validacion`/`enlace`, 429 `demasiadas` y 503 `alta_cerrada`/`cerrado`/`sin_autenticacion`/`sin_base`.

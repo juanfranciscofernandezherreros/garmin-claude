@@ -576,10 +576,9 @@
      "#d97706",
      "Bien, con cosas que ajustar"
     ],
-    "msg": "Estás en la semana 1 del plan, fase de competición: 30 km. Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Media de prueba en 30 días.",
+    "msg": "Estás en la semana 1 del plan, fase de competición: 30 km. Próximo objetivo: Media de prueba en 30 días.",
     "msg_partes": [
      "Estás en la semana 1 del plan, fase de competición: 30 km.",
-     "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
      "Próximo objetivo: Media de prueba en 30 días."
     ],
     "good": [],
@@ -587,7 +586,7 @@
      [
       "📉",
       "Volumen por debajo del plan",
-      "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
+      "17 km/semana de media en las últimas semanas completas, frente a ~30 km previstos en ellas. Súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
      ],
      [
       "🏋️",
@@ -611,11 +610,6 @@
       "⛰️",
       "Cuestas / fuerza",
       "Sin cuestas"
-     ],
-     [
-      "📉",
-      "Volumen por debajo del plan",
-      "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
      ]
     ],
     "kpi": [
@@ -654,7 +648,11 @@
   "capabilities": {
    "notas": true,
    "comidas": true,
-   "sincronizar": true
-  }
+   "sincronizar": true,
+   "publicar_garmin": true,
+   "interpretar_pdf": true
+  },
+  "estado_datos": "completo",
+  "estado_plan": "publicado"
  }
 }

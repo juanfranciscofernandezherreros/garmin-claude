@@ -4,7 +4,7 @@
 
 **Entrada**: la especificación 0106, aprobada por el propietario el 2026-12-17.
 
-**Estado**: borrador, pendiente de aprobación del propietario. No habilita implementación, publicación, migración real, despliegue ni gasto.
+**Estado**: aprobado por el propietario el 2026-12-17. Autoriza desarrollar las tareas de la spec con sus puertas, sin autorizar publicación, migración real, despliegue, apertura pública ni gasto.
 
 ## Resumen
 
@@ -116,3 +116,4 @@ No se solicita ninguna excepción de principios. El rol restringido, el ciclo de
 ## Registro del plan
 
 - 2026-12-17 — Setup oficial de Spec Kit ejecutado; fases 0 y 1 documentadas. Plan pendiente de aprobación expresa antes de `$speckit-tasks` e implementación. Validaciones del diseño únicamente; no hay código de producción ni infraestructura modificados.
+- 2026-12-17 — El propietario solicita «Vale haz las task» y confirma expresamente «El plan está aprobado también». Aprobación del plan registrada; se autoriza generar tareas y continuar la fase de análisis, sin autorización de publicación ni gasto.

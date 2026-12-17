@@ -6,7 +6,7 @@
 
 **Estado**: aprobada
 
-**Petición**: permitir que cualquier persona pueda registrarse e iniciar sesión en la aplicación de Amplify, que cada cuenta nueva empiece sin actividades, conservar el panel actual y priorizar el coste de 0 €/mes. El propietario ha aprobado expresamente adaptar la constitución a este modelo; la spec ha sido aprobada para iniciar planificación; la aprobación del futuro plan técnico sigue pendiente.
+**Petición**: permitir que cualquier persona pueda registrarse e iniciar sesión en la aplicación de Amplify, que cada cuenta nueva empiece sin actividades, conservar el panel actual y priorizar el coste de 0 €/mes. El propietario ha aprobado expresamente adaptar la constitución a este modelo; la spec ha sido aprobada para iniciar planificación; el plan cuenta también con aprobación expresa del propietario.
 
 **Aportación a la media**: indirecta; cada corredor podrá consultar y organizar sus propios rodajes, tiradas, cuestas y recuperación hacia su objetivo. No modifica objetivos, ritmos, peso ni sesiones de ningún usuario.
 
@@ -179,3 +179,4 @@ Cada usuario puede acceder a su perfil, exportar su información y solicitar y c
 - 2026-12-17 — Borrador creado desde el estado de `main` (`583e472`) y auditoría inicial de riesgos en [auditoria-inicial.md](auditoria-inicial.md). Se reserva 0106 porque 0105 corresponde al prototipo móvil en una rama independiente.
 - 2026-12-17 — El propietario responde «Vamos a ejecutar el plan» a la petición de aprobar la spec 0106 para ejecutar `$speckit-plan`. Se registra la aprobación de la spec y se autoriza preparar el plan, no la implementación ni el despliegue.
 - 2026-12-17 — Fases 0 y 1 de `$speckit-plan` completadas en documentos de diseño; matriz exhaustiva de 35 operaciones, modelo, costes, contratos y guía de validación. El plan está en borrador, pendiente de aprobación específica antes de tareas e implementación.
+- 2026-12-17 — El propietario confirma expresamente «El plan está aprobado también», tras solicitar «Vale haz las task». La spec y el plan quedan aprobados; se preparan tareas, sin autorizar publicación, migración real, apertura pública, despliegue ni gasto.

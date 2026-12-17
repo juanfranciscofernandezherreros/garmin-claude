@@ -6,8 +6,8 @@
 - **Agente emisor**: Codex
 - **Agente receptor**: Claude Code (escritor activo desde el 2026-12-17 por indicación del propietario; Codex no escribe mientras dure)
 - **Estado**: implementación
-- **Fase completada**: preparación local T001–T006. Evidencias en la carpeta evidencias. Pruebas gestionadas y CI remota pendientes.
-- **Siguiente tarea autorizada**: T007, preparar las pruebas de migración antes de SQL.
+- **Fase completada**: preparación T001–T006 (Codex) y fase base T007–T019 (Claude Code). Evidencias en la carpeta evidencias (base.md). Prueba del rol gestionado y CI remota pendientes.
+- **Siguiente tarea autorizada**: T020, pruebas de contrato del BFF de autenticación (US1).
 - **Commit base**: ddf777b3cb1c8d620302764212be11e023eb137b
 - **Aprobaciones**: spec y plan aprobados expresamente por el propietario el 2026-12-17, según registro de la spec; autorización expresa para implementar Codex y Claude Code exclusivamente en 0106. No se autoriza publicación, integración, migración real, apertura pública ni gasto.
 - **Comprobaciones**: setup oficial de tareas y prerrequisitos de análisis de Spec Kit, trazabilidad 28/28, 65 tareas consecutivas pendientes, hooks activos y comprobación de formato del registro de aprobaciones. Transferencia local verificada en Linux. Windows pendiente.

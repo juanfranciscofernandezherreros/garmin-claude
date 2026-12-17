@@ -4,9 +4,9 @@
 
 **Creada**: 2026-12-17
 
-**Estado**: borrador
+**Estado**: aprobada
 
-**Petición**: permitir que cualquier persona pueda registrarse e iniciar sesión en la aplicación de Amplify, que cada cuenta nueva empiece sin actividades, conservar el panel actual y priorizar el coste de 0 €/mes. El propietario ha aprobado expresamente adaptar la constitución a este modelo; la aprobación de esta spec y de su futuro plan técnico siguen pendientes.
+**Petición**: permitir que cualquier persona pueda registrarse e iniciar sesión en la aplicación de Amplify, que cada cuenta nueva empiece sin actividades, conservar el panel actual y priorizar el coste de 0 €/mes. El propietario ha aprobado expresamente adaptar la constitución a este modelo; la spec ha sido aprobada para iniciar planificación; la aprobación del futuro plan técnico sigue pendiente.
 
 **Aportación a la media**: indirecta; cada corredor podrá consultar y organizar sus propios rodajes, tiradas, cuestas y recuperación hacia su objetivo. No modifica objetivos, ritmos, peso ni sesiones de ningún usuario.
 
@@ -177,3 +177,4 @@ Cada usuario puede acceder a su perfil, exportar su información y solicitar y c
 - 2026-12-17 — El propietario solicita aplicar el desarrollo público multiusuario en Amplify, con coste de 0 €/mes.
 - 2026-12-17 — El propietario responde «Apruebo» a la petición expresa de adaptar la constitución al modelo multiusuario. Se registra la enmienda 11.0.0; la spec permanece en borrador hasta su aprobación específica. No se aprueban plan, implementación, publicación, despliegue ni gasto.
 - 2026-12-17 — Borrador creado desde el estado de `main` (`583e472`) y auditoría inicial de riesgos en [auditoria-inicial.md](auditoria-inicial.md). Se reserva 0106 porque 0105 corresponde al prototipo móvil en una rama independiente.
+- 2026-12-17 — El propietario responde «Vamos a ejecutar el plan» a la petición de aprobar la spec 0106 para ejecutar `$speckit-plan`. Se registra la aprobación de la spec y se autoriza preparar el plan, no la implementación ni el despliegue.

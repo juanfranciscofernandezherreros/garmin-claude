@@ -1,20 +1,22 @@
 # Modelo de datos y migración — fase 1 de 0106
 
-Diseño pendiente de aprobación; nombres de tablas nuevas propuestos, no son migraciones ejecutables. PostgreSQL es una sola base por modo. La nube sigue en la base de Amplify existente; no se copia entre usuarios ni se crea una base alternativa.
+Diseño aprobado con el plan el 2026-12-17; nombres de tablas nuevas propuestos, no son migraciones ejecutables. PostgreSQL es una sola base por modo. La nube sigue en la base de Amplify existente; no se copia entre usuarios ni se crea una base alternativa.
 
 ## Identidad y ciclo de vida
 
 | Entidad | Campos lógicos | Relaciones e invariantes |
 |---|---|---|
-| `auth.user` (gestionada) | ID inmutable, correo, verificación, sesiones gestionadas por proveedor | No se guarda contraseña, token ni correo duplicado en base de producto. Acceso SQL limitado a columnas autorizadas; no se modifica directamente ni se usa correo como vínculo. |
+| `auth.user` (gestionada) | `id` (ID inmutable), `email` (correo), `emailVerified` (verificación), sesiones gestionadas por proveedor | No se guarda contraseña, token ni correo duplicado en base de producto. Acceso SQL limitado a columnas autorizadas; no se modifica directamente ni se usa correo como vínculo. |
 | `garmin.users` (existente) | `id`, `username`, `creado` | Identificador interno histórico conservado; `username` sirve para CLI. No es un valor autorizado desde cliente. |
-| `garmin.identidades` (nueva) | `user_id` PK/FK, `auth_subject` UNIQUE NOT NULL, estado, `creado`, `actualizado` | Relación 1:1, un proveedor por despliegue. Alta atómica; conflictos se releen, no se reasigna ninguna identidad. Estado `activo`/`suspendido`/`borrando`; usuario sin vínculo no es válido en cloud. No guarda token ni correo. |
-| `garmin.roles`/`users_roles` (existentes) | IDs y asignaciones | `ROLE_USER` es rol ordinario; `ROLE_OWNER` único en despliegue actual y reservado por migración validada; conservar `ROLE_RUNNER` histórico sin elevar permisos. No hay CRUD de roles público. El propietario no se identifica por ID numérico en cada petición. |
-| `garmin.perfil_cuenta` (nueva) | `user_id` PK, nombre visible opcional, preferencias de presentación mínimas, fechas | Perfil vacío al alta. Datos personales mínimos; sin fecha de nacimiento/peso obligatorio. El nombre no afecta autorización. |
-| `garmin.privacidad_cuenta` (nueva) | `user_id`, versión del aviso, aceptación/retirada, finalidad, fecha | Registro mínimo y revocable; una aceptación no concede permisos ajenos. Separar registro de cuenta y permiso aplicable a recoger datos de salud. Texto y criterios de consentimiento se revisan antes de apertura. |
-| `garmin.plan_borradores` (nueva) | `user_id` PK, contenido en progreso, versión, timestamps | Borrador opcional, nunca se crea con plan del propietario. Validar formato parcial y tamaño. Promover a plan existente únicamente tras confirmación y validación completa en una transacción. |
-| `garmin.supresiones` (control mínimo) | ID interno opaco, estado técnico y fechas necesarias | Sin email, datos de salud ni token; política de retención aprobada. Evitar recrear o restaurar cuentas suprimidas tras una recuperación. No guardar datos eliminados en historial. |
-| `garmin.admision_cuenta` / `garmin.cuotas_uso` (control) | interruptor/versión, límites por ventana; contador/clave opaca, unidad, periodo UTC, reserva/consumo, caducidad | Operaciones atómicas con límite global y por usuario/acción. Identificadores antispam con hash autenticado y sal de despliegue, retención mínima, sin correo o IP en claro. No registrar cuerpo, salud ni credenciales. Configuración de administración no accesible al usuario corriente. |
+| `garmin.identidades` (nueva) | `user_id` PK/FK, `auth_subject` UNIQUE NOT NULL, `estado`, `creado`, `actualizado` | Relación 1:1, un proveedor por despliegue. Alta atómica; conflictos se releen, no se reasigna ninguna identidad. Estado `activo`/`suspendido`/`borrando`; usuario sin vínculo no es válido en cloud. No guarda token ni correo. |
+| `garmin.roles`/`users_roles` (existentes) | `garmin.roles.id`, `garmin.roles.name`, `garmin.users_roles.user_id`, `garmin.users_roles.role_id` (IDs y asignaciones) | `ROLE_USER` es rol ordinario; `ROLE_OWNER` único en despliegue actual y reservado por migración validada; conservar `ROLE_RUNNER` histórico sin elevar permisos. No hay CRUD de roles público. El propietario no se identifica por ID numérico en cada petición. |
+| `garmin.perfil_cuenta` (nueva) | `user_id` PK, `nombre_visible` (nombre visible opcional), `preferencias` (de presentación mínimas), `fechas` | Perfil vacío al alta. Datos personales mínimos; sin fecha de nacimiento/peso obligatorio. El nombre no afecta autorización. |
+| `garmin.privacidad_cuenta` (nueva) | `user_id`, `version_aviso` (versión del aviso), `aceptacion_retirada` (aceptación/retirada), `finalidad`, `fecha` | Registro mínimo y revocable; una aceptación no concede permisos ajenos. Separar registro de cuenta y permiso aplicable a recoger datos de salud. Texto y criterios de consentimiento se revisan antes de apertura. |
+| `garmin.plan_borradores` (nueva) | `user_id` PK, `contenido` (en progreso), `version`, `timestamps` | Borrador opcional, nunca se crea con plan del propietario. Validar formato parcial y tamaño. Promover a plan existente únicamente tras confirmación y validación completa en una transacción. |
+| `garmin.supresiones` (control mínimo) | `id_interno_opaco` (ID interno opaco), `estado_tecnico` (estado técnico) y `fechas` necesarias | Sin email, datos de salud ni token; política de retención aprobada. Evitar recrear o restaurar cuentas suprimidas tras una recuperación. No guardar datos eliminados en historial. |
+| `garmin.admision_cuenta` / `garmin.cuotas_uso` (control) | `garmin.admision_cuenta.interruptor`, `garmin.admision_cuenta.version`, `garmin.admision_cuenta.limites` por ventana; `garmin.cuotas_uso.contador`, `garmin.cuotas_uso.clave_opaca`, `garmin.cuotas_uso.unidad`, `garmin.cuotas_uso.periodo_utc`, `garmin.cuotas_uso.reserva_consumo`, `garmin.cuotas_uso.caducidad` | Operaciones atómicas con límite global y por usuario/acción. Identificadores antispam con hash autenticado y sal de despliegue, retención mínima, sin correo o IP en claro. No registrar cuerpo, salud ni credenciales. Configuración de administración no accesible al usuario corriente. |
+
+Los identificadores de campos lógicos anteriores sirven para trazar las tareas, no fijan nombres SQL de nuevas columnas ni cambian los campos, restricciones o decisiones del diseño aprobado. Los campos físicos existentes se verifican en `backend/db/schema.sql`.
 
 ### Estados
 
@@ -40,11 +42,11 @@ Todas las tablas deportivas conservan `user_id NOT NULL`. A no puede conocer la 
 | `notas`/`comidas` | `id` generado | Filtro de usuario para GET/PATCH/DELETE, destino de FK compuesto si aparece; no filtrar existencia mediante error de clave |
 | `seguimiento` | `(user_id,fecha)` | Mantener |
 | `importaciones_pdf` | `id` UUID, UNIQUE `(id,user_id)` | Mantener; acceso reservado propietario y exportación/borrado acotados |
-| `sesiones_pdf` | `id` UUID, FK compuesta de importación | Mantener; revisar enlace compuesto para publicaciones; sin consulta externa |
-| `publicaciones_pdf` | `(user_id,idempotency_key)` + índice de sesión | Mantener idempotencia por usuario; validar sesión de mismo usuario; no introducir FK que invalide registros históricos permitidos de importaciones caducadas |
+| `sesiones_pdf` | `id` UUID, FK compuesta `(importacion_id,user_id)` de importación | Mantener; revisar enlace compuesto para publicaciones; sin consulta externa |
+| `publicaciones_pdf` | `(user_id,idempotency_key)` + índice de sesión `(user_id,sesion_id)` | Mantener idempotencia por usuario; validar sesión de mismo usuario; no introducir FK que invalide registros históricos permitidos de importaciones caducadas |
 | `plan` | `(user_id,seccion,clave)` | Mantener; ausencia real es diferente de inválido. Publicación de borrador explícita y atómica |
 | `plan_historial` | `id` generado | Filtrar y conservar por usuario, trigger sin privilegios globales; eliminación de cuenta no debe volver a generar historial personal |
-| `plan_sesiones` | `(user_id,id)`, índice origen/contenido por usuario | Mantener; impedir referencias cruzadas y deduplicación entre usuarios |
+| `plan_sesiones` | `(user_id,id)`, índice origen/contenido por usuario (`origen_id`, `fecha`, `huella`; clave de publicación `clave`) | Mantener; impedir referencias cruzadas y deduplicación entre usuarios |
 
 Inventariar claves/funciones exactas antes de elaborar SQL; revisar `garmin_data.py`, `training_plan.py`, `plan_garmin.py`, `entrenamientos_pdf.py`, todos los repositorios restantes, `copia.py`, `garmin_sync.py` y `garmin_details.py`, incluidas consultas de comprobaciones y CLI. No usar operaciones sin usuario en rutas públicas. Los comandos de administración que necesitan varias cuentas se conservan explícitamente offline y separados del runtime público, con sus autorizaciones.
 

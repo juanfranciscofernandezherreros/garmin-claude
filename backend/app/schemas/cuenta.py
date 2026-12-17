@@ -32,3 +32,24 @@ class PrivacidadCambio(Entrada):
     finalidad: Literal["cuenta", "salud"]
     aceptada: bool
     version_aviso: str = Field(pattern=r"^[0-9A-Za-z._-]{1,32}$")
+
+
+class ExportacionInicio(Entrada):
+    confirmar: Literal[True]
+
+
+class ExportacionPagina(Salida):
+    tabla: str
+    filas: list[dict]
+    cursor: Optional[str] = None
+    total_tablas: int
+    tabla_numero: int
+
+
+class EliminacionEntrada(Entrada):
+    confirmacion: str = Field(max_length=40)
+
+
+class EliminacionResponse(Salida):
+    estado: Literal["borrando", "eliminada"]
+    fase: str

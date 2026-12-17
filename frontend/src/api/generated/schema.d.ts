@@ -110,6 +110,41 @@ export interface paths {
         patch: operations["cambiar_api_v1_cuenta_patch"];
         trace?: never;
     };
+    "/api/v1/cuenta/eliminacion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Eliminar */
+        post: operations["eliminar_api_v1_cuenta_eliminacion_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cuenta/exportacion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exportar Siguiente */
+        get: operations["exportar_siguiente_api_v1_cuenta_exportacion_get"];
+        put?: never;
+        /** Exportar */
+        post: operations["exportar_api_v1_cuenta_exportacion_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/cuenta/privacidad": {
         parameters: {
             query?: never;
@@ -1438,6 +1473,21 @@ export interface components {
              */
             rir?: string;
         };
+        /** EliminacionEntrada */
+        EliminacionEntrada: {
+            /** Confirmacion */
+            confirmacion: string;
+        };
+        /** EliminacionResponse */
+        EliminacionResponse: {
+            /**
+             * Estado
+             * @enum {string}
+             */
+            estado: "borrando" | "eliminada";
+            /** Fase */
+            fase: string;
+        };
         /**
          * EntrenamientoPdf
          * @description Lo que la persona ha revisado y quizá corregido.
@@ -1517,6 +1567,29 @@ export interface components {
             sync: components["schemas"]["SincronizacionResumen"];
             /** Version */
             version: string;
+        };
+        /** ExportacionInicio */
+        ExportacionInicio: {
+            /**
+             * Confirmar
+             * @constant
+             */
+            confirmar: true;
+        };
+        /** ExportacionPagina */
+        ExportacionPagina: {
+            /** Cursor */
+            cursor?: string | null;
+            /** Filas */
+            filas: {
+                [key: string]: unknown;
+            }[];
+            /** Tabla */
+            tabla: string;
+            /** Tabla Numero */
+            tabla_numero: number;
+            /** Total Tablas */
+            total_tablas: number;
         };
         /** Fase */
         Fase: {
@@ -3926,6 +3999,231 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CuentaResponse"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    eliminar_api_v1_cuenta_eliminacion_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EliminacionEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EliminacionResponse"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    exportar_siguiente_api_v1_cuenta_exportacion_get: {
+        parameters: {
+            query: {
+                cursor: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportacionPagina"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description El recurso no existe */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Ha cambiado o ya está en marcha */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    exportar_api_v1_cuenta_exportacion_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExportacionInicio"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportacionPagina"];
                 };
             };
             /** @description Petición o regla no válida */

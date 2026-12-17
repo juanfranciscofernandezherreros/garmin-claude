@@ -5,7 +5,8 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import { transaccion } from '../../../_lib/base.mjs';
 import { autorizar } from '../../../_lib/autorizacion.mjs';
-import { atenderAuth, COOKIE, identidadDeSesion, quitarCookie, RUTAS_AUTH } from '../../../_lib/auth.mjs';
+import { atenderAuth, COOKIE, cookieProveedor, identidadDeSesion, quitarCookie, RUTAS_AUTH } from '../../../_lib/auth.mjs';
+import { completarEliminacion, sesionSuficiente } from '../../../_lib/cuenta.mjs';
 import { intentoCorrecto, MOTIVOS, reservarIntento, reservarInvocacion } from '../../../_lib/cuotas.mjs';
 import { admitir, estadoAdmision } from '../../../_lib/identidades.mjs';
 import { proveedorAmplify } from '../../../_lib/sesion.mjs';
@@ -110,13 +111,15 @@ async function cuerpoJson(request) {
 }
 
 function contexto(request, origin) {
-  return {
+  const ctx = {
     proveedor: proveedorAmplify(), origen: origin, cookie: request.cookies.get(COOKIE)?.value,
     admitir: (sujeto, verificado) => admitir(transaccion, sujeto, verificado),
     admision: () => estadoAdmision(transaccion),
     limitar: (accion, clave) => reservarIntento(transaccion, accion, clave),
+    reanudarBorrado: (cookie, sujeto) => completarEliminacion({ proveedor: ctx.proveedor, transaccion }, cookie, sujeto),
     correcto: clave => intentoCorrecto(transaccion, clave),
   };
+  return ctx;
 }
 
 function aRespuesta(r) {
@@ -147,7 +150,19 @@ async function handle(request) {
       if (ctx.cookie) r.headers.set('Set-Cookie', quitarCookie());
       return r;
     }
+    // Spec 0106 (T050, T051): exportar y eliminar, solo con una sesión reciente (reautenticación)
+    if (!sesionSuficiente(request.method, pathname, actual.sesion)) {
+      return fallo(401, 'reautenticar', 'Vuelve a escribir tu contraseña para continuar.');
+    }
     const respuesta = await alPanel(request, origin, actual.identidad);
+    if (pathname === '/api/v1/cuenta/eliminacion' && respuesta.status === 200) {
+      const fase = await completarEliminacion({ proveedor: ctx.proveedor, transaccion },
+                                              cookieProveedor(ctx.cookie), actual.sesion.user.id);
+      const r = json(fase === 'completada' ? { estado: 'eliminada', fase } : { estado: 'borrando', fase },
+                     fase === 'completada' ? 200 : 202);
+      r.headers.set('Set-Cookie', quitarCookie());
+      return r;
+    }
     if (pathname === '/api/v1/cuenta' && request.method !== 'DELETE' && respuesta.status === 200) {
       const cuenta = await respuesta.json();
       return json({ ...cuenta, ambito_sesion: ambitoDe(actual.sesion) });

@@ -6,11 +6,13 @@ import type {
   Borrador,
   Comparacion,
   Cuenta,
+  CuentaCambio,
   Estado,
   FichaRespuesta,
   Nota,
   NotaCambio,
   NotaNueva,
+  PaginaExportacion,
   Recalculo,
   Registro,
   ResultadoSync,
@@ -41,6 +43,12 @@ export interface Fuente {
   };
   // Spec 0106: la cuenta propia y el borrador del plan. Null si no hay borrador.
   cuenta(signal?: AbortSignal): Promise<Cuenta>;
+  readonly gestion: {
+    cambiar(cambio: CuentaCambio): Promise<Cuenta>;
+    privacidad(finalidad: 'cuenta' | 'salud', aceptada: boolean, version: string): Promise<Cuenta>;
+    exportar(cursor?: string): Promise<PaginaExportacion>;
+    eliminar(confirmacion: string, clave: string): Promise<unknown>;
+  };
   readonly borrador: {
     leer(signal?: AbortSignal): Promise<Borrador | null>;
     poner(seccion: SeccionPlan, clave: string, datos: unknown, version: number): Promise<Borrador>;

@@ -80,7 +80,9 @@ export function AppLayout() {
     return () => document.removeEventListener('keydown', tecla);
   }, [mas]);
 
-  const seccion = PESTANAS.find((p) => pathname.startsWith(`/${p.ruta}`)) ?? PESTANAS[0];
+  const seccion = pathname.startsWith('/cuenta')
+    ? ({ ruta: 'cuenta', nombre: 'Mi cuenta' } as const)
+    : (PESTANAS.find((p) => pathname.startsWith(`/${p.ruta}`)) ?? PESTANAS[0]);
   const objetivo = vistas.data?.views?.planPestana.media;
   const contradicciones = vistas.data?.views?.coherencia ?? [];
   const fallo = (estado.error ?? vistas.error) && (estado.data || vistas.data);
@@ -150,6 +152,11 @@ export function AppLayout() {
           >
             <Icono className="size-4" aria-hidden="true" />
           </button>
+          {conSesion && (
+            <NavLink to="/cuenta" className="border-borde bg-tarjeta rounded-[10px] border px-3 py-2 text-sm">
+              Mi cuenta
+            </NavLink>
+          )}
           {conSesion && (
             <button
               type="button"

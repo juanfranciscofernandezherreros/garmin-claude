@@ -32,7 +32,8 @@ RUTAS_PLAN_GARMIN = {("post", "/api/v1/plan-garmin/sincronizacion")}
 RUTAS_0106 = {("get", "/api/v1/cuenta"), ("patch", "/api/v1/cuenta"), ("put", "/api/v1/cuenta/privacidad"),
               ("get", "/api/v1/plan/borrador"), ("delete", "/api/v1/plan/borrador"),
               ("put", "/api/v1/plan/borrador/{}/{}"), ("delete", "/api/v1/plan/borrador/{}/{}"),
-              ("post", "/api/v1/plan/borrador/publicar")}
+              ("post", "/api/v1/plan/borrador/publicar"), ("post", "/api/v1/cuenta/exportacion"),
+              ("get", "/api/v1/cuenta/exportacion"), ("post", "/api/v1/cuenta/eliminacion")}
 
 
 def sin_nombres(ruta):

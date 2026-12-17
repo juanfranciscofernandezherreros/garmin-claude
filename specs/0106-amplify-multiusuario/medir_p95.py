@@ -24,6 +24,8 @@ class Medir(Aislamiento):
     def test_p95(self):
         for quien in ("A", "B"):
             self.pedir(quien, "POST", "/api/v1/notas", {"fecha": "2026-12-01", "texto": f"Nota de {quien}"})
+            self.pedir(quien, "PUT", "/api/v1/cuenta/privacidad",
+                       {"finalidad": "salud", "aceptada": True, "version_aviso": "v1"})
             self.pedir(quien, "PUT", "/api/v1/peso/2026-12-01", {"kg": 70.0})
         for quien in ("A", "B", "P"):  # en caliente
             for ruta in RUTAS:

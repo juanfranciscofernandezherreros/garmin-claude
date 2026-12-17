@@ -46,6 +46,12 @@ export function fuenteFalsa(cambios: Partial<Fuente> = {}, caso: 'completo' | 'm
       aplicar: vi.fn(() => Promise.reject(new Error('sin recálculo en esta prueba'))),
     },
     cuenta: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+    gestion: {
+      cambiar: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+      privacidad: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+      exportar: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+      eliminar: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+    },
     borrador: {
       leer: vi.fn(() => Promise.resolve(null)),
       poner: vi.fn(() => Promise.reject(new Error('sin borrador en esta prueba'))),

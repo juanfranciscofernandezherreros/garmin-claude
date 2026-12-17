@@ -69,3 +69,17 @@ def cambiar_perfil(nombre_visible=None, preferencias=None, quitar_nombre=False, 
 def privacidad(finalidad, aceptada, version_aviso, repo=None):
     from app.repositories import cuentas
     return _vista((repo or cuentas).registrar_privacidad(finalidad, aceptada, version_aviso))
+
+
+def exigir_permiso_salud(repo=None):
+    """Spec 0106 (T049): una cuenta ordinaria solo guarda datos de salud (peso, báscula, seguimiento) si ha aceptado esa
+    finalidad y no la ha retirado. La cuenta propietaria y el PC, como siempre."""
+    from app.domain.errors import ReglaIncumplida
+    from app.domain.identidad import identidad_peticion
+    from app.repositories import cuentas
+    identidad = identidad_peticion()
+    if identidad is None or identidad.propietario:
+        return
+    salud = (repo or cuentas).leer()["privacidad"].get("salud")
+    if not (salud and salud["aceptada"]):
+        raise ReglaIncumplida("Para guardar datos de salud, acepta antes ese uso en «Mi cuenta».")

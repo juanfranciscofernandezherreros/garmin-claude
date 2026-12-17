@@ -41,7 +41,8 @@ BEGIN
                                      'un_solo_propietario', 'admitir_identidad', 'estado_identidad',
                                      'reservar_cuota', 'confirmar_cuota', 'marcar_supresion', 'id_opaco', 'propietario_mcp', 'estado_admision', 'clave_opaca', 'limite', 'reservar_cuotas',
                                      'liberar_cuota', 'reservar_invocacion', 'liberar_invocacion', 'reservar_intento',
-                                     'intento_correcto', 'operaciones_publicas_abiertas', 'limpiar_cuotas', 'informe_operativo') LOOP
+                                     'intento_correcto', 'operaciones_publicas_abiertas', 'limpiar_cuotas', 'informe_operativo', 'borrar_cuenta_propia',
+                                     'finalizar_supresion', 'reaplicar_supresiones') LOOP
         EXECUTE format('DROP FUNCTION %s', fila.firma);
     END LOOP;
 END

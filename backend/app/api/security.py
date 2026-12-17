@@ -73,6 +73,9 @@ OPERACIONES = (
     ("GET", "/api/v1/cuenta", TODOS),
     ("PATCH", "/api/v1/cuenta", TODOS),
     ("PUT", "/api/v1/cuenta/privacidad", TODOS),
+    ("POST", "/api/v1/cuenta/exportacion", TODOS),
+    ("GET", "/api/v1/cuenta/exportacion", TODOS),
+    ("POST", "/api/v1/cuenta/eliminacion", TODOS),
     ("GET", "/api/v1/vistas/actividad/[0-9]{1,20}", LECTURA),
     # POST /api/v1/plan-garmin/sincronizacion: solo desde el PC (settings.RUTAS_SOLO_PC); en la nube, nadie
 )

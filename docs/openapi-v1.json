@@ -3258,6 +3258,44 @@
     "title": "Ejercicio",
     "type": "object"
    },
+   "EliminacionEntrada": {
+    "additionalProperties": false,
+    "properties": {
+     "confirmacion": {
+      "maxLength": 40,
+      "title": "Confirmacion",
+      "type": "string"
+     }
+    },
+    "required": [
+     "confirmacion"
+    ],
+    "title": "EliminacionEntrada",
+    "type": "object"
+   },
+   "EliminacionResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "estado": {
+      "enum": [
+       "borrando",
+       "eliminada"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "fase": {
+      "title": "Fase",
+      "type": "string"
+     }
+    },
+    "required": [
+     "estado",
+     "fase"
+    ],
+    "title": "EliminacionResponse",
+    "type": "object"
+   },
    "EntrenamientoPdf": {
     "additionalProperties": false,
     "description": "Lo que la persona ha revisado y quizá corregido.",
@@ -3475,6 +3513,65 @@
      "capabilities"
     ],
     "title": "EstadoResponse",
+    "type": "object"
+   },
+   "ExportacionInicio": {
+    "additionalProperties": false,
+    "properties": {
+     "confirmar": {
+      "const": true,
+      "title": "Confirmar",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "confirmar"
+    ],
+    "title": "ExportacionInicio",
+    "type": "object"
+   },
+   "ExportacionPagina": {
+    "additionalProperties": false,
+    "properties": {
+     "cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cursor"
+     },
+     "filas": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Filas",
+      "type": "array"
+     },
+     "tabla": {
+      "title": "Tabla",
+      "type": "string"
+     },
+     "tabla_numero": {
+      "title": "Tabla Numero",
+      "type": "integer"
+     },
+     "total_tablas": {
+      "title": "Total Tablas",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "tabla",
+     "filas",
+     "total_tablas",
+     "tabla_numero"
+    ],
+    "title": "ExportacionPagina",
     "type": "object"
    },
    "Fase": {
@@ -10909,6 +11006,283 @@
      }
     },
     "summary": "Cambiar",
+    "tags": [
+     "cuenta"
+    ]
+   }
+  },
+  "/api/v1/cuenta/eliminacion": {
+   "post": {
+    "operationId": "eliminar_api_v1_cuenta_eliminacion_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 8,
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EliminacionEntrada"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EliminacionResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Eliminar",
+    "tags": [
+     "cuenta"
+    ]
+   }
+  },
+  "/api/v1/cuenta/exportacion": {
+   "get": {
+    "operationId": "exportar_siguiente_api_v1_cuenta_exportacion_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": true,
+      "schema": {
+       "maxLength": 2048,
+       "minLength": 10,
+       "title": "Cursor",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExportacionPagina"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "El recurso no existe"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Ha cambiado o ya está en marcha"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Exportar Siguiente",
+    "tags": [
+     "cuenta"
+    ]
+   },
+   "post": {
+    "operationId": "exportar_api_v1_cuenta_exportacion_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExportacionInicio"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExportacionPagina"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Exportar",
     "tags": [
      "cuenta"
     ]

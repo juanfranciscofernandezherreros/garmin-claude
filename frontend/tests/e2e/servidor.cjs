@@ -43,7 +43,73 @@ const NUEVA = {
 };
 let borradorNueva = null;
 
+// Spec 0106 (T054): la cuenta de /nueva/. Exportar y eliminar piden reautenticación la primera vez.
+let cuentaNueva = {
+  nombre_visible: null,
+  preferencias: {},
+  estado: 'activo',
+  capacidades: NUEVA.estado.capabilities,
+  privacidad: {},
+  ambito_sesion: 'prueba',
+};
+let reciente = false;
+const PAGINAS = [
+  {
+    tabla: 'perfil_cuenta',
+    filas: [{ nombre_visible: null }],
+    cursor: 'cursor-inventado-1',
+    total_tablas: 2,
+    tabla_numero: 1,
+  },
+  {
+    tabla: 'notas',
+    filas: [{ id: 1, fecha: '2026-12-01', texto: 'Nota inventada' }],
+    cursor: null,
+    total_tablas: 2,
+    tabla_numero: 2,
+  },
+];
+
+function cuerpoDe(req, alTerminar) {
+  let texto = '';
+  req.on('data', (d) => (texto += d));
+  req.on('end', () => alTerminar(texto ? JSON.parse(texto) : {}));
+}
+
 function apiNueva(req, res, ruta) {
+  const [rutaSola, consulta] = ruta.split('?');
+  if (rutaSola === 'cuenta' && req.method === 'GET') return responder(res, 200, cuentaNueva);
+  if (rutaSola === 'cuenta' && req.method === 'PATCH')
+    return cuerpoDe(req, (d) => {
+      cuentaNueva = { ...cuentaNueva, nombre_visible: d.quitar_nombre ? null : d.nombre_visible };
+      responder(res, 200, cuentaNueva);
+    });
+  if (rutaSola === 'cuenta/privacidad')
+    return cuerpoDe(req, (d) => {
+      cuentaNueva = {
+        ...cuentaNueva,
+        privacidad: {
+          ...cuentaNueva.privacidad,
+          [d.finalidad]: { aceptada: d.aceptada, version_aviso: d.version_aviso, fecha: '2026-12-17T10:00:00+00:00' },
+        },
+      };
+      responder(res, 200, cuentaNueva);
+    });
+  if (rutaSola === 'auth/reautenticar')
+    return cuerpoDe(req, (d) => {
+      reciente = d.password === 'clave larga inventada';
+      res.writeHead(reciente ? 204 : 401);
+      res.end();
+    });
+  if (rutaSola.startsWith('cuenta/exportacion') || rutaSola === 'cuenta/eliminacion') {
+    if (!reciente)
+      return responder(res, 401, { code: 'reautenticar', message: 'Vuelve a escribir tu contraseña para continuar.' });
+    if (rutaSola === 'cuenta/eliminacion')
+      return responder(res, 202, { estado: 'borrando', fase: 'proveedor_pendiente' });
+    if (consulta) reciente = false; // cada prueba vuelve a pedir la contraseña
+    return responder(res, 200, consulta ? PAGINAS[1] : PAGINAS[0]);
+  }
+
   if (req.method === 'GET' && NUEVA[ruta]) return responder(res, 200, NUEVA[ruta], { ETag: '"nueva"' });
   if (req.method === 'GET' && ['notas', 'comidas', 'seguimiento'].includes(ruta))
     return responder(res, 200, { items: [] });
@@ -126,7 +192,15 @@ http
     if (nueva) ruta = ruta.slice('/nueva'.length);
     if (ruta.startsWith('/api/v1/')) {
       if (caida) return responder(res, SIN_BASE.estado, SIN_BASE.cuerpo);
-      if (nueva) return apiNueva(req, res, ruta.slice('/api/v1/'.length));
+      // La reautenticación va al origen de la página (como el BFF), no a la API de /nueva/
+      if (ruta === '/api/v1/auth/reautenticar') return apiNueva(req, res, 'auth/reautenticar');
+      if (nueva)
+        return apiNueva(
+          req,
+          res,
+          ruta.slice('/api/v1/'.length) +
+            (new URL(req.url, 'http://x').search ? '?' + new URL(req.url, 'http://x').search.slice(1) : ''),
+        );
       return api(req, res, ruta.slice('/api/v1/'.length));
     }
     const fichero = path.join(DIST, ruta === '/' ? 'index.html' : ruta);

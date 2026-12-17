@@ -112,6 +112,13 @@ async function entrar(ctx, { email, password }, mismaCuenta = null) {
   }
   const admision = await ctx.admitir(sesion.user.id, true);
   const identidad = identidadActiva(admision);
+  if (!identidad && admision.estado === 'borrando' && ctx.reanudarBorrado && !mismaCuenta) {
+    // Spec 0106 (T051): la eliminación se quedó a medias; con la contraseña recién comprobada se termina
+    const fase = await ctx.reanudarBorrado(cookieProveedor(valor), sesion.user.id);
+    if (fase === 'completada') return error(410, 'eliminada', 'Tu cuenta se ha eliminado.');
+    await cerrar();
+    return error(503, 'eliminando', 'Tu cuenta se está eliminando. Vuelve a intentarlo más tarde.');
+  }
   if (!identidad) {
     await cerrar();
     if (admision.resultado === 'cerrada' || admision.resultado === 'cupo') {

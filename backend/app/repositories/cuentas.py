@@ -64,3 +64,59 @@ def registrar_privacidad(finalidad, aceptada, version_aviso):
                 "VALUES (:u, :v, :a, :f)", u=u, v=version_aviso, a="aceptacion" if aceptada else "retirada", f=finalidad)
     _ejecutar(accion)
     return leer()
+
+
+# ------------------------------------------------------------------ exportación (T050)
+# Lo que se exporta de la cuenta propia, en este orden, con su orden estable. Sin tokens ni secretos: estas tablas no
+# los tienen. Las actividades van sin el detalle completo de Garmin (sí con sus datos).
+EXPORTABLES = (
+    ("perfil_cuenta", "nombre_visible, preferencias, creado, actualizado", "user_id"),
+    ("privacidad_cuenta", "version_aviso, accion, finalidad, fecha", "id"),
+    ("plan", "seccion, clave, datos, actualizado", "seccion, clave"),
+    ("plan_borradores", "contenido, version, creado, actualizado", "user_id"),
+    ("plan_sesiones", "id, fecha, contenido, estado, creado_en, actualizado", "id"),
+    ("notas", "id, fecha, texto, creada, modificada", "id"),
+    ("comidas", "id, fecha, momento, texto, creada, modificada", "id"),
+    ("seguimiento", "fecha, datos, actualizado", "fecha"),
+    ("pesos", "fecha, origen, kg, actualizado", "fecha, origen"),
+    ("bascula", "fecha, peso, puntuacion, grasa, grasa_perder, agua, visceral, osea, musculo, proteina, basal, edad, imc, "
+                "actualizado", "fecha"),
+    ("diario", "fecha, tipo, datos, actualizado", "fecha, tipo"),
+    ("metricas", "nombre, datos, actualizado", "nombre"),
+    ("actividades", "id, inicio, tipo, nombre, distancia_m, duracion_s, fc_media, calorias, datos, actualizado", "id"),
+)
+_VERSION = " || '|' || ".join(
+    f"(SELECT count(*)::text || '/' || coalesce(md5(string_agg(t::text, ',' ORDER BY t::text)), '') "
+    f"FROM (SELECT {campos} FROM garmin.{tabla} WHERE user_id = :u) t)" for tabla, campos, _ in EXPORTABLES)
+
+
+def _valor(v):
+    if hasattr(v, "isoformat"):
+        return v.isoformat()
+    if v.__class__.__name__ == "Decimal":
+        return float(v)
+    return v
+
+
+def version_y_pagina(indice_tabla, desde, limite):
+    """(versión de los datos exportables, filas de la tabla `indice_tabla` desde `desde`), en una lectura coherente."""
+    tabla, campos, orden = EXPORTABLES[indice_tabla]
+
+    def accion(con, u):
+        con.run("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
+        version = con.run(f"SELECT md5({_VERSION})", u=u)[0][0]
+        nombres = [c.strip() for c in campos.split(",")]
+        filas = con.run(f"SELECT {campos} FROM garmin.{tabla} WHERE user_id = :u ORDER BY {orden} "
+                        "LIMIT :l OFFSET :d", u=u, l=limite + 1, d=desde)
+        con.run("COMMIT")
+        return version, [{n: _valor(v) for n, v in zip(nombres, f)} for f in filas]
+    return _ejecutar(accion)
+
+
+# ------------------------------------------------------------------ eliminación (T051)
+def borrar_cuenta_propia():
+    """Marca la cuenta «borrando», borra todos sus datos y deja la marca de supresión, en una transacción. La base
+    decide a quién (el usuario del contexto) y rechaza la cuenta propietaria."""
+    def accion(con, u):
+        return con.run("SELECT garmin.borrar_cuenta_propia()")[0][0]
+    return _ejecutar(accion)

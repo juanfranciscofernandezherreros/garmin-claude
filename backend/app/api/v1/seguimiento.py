@@ -4,6 +4,7 @@ from datetime import date
 from fastapi import APIRouter, Request
 
 from app.schemas.seguimiento import Registro, RegistroDatos, Registros
+from app.services import cuenta_service
 
 router = APIRouter(prefix="/seguimiento", tags=["seguimiento"])
 
@@ -15,6 +16,7 @@ def listar(request: Request):
 
 @router.put("/{fecha}", response_model=Registro)
 def guardar(fecha: date, datos: RegistroDatos, request: Request):
+    cuenta_service.exigir_permiso_salud()  # spec 0106
     return request.app.state.seguimiento.guardar(fecha.isoformat(), datos.model_dump())
 
 

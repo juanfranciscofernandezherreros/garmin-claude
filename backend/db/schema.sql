@@ -794,6 +794,89 @@ UNION ALL SELECT 'bytes_esquema', coalesce(sum(pg_total_relation_size(c.oid)), 0
  WHERE c.relnamespace = 'garmin'::regnamespace AND c.relkind IN ('r', 'm', 't')
 $$;
 REVOKE ALL ON FUNCTION garmin.informe_operativo() FROM PUBLIC;
+-- Eliminación de la cuenta propia en fases (spec 0106, US5: T051). Siempre la cuenta del contexto de la transacción:
+-- ninguna función recibe a quién borrar. La cuenta propietaria no se borra por autoservicio.
+CREATE OR REPLACE FUNCTION garmin.borrar_cuenta_propia() RETURNS TEXT
+    LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+    u BIGINT := garmin.usuario_contexto();
+    sujeto TEXT;
+    tabla TEXT;
+BEGIN
+    IF u IS NULL THEN
+        RAISE EXCEPTION 'sin usuario' USING ERRCODE = '42501';
+    END IF;
+    IF EXISTS (SELECT 1 FROM garmin.users_roles ur JOIN garmin.roles r ON r.id = ur.role_id
+                WHERE ur.user_id = u AND r.name = 'ROLE_OWNER') THEN
+        RAISE EXCEPTION 'la cuenta propietaria no se borra así' USING ERRCODE = '42501';
+    END IF;
+    SELECT auth_subject INTO sujeto FROM garmin.identidades WHERE user_id = u FOR UPDATE;
+    IF sujeto IS NULL THEN
+        RAISE EXCEPTION 'cuenta sin identidad' USING ERRCODE = '42501';
+    END IF;
+    -- 1. Marca: desde aquí no entra (admitir la ve «borrando») y el historial del plan no se regenera
+    UPDATE garmin.identidades SET estado = 'borrando', actualizado = now() WHERE user_id = u;
+    INSERT INTO garmin.supresiones (id_opaco, estado) VALUES (garmin.id_opaco(sujeto), 'pendiente')
+        ON CONFLICT (id_opaco) DO NOTHING;
+    -- 2. Datos, en orden de dependencias (las sesiones del PDF caen con su importación)
+    FOREACH tabla IN ARRAY ARRAY['publicaciones_pdf', 'plan_sesiones', 'importaciones_pdf', 'plan', 'plan_historial',
+                                 'plan_borradores', 'notas', 'comidas', 'seguimiento', 'pesos', 'bascula', 'diario',
+                                 'metricas', 'cargas', 'actividades', 'perfil_cuenta', 'privacidad_cuenta'] LOOP
+        EXECUTE format('DELETE FROM garmin.%I WHERE user_id = $1', tabla) USING u;
+    END LOOP;
+    DELETE FROM garmin.cuotas_uso WHERE clave_opaca = garmin.clave_opaca('u:' || u);
+    UPDATE garmin.supresiones SET estado = 'datos_eliminados', actualizada = now()
+     WHERE id_opaco = garmin.id_opaco(sujeto) AND estado = 'pendiente';
+    RETURN 'datos_eliminados';
+END
+$$;
+
+-- Fase final (BFF, tras confirmar el proveedor): quita la cuenta interna y su vínculo. Idempotente.
+CREATE OR REPLACE FUNCTION garmin.finalizar_supresion(sujeto TEXT) RETURNS TEXT
+    LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+    u BIGINT;
+BEGIN
+    SELECT user_id INTO u FROM garmin.identidades WHERE auth_subject = sujeto AND estado = 'borrando' FOR UPDATE;
+    IF u IS NOT NULL THEN
+        IF EXISTS (SELECT 1 FROM garmin.plan WHERE user_id = u UNION ALL SELECT 1 FROM garmin.actividades WHERE user_id = u
+                   UNION ALL SELECT 1 FROM garmin.notas WHERE user_id = u) THEN
+            RETURN 'datos_pendientes';
+        END IF;
+        DELETE FROM garmin.users WHERE id = u;  -- vínculo, roles, perfil y privacidad caen en cascada
+    END IF;
+    UPDATE garmin.supresiones SET estado = 'completada', actualizada = now()
+     WHERE id_opaco = garmin.id_opaco(sujeto) AND estado IN ('datos_eliminados', 'proveedor_eliminado');
+    RETURN CASE WHEN FOUND OR u IS NOT NULL THEN 'completada' ELSE 'sin_cambios' END;
+END
+$$;
+
+-- Tras restaurar una copia (operador): vuelve a quitar las cuentas que se habían suprimido. Devuelve cuántas.
+CREATE OR REPLACE FUNCTION garmin.reaplicar_supresiones() RETURNS INTEGER
+    LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+    i RECORD;
+    n INTEGER := 0;
+    tabla TEXT;
+BEGIN
+    FOR i IN SELECT ide.user_id, ide.auth_subject FROM garmin.identidades ide
+              WHERE EXISTS (SELECT 1 FROM garmin.supresiones s WHERE s.id_opaco = garmin.id_opaco(ide.auth_subject)) LOOP
+        UPDATE garmin.identidades SET estado = 'borrando' WHERE user_id = i.user_id;
+        FOREACH tabla IN ARRAY ARRAY['publicaciones_pdf', 'plan_sesiones', 'importaciones_pdf', 'plan', 'plan_historial',
+                                     'plan_borradores', 'notas', 'comidas', 'seguimiento', 'pesos', 'bascula', 'diario',
+                                     'metricas', 'cargas', 'actividades'] LOOP
+            EXECUTE format('DELETE FROM garmin.%I WHERE user_id = $1', tabla) USING i.user_id;
+        END LOOP;
+        DELETE FROM garmin.users WHERE id = i.user_id;
+        n := n + 1;
+    END LOOP;
+    RETURN n;
+END
+$$;
+REVOKE ALL ON FUNCTION garmin.borrar_cuenta_propia(), garmin.finalizar_supresion(TEXT), garmin.reaplicar_supresiones()
+    FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION garmin.borrar_cuenta_propia() TO garmin_runtime;
+GRANT EXECUTE ON FUNCTION garmin.finalizar_supresion(TEXT) TO garmin_puente;
 -- <<< 0106 común
 
 ALTER TABLE garmin.users ENABLE ROW LEVEL SECURITY;

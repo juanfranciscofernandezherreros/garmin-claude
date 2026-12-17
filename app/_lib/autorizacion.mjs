@@ -52,6 +52,9 @@ export const OPERACIONES = Object.freeze([
   ['GET', '/api/v1/cuenta', TODOS],
   ['PATCH', '/api/v1/cuenta', TODOS],
   ['PUT', '/api/v1/cuenta/privacidad', TODOS],
+  ['POST', '/api/v1/cuenta/exportacion', TODOS],
+  ['GET', '/api/v1/cuenta/exportacion', TODOS],
+  ['POST', '/api/v1/cuenta/eliminacion', TODOS],
   ['GET', '/api/v1/vistas/actividad/[0-9]{1,20}', LECTURA],
 ].map(([m, p, q]) => Object.freeze([m, p, Object.freeze([...q])])));
 

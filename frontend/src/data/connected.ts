@@ -26,6 +26,22 @@ export function fuenteConectada(origen?: string, cliente: Cliente = crearCliente
       aplicar: () => datos(cliente.POST('/api/v1/recalculo', {})),
     },
     cuenta: (signal) => datos(cliente.GET('/api/v1/cuenta', { signal })),
+    gestion: {
+      cambiar: (body) => datos(cliente.PATCH('/api/v1/cuenta', { body })),
+      privacidad: (finalidad, aceptada, version_aviso) =>
+        datos(cliente.PUT('/api/v1/cuenta/privacidad', { body: { finalidad, aceptada, version_aviso } })),
+      exportar: (cursor) =>
+        cursor
+          ? datos(cliente.GET('/api/v1/cuenta/exportacion', { params: { query: { cursor } } }))
+          : datos(cliente.POST('/api/v1/cuenta/exportacion', { body: { confirmar: true } })),
+      eliminar: (confirmacion, clave) =>
+        datos(
+          cliente.POST('/api/v1/cuenta/eliminacion', {
+            body: { confirmacion },
+            params: { header: { 'Idempotency-Key': clave } },
+          }),
+        ),
+    },
     borrador: {
       leer: async (signal) => {
         try {

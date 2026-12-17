@@ -516,6 +516,77 @@ DROP POLICY IF EXISTS todos ON garmin.roles;
 CREATE POLICY todos ON garmin.roles FOR SELECT TO garmin_runtime USING (true);
 DROP POLICY IF EXISTS propia ON garmin.identidades;
 CREATE POLICY propia ON garmin.identidades FOR SELECT TO garmin_runtime USING (user_id = garmin.usuario_contexto());
+-- Puente de identidad y admisión (spec 0106, T016). Solo lo llama el BFF de Amplify con el rol garmin_puente, que no
+-- tiene permiso sobre ninguna tabla: vincula el ID inmutable del proveedor con una cuenta interna exactamente una vez,
+-- con el interruptor de altas y el cupo bajo cerrojo. Nunca correo, contraseña ni token; nunca datos deportivos.
+CREATE OR REPLACE FUNCTION garmin.id_opaco(sujeto TEXT) RETURNS TEXT
+    LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+SELECT encode(sha256(convert_to((SELECT a.sal FROM garmin.admision_cuenta a) || ':' || sujeto, 'UTF8')), 'hex')
+$$;
+
+CREATE OR REPLACE FUNCTION garmin.admitir_identidad(sujeto TEXT, verificado BOOLEAN)
+    RETURNS TABLE (user_id BIGINT, estado TEXT, propietario BOOLEAN, resultado TEXT)
+    LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+#variable_conflict use_column
+DECLARE
+    adm garmin.admision_cuenta%ROWTYPE;
+    nuevo BIGINT;
+    ordinarias INTEGER;
+BEGIN
+    IF sujeto IS NULL OR sujeto !~ '^[A-Za-z0-9_-]{1,255}$' THEN
+        RAISE EXCEPTION 'identidad no válida' USING ERRCODE = '22023';
+    END IF;
+    FOR vuelta IN 1..2 LOOP
+        RETURN QUERY
+            SELECT i.user_id, i.estado,
+                   EXISTS (SELECT 1 FROM garmin.users_roles ur JOIN garmin.roles r ON r.id = ur.role_id
+                            WHERE ur.user_id = i.user_id AND r.name = 'ROLE_OWNER'), 'existente'::text
+              FROM garmin.identidades i WHERE i.auth_subject = sujeto;
+        IF FOUND THEN
+            RETURN;
+        END IF;
+        IF vuelta = 1 THEN
+            IF NOT coalesce(verificado, false) THEN
+                RETURN QUERY SELECT NULL::bigint, NULL::text, false, 'no_verificada'::text;
+                RETURN;
+            END IF;
+            SELECT * INTO adm FROM garmin.admision_cuenta FOR UPDATE;  -- serializa las altas
+        END IF;
+    END LOOP;
+    IF EXISTS (SELECT 1 FROM garmin.supresiones s WHERE s.id_opaco = garmin.id_opaco(sujeto)) THEN
+        RETURN QUERY SELECT NULL::bigint, NULL::text, false, 'suprimida'::text;
+        RETURN;
+    END IF;
+    IF adm.unica IS NULL OR NOT adm.interruptor THEN
+        RETURN QUERY SELECT NULL::bigint, NULL::text, false, 'cerrada'::text;
+        RETURN;
+    END IF;
+    SELECT count(*) INTO ordinarias FROM garmin.identidades i
+     WHERE NOT EXISTS (SELECT 1 FROM garmin.users_roles ur JOIN garmin.roles r ON r.id = ur.role_id
+                        WHERE ur.user_id = i.user_id AND r.name = 'ROLE_OWNER');
+    IF ordinarias >= (CASE WHEN adm.limites ->> 'cuentas' ~ '^[0-9]{1,6}$' THEN (adm.limites ->> 'cuentas')::int ELSE 0 END) THEN
+        RETURN QUERY SELECT NULL::bigint, NULL::text, false, 'cupo'::text;
+        RETURN;
+    END IF;
+    INSERT INTO garmin.users (username) VALUES ('auth:' || sujeto) RETURNING id INTO nuevo;
+    INSERT INTO garmin.identidades (user_id, auth_subject) VALUES (nuevo, sujeto);
+    INSERT INTO garmin.users_roles (user_id, role_id) SELECT nuevo, r.id FROM garmin.roles r WHERE r.name = 'ROLE_USER';
+    INSERT INTO garmin.perfil_cuenta (user_id) VALUES (nuevo);
+    RETURN QUERY SELECT nuevo, 'activo'::text, false, 'creada'::text;
+END
+$$;
+REVOKE ALL ON FUNCTION garmin.id_opaco(TEXT), garmin.admitir_identidad(TEXT, BOOLEAN) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION garmin.admitir_identidad(TEXT, BOOLEAN) TO garmin_puente;
+-- La cuenta propietaria, para el conector MCP personal (spec 0106, T039): exactamente una o ninguna
+CREATE OR REPLACE FUNCTION garmin.propietario_mcp() RETURNS BIGINT
+    LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+SELECT CASE WHEN count(*) = 1 THEN min(ur.user_id) END
+  FROM garmin.users_roles ur JOIN garmin.roles r ON r.id = ur.role_id
+  LEFT JOIN garmin.identidades i ON i.user_id = ur.user_id
+ WHERE r.name = 'ROLE_OWNER' AND coalesce(i.estado, 'activo') = 'activo'
+$$;
+REVOKE ALL ON FUNCTION garmin.propietario_mcp() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION garmin.propietario_mcp() TO garmin_puente;
 -- <<< 0106 común
 
 ALTER TABLE garmin.users ENABLE ROW LEVEL SECURITY;

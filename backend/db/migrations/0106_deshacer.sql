@@ -39,7 +39,7 @@ BEGIN
                  WHERE p.pronamespace = 'garmin'::regnamespace
                    AND p.proname IN ('usuario_contexto', 'user_id_inmutable', 'sesion_del_mismo_usuario',
                                      'un_solo_propietario', 'admitir_identidad', 'estado_identidad',
-                                     'reservar_cuota', 'confirmar_cuota', 'marcar_supresion') LOOP
+                                     'reservar_cuota', 'confirmar_cuota', 'marcar_supresion', 'id_opaco', 'propietario_mcp') LOOP
         EXECUTE format('DROP FUNCTION %s', fila.firma);
     END LOOP;
 END

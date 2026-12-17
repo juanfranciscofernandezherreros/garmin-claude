@@ -1,21 +1,13 @@
-// API de Amplify (spec 0103, D2). Comprueba la sesión de la cuenta propietaria y pasa la petición a la Lambda privada
-// del panel (backend/ de siempre, app/lambda_handler.py). A la Lambda no le llegan ni la cookie ni las cabeceras de
-// sesión: solo las de la lista. El usuario sale de su configuración, nunca de la petición.
-import { createDatabaseConnector } from '@aws-amplifygen3/db-js';
-import pg from 'pg';
-import { configurado, invocarPanel } from '../../../_lib/panel.mjs';
+// API de Amplify (spec 0103, D2; spec 0106). Comprueba la sesión en el proveedor, deriva en servidor la identidad
+// vinculada y activa (app/_lib/identidades.mjs), aplica la lista positiva de operaciones (app/_lib/autorizacion.mjs) y
+// pasa la petición a la Lambda privada con el contrato v2. A la Lambda no le llegan ni la cookie ni las cabeceras de
+// sesión: solo las de la lista. La identidad nunca sale de la petición del navegador.
+import { transaccion } from '../../../_lib/base.mjs';
+import { autorizar } from '../../../_lib/autorizacion.mjs';
+import { admitir, identidadActiva } from '../../../_lib/identidades.mjs';
+import { configurado, eventoPanel, invocarPanel } from '../../../_lib/panel.mjs';
 
 export const dynamic = 'force-dynamic';
-pg.types.setTypeParser(20, (v) => { const n = Number(v); return Number.isSafeInteger(n) ? n : v; });
-let pool;
-async function sql(query, values) {
-  if (!pool) {
-    const config = await createDatabaseConnector().pgConfig();
-    pool ??= new pg.Pool({ ...config, max: 2, connectionTimeoutMillis: 10000 });
-  }
-  return (await pool.query(query, values)).rows;
-}
-
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'private, no-store' } });
 }
@@ -60,9 +52,10 @@ const RUTA_PDF = '/api/v1/entrenamientos-pdf/interpretar';
 const LIMITE_PDF = 4_000_000;  // MAXIMO_PDF_NUBE_BYTES del backend (D6)
 
 // La petición, tal como la espera app/lambda_handler.py, y su respuesta.
-async function alPanel(request, origin) {
+async function alPanel(request, origin, identidad) {
   if (!configurado()) return fallo(503, 'sin_base', 'El panel no está configurado.');
   const { pathname, search } = new URL(request.url);
+  if (!autorizar(request.method, pathname, identidad.rol, 'web')) return fallo(403, 'prohibido', 'Operación no permitida.');
   const esPdf = request.method === 'POST' && pathname === RUTA_PDF;
   const cuerpo = ['GET', 'DELETE'].includes(request.method) ? Buffer.alloc(0)
     : await leerCuerpo(request, esPdf ? LIMITE_PDF : LIMITE_CUERPO);
@@ -73,18 +66,20 @@ async function alPanel(request, origin) {
     if (valor !== null) headers[nombre] = valor;
   }
   if (request.method !== 'GET') headers.origin = origin;  // ya comprobado: es el propio
-  const evento = { method: request.method, path: pathname, query: search.replace(/^\?/, ''), headers,
-                   body: cuerpo.length ? cuerpo.toString('base64') : null };
+  const evento = eventoPanel(identidad, 'web', { method: request.method, path: pathname, query: search.replace(/^\?/, ''),
+                                                 headers, body: cuerpo.length ? cuerpo.toString('base64') : null });
   // Spec 0103, D5: solo sincronizar lleva las credenciales de Garmin (variables secretas de producción). No se
-  // registran ni salen en ninguna respuesta; ninguna otra ruta las recibe.
-  if (request.method === 'POST' && (pathname === RUTA_SYNC || pathname === RUTA_PUBLICAR
+  // registran ni salen en ninguna respuesta; ninguna otra ruta las recibe. Spec 0106: solo con la cuenta propietaria
+  // (la lista positiva ya lo exige; esto es la segunda barrera).
+  const propietaria = identidad.rol === 'propietario';
+  if (propietaria && request.method === 'POST' && (pathname === RUTA_SYNC || pathname === RUTA_PUBLICAR
                                    || pathname.startsWith(RUTA_PUBLICAR + '/'))) {
     const email = process.env.GARMIN_EMAIL, clave = process.env.GARMIN_CLAVE;
     if (!email || !clave) return fallo(503, 'sin_credenciales', 'Faltan las credenciales de Garmin en producción.');
     evento.credenciales_garmin = { email, clave };
   }
   // D6: solo leer el PDF lleva la clave de OpenAI (secreto de producción); no se registra ni sale en respuestas.
-  if (esPdf) {
+  if (propietaria && esPdf) {
     if (!process.env.OPENAI_API_KEY) return fallo(503, 'sin_ia', 'Falta la clave de OpenAI en producción.');
     evento.clave_ia = process.env.OPENAI_API_KEY;
   }
@@ -101,7 +96,7 @@ async function alPanel(request, origin) {
 
 async function handle(request) {
   const { pathname, origin } = new URL(request.url);
-  const deny = () => fallo(403, 'prohibido', 'Inicia sesión con la cuenta propietaria.');
+  const deny = () => fallo(403, 'prohibido', 'Inicia sesión.');
   if (pathname === '/api/v1/health' && request.method === 'GET') return json({status:'ok',api_version:'v1'});
   if (request.headers.get('x-notas') !== '1' ||
       (request.method !== 'GET' && request.headers.get('origin') !== origin)) return deny();
@@ -123,8 +118,9 @@ async function handle(request) {
     if (!auth.ok) return auth.status >= 500 ? fallo(503, 'sin_autenticacion', 'Autenticación no disponible.') : deny();
     const session = await auth.json();
     if (!session?.user?.id) return deny();
-    const [owner] = await sql("SELECT id FROM garmin.users WHERE username=$1 AND id=1", ['auth:'+session.user.id]);
-    if (!owner) return deny();
+    // Spec 0106: identidad del ID inmutable del proveedor, verificada y vinculada a una cuenta activa; nunca el correo
+    const identidad = identidadActiva(await admitir(transaccion, session.user.id, session.user.emailVerified === true));
+    if (!identidad) return deny();
     if (login) {
       const cookies = auth.headers.getSetCookie().map(line=>line.split(';')[0]).filter(c=>c.includes('session_token='));
       if (!cookies.length) return deny();
@@ -132,7 +128,7 @@ async function handle(request) {
       result.headers.set('Set-Cookie','__Host-garmin='+Buffer.from(cookies.join('; ')).toString('base64url')+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=3600');
       return result;
     }
-    return await alPanel(request, origin);
+    return await alPanel(request, origin, identidad);
   } catch {
     return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');
   }

@@ -13,6 +13,12 @@ con gzip para no acercarse al límite de 6 MB de Lambda. Ni el cuerpo ni las cab
 Solo en `POST /api/v1/sync` y al publicar entrenamientos el puente añade `credenciales_garmin` (D5 y D7): se separan del
 evento antes de construir la petición, no llegan a FastAPI ni a ninguna cabecera y solo las lee la sincronización
 de la nube durante esta petición. En cualquier otra ruta, el evento se rechaza.
+
+Contrato privado v2 (spec 0106, T017): el evento lleva además `version: 2`, `identidad: {user_id, rol}` (la que el BFF
+ha derivado de la sesión validada en servidor), `origen` («web» o «mcp») y `request_id`. Sin ellos se deniega: no hay
+usuario por defecto ni vuelta al propietario. Antes de llamar a la API se comprueba la lista positiva de operaciones
+(security.autorizar), que los secretos solo lleguen con la cuenta propietaria y, en la base, que la cuenta sigue activa
+con ese rol. La identidad se fija en una ContextVar que se restablece en `finally`.
 """
 import asyncio
 import base64
@@ -20,7 +26,11 @@ import binascii
 import gzip
 import json
 
+import re
+
+from app.api.security import autorizar
 from app.config import settings as s
+from app.domain.identidad import Identidad, fijar, restablecer
 from app.integrations.ia_openai import CLAVE as CLAVE_IA
 from app.services.sync_nube import CREDENCIALES
 
@@ -29,6 +39,9 @@ CABECERAS = frozenset({"x-notas", "origin", "if-none-match", "content-type", "id
 COMPRIMIR_DESDE = 1024
 MAXIMO_RESPUESTA = 5_500_000  # por debajo de los 6 MB de Lambda, ya en base64
 MAXIMO_PETICION = s.MAXIMO_CUERPO_BYTES
+VERSION_EVENTO = 2
+ORIGENES = frozenset({"web", "mcp"})
+ID_PETICION = re.compile(r"[0-9a-f]{16,64}")
 
 
 def _respuesta(estado, cabeceras, cuerpo):
@@ -120,23 +133,57 @@ def credenciales(evento, metodo, ruta):
     return email, clave
 
 
-def atender(app, evento):
+def identidad_evento(evento):
+    """(Identidad, origen) del contrato v2, o None si falta o no es válida. No se corrige ni se completa nada."""
+    if evento.get("version") != VERSION_EVENTO or evento.get("origen") not in ORIGENES:
+        return None
+    if not isinstance(evento.get("request_id"), str) or not ID_PETICION.fullmatch(evento["request_id"]):
+        return None
+    datos = evento.get("identidad")
+    if not isinstance(datos, dict) or set(datos) != {"user_id", "rol"}:
+        return None
+    try:
+        return Identidad(user_id=datos["user_id"], rol=datos["rol"]), evento["origen"]
+    except (TypeError, ValueError):
+        return None
+
+
+def _comprobar_en_base(identidad):
+    from app.services import cuenta_service
+    cuenta_service.comprobar(identidad)
+
+
+def atender(app, evento, comprobar=_comprobar_en_base):
     """La respuesta de la API al evento del puente. Separada de handler() para probarla sin AWS."""
     peticion = leer_evento(evento)
     if peticion is None:
         return _error(400, "peticion", "Petición no válida.")
+    quien = identidad_evento(evento)
+    if quien is None:
+        return _error(403, "prohibido", "Petición no permitida.")
+    identidad, origen = quien
+    if not autorizar(peticion[0], peticion[1], identidad.rol, origen):
+        return _error(403, "prohibido", "Petición no permitida.")
     garmin = credenciales(evento, peticion[0], peticion[1])
     ia = clave_ia(evento, peticion[0], peticion[1])
-    if garmin is False or ia is False:
+    if garmin is False or ia is False or ((garmin or ia) and (not identidad.propietario or origen != "web")):
         return _error(400, "peticion", "Petición no válida.")
-    marca, marca_ia = CREDENCIALES.set(garmin), CLAVE_IA.set(ia)
+    marca_identidad = fijar(identidad)
     try:
-        estado, cabeceras, cuerpo = asyncio.run(_llamar(app, *peticion))
-    except UnicodeError:
-        return _error(400, "peticion", "Petición no válida.")
+        try:
+            comprobar(identidad)
+        except Exception:  # cuenta inexistente, suspendida, borrando, otro rol o base caída: no se dice cuál
+            return _error(403, "prohibido", "Petición no permitida.")
+        marca, marca_ia = CREDENCIALES.set(garmin), CLAVE_IA.set(ia)
+        try:
+            estado, cabeceras, cuerpo = asyncio.run(_llamar(app, *peticion))
+        except UnicodeError:
+            return _error(400, "peticion", "Petición no válida.")
+        finally:
+            CREDENCIALES.reset(marca)
+            CLAVE_IA.reset(marca_ia)
     finally:
-        CREDENCIALES.reset(marca)
-        CLAVE_IA.reset(marca_ia)
+        restablecer(marca_identidad)
     cabeceras.pop("content-length", None)
     if len(cuerpo) > COMPRIMIR_DESDE and "content-encoding" not in cabeceras:
         cuerpo = gzip.compress(cuerpo, compresslevel=6, mtime=0)

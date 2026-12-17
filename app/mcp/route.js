@@ -2,9 +2,14 @@
 // respuestas JSON, para Claude Code y Codex. Solo lectura (M1) y con el token personal del propietario (M2): el
 // secreto GARMIN_MCP_TOKEN de Amplify. El token no se registra ni sale en ninguna respuesta. A la Lambda le llegan
 // solo peticiones GET de /api/v1/, sin credenciales de Garmin ni la clave de OpenAI.
+// Spec 0106 (T039): la identidad es explícita y es la de la única cuenta propietaria activa (garmin.propietario_mcp);
+// el conector no elige usuario ni se abre a otras cuentas, y la Lambda vuelve a comprobar la lista de lectura.
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { autorizar } from '../_lib/autorizacion.mjs';
+import { transaccion } from '../_lib/base.mjs';
+import { propietarioMcp } from '../_lib/identidades.mjs';
 import { atender } from '../_lib/mcp.mjs';
-import { invocarPanel } from '../_lib/panel.mjs';
+import { eventoPanel, invocarPanel } from '../_lib/panel.mjs';
 
 export const dynamic = 'force-dynamic';
 const LIMITE_CUERPO = 65_536;
@@ -46,7 +51,13 @@ async function leerCuerpo(request) {
   return Buffer.concat(partes);
 }
 
-const leer = (ruta, query) => invocarPanel({ method: 'GET', path: ruta, query, headers: { 'x-notas': '1' }, body: null });
+async function leer(ruta, query) {
+  if (!autorizar('GET', ruta, 'propietario', 'mcp')) return null;
+  const propietario = await propietarioMcp(transaccion);
+  if (!propietario) return null;
+  return invocarPanel(eventoPanel(propietario, 'mcp', { method: 'GET', path: ruta, query, headers: { 'x-notas': '1' },
+                                                        body: null }));
+}
 
 export async function POST(request) {
   const denegado = sinAcceso(request);

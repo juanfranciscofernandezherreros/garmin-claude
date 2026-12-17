@@ -143,7 +143,8 @@ class EventoLambdaTest(unittest.TestCase):
     def evento(self, ruta="/api/v1/sync", metodo="POST", garmin=None):
         e = {"method": metodo, "path": ruta, "query": "",
              "headers": {"x-notas": "1", "origin": "https://panel.ejemplo.invalid", "content-type": "application/json"},
-             "body": base64.b64encode(b"{}").decode()}
+             "body": base64.b64encode(b"{}").decode(), "version": 2,
+             "identidad": {"user_id": 1, "rol": "propietario"}, "origen": "web", "request_id": "0123456789abcdef"}
         if garmin is not None:
             e["credenciales_garmin"] = garmin
         return e
@@ -156,7 +157,7 @@ class EventoLambdaTest(unittest.TestCase):
         raiz = logging.getLogger()
         raiz.addHandler(manejador)
         try:
-            r = self.lh.atender(self.app, self.evento(garmin={"email": EMAIL, "clave": CLAVE}))
+            r = self.lh.atender(self.app, self.evento(garmin={"email": EMAIL, "clave": CLAVE}), comprobar=lambda i: None)
         finally:
             raiz.removeHandler(manejador)
         self.assertFalse([m for m in registros if CLAVE in m or EMAIL in m])
@@ -171,7 +172,8 @@ class EventoLambdaTest(unittest.TestCase):
                        self.evento(garmin={"email": EMAIL}), self.evento(garmin="texto"),
                        self.evento(garmin={"email": EMAIL, "clave": "x" * 300})):
             with self.subTest(evento.get("path")):
-                self.assertEqual(self.lh.atender(self.app, evento)["statusCode"], 400)
+                # 400 si el evento está mal; 403 si la ruta ni siquiera está en la lista positiva (spec 0106)
+                self.assertIn(self.lh.atender(self.app, evento, comprobar=lambda i: None)["statusCode"], (400, 403))
 
     def test_sincronizar_ya_no_es_solo_del_pc(self):
         from app.config import settings as s

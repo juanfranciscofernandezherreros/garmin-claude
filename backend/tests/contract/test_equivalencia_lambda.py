@@ -54,6 +54,7 @@ OPERACIONES = [
     ("GET", "/api/v1/no-existe", None),
     ("PUT", "/api/v1/health", None),
 ]
+NO_DECLARADAS = {("GET", "/api/v1/no-existe"), ("PUT", "/api/v1/health")}
 
 
 def app_con_dobles():
@@ -67,7 +68,10 @@ def por_lambda(app, metodo, ruta, cuerpo):
     cabeceras = {"x-notas": "1", "content-type": "application/json"}
     if metodo != "GET":
         cabeceras["origin"] = ORIGEN
-    r = lh.atender(app, {"method": metodo, "path": ruta, "query": "", "headers": cabeceras, "body": datos})
+    # Spec 0106: contrato privado v2 con la identidad del propietario; la cuenta se da por activa (sin base)
+    r = lh.atender(app, {"method": metodo, "path": ruta, "query": "", "headers": cabeceras, "body": datos, "version": 2,
+                         "identidad": {"user_id": 1, "rol": "propietario"}, "origen": "web",
+                         "request_id": "0123456789abcdef"}, comprobar=lambda identidad: None)
     crudo = base64.b64decode(r["body"])
     if r["headers"].get("content-encoding") == "gzip":
         crudo = gzip.decompress(crudo)
@@ -89,6 +93,10 @@ class EquivalenciaTest(unittest.TestCase):
                     estado, _, esperado = llamar(local, metodo, ruta, cuerpo)
                 with mock.patch.dict(os.environ, LAMBDA):
                     obtenido = por_lambda(nube, metodo, ruta, cuerpo)
+                if (metodo, ruta) in NO_DECLARADAS:  # spec 0106: en la nube, lo no declarado se deniega antes
+                    self.assertEqual(obtenido[0], 403)
+                    self.assertEqual(obtenido[1]["code"], "prohibido")
+                    continue
                 self.assertEqual(obtenido, (estado, esperado))
 
     def test_la_lista_cubre_lecturas_escrituras_y_errores(self):

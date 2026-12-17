@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-17
 
-**Estado**: aprobada
+**Estado**: en curso
 
 **Petición**: permitir que cualquier persona pueda registrarse e iniciar sesión en la aplicación de Amplify, que cada cuenta nueva empiece sin actividades, conservar el panel actual y priorizar el coste de 0 €/mes. El propietario ha aprobado expresamente adaptar la constitución a este modelo; la spec ha sido aprobada para iniciar planificación; el plan cuenta también con aprobación expresa del propietario.
 
@@ -184,3 +184,4 @@ Cada usuario puede acceder a su perfil, exportar su información y solicitar y c
 - 2026-12-17 — Registro normalizado a efectos del validador de transferencia: el propietario aprueba la spec (respuesta registrada el 2026-12-17: «Vamos a ejecutar el plan») y aprueba el plan (confirmación expresa «El plan está aprobado también»). No cambia el alcance de las autorizaciones anteriores.
 
 - 2026-12-17 — El propietario autoriza expresamente la implementación por Codex o Claude Code: «Pueden implementar tanto codex como Claude», y limita el cambio a esta spec: «Si solo para esto». Se aprueba la excepción temporal del principio IX (constitución 12.0.0), sin modificar requisitos funcionales, plan técnico ni condiciones económicas/seguridad. Se exige un solo escritor y auditor independiente del candidato, con adaptación y comprobación del validador exclusivamente para 0106. Las aprobaciones de spec y plan se conservan; no se autoriza publicar, desplegar, gastar ni abrir el registro.
+- 2026-12-17 — Codex inicia T001 tras validación de transferencia en la rama aprobada. Claude Code queda como posible auditor independiente mientras no implemente.

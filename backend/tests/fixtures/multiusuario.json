@@ -1,0 +1,10 @@
+{
+  "P": {"id": 1, "rol": "ROLE_OWNER", "estado": "activo"},
+  "A": {"id": 2, "rol": "ROLE_USER", "estado": "activo"},
+  "B": {"id": 3, "rol": "ROLE_USER", "estado": "activo"},
+  "nueva": {"id": 4, "rol": "ROLE_USER", "estado": "activo"},
+  "sinVerificar": {"id": null, "estado": "pendiente"},
+  "revocada": {"id": 5, "estado": "revocada"},
+  "suspendida": {"id": 6, "estado": "suspendido"},
+  "borrando": {"id": 7, "estado": "borrando"}
+}

@@ -78,3 +78,7 @@ El clúster efímero prueba PostgreSQL, no las restricciones del relé gestionad
 ## Estado de las pruebas
 
 Todos los pasos de verificación de código, CI, relé gestionado, facturación, auditoría independiente, migración y despliegue están pendientes. En fase de plan solo se verifica estructura de documentos, cobertura de las operaciones y coherencia de los diseños con la Constitución.
+
+## T003 · Escenarios sintéticos
+
+Desde la raíz, ejecutar `node --test app/_lib/multiusuario.test.mjs` y, con backend en PYTHONPATH y el entorno virtual del proyecto, `python -m unittest backend.tests.integration.test_entradas_multiusuario`. Cada llamada a escenario() y cuentas_multiusuario() carga una copia nueva. Los dobles de integración fallan si se invocan y no salen a la red.

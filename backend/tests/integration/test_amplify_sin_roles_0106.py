@@ -94,9 +94,26 @@ class AmplifySinRoles(unittest.TestCase):
         self.assertEqual(self.como("no-es-un-id", "SELECT count(*) FROM garmin.actividades;"), ["0"])
 
     def test_el_puente_funciona_como_dueno(self):
-        self.assertEqual(self.q("SELECT abierta FROM garmin.estado_admision()"), ["f"])
-        self.assertEqual(self.q("SELECT resultado FROM garmin.admitir_identidad('sujeto-inventado', true)"),
-                         ["cerrada"])
+        # 20261217220000: en una base sin propietario (el preview) las altas se abren con tope de 3
+        self.assertEqual(self.q("SELECT abierta, hueco FROM garmin.estado_admision()"), ["t|t"])
+        self.assertEqual(self.q("SELECT limites ->> 'cuentas', limites ->> 'operaciones_publicas' "
+                                "FROM garmin.admision_cuenta"), ["3|false"])
+        self.q("UPDATE garmin.admision_cuenta SET interruptor = false")
+        try:
+            self.assertEqual(self.q("SELECT resultado FROM garmin.admitir_identidad('sujeto-inventado', true)"),
+                             ["cerrada"])
+        finally:
+            self.q("UPDATE garmin.admision_cuenta SET interruptor = true")
+
+    def test_con_propietario_las_altas_no_se_abren(self):
+        """Como en producción: con ROLE_OWNER dado, la migración de altas del preview no cambia nada."""
+        altas = next(f for f in MIGRACIONES if f.name.endswith("_altas_preview.sql"))
+        salida = self.q("BEGIN;\nUPDATE garmin.admision_cuenta SET interruptor = false;\n"
+                        "INSERT INTO garmin.users_roles (user_id, role_id) "
+                        "SELECT 1, id FROM garmin.roles WHERE name = 'ROLE_OWNER';\n"
+                        + altas.read_text(encoding="utf-8")
+                        + "\nSELECT interruptor FROM garmin.admision_cuenta;\nROLLBACK;")
+        self.assertEqual(salida, ["f"])
 
     def test_la_conexion_del_backend_no_hace_set_role(self):
         from app.repositories import connection

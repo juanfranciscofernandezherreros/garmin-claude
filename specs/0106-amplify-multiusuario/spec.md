@@ -173,7 +173,7 @@ Cada usuario puede acceder a su perfil, exportar su información y solicitar y c
 | P4 | Publicación sin límite de capacidad o continuidad garantizada en un plan de pago | FR-015/016 | baja | pendiente |
 | P5 | `POST /api/v1/recalculo` en la nube: decidir si pasa a «solo desde el PC» (hoy permitido a la propietaria, denegado al resto) | T038 | media | pendiente |
 | P6 | Vistas parciales con actividades y sin plan (hoy, panel vacío con el estado) y Peso/Seguimiento usables por una cuenta nueva sin plan | T027, T033 | media | hecho (commit 5c8b7d0, a petición del propietario) |
-| P10 | Volver a cerrar las altas (`disableSignUp: true` en `amplify.jsonc`) antes de integrar; abiertas solo para probar en el preview de la rama | prueba del registro | alta | pendiente |
+| P10 | Volver a cerrar las altas antes de integrar: `disableSignUp: true` en `amplify.jsonc` y una migración que cierre `admision_cuenta` (la `20261217220000_altas_preview.sql` solo abre en una base sin propietario, el preview; en producción no cambia nada) | prueba del registro | alta | pendiente |
 | P9 | Comprobar en Amplify que `amplify_admin` no tiene BYPASSRLS (`SELECT garmin.aislamiento_base()` debe dar `true`); si lo tiene, la RLS forzada no protege | despliegue preview | alta | pendiente |
 | P7 | Editor guiado del borrador del plan (hoy, entradas en JSON) | T033 | baja | pendiente |
 | P8 | Ligar el cursor de exportación también a la sesión del proveedor | T050 | baja | pendiente |

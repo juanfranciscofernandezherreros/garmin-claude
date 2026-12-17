@@ -15,7 +15,9 @@
         "minPasswordLength": 12,
         "maxPasswordLength": 128,
         "autoSignIn": false,
-        "disableSignUp": true,
+        // ABIERTO SOLO PARA PROBAR EN EL PREVIEW DE ESTA RAMA (17/12, a petición del propietario): volver a true antes
+        // de integrar en main. configuracion.test.mjs falla mientras esté abierto, a propósito.
+        "disableSignUp": false,
         "requireEmailVerification": true,
         "resetPasswordTokenExpiresIn": 3600
       },

@@ -180,3 +180,5 @@ Cada usuario puede acceder a su perfil, exportar su información y solicitar y c
 - 2026-12-17 — El propietario responde «Vamos a ejecutar el plan» a la petición de aprobar la spec 0106 para ejecutar `$speckit-plan`. Se registra la aprobación de la spec y se autoriza preparar el plan, no la implementación ni el despliegue.
 - 2026-12-17 — Fases 0 y 1 de `$speckit-plan` completadas en documentos de diseño; matriz exhaustiva de 35 operaciones, modelo, costes, contratos y guía de validación. El plan está en borrador, pendiente de aprobación específica antes de tareas e implementación.
 - 2026-12-17 — El propietario confirma expresamente «El plan está aprobado también», tras solicitar «Vale haz las task». La spec y el plan quedan aprobados; se preparan tareas, sin autorizar publicación, migración real, apertura pública, despliegue ni gasto.
+
+- 2026-12-17 — Registro normalizado a efectos del validador de transferencia: el propietario aprueba la spec (respuesta registrada el 2026-12-17: «Vamos a ejecutar el plan») y aprueba el plan (confirmación expresa «El plan está aprobado también»). No cambia el alcance de las autorizaciones anteriores.

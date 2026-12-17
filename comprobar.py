@@ -629,6 +629,22 @@ def _auditoria_vigencia(raiz, spec, commit, objetivo, errores):
         errores.append(f"informe obsoleto: después del commit auditado cambian {len(fuera)} fichero(s) ({', '.join(fuera[:3])})")
 
 
+def _independiente_0106(campos, entrega):
+    """Contrasta las declaraciones de autoría. La aprobación del tercero se comprueba también manualmente."""
+    def autores(datos):
+        return {nombre.strip().casefold() for nombre in datos.get("implementadores del candidato", "").split(",")}
+
+    agentes = {"codex", "claude code"}
+    implementadores = autores(campos)
+    if implementadores != autores(entrega) or not implementadores <= agentes:
+        return False
+    auditor = campos.get("auditor", "").strip().casefold()
+    if implementadores == agentes:
+        tercero = entrega.get("tercer auditor autorizado", "").strip().casefold()
+        return bool(auditor and auditor == tercero and not re.search(r"codex|claude|^<", auditor))
+    return auditor in agentes - implementadores
+
+
 def auditoria(ruta=None, objetivo=None):
     """Puerta de integración (spec 0086): sale con 0 solo si el informe es válido, vigente y aprueba. Solo lee."""
     ruta = Path(ruta) if ruta else ROOT / "audit.md"
@@ -667,7 +683,12 @@ def auditoria(ruta=None, objetivo=None):
         errores.append(f"riesgo «{riesgo}» no es menor, funcional ni crítico")
     elif nivel not in NIVELES_RIESGO[riesgo]:
         errores.append(f"un cambio {riesgo} exige auditoría {' o '.join(NIVELES_RIESGO[riesgo])}, no «{nivel}»")
-    if nivel == "independiente" and "claude" in campos["auditor"].lower():
+    if spec == "0106-amplify-multiusuario":
+        entrega, problemas = _campos_handoff(ROOT / "specs" / spec / "handoff.md")
+        if (riesgo != "crítico" or nivel != "independiente" or problemas
+                or not _independiente_0106(campos, entrega)):
+            errores.append("0106 exige riesgo crítico, autores coincidentes y auditor independiente autorizado")
+    elif nivel == "independiente" and "claude" in campos["auditor"].lower():
         errores.append("auditoría independiente: no puede auditar quien implementa (Claude Code)")
 
     ciclos = int(campos["ciclos de corrección"]) if campos["ciclos de corrección"].isdigit() else None
@@ -972,7 +993,8 @@ def _ci_conexion(_=None):
 
 def _ci_auditoria(_=None):
     print("Pruebas aisladas de la auditoría (repositorio temporal)")
-    return _ci_pruebas(PRUEBAS_AUDITORIA)
+    return _ci_pruebas(PRUEBAS_AUDITORIA) or _ci_pruebas(
+        ROOT / "specs" / "0106-amplify-multiusuario" / "pruebas_auditoria.py")
 
 
 def _ci_transferencia(_=None):

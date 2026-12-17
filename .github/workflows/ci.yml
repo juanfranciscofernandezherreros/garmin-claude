@@ -51,6 +51,15 @@ jobs:
       - name: Hooks de Git del proyecto
         run: git config core.hooksPath .githooks
 
+      - name: PostgreSQL desechable y aislamiento obligatorio (0106)
+        run: |
+          export PG_BIN="$(pg_config --bindir)"
+          for programa in initdb pg_ctl psql; do test -x "$PG_BIN/$programa"; done
+          python specs/0106-amplify-multiusuario/pruebas_aislamiento.py
+
+      - name: Pruebas del BFF y MCP sin red
+        run: node --test app/_lib/*.test.mjs
+
       - name: Matriz de CI
         env:
           PYTHONIOENCODING: utf-8

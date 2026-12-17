@@ -220,16 +220,27 @@ CREATE TRIGGER users_roles_un_solo_propietario BEFORE INSERT OR UPDATE ON garmin
     FOR EACH ROW EXECUTE FUNCTION garmin.un_solo_propietario();
 
 -- Roles de base (spec 0106, D03): de clúster, así que se crean solo si faltan. Ninguno puede iniciar sesión.
+-- En Amplify, amplify_admin no puede crear roles ni cambiar de rol: allí no se crean, las sentencias que los nombran
+-- se saltan y el aislamiento queda en los filtros por user_id del código (las conexiones no hacen SET ROLE).
 DO $$
+DECLARE
+    puede BOOLEAN := (SELECT rolsuper OR rolcreaterole FROM pg_roles WHERE rolname = current_user);
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'garmin_runtime') THEN
+    IF puede AND NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'garmin_runtime') THEN
         CREATE ROLE garmin_runtime NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'garmin_puente') THEN
+    IF puede AND NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'garmin_puente') THEN
         CREATE ROLE garmin_puente NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
     END IF;
-    -- Quien aplica el esquema (postgres en local, amplify_admin en la nube) tiene que poder asumirlos con SET ROLE
-    EXECUTE format('GRANT garmin_runtime, garmin_puente TO %I', current_user);
+    -- Quien aplica el esquema (postgres en local) tiene que poder asumirlos con SET ROLE
+    IF to_regrole('garmin_runtime') IS NOT NULL AND to_regrole('garmin_puente') IS NOT NULL AND NOT (pg_has_role(current_user, 'garmin_runtime', 'MEMBER')
+                   AND pg_has_role(current_user, 'garmin_puente', 'MEMBER')) THEN
+        BEGIN
+            EXECUTE format('GRANT garmin_runtime, garmin_puente TO %I', current_user);
+        EXCEPTION WHEN insufficient_privilege THEN
+            RAISE NOTICE '0106: % no puede asumir los roles de base', current_user;
+        END;
+    END IF;
 END
 $$;
 
@@ -258,14 +269,21 @@ REVOKE ALL ON ALL FUNCTIONS IN SCHEMA garmin FROM PUBLIC;
 ALTER DEFAULT PRIVILEGES IN SCHEMA garmin REVOKE ALL ON FUNCTIONS FROM PUBLIC;
 
 -- Permisos mínimos del rol de ejecución: datos propios por RLS, sin DDL, TRUNCATE ni tablas de control
-GRANT USAGE ON SCHEMA garmin TO garmin_runtime, garmin_puente;
-GRANT SELECT ON garmin.users, garmin.roles, garmin.users_roles, garmin.identidades TO garmin_runtime;
-GRANT SELECT, INSERT, UPDATE, DELETE ON garmin.actividades, garmin.diario, garmin.pesos, garmin.bascula,
-    garmin.metricas, garmin.cargas, garmin.notas, garmin.comidas, garmin.seguimiento, garmin.importaciones_pdf,
-    garmin.sesiones_pdf, garmin.publicaciones_pdf, garmin.plan, garmin.plan_historial, garmin.plan_sesiones,
-    garmin.perfil_cuenta, garmin.privacidad_cuenta, garmin.plan_borradores TO garmin_runtime;
-GRANT USAGE ON ALL SEQUENCES IN SCHEMA garmin TO garmin_runtime;
-GRANT EXECUTE ON FUNCTION garmin.usuario_contexto(), garmin.compactar_detalle(JSONB) TO garmin_runtime;
+-- Solo si existen los roles: en Amplify amplify_admin no puede crearlos (ver los roles de base)
+DO $$
+BEGIN
+    IF to_regrole('garmin_runtime') IS NOT NULL AND to_regrole('garmin_puente') IS NOT NULL THEN
+        GRANT USAGE ON SCHEMA garmin TO garmin_runtime, garmin_puente;
+        GRANT SELECT ON garmin.users, garmin.roles, garmin.users_roles, garmin.identidades TO garmin_runtime;
+        GRANT SELECT, INSERT, UPDATE, DELETE ON garmin.actividades, garmin.diario, garmin.pesos, garmin.bascula,
+            garmin.metricas, garmin.cargas, garmin.notas, garmin.comidas, garmin.seguimiento, garmin.importaciones_pdf,
+            garmin.sesiones_pdf, garmin.publicaciones_pdf, garmin.plan, garmin.plan_historial, garmin.plan_sesiones,
+            garmin.perfil_cuenta, garmin.privacidad_cuenta, garmin.plan_borradores TO garmin_runtime;
+        GRANT USAGE ON ALL SEQUENCES IN SCHEMA garmin TO garmin_runtime;
+        GRANT EXECUTE ON FUNCTION garmin.usuario_contexto(), garmin.compactar_detalle(JSONB) TO garmin_runtime;
+    END IF;
+END
+$$;
 
 DO $$
 DECLARE
@@ -282,6 +300,7 @@ BEGIN
                                  'plan_historial', 'plan_sesiones', 'perfil_cuenta', 'privacidad_cuenta',
                                  'plan_borradores'] LOOP
         EXECUTE format('DROP POLICY IF EXISTS propias ON garmin.%I', tabla);
+        CONTINUE WHEN NOT (to_regrole('garmin_runtime') IS NOT NULL AND to_regrole('garmin_puente') IS NOT NULL);
         EXECUTE format('CREATE POLICY propias ON garmin.%I FOR ALL TO garmin_runtime '
                        'USING (user_id = garmin.usuario_contexto()) WITH CHECK (user_id = garmin.usuario_contexto())',
                        tabla);
@@ -289,13 +308,20 @@ BEGIN
 END
 $$;
 DROP POLICY IF EXISTS propio ON garmin.users;
-CREATE POLICY propio ON garmin.users FOR SELECT TO garmin_runtime USING (id = garmin.usuario_contexto());
 DROP POLICY IF EXISTS propios ON garmin.users_roles;
-CREATE POLICY propios ON garmin.users_roles FOR SELECT TO garmin_runtime USING (user_id = garmin.usuario_contexto());
 DROP POLICY IF EXISTS todos ON garmin.roles;
-CREATE POLICY todos ON garmin.roles FOR SELECT TO garmin_runtime USING (true);
 DROP POLICY IF EXISTS propia ON garmin.identidades;
-CREATE POLICY propia ON garmin.identidades FOR SELECT TO garmin_runtime USING (user_id = garmin.usuario_contexto());
+-- Solo si existen los roles: en Amplify amplify_admin no puede crearlos (ver los roles de base)
+DO $$
+BEGIN
+    IF to_regrole('garmin_runtime') IS NOT NULL AND to_regrole('garmin_puente') IS NOT NULL THEN
+        CREATE POLICY propio ON garmin.users FOR SELECT TO garmin_runtime USING (id = garmin.usuario_contexto());
+        CREATE POLICY propios ON garmin.users_roles FOR SELECT TO garmin_runtime USING (user_id = garmin.usuario_contexto());
+        CREATE POLICY todos ON garmin.roles FOR SELECT TO garmin_runtime USING (true);
+        CREATE POLICY propia ON garmin.identidades FOR SELECT TO garmin_runtime USING (user_id = garmin.usuario_contexto());
+    END IF;
+END
+$$;
 -- Puente de identidad y admisión (spec 0106, T016). Solo lo llama el BFF de Amplify con el rol garmin_puente, que no
 -- tiene permiso sobre ninguna tabla: vincula el ID inmutable del proveedor con una cuenta interna exactamente una vez,
 -- con el interruptor de altas y el cupo bajo cerrojo. Nunca correo, contraseña ni token; nunca datos deportivos.
@@ -356,7 +382,14 @@ BEGIN
 END
 $$;
 REVOKE ALL ON FUNCTION garmin.id_opaco(TEXT), garmin.admitir_identidad(TEXT, BOOLEAN) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION garmin.admitir_identidad(TEXT, BOOLEAN) TO garmin_puente;
+-- Solo si existen los roles: en Amplify amplify_admin no puede crearlos (ver los roles de base)
+DO $$
+BEGIN
+    IF to_regrole('garmin_runtime') IS NOT NULL AND to_regrole('garmin_puente') IS NOT NULL THEN
+        GRANT EXECUTE ON FUNCTION garmin.admitir_identidad(TEXT, BOOLEAN) TO garmin_puente;
+    END IF;
+END
+$$;
 -- La cuenta propietaria, para el conector MCP personal (spec 0106, T039): exactamente una o ninguna
 CREATE OR REPLACE FUNCTION garmin.propietario_mcp() RETURNS BIGINT
     LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
@@ -366,7 +399,14 @@ SELECT CASE WHEN count(*) = 1 THEN min(ur.user_id) END
  WHERE r.name = 'ROLE_OWNER' AND coalesce(i.estado, 'activo') = 'activo'
 $$;
 REVOKE ALL ON FUNCTION garmin.propietario_mcp() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION garmin.propietario_mcp() TO garmin_puente;
+-- Solo si existen los roles: en Amplify amplify_admin no puede crearlos (ver los roles de base)
+DO $$
+BEGIN
+    IF to_regrole('garmin_runtime') IS NOT NULL AND to_regrole('garmin_puente') IS NOT NULL THEN
+        GRANT EXECUTE ON FUNCTION garmin.propietario_mcp() TO garmin_puente;
+    END IF;
+END
+$$;
 -- Si se admiten altas ahora y si queda hueco (spec 0106, T023): el BFF lo mira antes de pedir el alta al proveedor
 CREATE OR REPLACE FUNCTION garmin.estado_admision(OUT abierta BOOLEAN, OUT hueco BOOLEAN)
     LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
@@ -378,7 +418,14 @@ SELECT coalesce(bool_or(a.interruptor), false),
   FROM garmin.admision_cuenta a
 $$;
 REVOKE ALL ON FUNCTION garmin.estado_admision() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION garmin.estado_admision() TO garmin_puente;
+-- Solo si existen los roles: en Amplify amplify_admin no puede crearlos (ver los roles de base)
+DO $$
+BEGIN
+    IF to_regrole('garmin_runtime') IS NOT NULL AND to_regrole('garmin_puente') IS NOT NULL THEN
+        GRANT EXECUTE ON FUNCTION garmin.estado_admision() TO garmin_puente;
+    END IF;
+END
+$$;
 -- Cuotas (spec 0106, US4: T042). Todo en la base y atómico: ni contadores en memoria de Next.js ni de Lambda. Los
 -- límites salen de garmin.admision_cuenta.limites; si falta uno, vale 0 (cerrado). Las claves son opacas: hash con la
 -- sal del despliegue, nunca el correo, la IP ni el id en claro.
@@ -545,9 +592,16 @@ REVOKE ALL ON FUNCTION garmin.clave_opaca(TEXT), garmin.limite(TEXT), garmin.res
     garmin.liberar_cuota(TEXT, TEXT, TEXT), garmin.reservar_invocacion(BIGINT, BOOLEAN),
     garmin.liberar_invocacion(BIGINT, TEXT), garmin.reservar_intento(TEXT, TEXT), garmin.intento_correcto(TEXT),
     garmin.operaciones_publicas_abiertas(), garmin.limpiar_cuotas() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION garmin.reservar_invocacion(BIGINT, BOOLEAN), garmin.liberar_invocacion(BIGINT, TEXT),
-    garmin.reservar_intento(TEXT, TEXT), garmin.intento_correcto(TEXT), garmin.limpiar_cuotas() TO garmin_puente;
-GRANT EXECUTE ON FUNCTION garmin.operaciones_publicas_abiertas() TO garmin_runtime;
+-- Solo si existen los roles: en Amplify amplify_admin no puede crearlos (ver los roles de base)
+DO $$
+BEGIN
+    IF to_regrole('garmin_runtime') IS NOT NULL AND to_regrole('garmin_puente') IS NOT NULL THEN
+        GRANT EXECUTE ON FUNCTION garmin.reservar_invocacion(BIGINT, BOOLEAN), garmin.liberar_invocacion(BIGINT, TEXT),
+            garmin.reservar_intento(TEXT, TEXT), garmin.intento_correcto(TEXT), garmin.limpiar_cuotas() TO garmin_puente;
+        GRANT EXECUTE ON FUNCTION garmin.operaciones_publicas_abiertas() TO garmin_runtime;
+    END IF;
+END
+$$;
 -- Informe operativo mínimo para el operador (T046): solo recuentos, sin correos, IP, ids ni datos de salud
 CREATE OR REPLACE FUNCTION garmin.informe_operativo()
     RETURNS TABLE (indicador TEXT, valor BIGINT)
@@ -651,8 +705,15 @@ END
 $$;
 REVOKE ALL ON FUNCTION garmin.borrar_cuenta_propia(), garmin.finalizar_supresion(TEXT), garmin.reaplicar_supresiones()
     FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION garmin.borrar_cuenta_propia() TO garmin_runtime;
-GRANT EXECUTE ON FUNCTION garmin.finalizar_supresion(TEXT) TO garmin_puente;
+-- Solo si existen los roles: en Amplify amplify_admin no puede crearlos (ver los roles de base)
+DO $$
+BEGIN
+    IF to_regrole('garmin_runtime') IS NOT NULL AND to_regrole('garmin_puente') IS NOT NULL THEN
+        GRANT EXECUTE ON FUNCTION garmin.borrar_cuenta_propia() TO garmin_runtime;
+        GRANT EXECUTE ON FUNCTION garmin.finalizar_supresion(TEXT) TO garmin_puente;
+    END IF;
+END
+$$;
 -- <<< 0106 común
 
 -- Vínculo del propietario: ROLE_OWNER (además de los roles que ya tuviera) y, en la nube, su identidad verificada

@@ -18,7 +18,7 @@ def admitir(sujeto, verificado):
     con = connection._abrir()
     try:
         con.run("BEGIN")
-        con.run("SET LOCAL ROLE garmin_puente")
+        connection.asumir_rol(con, "garmin_puente")
         filas = con.run("SELECT user_id, estado, propietario, resultado FROM garmin.admitir_identidad(:s, :v)",
                         s=sujeto, v=bool(verificado))
         con.run("COMMIT")

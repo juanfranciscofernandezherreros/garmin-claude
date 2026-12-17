@@ -23,7 +23,7 @@ def _como_puente(sql, **parametros):
     con = connection._abrir()
     try:
         con.run("BEGIN")
-        con.run("SET LOCAL ROLE garmin_puente")
+        connection.asumir_rol(con, "garmin_puente")
         filas = con.run(sql, **parametros)
         con.run("COMMIT")
         return filas

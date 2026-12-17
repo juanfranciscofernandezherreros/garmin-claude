@@ -369,6 +369,21 @@ def con_rol_runtime():
     return rol == ROL_RUNTIME
 
 
+_ROLES_DISPONIBLES = {}
+
+
+def asumir_rol(con, rol):
+    """`SET LOCAL ROLE rol` si el rol existe y la conexión puede asumirlo. En Amplify, amplify_admin no puede crear
+    roles ni cambiar de rol: allí no hay roles de base y la transacción sigue con el usuario fijado y los filtros por
+    user_id del código. Se mira una vez por proceso y rol."""
+    if rol not in _ROLES_DISPONIBLES:
+        filas = con.run("SELECT EXISTS (SELECT 1 FROM pg_roles r WHERE r.rolname = :r "
+                        "AND pg_has_role(current_user, r.oid, 'MEMBER'))", r=rol)
+        _ROLES_DISPONIBLES[rol] = bool(filas and filas[0][0])
+    if _ROLES_DISPONIBLES[rol]:
+        con.run(f"SET LOCAL ROLE {rol}")
+
+
 class ConAmbito:
     """Una conexión en la que cada transacción lleva el usuario y el rol de ejecución (spec 0106, D03).
 
@@ -383,7 +398,7 @@ class ConAmbito:
     def _aplicar(self):
         if self._usuario is None:
             self._usuario = _usuario_sin_ambito(self._con)
-        self._con.run(f"SET LOCAL ROLE {ROL_RUNTIME}")
+        asumir_rol(self._con, ROL_RUNTIME)
         self._con.run("SELECT set_config('garmin.usuario', :u, true)", u=str(self._usuario))
 
     def run(self, sql, **parametros):

@@ -140,8 +140,12 @@ Se listan los campos explícitos de identidad y claves que cambian o se usan par
 - I/V: no se siembran objetivos ni planificación ajenos; una fuente por usuario.
 - II/III: aislamiento de datos, sesiones, secretos, acceso local y coste; sin apertura automática ni tratamiento de salud antes de aprobar el marco correspondiente.
 - IV/VI: documentación en español y una web conectada; 0105 sigue separado.
-- VII/VIII/IX: CI, pruebas sintéticas, rama del cambio sin push ni despliegue, transferencia a Claude Code y auditoría independiente posterior de Codex.
+- VII/VIII/IX: CI, pruebas sintéticas, rama del cambio sin push ni despliegue, transferencia a un implementador autorizado y auditoría posterior por un agente que no haya implementado cambios del candidato.
 
 **Métricas**: 65 tareas (0 ejecutadas), 28 claves de requisito con cobertura (100 %), 79 referencias de campo distintas; 0 incompatibilidades constitucionales nuevas en el diseño. Cinco condiciones explícitas (tres altas para sus puertas, dos medias). No se declara cumplido SC-010 ni ningún otro SC.
 
-**Siguiente paso**: transferir a Claude Code, validar preflight y comenzar T001, mantener el registro cerrado. El análisis se limita a documentos y no autoriza remediaciones fuera de alcance, acceso real, despliegue, migración ni gasto.
+**Siguiente paso**: elegir Codex o Claude Code como escritor único, validar preflight y comenzar T001, mantener el registro cerrado. El análisis se limita a documentos y no autoriza remediaciones fuera de alcance, acceso real, despliegue, migración ni gasto.
+
+## Actualización por excepción de roles 0106 (2026-12-17)
+
+El propietario aprobó la excepción exclusiva de 0106, documentada en la constitución 12.0.0. Se conservan 65 tareas y cobertura de 28 requisitos. El validador de auditoría actual rechaza a Claude Code por nombre en modo independiente: T006 exige adaptar y ensayar esa regla solo para 0106, comparar contra todos los implementadores declarados, y conservar la regla ordinaria en las demás specs. La auditoría de un candidato implementado por ambos requiere un tercero independiente autorizado; de faltar, se bloquea cierre/integración. No se modifica la aplicación ni el validador en esta fase documental.

@@ -36,7 +36,7 @@ El principal riesgo no es el formulario: la conexión PostgreSQL de Amplify usa 
 
 *Puerta antes de fase 0 y tras fase 1; resultado de revisión del diseño, no de pruebas de implementación.*
 
-| Principio 11.0.0 | Antes de investigación | Después del diseño |
+| Principio (11.0.0, actualizado a 12.0.0 para IX) | Antes de investigación | Después del diseño |
 |---|---|---|
 | I. La media maratón manda | Cumple: objetivo por usuario, sin suponer el del propietario | Cumple: plan ausente, borrador voluntario, objetivo desde el plan propio y cálculos backend |
 | II. Privacidad | Cumple como requisito; riesgo crítico de acceso actual | Cumple en diseño, condicionado a rol/RLS probados, sesión verificada, matriz de las 35 operaciones y preservación de secretos |
@@ -46,7 +46,7 @@ El principal riesgo no es el formulario: la conexión PostgreSQL de Amplify usa 
 | VI. Una interfaz conectada | Cumple: web React; 0105 aparte | Cumple: web y cliente futuro consumen mismos contratos; no se altera VI ni se reintroduce código retirado |
 | VII. Verificado y documentado | Cumple como alcance | Cumple en diseño: CI y auditoría independiente obligatorias, pruebas reales pendientes de implementación |
 | VIII. Git | Cumple: rama propia, hooks activos | Cumple: commitear documentos; sin push, PR, merge ni despliegue |
-| IX. Colaboración | Cumple: Codex planifica | Cumple: Claude implementa tras plan aprobado y transferencia; auditoría independiente posterior de Codex |
+| IX. Colaboración | Cumple: Codex planifica | Cumple: excepción temporal 0106 (constitución 12.0.0): Codex o Claude Code implementan tras plan aprobado y transferencia; un solo escritor; auditor independiente no implementador del candidato |
 
 **Resultado:** diseño admisible, no hay excepción constitucional nueva. Las comprobaciones del entorno gestionado, facturación total, privacidad de terceros, CI, auditoría y autorización de despliegue son puertas no superadas. Si una resulta imposible, se para y se vuelve al diseño; no se justifica un incumplimiento del principio II o III.
 
@@ -117,3 +117,5 @@ No se solicita ninguna excepción de principios. El rol restringido, el ciclo de
 
 - 2026-12-17 — Setup oficial de Spec Kit ejecutado; fases 0 y 1 documentadas. Plan pendiente de aprobación expresa antes de `$speckit-tasks` e implementación. Validaciones del diseño únicamente; no hay código de producción ni infraestructura modificados.
 - 2026-12-17 — El propietario solicita «Vale haz las task» y confirma expresamente «El plan está aprobado también». Aprobación del plan registrada; se autoriza generar tareas y continuar la fase de análisis, sin autorización de publicación ni gasto.
+
+- 2026-12-17 — El propietario aprueba que Codex y Claude Code puedan implementar exclusivamente 0106. Se actualiza la comprobación del principio IX; se mantiene el plan técnico aprobado y las 65 tareas. T001 registra el implementador; T006 adapta y prueba la comprobación de auditoría limitada a esta spec; T063–T065 exigen independencia real respecto de todos los implementadores y hash candidato.

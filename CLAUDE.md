@@ -35,6 +35,7 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en PostgreSQL (
   roles y transferencia en `AGENTS.md`; antes de implementar o reanudar, valida el handoff con `comprobar.py transferencia` cuando exista,
   spec `aprobada` o `en curso` con la spec y el plan aprobados en su registro.
   Sin Codex, Claude hace el flujo completo como siempre.
+- **Excepción aprobada, solo 0106:** en `feature/0106-amplify-multiusuario` Codex y Claude Code pueden implementar y verificar las tareas aprobadas, alternándose mediante handoff y sin escribir simultáneamente. La auditoría independiente del candidato corresponde a un agente que no haya implementado sus cambios; si ambos han contribuido a la implementación, se requiere un tercer auditor independiente autorizado por el propietario. Ver la excepción temporal 0106 de la constitución. Caduca con el cierre de esa spec; el reparto ordinario y todas las demás garantías se conservan.
 
 ## Arrancar y probar
 - Abrir: `Abrir dashboard.bat` (API y web). Sincronizar Garmin, aparte: `Actualizar dashboard.bat` (solo `garmin_sync.py` y `garmin_details.py`).

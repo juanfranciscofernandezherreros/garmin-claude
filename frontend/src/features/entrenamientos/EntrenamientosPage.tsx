@@ -131,12 +131,13 @@ function Entrenamientos() {
     let conProblema = 0;
     try {
       for (const s of paraCrear) {
+        if (s.fecha === null) throw new Error('La sesión no tiene fecha.');
         setAvisoTodos(`Creando ${creadas + repetidas + conProblema + 1} de ${paraCrear.length}…`);
         const r = await publicarSesion(crypto.randomUUID(), {
           importacionId: importacion.importacionId,
           sesionId: s.id,
           confirmada: true,
-          entrenamiento: { nombre: s.nombre, fecha: s.fecha!, deporte: 'carrera', pasos: s.pasos },
+          entrenamiento: { nombre: s.nombre, fecha: s.fecha, deporte: 'carrera', pasos: s.pasos },
         });
         setResultados((previos) => ({ ...previos, [s.id]: r }));
         if (r.duplicada) repetidas += 1;

@@ -75,20 +75,37 @@ jobs:
         working-directory: frontend
         run: npm ci --no-fund
 
-      - name: Web · contrato, tipos, estilo y pruebas
+      - name: Web · contrato
         if: ${{ !cancelled() && steps.web_deps.outcome == 'success' }}
         working-directory: frontend
-        run: |
-          npm run api:check
-          npm run typecheck
-          npm run lint
-          npm run format:check
-          npm run test
+        run: npm run api:check
+
+      - name: Web · tipos
+        if: ${{ !cancelled() && steps.web_deps.outcome == 'success' }}
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: Web · lint
+        if: ${{ !cancelled() && steps.web_deps.outcome == 'success' }}
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Web · formato
+        if: ${{ !cancelled() && steps.web_deps.outcome == 'success' }}
+        working-directory: frontend
+        run: npm run format:check
+
+      - name: Web · pruebas unitarias
+        if: ${{ !cancelled() && steps.web_deps.outcome == 'success' }}
+        working-directory: frontend
+        run: npm run test
 
       - name: Web · compilación conectada
         id: web_build
         if: ${{ !cancelled() && steps.web_deps.outcome == 'success' }}
         working-directory: frontend
+        env:
+          BUILD_OUT_DIR: dist-react
         run: npm run build
 
       - name: Web · navegador y accesibilidad

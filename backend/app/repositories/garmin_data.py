@@ -82,7 +82,7 @@ class BD:
         filas = self.run(
             "INSERT INTO garmin.actividades (user_id, id, inicio, tipo, nombre, distancia_m, duracion_s, fc_media, calorias, datos, detalle) "
             "VALUES (:u, :id, CAST(:inicio AS TIMESTAMP), :tipo, :nombre, :dist, :dur, :fc, :cal, CAST(:datos AS JSONB), CAST(:detalle AS JSONB)) "
-            "ON CONFLICT (id) DO UPDATE SET inicio=EXCLUDED.inicio, tipo=EXCLUDED.tipo, nombre=EXCLUDED.nombre, "
+            "ON CONFLICT (user_id, id) DO UPDATE SET inicio=EXCLUDED.inicio, tipo=EXCLUDED.tipo, nombre=EXCLUDED.nombre, "
             "distancia_m=EXCLUDED.distancia_m, duracion_s=EXCLUDED.duracion_s, fc_media=EXCLUDED.fc_media, "
             "calorias=EXCLUDED.calorias, datos=EXCLUDED.datos, "
             "detalle=COALESCE(EXCLUDED.detalle, garmin.actividades.detalle), actualizado=now() "

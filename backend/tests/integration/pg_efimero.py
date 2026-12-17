@@ -53,6 +53,7 @@ class BaseEfimera(unittest.TestCase):
         _orden(*base, "-d", "postgres", "-c", "CREATE DATABASE garmin")
         _orden(*base, "-d", "garmin", "-f", str(ESQUEMA))
         cls.psql = (*base, "-d", "garmin")
+        cls.psql_base, cls.puerto = base, puerto  # spec 0106: bases adicionales del mismo clúster
         _orden(*base, "-d", "garmin", "-c",
                f"INSERT INTO garmin.users (username) VALUES ('{USUARIO}'), ('{OTRO}')")
         entorno = mock.patch.dict(os.environ, {

@@ -4,7 +4,7 @@ import re
 
 PATRON_CADENA = re.compile(r"(postgres(?:ql)?://[^:/\s]+:)[^@\s]*@", re.IGNORECASE)
 # Spec 0106 (T046): ni correos ni direcciones IP en los registros, aunque lleguen dentro de un mensaje
-PATRON_CORREO = re.compile(r"[^\s@<>()\[\]\"',;:]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+PATRON_CORREO = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 PATRON_IP = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"
                        r"|(?<![\w:])(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4}(?![\w:])"
                        r"|(?<![\w:])(?:[0-9a-f]{1,4}:)*[0-9a-f]{0,4}::(?:[0-9a-f]{1,4}:)*[0-9a-f]{0,4}(?![\w:])",

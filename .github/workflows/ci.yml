@@ -70,10 +70,13 @@ jobs:
 
       # Web de React (spec 0093). Solo fixtures inventados: sin base, sin Garmin y sin datos
       - name: Web · dependencias fijadas
+        id: web_deps
+        if: ${{ !cancelled() }}
         working-directory: frontend
         run: npm ci --no-fund
 
       - name: Web · contrato, tipos, estilo y pruebas
+        if: ${{ !cancelled() && steps.web_deps.outcome == 'success' }}
         working-directory: frontend
         run: |
           npm run api:check
@@ -83,10 +86,13 @@ jobs:
           npm run test
 
       - name: Web · compilación conectada
+        id: web_build
+        if: ${{ !cancelled() && steps.web_deps.outcome == 'success' }}
         working-directory: frontend
         run: npm run build
 
       - name: Web · navegador y accesibilidad
+        if: ${{ !cancelled() && steps.web_build.outcome == 'success' }}
         working-directory: frontend
         env:
           PLAYWRIGHT_CHANNEL: chromium
@@ -95,5 +101,6 @@ jobs:
           npm run test:e2e
 
       - name: Web · vulnerabilidades de las dependencias que se publican
+        if: ${{ !cancelled() && steps.web_deps.outcome == 'success' }}
         working-directory: frontend
         run: npm audit --omit=dev --audit-level=high

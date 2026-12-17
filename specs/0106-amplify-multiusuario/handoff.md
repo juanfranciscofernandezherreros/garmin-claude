@@ -2,16 +2,16 @@
 
 - **Spec**: 0106-amplify-multiusuario
 - **Rama**: feature/0106-amplify-multiusuario
-- **Copia oficial**: /workspace/scratch/b0b4b2271e2c/garmin-claude
+- **Copia oficial**: .
 - **Agente emisor**: Codex
 - **Agente receptor**: Codex (escritor activo; Claude Code también autorizado mediante transferencia)
 - **Estado**: implementación
 - **Fase completada**: preparación local T001–T006. Evidencias en la carpeta evidencias. Pruebas gestionadas y CI remota pendientes.
 - **Siguiente tarea autorizada**: T007, preparar las pruebas de migración antes de SQL.
-- **Commit base**: 07b6d99339e96e37631f7e45edd1ce7b303a0b82
+- **Commit base**: ddf777b3cb1c8d620302764212be11e023eb137b
 - **Aprobaciones**: spec y plan aprobados expresamente por el propietario el 2026-12-17, según registro de la spec; autorización expresa para implementar Codex y Claude Code exclusivamente en 0106. No se autoriza publicación, integración, migración real, apertura pública ni gasto.
 - **Comprobaciones**: setup oficial de tareas y prerrequisitos de análisis de Spec Kit, trazabilidad 28/28, 65 tareas consecutivas pendientes, hooks activos y comprobación de formato del registro de aprobaciones. Transferencia local verificada en Linux. Windows pendiente.
-- **Bloqueos**: rol efectivo de Amplify, coste total y revisión de privacidad pendientes para apertura; revisar T038 antes de afectar al comportamiento de la ruta. No acceder a datos reales, secretos, Garmin, OpenAI ni facturación desde el agente; no activar servicios o planes de pago. Si se usa otra copia, actualizar la ruta y validar el handoff antes de editar.
+- **Bloqueos**: rol efectivo de Amplify, coste total y revisión de privacidad pendientes para apertura; revisar T038 antes de afectar al comportamiento de la ruta. No acceder a datos reales, secretos, Garmin, OpenAI ni facturación desde el agente; no activar servicios o planes de pago. Ejecutar la validación desde la raíz de la copia de trabajo y comprobar rama, commit y escritor antes de editar.
 - **Implementadores del candidato**: Codex
 - **Fecha**: 2026-12-17
 

@@ -41,7 +41,8 @@ const NUEVA = {
   },
   vistas: { ...casos.vistas.cuerpo, views: null, estado_datos: 'sin_datos', estado_plan: 'ausente' },
 };
-let borradorNueva = null;
+// Cada caso de Playwright tiene su propio borrador; dos tamaños de pantalla pueden ejecutarse en paralelo.
+const borradoresNuevos = new Map();
 
 // Spec 0106 (T054): la cuenta de /nueva/. Exportar y eliminar piden reautenticación la primera vez.
 let cuentaNueva = {
@@ -78,6 +79,8 @@ function cuerpoDe(req, alTerminar) {
 
 function apiNueva(req, res, ruta) {
   const [rutaSola, consulta] = ruta.split('?');
+  const idBorrador = req.headers['x-e2e-borrador'] ?? 'default';
+  const borradorNueva = borradoresNuevos.get(idBorrador);
   if (rutaSola === 'cuenta' && req.method === 'GET') return responder(res, 200, cuentaNueva);
   if (rutaSola === 'cuenta' && req.method === 'PATCH')
     return cuerpoDe(req, (d) => {
@@ -123,12 +126,14 @@ function apiNueva(req, res, ruta) {
     req.on('data', (d) => (texto += d));
     return req.on('end', () => {
       const { expected_version, datos } = JSON.parse(texto);
-      if (expected_version !== (borradorNueva?.version ?? 0))
+      const actual = borradoresNuevos.get(idBorrador);
+      if (expected_version !== (actual?.version ?? 0))
         return responder(res, 409, { code: 'conflicto', message: 'Ha cambiado.' });
-      const contenido = { ...(borradorNueva?.contenido ?? {}) };
+      const contenido = { ...(actual?.contenido ?? {}) };
       contenido[m[1]] = { ...(contenido[m[1]] ?? {}), [m[2]]: datos };
-      borradorNueva = { version: expected_version + 1, contenido };
-      return responder(res, 200, borradorNueva);
+      const actualizado = { version: expected_version + 1, contenido };
+      borradoresNuevos.set(idBorrador, actualizado);
+      return responder(res, 200, actualizado);
     });
   }
   if (ruta === 'plan/borrador/publicar')

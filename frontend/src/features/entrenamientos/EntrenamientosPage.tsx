@@ -7,14 +7,7 @@ import { EmptyState } from '@/components/common/States';
 import { useEstado } from '@/data/queries';
 import { Button } from '@/components/ui/button';
 import { fDiaLargo } from '@/utils/format';
-import {
-  interpretarPdf,
-  MAXIMO_PDF_BYTES,
-  publicarSesion,
-  type Importacion,
-  type Resultado,
-  type Sesion,
-} from './api';
+import { interpretarPdf, MAXIMO_PDF_BYTES, publicarSesion, type Importacion, type Resultado, type Sesion } from './api';
 import { textoPaso } from './pasos';
 import { Pendientes } from './Pendientes';
 import { RevisionSesion } from './RevisionSesion';
@@ -82,7 +75,11 @@ function Fila({ sesion, resultado, ocupado, onElegir }: PropsFila) {
 export function EntrenamientosPage() {
   const capacidades = useEstado().data?.capabilities;
   if (capacidades?.interpretar_pdf === false) {
-    return <EmptyState>La importación de entrenamientos y la conexión con Garmin no están disponibles para tu cuenta.</EmptyState>;
+    return (
+      <EmptyState>
+        La importación de entrenamientos y la conexión con Garmin no están disponibles para tu cuenta.
+      </EmptyState>
+    );
   }
   return <Entrenamientos />;
 }

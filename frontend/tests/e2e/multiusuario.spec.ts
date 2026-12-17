@@ -7,6 +7,7 @@ import { sobrante, vigilar } from './comun';
 for (const ancho of [1280, 375]) {
   test(`cuenta nueva: cómo empezar y borrador propio a ${ancho} px`, async ({ page }) => {
     const { errores, ajenas } = vigilar(page);
+    await page.setExtraHTTPHeaders({ 'x-e2e-borrador': `${test.info().testId}-${test.info().retry}` });
     await page.setViewportSize({ width: ancho, height: 900 });
     await page.goto('/nueva/index.html#/hoy');
     await expect(page.getByRole('heading', { name: 'Crea tu planificación' })).toBeVisible();
@@ -14,6 +15,7 @@ for (const ancho of [1280, 375]) {
     await expect(page.getByRole('button', { name: /Sincronizar/ })).toHaveCount(0);
     expect(await sobrante(page)).toBeLessThanOrEqual(0);
     expect((await new AxeBuilder({ page }).include('main').analyze()).violations.map((v) => v.id)).toEqual([]);
+    await expect(page.getByText('El borrador está vacío.')).toBeVisible();
     await page.getByLabel('Clave').fill('media');
     await page.getByLabel('Datos (JSON)').fill('{"nombre": "Carrera inventada"}');
     await page.getByRole('button', { name: 'Guardar en el borrador' }).click();

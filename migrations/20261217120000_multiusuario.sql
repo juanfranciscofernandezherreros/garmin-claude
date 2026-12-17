@@ -1,5 +1,6 @@
 -- 0106. Acceso multiusuario en la base de Amplify: el mismo contenido que backend/db/migrations/0106_multiusuario.sql.
--- No se aplica sin autorización expresa del propietario (spec 0106, puerta G).
+-- No se aplica en producción sin autorización expresa del propietario (spec 0106, puerta G).
+-- En una rama nueva de Amplify sin usuarios se puede crear el esquema sin propietario, sin sembrar cuentas ni abrir altas.
 -- Spec 0106: acceso multiusuario. Migración aditiva sobre una base con el esquema anterior (0103/0102). Se aplica UNA
 -- vez, entera dentro de una transacción, tras una copia verificada y con las sincronizaciones paradas:
 --   psql -1 -v ON_ERROR_STOP=1 -c "SELECT set_config('garmin.propietario', '<usuario>', true)" -f 0106_multiusuario.sql
@@ -18,6 +19,13 @@ BEGIN
                     WHERE c.conname = 'actividades_pkey' AND c.conrelid = 'garmin.actividades'::regclass
                       AND c.conkey = ARRAY[a.attnum] AND a.attname = 'id') THEN
         RAISE EXCEPTION '0106: la migración ya está aplicada (la clave de garmin.actividades ya no es id)';
+    END IF;
+    -- Una rama preview recién inicializada no tiene datos ni cuenta propietaria. Solo en ese caso se puede
+    -- crear el esquema sin vincular ninguna identidad. Una base con usuarios sigue exigiendo identidad inequívoca.
+    LOCK TABLE garmin.users IN SHARE ROW EXCLUSIVE MODE;
+    IF nombre IS NULL AND NOT EXISTS (SELECT 1 FROM garmin.users) THEN
+        PERFORM set_config('garmin.migracion_propietario', '', true);
+        RETURN;
     END IF;
     IF nombre IS NULL THEN
         IF (SELECT count(*) FROM garmin.users WHERE username LIKE 'auth:%') <> 1 THEN
@@ -649,7 +657,9 @@ GRANT EXECUTE ON FUNCTION garmin.finalizar_supresion(TEXT) TO garmin_puente;
 
 -- Vínculo del propietario: ROLE_OWNER (además de los roles que ya tuviera) y, en la nube, su identidad verificada
 INSERT INTO garmin.users_roles (user_id, role_id)
-SELECT current_setting('garmin.migracion_propietario')::bigint, id FROM garmin.roles WHERE name = 'ROLE_OWNER';
+SELECT nullif(current_setting('garmin.migracion_propietario', true), '')::bigint, id
+  FROM garmin.roles WHERE name = 'ROLE_OWNER'
+    AND nullif(current_setting('garmin.migracion_propietario', true), '') IS NOT NULL;
 INSERT INTO garmin.identidades (user_id, auth_subject)
 SELECT id, substr(username, 6) FROM garmin.users
- WHERE id = current_setting('garmin.migracion_propietario')::bigint AND username LIKE 'auth:%';
+ WHERE id = nullif(current_setting('garmin.migracion_propietario', true), '')::bigint AND username LIKE 'auth:%';

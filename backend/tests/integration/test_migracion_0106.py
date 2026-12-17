@@ -104,6 +104,23 @@ class Migracion0106(BaseEfimera):
         self.assertEqual(self.q(HUELLA), antes)
         self.assertEqual(self.q("SELECT user_id, auth_subject, estado FROM garmin.identidades"), [f"1|{SUJETO}|activo"])
 
+    def test_rama_nueva_de_amplify_sin_propietario_no_abre_altas(self):
+        self.migrar(fichero=MIGRACION_NUBE)
+        self.assertEqual(self.q("SELECT count(*) FROM garmin.users"), ["0"])
+        self.assertEqual(self.q("SELECT count(*) FROM garmin.identidades"), ["0"])
+        self.assertEqual(self.q("SELECT count(*) FROM garmin.users_roles"), ["0"])
+        self.assertEqual(self.q("SELECT interruptor FROM garmin.admision_cuenta"), ["f"])
+        self.assertEqual(self.q("SELECT garmin.propietario_mcp() IS NULL"), ["t"])
+        self.assertEqual(self.q("SELECT resultado FROM garmin.admitir_identidad('preview-sintetico', true)"),
+                         ["cerrada"])
+
+    def test_nube_con_usuarios_sin_vinculo_no_migra(self):
+        self.datos()
+        antes = self.q(HUELLA)
+        self.assertIn("0106", self.migrar(fichero=MIGRACION_NUBE, fallo=True))
+        self.assertEqual(self.q(HUELLA), antes)
+        self.assertEqual(self.q("SELECT to_regclass('garmin.identidades') IS NULL"), ["t"])
+
     def test_vinculo_ausente_o_ambiguo_no_cambia_nada(self):
         casos = {
             "sin vínculo auth: ni propietario": ("'propietario-local'", None, None),

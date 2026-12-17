@@ -333,7 +333,11 @@ CREATE TABLE IF NOT EXISTS garmin.admision_cuenta (
     unica BOOLEAN PRIMARY KEY DEFAULT true CHECK (unica),
     interruptor BOOLEAN NOT NULL DEFAULT false,
     version INTEGER NOT NULL DEFAULT 1 CHECK (version >= 1),
-    limites JSONB NOT NULL DEFAULT '{"cuentas": 10}'::jsonb CHECK (jsonb_typeof(limites) = 'object'),
+    -- Topes propuestos en costes.md. Operaciones públicas cerradas y sin evidencia de coste: hasta que el propietario
+    -- acredite el saldo (evidencia_hasta) y lo autorice, ninguna cuenta ordinaria invoca la Lambda.
+    limites JSONB NOT NULL DEFAULT '{"cuentas": 10, "operaciones_publicas": false, "invocaciones_mes": 4000,
+        "invocaciones_usuario_mes": 400, "por_minuto_usuario": 10, "en_curso_usuario": 2, "en_curso_global": 4,
+        "correos_dia": 20, "intentos_15min": 5}'::jsonb CHECK (jsonb_typeof(limites) = 'object'),
     sal TEXT NOT NULL DEFAULT md5(random()::text || clock_timestamp()::text),
     actualizado TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -342,7 +346,7 @@ INSERT INTO garmin.admision_cuenta (unica) VALUES (true) ON CONFLICT (unica) DO 
 -- Contadores por clave opaca (hash con sal; nunca correo ni IP), unidad y periodo UTC. Reserva antes de consumir.
 CREATE TABLE IF NOT EXISTS garmin.cuotas_uso (
     clave_opaca TEXT NOT NULL CHECK (clave_opaca ~ '^(global|[0-9a-f]{64})$'),
-    unidad TEXT NOT NULL CHECK (unidad ~ '^[a-z_]{1,32}$'),
+    unidad TEXT NOT NULL CHECK (unidad ~ '^[a-z0-9_]{1,32}$'),
     periodo_utc TEXT NOT NULL CHECK (periodo_utc ~ '^(D[0-9]{4}-[0-9]{2}-[0-9]{2}|M[0-9]{4}-[0-9]{2})$'),
     contador INTEGER NOT NULL DEFAULT 0 CHECK (contador >= 0),
     reservado INTEGER NOT NULL DEFAULT 0 CHECK (reservado >= 0),
@@ -599,6 +603,197 @@ SELECT coalesce(bool_or(a.interruptor), false),
 $$;
 REVOKE ALL ON FUNCTION garmin.estado_admision() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION garmin.estado_admision() TO garmin_puente;
+-- Cuotas (spec 0106, US4: T042). Todo en la base y atómico: ni contadores en memoria de Next.js ni de Lambda. Los
+-- límites salen de garmin.admision_cuenta.limites; si falta uno, vale 0 (cerrado). Las claves son opacas: hash con la
+-- sal del despliegue, nunca el correo, la IP ni el id en claro.
+CREATE OR REPLACE FUNCTION garmin.clave_opaca(texto TEXT) RETURNS TEXT
+    LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+SELECT encode(sha256(convert_to((SELECT a.sal FROM garmin.admision_cuenta a) || ':' || texto, 'UTF8')), 'hex')
+$$;
+
+CREATE OR REPLACE FUNCTION garmin.limite(nombre TEXT) RETURNS INTEGER
+    LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+SELECT CASE WHEN a.limites ->> nombre ~ '^[0-9]{1,9}$' THEN (a.limites ->> nombre)::int ELSE 0 END
+  FROM garmin.admision_cuenta a
+$$;
+
+-- Suma `cantidad` al contador si no pasa de `tope`. Todo o nada: si una falla, no se reserva ninguna.
+CREATE OR REPLACE FUNCTION garmin.reservar_cuotas(reservas JSONB) RETURNS BOOLEAN
+    LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+    r RECORD;
+BEGIN
+    FOR r IN SELECT * FROM jsonb_to_recordset(reservas)
+                 AS x(clave TEXT, unidad TEXT, periodo TEXT, tope INTEGER, caduca TIMESTAMPTZ, cantidad INTEGER) LOOP
+        IF r.tope IS NULL OR r.cantidad IS NULL OR r.cantidad < 1 OR r.cantidad > r.tope THEN
+            RAISE EXCEPTION 'sin cuota' USING ERRCODE = 'P0001';
+        END IF;
+        INSERT INTO garmin.cuotas_uso AS c (clave_opaca, unidad, periodo_utc, contador, caducidad)
+        VALUES (r.clave, r.unidad, r.periodo, r.cantidad, r.caduca)
+        ON CONFLICT (clave_opaca, unidad, periodo_utc) DO UPDATE
+            SET contador = CASE WHEN c.caducidad < now() THEN EXCLUDED.contador ELSE c.contador + EXCLUDED.contador END,
+                caducidad = EXCLUDED.caducidad
+            WHERE (CASE WHEN c.caducidad < now() THEN 0 ELSE c.contador END) + EXCLUDED.contador <= r.tope;
+        IF NOT FOUND THEN
+            RAISE EXCEPTION 'sin cuota' USING ERRCODE = 'P0001';
+        END IF;
+    END LOOP;
+    RETURN true;
+EXCEPTION WHEN raise_exception THEN
+    RETURN false;  -- deshace lo reservado en este bloque
+END
+$$;
+
+-- Devuelve una unidad «en curso» (concurrencia). Los contadores mensuales nunca se devuelven: un intento cuenta entero.
+CREATE OR REPLACE FUNCTION garmin.liberar_cuota(clave TEXT, unidad TEXT, periodo TEXT) RETURNS VOID
+    LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
+UPDATE garmin.cuotas_uso SET contador = greatest(contador - 1, 0)
+ WHERE clave_opaca = clave AND cuotas_uso.unidad = liberar_cuota.unidad AND periodo_utc = periodo
+   AND cuotas_uso.unidad LIKE 'en_curso%'
+$$;
+
+-- Admisión de una invocación de la Lambda (BFF y MCP, T044). La cuenta propietaria siempre cuenta (para conciliar) y no
+-- se bloquea por los topes públicos; una cuenta ordinaria necesita operaciones públicas abiertas, evidencia de coste
+-- vigente y hueco en el mes, en su mes, en el minuto y en curso. Devuelve 'ok' o el motivo.
+CREATE OR REPLACE FUNCTION garmin.reservar_invocacion(usuario BIGINT, propietario BOOLEAN)
+    RETURNS TABLE (resultado TEXT, periodo TEXT)
+    LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+    a garmin.admision_cuenta%ROWTYPE;
+    ahora TIMESTAMPTZ := now();
+    mes TEXT := 'M' || to_char(ahora AT TIME ZONE 'UTC', 'YYYY-MM');
+    dia TEXT := 'D' || to_char(ahora AT TIME ZONE 'UTC', 'YYYY-MM-DD');
+    fin_mes TIMESTAMPTZ := (date_trunc('month', ahora AT TIME ZONE 'UTC') + interval '1 month') AT TIME ZONE 'UTC';
+    minuto TEXT := 'en_curso';
+    yo TEXT := garmin.clave_opaca('u:' || usuario);
+BEGIN
+    SELECT * INTO a FROM garmin.admision_cuenta;
+    IF propietario THEN
+        PERFORM garmin.reservar_cuotas(jsonb_build_array(jsonb_build_object(
+            'clave', 'global', 'unidad', 'propietario', 'periodo', mes, 'tope', 2000000000, 'caduca', fin_mes,
+            'cantidad', 1)));
+        RETURN QUERY SELECT 'ok'::text, dia;
+        RETURN;
+    END IF;
+    IF a.unica IS NULL OR coalesce((a.limites ->> 'operaciones_publicas')::boolean, false) IS NOT TRUE THEN
+        RETURN QUERY SELECT 'cerrado'::text, dia;
+        RETURN;
+    END IF;
+    IF NOT (a.limites ->> 'evidencia_hasta' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}')
+       OR (a.limites ->> 'evidencia_hasta')::timestamptz < ahora THEN
+        RETURN QUERY SELECT 'sin_evidencia'::text, dia;
+        RETURN;
+    END IF;
+    minuto := 'minuto_' || to_char(ahora AT TIME ZONE 'UTC', 'HH24MI');
+    IF NOT garmin.reservar_cuotas(jsonb_build_array(
+        jsonb_build_object('clave', 'global', 'unidad', 'publicas', 'periodo', mes,
+                           'tope', garmin.limite('invocaciones_mes'), 'caduca', fin_mes, 'cantidad', 1),
+        jsonb_build_object('clave', yo, 'unidad', 'publicas', 'periodo', mes,
+                           'tope', garmin.limite('invocaciones_usuario_mes'), 'caduca', fin_mes, 'cantidad', 1),
+        jsonb_build_object('clave', yo, 'unidad', minuto, 'periodo', dia,
+                           'tope', garmin.limite('por_minuto_usuario'), 'caduca', ahora + interval '2 minutes', 'cantidad', 1),
+        jsonb_build_object('clave', yo, 'unidad', 'en_curso', 'periodo', dia,
+                           'tope', garmin.limite('en_curso_usuario'), 'caduca', ahora + interval '1 minute', 'cantidad', 1),
+        jsonb_build_object('clave', 'global', 'unidad', 'en_curso', 'periodo', dia,
+                           'tope', garmin.limite('en_curso_global'), 'caduca', ahora + interval '1 minute', 'cantidad', 1))) THEN
+        RETURN QUERY SELECT 'cupo'::text, dia;
+        RETURN;
+    END IF;
+    RETURN QUERY SELECT 'ok'::text, dia;
+END
+$$;
+
+CREATE OR REPLACE FUNCTION garmin.liberar_invocacion(usuario BIGINT, periodo TEXT) RETURNS VOID
+    LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
+SELECT garmin.liberar_cuota(garmin.clave_opaca('u:' || usuario), 'en_curso', periodo);
+SELECT garmin.liberar_cuota('global', 'en_curso', periodo);
+$$;
+
+-- Intentos de autenticación (T042): correos al día en total y por clave (correo o red, ya resumidos), y entradas
+-- por clave en 15 minutos. `clave` es un texto que se resume aquí con la sal; no se guarda.
+CREATE OR REPLACE FUNCTION garmin.reservar_intento(accion TEXT, clave TEXT) RETURNS BOOLEAN
+    LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+    ahora TIMESTAMPTZ := now();
+    dia TEXT := 'D' || to_char(ahora AT TIME ZONE 'UTC', 'YYYY-MM-DD');
+    franja TEXT := 'f' || (extract(hour FROM ahora AT TIME ZONE 'UTC')::int * 4
+                           + extract(minute FROM ahora AT TIME ZONE 'UTC')::int / 15);
+    opaca TEXT := garmin.clave_opaca(accion || ':' || coalesce(clave, ''));
+BEGIN
+    IF accion NOT IN ('registro', 'correo', 'login') THEN
+        RETURN false;
+    END IF;
+    IF accion = 'login' THEN
+        RETURN garmin.reservar_cuotas(jsonb_build_array(jsonb_build_object(
+            'clave', opaca, 'unidad', 'login_' || franja, 'periodo', dia, 'tope', garmin.limite('intentos_15min'),
+            'caduca', ahora + interval '20 minutes', 'cantidad', 1)));
+    END IF;
+    RETURN garmin.reservar_cuotas(jsonb_build_array(
+        jsonb_build_object('clave', 'global', 'unidad', 'correos', 'periodo', dia, 'tope', garmin.limite('correos_dia'),
+                           'caduca', ahora + interval '1 day', 'cantidad', 1),
+        jsonb_build_object('clave', opaca, 'unidad', 'intentos_' || franja, 'periodo', dia,
+                           'tope', garmin.limite('intentos_15min'), 'caduca', ahora + interval '20 minutes', 'cantidad', 1)));
+END
+$$;
+
+-- Una entrada correcta devuelve su intento: el límite es de fallos seguidos
+CREATE OR REPLACE FUNCTION garmin.intento_correcto(clave TEXT) RETURNS VOID
+    LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+    ahora TIMESTAMPTZ := now();
+BEGIN
+    UPDATE garmin.cuotas_uso SET contador = 0
+     WHERE clave_opaca = garmin.clave_opaca('login:' || coalesce(clave, '')) AND unidad LIKE 'login_f%'
+       AND periodo_utc = 'D' || to_char(ahora AT TIME ZONE 'UTC', 'YYYY-MM-DD');
+END
+$$;
+
+-- Comprobación defensiva de la Lambda (T044): una cuenta ordinaria solo con operaciones públicas abiertas y evidencia
+-- de coste vigente. No reserva: eso lo hizo el BFF.
+CREATE OR REPLACE FUNCTION garmin.operaciones_publicas_abiertas() RETURNS BOOLEAN
+    LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+SELECT coalesce(bool_and(coalesce((a.limites ->> 'operaciones_publicas')::boolean, false)
+                AND a.limites ->> 'evidencia_hasta' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}'
+                AND (a.limites ->> 'evidencia_hasta')::timestamptz >= now()), false)
+  FROM garmin.admision_cuenta a
+$$;
+
+-- Limpieza de contadores vencidos (la llama el puente de vez en cuando; nunca borra un mes en curso)
+CREATE OR REPLACE FUNCTION garmin.limpiar_cuotas() RETURNS INTEGER
+    LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
+WITH borradas AS (DELETE FROM garmin.cuotas_uso WHERE caducidad < now() - interval '1 day' RETURNING 1)
+SELECT count(*)::int FROM borradas
+$$;
+
+REVOKE ALL ON FUNCTION garmin.clave_opaca(TEXT), garmin.limite(TEXT), garmin.reservar_cuotas(JSONB),
+    garmin.liberar_cuota(TEXT, TEXT, TEXT), garmin.reservar_invocacion(BIGINT, BOOLEAN),
+    garmin.liberar_invocacion(BIGINT, TEXT), garmin.reservar_intento(TEXT, TEXT), garmin.intento_correcto(TEXT),
+    garmin.operaciones_publicas_abiertas(), garmin.limpiar_cuotas() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION garmin.reservar_invocacion(BIGINT, BOOLEAN), garmin.liberar_invocacion(BIGINT, TEXT),
+    garmin.reservar_intento(TEXT, TEXT), garmin.intento_correcto(TEXT), garmin.limpiar_cuotas() TO garmin_puente;
+GRANT EXECUTE ON FUNCTION garmin.operaciones_publicas_abiertas() TO garmin_runtime;
+-- Informe operativo mínimo para el operador (T046): solo recuentos, sin correos, IP, ids ni datos de salud
+CREATE OR REPLACE FUNCTION garmin.informe_operativo()
+    RETURNS TABLE (indicador TEXT, valor BIGINT)
+    LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+SELECT 'cuentas_ordinarias', count(*) FROM garmin.identidades i WHERE NOT EXISTS (
+    SELECT 1 FROM garmin.users_roles ur JOIN garmin.roles r ON r.id = ur.role_id
+     WHERE ur.user_id = i.user_id AND r.name = 'ROLE_OWNER')
+UNION ALL SELECT 'cuentas_suspendidas_o_borrando', count(*) FROM garmin.identidades WHERE estado <> 'activo'
+UNION ALL SELECT 'supresiones_pendientes', count(*) FROM garmin.supresiones WHERE estado <> 'completada'
+UNION ALL SELECT 'invocaciones_publicas_mes', coalesce(sum(contador), 0) FROM garmin.cuotas_uso
+ WHERE clave_opaca = 'global' AND unidad = 'publicas'
+   AND periodo_utc = 'M' || to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM')
+UNION ALL SELECT 'invocaciones_propietario_mes', coalesce(sum(contador), 0) FROM garmin.cuotas_uso
+ WHERE clave_opaca = 'global' AND unidad = 'propietario'
+   AND periodo_utc = 'M' || to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM')
+UNION ALL SELECT 'correos_hoy', coalesce(sum(contador), 0) FROM garmin.cuotas_uso
+ WHERE clave_opaca = 'global' AND unidad = 'correos'
+   AND periodo_utc = 'D' || to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD')
+UNION ALL SELECT 'bytes_esquema', coalesce(sum(pg_total_relation_size(c.oid)), 0) FROM pg_class c
+ WHERE c.relnamespace = 'garmin'::regnamespace AND c.relkind IN ('r', 'm', 't')
+$$;
+REVOKE ALL ON FUNCTION garmin.informe_operativo() FROM PUBLIC;
 -- <<< 0106 común
 
 ALTER TABLE garmin.users ENABLE ROW LEVEL SECURITY;

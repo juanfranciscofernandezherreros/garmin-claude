@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { admitir, identidadActiva, propietarioMcp } from './identidades.mjs';
-import { eventoPanel } from './panel.mjs';
+import { configurado, eventoPanel } from './panel.mjs';
 
 function base(filas) {
   const vistas = [];
@@ -57,4 +57,21 @@ test('evento v2: identidad del servidor, request_id aleatorio y sin campos del c
     assert.throws(() => eventoPanel(malo, 'web', {}));
   }
   assert.throws(() => eventoPanel({ user_id: 2, rol: 'usuario' }, 'cli', {}));
+});
+
+test('la cuenta ordinaria solo usa la función pública; sin ella, ninguna', () => {
+  const antes = { ...process.env };
+  try {
+    process.env.AMPLIFY_BACKEND_BRANCH_ARN = 'arn:aws:amplifygen3:eu-west-1:123456789012:app/a/environment/e/branch/b';
+    process.env.GARMIN_LAMBDA_PANEL = 'garmin-claude-panel';
+    delete process.env.GARMIN_LAMBDA_PANEL_PUBLICO;
+    assert.equal(configurado('propietario').funcion, 'garmin-claude-panel');
+    assert.equal(configurado('usuario'), null);
+    process.env.GARMIN_LAMBDA_PANEL_PUBLICO = 'garmin-claude-panel-publico';
+    assert.equal(configurado('usuario').funcion, 'garmin-claude-panel-publico');
+  } finally {
+    for (const k of ['AMPLIFY_BACKEND_BRANCH_ARN', 'GARMIN_LAMBDA_PANEL', 'GARMIN_LAMBDA_PANEL_PUBLICO']) {
+      if (k in antes) process.env[k] = antes[k]; else delete process.env[k];
+    }
+  }
 });

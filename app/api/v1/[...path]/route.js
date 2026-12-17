@@ -6,6 +6,7 @@ import { createHmac, randomBytes } from 'node:crypto';
 import { transaccion } from '../../../_lib/base.mjs';
 import { autorizar } from '../../../_lib/autorizacion.mjs';
 import { atenderAuth, COOKIE, identidadDeSesion, quitarCookie, RUTAS_AUTH } from '../../../_lib/auth.mjs';
+import { intentoCorrecto, MOTIVOS, reservarIntento, reservarInvocacion } from '../../../_lib/cuotas.mjs';
 import { admitir, estadoAdmision } from '../../../_lib/identidades.mjs';
 import { proveedorAmplify } from '../../../_lib/sesion.mjs';
 import { configurado, eventoPanel, invocarPanel } from '../../../_lib/panel.mjs';
@@ -48,7 +49,7 @@ const LIMITE_PDF = 4_000_000;  // MAXIMO_PDF_NUBE_BYTES del backend (D6)
 
 // La petición, tal como la espera app/lambda_handler.py, y su respuesta.
 async function alPanel(request, origin, identidad) {
-  if (!configurado()) return fallo(503, 'sin_base', 'El panel no está configurado.');
+  if (!configurado(identidad.rol)) return fallo(503, 'cerrado', 'El servicio no está disponible para tu cuenta en este momento.');
   const { pathname, search } = new URL(request.url);
   if (!autorizar(request.method, pathname, identidad.rol, 'web')) return fallo(403, 'prohibido', 'Operación no permitida.');
   const esPdf = request.method === 'POST' && pathname === RUTA_PDF;
@@ -78,7 +79,15 @@ async function alPanel(request, origin, identidad) {
     if (!process.env.OPENAI_API_KEY) return fallo(503, 'sin_ia', 'Falta la clave de OpenAI en producción.');
     evento.clave_ia = process.env.OPENAI_API_KEY;
   }
-  const salida = await invocarPanel(evento);
+  // Spec 0106 (T044): reserva antes de invocar; sin reserva no hay llamada. El intento cuenta aunque falle.
+  const reserva = await reservarInvocacion(transaccion, identidad);
+  if (!reserva.ok) return fallo(...MOTIVOS[reserva.motivo]);
+  let salida;
+  try {
+    salida = await invocarPanel(evento);
+  } finally {
+    await reserva.liberar();
+  }
   if (!salida) return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');
   const respuesta = new Response([204, 304].includes(salida.status) ? null : salida.body, { status: salida.status });
   for (const nombre of DE_VUELTA) {
@@ -105,6 +114,8 @@ function contexto(request, origin) {
     proveedor: proveedorAmplify(), origen: origin, cookie: request.cookies.get(COOKIE)?.value,
     admitir: (sujeto, verificado) => admitir(transaccion, sujeto, verificado),
     admision: () => estadoAdmision(transaccion),
+    limitar: (accion, clave) => reservarIntento(transaccion, accion, clave),
+    correcto: clave => intentoCorrecto(transaccion, clave),
   };
 }
 

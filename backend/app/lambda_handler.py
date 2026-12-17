@@ -26,6 +26,7 @@ import binascii
 import gzip
 import json
 
+import os
 import re
 
 from app.api.security import autorizar
@@ -162,6 +163,10 @@ def atender(app, evento, comprobar=_comprobar_en_base):
     if quien is None:
         return _error(403, "prohibido", "Petición no permitida.")
     identidad, origen = quien
+    # Spec 0106 (T043): la función pública (15 s) solo atiende cuentas ordinarias desde la web, sin secretos
+    publica = os.environ.get("GARMIN_API_PUBLICO") == "1"
+    if publica and (identidad.propietario or origen != "web"):
+        return _error(403, "prohibido", "Petición no permitida.")
     if not autorizar(peticion[0], peticion[1], identidad.rol, origen):
         return _error(403, "prohibido", "Petición no permitida.")
     garmin = credenciales(evento, peticion[0], peticion[1])

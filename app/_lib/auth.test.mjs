@@ -190,3 +190,19 @@ test('proveedor caído: 503 sin cookie; ruta desconocida: null', async () => {
   assert.equal(cookieDeSesion(['a=1']), null);
   assert.equal(COOKIE, '__Host-garmin');
 });
+
+test('límites: login por correo, entrada correcta devuelve el intento y el registro cuenta como correo', async () => {
+  const p = proveedorFalso();
+  const llamadas = [];
+  const ctx = { ...contexto(p), limitar: async (accion, clave) => { llamadas.push(['limitar', accion, clave]); return true; },
+                correcto: async clave => { llamadas.push(['correcto', clave]); } };
+  await atenderAuth('/api/v1/auth/registro', { email: 'g@ejemplo.invalid', password: CLAVE, aviso: 'v1' }, ctx);
+  p.cuentas.get('g@ejemplo.invalid').verificado = true;
+  await atenderAuth('/api/v1/login', { email: 'g@ejemplo.invalid', password: CLAVE }, ctx);
+  assert.deepEqual(llamadas, [['limitar', 'registro', 'g@ejemplo.invalid'], ['limitar', 'login', 'g@ejemplo.invalid'],
+                              ['correcto', 'g@ejemplo.invalid']]);
+  const bloqueado = await atenderAuth('/api/v1/login', { email: 'g@ejemplo.invalid', password: CLAVE },
+                                      { ...ctx, limitar: async () => false });
+  assert.equal(bloqueado.status, 429);
+  assert.equal(p.llamadas.filter(l => l.ruta === '/auth/sign-in/email').length, 1, 'sin llamar al proveedor');
+});

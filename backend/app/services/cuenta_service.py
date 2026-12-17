@@ -5,7 +5,7 @@ la base que la cuenta existe, está activa y tiene el rol que dice el evento. Si
 corrige ni se sustituye por el propietario o por otro usuario.
 """
 from app.domain.errors import PlanError
-from app.repositories import connection, identidades
+from app.repositories import connection, cuotas, identidades
 
 
 class CuentaNoValida(Exception):
@@ -24,11 +24,13 @@ def comprobar(identidad):
     con = connection.conectar()
     try:
         estado, propietario = identidades.estado_de(con)
+        # Spec 0106 (T044): una cuenta ordinaria solo con operaciones públicas abiertas y coste acreditado vigente
+        abiertas = propietario or cuotas.operaciones_publicas_abiertas(con)
     except PlanError:
         raise CuentaNoValida() from None
     finally:
         con.close()
-    if estado != "activo" or propietario != identidad.propietario:
+    if estado != "activo" or propietario != identidad.propietario or not abiertas:
         raise CuentaNoValida()
 
 

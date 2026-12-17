@@ -218,6 +218,14 @@ class ContratoV2Test(unittest.TestCase):
         self.assertEqual(lh.atender(self.app, ev, comprobar=self.comprobar)["statusCode"], 400)
         self.assertEqual((self.notas.filas, self.vistos), ({}, []))
 
+    def test_la_funcion_publica_solo_atiende_cuentas_ordinarias_de_la_web(self):
+        with mock.patch.dict(os.environ, {"GARMIN_API_PUBLICO": "1"}):
+            self.assertEqual(lh.atender(self.app, evento("GET", "/api/v1/notas"), comprobar=self.comprobar)["statusCode"], 403)
+            ev = evento("GET", "/api/v1/notas", identidad=PROPIETARIO, origen="mcp")
+            self.assertEqual(lh.atender(self.app, ev, comprobar=self.comprobar)["statusCode"], 403)
+            ev = evento("GET", "/api/v1/notas", identidad=USUARIO_A)
+            self.assertEqual(lh.atender(self.app, ev, comprobar=self.comprobar)["statusCode"], 200)
+
     def test_la_cuenta_se_comprueba_en_la_base_y_el_contexto_se_limpia(self):
         from app.domain.identidad import identidad_peticion
         r = lh.atender(self.app, evento("GET", "/api/v1/notas", identidad=USUARIO_A), comprobar=self.comprobar)

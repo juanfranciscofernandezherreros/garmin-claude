@@ -7,7 +7,8 @@
 //   proveedor(ruta, {method, body, cookie}) → {status, datos, setCookies}
 //   admitir(sujeto, verificado)            → resultado de identidades.admitir
 //   admision()                             → {abierta, hueco}
-//   limitar(accion)                        → true si cabe (cuotas de US4); por defecto, sí
+//   limitar(accion, clave)                 → true si cabe (cuotas de US4, cuotas.mjs); por defecto, sí
+//   correcto(clave)                        → una entrada correcta devuelve su intento
 //   origen                                 → el origen propio, ya comprobado
 //   cookie                                 → valor de __Host-garmin o undefined
 //   ahora()                                → milisegundos (frescura de la sesión)
@@ -94,6 +95,9 @@ export function sesionReciente(sesion, ahora = Date.now()) {
 }
 
 async function entrar(ctx, { email, password }, mismaCuenta = null) {
+  if (!(await (ctx.limitar ?? (async () => true))('login', email))) {
+    return error(429, 'demasiadas', 'Demasiados intentos. Prueba más tarde.');
+  }
   const r = await ctx.proveedor('/auth/sign-in/email', { method: 'POST', body: { email, password } });
   if (r.status >= 500) return error(503, 'sin_autenticacion', 'Autenticación no disponible.');
   const valor = r.status === 200 ? cookieDeSesion(r.setCookies) : null;
@@ -115,6 +119,7 @@ async function entrar(ctx, { email, password }, mismaCuenta = null) {
     }
     return error(403, 'prohibido', 'Esta cuenta no puede entrar.');
   }
+  await ctx.correcto?.(email);
   return respuesta(mismaCuenta ? 204 : 200, mismaCuenta ? null : { ok: true }, { setCookie: ponerCookie(valor) });
 }
 
@@ -133,7 +138,7 @@ export async function atenderAuth(ruta, datos, ctx) {
         const { abierta, hueco } = await ctx.admision();
         if (!abierta) return error(503, 'alta_cerrada', 'Ahora mismo no se admiten cuentas nuevas.');
         if (!hueco) return error(503, 'alta_cerrada', 'Ahora mismo no se admiten cuentas nuevas.');
-        if (!(await limitar('registro'))) return error(429, 'demasiadas', 'Demasiados intentos. Prueba más tarde.');
+        if (!(await limitar('registro', e.email))) return error(429, 'demasiadas', 'Demasiados intentos. Prueba más tarde.');
         const r = await ctx.proveedor('/auth/sign-up/email', { method: 'POST', body: {
           email: e.email, password: e.password, ...(e.nombre ? { name: e.nombre.trim() } : {}),
           callbackURL: ctx.origen + RETORNOS.verificado } });
@@ -146,14 +151,14 @@ export async function atenderAuth(ruta, datos, ctx) {
       }
       case '/api/v1/auth/verificacion/reenviar': {
         const e = entradaEstricta(datos, { email: [true, esCorreo] });
-        if (!(await limitar('correo'))) return error(429, 'demasiadas', 'Demasiados intentos. Prueba más tarde.');
+        if (!(await limitar('correo', e.email))) return error(429, 'demasiadas', 'Demasiados intentos. Prueba más tarde.');
         const r = await ctx.proveedor('/auth/send-verification-email', { method: 'POST',
           body: { email: e.email, callbackURL: ctx.origen + RETORNOS.verificado } });
         return r.status >= 500 ? error(503, 'sin_autenticacion', 'Autenticación no disponible.') : ACEPTADO();
       }
       case '/api/v1/auth/recuperar': {
         const e = entradaEstricta(datos, { email: [true, esCorreo] });
-        if (!(await limitar('correo'))) return error(429, 'demasiadas', 'Demasiados intentos. Prueba más tarde.');
+        if (!(await limitar('correo', e.email))) return error(429, 'demasiadas', 'Demasiados intentos. Prueba más tarde.');
         const r = await ctx.proveedor('/auth/request-password-reset', { method: 'POST',
           body: { email: e.email, redirectTo: ctx.origen + RETORNOS.restablecer } });
         return r.status >= 500 ? error(503, 'sin_autenticacion', 'Autenticación no disponible.') : ACEPTADO();

@@ -7,6 +7,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { autorizar } from '../_lib/autorizacion.mjs';
 import { transaccion } from '../_lib/base.mjs';
+import { reservarInvocacion } from '../_lib/cuotas.mjs';
 import { propietarioMcp } from '../_lib/identidades.mjs';
 import { atender } from '../_lib/mcp.mjs';
 import { eventoPanel, invocarPanel } from '../_lib/panel.mjs';
@@ -55,8 +56,14 @@ async function leer(ruta, query) {
   if (!autorizar('GET', ruta, 'propietario', 'mcp')) return null;
   const propietario = await propietarioMcp(transaccion);
   if (!propietario) return null;
-  return invocarPanel(eventoPanel(propietario, 'mcp', { method: 'GET', path: ruta, query, headers: { 'x-notas': '1' },
-                                                        body: null }));
+  const reserva = await reservarInvocacion(transaccion, propietario);  // la misma admisión común (T044)
+  if (!reserva.ok) return null;
+  try {
+    return await invocarPanel(eventoPanel(propietario, 'mcp', { method: 'GET', path: ruta, query,
+                                                                headers: { 'x-notas': '1' }, body: null }));
+  } finally {
+    await reserva.liberar();
+  }
 }
 
 export async function POST(request) {

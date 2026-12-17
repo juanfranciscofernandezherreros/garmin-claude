@@ -29,6 +29,9 @@ class Aislamiento(BaseEfimera):
         sql("INSERT INTO garmin.identidades (user_id, auth_subject) VALUES (:u, 'sujeto-P')", u=p)
         cls.ids = {"P": p, "A": identidades.admitir("sujeto-A", True)[0], "B": identidades.admitir("sujeto-B", True)[0]}
         sql("UPDATE garmin.admision_cuenta SET interruptor = false")
+        # Operaciones públicas abiertas con evidencia de coste vigente (sintética): si no, las cuentas ordinarias no entran
+        sql("UPDATE garmin.admision_cuenta SET limites = limites || CAST(:l AS JSONB)",
+            l='{"operaciones_publicas": true, "evidencia_hasta": "2999-01-01T00:00:00Z"}')
         entorno = mock.patch.dict(os.environ, {s.MODO_API: "lambda", s.ORIGEN_API: ORIGEN})
         entorno.start()
         cls.addClassCleanup(entorno.stop)
@@ -129,6 +132,17 @@ class Aislamiento(BaseEfimera):
             self.assertEqual(self.pedir("A", "GET", "/api/v1/notas")[0], 403)
         finally:
             self._sql_sin_rol("UPDATE garmin.identidades SET estado = 'activo' WHERE user_id = :u", u=self.ids["A"])
+
+    def test_sin_operaciones_publicas_o_con_evidencia_caducada_la_cuenta_ordinaria_no_entra(self):
+        for limites in ('{"operaciones_publicas": false}', '{"evidencia_hasta": "2000-01-01T00:00:00Z"}'):
+            with self.subTest(limites):
+                previo = self._sql_sin_rol("SELECT limites::text FROM garmin.admision_cuenta")[0][0]
+                self._sql_sin_rol("UPDATE garmin.admision_cuenta SET limites = limites || CAST(:l AS JSONB)", l=limites)
+                try:
+                    self.assertEqual(self.pedir("A", "GET", "/api/v1/notas")[0], 403)
+                    self.assertEqual(self.pedir("P", "GET", "/api/v1/notas")[0], 200)  # la propietaria sigue
+                finally:
+                    self._sql_sin_rol("UPDATE garmin.admision_cuenta SET limites = CAST(:l AS JSONB)", l=previo)
 
     def test_el_usuario_no_se_puede_mandar_en_el_cuerpo_ni_en_la_consulta(self):
         e, _, r = self.pedir("A", "POST", "/api/v1/notas", {"fecha": "2026-12-01", "texto": "x", "user_id": self.ids["B"]})

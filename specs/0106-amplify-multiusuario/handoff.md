@@ -8,7 +8,7 @@
 - **Estado**: implementación
 - **Fase completada**: preparación local T001–T006. Evidencias en la carpeta evidencias. Pruebas gestionadas y CI remota pendientes.
 - **Siguiente tarea autorizada**: T007, preparar las pruebas de migración antes de SQL.
-- **Commit base**: 72bb02840299f3337e21a54059a29d3857cd6ad9
+- **Commit base**: 07b6d99339e96e37631f7e45edd1ce7b303a0b82
 - **Aprobaciones**: spec y plan aprobados expresamente por el propietario el 2026-12-17, según registro de la spec; autorización expresa para implementar Codex y Claude Code exclusivamente en 0106. No se autoriza publicación, integración, migración real, apertura pública ni gasto.
 - **Comprobaciones**: setup oficial de tareas y prerrequisitos de análisis de Spec Kit, trazabilidad 28/28, 65 tareas consecutivas pendientes, hooks activos y comprobación de formato del registro de aprobaciones. Transferencia local verificada en Linux. Windows pendiente.
 - **Bloqueos**: rol efectivo de Amplify, coste total y revisión de privacidad pendientes para apertura; revisar T038 antes de afectar al comportamiento de la ruta. No acceder a datos reales, secretos, Garmin, OpenAI ni facturación desde el agente; no activar servicios o planes de pago. Si se usa otra copia, actualizar la ruta y validar el handoff antes de editar.

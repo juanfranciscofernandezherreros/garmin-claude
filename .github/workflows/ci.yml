@@ -1,4 +1,4 @@
-# Matriz de CI (spec 0085): ejecuta `comprobar.py ci`, la misma matriz que en local. Sin credenciales ni datos:
+# CI técnica: aislamiento obligatorio 0106, BFF/MCP y web. Sin credenciales ni datos:
 # .env, .garmin_tokens y data/ están fuera de git y aquí no se piden secretos.
 # Check estable para el ruleset de main (sin activar todavía, 0085/P1): «CI / calidad obligatoria».
 name: CI
@@ -63,10 +63,7 @@ jobs:
       - name: Pruebas del BFF y MCP sin red
         run: node --test app/_lib/*.test.mjs
 
-      - name: Matriz de CI
-        env:
-          PYTHONIOENCODING: utf-8
-        run: python comprobar.py ci
+      # Decisión del propietario (0106): comprobar.py queda fuera de CI; disponible para uso manual.
 
       # Web de React (spec 0093). Solo fixtures inventados: sin base, sin Garmin y sin datos
       - name: Web · dependencias fijadas

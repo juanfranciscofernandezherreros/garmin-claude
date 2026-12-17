@@ -31,7 +31,7 @@ RUTAS_PLAN_GARMIN = {("post", "/api/v1/plan-garmin/sincronizacion")}
 # prueban test_multiusuario.py y test_aislamiento_multiusuario.py
 RUTAS_0106 = {("get", "/api/v1/cuenta"), ("patch", "/api/v1/cuenta"), ("put", "/api/v1/cuenta/privacidad"),
               ("get", "/api/v1/plan/borrador"), ("delete", "/api/v1/plan/borrador"),
-              ("put", "/api/v1/plan/borrador/{}/{}"), ("delete", "/api/v1/plan/borrador/{}/{}"),
+              ("put", "/api/v1/plan/borrador/{id}/{id}"), ("delete", "/api/v1/plan/borrador/{id}/{id}"),
               ("post", "/api/v1/plan/borrador/publicar"), ("post", "/api/v1/cuenta/exportacion"),
               ("get", "/api/v1/cuenta/exportacion"), ("post", "/api/v1/cuenta/eliminacion")}
 
@@ -61,7 +61,7 @@ class OpenApiTest(unittest.TestCase):
     def test_mismas_rutas_que_el_contrato_mas_health(self):
         contrato = rutas_del_contrato()
         self.assertTrue(DOCUMENTACION <= contrato)
-        self.assertEqual(rutas_del_openapi(self.api) - RUTAS_PDF - RUTAS_PLAN_GARMIN - RUTAS_0106, contrato - DOCUMENTACION)
+        self.assertEqual(rutas_del_openapi(self.api), (contrato - DOCUMENTACION) | RUTAS_PDF | RUTAS_PLAN_GARMIN | RUTAS_0106)
 
     def test_errores_con_la_forma_apierror_y_etiquetas(self):
         for ruta, operaciones in self.api["paths"].items():
@@ -138,6 +138,11 @@ CASOS = [
     ("PUT", "bascula/" + FECHA, {"grasa": 20}, {"grasa": "20"}, 422),
     ("DELETE", "bascula/" + FECHA, None, None, None),
     ("POST", "sync", None, {"borrar": True}, 422),
+    ("GET", "seguimiento", None, None, None),
+    ("PUT", "seguimiento/" + FECHA, {"estado": "completado"}, {"rpe": 11}, 422),
+    ("DELETE", "seguimiento/" + FECHA, None, None, None),
+    ("GET", "recalculo", None, None, None),
+    ("POST", "recalculo", None, None, None),
 ]
 
 
@@ -151,6 +156,13 @@ class CadaRutaTest(unittest.TestCase):
         repo = RepoMemoria()
         app = crear_app(dashboard=dashboard_inventado, notas=notas, comidas=comidas, plan=ServicioPlan(repo),
                         sincronizar=Sincronizador(correcto), peso=peso)
+        # Dobles locales: ni seguimiento ni recálculo llegan a la base o Garmin.
+        from types import SimpleNamespace
+        app.state.seguimiento = SimpleNamespace(listar=lambda: [], guardar=lambda fecha, datos: {"fecha": fecha, "datos": datos},
+                                               borrar=lambda fecha: [])
+        propuesta = {"estado": "sin_cambios", "motivo": "sintético", "cumplimiento": None,
+                     "semaforo": "verde", "cambios": [], "garmin_fallos": 0}
+        app.state.recalculo = SimpleNamespace(proponer=lambda: propuesta, aplicar=lambda: propuesta)
         return app, notas, comidas, repo, peso
 
     ENTRADA = {"t": "e", "label": "Inventado", "km": 5, "w": 0}
@@ -177,7 +189,7 @@ class CadaRutaTest(unittest.TestCase):
             return "/api/v1/" + re.sub(r"/(\d{4}-\d\d-\d\d|\d+)$", "/{id}", ruta)
 
         casos = {(m.lower(), plantilla(r)) for m, r, *_ in CASOS}
-        self.assertEqual(casos, rutas_del_openapi(crear_app().openapi()) - RUTAS_PDF - RUTAS_PLAN_GARMIN)
+        self.assertEqual(casos, rutas_del_openapi(crear_app().openapi()) - RUTAS_PDF - RUTAS_PLAN_GARMIN - RUTAS_0106)
 
     def test_ficha_de_actividad_inexistente_o_con_id_invalido(self):
         """P16 (spec 0096): un id que no es de ninguna actividad da 404 y uno mal escrito 422, con la forma de error."""
@@ -220,6 +232,12 @@ class CadaRutaTest(unittest.TestCase):
         elif recurso in ("peso", "bascula"):
             for nombre in ("listar", "poner", "quitar", "listar_bascula", "poner_bascula", "quitar_bascula"):
                 setattr(peso, nombre, falla(ErrorLectura("sin base")))
+        elif recurso == "seguimiento":
+            for nombre in ("listar", "guardar", "borrar"):
+                setattr(app.state.seguimiento, nombre, falla(ErrorLectura("sin base")))
+        elif recurso == "recalculo":
+            for nombre in ("proponer", "aplicar"):
+                setattr(app.state.recalculo, nombre, falla(ErrorLectura("sin base")))
         else:
             memoria = notas if recurso == "notas" else comidas
             for nombre in ("listar", "crear", "cambiar", "borrar"):

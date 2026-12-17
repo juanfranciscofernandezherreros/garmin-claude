@@ -69,8 +69,9 @@ class ArranqueRealTest(unittest.TestCase):
                     self.assertEqual(pedir(f"{base}/notas"), 403)  # sin X-Notas
                     self.assertEqual(pedir(f"{base}/notas", **{"X-Notas": "1", "Origin": "http://ejemplo.com"}), 403)
                     self.assertEqual(pedir(f"{base}/notas", **{"X-Notas": "1", "Host": "ejemplo.com"}), 403)
-                    # con los dos puertos ocupados no arranca nada más
-                    self.assertEqual(servidor_local.abrir(False, lanzar=lanzar), 0)
+                    # Si no ha podido liberar los puertos, no arranca ni mata procesos ajenos (spec 0101).
+                    self.assertEqual(servidor_local.abrir(False, lanzar=lanzar, liberar=lambda: None,
+                                                            dormir=lambda _: None), 1)
                     self.assertEqual(len(procesos), 2)
                 finally:
                     if len(procesos) > 1:

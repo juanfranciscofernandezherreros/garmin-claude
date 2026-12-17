@@ -1017,7 +1017,7 @@ def _ci_backend(_=None):
     r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=ROOT / "backend",
                        capture_output=True, text=True, encoding="utf-8", errors="replace", env=entorno, timeout=900)
     salida = r.stderr.strip().splitlines()
-    print("\n".join(salida[-40:] if r.returncode else salida[-3:]))   # unittest informa por la salida de error
+    print("\n".join(salida if r.returncode else salida[-3:]))   # unittest informa por la salida de error
     return r.returncode
 
 

@@ -23,6 +23,8 @@ Los errores usan el formato ApiError existente: código estable, mensaje en espa
 | GET | /comidas | Comidas apuntadas por el usuario local. |
 | GET | /peso | Historial de peso permitido para la pestaña Peso. |
 | GET | /bascula | Mediciones de composición corporal. |
+| GET | /seguimiento | Registro diario del usuario (spec 0102). |
+| GET | /recalculo | Propuesta de recálculo, sin escritura (spec 0103). |
 | GET | /docs y /openapi.json | Documentación generada desde rutas y esquemas. |
 
 Las rutas de /dashboard y /vistas siguen siendo la fuente de las pestañas agregadas; no se exponen tablas ni SQL.
@@ -44,6 +46,9 @@ Las rutas de /dashboard y /vistas siguen siendo la fuente de las pestañas agreg
 | DELETE | /peso/{fecha} | ninguno | Borra únicamente el pesaje manual de esa fecha. |
 | PUT | /bascula/{fecha} | campos medidos | Alta/corrección validada; los campos omitidos conservan el valor actual. |
 | DELETE | /bascula/{fecha} | ninguno | Borra medición; conserva el pesaje manual asociado según regla actual. |
+| PUT | /seguimiento/{fecha} | Registro diario | Guarda solo el registro propio, con permiso de salud cuando proceda. |
+| DELETE | /seguimiento/{fecha} | ninguno | Borra solo el registro propio. |
+| POST | /recalculo | sin cuerpo | Aplica el recálculo con los permisos vigentes. |
 | POST | /sync | sin comandos ni opciones arbitrarias | Ejecuta el flujo fijo, importa de Garmin y persiste en PostgreSQL local. |
 
 Las mutaciones devuelven el recurso afectado o un resultado agregado saneado. Las escrituras de plan usan control de versión y devuelven 409 ante conflicto, sin cambios parciales.

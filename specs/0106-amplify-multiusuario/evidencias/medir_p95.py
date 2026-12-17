@@ -3,7 +3,7 @@
 Levanta el PostgreSQL desechable de las pruebas, crea tres cuentas ordinarias con una nota y un peso cada una y lanza,
 desde tres hilos a la vez, lecturas de /estado, /vistas, /notas y /peso por la misma entrada de Lambda (contrato v2,
 rol de ejecución, RLS y conjunto de conexiones). Imprime el p95 por ruta y en total; no mide AWS ni la red.
-    PG_BIN=... python specs/0106-amplify-multiusuario/medir_p95.py
+    PG_BIN=... python specs/0106-amplify-multiusuario/evidencias/medir_p95.py
 """
 import statistics
 import sys
@@ -12,7 +12,7 @@ import time
 import unittest
 from pathlib import Path
 
-raiz = Path(__file__).resolve().parents[2]
+raiz = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(raiz), str(raiz / "backend")]
 
 from backend.tests.integration.test_aislamiento_multiusuario import Aislamiento  # noqa: E402

@@ -31,3 +31,11 @@ describe('cuenta nueva', () => {
     },
   );
 });
+
+describe('capacidades de una cuenta ordinaria (T040)', () => {
+  it('Entrenamientos dice que no está disponible y no ofrece subir un PDF', async () => {
+    abrir('/entrenamientos', cuentaNueva());
+    expect(await screen.findByText(/no están disponibles para tu cuenta/)).toBeTruthy();
+    expect(screen.queryByLabelText(/PDF/i)).toBeNull();
+  });
+});

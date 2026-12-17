@@ -3,6 +3,7 @@ import time
 from datetime import date
 
 from app.domain.calculations.recalculo import pasos_garmin, proponer as calcular
+from app.domain.identidad import exigir_propietario
 from app.integrations.garmin_plan import Garmin
 from app.repositories import connection, garmin_data, seguimiento, training_plan
 
@@ -24,6 +25,7 @@ def proponer():
 
 
 def aplicar(garmin=None):
+    exigir_propietario()  # spec 0106 (T038): escribe el plan y Garmin; nunca una cuenta ordinaria
     c = _calculo()
     if not c["cambios"]:
         return _resumen(c)

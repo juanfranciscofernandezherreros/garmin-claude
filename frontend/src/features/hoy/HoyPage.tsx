@@ -8,6 +8,7 @@ import { Metric, Metrics } from '@/components/common/MetricCard';
 import { ConVistas } from '@/components/common/QueryView';
 import { Steps } from '@/components/common/Steps';
 import { Button } from '@/components/ui/button';
+import { useEstado } from '@/data/queries';
 import { useFicha } from '@/features/fichas/useFicha';
 import { CUMPLIMIENTO, PENDIENTE } from '@/features/plan/dia';
 import { diasEntre, hoyIso } from '@/utils/dates';
@@ -232,12 +233,12 @@ function Hoy({ v }: { v: Vistas }) {
   // La comida es siempre la de hoy, aunque la tarjeta de la sesión ya enseñe mañana
   const comida = alDia ? v.comidaHoy : (v.calendarioComidas?.dias[hoy]?.comida ?? null);
   const { recuperacion, pasos, sincronizacion } = v.salud;
+  // Spec 0106: recalcular sincroniza y escribe en Garmin; solo lo ve la cuenta que puede (el servidor lo decide igual)
+  const capacidades = useEstado().data?.capabilities;
 
   return (
     <>
-      <div className="mt-4">
-        <Recalcular />
-      </div>
+      <div className="mt-4">{capacidades?.sincronizar === true && <Recalcular />}</div>
       {sincronizacion.aviso && (
         <p className="text-warn mt-3">
           <b>{sincronizacion.aviso}</b>

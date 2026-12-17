@@ -9,6 +9,7 @@ import logging
 
 from app.domain.calculations.publicacion import puede_reprogramar, situacion
 from app.domain.errors import Conflicto, NoExiste, ReglaIncumplida
+from app.domain.identidad import exigir_propietario
 from app.integrations import garmin_entrenamientos as g
 from app.services.importador_pdf_entrenamientos import presentar
 
@@ -104,6 +105,7 @@ class Publicador:
                           repetida=previa.get("repetida", False))
 
     def publicar(self, clave, peticion):
+        exigir_propietario()  # spec 0106
         if peticion.confirmada is not True:
             raise ReglaIncumplida("Falta la confirmación: no se ha creado nada.")
         self.repo.limpiar()
@@ -132,6 +134,7 @@ class Publicador:
 
     def reprogramar(self, clave):
         """Vuelve a poner en el calendario lo que se creó sin programar. Nunca sube nada."""
+        exigir_propietario()  # spec 0106
         previa = self.repo.buscar_publicacion(clave)
         if not previa:
             raise NoExiste("No consta esa publicación.")
@@ -164,6 +167,7 @@ class Publicador:
 
     def pendientes(self):
         """Lo que queda por resolver, para recuperarlo tras recargar. Solo lectura local."""
+        exigir_propietario()  # spec 0106
         salida = []
         for previa in self.repo.listar_pendientes():
             estado, fase = situacion(previa)

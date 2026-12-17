@@ -44,3 +44,15 @@ def fijar(identidad):
 
 def restablecer(marca):
     _PETICION.reset(marca)
+
+
+class SoloPropietario(Exception):
+    """Operación reservada a la cuenta propietaria (Garmin, IA, MCP): una cuenta ordinaria no la usa (spec 0106)."""
+
+
+def exigir_propietario():
+    """Tercera barrera, después del BFF y de la Lambda: con una petición de una cuenta ordinaria, SoloPropietario.
+    Sin petición en curso (el PC, sus órdenes) no cambia nada."""
+    identidad = _PETICION.get()
+    if identidad is not None and not identidad.propietario:
+        raise SoloPropietario("Esta operación no está disponible para tu cuenta.")

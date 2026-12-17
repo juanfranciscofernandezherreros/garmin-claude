@@ -14,6 +14,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 
 from app.domain.errors import Conflicto, ErrorSincronizacion
+from app.domain.identidad import exigir_propietario
 from app.integrations import garmin_client
 from app.repositories import garmin_data
 from app.services import sync_service
@@ -86,6 +87,7 @@ class SincronizadorNube:
         self.base, self.conectar, self.ahora = base, conectar, ahora
 
     def __call__(self):
+        exigir_propietario()  # spec 0106: las credenciales de Garmin son solo de la cuenta propietaria
         try:
             bd = self.base()
         except garmin_data.ErrorBD:

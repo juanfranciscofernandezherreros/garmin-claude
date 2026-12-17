@@ -13,6 +13,21 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-17 — Despliegue de Amplify sin roles propios, RLS forzada y vistas sin plan (spec 0106, en curso)
+- **Qué:** la migración multiusuario ya no exige crear roles: en Amplify se saltan los permisos y políticas de
+  `garmin_runtime`/`garmin_puente` y las conexiones no hacen `SET ROLE`. Una migración nueva fuerza RLS al dueño en las
+  tablas de datos, con la cuenta de la transacción. Sin plan o sin actividades, Actividad, Peso y Seguimiento funcionan
+  con vistas parciales (pendiente P6).
+- **Por qué:** el despliegue `preview` fallaba en `CREATE ROLE` porque `amplify_admin` no puede crear roles ni cambiar
+  de rol; sin roles, la base dejaba de separar los datos por usuario.
+- **Ficheros:** `migrations/`, `backend/db/schema.sql` y `0106_multiusuario.sql`, `connection.py`, `cuotas.py`,
+  `identidades.py`, `app/_lib/base.mjs`, `vistas_service.py`, `proyeccion_vistas.py`, `dashboard_cache.py`,
+  `schemas/`, `docs/openapi-v1.json`, `frontend/src/` (Actividad, Peso, Seguimiento, fichas) y pruebas.
+- **Verificación:** migraciones aplicadas con un dueño sin CREATEROLE; aislamiento con RLS forzada y conexión del
+  backend sin `SET ROLE` (6 pruebas nuevas); vistas parciales de extremo a extremo; 35 pruebas de Node, 129 de Vitest y
+  64 E2E (escritorio y 375 px); batería del backend sin fallos nuevos. Despliegue `preview` de Amplify en verde.
+- **Commit:** `fix(0106)` y `feat(0106)` en `feature/0106-amplify-multiusuario`.
+
 ## 2026-12-17 — Acceso multiusuario implementado, sin abrir (spec 0106, en curso)
 - **Qué:** registro y sesión verificada en el BFF, identidad derivada en servidor y contrato privado v2 con la Lambda, migración aditiva con RLS (`garmin_runtime`) y vínculo del propietario, lista positiva de operaciones, panel vacío y borrador del plan para cuentas nuevas, cachés por cuenta, integraciones solo del propietario, cuotas atómicas con fallo cerrado y función pública de 15 s (apagada), perfil, permiso de salud, exportación y eliminación de la cuenta propia.
 - **Por qué:** spec 0106 (plan aprobado el 2026-12-17). El registro, las operaciones públicas y la función pública siguen cerrados; nada se ha migrado ni desplegado.

@@ -268,7 +268,8 @@ Hasta la spec 0041 los datos pasaban por ficheros en `data/` y una PostgreSQL en
 
 **El acceso real sigue siendo exclusivo de la cuenta propietaria**: el registro está cerrado en el proveedor
 (`amplify.jsonc`) y en la base (`garmin.admision_cuenta`), las operaciones públicas están cerradas y la función
-pública no existe hasta que se despliegue con autorización. Nada de esto se ha migrado ni desplegado.
+pública no existe hasta que se despliegue con autorización. Las migraciones están aplicadas solo en el entorno
+`preview` de la rama; producción no se ha tocado.
 
 - **Identidad**: el BFF (`app/_lib/auth.mjs`, `sesion.mjs`, `identidades.mjs`) valida la sesión del proveedor en
   servidor y obtiene la cuenta interna con `garmin.admitir_identidad` (rol `garmin_puente`, sin permiso sobre ninguna
@@ -279,10 +280,21 @@ pública no existe hasta que se despliegue con autorización. Nada de esto se ha
   `connection.py`); políticas `USING`/`WITH CHECK` por usuario en todas las tablas, `user_id` inmutable, clave
   `(user_id, id)` en actividades. Migración `backend/db/migrations/0106_multiusuario.sql` (y su copia en
   `migrations/`), vuelta atrás `0106_deshacer.sql` solo antes de altas.
+- **Amplify sin roles propios**: allí todo conecta como `amplify_admin`, dueño de las tablas, que no puede crear
+  roles ni hacer `SET ROLE`. La migración crea `garmin_runtime`/`garmin_puente` solo si puede, y las conexiones
+  (`asumir_rol()` en `connection.py`, `transaccion()` en `app/_lib/base.mjs`) solo hacen `SET LOCAL ROLE` si el rol
+  existe. La segunda barrera la pone `migrations/20261217170000_rls_forzada.sql`: RLS forzada al dueño en las tablas
+  de datos (política `propias_dueno`): con `garmin.usuario` fijado, solo sus filas; sin él (migraciones, puente,
+  administración), todas; con un valor no válido, ninguna. `garmin.aislamiento_base()` dice si protege de verdad (no
+  lo hace si el rol tiene BYPASSRLS o es superusuario). En PostgreSQL local nada cambia. Prueba:
+  `test_amplify_sin_roles_0106.py`.
 - **Autorización**: lista positiva idéntica en `app/_lib/autorizacion.mjs` y `backend/app/api/security.py`;
   integraciones del propietario (sincronizar, PDF/IA, publicar, recálculo) también con `exigir_propietario`.
 - **Panel vacío**: `estado_datos`/`estado_plan` en `/dashboard`, `/estado` y `/vistas` (`views: null`); `/plan` 404
   `sin_plan`; borrador propio (`/plan/borrador`, `plan_borradores.py`); `PanelVacio.tsx` y `PlanBorrador.tsx`.
+  Sin plan o sin actividades, `/vistas` añade `parciales` (`hechas`, `actividad` y `peso`; `vistas_service.parciales`
+  y `proyeccion_vistas.parciales`): Actividad, Peso y Seguimiento las pintan con `ConParciales` y un aviso; las fichas
+  y la comparación salen de ellas (P6).
 - **Cachés**: por cuenta y acotadas en `dashboard_cache.py` y en la lectura incremental; en la web, un 401 o «Salir»
   vacía las consultas y recarga.
 - **Cuotas**: `app/_lib/cuotas.mjs` y `garmin.reservar_invocacion`/`reservar_intento`; topes en

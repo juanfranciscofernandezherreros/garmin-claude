@@ -7,7 +7,7 @@
    "aerobicTrainingEffect": 3.6,
    "averageHR": 148,
    "averageSpeed": 2.73,
-   "avgGroundContactTime": 245.0,
+   "avgGroundContactTime": 245,
    "avgStrideLength": 110.5,
    "avgVerticalOscillation": 8.2,
    "avgVerticalRatio": 7.4,
@@ -30,10 +30,10 @@
    "activityId": "1003",
    "activityName": "Carrera sintética 3",
    "activityTrainingLoad": 120,
-   "aerobicTrainingEffect": 3.0,
+   "aerobicTrainingEffect": 3,
    "averageHR": 152,
    "averageSpeed": 2.8,
-   "avgGroundContactTime": 245.0,
+   "avgGroundContactTime": 245,
    "avgStrideLength": 110.5,
    "avgVerticalOscillation": 8.2,
    "avgVerticalRatio": 7.4,
@@ -59,7 +59,7 @@
    "aerobicTrainingEffect": 3.4,
    "averageHR": 158,
    "averageSpeed": 2.91,
-   "avgGroundContactTime": 245.0,
+   "avgGroundContactTime": 245,
    "avgStrideLength": 110.5,
    "avgVerticalOscillation": 8.2,
    "avgVerticalRatio": 7.4,
@@ -85,7 +85,7 @@
    "aerobicTrainingEffect": 3.1,
    "averageHR": 150,
    "averageSpeed": 2.98,
-   "avgGroundContactTime": 245.0,
+   "avgGroundContactTime": 245,
    "avgStrideLength": 110.5,
    "avgVerticalOscillation": 8.2,
    "avgVerticalRatio": 7.4,
@@ -108,13 +108,7 @@
  "PL": {
   "bascula": [],
   "coach": {
-   "actions": [
-    [
-     "📉",
-     "Volumen por debajo del plan",
-     "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-    ]
-   ],
+   "actions": [],
    "date": "2026-12-08",
    "days_since_run": 3,
    "good": [
@@ -177,44 +171,43 @@
      "Predicción media"
     ]
    ],
-   "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+   "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
    "msg_partes": [
-    "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
     "Próximo objetivo: Carrera ficticia 10K en 26395 días."
    ],
    "verdict": [
-    "#d97706",
-    "Bien, con cosas que ajustar"
+    "#16a34a",
+    "En buen camino"
    ],
    "vol": [
     [
      "2026-10-19",
-     0.0,
+     0,
      null
     ],
     [
      "2026-10-26",
-     0.0,
+     0,
      null
     ],
     [
      "2026-11-02",
-     0.0,
+     0,
      null
     ],
     [
      "2026-11-09",
-     0.0,
+     0,
      null
     ],
     [
      "2026-11-16",
-     0.0,
+     0,
      null
     ],
     [
      "2026-11-23",
-     0.0,
+     0,
      null
     ],
     [
@@ -224,7 +217,7 @@
     ],
     [
      "2026-12-07",
-     0.0,
+     0,
      null
     ],
     [
@@ -249,11 +242,6 @@
     ]
    ],
    "watch": [
-    [
-     "📉",
-     "Volumen por debajo del plan",
-     "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-    ],
     [
      "🏋️",
      "Sin fuerza en 2 semanas",
@@ -493,7 +481,7 @@
     "fc": 168,
     "fecha": "2026-11-20",
     "potencia": 290,
-    "velocidad": 355.0
+    "velocidad": 355
    }
   ],
   "material": null,
@@ -932,7 +920,7 @@
    "series": [
     {
      "fecha": "2026-11-25",
-     "kg": 71.0
+     "kg": 71
     },
     {
      "fecha": "2026-12-01",
@@ -1055,63 +1043,63 @@
     "sp": [
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1
     ],
     "t": [
@@ -1319,63 +1307,63 @@
     "sp": [
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1,
      2.8,
      2.9,
-     3.0,
+     3,
      3.1
     ],
     "t": [

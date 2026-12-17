@@ -31,3 +31,12 @@ Sin fallos nuevos: la lista de pruebas en rojo del backend es la misma que la de
 
 Para cerrar T056: ejecutar en Windows con `.venv\Scripts\python.exe comprobar.py ci` y la CI de la PR cuando el
 propietario la autorice; corregir antes la línea base en rojo (fuera de 0106) o registrarla como pendiente aceptado.
+
+## Revalidación tras corregir la línea base (2026-12-17 · Codex)
+
+La evidencia anterior se conserva como registro histórico; ya no describe el último candidato. El propietario autorizó la PR #109 y la subida de las correcciones. No se ha autorizado merge, despliegue ni apertura de registro.
+
+- GitHub Actions, ejecución 50076157448, commit `a8029c747fcb6fe68ed39f7471e52f56416d9933`: `comprobar.py ci` 17/18 obligatorias en OK; documentación OK. El único bloque obligatorio en ERROR es `git`, por ausencia de etiquetas anotadas de dos merges históricos de `main` (`ea19c3e` y `6cb0f06`).
+- PostgreSQL desechable y aislamiento obligatorio: 72 pruebas OK. BFF/MCP: 35 OK. Backend: 488 pruebas descubiertas, 46 omitidas según sus requisitos; sin fallos. Contrato, tipos, lint, formato, Vitest (129), compilación, Playwright (64) y auditoría npm: OK. No se han desactivado controles para estas correcciones.
+- Repetición local del comando completo con Python 3.14.11 y Node 24, dependencias fijadas y temporales fuera del repositorio: salida 0, `ci: OK (18/18 obligatorias en OK)`. Documentación OK; dos comprobaciones opcionales (regresión de navegador y plan real) omitidas por diseño de la matriz. Árbol idéntico al candidato remoto, con las etiquetas históricas anotadas `v2026.12.15-1` y `v2026.12.15-2` creadas solo en la copia de prueba.
+- Sigue pendiente publicar ambas etiquetas y repetir CI de GitHub. El push de etiquetas ha fallado por autenticación de la terminal; la conexión GitHub disponible permite actualizar ramas, no publicar etiquetas. Pendiente asimismo la comprobación en el runtime Windows oficial y las demás puertas de la spec. T056 no se marca completada.

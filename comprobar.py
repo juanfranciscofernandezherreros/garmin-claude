@@ -1065,9 +1065,8 @@ def _matriz_ci():
          [("modulo", "fastapi"), ("modulo", "pg8000"), ("programa", "node")], _ci_backend),
         ("contrato-api", "OpenAPI generado", True, [("modulo", "fastapi")], contrato),
         ("frontend", "pruebas del frontend sin navegador", True, [("programa", "node")], _ci_frontend),
-        ("regresion", "regresión de la web en el navegador", False, [],
-         "necesita Edge o Chrome y los puertos 5180–5182: se ejecuta en local (frontend/tests/*-regression.js)"),
-        ("plan", "plan de la base", False, [], "lee el plan de la base: CI no tiene credenciales"),
+        # Decisión del propietario (0106): regresión con navegador local y plan real quedan fuera de CI.
+        # Se conservan las comprobaciones manuales y las pruebas obligatorias con fixtures sintéticos.
     ]
 
 
@@ -1160,7 +1159,7 @@ def _resumen_ci(resultados, codigo):
 
 def ci(_=None):
     """La matriz de CI (spec 0085): la misma en local y en GitHub Actions. Sale con 0 solo si todas las
-    obligatorias están en OK. Sin credenciales ni datos: las que los necesitan son opcionales y se omiten."""
+    obligatorias están en OK. Sin credenciales ni datos reales; la regresión local y el plan real no forman parte de CI."""
     print(f"Matriz de CI ({CHECK_CI})")
     resultados, codigo = _ejecutar_matriz(_matriz_ci(), os.environ.get("COMPROBAR_CI_SIMULAR", ""))
     print("\nResultado de la matriz:")

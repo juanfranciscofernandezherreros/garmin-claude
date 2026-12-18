@@ -5,9 +5,9 @@
 - **Copia oficial**: .
 - **Agente emisor**: Claude Code
 - **Agente receptor**: Codex (si el propietario le pide las comprobaciones de T056) y revisión del propietario
-- **Estado**: verificación
+- **Estado**: cierre
 - **Fase completada**: T001–T006 (Codex); T007–T055, T059–T063 (Claude Code), con lo pedido después por el propietario: migración y conexiones sin roles propios en Amplify, RLS forzada al dueño, P6 (vistas sin plan), registro abierto por defecto, contraseña de 6 caracteres, aviso de cuenta sin Garmin y nuevo diseño de la entrada. T064 retirada (constitución 13.0.0). Despliegue `preview` en verde. Evidencias en evidencias/.
-- **Siguiente tarea autorizada**: revisión del propietario del candidato; después T056 (Windows y CI), T057 (prueba en Amplify, incluida P9), T058 (coste y privacidad) y T065 (cierre)
+- **Siguiente tarea autorizada**: ninguna; integrar en main solo con el «pásalo» del propietario
 - **Commit base**: ddf777b3cb1c8d620302764212be11e023eb137b
 - **Aprobaciones**: spec y plan aprobados expresamente por el propietario el 2026-12-17, según registro de la spec; autorización expresa para implementar Codex y Claude Code exclusivamente en 0106. No se autoriza publicación, integración, migración real, apertura pública ni gasto.
 - **Comprobaciones**: candidato `2369af044b234887e2319e6bef3d14576b3d5008` (riesgo crítico): `comprobar.py ci` 17/18 obligatorias (solo `backend`, con los fallos de la línea base), `docs`, `reglas`, `specs` y `transferencia` en OK; 8 pruebas de Amplify sin roles, aislamiento multiusuario, 35 de Node, 129 de Vitest, 65 E2E del panel y 6 de 7 de la entrada (la séptima falla sin base, como antes). Linux; Windows pendiente.

@@ -51,3 +51,8 @@ que el propietario los decida.
 
 Cerrar altas y operaciones públicas con el interruptor, conservar datos, revisar el informe operativo y avisar a las
 personas afectadas y a la autoridad cuando proceda, en los plazos que correspondan.
+
+## T058 · Texto aprobado (2026-12-18)
+
+El propietario aprueba como definitivo el aviso del registro: «He leído el aviso de privacidad: los datos de mi cuenta
+son solo míos y puedo exportarlos o borrarlos cuando quiera.» Versión `v1` (`AVISO_VERSION` en `app/entrar.jsx`).

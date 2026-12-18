@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-17
 
-**Estado**: en curso
+**Estado**: cerrada
 
 **Petición**: permitir que cualquier persona pueda registrarse e iniciar sesión en la aplicación de Amplify, que cada cuenta nueva empiece sin actividades, conservar el panel actual y priorizar el coste de 0 €/mes. El propietario ha aprobado expresamente adaptar la constitución a este modelo; la spec ha sido aprobada para iniciar planificación; el plan cuenta también con aprobación expresa del propietario.
 
@@ -175,7 +175,7 @@ Cada usuario puede acceder a su perfil, exportar su información y solicitar y c
 | P6 | Vistas parciales con actividades y sin plan (hoy, panel vacío con el estado) y Peso/Seguimiento usables por una cuenta nueva sin plan | T027, T033 | media | hecho (commit 5c8b7d0, a petición del propietario) |
 | P10 | Volver a cerrar las altas antes de integrar: `disableSignUp: true` en `amplify.jsonc` y una migración que cierre `admision_cuenta` (la `20261217220000_altas_preview.sql` solo abre en una base sin propietario, el preview; en producción no cambia nada) | prueba del registro | alta | descartado: el propietario decide el 18/12 dejar el registro abierto por defecto (`20261218080000_altas_abiertas.sql`) |
 | P11 | Volver a exigir 12 caracteres de contraseña (research D01) al terminar las pruebas del registro | pruebas del 18/12 | alta | descartado: el propietario decide el 18/12 dejar 6 caracteres como mínimo definitivo |
-| P9 | Comprobar en Amplify que `amplify_admin` no tiene BYPASSRLS (`SELECT garmin.aislamiento_base()` debe dar `true`); si lo tiene, la RLS forzada no protege | despliegue preview | alta | pendiente |
+| P9 | Comprobar en Amplify que `amplify_admin` no tiene BYPASSRLS (`SELECT garmin.aislamiento_base()` debe dar `true`); si lo tiene, la RLS forzada no protege | despliegue preview | alta | hecho (spec 0106, T057: el propietario obtiene `t` en preview, 18/12) |
 | P7 | Editor guiado del borrador del plan (hoy, entradas en JSON) | T033 | baja | pendiente |
 | P8 | Ligar el cursor de exportación también a la sesión del proveedor | T050 | baja | pendiente |
 
@@ -198,4 +198,5 @@ Cada usuario puede acceder a su perfil, exportar su información y solicitar y c
 - 2026-12-18 — El propietario pide quitar el mínimo de la contraseña durante las pruebas: pasa de 12 (research D01) a 6, el mínimo que admite Amplify, en `amplify.jsonc`, el BFF y la entrada. Volver a 12 al terminar las pruebas (P11).
 - 2026-12-18 — El propietario decide dejar 6 caracteres como mínimo definitivo de la contraseña (sustituye la decisión D01 de 12). P11 descartado.
 - 2026-12-18 — El propietario: «La T064 no tiene sentido» y, preguntado, aprueba retirarla «para todo la constitución porque Codex y Claude son los únicos que tengo». Constitución 13.0.0: no hay tercer auditor en ninguna spec; con un solo implementador sigue la auditoría cruzada y, si implementan los dos, la sustituyen la verificación de quien implementa y la revisión del propietario. T064 retirada; sincronizados AGENTS.md, CLAUDE.md y la regla SDD.
-
+- 2026-12-18 — Revisión del propietario, que sustituye a la auditoría (constitución 13.0.0): da por buena la versión probada en el preview; T056 hecha con Linux («Basta con Linux»); T057 con `garmin.aislamiento_base()` = `t` en preview (P9 hecho) y su prueba real de alta, verificación y entrada; T058: Amplify Basic y 0 € confirmados, y aprueba el texto de privacidad del registro (`v1`).
+- 2026-12-18 — Cierre: todas las tareas en [X] (T064 retirada). Quedan como pendientes fuera de alcance P1–P5, P7 y P8. El registro se abre en producción al integrar, con el panel de cuentas nuevas cerrado; integrar sigue pidiendo el «pásalo».

@@ -714,6 +714,12 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0106 | SC-006 | Los usuarios ordinarios no llegan a secretos ni integraciones del propietario | Cumple | `test_autorizacion_0106.py`, `test_sync_nube.py` y pruebas del BFF |
 | 0106 | SC-008 | Exportar y eliminar no tocan datos de otro; sin sesiones tras el borrado | Cumple | `test_borrado_multiusuario.py` |
 | 0106 | SC-009 | Registro, entrada, cuenta y panel vacío utilizables a 375 px, ambos temas, teclado y sin errores | Cumple | E2E `auth.spec.ts` con axe, `multiusuario.spec.ts` y `cuenta.spec.ts` a 375 px y escritorio |
+| 0106 | FR-014 | Avisos de privacidad aprobados antes de pedir datos de salud | Cumple | Texto del registro aprobado por el propietario (`v1`, 18/12); permiso de salud en `PUT /cuenta/privacidad`; `evidencias/privacidad-apertura.md` |
+| 0106 | FR-015 | Amplify Basic sin recursos de pago; objetivo 0 €/mes | Cumple | El propietario confirma plan Basic y factura en 0 € (18/12); `evidencias/coste-previo.md` |
+| 0106 | FR-016 | Límites conservadores y cierre de altas y operaciones facturables antes de abrir | Cumple | `admision_cuenta` (tope de cuentas, interruptor), operaciones públicas cerradas y cuotas atómicas; `test_admision_cuotas.py` |
+| 0106 | FR-017 | No regresión, aislamiento, escalada, acceso directo, concurrencia y migración con usuarios sintéticos | Cumple | Pruebas de 0106 en OK y `comprobar.py ci` 17/18 en Linux (sin fallos nuevos); la auditoría independiente la sustituye la revisión del propietario (constitución 13.0.0) |
+| 0106 | SC-007 | Los umbrales rechazan las operaciones controladas antes de invocar servicios facturables | Cumple | `test_admision_cuotas.py`: reserva antes de invocar y fallo cerrado; panel de cuentas nuevas cerrado; 0 € confirmado |
+| 0106 | SC-010 | CI y pruebas aplicables en OK; revisión sin bloqueos y apertura autorizada por el propietario | Cumple | 17/18 en Linux (T056 con Linux por decisión del propietario), revisión y apertura del registro aprobadas por él el 18/12 |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 
@@ -735,5 +741,3 @@ Ejemplos de clasificación (FR-011): una errata en el README es `menor` y basta 
 ## Pendientes de veredicto
 
 La spec 0099 sigue en curso y **sin verificar** por orden del propietario: SC-001 a SC-008 están implementados (incluida la ampliación de SC-003 contra duplicados, con los casos de aceptación de `audit.md`), pero ninguno se ha comprobado y no tienen todavía fila en la tabla. Al verificarlos se añade una fila por cada uno.
-
-La spec 0106 sigue en curso: FR-014 (textos de privacidad), FR-015 y FR-016 (coste y límites, T058), FR-017 y SC-010 (comprobaciones en Windows y CI, T056) y SC-007 (presupuesto, T057/T058) **no tienen veredicto todavía**. La auditoría independiente se retiró (constitución 13.0.0) y la sustituye la revisión del propietario.

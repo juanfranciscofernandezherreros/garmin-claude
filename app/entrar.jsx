@@ -4,7 +4,7 @@
 // del navegador) y los mensajes no dicen si un correo existe.
 import { useEffect, useRef, useState } from 'react';
 
-const AVISO_VERSION = 'borrador-1';  // T053: el texto definitivo lo aprueba el propietario antes de abrir el registro
+const AVISO_VERSION = 'v1';  // T053: texto aprobado por el propietario el 2026-12-18
 const MODOS = {
   entrar: 'Entrar', registro: 'Crear cuenta', recuperar: 'Recuperar contraseña', reenviar: 'Reenviar verificación',
   restablecer: 'Nueva contraseña',

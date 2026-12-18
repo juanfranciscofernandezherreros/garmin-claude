@@ -59,3 +59,7 @@ fallos nuevos achacables a 0106. `docs` en OK.
 | Despliegue `preview` de Amplify | en verde desde `2499630` |
 
 Sigue pendiente la ejecución oficial en Windows y la CI de GitHub (T056).
+
+## Decisión del propietario (2026-12-18)
+
+T056 se da por hecha con la ejecución en Linux («Basta con Linux»): no se ejecuta en Windows ni en la CI de GitHub.

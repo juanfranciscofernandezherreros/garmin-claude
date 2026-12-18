@@ -26,3 +26,9 @@ Probar al cambiar el mes UTC, con dos reservas simultáneas para el último huec
 - [ ] Logs, retención, compilaciones, almacenamiento de artefactos, entrega de contenido y tráfico.
 - [ ] Espacio PostgreSQL, copias, índices, capacidad para borrar y exportar.
 - [ ] Cierre preventivo verificado en proveedor y BFF y revisión del presupuesto agregado sin excedentes.
+
+## T058 · Confirmación del propietario (2026-12-18)
+
+El propietario confirma que la app de Amplify sigue en el plan **Basic** y que la factura de AWS del mes va en **0 €**.
+El panel de cuentas nuevas (operaciones públicas y función pública de la Lambda), que es lo que podría facturar, sigue
+cerrado; el registro queda abierto por su decisión, con el tope de cuentas de `admision_cuenta`.

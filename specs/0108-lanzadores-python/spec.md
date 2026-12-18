@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-18
 
-**Estado**: borrador
+**Estado**: en curso
 
 **Petición**: «A lo mejor hay que pasarlo a Python todos los .bat» y «Arréglalo y cambia los textos... de todas formas lo quiero en Python». Decisiones del propietario en el chat: en la nube, mensajes propios de la nube; tres `.py` en la raíz que sustituyen a los `.bat`; y, al final, actualizar la Lambda de producción entera con el código de `main`.
 
@@ -90,3 +90,4 @@ La Lambda de producción ejecuta el código de `main`.
 ## Registro de cambios de la spec
 
 - 2026-12-18 — creada en borrador con las decisiones del propietario en el chat.
+- 2026-12-18 — spec y plan aprobados por el propietario («Apruebo la spec y el plan»); pasa a en curso.

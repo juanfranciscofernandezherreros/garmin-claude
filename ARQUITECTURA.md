@@ -207,12 +207,14 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 | `ci/plan_ficticio.json` | Plan inventado (spec 0085) para `coherencia` en CI: dos semanas de 2099, una tirada larga y una carrera ficticia, objetivo y peso inventados. Cuadra con la semana tipo del plan (dominio Python); un día cambiado, un objetivo distinto o una carrera retirada en un texto la hacen fallar (`pruebas_ci.py`). |
 | `.claude/launch.json` | Configuración para el panel de previsualización: `dashboard` (puerto 5180). |
 
-### 2.4 Lanzadores (.bat)
+### 2.4 Lanzadores (Python desde la spec 0108)
 
 | Fichero | Uso |
 |---|---|
-| `run_sync.bat` | Ejecuta sincronización y detalles sin ventana ni pausa. No está programado; la salida va a `sync_output.log`. |
-| `Actualizar dashboard.bat` | **Doble clic.** Ejecuta los dos pasos con mensajes (sync y detalles) y pausa si hay error. No genera nada más (spec 0095). |
+| `lanzador.py` | Lo común a los lanzadores (spec 0108): el Python de `.venv` (si se abren con otro, se relanzan con él), rutas relativas y pausa solo con consola. |
+| `abrir_dashboard.py` | **Doble clic.** Arranca `backend/app/cli/servidor_local.py --abrir` (antes `Abrir dashboard.bat`). |
+| `sincronizar.py` | Ejecuta sincronización y detalles sin ventana ni pausa. No está programado; la salida va a `sync_output.log`. |
+| `actualizar_dashboard.py` | **Doble clic.** Ejecuta los dos pasos con mensajes (sync y detalles) y pausa si hay error. No genera nada más (spec 0095). |
 | `backend/app/cli/dashboard_al_dia.py` | Sincroniza Garmin (`garmin_sync.py` y `garmin_details.py`) en un solo comando (specs 0073 y 0095), ver §9.4. |
 
 ### 2.5 Base de datos (spec 0031)
@@ -221,7 +223,7 @@ Ejemplos reales que **crean entrenamientos en Garmin Connect**, los programan y 
 |---|---|
 | `backend/app/repositories/garmin_data.py` | **Los datos de Garmin** (spec 0041): `BD` (escritura *upsert*; rehace la conexión si se cae), `leer_todo()` y los pesajes y la báscula (spec 0060; `BASCULA` fija los campos y sus rangos, los mismos que la tabla; el peso se copia como pesaje a mano en la misma transacción). Driver `pg8000`, Python puro. La orden de terminal es `backend/app/cli/datos.py` (`peso`, `quitar-peso`, `pesos`, `bascula`, `basculas`, `quitar-bascula`). |
 | `backend/app/cli/servidor_local.py` | Arranca la API (5182) y el frontend (5180) y los cierra juntos (specs 0042 y 0091). |
-| `Abrir dashboard.bat` | Arranca `backend/app/cli/servidor_local.py --abrir`. |
+| `abrir_dashboard.py` | Arranca `backend/app/cli/servidor_local.py --abrir`. |
 | `docs/openapi-v1.json` | OpenAPI que genera la API. Se reescribe con `comprobar.py contrato actualizar`. |
 | `backend/app/api/vendor/swagger-ui/` | Swagger UI 5.17.14 del paquete oficial de npm (`swagger-ui-bundle.js`, `swagger-ui.css`, licencia y `README.md` con su integridad y SHA-256). Solo lo usa `/api/v1/docs`; no entra en el dashboard. `.gitattributes` lo deja sin cambiar los finales de línea, para que su SHA-256 siga valiendo. |
 | `ui/articulos.js` | Pestaña Artículos (spec 0065): `articulos()`, `diasQueEncajan()` y `articuloVista()`, que pone en cada bloque «fechas» los días del calendario cuyo título encaja. Sin DOM. |
@@ -252,7 +254,7 @@ Hasta la spec 0041 los datos pasaban por ficheros en `data/` y una PostgreSQL en
 | `.claude/launch.json` | Configuración para el panel de previsualización: `dashboard` (puerto 5180). |
 | `.venv/` | Entorno virtual de Python. Python 3.14. |
 | `sync.log` | Registro de `garmin_sync.py`, `garmin_details.py`. |
-| `sync_output.log` | Salida de consola de `run_sync.bat`. |
+| `sync_output.log` | Salida de consola de `sincronizar.py`. |
 | `data/` | Ficheros de antes de la spec 0041. Ya no se leen ni se escriben (borrarlos es 0041/B1). |
 
 ### 2.8b Conector MCP de producción (spec 0104)
@@ -359,7 +361,7 @@ Las respuestas de Garmin se guardan completas en columnas `jsonb`. RLS activado 
 
 **Pie y botón de sincronizar.** El pie muestra «Volver a leer» (`?fresco=true`) y aparece el botón flotante «Sincronizar con Garmin» (`#sincro`, spec 0058): redondo, azul, abajo a la derecha y en todas las pestañas. Hace `POST /api/v1/sync`, se desactiva y gira mientras tanto, y al terminar vuelve a leer los datos sin recargar la página; el resumen sale 12 s en el globo `#sincmsg`. Si falla, el globo enseña el mensaje y la página se queda como estaba.
 
-La web de React la pide a `/api/v1/notas`; no sale de datos generados. Hoy y próximos van primero y después los pasados. Sin la API, muestra un aviso. Para usarla se abre el dashboard con `Abrir dashboard.bat`.
+La web de React la pide a `/api/v1/notas`; no sale de datos generados. Hoy y próximos van primero y después los pasados. Sin la API, muestra un aviso. Para usarla se abre el dashboard con `abrir_dashboard.py`.
 
 ---
 
@@ -702,18 +704,18 @@ Todo color de **estado** usa estas variables (`var(--ok)`…). Para un fondo sua
 
 ### 9.1 Tarea programada
 
-No hay ninguna. La tarea `GarminDailySync` (07:00) se eliminó: todo el proceso es manual. `run_sync.bat` se conserva por si algún día se quiere programar de nuevo en el Programador de tareas de Windows.
+No hay ninguna. La tarea `GarminDailySync` (07:00) se eliminó: todo el proceso es manual. `sincronizar.py` se conserva por si algún día se quiere programar de nuevo en el Programador de tareas de Windows.
 
-### 9.2 `run_sync.bat`
+### 9.2 `sincronizar.py`
 
 1. `garmin_sync.py` → `sync_output.log`.
 2. `garmin_details.py` → `sync_output.log`.
 
 Los scripts escriben su propio registro en `sync.log` con `logging`. La salida de consola va a otro fichero para evitar el `PermissionError` que bloqueaba `sync.log`.
 
-### 9.3 `Actualizar dashboard.bat`
+### 9.3 `actualizar_dashboard.py`
 
-Los mismos dos pasos con mensajes en pantalla ([1/2] y [2/2]) y pausa si hay error. No genera HTML ni compila apps (spec 0095). Los `.bat` se guardan con saltos de línea CRLF.
+Los mismos dos pasos con mensajes en pantalla ([1/2] y [2/2]) y pausa si hay error. No genera HTML ni compila apps (spec 0095). Desde la spec 0108 son Python (`lanzador.py` tiene lo común) y se vuelven a lanzar con el Python de `.venv`.
 
 ### 9.4 `dashboard_al_dia.py` (spec 0073, reducida en la 0095)
 
@@ -754,7 +756,7 @@ Ejecuta `garmin_sync.py` y `garmin_details.py` sin argumentos (nunca `--borrar-e
 .\.venv\Scripts\python.exe frontend\serve.py 5180 .
 ```
 
-O, en la práctica, doble clic en **Actualizar dashboard.bat** o `.\.venv\Scripts\python.exe backend\app\cli\dashboard_al_dia.py`.
+O, en la práctica, doble clic en **actualizar_dashboard.py** o `.\.venv\Scripts\python.exe backend\app\cli\dashboard_al_dia.py`.
 
 ---
 

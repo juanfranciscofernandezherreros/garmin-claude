@@ -38,7 +38,7 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en PostgreSQL (
 - **Excepción aprobada, solo 0106:** en `feature/0106-amplify-multiusuario` Codex y Claude Code pueden implementar y verificar las tareas aprobadas, alternándose mediante handoff y sin escribir simultáneamente. Audita el agente que no haya implementado; si ambos han contribuido, no hay tercer auditor (constitución 13.0.0): bastan la verificación de quien implementa y la revisión del propietario (T064 retirada). Ver la excepción temporal 0106 de la constitución. Caduca con el cierre de esa spec; el reparto ordinario y todas las demás garantías se conservan.
 
 ## Arrancar y probar
-- Abrir: `Abrir dashboard.bat` (API y web). Sincronizar Garmin, aparte: `Actualizar dashboard.bat` (solo `garmin_sync.py` y `garmin_details.py`).
+- Abrir: `abrir_dashboard.py` (API y web). Sincronizar Garmin, aparte: `actualizar_dashboard.py` (solo `garmin_sync.py` y `garmin_details.py`).
 - Web: `cd frontend; npm run build` y `npm run test:e2e`; el backend, `comprobar.py ci`.
 - Comprobaciones: `.\.venv\Scripts\python.exe comprobar.py specs` (specs, reglas y docs).
 - Verificar en el navegador, en escritorio y a 375 px, sin errores de consola.

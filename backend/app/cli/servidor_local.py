@@ -57,9 +57,8 @@ def sobrantes(procesos, yo):
     web, api = str(FRONTEND / "serve.py").lower(), str(RAIZ / "backend").lower()
 
     def es_del_dashboard(nombre, orden):
-        if nombre == "cmd.exe":
-            return "abrir dashboard.bat" in orden
-        return nombre == "python.exe" and ("servidor_local.py" in orden or web in orden
+        # Spec 0108: el lanzador es abrir_dashboard.py (antes, «Abrir dashboard.bat» en un cmd.exe)
+        return nombre == "python.exe" and ("abrir_dashboard.py" in orden or "servidor_local.py" in orden or web in orden
                                            or ("app.main:app" in orden and api in orden))
 
     return [p["ProcessId"] for p in procesos if p["ProcessId"] not in mios

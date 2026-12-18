@@ -2,7 +2,13 @@
 export type ClaseError =
   'sin_programa' | 'sin_base' | 'sin_datos' | 'sin_garmin' | 'validacion' | 'conflicto' | 'no_existe' | 'servidor';
 
-export const SIN_PROGRAMA = 'No responde el programa del dashboard. Vuelve a abrirlo con «Abrir dashboard.bat».';
+// Spec 0108: en la nube (https) no hay programa en el PC que abrir; en el PC, el lanzador es abrir_dashboard.py.
+export const enLaNube = (): boolean => typeof window !== 'undefined' && window.location.protocol === 'https:';
+export const SIN_PROGRAMA_NUBE = 'El servidor no responde. Vuelve a intentarlo en unos minutos.';
+export const SIN_PROGRAMA_PC = 'No responde el programa del dashboard. Vuelve a abrirlo con «abrir_dashboard.py».';
+export const sinPrograma = (): string => (enLaNube() ? SIN_PROGRAMA_NUBE : SIN_PROGRAMA_PC);
+export const tituloSinPrograma = (): string =>
+  enLaNube() ? 'El servidor no responde' : 'No responde el programa del dashboard';
 const NO_COMPLETADA = 'No se ha podido completar.';
 
 export class ApiError extends Error {
@@ -39,7 +45,7 @@ function clasificar(estado: number, codigo: string): ClaseError {
 export function errorDeRespuesta(estado: number, cuerpo: unknown): ApiError {
   const d = (cuerpo && typeof cuerpo === 'object' ? cuerpo : {}) as Record<string, unknown>;
   // Sin el programa (otro servidor en ese puerto) no llega el JSON de la API
-  if (typeof d.code !== 'string') return new ApiError('sin_programa', SIN_PROGRAMA, { estado });
+  if (typeof d.code !== 'string') return new ApiError('sin_programa', sinPrograma(), { estado });
   const mensaje = typeof d.message === 'string' && d.message ? d.message : NO_COMPLETADA;
   return new ApiError(clasificar(estado, d.code), mensaje, {
     estado,
@@ -50,5 +56,5 @@ export function errorDeRespuesta(estado: number, cuerpo: unknown): ApiError {
 
 export function comoApiError(error: unknown): ApiError {
   if (error instanceof ApiError) return error;
-  return new ApiError('sin_programa', SIN_PROGRAMA);
+  return new ApiError('sin_programa', sinPrograma());
 }

@@ -13,6 +13,17 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-18 — Lanzadores en Python y textos de la nube (spec 0108)
+- **Qué:** los tres `.bat` pasan a Python en la raíz: `abrir_dashboard.py`, `actualizar_dashboard.py` y
+  `sincronizar.py`, con lo común en `lanzador.py` (se relanzan con el Python de `.venv`). En la nube, los avisos de
+  servidor sin respuesta y de versión nueva tienen su propio texto y ya no nombran `.bat` ni la ventana del programa.
+- **Por qué:** petición del propietario: el panel de producción decía «Vuelve a abrirlo con «Abrir dashboard.bat»».
+- **Ficheros:** `lanzador.py`, `abrir_dashboard.py`, `actualizar_dashboard.py`, `sincronizar.py` (y fuera los `.bat`),
+  `frontend/src/api/errors.ts`, `client.ts`, `components/common/States.tsx`, `components/layout/AppLayout.tsx`,
+  `backend/app/cli/servidor_local.py`, `.claude/rules/lanzadores.md`, `comprobar.py`, pruebas y documentación.
+- **Verificación:** `frontend/tests/test_lanzadores.py` (7, también en Linux) y Vitest de los mensajes con https y http.
+- **Commit:** `fix(0108)`.
+
 ## 2026-12-18 — Botón «Cerrar sesión» (spec 0106, tras el cierre)
 - **Qué:** «Salir» pasa a «Cerrar sesión» con icono en la cabecera (solo icono en pantallas estrechas), y se añade en
   el lateral de escritorio y en el menú «Más» del móvil. Solo en la nube.

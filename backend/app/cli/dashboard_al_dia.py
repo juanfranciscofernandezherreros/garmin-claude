@@ -6,7 +6,7 @@ Uso: .venv\Scripts\python.exe backend\app\cli\dashboard_al_dia.py
 2. Detalles de las actividades nuevas: garmin_details.py.
 
 Solo sincroniza. No genera ni compila nada (no hay HTML, APK ni apps), no trae código, no abre ni reinicia el
-dashboard (eso es `Abrir dashboard.bat`), no escribe en Garmin y no enseña datos de salud ni el contenido de .env.
+dashboard (eso es `abrir_dashboard.py`), no escribe en Garmin y no enseña datos de salud ni el contenido de .env.
 Sale con 0 si todo está en OK y con 1 si algo ha fallado.
 """
 import os

@@ -2,7 +2,7 @@
 <svg viewBox="0 0 960 170" role="img" aria-labelledby="t-ciclo">
 <title id="t-ciclo">Ciclo diario: doble clic en el lanzador, sincronización, detalles, generación, comprobaciones y apertura del dashboard</title>
 <defs><marker id="fl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
-<g class="nodo"><rect x="10" y="40" width="130" height="70" rx="10"/><text x="75" y="68">Doble clic</text><text x="75" y="88" class="sub">Actualizar dashboard.bat</text></g>
+<g class="nodo"><rect x="10" y="40" width="130" height="70" rx="10"/><text x="75" y="68">Doble clic</text><text x="75" y="88" class="sub">actualizar_dashboard.py</text></g>
 <g class="nodo"><rect x="170" y="40" width="130" height="70" rx="10"/><text x="235" y="68">garmin_sync.py</text><text x="235" y="88" class="sub">datos de 3 días</text></g>
 <g class="nodo"><rect x="330" y="40" width="130" height="70" rx="10"/><text x="395" y="68">garmin_details.py</text><text x="395" y="88" class="sub">actividades nuevas</text></g>
 <g class="nodo acento"><rect x="490" y="40" width="140" height="70" rx="10"/><text x="560" y="68">build_dashboard.py</text><text x="560" y="88" class="sub">+ coach.py</text></g>

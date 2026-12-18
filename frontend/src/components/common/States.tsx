@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ApiError, comoApiError } from '@/api/errors';
+import { ApiError, comoApiError, tituloSinPrograma } from '@/api/errors';
 import { Button } from '@/components/ui/button';
 
 export function LoadingSkeleton() {
@@ -18,7 +18,6 @@ export function EmptyState({ children }: { children: ReactNode }) {
 }
 
 const TITULOS: Partial<Record<ApiError['clase'], string>> = {
-  sin_programa: 'No responde el programa del dashboard',
   sin_base: 'La base de datos no está disponible',
   sin_datos: 'Todavía no hay datos',
 };
@@ -41,7 +40,9 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
   if (e.clase === 'sin_garmin') return <SinGarmin />;
   return (
     <div role="alert" className="border-bad bg-tarjeta mt-3.5 rounded-xl border p-4">
-      <h2 className="font-semibold">{TITULOS[e.clase] ?? 'No se han podido leer los datos'}</h2>
+      <h2 className="font-semibold">
+        {e.clase === 'sin_programa' ? tituloSinPrograma() : (TITULOS[e.clase] ?? 'No se han podido leer los datos')}
+      </h2>
       <p className="text-suave mt-1">{e.message}</p>
       {onRetry && (
         <Button className="mt-3" onClick={onRetry}>

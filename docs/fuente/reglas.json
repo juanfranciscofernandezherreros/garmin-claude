@@ -5,7 +5,7 @@
  "plan": "Formato del plan, plantillas, fechas, objetos con nombre.",
  "interfaz": "Español, sin recursos externos, decimales con coma, colores de estado, tema y móvil.",
  "resumen": "Textos y umbrales del entrenador.",
- "lanzadores": "Rutas relativas, sin pausas en `run_sync.bat`, logs separados.",
+ "lanzadores": "Rutas relativas, sin pausas en `sincronizar.py`, logs separados.",
  "peso": "Peso y báscula siempre igual: `backend/app/cli/datos.py bascula`, lectura enseñada antes de guardar, pregunta ante cambios grandes, regenerar sin sincronizar y valores fuera de git.",
  "coherencia": "Un solo sitio para cada dato del plan, `comprobar.py coherencia` y revisión de las pestañas tras cada cambio.",
  "revision-media": "«Haz la revisión de la media»: datos, preguntas, señales y recomendación sobre el objetivo, sin cambiar el plan.",

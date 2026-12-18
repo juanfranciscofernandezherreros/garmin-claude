@@ -258,6 +258,7 @@ def plan(ruta=None, codigo=None, datos=None):
 # ----------------------------------------------------------------------------- reglas (spec 0020)
 
 EXCLUIR = {".venv", ".git", "node_modules", "__pycache__"}
+LANZADORES = ("lanzador.py", "abrir_dashboard.py", "actualizar_dashboard.py", "sincronizar.py")  # spec 0108
 COBERTURA = {".py": "python.md", ".bat": "lanzadores.md"}  # cada fichero con esta extensión debe estar en esa regla
 
 
@@ -845,9 +846,10 @@ def topologia(raiz=None):
         if m:
             errores.append(f"{f.relative_to(base).as_posix()} nombra «{m.group(0)}»: el frontend solo usa la API")
     # Spec 0091: el Python de producto vive en backend/ y no queda ninguna conexión a una base remota
+    # (spec 0108: los lanzadores no son producto, solo llaman a backend/app/cli/)
     errores += [f"{f.name} está en la raíz: el Python de producto va en backend/" for f in sorted(base.glob("*.py"))
-                if f.name != "comprobar.py"]
-    activos = [*(base / "backend" / "app").rglob("*.py"), *base.glob("*.bat"), base / ".env.example"]
+                if f.name not in ("comprobar.py", *LANZADORES)]
+    activos = [*(base / "backend" / "app").rglob("*.py"), *(base / f for f in LANZADORES), base / ".env.example"]
     errores += [f"{f.relative_to(base).as_posix()} nombra la base remota anterior" for f in activos
                 if f.is_file() and re.search(r"(?i)supabase", f.read_text(encoding="utf-8", errors="replace"))]
     # Spec 0103: el modo amplify solo admite *.db.amplify.app, con TLS verificado y el token de la CLI de AWS
@@ -882,7 +884,7 @@ TERMINOS_RETIRADOS = re.compile(
 # Historia y esta propia guarda: nombran lo retirado a propósito. Las specs, el CHANGELOG, los criterios y el historial
 # son el registro; la guarda y su prueba son las que lo buscan. `garminconnect` (Garmin Connect) no coincide con nada.
 EXENTOS_RETIRADO = ("specs/", "CHANGELOG.md", "comprobar.py", "docs/criterios.md", "docs/ingenieria-inversa.html",
-                    "docs/fuente/historial.json", "frontend/tests/test_lanzadores_bat.py",
+                    "docs/fuente/historial.json", "frontend/tests/test_lanzadores.py",
                     "backend/tests/unit/test_retirado.py", "backend/tests/unit/test_architecture.py", ".specify/memory/constitution.md", "backend/app/cli/dashboard_al_dia.py",
                     "backend/app/services/proyeccion_vistas.py", "backend/app/domain/calculations/instantanea.py")
 EXTENSIONES_RETIRADO = (".py", ".bat", ".ps1", ".sh", ".js", ".ts", ".tsx", ".json", ".yml", ".yaml", ".md", ".html", ".toml",

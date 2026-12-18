@@ -193,7 +193,9 @@ export function AppLayout() {
         <main id="contenido" tabIndex={-1} className="mx-auto max-w-[1480px] px-4 pb-28 lg:px-7 lg:pb-10">
           {estado.data?.capabilities.reiniciar === true && (
             <p role="status" className="border-warn bg-tarjeta mt-3 rounded-lg border px-3 py-2">
-              El programa del dashboard se ha actualizado: cierra su ventana y vuelve a abrir «Abrir dashboard.bat».
+              {conSesion
+                ? 'Hay una versión nueva del panel: recarga la página.'
+                : 'El programa del dashboard se ha actualizado: cierra su ventana y vuelve a abrir «abrir_dashboard.py».'}
             </p>
           )}
           {fallo && (

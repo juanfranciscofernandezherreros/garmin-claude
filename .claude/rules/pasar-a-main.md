@@ -14,7 +14,7 @@ Se aplica siempre (spec 0071). Cuando el usuario diga **«pásalo»** (o algo eq
 4. En la carpeta principal, `C:\Develop\garmin-claude`: `git pull --ff-only` y `.\.venv\Scripts\python.exe comprobar.py ci`, con todo en OK (spec 0095: ya no se regenera ningún HTML; la web lee la base por la API).
 4b. Etiqueta anotada `vAAAA.MM.DD-N` sobre el merge y su subida (`git push origin <etiqueta>`), según `git.md`.
 4c. `.\.venv\Scripts\python.exe comprobar.py git` en la carpeta principal, en OK: hooks activos (`core.hooksPath` = `.githooks`; si no, `git config core.hooksPath .githooks`) y el merge con su etiqueta (spec 0080).
-5. Si el cambio toca código (`ui/`, `frontend/` o `backend/`), reiniciar el programa del dashboard: cerrar la ventana del dashboard (`servidor_local.py`) y abrir `Abrir dashboard.bat`. Comprobar que `http://127.0.0.1:5180` enseña lo nuevo.
+5. Si el cambio toca código (`ui/`, `frontend/` o `backend/`), reiniciar el programa del dashboard: cerrar la ventana del dashboard (`servidor_local.py`) y abrir `abrir_dashboard.py`. Comprobar que `http://127.0.0.1:5180` enseña lo nuevo.
 6. Decir en una frase que **ya está en su dashboard**, con el enlace a la PR, la etiqueta y si hay que recargar la página. Sin hablar de «worktree».
 
 ## Antes de pasarlo

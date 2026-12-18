@@ -1,4 +1,4 @@
-import { CircleCheck, Ellipsis, Moon, Sun, SunMoon, X } from 'lucide-react';
+import { CircleCheck, Ellipsis, LogOut, Moon, Sun, SunMoon, X } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { ApiError } from '@/api/errors';
@@ -118,7 +118,17 @@ export function AppLayout() {
             })}
           </ul>
         </nav>
-        <ul className="text-suave mt-auto flex flex-col gap-1.5 text-xs" aria-label="Estado">
+        {conSesion && (
+          <button
+            type="button"
+            onClick={() => void salir()}
+            className="text-suave hover:text-texto mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium"
+          >
+            <LogOut className="size-5 shrink-0" aria-hidden="true" />
+            Cerrar sesión
+          </button>
+        )}
+        <ul className={cn('text-suave flex flex-col gap-1.5 text-xs', !conSesion && 'mt-auto')} aria-label="Estado">
           <li className="flex items-center gap-2">
             <span
               className={sinGarmin ? 'bg-neutral size-2 rounded-full' : 'bg-ok size-2 rounded-full'}
@@ -160,7 +170,10 @@ export function AppLayout() {
             <Icono className="size-4" aria-hidden="true" />
           </button>
           {conSesion && (
-            <NavLink to="/cuenta" className="border-borde bg-tarjeta rounded-[10px] border px-3 py-2 text-sm">
+            <NavLink
+              to="/cuenta"
+              className="border-borde bg-tarjeta rounded-[10px] border px-3 py-2 text-sm whitespace-nowrap"
+            >
               Mi cuenta
             </NavLink>
           )}
@@ -168,9 +181,12 @@ export function AppLayout() {
             <button
               type="button"
               onClick={() => void salir()}
-              className="border-borde bg-tarjeta shadow-tarjeta rounded-[10px] border px-3 py-2 text-sm"
+              aria-label="Cerrar sesión"
+              title="Cerrar sesión"
+              className="border-borde bg-tarjeta shadow-tarjeta flex items-center gap-1.5 rounded-[10px] border px-3 py-2 text-sm whitespace-nowrap"
             >
-              Salir
+              <LogOut className="size-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Cerrar sesión</span>
             </button>
           )}
         </header>
@@ -239,6 +255,21 @@ export function AppLayout() {
                 </li>
               );
             })}
+            {conSesion && (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMas(false);
+                    void salir();
+                  }}
+                  className={cn(enlace({ isActive: false }), 'w-full flex-col gap-1 text-xs')}
+                >
+                  <LogOut className="size-5" aria-hidden="true" />
+                  Cerrar sesión
+                </button>
+              </li>
+            )}
           </ul>
         </div>
       )}

@@ -17,7 +17,7 @@ import { identidadActiva } from './identidades.mjs';
 export const COOKIE = '__Host-garmin';
 export const DURACION_SESION = 3600;          // segundos de la cookie
 export const FRESCURA_MS = 10 * 60 * 1000;    // una sesión reciente para exportar o borrar la cuenta
-export const CLAVE_MIN = 12;                  // research D01
+export const CLAVE_MIN = 6;                   // el mínimo de Amplify durante las pruebas (18/12); antes 12, research D01
 export const CLAVE_MAX = 128;
 const CORREO = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 const AVISO = /^[0-9A-Za-z._-]{1,32}$/;

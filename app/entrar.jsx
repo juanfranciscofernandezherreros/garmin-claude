@@ -90,15 +90,15 @@ export default function Entrar({ token = null, aviso = null }) {
           <input id="nombre" name="nombre" type="text" autoComplete="nickname" maxLength={80} style={campo} />
         </>)}
         {(modo === 'entrar' || nuevaClave) && (<>
-          <label htmlFor="password">{nuevaClave ? 'Contraseña nueva (mínimo 12 caracteres)' : 'Contraseña'}</label>
-          <input id="password" name="password" type="password" required maxLength={128} minLength={nuevaClave ? 12 : 1}
+          <label htmlFor="password">{nuevaClave ? 'Contraseña nueva (mínimo 6 caracteres)' : 'Contraseña'}</label>
+          <input id="password" name="password" type="password" required maxLength={128} minLength={nuevaClave ? 6 : 1}
                  autoComplete={nuevaClave ? 'new-password' : 'current-password'} style={campo}
                  aria-describedby={nuevaClave ? 'ayuda-clave' : undefined} />
           {nuevaClave && <small id="ayuda-clave">Puedes pegarla o usar un gestor de contraseñas.</small>}
         </>)}
         {nuevaClave && (<>
           <label htmlFor="repetir">Repite la contraseña</label>
-          <input id="repetir" name="repetir" type="password" required maxLength={128} minLength={12}
+          <input id="repetir" name="repetir" type="password" required maxLength={128} minLength={6}
                  autoComplete="new-password" style={campo} />
         </>)}
         {modo === 'registro' && (

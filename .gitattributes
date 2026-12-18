@@ -4,3 +4,9 @@ backend/app/api/vendor/** -text
 # Scripts sh (spec 0080): siempre con LF, también en Windows, o sh no los ejecuta
 .githooks/* text eol=lf
 .claude/hooks/*.sh text eol=lf
+
+# Migraciones de Amplify (spec 0106): Amplify guarda el SHA-256 de cada fichero aplicado, así que sus bytes no pueden
+# cambiar. 20261215170000_garmin.sql se aplicó en producción desde Windows con CRLF: se guarda tal cual. Las demás, con
+# LF también en Windows, para que un despliegue desde el PC y uno desde GitHub den la misma suma.
+migrations/*.sql text eol=lf
+migrations/20261215170000_garmin.sql -text

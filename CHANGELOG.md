@@ -13,6 +13,16 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-18 — Despliegue de producción: suma de la migración inicial (spec 0106)
+- **Qué:** `migrations/20261215170000_garmin.sql` se guarda con CRLF, byte a byte como se aplicó en producción, y
+  `.gitattributes` fija los finales de línea de las migraciones (esa, sin tocar; las demás, LF también en Windows).
+- **Por qué:** el despliegue de producción del merge de 0106 falló antes de migrar: producción aplicó ese fichero el
+  15/12 desde Windows (CRLF) y GitHub lo envía con LF, así que Amplify lo daba por cambiado. El contenido es el mismo.
+- **Ficheros:** `migrations/20261215170000_garmin.sql`, `.gitattributes`.
+- **Verificación:** la suma SHA-256 del fichero coincide con la que guarda `amplify.migrations` en producción; pruebas
+  de migración en OK. El entorno `preview` aplicó la versión LF y tendrá que recrearse.
+- **Commit:** `fix(0106)` en `fix/0106-checksum-migracion`.
+
 ## 2026-12-18 — Registro abierto por defecto (spec 0106, en curso)
 - **Qué:** `disableSignUp: false` en `amplify.jsonc` y migración `20261218080000_altas_abiertas.sql`, que abre las altas
   de `garmin.admision_cuenta` (con su tope de cuentas) en todos los entornos de Amplify. El panel para cuentas nuevas

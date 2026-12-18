@@ -19,10 +19,10 @@
   "que": "La referencia técnica que se actualiza en cada cambio. Este HTML la explica de forma visual.",
   "cuando": "Se edita con cada cambio"
  },
- "Actualizar dashboard.bat": {
+ "actualizar_dashboard.py": {
   "grupo": "Lanzador",
-  "que": "Doble clic: sync, detalles, dashboard, APK y app nativa, y abre el dashboard.",
-  "cuando": "Cuando el usuario quiere sus datos"
+  "que": "Doble clic: sincroniza Garmin y baja los detalles, con mensajes y pausa si falla (spec 0108).",
+  "cuando": "Cuando el usuario quiere sus datos en el PC"
  },
  "CHANGELOG.md": {
   "grupo": "Documentación",
@@ -104,9 +104,9 @@
   "que": "Este documento: la ingeniería inversa del proyecto y la auditoría del SDD (specs 0022–0024). Lo escribe `docs/generar.py`; no se edita a mano.",
   "cuando": "Se actualiza con los cambios de arquitectura"
  },
- "run_sync.bat": {
+ "sincronizar.py": {
   "grupo": "Lanzador",
-  "que": "Sync, detalles, dashboard, APK y app nativa sin ventana ni pausas; la salida va a `sync_output.log`. Ya no está programado.",
+  "que": "Sincroniza y baja detalles sin ventana ni pausas; la salida va a `sync_output.log` (spec 0108).",
   "cuando": "Si algún día se programa"
  },
  "scripts/entrenamientos/README.md": {
@@ -234,10 +234,10 @@
   "que": "Pestaña Artículos (spec 0065): prepara `textos.articulos` y saca del calendario las fechas de los bloques «fechas». Sin DOM.",
   "cuando": "En las pruebas de equivalencia"
  },
- "Abrir dashboard.bat": {
+ "abrir_dashboard.py": {
   "grupo": "Lanzador",
-  "que": "Doble clic: abre el dashboard con las notas funcionando.",
-  "cuando": "Para usar las notas"
+  "que": "Doble clic: arranca la API y la web en el PC y abre el navegador (spec 0108; antes Abrir dashboard.bat).",
+  "cuando": "Para usar el dashboard en el PC"
  },
  "backend/app/api/vendor/swagger-ui/LICENSE": {
   "grupo": "Dashboard",
@@ -1392,7 +1392,7 @@
  "backend/app/cli/servidor_local.py": {
   "grupo": "Dashboard",
   "que": "Abre el dashboard: monta la web con `frontend/montaje.py` y arranca la API (127.0.0.1:5182) y el frontend (127.0.0.1:5180) sobre `frontend/dist/`.",
-  "cuando": "Lo lanza `Abrir dashboard.bat`"
+  "cuando": "Lo lanza `abrir_dashboard.py`"
  },
  "backend/app/repositories/huella.py": {
   "grupo": "Backend",
@@ -2079,9 +2079,9 @@
   "que": "Arranque y cierre del programa local con procesos reales en puertos libres.",
   "cuando": "Al probar"
  },
- "frontend/tests/test_lanzadores_bat.py": {
+ "frontend/tests/test_lanzadores.py": {
   "grupo": "Pruebas",
-  "que": "Qué hacen los `.bat`, con órdenes de mentira.",
+  "que": "Qué hacen los lanzadores, con órdenes de mentira.",
   "cuando": "Al probar"
  },
  "frontend/tests/unit/components/charts/graficas.test.tsx": {
@@ -3218,5 +3218,15 @@
   "grupo": "Frontend",
   "que": "Tarjeta «Comprobar Garmin» de la página Cuenta, solo para la cuenta propietaria (spec 0107).",
   "cuando": "En la interfaz"
+ },
+ "lanzador.py": {
+  "grupo": "Lanzador",
+  "que": "Lo común a los lanzadores de la raíz: el Python de .venv, rutas relativas y pausa solo con consola (spec 0108).",
+  "cuando": "Lo usan abrir_dashboard.py, actualizar_dashboard.py y sincronizar.py"
+ },
+ "frontend/tests/unit/api/mensajes-nube.test.ts": {
+  "grupo": "Pruebas",
+  "que": "Los avisos de servidor sin respuesta en la nube y en el PC, sin `.bat` (spec 0108).",
+  "cuando": "Con Vitest"
  }
 }

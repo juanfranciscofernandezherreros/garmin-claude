@@ -1,6 +1,6 @@
 // Cliente tipado: API local sin credenciales, sesión HTTPS de la nube en el mismo origen, sin caché.
 import createClient from 'openapi-fetch';
-import { ApiError, SIN_PROGRAMA, errorDeRespuesta } from './errors';
+import { ApiError, errorDeRespuesta, sinPrograma } from './errors';
 import { crearFetchConEtag, type Fetch } from './etagCache';
 import type { paths } from './generated/schema';
 
@@ -35,11 +35,11 @@ export async function datos<T>(llamada: Promise<Resultado<T>>): Promise<T> {
   } catch (e) {
     // La cancelación de una consulta no es un fallo del programa
     if (e instanceof DOMException && e.name === 'AbortError') throw e;
-    throw new ApiError('sin_programa', SIN_PROGRAMA);
+    throw new ApiError('sin_programa', sinPrograma());
   }
   if (!r.response.ok) throw errorDeRespuesta(r.response.status, r.error);
   if (r.data === undefined || r.data === null || typeof r.data !== 'object') {
-    throw new ApiError('sin_programa', SIN_PROGRAMA, { estado: r.response.status });
+    throw new ApiError('sin_programa', sinPrograma(), { estado: r.response.status });
   }
   return r.data;
 }

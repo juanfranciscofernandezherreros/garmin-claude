@@ -304,8 +304,8 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <h2>10. Uso diario</h2>
 <p class="lead">Todo es manual; no hay ninguna tarea programada.</p>
 <div class="grid2">
- <div class="tarjeta"><h4>Doble clic en <code>Actualizar dashboard.bat</code></h4><p>Sincroniza, descarga detalles, genera, comprueba y abre el dashboard. Si algo falla, la ventana se queda abierta con el error.</p></div>
- <div class="tarjeta"><h4><code>run_sync.bat</code></h4><p>Lo mismo sin ventana ni pausas, con la salida en <code>sync_output.log</code> (no en <code>sync.log</code>, para evitar el bloqueo del fichero). Se conserva por si se programa.</p></div>
+ <div class="tarjeta"><h4>Doble clic en <code>actualizar_dashboard.py</code></h4><p>Sincroniza, descarga detalles, genera, comprueba y abre el dashboard. Si algo falla, la ventana se queda abierta con el error.</p></div>
+ <div class="tarjeta"><h4><code>sincronizar.py</code></h4><p>Lo mismo sin ventana ni pausas, con la salida en <code>sync_output.log</code> (no en <code>sync.log</code>, para evitar el bloqueo del fichero). Se conserva por si se programa.</p></div>
 </div>
 <h3>Ciclo completo a mano</h3>
 <pre><code>.\.venv\Scripts\python.exe backend\app\cli\garmin_login.py      # solo la primera vez (o si caduca)
@@ -403,7 +403,7 @@ subir(api, "Nombre", "AAAA-MM-DD", pasos, duracion)   # sube, programa y envía 
 <p class="lead">Lista para que decidas. <b>No se ha borrado nada</b>: cada eliminación sería una spec propia con tu aprobación (spec 0024).</p>
 <div class="tw"><table><thead><tr><th>Qué</th><th>Dónde está</th><th>Por qué sobra o no aporta</th><th>Recomendación</th></tr></thead><tbody>
 <tr><td>Datos diarios que se descargan y no se leen: <code>stress</code>, <code>spo2</code>, <code>respiration</code>, <code>steps</code>, <code>training_readiness</code>, <code>body_battery</code> y <code>heart_rate</code></td><td><code>garmin_sync.py</code> los guarda; el generador no los usa</td><td>Cada uno es una llamada a la API por día que hoy no aporta nada, y el generador además los lee de la base.</td><td><b>Decidir.</b> Quitar la descarga si no los vas a usar, o dejarla si quieres tenerlos para más adelante.</td></tr>
-<tr><td><code>run_sync.bat</code></td><td>Raíz; nombrado en ARQUITECTURA, CLAUDE.md, README, skills y reglas</td><td>Ya no está programado. Sigue documentado en seis sitios, y la regla <code>lanzadores.md</code> lo protege.</td><td><b>Mantener</b> si piensas programarlo algún día; si no, quitarlo y limpiar esas menciones.</td></tr>
+<tr><td><code>sincronizar.py</code></td><td>Raíz; nombrado en ARQUITECTURA, CLAUDE.md, README, skills y reglas</td><td>Ya no está programado. Sigue documentado en seis sitios, y la regla <code>lanzadores.md</code> lo protege.</td><td><b>Mantener</b> si piensas programarlo algún día; si no, quitarlo y limpiar esas menciones.</td></tr>
 <tr><td>Identificadores <code>OBSOLETO</code> en cuatro scripts de entrenamientos</td><td><code>create_club_5x1000_progresivo.py</code>, <code>create_club_november.py</code>, <code>create_workout_300_800.py</code>, <code>create_zara_race.py</code></td><td>Son IDs de entrenamientos ya borrados en Garmin. Están marcados para que nadie los reutilice, pero ocupan líneas y ya no hacen nada.</td><td><b>Mantener</b> como registro, o quitarlos de los scripts y dejarlos en el changelog.</td></tr>
 <tr><td>Plantillas de entrenamientos pasados (cinco scripts con fechas de noviembre)</td><td><code>scripts/entrenamientos/</code></td><td>Sus fechas ya pasaron. Siguen siendo ejemplos de cómo crear un entrenamiento, que es para lo que se creó la carpeta (spec 0002).</td><td><b>Mantener</b>: son plantillas, no tareas pendientes.</td></tr>
 <tr><td>Spec 0003 (backlog global)</td><td><code>specs/0003-backlog-al-cierre/</code></td><td>Está sustituida por la 0004. Las specs no se borran (sdd.md): sirve de historial.</td><td><b>Mantener</b> como histórico.</td></tr>

@@ -4,7 +4,7 @@ Todo el producto Python: la API local `/api/v1/`, los cálculos, la base y las �
 
 ## Arranque local
 
-Para usar el dashboard, `Abrir dashboard.bat` (`app/cli/servidor_local.py`: API en 5182 y página en 5180). Solo la API:
+Para usar el dashboard, `abrir_dashboard.py` (`app/cli/servidor_local.py`: API en 5182 y página en 5180). Solo la API:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 5182

@@ -15,8 +15,8 @@
         "minPasswordLength": 12,
         "maxPasswordLength": 128,
         "autoSignIn": false,
-        // ABIERTO SOLO PARA PROBAR EN EL PREVIEW DE ESTA RAMA (17/12, a petición del propietario): volver a true antes
-        // de integrar en main. configuracion.test.mjs falla mientras esté abierto, a propósito.
+        // Registro abierto por defecto (18/12, decisión del propietario). Cerrarlo: true aquí o el interruptor de
+        // garmin.admision_cuenta en la base.
         "disableSignUp": false,
         "requireEmailVerification": true,
         "resetPasswordTokenExpiresIn": 3600

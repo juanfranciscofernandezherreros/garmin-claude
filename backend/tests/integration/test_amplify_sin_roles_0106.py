@@ -94,7 +94,7 @@ class AmplifySinRoles(unittest.TestCase):
         self.assertEqual(self.como("no-es-un-id", "SELECT count(*) FROM garmin.actividades;"), ["0"])
 
     def test_el_puente_funciona_como_dueno(self):
-        # 20261217220000: en una base sin propietario (el preview) las altas se abren con tope de 3
+        # 20261218080000: registro abierto por defecto (en esta base, con el tope de 3 de 20261217220000)
         self.assertEqual(self.q("SELECT abierta, hueco FROM garmin.estado_admision()"), ["t|t"])
         self.assertEqual(self.q("SELECT limites ->> 'cuentas', limites ->> 'operaciones_publicas' "
                                 "FROM garmin.admision_cuenta"), ["3|false"])
@@ -105,8 +105,8 @@ class AmplifySinRoles(unittest.TestCase):
         finally:
             self.q("UPDATE garmin.admision_cuenta SET interruptor = true")
 
-    def test_con_propietario_las_altas_no_se_abren(self):
-        """Como en producción: con ROLE_OWNER dado, la migración de altas del preview no cambia nada."""
+    def test_con_propietario_la_migracion_del_preview_no_abre(self):
+        """La migración del preview sola no abre con ROLE_OWNER dado (la de 20261218080000 abre en todas)."""
         altas = next(f for f in MIGRACIONES if f.name.endswith("_altas_preview.sql"))
         salida = self.q("BEGIN;\nUPDATE garmin.admision_cuenta SET interruptor = false;\n"
                         "INSERT INTO garmin.users_roles (user_id, role_id) "
@@ -114,6 +114,17 @@ class AmplifySinRoles(unittest.TestCase):
                         + altas.read_text(encoding="utf-8")
                         + "\nSELECT interruptor FROM garmin.admision_cuenta;\nROLLBACK;")
         self.assertEqual(salida, ["f"])
+
+    def test_el_registro_queda_abierto_por_defecto(self):
+        abiertas = next(f for f in MIGRACIONES if f.name.endswith("_altas_abiertas.sql"))
+        salida = self.q("BEGIN;\nUPDATE garmin.admision_cuenta SET interruptor = false;\n"
+                        "INSERT INTO garmin.users_roles (user_id, role_id) "
+                        "SELECT 1, id FROM garmin.roles WHERE name = 'ROLE_OWNER';\n"
+                        + abiertas.read_text(encoding="utf-8")
+                        + "\nSELECT interruptor FROM garmin.admision_cuenta;\n"
+                        "SELECT column_default FROM information_schema.columns WHERE table_schema = 'garmin' "
+                        "AND table_name = 'admision_cuenta' AND column_name = 'interruptor';\nROLLBACK;")
+        self.assertEqual(salida, ["t", "true"])
 
     def test_la_conexion_del_backend_no_hace_set_role(self):
         from app.repositories import connection

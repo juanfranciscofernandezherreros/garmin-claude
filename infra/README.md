@@ -146,14 +146,16 @@ Si el token se filtra, crea otro con el paso 1 y cámbialo en Amplify: el anteri
 `aws amplifygen3 env edit --role-permissions-mode scoped` (y su rol anterior) y `aws cloudformation delete-stack
 --stack-name garmin-claude-panel`. Los datos no se tocan: están en la base de Amplify.
 
-## Acceso multiusuario (spec 0106): cerrado por defecto
+## Acceso multiusuario (spec 0106): registro abierto, panel de terceros cerrado
 
-Nada de esto se ha desplegado. Abrir el registro exige, además de la auditoría y del «pásalo», la autorización de
-apertura del propietario y la evidencia de coste (`specs/0106-amplify-multiusuario/costes.md`). Mientras tanto:
+Por decisión del propietario (18/12), el **registro está abierto por defecto**; en producción, en cuanto se integre la
+rama. Lo que usa la Lambda para cuentas nuevas sigue cerrado hasta la evidencia de coste
+(`specs/0106-amplify-multiusuario/costes.md`):
 
-- **Proveedor**: `amplify.jsonc` deja `disableSignUp: true`, verificación de correo obligatoria y sin otros métodos.
-- **Base**: `garmin.admision_cuenta` con `interruptor = false` (altas) y `limites.operaciones_publicas = false`
-  (ninguna cuenta ordinaria invoca la Lambda). Sin `limites.evidencia_hasta` vigente tampoco.
+- **Proveedor**: `amplify.jsonc` deja `disableSignUp: false`, verificación de correo obligatoria y sin otros métodos.
+- **Base**: `garmin.admision_cuenta` con `interruptor = true` (altas, con el tope `limites.cuentas`; lo pone
+  `migrations/20261218080000_altas_abiertas.sql`) y `limites.operaciones_publicas = false` (ninguna cuenta ordinaria
+  invoca la Lambda). Sin `limites.evidencia_hasta` vigente tampoco.
 - **Lambda pública**: `HabilitarPublico=no` en la plantilla; sin `GARMIN_LAMBDA_PANEL_PUBLICO` en Amplify, el BFF no
   invoca nada para una cuenta ordinaria (nunca usa la función del propietario para ella).
 

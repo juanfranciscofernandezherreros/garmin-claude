@@ -13,6 +13,16 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-18 — Registro abierto por defecto (spec 0106, en curso)
+- **Qué:** `disableSignUp: false` en `amplify.jsonc` y migración `20261218080000_altas_abiertas.sql`, que abre las altas
+  de `garmin.admision_cuenta` (con su tope de cuentas) en todos los entornos de Amplify. El panel para cuentas nuevas
+  sigue cerrado (`operaciones_publicas` y función pública).
+- **Por qué:** decisión del propietario.
+- **Ficheros:** `amplify.jsonc`, `migrations/`, `app/_lib/configuracion.test.mjs`, `infra/README.md`, prueba de
+  Amplify sin roles y spec 0106.
+- **Verificación:** 35 pruebas de Node y 8 de la base de Amplify simulada, en OK.
+- **Commit:** `feat(0106)` en `feature/0106-amplify-multiusuario`.
+
 ## 2026-12-17 — Despliegue de Amplify sin roles propios, RLS forzada y vistas sin plan (spec 0106, en curso)
 - **Qué:** la migración multiusuario ya no exige crear roles: en Amplify se saltan los permisos y políticas de
   `garmin_runtime`/`garmin_puente` y las conexiones no hacen `SET ROLE`. Una migración nueva fuerza RLS al dueño en las

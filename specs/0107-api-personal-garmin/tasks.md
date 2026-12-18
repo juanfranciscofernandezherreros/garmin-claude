@@ -23,8 +23,10 @@ description: "Tareas de la spec 0107"
 **Objetivo**: saber que la clave sirve y qué devuelve Garmin antes de tocar la sincronización.
 
 - [X] T003 [US1] `backend/app/cli/garmin_personal.py comprobar`: token + actividades de 7 días, «Conexión correcta: N actividades» o el fallo; sin abrir la base
-- [ ] T004 [US1] **Propietario**: crear la clave en Garmin Connect, ponerla en `.env` y ejecutar `comprobar`; apuntar el resultado (sin la clave) en `research.md`
-- [ ] T005 [US1] `garmin_personal.py formas`: nombres y tipos de campos (nunca valores) de cada endpoint en `formas/`; el propietario lo ejecuta y `research.md` recoge la correspondencia con lo que guarda la base y qué apartados se quedan en el método actual (FR-005)
+- [X] T003b [US1] Nube: `POST /api/v1/garmin-personal/comprobacion` (solo propietario: `security.py`, `autorizacion.mjs`, matriz de 0106), clave en `CLAVE_PERSONAL` (`lambda_handler.py`, `route.js`, `settings.con_clave_personal_garmin`) y tarjeta «Comprobar Garmin» en Cuenta (`GarminPersonal.tsx`)
+- [ ] T004a Recrear el entorno de preview de Amplify (consola de AWS, con el propietario) y desplegar la rama
+- [ ] T004 [US1] **Propietario**: crear la clave en Garmin Connect, ponerla como secretos `GARMIN_API_KEY_PERSONAL` y `GARMIN_API_KEY_CADUCA` en Amplify y pulsar «Comprobar Garmin»; apuntar el resultado (sin la clave) en `research.md`
+- [ ] T005 [US1] Formas (nombres y tipos de campos, nunca valores) de cada endpoint, en la respuesta de «Comprobar Garmin» (en el PC, `garmin_personal.py formas`); `research.md` recoge la correspondencia con lo que guarda la base y qué apartados se quedan en el método actual (FR-005)
 
 **Punto de control**: la clave conecta y la correspondencia de campos está decidida (preguntas al propietario si algo no encaja)
 

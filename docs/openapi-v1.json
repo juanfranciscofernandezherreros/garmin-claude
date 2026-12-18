@@ -2201,6 +2201,76 @@
     "title": "ComparacionResponse",
     "type": "object"
    },
+   "ComprobacionPeticion": {
+    "additionalProperties": false,
+    "description": "Vacía a propósito.",
+    "properties": {},
+    "title": "ComprobacionPeticion",
+    "type": "object"
+   },
+   "ComprobacionResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "actividades": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actividades"
+     },
+     "caduca": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Caduca"
+     },
+     "conecta": {
+      "title": "Conecta",
+      "type": "boolean"
+     },
+     "dias": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dias"
+     },
+     "enlace": {
+      "title": "Enlace",
+      "type": "string"
+     },
+     "formas": {
+      "additionalProperties": true,
+      "title": "Formas",
+      "type": "object"
+     },
+     "mensaje": {
+      "title": "Mensaje",
+      "type": "string"
+     }
+    },
+    "required": [
+     "conecta",
+     "mensaje",
+     "enlace",
+     "formas"
+    ],
+    "title": "ComprobacionResponse",
+    "type": "object"
+   },
    "CuentaCambio": {
     "additionalProperties": false,
     "properties": {
@@ -11989,6 +12059,94 @@
     "summary": "Estado",
     "tags": [
      "dashboard"
+    ]
+   }
+  },
+  "/api/v1/garmin-personal/comprobacion": {
+   "post": {
+    "operationId": "comprobar_api_v1_garmin_personal_comprobacion_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ComprobacionPeticion"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Peticion"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ComprobacionResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Petición o regla no válida"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Origen, host o cabecera no permitidos"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Datos que no cumplen el esquema"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Error interno"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      },
+      "description": "Dependencia no disponible"
+     }
+    },
+    "summary": "Comprobar",
+    "tags": [
+     "sync"
     ]
    }
   },

@@ -11,6 +11,8 @@ import { salirDeLaSesion } from '@/app/providers';
 import { ErrorState, LoadingSkeleton } from '@/components/common/States';
 import { Button } from '@/components/ui/button';
 import { useFuente } from '@/data/context';
+import { useEstado } from '@/data/queries';
+import { GarminPersonal } from './GarminPersonal';
 
 const AVISO = 'borrador-1'; // T053: el texto definitivo lo aprueba el propietario antes de abrir el registro
 const FRASE = 'ELIMINAR MI CUENTA';
@@ -60,6 +62,7 @@ export function CuentaPage() {
   const consultas = useQueryClient();
   const id = useId();
   const cuenta = useQuery({ queryKey: claves.cuenta, queryFn: ({ signal }) => fuente.cuenta(signal) });
+  const propietaria = useEstado().data?.capabilities?.sincronizar === true; // spec 0107
   const [nombre, setNombre] = useState<string | null>(null);
   const [aviso, setAviso] = useState('');
   const [reauth, setReauth] = useState<null | 'exportar' | 'eliminar'>(null);
@@ -154,6 +157,8 @@ export function CuentaPage() {
           <span>Acepto que se guarden mis datos de salud (peso, sueño, pulso) para mi panel.</span>
         </label>
       </section>
+
+      {propietaria && <GarminPersonal />}
 
       <section className={tarjeta} aria-labelledby={`${id}-exportar`}>
         <h2 id={`${id}-exportar`} className="text-lg font-semibold">

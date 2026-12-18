@@ -6,6 +6,7 @@ el código HTTP. Sin dependencias nuevas (urllib). Endpoints y parámetros, seg�
 cliente oficial de ejemplo (research.md).
 """
 import base64
+import contextvars
 import json
 import time
 import urllib.error
@@ -21,6 +22,9 @@ VARIABLE_CLAVE = "GARMIN_API_KEY_PERSONAL"
 VARIABLE_CADUCA = "GARMIN_API_KEY_CADUCA"
 ENLACE_CLAVE = "https://connect.garmin.com/app/settings/personalApiToken"
 SEGUNDOS = 30
+# En la Lambda, el puente pasa la clave y su caducidad solo en las rutas que la admiten (lambda_handler); en el PC,
+# vacía: se lee .env. Se restablece al terminar la petición.
+CLAVE_PERSONAL = contextvars.ContextVar("clave_personal_garmin", default=None)
 MARGEN = 3600  # se pide otro token si al actual le queda menos de una hora
 
 
@@ -53,7 +57,10 @@ class FalloPersonal(ErrorPersonal):
 
 
 def clave_configurada(entorno=None):
-    """La clave del entorno o de .env, o "" si no hay. Nunca se registra ni se muestra."""
+    """La clave de la petición (nube), del entorno o de .env, o "" si no hay. Nunca se registra ni se muestra."""
+    pasada = CLAVE_PERSONAL.get()
+    if pasada and entorno is None:
+        return pasada[0]
     if entorno is not None:
         return (entorno.get(VARIABLE_CLAVE) or "").strip()
     return _variable(VARIABLE_CLAVE)
@@ -61,6 +68,9 @@ def clave_configurada(entorno=None):
 
 def caducidad_configurada(entorno=None):
     """La fecha de caducidad que pone el propietario (AAAA-MM-DD), o None si falta o no es una fecha."""
+    pasada = CLAVE_PERSONAL.get()
+    if pasada and entorno is None:
+        entorno = {VARIABLE_CADUCA: pasada[1] or ""}
     valor = (entorno.get(VARIABLE_CADUCA) or "") if entorno is not None else _variable(VARIABLE_CADUCA)
     try:
         return date.fromisoformat(valor.strip()) if valor and valor.strip() else None

@@ -31,11 +31,11 @@ Comparada con la sincronización actual (`garminconnect` con tokens o con usuari
 
 ### Historia 1 - Comprobar que la clave conecta (Prioridad: P1)
 
-El propietario pone su clave personal en `.env` y ejecuta una orden que pide un token y lee la lista de actividades de los últimos días, sin guardar nada, y le dice en una frase si funciona.
+El propietario pone su clave personal como secreto de Amplify y pulsa «Comprobar Garmin» en la página Cuenta del panel: se pide un token y se leen las actividades de los últimos 7 días, sin guardar nada, y le dice en una frase si funciona, cuándo caduca la clave y la forma (sin valores) de cada respuesta. En el PC existe la misma comprobación como orden (`garmin_personal.py comprobar`), opcional.
 
 **Por qué esta prioridad**: antes de cambiar la sincronización hay que saber que la clave sirve y qué devuelve Garmin.
 
-**Prueba independiente**: `backend\app\cli\garmin_personal.py comprobar` con la clave del propietario; sin la clave o con una clave inválida, un mensaje claro y sin datos.
+**Prueba independiente**: el botón «Comprobar Garmin» con la clave del propietario en producción o preview; sin la clave o con una clave inválida, un mensaje claro y sin datos.
 
 **Escenarios de aceptación**:
 
@@ -86,9 +86,9 @@ El panel avisa cuando a la clave personal le quedan 7 días o menos y cuando ya 
 
 ### Requisitos funcionales
 
-- **FR-001**: El sistema DEBE leer la clave personal solo de la configuración: `.env` en el PC y variable secreta de producción en la Lambda, que pone el propietario. Nunca de la petición, de la base ni del navegador.
+- **FR-001**: El sistema DEBE leer la clave personal solo de la configuración: secreto de Amplify que pone el propietario y que el puente pasa a la Lambda solo en `POST /api/v1/sync` y `POST /api/v1/garmin-personal/comprobacion` de la cuenta propietaria; en el PC, opcionalmente de `.env`. Nunca de la petición del navegador ni de la base.
 - **FR-002**: El sistema DEBE cambiar la clave por un token de acceso en `POST /personalapitoken-service/personal-api/personal-api-key/token` y reutilizarlo mientras sea válido, sin guardarlo en disco, base ni registros.
-- **FR-003**: Una orden `garmin_personal.py comprobar` DEBE pedir el token y leer la lista de actividades de los últimos 7 días, sin escribir en la base, y decir si conecta (Historia 1).
+- **FR-003**: El botón «Comprobar Garmin» de la página Cuenta (solo la cuenta propietaria; `POST /api/v1/garmin-personal/comprobacion`) DEBE pedir el token, leer las actividades de los últimos 7 días y la forma sin valores de cada endpoint, sin escribir en la base ni en Garmin, y decir si conecta (Historia 1). En el PC, la orden `garmin_personal.py comprobar` hace lo mismo.
 - **FR-004**: La sincronización DEBE usar la API personal para: lista y resumen de actividades, sueño, VFC, estrés, Body Battery, pulso diario, pasos, peso y VO2 máx.; y el método actual para el resto (tabla del Contexto).
 - **FR-005**: Lo que guarde la API personal en la base DEBE quedar con la forma que ya leen los cálculos y la web. Si un apartado no se puede adaptar sin perder datos, sigue por el método actual y se apunta en Pendientes.
 - **FR-006**: Si el método actual falla o pide verificación, la sincronización DEBE guardar igualmente los apartados de la API personal y devolver qué apartados se han saltado, sin datos de la respuesta.
@@ -107,7 +107,7 @@ El panel avisa cuando a la clave personal le quedan 7 días o menos y cuando ya 
 
 ### Resultados medibles
 
-- **SC-001**: `garmin_personal.py comprobar` dice «Conexión correcta» con la clave del propietario y no escribe filas en la base.
+- **SC-001**: «Comprobar Garmin» dice «Conexión correcta» con la clave del propietario, no escribe filas en la base y ninguna otra cuenta ve el botón ni puede llamar a la ruta.
 - **SC-002**: Con la sincronización mixta, Hoy, Forma, Actividad y Peso enseñan lo mismo que con el método actual (prueba de equivalencia con datos sintéticos y revisión del propietario con los reales).
 - **SC-003**: Con el método actual fallando, la sincronización guarda los apartados de la API personal y lista los saltados.
 - **SC-004**: El aviso de caducidad aparece a 7 días o menos y con la clave caducada, solo para la cuenta propietaria, en escritorio y a 375 px.
@@ -148,3 +148,4 @@ Respondidas por el propietario el 2026-12-18:
 - 2026-12-18 — aclaraciones del propietario: API personal siempre para lo que cubre, `GARMIN_API_KEY_CADUCA` si Garmin no da la fecha, se mantienen usuario y contraseña en la nube y los apartados costosos de adaptar siguen por el método actual.
 - 2026-12-18 — spec aprobada por el propietario («Apruebo la spec»). Plan y tareas en borrador, pendientes de su aprobación.
 - 2026-12-18 — plan y tareas aprobados por el propietario («Apruebo el plan»); pasa a en curso.
+- 2026-12-18 — cambio del propietario («olvídate de mi PC»): todo se usa y se prueba en la nube. La clave, secreto de Amplify; la comprobación, botón en Cuenta solo para la cuenta propietaria; se prueba primero en preview (hay que recrear su entorno); la sincronización del PC sigue como hoy sin clave.

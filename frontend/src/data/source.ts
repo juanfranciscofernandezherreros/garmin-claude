@@ -5,6 +5,7 @@ import type {
   ComidaNueva,
   Borrador,
   Comparacion,
+  ComprobacionGarmin,
   Cuenta,
   CuentaCambio,
   Estado,
@@ -48,6 +49,8 @@ export interface Fuente {
     privacidad(finalidad: 'cuenta' | 'salud', aceptada: boolean, version: string): Promise<Cuenta>;
     exportar(cursor?: string): Promise<PaginaExportacion>;
     eliminar(confirmacion: string, clave: string): Promise<unknown>;
+    // Spec 0107: solo la cuenta propietaria; no escribe nada
+    comprobarGarmin(): Promise<ComprobacionGarmin>;
   };
   readonly borrador: {
     leer(signal?: AbortSignal): Promise<Borrador | null>;

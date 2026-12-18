@@ -44,7 +44,8 @@ async function leerCuerpo(request, limite) {
 }
 
 const RUTA_SYNC = '/api/v1/sync';
-const RUTA_PUBLICAR = '/api/v1/entrenamientos-pdf/publicaciones';  // D7: crear y programar en Garmin
+const RUTA_PUBLICAR = '/api/v1/entrenamientos-pdf/publicaciones';
+const RUTA_COMPROBAR_PERSONAL = '/api/v1/garmin-personal/comprobacion';  // spec 0107  // D7: crear y programar en Garmin
 const RUTA_PDF = '/api/v1/entrenamientos-pdf/interpretar';
 const LIMITE_PDF = 4_000_000;  // MAXIMO_PDF_NUBE_BYTES del backend (D6)
 
@@ -82,6 +83,18 @@ async function alPanel(request, origin, identidad) {
     const email = process.env.GARMIN_EMAIL, clave = process.env.GARMIN_CLAVE;
     if (!email || !clave) return fallo(503, 'sin_credenciales', 'Faltan las credenciales de Garmin en producción.');
     evento.credenciales_garmin = { email, clave };
+  }
+  // Spec 0107: la clave personal de Garmin (secreto de producción) solo al sincronizar y al comprobarla, y solo con la
+  // cuenta propietaria. Sincronizar sin ella sigue como antes; comprobar sin ella, aviso.
+  if (propietaria && request.method === 'POST' && (pathname === RUTA_SYNC || pathname === RUTA_COMPROBAR_PERSONAL)) {
+    const clavePersonal = process.env.GARMIN_API_KEY_PERSONAL;
+    if (clavePersonal) {
+      const caduca = /^\d{4}-\d{2}-\d{2}$/.test(process.env.GARMIN_API_KEY_CADUCA || '')
+        ? process.env.GARMIN_API_KEY_CADUCA : null;
+      evento.clave_personal_garmin = { clave: clavePersonal, caduca };
+    } else if (pathname === RUTA_COMPROBAR_PERSONAL) {
+      return fallo(503, 'sin_clave_personal', 'Falta la clave personal de Garmin en producción.');
+    }
   }
   // D6: solo leer el PDF lleva la clave de OpenAI (secreto de producción); no se registra ni sale en respuestas.
   if (propietaria && esPdf) {

@@ -12,7 +12,8 @@ con gzip para no acercarse al límite de 6 MB de Lambda. Ni el cuerpo ni las cab
 
 Solo en `POST /api/v1/sync` y al publicar entrenamientos el puente añade `credenciales_garmin` (D5 y D7): se separan del
 evento antes de construir la petición, no llegan a FastAPI ni a ninguna cabecera y solo las lee la sincronización
-de la nube durante esta petición. En cualquier otra ruta, el evento se rechaza.
+de la nube durante esta petición. En cualquier otra ruta, el evento se rechaza. Igual con `clave_personal_garmin`
+(spec 0107): solo en `POST /api/v1/sync` y `POST /api/v1/garmin-personal/comprobacion`.
 
 Contrato privado v2 (spec 0106, T017): el evento lleva además `version: 2`, `identidad: {user_id, rol}` (la que el BFF
 ha derivado de la sesión validada en servidor), `origen` («web» o «mcp») y `request_id`. Sin ellos se deniega: no hay
@@ -32,6 +33,7 @@ import re
 from app.api.security import autorizar
 from app.config import settings as s
 from app.domain.identidad import Identidad, fijar, restablecer
+from app.integrations.garmin_personal import CLAVE_PERSONAL
 from app.integrations.ia_openai import CLAVE as CLAVE_IA
 from app.services.sync_nube import CREDENCIALES
 
@@ -134,6 +136,22 @@ def credenciales(evento, metodo, ruta):
     return email, clave
 
 
+def clave_personal(evento, metodo, ruta):
+    """(clave, caducidad) de la API personal de Garmin si el evento la trae en una ruta que la admite (spec 0107);
+    None si no la trae; False si no vale. La caducidad es opcional (AAAA-MM-DD)."""
+    datos = evento.get("clave_personal_garmin")
+    if datos is None:
+        return None
+    if not s.con_clave_personal_garmin(metodo, ruta) or not isinstance(datos, dict):
+        return False
+    clave, caduca = datos.get("clave"), datos.get("caduca")
+    if not (isinstance(clave, str) and 0 < len(clave) <= 512):
+        return False
+    if caduca is not None and not (isinstance(caduca, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", caduca)):
+        return False
+    return clave, caduca
+
+
 def identidad_evento(evento):
     """(Identidad, origen) del contrato v2, o None si falta o no es válida. No se corrige ni se completa nada."""
     if evento.get("version") != VERSION_EVENTO or evento.get("origen") not in ORIGENES:
@@ -171,7 +189,9 @@ def atender(app, evento, comprobar=_comprobar_en_base):
         return _error(403, "prohibido", "Petición no permitida.")
     garmin = credenciales(evento, peticion[0], peticion[1])
     ia = clave_ia(evento, peticion[0], peticion[1])
-    if garmin is False or ia is False or ((garmin or ia) and (not identidad.propietario or origen != "web")):
+    personal = clave_personal(evento, peticion[0], peticion[1])
+    if garmin is False or ia is False or personal is False or (
+            (garmin or ia or personal) and (not identidad.propietario or origen != "web")):
         return _error(400, "peticion", "Petición no válida.")
     marca_identidad = fijar(identidad)
     try:
@@ -179,7 +199,7 @@ def atender(app, evento, comprobar=_comprobar_en_base):
             comprobar(identidad)
         except Exception:  # cuenta inexistente, suspendida, borrando, otro rol o base caída: no se dice cuál
             return _error(403, "prohibido", "Petición no permitida.")
-        marca, marca_ia = CREDENCIALES.set(garmin), CLAVE_IA.set(ia)
+        marca, marca_ia, marca_personal = CREDENCIALES.set(garmin), CLAVE_IA.set(ia), CLAVE_PERSONAL.set(personal)
         try:
             estado, cabeceras, cuerpo = asyncio.run(_llamar(app, *peticion))
         except UnicodeError:
@@ -187,6 +207,7 @@ def atender(app, evento, comprobar=_comprobar_en_base):
         finally:
             CREDENCIALES.reset(marca)
             CLAVE_IA.reset(marca_ia)
+            CLAVE_PERSONAL.reset(marca_personal)
     finally:
         restablecer(marca_identidad)
     cabeceras.pop("content-length", None)

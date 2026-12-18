@@ -5,6 +5,7 @@ paths:
   - "frontend/**/*.py"
   - "scripts/**/*.py"
   - "docs/*.py"
+  - "infra/*.py"
   - "specs/*/pruebas_*.py"
   - "specs/*/evidencias/*.py"
 ---

@@ -7,4 +7,6 @@ export const claves = {
   comidas: ['comidas'] as const,
   seguimiento: ['seguimiento'] as const,
   pendientes: ['publicaciones-pendientes'] as const,
+  cuenta: ['cuenta'] as const,
+  borrador: ['plan-borrador'] as const,
 };

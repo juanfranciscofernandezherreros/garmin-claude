@@ -22,11 +22,20 @@ class Prohibido:
         raise AssertionError(f"se ha llamado a {nombre} en Lambda")
 
 
-def evento(metodo, ruta, cuerpo=None, consulta="", **cabeceras):
+PROPIETARIO = {"user_id": 1, "rol": "propietario"}
+USUARIO_A = {"user_id": 2, "rol": "usuario"}
+
+
+def evento(metodo, ruta, cuerpo=None, consulta="", identidad=PROPIETARIO, origen="web", **cabeceras):
     base = {"x-notas": "1", "content-type": "application/json"}
     base.update({k.replace("_", "-"): v for k, v in cabeceras.items()})
     datos = None if cuerpo is None else base64.b64encode(json.dumps(cuerpo).encode()).decode()
-    return {"method": metodo, "path": ruta, "query": consulta, "headers": base, "body": datos}
+    return {"method": metodo, "path": ruta, "query": consulta, "headers": base, "body": datos,
+            "version": 2, "identidad": dict(identidad), "origen": origen, "request_id": "0123456789abcdef"}
+
+
+def sin_base(identidad):
+    """Doble de la comprobación de la cuenta en la base: todas activas con el rol que dicen."""
 
 
 def contenido(respuesta):
@@ -74,7 +83,7 @@ class LambdaTest(unittest.TestCase):
                              plan_garmin=Prohibido())
 
     def atender(self, *args, **kwargs):
-        return lh.atender(self.app, evento(*args, **kwargs))
+        return lh.atender(self.app, evento(*args, **kwargs), comprobar=sin_base)
 
     def test_lee_y_escribe_como_en_local(self):
         r = self.atender("POST", "/api/v1/notas", {"fecha": "2026-12-01", "texto": "sintética"}, origin=ORIGEN)
@@ -85,7 +94,7 @@ class LambdaTest(unittest.TestCase):
     def test_sin_cabecera_o_con_otro_origen_no_entra(self):
         sin = evento("GET", "/api/v1/notas")
         del sin["headers"]["x-notas"]
-        self.assertEqual(lh.atender(self.app, sin)["statusCode"], 403)
+        self.assertEqual(lh.atender(self.app, sin, comprobar=sin_base)["statusCode"], 403)
         for origen in ("http://127.0.0.1:5180", "https://evil.example.com"):
             r = self.atender("POST", "/api/v1/notas", {"fecha": "2026-12-01", "texto": "x"}, origin=origen)
             self.assertEqual(r["statusCode"], 403, origen)
@@ -96,11 +105,11 @@ class LambdaTest(unittest.TestCase):
         self.assertEqual(estado, 403)
 
     def test_el_plan_en_garmin_responde_solo_desde_el_pc(self):
+        # Spec 0106: en la nube ya no llega a la API; la lista positiva lo deniega a todos antes
         for metodo, ruta in (("POST", "/api/v1/plan-garmin/sincronizacion"),):
             r = self.atender(metodo, ruta, {}, origin=ORIGEN)
-            self.assertEqual(r["statusCode"], 503, ruta)
-            self.assertEqual(contenido(r)["code"], "sin_sincronizar")
-            self.assertEqual(contenido(r)["message"], "Solo desde el PC.")
+            self.assertEqual(r["statusCode"], 403, ruta)
+            self.assertEqual(contenido(r)["code"], "prohibido")
 
     def test_el_dashboard_va_comprimido_y_es_el_mismo(self):
         # El dashboard sintético es pequeño: se baja el umbral para que se comprima como el real (unos 4 MB)
@@ -125,7 +134,7 @@ class LambdaTest(unittest.TestCase):
                  {**evento("POST", "/api/v1/notas"), "body": "A" * (s.MAXIMO_CUERPO_BYTES * 2)}]
         for malo in malos:
             with self.subTest(evento=str(malo)[:60]):
-                r = lh.atender(self.app, malo)
+                r = lh.atender(self.app, malo, comprobar=sin_base)
                 self.assertEqual(r["statusCode"], 400)
                 self.assertEqual(contenido(r)["code"], "peticion")
 
@@ -133,6 +142,105 @@ class LambdaTest(unittest.TestCase):
         with mock.patch.object(lh, "MAXIMO_RESPUESTA", 10):
             r = self.atender("GET", "/api/v1/dashboard")
         self.assertEqual(r["statusCode"], 503)
+
+
+class ContratoV2Test(unittest.TestCase):
+    """Spec 0106, T017 y T036: identidad del evento privado, lista positiva, secretos y limpieza del contexto."""
+
+    def setUp(self):
+        entorno = mock.patch.dict(os.environ, LAMBDA)
+        entorno.start()
+        self.addCleanup(entorno.stop)
+        self.vistos = []
+        self.notas = Memoria(["fecha", "texto"])
+        self.app = crear_app(dashboard=fixture_dashboard, notas=self.notas, comidas=Memoria(["fecha", "momento", "texto"]),
+                             sincronizar=Prohibido(), importador=Prohibido(), publicador=Prohibido(),
+                             plan_garmin=Prohibido())
+
+    def comprobar(self, identidad):
+        from app.domain.identidad import identidad_peticion
+        self.vistos.append((identidad, identidad_peticion()))
+
+    def test_sin_identidad_o_con_contrato_viejo_se_deniega_sin_llamar(self):
+        base = evento("GET", "/api/v1/notas")
+        malos = {
+            "v1": {k: v for k, v in base.items() if k not in ("version", "identidad", "origen", "request_id")},
+            "sin identidad": {**base, "identidad": None},
+            "usuario 0": {**base, "identidad": {"user_id": 0, "rol": "usuario"}},
+            "usuario texto": {**base, "identidad": {"user_id": "1", "rol": "propietario"}},
+            "usuario bool": {**base, "identidad": {"user_id": True, "rol": "propietario"}},
+            "rol inventado": {**base, "identidad": {"user_id": 2, "rol": "admin"}},
+            "campos de más": {**base, "identidad": {"user_id": 2, "rol": "usuario", "estado": "activo"}},
+            "origen raro": {**base, "origen": "cli"},
+            "sin request_id": {**base, "request_id": None},
+            "versión 3": {**base, "version": 3},
+        }
+        for nombre, malo in malos.items():
+            with self.subTest(nombre):
+                r = lh.atender(self.app, malo, comprobar=self.comprobar)
+                self.assertEqual(r["statusCode"], 403)
+        self.assertEqual(self.vistos, [])
+
+    def test_lista_positiva_por_rol(self):
+        casos = [("POST", "/api/v1/sync", USUARIO_A), ("POST", s.RUTA_PDF, USUARIO_A),
+                 ("GET", "/api/v1/entrenamientos-pdf/publicaciones", USUARIO_A), ("POST", "/api/v1/recalculo", USUARIO_A),
+                 ("POST", "/api/v1/plan-garmin/sincronizacion", PROPIETARIO), ("GET", "/api/v1/no-existe", PROPIETARIO),
+                 ("GET", "/api/v1/notas/", PROPIETARIO), ("GET", "/api/v1/../v1/notas", PROPIETARIO),
+                 ("GET", "/api/v1/vistas/actividad/1%2F2", PROPIETARIO), ("GET", "/api/v1//notas", PROPIETARIO),
+                 ("GET", "/api/v1/docs", PROPIETARIO), ("GET", "/api/v1/openapi.json", USUARIO_A)]
+        for metodo, ruta, quien in casos:
+            with self.subTest(ruta=ruta, rol=quien["rol"]):
+                r = lh.atender(self.app, evento(metodo, ruta, {}, identidad=quien, origin=ORIGEN), comprobar=self.comprobar)
+                self.assertEqual(r["statusCode"], 403)
+                self.assertEqual(contenido(r)["code"], "prohibido")
+        self.assertEqual(self.vistos, [])
+
+    def test_mcp_solo_lectura_del_propietario(self):
+        for metodo, ruta, quien, esperado in (("GET", "/api/v1/notas", PROPIETARIO, 200),
+                                              ("GET", "/api/v1/notas", USUARIO_A, 403),
+                                              ("POST", "/api/v1/notas", PROPIETARIO, 403),
+                                              ("GET", "/api/v1/dashboard", PROPIETARIO, 403)):
+            with self.subTest(metodo=metodo, ruta=ruta, rol=quien["rol"]):
+                ev = evento(metodo, ruta, {"fecha": "2026-12-01", "texto": "x"} if metodo == "POST" else None,
+                            identidad=quien, origen="mcp", origin=ORIGEN)
+                self.assertEqual(lh.atender(self.app, ev, comprobar=self.comprobar)["statusCode"], esperado)
+        self.assertEqual(self.notas.filas, {})
+
+    def test_secretos_solo_con_la_cuenta_propietaria(self):
+        ev = {**evento("POST", "/api/v1/sync", {}, identidad=USUARIO_A, origin=ORIGEN),
+              "credenciales_garmin": {"email": "x@example.invalid", "clave": "inventada"}}
+        self.assertEqual(lh.atender(self.app, ev, comprobar=self.comprobar)["statusCode"], 403)  # ruta denegada antes
+        ev = {**evento("POST", "/api/v1/notas", {"fecha": "2026-12-01", "texto": "x"}, identidad=USUARIO_A, origin=ORIGEN),
+              "credenciales_garmin": {"email": "x@example.invalid", "clave": "inventada"}}
+        self.assertEqual(lh.atender(self.app, ev, comprobar=self.comprobar)["statusCode"], 400)
+        ev = {**evento("POST", "/api/v1/notas", {"fecha": "2026-12-01", "texto": "x"}, identidad=USUARIO_A, origin=ORIGEN),
+              "clave_ia": "inventada"}
+        self.assertEqual(lh.atender(self.app, ev, comprobar=self.comprobar)["statusCode"], 400)
+        self.assertEqual((self.notas.filas, self.vistos), ({}, []))
+
+    def test_la_funcion_publica_solo_atiende_cuentas_ordinarias_de_la_web(self):
+        with mock.patch.dict(os.environ, {"GARMIN_API_PUBLICO": "1"}):
+            self.assertEqual(lh.atender(self.app, evento("GET", "/api/v1/notas"), comprobar=self.comprobar)["statusCode"], 403)
+            ev = evento("GET", "/api/v1/notas", identidad=PROPIETARIO, origen="mcp")
+            self.assertEqual(lh.atender(self.app, ev, comprobar=self.comprobar)["statusCode"], 403)
+            ev = evento("GET", "/api/v1/notas", identidad=USUARIO_A)
+            self.assertEqual(lh.atender(self.app, ev, comprobar=self.comprobar)["statusCode"], 200)
+
+    def test_la_cuenta_se_comprueba_en_la_base_y_el_contexto_se_limpia(self):
+        from app.domain.identidad import identidad_peticion
+        r = lh.atender(self.app, evento("GET", "/api/v1/notas", identidad=USUARIO_A), comprobar=self.comprobar)
+        self.assertEqual(r["statusCode"], 200)
+        (identidad, en_peticion), = self.vistos
+        self.assertEqual((identidad.user_id, identidad.rol, en_peticion), (2, "usuario", identidad))
+        self.assertIsNone(identidad_peticion())
+
+        def suspendida(_):
+            raise RuntimeError("cuenta suspendida")
+        r = lh.atender(self.app, evento("POST", "/api/v1/notas", {"fecha": "2026-12-01", "texto": "x"},
+                                        identidad=USUARIO_A, origin=ORIGEN), comprobar=suspendida)
+        self.assertEqual(r["statusCode"], 403)
+        self.assertEqual(self.notas.filas, {})
+        self.assertIsNone(identidad_peticion())
 
 
 class HandlerTest(unittest.TestCase):

@@ -12,6 +12,8 @@ from app.domain.calculations.plan_diario import dia_plan
 from app.domain.errors import NoExiste
 from app.services import proyeccion_vistas
 
+VERSION = proyeccion_vistas.VERSION
+
 
 def componer(D, X, PL, momento, sesiones=None):
     """{version, generated_at, today, views}. momento: la hora del ordenador; sesiones: las publicadas (spec 0099)."""
@@ -26,6 +28,16 @@ def componer(D, X, PL, momento, sesiones=None):
     views["coherencia"] = coherencia(pl, hoy)
     return {"version": proyeccion_vistas.VERSION, "generated_at": momento.isoformat(timespec="seconds"),
             "today": hoy, "views": views}
+
+
+def parciales(hoy, datos=None):
+    """Spec 0106 (P6): (vistas que no dependen del plan, filas de actividades), de la base del usuario activo."""
+    from app.domain.calculations import datos_garmin as dg
+    from app.repositories import garmin_data
+    bd = (datos or garmin_data).leer_todo()
+    filas = dg.filas_actividades(bd["actividades"])
+    return proyeccion_vistas.parciales(filas, dg.detalles_actividades(filas, bd["detalles"]), bd.get("bascula") or [],
+                                       hoy), filas
 
 
 def para_pagina(views):

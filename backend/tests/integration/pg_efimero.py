@@ -47,12 +47,13 @@ class BaseEfimera(unittest.TestCase):
             s.bind(("127.0.0.1", 0))
             puerto = s.getsockname()[1]
         _orden(initdb, "-D", str(datos), "-U", "postgres", "-A", "trust", "-E", "UTF8", "--locale=C")
-        _orden(pg_ctl, "-D", str(datos), "-o", f"-p {puerto} -h 127.0.0.1", "-l", str(carpeta / "registro"), "-w", "start")
+        _orden(pg_ctl, "-D", str(datos), "-o", f"-p {puerto} -h 127.0.0.1 -c unix_socket_directories=''", "-l", str(carpeta / "registro"), "-w", "start")
         cls.addClassCleanup(_orden, pg_ctl, "-D", str(datos), "-m", "immediate", "-w", "stop")
         base = (psql, "-h", "127.0.0.1", "-p", str(puerto), "-U", "postgres", "-v", "ON_ERROR_STOP=1")
         _orden(*base, "-d", "postgres", "-c", "CREATE DATABASE garmin")
         _orden(*base, "-d", "garmin", "-f", str(ESQUEMA))
         cls.psql = (*base, "-d", "garmin")
+        cls.psql_base, cls.puerto = base, puerto  # spec 0106: bases adicionales del mismo clúster
         _orden(*base, "-d", "garmin", "-c",
                f"INSERT INTO garmin.users (username) VALUES ('{USUARIO}'), ('{OTRO}')")
         entorno = mock.patch.dict(os.environ, {

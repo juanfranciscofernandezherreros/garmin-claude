@@ -68,7 +68,15 @@ export function SemanaActual({ v, hoy }: { v: Vistas; hoy: string }) {
                   <span className="size-[18px]" />
                 )}
                 <span className="text-suave max-w-full truncate">
-                  {propia ? propia.titulo : d ? (d.km ? `${fR(d.km)} km` : d.tipo === 'rest' ? 'Descanso' : d.titulo) : '–'}
+                  {propia
+                    ? propia.titulo
+                    : d
+                      ? d.km
+                        ? `${fR(d.km)} km`
+                        : d.tipo === 'rest'
+                          ? 'Descanso'
+                          : d.titulo
+                      : '–'}
                 </span>
                 {otras.length > 0 && <span className="text-acento">+{otras.length}</span>}
               </button>

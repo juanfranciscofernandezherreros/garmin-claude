@@ -37,7 +37,8 @@ def arrancar(**cambios):
         return hechos["procesos"][-1]
 
     piezas = {"lanzar": lanzar, "ocupado": lambda _: False, "preparar": lambda: True,
-              "navegador": hechos["abierto"].append, "esperar": lambda *_: True, **cambios}
+              "navegador": hechos["abierto"].append, "esperar": lambda *_: True,
+              "liberar": lambda: None, "dormir": lambda _: None, **cambios}
     with contextlib.redirect_stdout(io.StringIO()):
         hechos["codigo"] = servidor_local.abrir(True, **piezas)
     return hechos
@@ -86,10 +87,17 @@ class LanzadorTest(unittest.TestCase):
         self.assertTrue(servidor_local.esperar_listo([vivo], lambda p: puertos.append(p) or p in (5180, 5182) and len(puertos) > 3,
                                                      5, dormir, reloj))
 
-    def test_si_ya_esta_abierto_solo_abre_el_navegador(self):
-        h = arrancar(ocupado=lambda _: True)
-        self.assertEqual((h["codigo"], h["procesos"]), (0, []))
+    def test_si_ya_esta_abierto_cierra_el_dashboard_y_arranca_otro(self):
+        cerrado = []
+        h = arrancar(ocupado=lambda _: not cerrado, liberar=lambda: cerrado.append(True))
+        self.assertEqual(cerrado, [True])
+        self.assertEqual((h["codigo"], len(h["procesos"])), (0, 2))
+        self.assertTrue(all(p.terminado for p in h["procesos"]))
         self.assertEqual(len(h["abierto"]), 1)
+
+    def test_si_el_puerto_sigue_ocupado_no_arranca_nada(self):
+        h = arrancar(ocupado=lambda _: True)
+        self.assertEqual((h["codigo"], h["procesos"], h["abierto"]), (1, [], []))
 
 
 if __name__ == "__main__":

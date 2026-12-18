@@ -14,6 +14,7 @@ import os
 import urllib.error
 import urllib.request
 
+from app.domain.identidad import exigir_propietario
 from app.integrations.ollama_local import ESQUEMA, INSTRUCCIONES, IaNoDisponible, RespuestaNoValida
 
 log = logging.getLogger("ia")
@@ -69,6 +70,7 @@ def _abrir(peticion, segundos):
 
 def interpretar(texto, abrir=_abrir):
     """El JSON de las sesiones que hay en el texto de una casilla, como ollama_local.interpretar."""
+    exigir_propietario()  # spec 0106: la clave de OpenAI es solo de la cuenta propietaria
     clave = CLAVE.get()
     if not clave:
         raise IaNoDisponible("Falta la clave de OpenAI en producción.")

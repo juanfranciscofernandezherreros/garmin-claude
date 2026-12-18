@@ -75,7 +75,10 @@ class VariasSesionesTest(unittest.TestCase):
     def test_tres_fichas_y_los_totales_no_cambian_la_prevision(self):
         D, X, PL = entradas()
         sin = proyeccion_vistas.proyectar(D, X, PL, GENERADO, HOY.isoformat())
-        fecha = next(f for f, d in sin["planPestana"]["diasPorFecha"].items() if d["sesiones"])
+        # La carrera explícita de hoy es una previsión real, no un descanso que se sustituye al publicar (0099).
+        fecha = HOY.isoformat()
+        base, = sin["planPestana"]["diasPorFecha"][fecha]["sesiones"]
+        self.assertEqual((base["id"], base["tipo"]), ("base-" + fecha, "r"))
         publicadas = [{"id": i, "fecha": fecha, "estado": estado, "nombre": "Series", "pasos": []}
                       for i, estado in (("uno", "programado"), ("dos", "programado"), ("tres", "resultado_desconocido"))]
         con = proyeccion_vistas.proyectar(D, X, PL, GENERADO, HOY.isoformat(), sesiones=publicadas)

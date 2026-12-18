@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { claves } from '@/api/queryKeys';
-import type { Registro, Vistas } from '@/api/types';
+import type { Registro, Vistas, VistasParciales } from '@/api/types';
 import { Card, Grid } from '@/components/common/Card';
-import { ConVistas } from '@/components/common/QueryView';
+import { ConParciales } from '@/components/common/QueryView';
 import { ErrorState, LoadingSkeleton } from '@/components/common/States';
 import { useFuente } from '@/data/context';
 import { hoyIso } from '@/utils/dates';
@@ -12,7 +12,16 @@ import { RegistroDia } from './RegistroDia';
 import { Semanas } from './Semanas';
 import { Simulador } from './Simulador';
 
-function Contenido({ v, registros }: { v: Vistas; registros: Registro[] }) {
+// Spec 0106 (P6): sin plan (completas null) se apunta igual; sin la sesión prevista ni las semanas del plan
+function Contenido({
+  v,
+  completas,
+  registros,
+}: {
+  v: VistasParciales;
+  completas: Vistas | null;
+  registros: Registro[];
+}) {
   const fuente = useFuente();
   const cliente = useQueryClient();
   const [fecha, setFecha] = useState(hoyIso());
@@ -39,14 +48,14 @@ function Contenido({ v, registros }: { v: Vistas; registros: Registro[] }) {
           guardar.reset();
           setFecha(f);
         }}
-        dia={v.agenda.find((d) => d.fecha === fecha)}
+        dia={completas?.agenda.find((d) => d.fecha === fecha)}
         inicial={registro?.datos}
         enviando={guardar.isPending}
         mensaje={guardar.error ? `No se ha guardado. ${guardar.error.message}` : guardar.isSuccess ? 'Guardado.' : ''}
         onGuardar={(datos) => guardar.mutate({ fecha, datos })}
         onBorrar={registro ? () => borrar.mutate(fecha) : undefined}
       />
-      <Semanas v={v} registros={registros} onElegir={setFecha} />
+      {completas && <Semanas v={completas} registros={registros} onElegir={setFecha} />}
       <Simulador />
       <Datos registros={registros} />
     </Grid>
@@ -68,5 +77,9 @@ export function SeguimientoPage() {
         </Card>
       </Grid>
     );
-  return <ConVistas>{(v) => <Contenido v={v} registros={lista.data ?? []} />}</ConVistas>;
+  return (
+    <ConParciales>
+      {(v, _hoy, completas) => <Contenido v={v} completas={completas} registros={lista.data ?? []} />}
+    </ConParciales>
+  );
 }

@@ -156,7 +156,11 @@ class LecturaTest(Base):
                                                 "/api/v1/plan/{seccion}/{clave}", "/api/v1/entrenamientos-pdf/interpretar",
                                                 "/api/v1/entrenamientos-pdf/publicaciones",
                                                 "/api/v1/entrenamientos-pdf/publicaciones/{idempotencyKey}/programar",
-                                                "/api/v1/plan-garmin/sincronizacion"})
+                                                "/api/v1/plan-garmin/sincronizacion", "/api/v1/seguimiento",
+                                                "/api/v1/seguimiento/{fecha}", "/api/v1/recalculo",
+                                                "/api/v1/cuenta", "/api/v1/cuenta/privacidad", "/api/v1/cuenta/exportacion",
+                                                "/api/v1/cuenta/eliminacion", "/api/v1/plan/borrador",
+                                                "/api/v1/plan/borrador/{seccion}/{clave}", "/api/v1/plan/borrador/publicar"})
         self.error(self.pedir("GET", "/docs"), 404)
 
 
@@ -171,7 +175,7 @@ class EstadoTest(Base):
         e_estado, _, estado = self.pedir("GET", "/api/v1/estado")
         e_dash, _, dash = self.pedir("GET", "/api/v1/dashboard")
         self.assertEqual((e_estado, e_dash), (200, 200))
-        self.assertEqual(set(estado), {"version", "generated_at", "actividades", "sync", "capabilities"})
+        self.assertEqual(set(estado), {"version", "generated_at", "actividades", "sync", "capabilities", "estado_datos", "estado_plan"})
         self.assertEqual(estado["actividades"], len(dash["data"]))
         for k in ("version", "generated_at", "sync", "capabilities"):
             self.assertEqual(estado[k], dash[k])

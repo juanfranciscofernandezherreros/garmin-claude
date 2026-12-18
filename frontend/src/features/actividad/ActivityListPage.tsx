@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import type { Esquemas, Vistas } from '@/api/types';
+import type { Esquemas, ConActividad } from '@/api/types';
 import { Card, Grid } from '@/components/common/Card';
 import { Input, Select } from '@/components/common/Field';
 import { Metric } from '@/components/common/MetricCard';
-import { ConVistas } from '@/components/common/QueryView';
+import { ConParciales } from '@/components/common/QueryView';
 import { EmptyState } from '@/components/common/States';
 import { Button } from '@/components/ui/button';
 import { useFicha } from '@/features/fichas/useFicha';
@@ -34,7 +34,7 @@ function Fila({
   apagada,
   onPress,
 }: {
-  v: Vistas;
+  v: ConActividad;
   a: Esquemas['FilaLista'];
   marcada: boolean | null;
   apagada: boolean;
@@ -84,7 +84,7 @@ const Cifra = ({ valor, unidad, soloAncho }: { valor: string | number; unidad: s
   </span>
 );
 
-function Actividades({ v }: { v: Vistas }) {
+function Actividades({ v }: { v: ConActividad }) {
   const { abrirActividad } = useFicha();
   const [filtros, setFiltros] = useState(recordados);
   const [cuantas, setCuantas] = useState(PASO);
@@ -239,5 +239,5 @@ function Actividades({ v }: { v: Vistas }) {
 }
 
 export function ActivityListPage() {
-  return <ConVistas>{(v) => <Actividades v={v} />}</ConVistas>;
+  return <ConParciales>{(v) => <Actividades v={v} />}</ConParciales>;
 }

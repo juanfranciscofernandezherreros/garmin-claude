@@ -367,6 +367,21 @@ def completar(datos):
     return _como_json_de_js(instantanea.completar(datos))
 
 
+def parciales(D, X, bascula_medidas, hoy):
+    """Spec 0106 (P6): lo que no depende del plan, para una cuenta sin plan o sin actividades. Las actividades, su
+    calendario y la báscula; nada del plan ni cifras que dependan de él."""
+    D, X = json.loads(json.dumps([D, X or {}], ensure_ascii=False))
+    if D:
+        actividad = _actividad(D, X, hoy)
+    else:  # sin actividades no hay periodos que calcular; la web dice «Todavía no hay actividades»
+        actividad = {"tipos": {k: {"nombre": n, "icono": i, "color": c} for k, (n, i, c) in T.items()},
+                     "periodos": [], "lista": [], "detalle": {}}
+    actividad = {**actividad, "detalle": {k: instantanea._detalle(v) for k, v in actividad["detalle"].items()}}
+    from app.domain.calculations import bascula
+    return _como_json_de_js({"hechas": _hechas(D), "actividad": actividad,
+                             "peso": bascula.datos_bascula(bascula_medidas, hoy)})
+
+
 def proyectar(D, X, PL, generado, hoy, normalizado=False, sesiones=None):
     """Las vistas calculadas. generado: «AAAA-MM-DDTHH:MM»; hoy: «AAAA-MM-DD».
 

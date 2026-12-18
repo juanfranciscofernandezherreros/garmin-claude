@@ -138,7 +138,8 @@ class ConjuntoTest(unittest.TestCase):
         uno.close()
         dos = c.adquirir()
         dos.close()
-        self.assertEqual(self.fabrica.hechas[0].ordenes, ["BEGIN", "ROLLBACK", "ROLLBACK"])
+        desbloquear = "SELECT pg_advisory_unlock_all()"  # spec 0106: ningún candado pasa a la siguiente petición
+        self.assertEqual(self.fabrica.hechas[0].ordenes, ["BEGIN", "ROLLBACK", desbloquear, "ROLLBACK", desbloquear])
 
 
 class CicloTest(unittest.TestCase):

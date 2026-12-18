@@ -19,6 +19,7 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en PostgreSQL (
 - En la nube (spec 0103, D2): Amplify (Next.js, `app/`) hace el login y sirve la web en `/panel/`; su API pasa cada
   petición a la Lambda privada `garmin-claude-panel` con el mismo `backend/` (`GARMIN_API_MODO=lambda`,
   `app/lambda_handler.py`, token de la base por SigV4). Plantilla y despliegue en `infra/`.
+- Modelo público multiusuario (spec 0106, en curso, constitución 11.0.0): implementado en la rama sin desplegar ni migrar (ver `ARQUITECTURA.md` §2.8c): identidad derivada de la sesión, contrato privado v2, RLS con `garmin_runtime`, lista positiva, cuotas con fallo cerrado y cuenta propia. Hasta completar y autorizar esta spec sigue vigente el acceso exclusivo del propietario. Al implementar 0106, el puente deberá derivar la identidad de la sesión, no de parámetros enviados ni del usuario por defecto; no habilites acceso de terceros a secretos o funciones privilegiadas del propietario. Conserva Amplify Basic y verifica coste total 0 €/mes antes de abrir cualquier registro, sin activar ofertas de pago.
 - Conector MCP de producción (spec 0104): `https://garmin-claude.amplify.app/mcp` (`app/mcp/route.js`,
   `app/_lib/mcp.mjs`), solo lectura y con el token personal `GARMIN_MCP_TOKEN`, para Claude Code y Codex.
   Pruebas: `node --test app/_lib/`. Configuración en `infra/README.md`.
@@ -34,6 +35,7 @@ Panel personal de entrenamiento: descarga Garmin Connect, guarda en PostgreSQL (
   roles y transferencia en `AGENTS.md`; antes de implementar o reanudar, valida el handoff con `comprobar.py transferencia` cuando exista,
   spec `aprobada` o `en curso` con la spec y el plan aprobados en su registro.
   Sin Codex, Claude hace el flujo completo como siempre.
+- **Excepción aprobada, solo 0106:** en `feature/0106-amplify-multiusuario` Codex y Claude Code pueden implementar y verificar las tareas aprobadas, alternándose mediante handoff y sin escribir simultáneamente. Audita el agente que no haya implementado; si ambos han contribuido, no hay tercer auditor (constitución 13.0.0): bastan la verificación de quien implementa y la revisión del propietario (T064 retirada). Ver la excepción temporal 0106 de la constitución. Caduca con el cierre de esa spec; el reparto ordinario y todas las demás garantías se conservan.
 
 ## Arrancar y probar
 - Abrir: `Abrir dashboard.bat` (API y web). Sincronizar Garmin, aparte: `Actualizar dashboard.bat` (solo `garmin_sync.py` y `garmin_details.py`).

@@ -94,5 +94,6 @@
  "0101": "La báscula guarda también el IMC y la pestaña Peso lo enseña.",
  "0000": "Reconocimiento: mapa del sistema y memoria histórica.",
  "0100": "PLAN tiene un botón «Sincronizar» que trae el calendario de Garmin al plan.",
- "0104": "Conector MCP de producción en `/mcp` de Amplify, solo lectura y con token personal, para Claude Code y Codex."
+ "0104": "Conector MCP de producción en `/mcp` de Amplify, solo lectura y con token personal, para Claude Code y Codex.",
+ "0106": "Modelo multiusuario en Amplify: registro abierto con verificación, identidad derivada de la sesión, aislamiento por usuario en la base, panel vacío y vistas sin plan, cuenta propia, cuotas y aviso de cuenta sin Garmin."
 }

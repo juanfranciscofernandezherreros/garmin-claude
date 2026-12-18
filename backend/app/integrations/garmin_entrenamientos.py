@@ -6,6 +6,7 @@ si no se sabe cómo ha terminado, quien llama no la repite.
 import logging
 from datetime import date
 
+from app.domain.identidad import exigir_propietario
 from app.integrations import garmin_client
 
 log = logging.getLogger(__name__)
@@ -115,6 +116,7 @@ class Garmin:
     """Las tres operaciones que necesita la publicación. En las pruebas se sustituye entera."""
 
     def conectar(self):
+        exigir_propietario()  # spec 0106
         try:
             return garmin_client.conectar()
         except Exception:  # noqa: BLE001 — el detalle puede llevar datos de la cuenta
@@ -157,6 +159,7 @@ class GarminNube(Garmin):
 
     def conectar(self):
         from app.services import sync_nube
+        exigir_propietario()  # spec 0106
         try:
             return sync_nube.abrir_sesion(garmin_client.conectar_con_clave)
         except Exception as e:  # noqa: BLE001 — Frenar o ErrorSincronizacion: mensajes fijos, sin datos

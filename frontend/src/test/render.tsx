@@ -2,7 +2,7 @@
 import { render } from '@testing-library/react';
 import { vi } from 'vitest';
 import { App } from '@/app/App';
-import type { Comida, Estado, FichaRespuesta, Nota, VistasRespuesta } from '@/api/types';
+import type { Comida, Estado, FichaRespuesta, Nota, VistasConDatos } from '@/api/types';
 import type { Fuente } from '@/data/source';
 import completoEstado from '../../tests/fixtures/completo/estado.json';
 import completoVistas from '../../tests/fixtures/completo/vistas.json';
@@ -17,7 +17,7 @@ export function fixtures(caso: 'completo' | 'minimo' = 'completo') {
   const completo = caso === 'completo';
   return {
     estado: copia<Estado>((completo ? completoEstado : minimoEstado).cuerpo),
-    vistas: copia<VistasRespuesta>((completo ? completoVistas : minimoVistas).cuerpo),
+    vistas: copia<VistasConDatos>((completo ? completoVistas : minimoVistas).cuerpo),
     fichas: copia<Record<string, FichaRespuesta>>((completo ? completoFichas : minimoFichas).cuerpo.fichas),
   };
 }
@@ -44,6 +44,20 @@ export function fuenteFalsa(cambios: Partial<Fuente> = {}, caso: 'completo' | 'm
     recalculo: {
       proponer: vi.fn(() => Promise.reject(new Error('sin recálculo en esta prueba'))),
       aplicar: vi.fn(() => Promise.reject(new Error('sin recálculo en esta prueba'))),
+    },
+    cuenta: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+    gestion: {
+      cambiar: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+      privacidad: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+      exportar: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+      eliminar: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+    },
+    borrador: {
+      leer: vi.fn(() => Promise.resolve(null)),
+      poner: vi.fn(() => Promise.reject(new Error('sin borrador en esta prueba'))),
+      quitar: vi.fn(() => Promise.reject(new Error('sin borrador en esta prueba'))),
+      borrar: vi.fn(() => Promise.reject(new Error('sin borrador en esta prueba'))),
+      publicar: vi.fn(() => Promise.reject(new Error('sin borrador en esta prueba'))),
     },
     seguimiento: {
       listar: vi.fn(() => Promise.resolve([])),

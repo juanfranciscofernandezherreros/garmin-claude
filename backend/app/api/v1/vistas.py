@@ -37,4 +37,4 @@ def ficha_de_actividad(actividad_id: Annotated[int, Path(ge=0, le=999_999_999_99
 def comparacion(a: Id, b: Id, request: Request):
     if a == b:
         raise ApiErrorException(422, "validacion", "Elige dos actividades distintas.")
-    return vistas_service.comparacion(request.app.state.cache.dashboard()[1].data, a, b)
+    return vistas_service.comparacion(request.app.state.cache.filas(), a, b)

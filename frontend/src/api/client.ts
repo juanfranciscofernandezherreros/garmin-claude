@@ -1,4 +1,4 @@
-// Cliente tipado de la API local: loopback, cabecera X-Notas, sin credenciales y sin caché del navegador.
+// Cliente tipado: API local sin credenciales, sesión HTTPS de la nube en el mismo origen, sin caché.
 import createClient from 'openapi-fetch';
 import { ApiError, SIN_PROGRAMA, errorDeRespuesta } from './errors';
 import { crearFetchConEtag, type Fetch } from './etagCache';
@@ -10,11 +10,15 @@ export const ORIGEN_POR_DEFECTO =
     : 'http://127.0.0.1:5182';
 
 export function crearCliente(origen: string = ORIGEN_POR_DEFECTO, base?: Fetch) {
+  const baseUrl = origen.replace(/\/+$/, '');
   return createClient<paths>({
-    baseUrl: origen.replace(/\/+$/, ''),
+    baseUrl,
     headers: { 'X-Notas': '1' },
     cache: 'no-store',
-    credentials: 'same-origin',
+    credentials:
+      typeof window !== 'undefined' && window.location.protocol === 'https:' && baseUrl === window.location.origin
+        ? 'same-origin'
+        : 'omit',
     fetch: crearFetchConEtag(base),
   });
 }

@@ -3,6 +3,7 @@ from fastapi import APIRouter, Request
 
 from app.api.app import errores
 from app.schemas.peso import Borrado, Peso, PesoNuevo, Pesos
+from app.services import cuenta_service
 
 router = APIRouter(prefix="/peso", tags=["peso"])
 
@@ -14,6 +15,7 @@ def listar(request: Request):
 
 @router.put("/{fecha}", response_model=Peso)
 def poner(fecha: str, peso: PesoNuevo, request: Request):
+    cuenta_service.exigir_permiso_salud()  # spec 0106
     return request.app.state.pesos.poner(fecha, peso.kg)
 
 

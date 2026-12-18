@@ -23,8 +23,22 @@ const TITULOS: Partial<Record<ApiError['clase'], string>> = {
   sin_datos: 'Todavía no hay datos',
 };
 
+/** Spec 0106: una cuenta nueva sin conexión con Garmin. No es un fallo: se explica, sin «Reintentar». */
+export function SinGarmin() {
+  return (
+    <section role="status" className="bg-tarjeta border-borde mt-3.5 rounded-xl border p-5">
+      <h2 className="text-lg font-semibold">Tu cuenta todavía no está conectada a Garmin</h2>
+      <p className="text-suave mt-2">
+        Cuando se active la conexión con Garmin Connect para tu cuenta, aquí verás tus actividades, tu plan y tu
+        progreso. No tienes que hacer nada más por ahora.
+      </p>
+    </section>
+  );
+}
+
 export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   const e = comoApiError(error);
+  if (e.clase === 'sin_garmin') return <SinGarmin />;
   return (
     <div role="alert" className="border-bad bg-tarjeta mt-3.5 rounded-xl border p-4">
       <h2 className="font-semibold">{TITULOS[e.clase] ?? 'No se han podido leer los datos'}</h2>

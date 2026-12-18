@@ -1,6 +1,6 @@
 // Un solo tipo de error para la interfaz: «message» ya está en español. No se registran cuerpos ni textos.
 export type ClaseError =
-  'sin_programa' | 'sin_base' | 'sin_datos' | 'validacion' | 'conflicto' | 'no_existe' | 'servidor';
+  'sin_programa' | 'sin_base' | 'sin_datos' | 'sin_garmin' | 'validacion' | 'conflicto' | 'no_existe' | 'servidor';
 
 export const SIN_PROGRAMA = 'No responde el programa del dashboard. Vuelve a abrirlo con «Abrir dashboard.bat».';
 const NO_COMPLETADA = 'No se ha podido completar.';
@@ -28,6 +28,7 @@ export class ApiError extends Error {
 function clasificar(estado: number, codigo: string): ClaseError {
   if (codigo === 'sin_base') return 'sin_base';
   if (codigo === 'sin_datos') return 'sin_datos';
+  if (codigo === 'sin_conexion_garmin') return 'sin_garmin'; // spec 0106: cuenta sin Garmin conectado
   if (estado === 409) return 'conflicto';
   if (estado === 404) return 'no_existe';
   if (estado === 400 || estado === 422) return 'validacion';

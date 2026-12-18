@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from app.domain import plan_formato as formato, plan_validacion
 from app.domain.calculations.publicacion import situacion
-from app.domain.errors import Conflicto, NoExiste, PlanError, PlanInvalido
+from app.domain.errors import Conflicto, NoExiste, PlanAusente, PlanError, PlanInvalido
 from app.repositories import connection, plan_codigo
 from app.repositories.entrenamientos_pdf import MINUTOS_EN_CURSO
 
@@ -80,9 +80,10 @@ def cambiar(seccion, clave, datos=None, borrar=False, validar=es_valido, antes=N
     con = connection.conectar()
     try:
         usuario = connection.usuario_actual(con)
-        # Bloqueo hasta el COMMIT: dos cambios a la vez no pueden validarse sobre un plan que ya no existe
+        # Bloqueo hasta el COMMIT: dos cambios a la vez no pueden validarse sobre un plan que ya no existe. Por usuario
+        # (spec 0106): el plan de una cuenta no espera al de otra
         con.run("BEGIN")
-        con.run("LOCK TABLE garmin.plan IN EXCLUSIVE MODE")
+        con.run("SELECT pg_advisory_xact_lock(hashtextextended('garmin.plan:' || CAST(:u AS TEXT), 0))", u=usuario)
         actual = leer_remoto(con, usuario)
         if antes:
             antes(actual)
@@ -106,3 +107,49 @@ def cambiar(seccion, clave, datos=None, borrar=False, validar=es_valido, antes=N
         raise PlanError(f"no se ha podido guardar ({type(e).__name__}): no se ha escrito nada") from None
     finally:
         con.close()  # cerrar sin COMMIT deshace la transacción
+
+
+def publicar_borrador(version_borrador, version_plan_esperada, version_de, validar=es_valido):
+    """Spec 0106 (T029): convierte el borrador propio en el plan publicado, en una transacción y solo tras confirmarlo.
+
+    El borrador tiene que tener la versión leída; el plan, la esperada (None si no hay). Se monta y se valida entero
+    como cualquier plan; si falta algo o tiene errores, PlanInvalido y no se escribe nada. Las filas anteriores del
+    plan pasan al historial (disparador) y el borrador se borra. No escribe en Garmin. Devuelve el plan nuevo."""
+    con = connection.conectar()
+    try:
+        usuario = connection.usuario_actual(con)
+        con.run("BEGIN")
+        con.run("SELECT pg_advisory_xact_lock(hashtextextended('garmin.plan:' || CAST(:u AS TEXT), 0))", u=usuario)
+        filas = con.run("SELECT version, contenido FROM garmin.plan_borradores WHERE user_id = :u FOR UPDATE", u=usuario)
+        if not filas:
+            raise NoExiste("Todavía no hay borrador.")
+        if filas[0][0] != version_borrador:
+            raise Conflicto("El borrador ha cambiado desde que se leyó: vuelve a cargarlo.")
+        try:
+            actual = leer_remoto(con, usuario)
+        except PlanAusente:
+            actual = None
+        if (None if actual is None else version_de(actual)) != version_plan_esperada:
+            raise Conflicto("El plan ha cambiado desde que se leyó: vuelve a cargarlo.")
+        nuevas = [(s, c, d) for s, claves in filas[0][1].items() for c, d in claves.items()]
+        try:
+            plan = formato.montar(nuevas)
+        except PlanAusente:
+            raise PlanInvalido("el borrador está vacío: no se ha publicado nada") from None
+        except PlanError as e:
+            raise PlanInvalido(f"el borrador no está completo ({e}): no se ha publicado nada") from None
+        if not validar(plan):
+            raise PlanInvalido("el borrador tiene errores de formato: no se ha publicado nada")
+        con.run("DELETE FROM garmin.plan WHERE user_id = :u", u=usuario)
+        for s, c, d in nuevas:
+            con.run("INSERT INTO garmin.plan (user_id, seccion, clave, datos) VALUES (:u, :s, :c, CAST(:d AS jsonb))",
+                    u=usuario, s=s, c=c, d=json.dumps(d, ensure_ascii=False))
+        con.run("DELETE FROM garmin.plan_borradores WHERE user_id = :u", u=usuario)
+        con.run("COMMIT")
+        return plan
+    except (PlanError, Conflicto, NoExiste):
+        raise
+    except Exception as e:
+        raise PlanError(f"no se ha podido publicar ({type(e).__name__}): no se ha escrito nada") from None
+    finally:
+        con.close()  # sin COMMIT se deshace

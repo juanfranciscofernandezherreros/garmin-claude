@@ -39,3 +39,19 @@ Spec 0100: PLAN solo tiene el botón «Sincronizar». En una base que ya tenía 
 ```powershell
 psql -h 127.0.0.1 -U postgres -d garmin -v ON_ERROR_STOP=1 -f backend/db/migrations/0100_un_solo_boton.sql
 ```
+
+Spec 0106 (acceso multiusuario): una base anterior se actualiza **solo** con la migración, nunca con `schema.sql` (que
+se para si ve la clave antigua de las actividades). Tras una copia verificada, con las sincronizaciones paradas y en
+una sola transacción, indicando la cuenta propietaria (el username de `GARMIN_USUARIO`):
+
+```powershell
+psql -h 127.0.0.1 -U postgres -d garmin -1 -v ON_ERROR_STOP=1 -c "SELECT set_config('garmin.propietario', '<usuario>', true)" -f backend/db/migrations/0106_multiusuario.sql
+```
+
+Crea los roles de clúster `garmin_runtime` y `garmin_puente` (sin inicio de sesión ni BYPASSRLS), las políticas por
+usuario, las tablas de identidad, perfil, privacidad, borrador, supresiones, admisión y cuotas, y da `ROLE_OWNER` a la
+cuenta propietaria. Si el vínculo falta o es ambiguo, se para sin cambiar nada. En el PC el código sigue igual salvo
+que se pida el rol de ejecución con `GARMIN_DB_ROL=garmin_runtime`. Para volver atrás, **solo antes de cualquier
+alta**: `backend/db/migrations/0106_deshacer.sql` (se niega si hay altas o actividades con el mismo id en dos cuentas).
+Una copia hecha con `copia.py` lleva políticas y permisos de esos roles: restaurarla en otro clúster exige crearlos
+antes (con la migración o `schema.sql`). Tras restaurar una copia con altas, `SELECT garmin.reaplicar_supresiones()`.

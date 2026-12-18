@@ -36,4 +36,5 @@ def estado(request: Request, response: Response, fresco: bool = False,
     if marca:
         response.headers["ETag"] = marca
     return EstadoResponse(version=datos.version, generated_at=datos.generated_at, actividades=len(datos.data),
-                          sync=datos.sync, capabilities=datos.capabilities)
+                          sync=datos.sync, capabilities=datos.capabilities, estado_datos=datos.estado_datos,
+                          estado_plan=datos.estado_plan)

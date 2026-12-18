@@ -7,6 +7,8 @@
 
 Entrada de **Codex** y referencia común de **Claude Code** en garmin-claude (spec 0082). Aquí solo está cómo colaboran los agentes; las reglas de producto no se copian: se leen en su sitio.
 
+**Excepción aprobada, solo 0106:** en `feature/0106-amplify-multiusuario` Codex y Claude Code pueden implementar y verificar las tareas aprobadas, alternándose mediante handoff y sin escribir simultáneamente. Audita el agente que no haya implementado; si ambos han contribuido, no hay tercer auditor (constitución 13.0.0): bastan la verificación de quien implementa y la revisión del propietario (T064 retirada). Ver la excepción temporal 0106 de la constitución. Caduca con el cierre de esa spec; el reparto ordinario y todas las demás garantías se conservan.
+
 ## 1. Qué leer y qué manda
 
 Antes de cambiar nada, lee en este orden:
@@ -20,6 +22,8 @@ Antes de cambiar nada, lee en este orden:
 Todo en español: respuestas, specs, planes, tareas y mensajes de commit.
 
 ## 2. Roles
+
+El reparto de la tabla es el ordinario; para 0106 se aplica únicamente la excepción temporal indicada arriba.
 
 | Quién | Hace | No hace |
 |---|---|---|
@@ -60,6 +64,10 @@ Un solo agente escribe en un cambio y copia de trabajo a la vez.
 3. `comprobar.py auditoria specs/NNNN-nombre/audit.md` decide: salida 0, se puede seguir; si no, no se integra.
 4. Con `BLOQUEADA`, **Claude Code corrige** y prepara un nuevo handoff; **Codex reaudita** el commit nuevo. Como mucho dos correcciones y una verificación final; si sigue bloqueada, decide el usuario.
 5. El informe solo vale para el commit auditado: después solo pueden cambiar su `audit.md` y su `handoff.md`.
+
+En 0106, sustituir el reparto fijo de los pasos anteriores por implementador y auditor independiente de su candidato, según la excepción temporal del principio IX; declarar todos los implementadores en el handoff y audit, ejecutar las mismas puertas y mantener los dos ciclos máximos. Si ambos han implementado, ninguno audita el candidato completo y no se pide tercer auditor: bastan la verificación de quien implementa y la revisión del propietario.
+
+Solo hay dos agentes, Codex y Claude Code (decisión del propietario del 2026-12-18): no se exige un tercer auditor. Si uno implementa, audita el otro como siempre; si los dos han implementado el candidato, la auditoría independiente se sustituye por la verificación de quien implementa, con sus pruebas y evidencias, y la revisión del propietario.
 
 Cuándo se exige, según el riesgo: `data-model.md` de esa spec. Una auditoría aprobada **no** autoriza publicar la rama, abrir la PR ni mezclar: son permisos distintos del usuario, y el merge sigue pidiendo su «pásalo».
 

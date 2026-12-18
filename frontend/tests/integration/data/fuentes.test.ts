@@ -26,6 +26,20 @@ describe('fuente conectada', () => {
     expect(p.signal.aborted).toBe(true);
   });
 
+  it('solo envía credenciales a la API del mismo origen HTTPS', async () => {
+    const nube = 'https://panel.ejemplo.test';
+    vi.stubGlobal('window', { location: { protocol: 'https:', origin: nube } });
+    try {
+      const base = vi.fn<(peticion: Request) => Promise<Response>>(() => Promise.resolve(json(200, { items: [] })));
+      await fuenteConectada(nube, crearCliente(nube, base)).notas.listar();
+      expect(base.mock.calls[0]?.[0].credentials).toBe('same-origin');
+      await fuenteConectada(ORIGEN, crearCliente(ORIGEN, base)).notas.listar();
+      expect(base.mock.calls[1]?.[0].credentials).toBe('omit');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it.each([
     ['base_no_disponible', 'sin_base'],
     ['sin_datos', 'sin_datos'],

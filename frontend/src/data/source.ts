@@ -3,15 +3,20 @@ import type {
   Comida,
   ComidaCambio,
   ComidaNueva,
+  Borrador,
   Comparacion,
+  Cuenta,
+  CuentaCambio,
   Estado,
   FichaRespuesta,
   Nota,
   NotaCambio,
   NotaNueva,
+  PaginaExportacion,
   Recalculo,
   Registro,
   ResultadoSync,
+  SeccionPlan,
   VistasRespuesta,
 } from '@/api/types';
 
@@ -35,6 +40,21 @@ export interface Fuente {
   readonly recalculo: {
     proponer(): Promise<Recalculo>;
     aplicar(): Promise<Recalculo>;
+  };
+  // Spec 0106: la cuenta propia y el borrador del plan. Null si no hay borrador.
+  cuenta(signal?: AbortSignal): Promise<Cuenta>;
+  readonly gestion: {
+    cambiar(cambio: CuentaCambio): Promise<Cuenta>;
+    privacidad(finalidad: 'cuenta' | 'salud', aceptada: boolean, version: string): Promise<Cuenta>;
+    exportar(cursor?: string): Promise<PaginaExportacion>;
+    eliminar(confirmacion: string, clave: string): Promise<unknown>;
+  };
+  readonly borrador: {
+    leer(signal?: AbortSignal): Promise<Borrador | null>;
+    poner(seccion: SeccionPlan, clave: string, datos: unknown, version: number): Promise<Borrador>;
+    quitar(seccion: SeccionPlan, clave: string, version: number): Promise<Borrador>;
+    borrar(version: number): Promise<unknown>;
+    publicar(versionBorrador: number): Promise<unknown>;
   };
   readonly seguimiento: {
     listar(signal?: AbortSignal): Promise<Registro[]>;

@@ -21,6 +21,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from app.domain.errors import PlanError
+from app.domain.identidad import identidad_peticion
 
 ROOT = Path(__file__).resolve().parents[3]
 VARIABLE = "GARMIN_DB_URL"
@@ -307,6 +308,12 @@ class Conjunto:
         if sana:
             try:
                 con.run("ROLLBACK")
+                con.run("SELECT pg_advisory_unlock_all()")  # ningún candado de sesión pasa a la petición siguiente
+                # Spec 0106: ni rol ni usuario de la petición anterior; si quedara algo, se descarta
+                if con_rol_runtime():
+                    limpia = con.run("SELECT current_user = session_user, "
+                                     "coalesce(current_setting('garmin.usuario', true), '') = ''")
+                    sana = bool(limpia) and all(limpia[0])
             except Exception:
                 sana = False
         with self._aviso:
@@ -344,13 +351,119 @@ def cerrar_conjunto():
         conjunto.cerrar()
 
 
+# ------------------------------------------------------------------ ámbito del usuario (spec 0106, T014)
+ROL_RUNTIME = "garmin_runtime"
+_EMPIEZA_TX = re.compile(r"\s*(BEGIN|START\s+TRANSACTION)\b", re.I)
+_TERMINA_TX = re.compile(r"\s*(COMMIT|ROLLBACK|END|ABORT)\s*;?\s*$", re.I)
+
+
+def con_rol_runtime():
+    """Si cada transacción asume el rol de ejecución garmin_runtime (sin BYPASSRLS) con el usuario fijado en ella.
+    Siempre en la nube (Lambda) y con la base de Amplify; en el PC solo si GARMIN_DB_ROL=garmin_runtime."""
+    from app.config import settings as s
+    if s.modo_api() == "lambda" or modo() == "amplify":
+        return True
+    rol = _variable("GARMIN_DB_ROL")
+    if rol and rol != ROL_RUNTIME:
+        raise PlanError(f"GARMIN_DB_ROL solo admite {ROL_RUNTIME}")
+    return rol == ROL_RUNTIME
+
+
+_ROLES_DISPONIBLES = {}
+
+
+def asumir_rol(con, rol):
+    """`SET LOCAL ROLE rol` si el rol existe y la conexión puede asumirlo. En Amplify, amplify_admin no puede crear
+    roles ni cambiar de rol: allí no hay roles de base y la transacción sigue con el usuario fijado y los filtros por
+    user_id del código. Se mira una vez por proceso y rol."""
+    if rol not in _ROLES_DISPONIBLES:
+        filas = con.run("SELECT EXISTS (SELECT 1 FROM pg_roles r WHERE r.rolname = :r "
+                        "AND pg_has_role(current_user, r.oid, 'MEMBER'))", r=rol)
+        _ROLES_DISPONIBLES[rol] = bool(filas and filas[0][0])
+    if _ROLES_DISPONIBLES[rol]:
+        con.run(f"SET LOCAL ROLE {rol}")
+
+
+class ConAmbito:
+    """Una conexión en la que cada transacción lleva el usuario y el rol de ejecución (spec 0106, D03).
+
+    Tras cada BEGIN se hace `SET LOCAL ROLE garmin_runtime` y `set_config('garmin.usuario', id, true)`; una consulta
+    suelta va en su propia transacción con lo mismo. Nada queda en la sesión: COMMIT o ROLLBACK lo quitan y la
+    siguiente transacción lo vuelve a poner. Ante un error, ROLLBACK. Los repositorios la usan igual que la normal.
+    """
+
+    def __init__(self, con):
+        self._con, self._en_tx, self._usuario = con, False, None
+
+    def _aplicar(self):
+        if self._usuario is None:
+            self._usuario = _usuario_sin_ambito(self._con)
+        asumir_rol(self._con, ROL_RUNTIME)
+        self._con.run("SELECT set_config('garmin.usuario', :u, true)", u=str(self._usuario))
+
+    def run(self, sql, **parametros):
+        if _EMPIEZA_TX.match(sql):
+            self._con.run(sql, **parametros)
+            self._en_tx = True
+            try:
+                self._aplicar()
+            except BaseException:
+                self._deshacer()
+                raise
+            return []
+        if _TERMINA_TX.match(sql):
+            self._en_tx = False
+            return self._con.run(sql, **parametros)
+        if self._en_tx:
+            return self._con.run(sql, **parametros)
+        self._con.run("BEGIN")
+        try:
+            self._aplicar()
+            filas = self._con.run(sql, **parametros)
+            self._con.run("COMMIT")
+            return filas
+        except BaseException:
+            self._deshacer()
+            raise
+
+    def _deshacer(self):
+        self._en_tx = False
+        try:
+            self._con.run("ROLLBACK")
+        except Exception:
+            pass
+
+    def close(self):
+        if self._en_tx:
+            self._deshacer()
+        self._con.close()
+
+
 def conectar():
-    return _conjunto.adquirir() if _conjunto else _abrir()
+    con = _conjunto.adquirir() if _conjunto else _abrir()
+    return ConAmbito(con) if con_rol_runtime() else con
 
 
 def usuario_actual(con):
-    """El id del usuario activo (spec 0057). Todavía no hay inicio de sesión: es GARMIN_USUARIO o, si no está,
-    el único usuario que haya. Cuando haya login, solo cambia esta función."""
+    """El id del usuario activo (specs 0057 y 0106). Con una petición en curso, el de su identidad verificada (lo fija
+    la entrada de Lambda o el MCP); en la nube no hay otra salida. En el PC, GARMIN_USUARIO o el único usuario."""
+    identidad = identidad_peticion()
+    if identidad is not None:
+        return identidad.user_id
+    from app.config import settings as s
+    if s.modo_api() == "lambda":
+        raise PlanError("la petición no tiene una identidad verificada")
+    return _usuario_sin_ambito(con._con if isinstance(con, ConAmbito) else con)
+
+
+def _usuario_sin_ambito(con):
+    """El usuario de la configuración del PC, leído con el rol de la conexión (antes de asumir el de ejecución)."""
+    identidad = identidad_peticion()
+    if identidad is not None:
+        return identidad.user_id
+    from app.config import settings as s
+    if s.modo_api() == "lambda":
+        raise PlanError("la petición no tiene una identidad verificada")
     nombre = _variable("GARMIN_USUARIO")
     try:
         if nombre:

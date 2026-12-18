@@ -1,14 +1,14 @@
 // Respuestas vacías o a medias: cada pestaña sigue en pie, y lo ausente no se convierte en cero.
 import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import type { VistasRespuesta } from '@/api/types';
+import type { VistasConDatos } from '@/api/types';
 import { abrir, fixtures, fuenteFalsa } from '@/test/render';
 import { hoyIso } from '@/utils/dates';
 
 const texto = () => document.querySelector('main')?.textContent ?? '';
 const MALO = /\b(undefined|NaN|null)\b|\[object Object\]/;
 
-function con(cambio: (v: VistasRespuesta['views']) => void, ruta: string) {
+function con(cambio: (v: VistasConDatos['views']) => void, ruta: string) {
   const f = fixtures();
   cambio(f.vistas.views);
   return abrir(ruta, fuenteFalsa({ vistas: () => Promise.resolve(f.vistas) }));

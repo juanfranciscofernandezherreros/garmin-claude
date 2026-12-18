@@ -49,10 +49,12 @@ class DatosTest(BaseEfimera):
             bd.guardar_actividad(actividad(3))
         with self.como(OTRO), garmin_data.BD() as bd:
             self.assertNotIn(3, bd.ids_actividades())
-            with self.assertRaises(ValueError):
-                bd.guardar_actividad(actividad(3, activityName="Ajena"))
+            # Spec 0106 (D04): el id es el de Garmin; otra cuenta puede tener el mismo sin tocar la del primero
+            bd.guardar_actividad(actividad(3, activityName="Ajena"))
+            self.assertIn(3, bd.ids_actividades())
             bd.borrar_actividad(3)
-        self.assertEqual(self.sql("SELECT nombre FROM garmin.actividades WHERE id = 3")[0][0], "Inventada 3")
+            self.assertNotIn(3, bd.ids_actividades())
+        self.assertEqual(self.sql("SELECT nombre FROM garmin.actividades WHERE id = 3"), [["Inventada 3"]])
 
     def test_con_el_conjunto_de_conexiones_cada_usuario_sigue_viendo_solo_lo_suyo(self):
         """Spec 0096, P5-C: una conexión reutilizada no arrastra al usuario anterior ni deja nada a medias."""
@@ -175,6 +177,9 @@ class EsquemaTest(BaseEfimera):
     def test_el_esquema_no_pide_roles_externos(self):
         for fichero in [ESQUEMA, *(ESQUEMA.parent / "migrations").glob("*.sql")]:
             texto = fichero.read_text(encoding="utf-8")
+            # Spec 0106: solo se nombran para quitarles todo permiso y únicamente si existen (IF EXISTS en pg_roles)
+            texto = texto.replace("FOREACH rol IN ARRAY ARRAY['anon', 'authenticated'] LOOP", "")
+            texto = "\n".join(linea.split("--")[0] for linea in texto.splitlines())
             self.assertNotRegex(texto, r"\b(anon|authenticated)\b", fichero.name)
 
 

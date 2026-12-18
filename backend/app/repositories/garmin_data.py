@@ -82,7 +82,7 @@ class BD:
         filas = self.run(
             "INSERT INTO garmin.actividades (user_id, id, inicio, tipo, nombre, distancia_m, duracion_s, fc_media, calorias, datos, detalle) "
             "VALUES (:u, :id, CAST(:inicio AS TIMESTAMP), :tipo, :nombre, :dist, :dur, :fc, :cal, CAST(:datos AS JSONB), CAST(:detalle AS JSONB)) "
-            "ON CONFLICT (id) DO UPDATE SET inicio=EXCLUDED.inicio, tipo=EXCLUDED.tipo, nombre=EXCLUDED.nombre, "
+            "ON CONFLICT (user_id, id) DO UPDATE SET inicio=EXCLUDED.inicio, tipo=EXCLUDED.tipo, nombre=EXCLUDED.nombre, "
             "distancia_m=EXCLUDED.distancia_m, duracion_s=EXCLUDED.duracion_s, fc_media=EXCLUDED.fc_media, "
             "calorias=EXCLUDED.calorias, datos=EXCLUDED.datos, "
             "detalle=COALESCE(EXCLUDED.detalle, garmin.actividades.detalle), actualizado=now() "
@@ -336,6 +336,17 @@ def leer_detalle_actividad(actividad_id):
 # Los objetos guardados los comparte cada lectura: nadie aguas abajo los modifica (lo vigila una prueba).
 _FILAS = {}
 _CERROJO_FILAS = threading.Lock()
+MAXIMO_CUENTAS = 16  # spec 0106: lo guardado es por cuenta y como mucho de estas (se va la más antigua)
+
+
+def _guardar(clave, valor):
+    """Guarda lo leído de una cuenta (ya dentro del cerrojo) sin pasar de MAXIMO_CUENTAS cuentas."""
+    _FILAS.pop(clave, None)
+    _FILAS[clave] = valor  # al final: el orden de inserción es el de uso
+    cuentas = list(dict.fromkeys(k[:2] for k in _FILAS))
+    for vieja in cuentas[:-MAXIMO_CUENTAS]:
+        for k in [k for k in _FILAS if k[:2] == vieja]:
+            del _FILAS[k]
 
 
 def olvidar_actividades():
@@ -371,7 +382,7 @@ def _actividades_incremental(con, usuario):
             traidas[i] = (marca_de[i], datos, detalle)
     vigentes = {i: (traidas.get(i) or guardadas[i]) for i, _ in marcas if i in traidas or i in guardadas}
     with _CERROJO_FILAS:
-        _FILAS[clave] = vigentes
+        _guardar(clave, vigentes)
     return [(vigentes[i][1], vigentes[i][2]) for i, _ in marcas if i in vigentes]
 
 
@@ -396,7 +407,7 @@ def _diario_incremental(con, usuario):
     vigentes = {(t, f): (traidas.get((t, f)) or guardadas[(t, f)]) for t, f, _ in marcas
                 if (t, f) in traidas or (t, f) in guardadas}
     with _CERROJO_FILAS:
-        _FILAS[clave] = vigentes
+        _guardar(clave, vigentes)
     diario = {t: {} for t in DIARIOS}
     for t, f, _ in marcas:
         if (t, f) in vigentes:

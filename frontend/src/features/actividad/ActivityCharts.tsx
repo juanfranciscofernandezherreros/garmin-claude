@@ -1,6 +1,6 @@
 // Volumen semanal, reparto por tipo y calendario de actividad, con las cifras ya agregadas por el backend.
 import { useState } from 'react';
-import type { Esquemas, Vistas } from '@/api/types';
+import type { Esquemas, ConActividad } from '@/api/types';
 import { CategoryChart } from '@/components/charts/CategoryChart';
 import { Card } from '@/components/common/Card';
 import { EmptyState } from '@/components/common/States';
@@ -50,7 +50,7 @@ function Volumen({ semanas }: { semanas: Esquemas['VolumenSemanas'] }) {
   );
 }
 
-function PorTipo({ v, filas }: { v: Vistas; filas: Esquemas['PorTipo'][] }) {
+function PorTipo({ v, filas }: { v: ConActividad; filas: Esquemas['PorTipo'][] }) {
   return (
     <Card title="Por tipo (tiempo)" className="md:col-span-4">
       {filas.length ? (
@@ -80,7 +80,7 @@ function PorTipo({ v, filas }: { v: Vistas; filas: Esquemas['PorTipo'][] }) {
 }
 
 /** Una columna por semana y una casilla por día; la intensidad es la que manda el backend. */
-function Calor({ v, calendario }: { v: Vistas; calendario: Esquemas['CalendarioActividad'] }) {
+function Calor({ v, calendario }: { v: ConActividad; calendario: Esquemas['CalendarioActividad'] }) {
   const { abrirActividad } = useFicha();
   const porFecha = new Map(calendario.dias.map((d) => [d.fecha, d]));
   const dias: string[] = [];
@@ -116,7 +116,7 @@ function Calor({ v, calendario }: { v: Vistas; calendario: Esquemas['CalendarioA
   );
 }
 
-export function ActivityCharts({ v, combo }: { v: Vistas; combo: Esquemas['Combo'] }) {
+export function ActivityCharts({ v, combo }: { v: ConActividad; combo: Esquemas['Combo'] }) {
   return (
     <>
       <Volumen semanas={combo.semanas} />

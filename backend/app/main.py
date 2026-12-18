@@ -17,8 +17,9 @@ from app.api.router import router
 from app.api.security import validar_peticion
 from app.config import settings as s
 from app.config.logging import configurar
-from app.domain.errors import (Conflicto, ErrorDashboard, ErrorLectura, ErrorSincronizacion, NoExiste,
+from app.domain.errors import (Conflicto, ErrorDashboard, ErrorLectura, ErrorSincronizacion, NoExiste, PlanAusente,
                                ReglaIncumplida)
+from app.domain.identidad import SoloPropietario
 from app.repositories import comidas as repo_comidas
 from app.repositories import connection
 from app.repositories import entrenamientos_pdf as repo_entrenamientos
@@ -147,6 +148,7 @@ def crear_app(dashboard=dashboard_service.respuesta, notas=repo_notas, comidas=r
     registrar_manejadores(app)
 
     for clase, estado, codigo in ((ReglaIncumplida, 400, "regla"), (NoExiste, 404, "no_existe"),
+                                  (PlanAusente, 404, "sin_plan"), (SoloPropietario, 403, "prohibido"),
                                   (Conflicto, 409, "conflicto"), (ErrorSincronizacion, 503, "sin_sincronizar"),
                                   (ErrorDashboard, 503, "sin_datos"), (ErrorLectura, 503, "sin_base")):
         def manejar(request, exc, estado=estado, codigo=codigo):

@@ -6,6 +6,7 @@ const puerto = Number(process.env.GARMIN_E2E_PUERTO || 5290);
 // Navegador ya instalado (no se descarga ninguno) y servidor de fixtures inventados: ni Garmin ni la base.
 export default defineConfig({
   testDir: './tests/e2e',
+  testIgnore: ['auth.spec.ts'], // spec 0106: la entrada de Amplify va con playwright.auth.config.ts
   fullyParallel: true,
   reporter: 'list',
   use: {

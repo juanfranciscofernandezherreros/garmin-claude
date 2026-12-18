@@ -4,16 +4,10 @@ import { comoApiError } from '@/api/errors';
 import { Card, Grid } from '@/components/common/Card';
 import { Input, Select } from '@/components/common/Field';
 import { EmptyState } from '@/components/common/States';
+import { useEstado } from '@/data/queries';
 import { Button } from '@/components/ui/button';
 import { fDiaLargo } from '@/utils/format';
-import {
-  interpretarPdf,
-  MAXIMO_PDF_BYTES,
-  publicarSesion,
-  type Importacion,
-  type Resultado,
-  type Sesion,
-} from './api';
+import { interpretarPdf, MAXIMO_PDF_BYTES, publicarSesion, type Importacion, type Resultado, type Sesion } from './api';
 import { textoPaso } from './pasos';
 import { Pendientes } from './Pendientes';
 import { RevisionSesion } from './RevisionSesion';
@@ -76,7 +70,21 @@ function Fila({ sesion, resultado, ocupado, onElegir }: PropsFila) {
   );
 }
 
+// Spec 0106 (T040): leer el PDF y crear en Garmin son de la cuenta propietaria; otra cuenta ve que no está disponible.
+// No es la autorización (la hace el servidor), solo lo que se enseña.
 export function EntrenamientosPage() {
+  const capacidades = useEstado().data?.capabilities;
+  if (capacidades?.interpretar_pdf === false) {
+    return (
+      <EmptyState>
+        La importación de entrenamientos y la conexión con Garmin no están disponibles para tu cuenta.
+      </EmptyState>
+    );
+  }
+  return <Entrenamientos />;
+}
+
+function Entrenamientos() {
   const [fichero, setFichero] = useState<File | null>(null);
   const [leyendo, setLeyendo] = useState(false);
   const [fallo, setFallo] = useState('');
@@ -120,12 +128,13 @@ export function EntrenamientosPage() {
     let conProblema = 0;
     try {
       for (const s of paraCrear) {
+        if (s.fecha === null) throw new Error('La sesión no tiene fecha.');
         setAvisoTodos(`Creando ${creadas + repetidas + conProblema + 1} de ${paraCrear.length}…`);
         const r = await publicarSesion(crypto.randomUUID(), {
           importacionId: importacion.importacionId,
           sesionId: s.id,
           confirmada: true,
-          entrenamiento: { nombre: s.nombre, fecha: s.fecha!, deporte: 'carrera', pasos: s.pasos },
+          entrenamiento: { nombre: s.nombre, fecha: s.fecha, deporte: 'carrera', pasos: s.pasos },
         });
         setResultados((previos) => ({ ...previos, [s.id]: r }));
         if (r.duplicada) repetidas += 1;

@@ -1,21 +1,22 @@
-// API de Amplify (spec 0103, D2). Comprueba la sesión de la cuenta propietaria y pasa la petición a la Lambda privada
-// del panel (backend/ de siempre, app/lambda_handler.py). A la Lambda no le llegan ni la cookie ni las cabeceras de
-// sesión: solo las de la lista. El usuario sale de su configuración, nunca de la petición.
-import { createDatabaseConnector } from '@aws-amplifygen3/db-js';
-import pg from 'pg';
-import { configurado, invocarPanel } from '../../../_lib/panel.mjs';
+// API de Amplify (spec 0103, D2; spec 0106). Comprueba la sesión en el proveedor, deriva en servidor la identidad
+// vinculada y activa (app/_lib/identidades.mjs), aplica la lista positiva de operaciones (app/_lib/autorizacion.mjs) y
+// pasa la petición a la Lambda privada con el contrato v2. A la Lambda no le llegan ni la cookie ni las cabeceras de
+// sesión: solo las de la lista. La identidad nunca sale de la petición del navegador.
+import { createHmac, randomBytes } from 'node:crypto';
+import { transaccion } from '../../../_lib/base.mjs';
+import { autorizar } from '../../../_lib/autorizacion.mjs';
+import { atenderAuth, COOKIE, cookieProveedor, identidadDeSesion, quitarCookie, RUTAS_AUTH } from '../../../_lib/auth.mjs';
+import { completarEliminacion, sesionSuficiente } from '../../../_lib/cuenta.mjs';
+import { intentoCorrecto, MOTIVOS, reservarIntento, reservarInvocacion } from '../../../_lib/cuotas.mjs';
+import { admitir, estadoAdmision } from '../../../_lib/identidades.mjs';
+import { proveedorAmplify } from '../../../_lib/sesion.mjs';
+import { configurado, eventoPanel, invocarPanel } from '../../../_lib/panel.mjs';
 
 export const dynamic = 'force-dynamic';
-pg.types.setTypeParser(20, (v) => { const n = Number(v); return Number.isSafeInteger(n) ? n : v; });
-let pool;
-async function sql(query, values) {
-  if (!pool) {
-    const config = await createDatabaseConnector().pgConfig();
-    pool ??= new pg.Pool({ ...config, max: 2, connectionTimeoutMillis: 10000 });
-  }
-  return (await pool.query(query, values)).rows;
-}
-
+// Ámbito opaco de la sesión para la web (spec 0106, T031): separa sus cachés por sesión sin decir quién es
+const CLAVE_AMBITO = randomBytes(32);
+const ambitoDe = sesion => createHmac('sha256', CLAVE_AMBITO)
+  .update(String(sesion?.session?.id ?? sesion?.session?.token ?? sesion?.user?.id ?? '')).digest('base64url').slice(0, 22);
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'private, no-store' } });
 }
@@ -42,27 +43,24 @@ async function leerCuerpo(request, limite) {
   return Buffer.concat(partes);
 }
 
-async function credenciales(request) {
-  const crudo = await leerCuerpo(request, LIMITE_LOGIN);
-  if (!crudo) return null;
-  try {
-    const datos = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(crudo));
-    const { email, password } = datos ?? {};
-    return typeof email === 'string' && typeof password === 'string' ? { email, password } : null;
-  } catch {
-    return null;
-  }
-}
-
 const RUTA_SYNC = '/api/v1/sync';
 const RUTA_PUBLICAR = '/api/v1/entrenamientos-pdf/publicaciones';  // D7: crear y programar en Garmin
 const RUTA_PDF = '/api/v1/entrenamientos-pdf/interpretar';
 const LIMITE_PDF = 4_000_000;  // MAXIMO_PDF_NUBE_BYTES del backend (D6)
 
+// Una cuenta ordinaria sin el panel abierto (sin función pública u operaciones cerradas) no tiene conexión con Garmin
+// todavía: la web lo enseña como aviso, no como error de conexión.
+const SIN_GARMIN = [503, 'sin_conexion_garmin', 'Tu cuenta todavía no está conectada a Garmin.'];
+
 // La petición, tal como la espera app/lambda_handler.py, y su respuesta.
-async function alPanel(request, origin) {
-  if (!configurado()) return fallo(503, 'sin_base', 'El panel no está configurado.');
+async function alPanel(request, origin, identidad) {
+  if (!configurado(identidad.rol)) {
+    return identidad.rol === 'propietario'
+      ? fallo(503, 'cerrado', 'El servicio no está disponible para tu cuenta en este momento.')
+      : fallo(...SIN_GARMIN);
+  }
   const { pathname, search } = new URL(request.url);
+  if (!autorizar(request.method, pathname, identidad.rol, 'web')) return fallo(403, 'prohibido', 'Operación no permitida.');
   const esPdf = request.method === 'POST' && pathname === RUTA_PDF;
   const cuerpo = ['GET', 'DELETE'].includes(request.method) ? Buffer.alloc(0)
     : await leerCuerpo(request, esPdf ? LIMITE_PDF : LIMITE_CUERPO);
@@ -73,22 +71,35 @@ async function alPanel(request, origin) {
     if (valor !== null) headers[nombre] = valor;
   }
   if (request.method !== 'GET') headers.origin = origin;  // ya comprobado: es el propio
-  const evento = { method: request.method, path: pathname, query: search.replace(/^\?/, ''), headers,
-                   body: cuerpo.length ? cuerpo.toString('base64') : null };
+  const evento = eventoPanel(identidad, 'web', { method: request.method, path: pathname, query: search.replace(/^\?/, ''),
+                                                 headers, body: cuerpo.length ? cuerpo.toString('base64') : null });
   // Spec 0103, D5: solo sincronizar lleva las credenciales de Garmin (variables secretas de producción). No se
-  // registran ni salen en ninguna respuesta; ninguna otra ruta las recibe.
-  if (request.method === 'POST' && (pathname === RUTA_SYNC || pathname === RUTA_PUBLICAR
+  // registran ni salen en ninguna respuesta; ninguna otra ruta las recibe. Spec 0106: solo con la cuenta propietaria
+  // (la lista positiva ya lo exige; esto es la segunda barrera).
+  const propietaria = identidad.rol === 'propietario';
+  if (propietaria && request.method === 'POST' && (pathname === RUTA_SYNC || pathname === RUTA_PUBLICAR
                                    || pathname.startsWith(RUTA_PUBLICAR + '/'))) {
     const email = process.env.GARMIN_EMAIL, clave = process.env.GARMIN_CLAVE;
     if (!email || !clave) return fallo(503, 'sin_credenciales', 'Faltan las credenciales de Garmin en producción.');
     evento.credenciales_garmin = { email, clave };
   }
   // D6: solo leer el PDF lleva la clave de OpenAI (secreto de producción); no se registra ni sale en respuestas.
-  if (esPdf) {
+  if (propietaria && esPdf) {
     if (!process.env.OPENAI_API_KEY) return fallo(503, 'sin_ia', 'Falta la clave de OpenAI en producción.');
     evento.clave_ia = process.env.OPENAI_API_KEY;
   }
-  const salida = await invocarPanel(evento);
+  // Spec 0106 (T044): reserva antes de invocar; sin reserva no hay llamada. El intento cuenta aunque falle.
+  const reserva = await reservarInvocacion(transaccion, identidad);
+  if (!reserva.ok) {
+    const cerrado = ['cerrado', 'sin_evidencia'].includes(reserva.motivo) && identidad.rol !== 'propietario';
+    return fallo(...(cerrado ? SIN_GARMIN : MOTIVOS[reserva.motivo]));
+  }
+  let salida;
+  try {
+    salida = await invocarPanel(evento);
+  } finally {
+    await reserva.liberar();
+  }
   if (!salida) return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');
   const respuesta = new Response([204, 304].includes(salida.status) ? null : salida.body, { status: salida.status });
   for (const nombre of DE_VUELTA) {
@@ -99,40 +110,75 @@ async function alPanel(request, origin) {
   return respuesta;
 }
 
+// El JSON del cuerpo (null si no se puede leer o se pasa del límite)
+async function cuerpoJson(request) {
+  const crudo = await leerCuerpo(request, LIMITE_LOGIN);
+  if (!crudo) return null;
+  try {
+    return crudo.length ? JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(crudo)) : {};
+  } catch {
+    return null;
+  }
+}
+
+function contexto(request, origin) {
+  const ctx = {
+    proveedor: proveedorAmplify(), origen: origin, cookie: request.cookies.get(COOKIE)?.value,
+    admitir: (sujeto, verificado) => admitir(transaccion, sujeto, verificado),
+    admision: () => estadoAdmision(transaccion),
+    limitar: (accion, clave) => reservarIntento(transaccion, accion, clave),
+    reanudarBorrado: (cookie, sujeto) => completarEliminacion({ proveedor: ctx.proveedor, transaccion }, cookie, sujeto),
+    correcto: clave => intentoCorrecto(transaccion, clave),
+  };
+  return ctx;
+}
+
+function aRespuesta(r) {
+  const respuesta = r.cuerpo === null ? new Response(null, { status: r.status, headers: { 'Cache-Control': 'private, no-store' } })
+    : json(r.cuerpo, r.status);
+  if (r.setCookie) respuesta.headers.set('Set-Cookie', r.setCookie);
+  return respuesta;
+}
+
 async function handle(request) {
   const { pathname, origin } = new URL(request.url);
-  const deny = () => fallo(403, 'prohibido', 'Inicia sesión con la cuenta propietaria.');
   if (pathname === '/api/v1/health' && request.method === 'GET') return json({status:'ok',api_version:'v1'});
+  // Defensas de origen (no son credenciales): cabecera propia y, en lo que no es GET, el origen exacto
   if (request.headers.get('x-notas') !== '1' ||
-      (request.method !== 'GET' && request.headers.get('origin') !== origin)) return deny();
-  const cookie = request.cookies.get('__Host-garmin')?.value;
-  const login = pathname === '/api/v1/login' && request.method === 'POST';
-  if (!login && !cookie) return deny();
+      (request.method !== 'GET' && request.headers.get('origin') !== origin)) {
+    return fallo(403, 'prohibido', 'Petición no permitida.');
+  }
   try {
-    const base = new URL(process.env.AMPLIFY_BACKEND_URL);
-    const headers = {origin:base.origin,apikey:process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY,'content-type':'application/json'};
-    let body;
-    if (login) {
-      const datos = await credenciales(request);
-      if (!datos) return fallo(422, 'validacion', 'Datos no válidos.');
-      body = JSON.stringify(datos);
-    } else headers.cookie = Buffer.from(cookie,'base64url').toString();
-    const auth = await fetch(new URL(login ? '/auth/sign-in/email' : '/auth/get-session', base),{
-      headers, method: login?'POST':'GET',body,cache:'no-store',redirect:'error'
-    });
-    if (!auth.ok) return auth.status >= 500 ? fallo(503, 'sin_autenticacion', 'Autenticación no disponible.') : deny();
-    const session = await auth.json();
-    if (!session?.user?.id) return deny();
-    const [owner] = await sql("SELECT id FROM garmin.users WHERE username=$1 AND id=1", ['auth:'+session.user.id]);
-    if (!owner) return deny();
-    if (login) {
-      const cookies = auth.headers.getSetCookie().map(line=>line.split(';')[0]).filter(c=>c.includes('session_token='));
-      if (!cookies.length) return deny();
-      const result = json({ok:true});
-      result.headers.set('Set-Cookie','__Host-garmin='+Buffer.from(cookies.join('; ')).toString('base64url')+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=3600');
-      return result;
+    const ctx = contexto(request, origin);
+    if (RUTAS_AUTH.includes(pathname)) {
+      if (request.method !== 'POST') return fallo(405, 'peticion', 'Operación no válida.');
+      return aRespuesta(await atenderAuth(pathname, await cuerpoJson(request), ctx));
     }
-    return await alPanel(request, origin);
+    // Spec 0106: identidad del ID inmutable del proveedor, verificada y vinculada a una cuenta activa; nunca el correo
+    const actual = await identidadDeSesion(ctx);
+    if (!actual) {
+      const r = fallo(401, 'sin_sesion', 'Inicia sesión.');
+      if (ctx.cookie) r.headers.set('Set-Cookie', quitarCookie());
+      return r;
+    }
+    // Spec 0106 (T050, T051): exportar y eliminar, solo con una sesión reciente (reautenticación)
+    if (!sesionSuficiente(request.method, pathname, actual.sesion)) {
+      return fallo(401, 'reautenticar', 'Vuelve a escribir tu contraseña para continuar.');
+    }
+    const respuesta = await alPanel(request, origin, actual.identidad);
+    if (pathname === '/api/v1/cuenta/eliminacion' && respuesta.status === 200) {
+      const fase = await completarEliminacion({ proveedor: ctx.proveedor, transaccion },
+                                              cookieProveedor(ctx.cookie), actual.sesion.user.id);
+      const r = json(fase === 'completada' ? { estado: 'eliminada', fase } : { estado: 'borrando', fase },
+                     fase === 'completada' ? 200 : 202);
+      r.headers.set('Set-Cookie', quitarCookie());
+      return r;
+    }
+    if (pathname === '/api/v1/cuenta' && request.method !== 'DELETE' && respuesta.status === 200) {
+      const cuenta = await respuesta.json();
+      return json({ ...cuenta, ambito_sesion: ambitoDe(actual.sesion) });
+    }
+    return respuesta;
   } catch {
     return fallo(503, 'sin_base', 'No se pudo conectar con el servicio privado.');
   }

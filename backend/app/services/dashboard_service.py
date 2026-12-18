@@ -8,12 +8,30 @@ from datetime import datetime
 from app.domain.calculations import datos_garmin as dg
 from app.domain.calculations.dias_garmin import con_sesiones
 from app.domain.calculations.resumen import coach
-from app.domain.errors import ErrorDashboard, ErrorLectura
+from app.domain.errors import ErrorDashboard, ErrorLectura, PlanAusente
+from app.domain.identidad import identidad_peticion
 from app.repositories import garmin_data, training_plan
 from app.schemas.dashboard import DashboardResponse, SincronizacionResumen
 
 VERSION = "1"
-CAPACIDADES = {"notas": True, "comidas": True, "sincronizar": True}
+CAPACIDADES = {"notas": True, "comidas": True, "sincronizar": True, "publicar_garmin": True, "interpretar_pdf": True}
+# Spec 0106: una cuenta ordinaria no usa las integraciones del propietario. No es un permiso (lo decide el servidor
+# en cada ruta), solo lo que la web enseña.
+CAPACIDADES_USUARIO = {"notas": True, "comidas": True, "sincronizar": False, "publicar_garmin": False,
+                       "interpretar_pdf": False}
+
+
+class Incompleto(ErrorDashboard):
+    """Sin actividades o sin plan (spec 0106): no se calcula nada; la respuesta lo dice con sus estados."""
+
+    def __init__(self, estado_datos, estado_plan):
+        super().__init__("No hay actividades o plan con los que calcular el panel.")
+        self.estado_datos, self.estado_plan = estado_datos, estado_plan
+
+
+def capacidades():
+    identidad = identidad_peticion()
+    return dict(CAPACIDADES_USUARIO if identidad is not None and not identidad.propietario else CAPACIDADES)
 log = logging.getLogger("garmin.api")
 
 
@@ -27,12 +45,14 @@ def construir(datos=garmin_data, plan=training_plan, entrenador=_entrenador):
         bd = datos.leer_todo()
     except ErrorLectura as e:
         raise ErrorDashboard(f"No se puede generar el dashboard: {e}.") from None
-    if not bd["actividades"]:
-        raise ErrorDashboard("No hay actividades en la base: sincroniza antes con Garmin.")
     try:
         leido = plan.leer()
+    except PlanAusente:
+        raise Incompleto("parcial" if bd["actividades"] else "sin_datos", "ausente") from None
     except ErrorLectura as e:
         raise ErrorDashboard(f"No se puede leer el plan: {e}.") from None
+    if not bd["actividades"]:
+        raise Incompleto("sin_datos", "publicado")
     if not plan.es_valido(leido):
         raise ErrorDashboard("El plan tiene errores de formato. Corrígelos con backend\\app\\cli\\plan.py y vuelve a intentarlo.")
     try:
@@ -56,7 +76,10 @@ def construir(datos=garmin_data, plan=training_plan, entrenador=_entrenador):
 
 
 def respuesta(ahora=None, **dependencias):
-    construido = construir(**dependencias)
+    try:
+        construido = construir(**dependencias)
+    except Incompleto as e:
+        return respuesta_incompleta(e.estado_datos, e.estado_plan, ahora or datetime.now().astimezone())
     origen = dependencias.get("plan", training_plan)
     leer = getattr(origen, "leer_sesiones", None)
     try:
@@ -66,9 +89,17 @@ def respuesta(ahora=None, **dependencias):
     return componer_respuesta(*construido, ahora or datetime.now().astimezone(), sesiones)
 
 
+def respuesta_incompleta(estado_datos, estado_plan, momento):
+    """Cuenta nueva o a medias: la misma forma, vacía, y los estados. Sin plan ajeno ni métricas inventadas."""
+    return DashboardResponse(
+        version=VERSION, generated_at=momento.isoformat(timespec="seconds"), data=[], details={}, plan=None,
+        sync=SincronizacionResumen(ultima=None, estado="desconocido"), capabilities=capacidades(),
+        estado_datos=estado_datos, estado_plan=estado_plan)
+
+
 def componer_respuesta(filas, detalle, pl, momento, sesiones=None):
     """La respuesta de /dashboard con datos ya construidos: la usan la API y el snapshot del dashboard (spec 0093)."""
     return DashboardResponse(
         version=VERSION, generated_at=momento.isoformat(timespec="seconds"), data=filas, details=detalle, plan=pl,
         sync=SincronizacionResumen(ultima=pl["sync"], estado="disponible" if pl["sync"] else "desconocido"),
-        capabilities=dict(CAPACIDADES), sesiones=list(sesiones or []))
+        capabilities=capacidades(), sesiones=list(sesiones or []))

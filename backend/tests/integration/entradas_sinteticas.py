@@ -106,3 +106,16 @@ def diferencias(esperado, obtenido, ruta="", salida=None):
             not math.isclose(esperado, obtenido, rel_tol=1e-12) if isinstance(esperado, float) else esperado != obtenido):
         salida.append(f"{ruta}: {str(esperado)[:80]!r} != {str(obtenido)[:80]!r}")
     return salida
+
+
+def cuentas_multiusuario():
+    """Escenario independiente por prueba con claves externas repetidas."""
+    import json
+    ruta = RAIZ / "backend/tests/fixtures/multiusuario.json"
+    cuentas = json.loads(ruta.read_text(encoding="utf-8"))
+    for nombre, cuenta in cuentas.items():
+        cuenta.update(subject=f"prueba-{nombre}", actividades=[], plan=None)
+        if nombre in ("P", "A", "B"):
+            cuenta["actividades"].append(dict(id=71, fecha="2000-01-02", nombre=f"solo-{nombre}"))
+            cuenta["plan"] = dict(huella="comun", texto=f"plan-{nombre}")
+    return cuentas

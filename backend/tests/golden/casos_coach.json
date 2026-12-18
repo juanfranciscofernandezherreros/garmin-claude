@@ -1,12 +1,6 @@
 {
  "base": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -69,14 +63,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -142,11 +135,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -154,13 +142,7 @@
   ]
  },
  "peso_baja": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -223,14 +205,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -296,11 +277,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -308,13 +284,7 @@
   ]
  },
  "peso_bajo_meta": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -376,14 +346,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -449,11 +418,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -461,13 +425,7 @@
   ]
  },
  "peso_hace_meses": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -530,14 +488,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -603,11 +560,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -615,13 +567,7 @@
   ]
  },
  "peso_sin_cambio": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -684,14 +630,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -757,11 +702,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -769,13 +709,7 @@
   ]
  },
  "peso_sube": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -838,14 +772,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -911,11 +844,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -923,13 +851,7 @@
   ]
  },
  "peso_vacio": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -986,14 +908,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -1058,11 +979,6 @@
    ]
   ],
   "watch": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
    [
     "🏋️",
     "Sin fuerza en 2 semanas",
@@ -1071,13 +987,7 @@
   ]
  },
  "pred_mejora": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -1140,14 +1050,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -1212,11 +1121,6 @@
    ]
   ],
   "watch": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
    [
     "🏋️",
     "Sin fuerza en 2 semanas",
@@ -1225,13 +1129,7 @@
   ]
  },
  "pred_sin": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -1289,14 +1187,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -1361,11 +1258,6 @@
    ]
   ],
   "watch": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
    [
     "🏋️",
     "Sin fuerza en 2 semanas",
@@ -1374,13 +1266,7 @@
   ]
  },
  "pred_sin_media": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -1438,14 +1324,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -1511,11 +1396,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -1523,13 +1403,7 @@
   ]
  },
  "pred_tres": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -1592,14 +1466,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -1665,11 +1538,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -1677,13 +1545,7 @@
   ]
  },
  "pulso_baja": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -1746,14 +1608,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -1819,11 +1680,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -1831,13 +1687,7 @@
   ]
  },
  "pulso_sube": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -1895,9 +1745,8 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
@@ -1968,11 +1817,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -1985,13 +1829,7 @@
   ]
  },
  "sueno_bueno": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -2054,14 +1892,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -2127,11 +1964,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -2139,18 +1971,7 @@
   ]
  },
  "sueno_corto": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ],
-   [
-    "😴",
-    "Duermes poco",
-    "Esta semana: acuéstate 30 min antes al menos 4 noches."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -2208,9 +2029,8 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
@@ -2281,11 +2101,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -2298,13 +2113,7 @@
   ]
  },
  "sueno_sin_datos": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -2372,14 +2181,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -2445,11 +2253,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -2457,13 +2260,7 @@
   ]
  },
  "vfc_baja": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -2521,9 +2318,8 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
@@ -2593,11 +2389,6 @@
    ]
   ],
   "watch": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
    [
     "🏋️",
     "Sin fuerza en 2 semanas",
@@ -2611,13 +2402,7 @@
   ]
  },
  "vfc_sin_estado": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -2675,14 +2460,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -2748,11 +2532,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -2760,13 +2539,7 @@
   ]
  },
  "vo2_baja": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -2829,9 +2602,8 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
@@ -2901,11 +2673,6 @@
    ]
   ],
   "watch": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
    [
     "🏋️",
     "Sin fuerza en 2 semanas",
@@ -2919,13 +2686,7 @@
   ]
  },
  "vo2_sin": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -2988,14 +2749,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -3061,11 +2821,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -3073,13 +2828,7 @@
   ]
  },
  "vo2_sube": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -3147,14 +2896,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -3220,11 +2968,6 @@
   ],
   "watch": [
    [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
-   [
     "🏋️",
     "Sin fuerza en 2 semanas",
     "Mete 2 sesiones cortas (20–30 min): sentadilla, zancadas, gemelos y core."
@@ -3232,13 +2975,7 @@
   ]
  },
  "vo2_uno": {
-  "actions": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "No recuperes el volumen de golpe: esta semana 9,4 km es suficiente."
-   ]
-  ],
+  "actions": [],
   "date": "2026-12-08",
   "days_since_run": 3,
   "good": [
@@ -3301,14 +3038,13 @@
     "Predicción media"
    ]
   ],
-  "msg": "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza. Próximo objetivo: Carrera ficticia 10K en 26395 días.",
+  "msg": "Próximo objetivo: Carrera ficticia 10K en 26395 días.",
   "msg_partes": [
-   "Lo que más te va a hacer mejorar ahora: recuperar el volumen poco a poco y volver a la fuerza.",
    "Próximo objetivo: Carrera ficticia 10K en 26395 días."
   ],
   "verdict": [
-   "#d97706",
-   "Bien, con cosas que ajustar"
+   "#16a34a",
+   "En buen camino"
   ],
   "vol": [
    [
@@ -3373,11 +3109,6 @@
    ]
   ],
   "watch": [
-   [
-    "📉",
-    "Volumen por debajo del plan",
-    "Media de 6,5 km/semana en las últimas 4 semanas. El plan pide ~30 km/semana el próximo mes: súbelo poco a poco, sin pasar de un 10–15 % más cada semana."
-   ],
    [
     "🏋️",
     "Sin fuerza en 2 semanas",

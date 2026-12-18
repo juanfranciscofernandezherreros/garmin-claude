@@ -145,3 +145,47 @@ Si el token se filtra, crea otro con el paso 1 y cámbialo en Amplify: el anteri
 
 `aws amplifygen3 env edit --role-permissions-mode scoped` (y su rol anterior) y `aws cloudformation delete-stack
 --stack-name garmin-claude-panel`. Los datos no se tocan: están en la base de Amplify.
+
+## Acceso multiusuario (spec 0106): registro abierto, panel de terceros cerrado
+
+Por decisión del propietario (18/12), el **registro está abierto por defecto**; en producción, en cuanto se integre la
+rama. Lo que usa la Lambda para cuentas nuevas sigue cerrado hasta la evidencia de coste
+(`specs/0106-amplify-multiusuario/costes.md`):
+
+- **Proveedor**: `amplify.jsonc` deja `disableSignUp: false`, verificación de correo obligatoria y sin otros métodos.
+- **Base**: `garmin.admision_cuenta` con `interruptor = true` (altas, con el tope `limites.cuentas`; lo pone
+  `migrations/20261218080000_altas_abiertas.sql`) y `limites.operaciones_publicas = false` (ninguna cuenta ordinaria
+  invoca la Lambda). Sin `limites.evidencia_hasta` vigente tampoco.
+- **Lambda pública**: `HabilitarPublico=no` en la plantilla; sin `GARMIN_LAMBDA_PANEL_PUBLICO` en Amplify, el BFF no
+  invoca nada para una cuenta ordinaria (nunca usa la función del propietario para ella).
+
+### Cerrar todo de inmediato (interruptor)
+
+Sin pasos de pago ni cambios de plan. Las cuentas ya creadas conservan sus datos; el propietario sigue entrando.
+
+```powershell
+aws amplifygen3 db query --app garmin-claude --env production "UPDATE garmin.admision_cuenta SET interruptor = false, limites = limites || '{\"operaciones_publicas\": false}', version = version + 1, actualizado = now() RETURNING version"
+```
+
+Y, en el proveedor, `disableSignUp: true` (ver «Cuenta de acceso», paso 3). Quitar `GARMIN_LAMBDA_PANEL_PUBLICO` de las
+variables de Amplify corta también las invocaciones aunque la base no respondiera.
+
+### Informe sin datos personales
+
+```powershell
+aws amplifygen3 db query --app garmin-claude --env production "SELECT * FROM garmin.informe_operativo()"
+```
+
+Da recuentos: cuentas ordinarias, suspendidas o borrando, supresiones pendientes, invocaciones públicas y del
+propietario en el mes UTC, correos de hoy y tamaño del esquema. Nunca correos, IP ni identificadores. Los registros de
+la Lambda ocultan correos, IP y cadenas de conexión (`backend/app/config/logging.py`). Las alertas de AWS Budgets
+avisan con retraso y **no** impiden facturar: el corte es el interruptor.
+
+### Abrir (solo con autorización expresa)
+
+1. Evidencia de coste vigente del propietario: `limites.evidencia_hasta` con la fecha hasta la que vale (si caduca,
+   todo vuelve a cerrarse solo).
+2. `HabilitarPublico=si` y `GARMIN_LAMBDA_PANEL_PUBLICO=garmin-claude-panel-publico` (15 s, concurrencia reservada 4).
+3. `limites.operaciones_publicas = true` y, para altas, `interruptor = true` y `disableSignUp: false`.
+4. Topes iniciales (propuestos en `costes.md`): 10 cuentas, 4 000 invocaciones públicas al mes, 400 por cuenta,
+   10 por minuto, 2 en curso por cuenta y 4 en total, 20 correos al día y 5 intentos cada 15 minutos.

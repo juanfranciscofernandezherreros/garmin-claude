@@ -629,6 +629,22 @@ def _auditoria_vigencia(raiz, spec, commit, objetivo, errores):
         errores.append(f"informe obsoleto: después del commit auditado cambian {len(fuera)} fichero(s) ({', '.join(fuera[:3])})")
 
 
+def _independiente_0106(campos, entrega):
+    """Contrasta las declaraciones de autoría. La aprobación del tercero se comprueba también manualmente."""
+    def autores(datos):
+        return {nombre.strip().casefold() for nombre in datos.get("implementadores del candidato", "").split(",")}
+
+    agentes = {"codex", "claude code"}
+    implementadores = autores(campos)
+    if implementadores != autores(entrega) or not implementadores <= agentes:
+        return False
+    auditor = campos.get("auditor", "").strip().casefold()
+    if implementadores == agentes:
+        tercero = entrega.get("tercer auditor autorizado", "").strip().casefold()
+        return bool(auditor and auditor == tercero and not re.search(r"codex|claude|^<", auditor))
+    return auditor in agentes - implementadores
+
+
 def auditoria(ruta=None, objetivo=None):
     """Puerta de integración (spec 0086): sale con 0 solo si el informe es válido, vigente y aprueba. Solo lee."""
     ruta = Path(ruta) if ruta else ROOT / "audit.md"
@@ -667,7 +683,12 @@ def auditoria(ruta=None, objetivo=None):
         errores.append(f"riesgo «{riesgo}» no es menor, funcional ni crítico")
     elif nivel not in NIVELES_RIESGO[riesgo]:
         errores.append(f"un cambio {riesgo} exige auditoría {' o '.join(NIVELES_RIESGO[riesgo])}, no «{nivel}»")
-    if nivel == "independiente" and "claude" in campos["auditor"].lower():
+    if spec == "0106-amplify-multiusuario":
+        entrega, problemas = _campos_handoff(ROOT / "specs" / spec / "handoff.md")
+        if (riesgo != "crítico" or nivel != "independiente" or problemas
+                or not _independiente_0106(campos, entrega)):
+            errores.append("0106 exige riesgo crítico, autores coincidentes y auditor independiente autorizado")
+    elif nivel == "independiente" and "claude" in campos["auditor"].lower():
         errores.append("auditoría independiente: no puede auditar quien implementa (Claude Code)")
 
     ciclos = int(campos["ciclos de corrección"]) if campos["ciclos de corrección"].isdigit() else None
@@ -972,7 +993,8 @@ def _ci_conexion(_=None):
 
 def _ci_auditoria(_=None):
     print("Pruebas aisladas de la auditoría (repositorio temporal)")
-    return _ci_pruebas(PRUEBAS_AUDITORIA)
+    return _ci_pruebas(PRUEBAS_AUDITORIA) or _ci_pruebas(
+        ROOT / "specs" / "0106-amplify-multiusuario" / "pruebas_auditoria.py")
 
 
 def _ci_transferencia(_=None):
@@ -995,7 +1017,7 @@ def _ci_backend(_=None):
     r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=ROOT / "backend",
                        capture_output=True, text=True, encoding="utf-8", errors="replace", env=entorno, timeout=900)
     salida = r.stderr.strip().splitlines()
-    print("\n".join(salida[-40:] if r.returncode else salida[-3:]))   # unittest informa por la salida de error
+    print("\n".join(salida if r.returncode else salida[-3:]))   # unittest informa por la salida de error
     return r.returncode
 
 
@@ -1043,9 +1065,8 @@ def _matriz_ci():
          [("modulo", "fastapi"), ("modulo", "pg8000"), ("programa", "node")], _ci_backend),
         ("contrato-api", "OpenAPI generado", True, [("modulo", "fastapi")], contrato),
         ("frontend", "pruebas del frontend sin navegador", True, [("programa", "node")], _ci_frontend),
-        ("regresion", "regresión de la web en el navegador", False, [],
-         "necesita Edge o Chrome y los puertos 5180–5182: se ejecuta en local (frontend/tests/*-regression.js)"),
-        ("plan", "plan de la base", False, [], "lee el plan de la base: CI no tiene credenciales"),
+        # Decisión del propietario (0106): regresión con navegador local y plan real quedan fuera de CI.
+        # Se conservan las comprobaciones manuales y las pruebas obligatorias con fixtures sintéticos.
     ]
 
 
@@ -1138,7 +1159,7 @@ def _resumen_ci(resultados, codigo):
 
 def ci(_=None):
     """La matriz de CI (spec 0085): la misma en local y en GitHub Actions. Sale con 0 solo si todas las
-    obligatorias están en OK. Sin credenciales ni datos: las que los necesitan son opcionales y se omiten."""
+    obligatorias están en OK. Sin credenciales ni datos reales; la regresión local y el plan real no forman parte de CI."""
     print(f"Matriz de CI ({CHECK_CI})")
     resultados, codigo = _ejecutar_matriz(_matriz_ci(), os.environ.get("COMPROBAR_CI_SIMULAR", ""))
     print("\nResultado de la matriz:")

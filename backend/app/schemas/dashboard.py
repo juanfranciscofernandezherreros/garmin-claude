@@ -18,14 +18,22 @@ class SincronizacionResumen(Salida):
     estado: str = "desconocido"
 
 
+EstadoDatos = Literal["completo", "parcial", "sin_datos"]
+EstadoPlan = Literal["publicado", "ausente"]
+
+
 class DashboardResponse(Salida):
+    """Spec 0106: `estado_datos` y `estado_plan` dicen qué hay. Con «completo» y «publicado», la forma de siempre; si
+    no, `data` y `details` vacíos y `plan` nulo: nunca cifras, consejos ni el plan de otra cuenta."""
     version: str
     generated_at: str
     data: list
     details: dict
-    plan: dict
+    plan: Optional[dict]
     sync: SincronizacionResumen
     capabilities: dict
+    estado_datos: EstadoDatos = "completo"
+    estado_plan: EstadoPlan = "publicado"
     # Sesiones publicadas (spec 0099): van de la lectura a las vistas y no salen en /dashboard
     sesiones: SkipJsonSchema[list] = Field(default_factory=list, exclude=True)
     # La copia del calendario de Garmin (spec 0100): igual, solo para las vistas
@@ -40,3 +48,5 @@ class EstadoResponse(Salida):
     actividades: int
     sync: SincronizacionResumen
     capabilities: dict
+    estado_datos: EstadoDatos = "completo"
+    estado_plan: EstadoPlan = "publicado"

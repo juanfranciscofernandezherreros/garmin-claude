@@ -2773,5 +2773,420 @@
   "grupo": "Pruebas",
   "que": "Plan con varias sesiones por día.",
   "cuando": "Pruebas"
+ },
+ "amplify.jsonc": {
+  "grupo": "Configuración",
+  "que": "Configuración versionada del servicio Amplify y de la autenticación gestionada.",
+  "cuando": "Al preparar o verificar el entorno"
+ },
+ "amplify.yml": {
+  "grupo": "Configuración",
+  "que": "Instrucciones de compilación de la web de Amplify.",
+  "cuando": "Al preparar o verificar el entorno"
+ },
+ "app/_lib/auth.mjs": {
+  "grupo": "Backend",
+  "que": "Operaciones de autenticación del BFF; registro, verificación, recuperación y sesión, delegadas al proveedor.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "app/_lib/autorizacion.mjs": {
+  "grupo": "Backend",
+  "que": "Lista positiva de operaciones y capacidades que aplica el BFF.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "app/_lib/base.mjs": {
+  "grupo": "Base de datos",
+  "que": "Conexión del puente de identidad de Amplify, con rol limitado y transacciones.",
+  "cuando": "En operaciones de base autorizadas"
+ },
+ "app/_lib/cuenta.mjs": {
+  "grupo": "Backend",
+  "que": "Orquestación del ciclo de vida de cuenta, reautenticación, exportación y eliminación.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "app/_lib/cuotas.mjs": {
+  "grupo": "Backend",
+  "que": "Reserva atómica de cuota antes de operaciones potencialmente facturables.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "app/_lib/identidades.mjs": {
+  "grupo": "Backend",
+  "que": "Puente entre identidad del proveedor, cuenta de la base y evento privado de Lambda.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "app/_lib/mcp.mjs": {
+  "grupo": "Backend",
+  "que": "Protocolo MCP y catálogo de herramientas de solo lectura.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "app/_lib/panel.mjs": {
+  "grupo": "Backend",
+  "que": "Cliente común para invocar la Lambda privada del panel.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "app/_lib/sesion.mjs": {
+  "grupo": "Backend",
+  "que": "Cliente de autenticación servidor a servidor sin registros de información sensible.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "app/api/v1/[...path]/route.js": {
+  "grupo": "Backend",
+  "que": "Entrada protegida del BFF: sesión, identidad, permisos, cuota y puente a Lambda.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "app/entrar.jsx": {
+  "grupo": "Frontend",
+  "que": "Pantallas de acceso, alta, verificación y recuperación; alta sujeta a las guardas del servidor.",
+  "cuando": "En la interfaz"
+ },
+ "app/layout.jsx": {
+  "grupo": "Frontend",
+  "que": "Marco HTML de la aplicación Next.js.",
+  "cuando": "En la interfaz"
+ },
+ "app/mcp/route.js": {
+  "grupo": "Backend",
+  "que": "Ruta MCP de solo lectura para el propietario, protegida por token.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "app/page.jsx": {
+  "grupo": "Frontend",
+  "que": "Entrada a la web; valida la sesión antes de llevar al panel.",
+  "cuando": "En la interfaz"
+ },
+ "backend/app/api/v1/cuenta.py": {
+  "grupo": "Backend",
+  "que": "Rutas de perfil, privacidad, exportación y eliminación de la cuenta propia.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "backend/app/domain/identidad.py": {
+  "grupo": "Backend",
+  "que": "Contexto de identidad verificada asociado a una petición.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "backend/app/integrations/ia_openai.py": {
+  "grupo": "Backend",
+  "que": "Adaptador de interpretación de PDF con IA en nube bajo las restricciones aprobadas.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "backend/app/lambda_handler.py": {
+  "grupo": "Backend",
+  "que": "Entrada de Lambda privada para la API Python y validación del contexto recibido.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "backend/app/repositories/cuentas.py": {
+  "grupo": "Base de datos",
+  "que": "Repositorio de perfil, privacidad y ciclo de vida de la cuenta propia.",
+  "cuando": "En operaciones de base autorizadas"
+ },
+ "backend/app/repositories/cuotas.py": {
+  "grupo": "Base de datos",
+  "que": "Repositorio de cuotas y control de admisión por usuario y global.",
+  "cuando": "En operaciones de base autorizadas"
+ },
+ "backend/app/repositories/identidades.py": {
+  "grupo": "Base de datos",
+  "que": "Repositorio de vínculo de identidad, rol y estado de cuenta.",
+  "cuando": "En operaciones de base autorizadas"
+ },
+ "backend/app/repositories/plan_borradores.py": {
+  "grupo": "Base de datos",
+  "que": "Persistencia aislada y versionada del borrador de plan de cada usuario.",
+  "cuando": "En operaciones de base autorizadas"
+ },
+ "backend/app/schemas/cuenta.py": {
+  "grupo": "Backend",
+  "que": "Esquemas de entrada y salida de la cuenta propia, sin atributos internos.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "backend/app/services/cuenta_service.py": {
+  "grupo": "Backend",
+  "que": "Servicio de vínculo y comprobación del estado de cuenta por petición.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "backend/app/services/eliminacion_cuenta.py": {
+  "grupo": "Backend",
+  "que": "Servicio de eliminación de datos propios por fases.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "backend/app/services/exportacion_cuenta.py": {
+  "grupo": "Backend",
+  "que": "Exportación paginada de datos propios con cursor firmado.",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "backend/app/services/plan_borrador_service.py": {
+  "grupo": "Plan",
+  "que": "Validación, edición y publicación confirmada de borradores propios.",
+  "cuando": "Al editar el plan propio"
+ },
+ "backend/app/services/sync_nube.py": {
+  "grupo": "Descarga",
+  "que": "Sincronización en nube con la política fija de la cuenta propietaria.",
+  "cuando": "Cuando el propietario solicita sincronizar"
+ },
+ "backend/db/migrations/0106_deshacer.sql": {
+  "grupo": "Base de datos",
+  "que": "Reversión condicionada de la migración multiusuario antes de altas y con copia verificada.",
+  "cuando": "En operaciones de base autorizadas"
+ },
+ "backend/db/migrations/0106_multiusuario.sql": {
+  "grupo": "Base de datos",
+  "que": "Migración aditiva de identidad, cuentas, aislamiento, cuotas y borradores.",
+  "cuando": "En operaciones de base autorizadas"
+ },
+ "backend/tests/fixtures/multiusuario.json": {
+  "grupo": "Pruebas",
+  "que": "Datos sintéticos compartidos por los escenarios de aislamiento multiusuario.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/integration/multiusuario_base.py": {
+  "grupo": "Pruebas",
+  "que": "Base común de pruebas de integración con base desechable y cuentas inventadas.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "app/_lib/multiusuario.fixtures.mjs": {
+  "grupo": "Pruebas",
+  "que": "Dobles de sesiones y registros aislados para pruebas del BFF.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "frontend/playwright.auth.config.ts": {
+  "grupo": "Pruebas",
+  "que": "Configuración Playwright de la entrada de Amplify con proveedor simulado.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "frontend/src/api/sesion.ts": {
+  "grupo": "Frontend",
+  "que": "Cliente de cierre de sesión y reautenticación contra el servidor propio.",
+  "cuando": "En la interfaz"
+ },
+ "frontend/src/features/cuenta/CuentaPage.tsx": {
+  "grupo": "Frontend",
+  "que": "Interfaz de perfil, privacidad, exportación y eliminación de cuenta.",
+  "cuando": "En la interfaz"
+ },
+ "frontend/src/features/cuenta/PanelVacio.tsx": {
+  "grupo": "Frontend",
+  "que": "Estado de cuenta nueva sin actividades o plan, sin mostrar datos ajenos.",
+  "cuando": "En la interfaz"
+ },
+ "frontend/src/features/plan/PlanBorrador.tsx": {
+  "grupo": "Frontend",
+  "que": "Editor de borrador de plan propio, con publicación explícita y confirmada.",
+  "cuando": "En la interfaz"
+ },
+ "infra/README.md": {
+  "grupo": "Documentación",
+  "que": "Guía de configuración y restricciones de la infraestructura privada.",
+  "cuando": "Al consultar la infraestructura"
+ },
+ "infra/construir.py": {
+  "grupo": "Configuración",
+  "que": "Preparación del paquete de código de la Lambda privada.",
+  "cuando": "Al preparar o verificar el entorno"
+ },
+ "infra/template.yaml": {
+  "grupo": "Configuración",
+  "que": "Plantilla versionada de recursos y permisos de la Lambda privada.",
+  "cuando": "Al preparar o verificar el entorno"
+ },
+ "migrations/20261215170000_garmin.sql": {
+  "grupo": "Base de datos",
+  "que": "Migración inicial del esquema Garmin en Amplify.",
+  "cuando": "En operaciones de base autorizadas"
+ },
+ "migrations/20261217120000_multiusuario.sql": {
+  "grupo": "Base de datos",
+  "que": "Copia de la migración multiusuario para Amplify, sujeta a autorización de ejecución.",
+  "cuando": "En operaciones de base autorizadas"
+ },
+ "next.config.mjs": {
+  "grupo": "Configuración",
+  "que": "Configuración de Next.js y dependencias externas del servidor.",
+  "cuando": "Al preparar o verificar el entorno"
+ },
+ "package-lock.json": {
+  "grupo": "Configuración",
+  "que": "Versiones exactas de dependencias del servidor Next.js.",
+  "cuando": "Al preparar o verificar el entorno"
+ },
+ "package.json": {
+  "grupo": "Configuración",
+  "que": "Dependencias y comandos del servidor Next.js y pruebas BFF.",
+  "cuando": "Al preparar o verificar el entorno"
+ },
+ "scripts/entrenamientos/create_pista_16_12_suave.py": {
+  "grupo": "Escritura en Garmin",
+  "que": "Plantilla de ajuste de una sesión revisada; requiere confirmación para escribir en Garmin.",
+  "cuando": "Solo a petición y con confirmación"
+ },
+ "app/_lib/auth.test.mjs": {
+  "grupo": "Pruebas",
+  "que": "Contrato de autenticación del BFF con proveedor simulado.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "app/_lib/autorizacion.test.mjs": {
+  "grupo": "Pruebas",
+  "que": "Lista positiva de operaciones y capacidades del BFF.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "app/_lib/configuracion.test.mjs": {
+  "grupo": "Pruebas",
+  "que": "Configuración de autenticación versionada sin despliegue.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "app/_lib/cuenta.test.mjs": {
+  "grupo": "Pruebas",
+  "que": "Reautenticación, exportación y eliminación con dobles.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "app/_lib/cuotas.test.mjs": {
+  "grupo": "Pruebas",
+  "que": "Reservas y rechazo de operaciones del BFF con base simulada.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "app/_lib/identidades.test.mjs": {
+  "grupo": "Pruebas",
+  "que": "Puente de identidad y evento privado con base simulada.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "app/_lib/mcp.test.mjs": {
+  "grupo": "Pruebas",
+  "que": "Protocolo MCP de solo lectura y tratamiento de errores con dobles.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "app/_lib/multiusuario.test.mjs": {
+  "grupo": "Pruebas",
+  "que": "Escenarios de cuentas independientes en el BFF.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/contract/test_cuenta_0106.py": {
+  "grupo": "Pruebas",
+  "que": "Contrato de cuenta propia, entradas estrictas y ausencia de atributos internos.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/contract/test_equivalencia_lambda.py": {
+  "grupo": "Pruebas",
+  "que": "Equivalencia de respuestas API local y Lambda con datos sintéticos.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/contract/test_multiusuario.py": {
+  "grupo": "Pruebas",
+  "que": "Contrato OpenAPI de estados de cuenta, panel y borrador.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/contract/test_privilegios_0106.py": {
+  "grupo": "Pruebas",
+  "que": "Denegación de integraciones del propietario a cuentas ordinarias.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/integration/test_admision_cuotas.py": {
+  "grupo": "Pruebas",
+  "que": "Reservas atómicas por usuario, periodo y límite global.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/integration/test_aislamiento_multiusuario.py": {
+  "grupo": "Pruebas",
+  "que": "Aislamiento de extremo a extremo con base efímera.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/integration/test_borrado_multiusuario.py": {
+  "grupo": "Pruebas",
+  "que": "Exportación y eliminación aisladas de datos propios.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/integration/test_contexto_0106.py": {
+  "grupo": "Pruebas",
+  "que": "Contexto transaccional de identidad y rol de ejecución.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/integration/test_entradas_multiusuario.py": {
+  "grupo": "Pruebas",
+  "que": "Escenarios de entrada de cuentas sintéticas.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/integration/test_identidades_0106.py": {
+  "grupo": "Pruebas",
+  "que": "Vínculo de identidad con base desechable y concurrencia.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/integration/test_migracion_0106.py": {
+  "grupo": "Pruebas",
+  "que": "Migración aditiva sobre esquema anterior y datos sintéticos.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/integration/test_rls_multiusuario.py": {
+  "grupo": "Pruebas",
+  "que": "Políticas de acceso por fila sobre base desechable.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/unit/test_autorizacion_0106.py": {
+  "grupo": "Pruebas",
+  "que": "Equivalencia entre las listas positivas del BFF y Lambda.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/unit/test_ia_openai.py": {
+  "grupo": "Pruebas",
+  "que": "Adaptador de IA de nube con llamada sustituida por un doble.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/unit/test_infra_0106.py": {
+  "grupo": "Pruebas",
+  "que": "Comprobaciones estáticas de recursos y permisos de infraestructura.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/unit/test_lambda.py": {
+  "grupo": "Pruebas",
+  "que": "Entrada de Lambda y manejo de eventos con dobles.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/tests/unit/test_sync_nube.py": {
+  "grupo": "Pruebas",
+  "que": "Sincronización de nube con Garmin y base simulados.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "frontend/tests/e2e/auth.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Flujos de autenticación en navegador con proveedor simulado.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "frontend/tests/e2e/cuenta.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Perfil, privacidad, exportación y eliminación sobre fixtures.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "frontend/tests/e2e/multiusuario.spec.ts": {
+  "grupo": "Pruebas",
+  "que": "Cuenta nueva, borrador aislado por prueba, navegación y accesibilidad.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "frontend/tests/integration/app/sesion.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Limpieza de memoria al caducar o cerrar sesión.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "frontend/tests/integration/features/vacio.test.tsx": {
+  "grupo": "Pruebas",
+  "que": "Panel sin actividades ni plan en las pestañas afectadas.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "migrations/20261217170000_rls_forzada.sql": {
+  "grupo": "Base de datos",
+  "que": "RLS forzada al dueño en Amplify (sin roles propios): cada transacción solo ve las filas de su cuenta.",
+  "cuando": "Al desplegar en Amplify"
+ },
+ "migrations/20261217220000_altas_preview.sql": {
+  "grupo": "Base de datos",
+  "que": "Abría las altas solo en una base sin propietario (el preview); sustituida por la de registro abierto.",
+  "cuando": "Al desplegar en Amplify"
+ },
+ "migrations/20261218080000_altas_abiertas.sql": {
+  "grupo": "Base de datos",
+  "que": "Registro abierto por defecto en Amplify, con el tope de cuentas de cada base.",
+  "cuando": "Al desplegar en Amplify"
+ },
+ "backend/tests/integration/test_amplify_sin_roles_0106.py": {
+  "grupo": "Pruebas",
+  "que": "Migraciones de Amplify con un dueño sin CREATEROLE, RLS forzada y conexión sin SET ROLE.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
  }
 }

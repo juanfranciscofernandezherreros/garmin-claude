@@ -59,7 +59,8 @@ class ServicioTest(unittest.TestCase):
         self.assertEqual(salida["plan"], esperado["PL"])
         self.assertEqual(salida["generated_at"], "2026-12-08T10:00:00+00:00")
         self.assertEqual(salida["sync"], {"ultima": None, "estado": "desconocido"})
-        self.assertEqual(list(salida), ["version", "generated_at", "data", "details", "plan", "sync", "capabilities"])
+        self.assertEqual(list(salida), ["version", "generated_at", "data", "details", "plan", "sync", "capabilities", "estado_datos",
+                                        "estado_plan"])
 
     def test_un_fallo_del_entrenador_no_para_el_dashboard(self):
         def roto(*_):

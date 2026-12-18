@@ -1,5 +1,5 @@
 // Ficha de una actividad. Qué se enseña y las cifras derivadas vienen de las vistas del backend.
-import type { Esquemas, Vistas } from '@/api/types';
+import type { Esquemas, ConActividad } from '@/api/types';
 import { TimeSeriesChart } from '@/components/charts/TimeSeriesChart';
 import { Card } from '@/components/common/Card';
 import { Drawer } from '@/components/common/Drawer';
@@ -164,7 +164,7 @@ function Series({ f }: { f: Ficha }) {
   );
 }
 
-export function ActivityDetail({ v, id, onClose }: { v: Vistas; id: number; onClose(): void }) {
+export function ActivityDetail({ v, id, onClose }: { v: ConActividad; id: number; onClose(): void }) {
   const a = v.actividad.lista.find((x) => x.id === id);
   // La ficha se pide al abrirla: /vistas ya no lleva la de todas las actividades (spec 0096, P33)
   const ficha = useDetalleActividad(id);

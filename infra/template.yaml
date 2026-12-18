@@ -30,6 +30,16 @@ Parameters:
     Description: Origen de la web de Amplify, sin barra final
     Default: https://garmin-claude.amplify.app
     AllowedPattern: "https://[a-z0-9.-]+"
+  HabilitarPublico:
+    Type: String
+    Description: >-
+      Spec 0106 (T043): crea la función de las cuentas ordinarias (mismo paquete, 15 s). Solo con la autorización de
+      apertura del propietario y la evidencia de coste; por defecto, no.
+    Default: "no"
+    AllowedValues: ["no", "si"]
+
+Conditions:
+  ConPublico: !Equals [!Ref HabilitarPublico, "si"]
 
 Resources:
   RegistrosPanel:
@@ -57,7 +67,10 @@ Resources:
             Statement:
               - Effect: Allow
                 Action: [logs:CreateLogStream, logs:PutLogEvents]
-                Resource: !Sub "${RegistrosPanel.Arn}:*"
+                Resource: !If
+                  - ConPublico
+                  - [!Sub "${RegistrosPanel.Arn}:*", !Sub "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/garmin-claude-panel-publico:*"]
+                  - [!Sub "${RegistrosPanel.Arn}:*"]
               - Effect: Allow
                 Action: signin:CreateOAuth2Token
                 Resource: arn:aws:signin:*:*:service-principal/amplifygen3.amazonaws.com
@@ -92,6 +105,47 @@ Resources:
           AMPLIFY_DATABASE_NAME: !Ref NombreBase
       # Sin Events ni FunctionUrlConfig: la función no tiene ninguna entrada pública (L1)
 
+  # Spec 0106 (T043): las cuentas ordinarias usan otra función con el mismo paquete y un tiempo máximo de 15 s, para que
+  # cada invocación tenga una cota facturable conocida (la del propietario es 600 s por sincronizar). Un alias no puede
+  # cambiar el tiempo máximo de la versión, por eso es otra función de la misma pila, sin servicios nuevos, sin URL y
+  # sin concurrencia provisionada; la concurrencia reservada (gratuita) la acota. Rechaza la cuenta propietaria, el MCP
+  # y cualquier secreto (GARMIN_API_PUBLICO): nunca integra Garmin ni IA.
+  RegistrosPanelPublico:
+    Type: AWS::Logs::LogGroup
+    Condition: ConPublico
+    Properties:
+      LogGroupName: /aws/lambda/garmin-claude-panel-publico
+      RetentionInDays: 7
+
+  PanelPublico:
+    Type: AWS::Serverless::Function
+    Condition: ConPublico
+    DependsOn: RegistrosPanelPublico
+    Properties:
+      FunctionName: garmin-claude-panel-publico
+      Description: API del panel para cuentas ordinarias (spec 0106), mismo paquete, 15 s
+      CodeUri: build/paquete
+      Handler: lambda_entrada.handler
+      Runtime: python3.14
+      Architectures: [arm64]
+      MemorySize: 1024
+      Timeout: 15
+      ReservedConcurrentExecutions: 4
+      Role: !GetAtt RolPanel.Arn
+      LoggingConfig:
+        LogGroup: !Ref RegistrosPanelPublico
+      Environment:
+        Variables:
+          GARMIN_API_MODO: lambda
+          GARMIN_API_PUBLICO: "1"
+          GARMIN_API_ORIGEN: !Ref OrigenWeb
+          GARMIN_API_LOG: WARNING
+          GARMIN_DB_MODO: amplify
+          AMPLIFY_BACKEND_BRANCH_ARN: !Ref RamaArn
+          AMPLIFY_DATABASE_HOST: !Ref HostBase
+          AMPLIFY_DATABASE_PORT: !Ref PuertoBase
+          AMPLIFY_DATABASE_NAME: !Ref NombreBase
+
   RolAmplify:
     Type: AWS::IAM::Role
     Properties:
@@ -125,12 +179,16 @@ Resources:
                 Resource: arn:aws:signin:*:*:service-principal/amplifygen3.amazonaws.com
               - Effect: Allow
                 Action: lambda:InvokeFunction
-                Resource: !GetAtt Panel.Arn
+                Resource: !If [ConPublico, [!GetAtt Panel.Arn, !GetAtt PanelPublico.Arn], [!GetAtt Panel.Arn]]
 
 Outputs:
   FuncionPanel:
     Description: Nombre de la función (GARMIN_LAMBDA_PANEL en Amplify)
     Value: !Ref Panel
+  FuncionPanelPublico:
+    Condition: ConPublico
+    Description: Nombre de la función de las cuentas ordinarias (GARMIN_LAMBDA_PANEL_PUBLICO en Amplify)
+    Value: !Ref PanelPublico
   RolServidorAmplify:
     Description: Rol para «aws amplifygen3 env edit --role-arn»
     Value: !GetAtt RolAmplify.Arn

@@ -3,6 +3,8 @@
 **Excepción aprobada, solo 0096:** consultar la sección «Excepción temporal aprobada: programa 0096» de la constitución y `specs/0096-auditoria-rendimiento/planificacion-futura/DECISIONES-DEFINITIVAS.md`. En esa rama se amplía la spec activa y se ejecuta A–N sin crear nuevas ramas ni pedir otra vez las aprobaciones. Pruebas de aceptación agrupadas al final de todas las implementaciones; no se aplazan hooks, seguridad, diagnósticos previos imprescindibles, validaciones focalizadas necesarias ni auditorías obligatorias. Commits locales y registro de decisiones; corrección autónoma dentro de alcance, objetivos de rendimiento no alcanzados se registran, nuevos defectos fuera de alcance al backlog. No se relajan privacidad, equivalencia, verificación ni puerta de auditoría. No push de implementación ni merge sin permiso específico. Las instrucciones ordinarias de abajo se aplican salvo esta excepción expresa, que caduca al cerrar 0096.
 
 
+**Excepción aprobada, solo 0106:** en `feature/0106-amplify-multiusuario` Codex y Claude Code pueden implementar y verificar las tareas aprobadas, alternándose mediante handoff y sin escribir simultáneamente. Audita el agente que no haya implementado; si ambos han contribuido, no hay tercer auditor (constitución 13.0.0): bastan la verificación de quien implementa y la revisión del propietario (T064 retirada). Ver la excepción temporal 0106 de la constitución. Caduca con el cierre de esa spec; el reparto ordinario y todas las demás garantías se conservan.
+
 Todo cambio del proyecto (código, plan, interfaz, documentación o configuración) lleva su spec. **Desde la spec 0077 se hace con Spec Kit** (spec 0076); las specs 0001–0076 siguen con el formato antiguo, que se describe en [specs/README.md](../../specs/README.md) y no se convierte.
 
 ## Con Spec Kit (specs nuevas)
@@ -16,6 +18,8 @@ Todo cambio del proyecto (código, plan, interfaz, documentación o configuraci�
 6. **Registro y cierre:** la última fase de `tasks.md` es fija: comprobaciones, regenerar sin sincronizar, navegador, `ARQUITECTURA.md` (y README si cambia el uso), `CHANGELOG.md`, `docs/criterios.md` (una fila por cada `SC-`) con `docs/fuente/historial.json` y `python docs/generar.py`, y la sección «Estado del producto» de `specs/README.md` si cambia lo que hace el producto o lo que está en curso. Después, `**Estado**: cerrada` y la línea de cierre en «Registro de cambios de la spec».
 
 ## Reparto entre agentes (spec 0082)
+
+El reparto siguiente es el ordinario; únicamente 0106 permite que cualquiera de los dos agentes ejecute los pasos 4 a 6, con las garantías de su excepción.
 
 El proceso es el mismo con Codex y con Claude Code; quién hace cada paso lo fija `AGENTS.md` (principio IX de la constitución):
 

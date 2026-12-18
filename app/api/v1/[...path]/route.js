@@ -48,9 +48,17 @@ const RUTA_PUBLICAR = '/api/v1/entrenamientos-pdf/publicaciones';  // D7: crear 
 const RUTA_PDF = '/api/v1/entrenamientos-pdf/interpretar';
 const LIMITE_PDF = 4_000_000;  // MAXIMO_PDF_NUBE_BYTES del backend (D6)
 
+// Una cuenta ordinaria sin el panel abierto (sin función pública u operaciones cerradas) no tiene conexión con Garmin
+// todavía: la web lo enseña como aviso, no como error de conexión.
+const SIN_GARMIN = [503, 'sin_conexion_garmin', 'Tu cuenta todavía no está conectada a Garmin.'];
+
 // La petición, tal como la espera app/lambda_handler.py, y su respuesta.
 async function alPanel(request, origin, identidad) {
-  if (!configurado(identidad.rol)) return fallo(503, 'cerrado', 'El servicio no está disponible para tu cuenta en este momento.');
+  if (!configurado(identidad.rol)) {
+    return identidad.rol === 'propietario'
+      ? fallo(503, 'cerrado', 'El servicio no está disponible para tu cuenta en este momento.')
+      : fallo(...SIN_GARMIN);
+  }
   const { pathname, search } = new URL(request.url);
   if (!autorizar(request.method, pathname, identidad.rol, 'web')) return fallo(403, 'prohibido', 'Operación no permitida.');
   const esPdf = request.method === 'POST' && pathname === RUTA_PDF;
@@ -82,7 +90,10 @@ async function alPanel(request, origin, identidad) {
   }
   // Spec 0106 (T044): reserva antes de invocar; sin reserva no hay llamada. El intento cuenta aunque falle.
   const reserva = await reservarInvocacion(transaccion, identidad);
-  if (!reserva.ok) return fallo(...MOTIVOS[reserva.motivo]);
+  if (!reserva.ok) {
+    const cerrado = ['cerrado', 'sin_evidencia'].includes(reserva.motivo) && identidad.rol !== 'propietario';
+    return fallo(...(cerrado ? SIN_GARMIN : MOTIVOS[reserva.motivo]));
+  }
   let salida;
   try {
     salida = await invocarPanel(evento);

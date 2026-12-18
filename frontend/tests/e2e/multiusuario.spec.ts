@@ -65,3 +65,17 @@ for (const tema of ['light', 'dark']) {
     }
   });
 }
+
+test('una cuenta sin Garmin conectado ve un aviso, no errores de conexión', async ({ page }) => {
+  const errores: string[] = [];
+  page.on('pageerror', (e) => errores.push(e.message));
+  for (const ruta of ['hoy', 'actividad', 'peso']) {
+    await page.goto(`/sin-garmin/index.html#/${ruta}`);
+    await expect(page.getByRole('heading', { name: 'Tu cuenta todavía no está conectada a Garmin' })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: /.+/ })).toHaveCount(0);
+    await expect(page.getByText('No se han podido leer los datos')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Reintentar' })).toHaveCount(0);
+    expect(await sobrante(page)).toBeLessThanOrEqual(0);
+  }
+  expect(errores).toEqual([]);
+});

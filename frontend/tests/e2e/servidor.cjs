@@ -208,10 +208,20 @@ http
     let ruta = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
     const caida = ruta.startsWith('/base-caida/');
     const nueva = ruta.startsWith('/nueva/');
+    // Spec 0106: una cuenta sin Garmin conectado (el BFF responde sin_conexion_garmin a todo)
+    const sinGarmin = ruta.startsWith('/sin-garmin/');
+    if (sinGarmin) ruta = ruta.slice('/sin-garmin'.length);
     if (caida) ruta = ruta.slice('/base-caida'.length);
     if (nueva) ruta = ruta.slice('/nueva'.length);
     if (ruta.startsWith('/api/v1/')) {
       if (caida) return responder(res, SIN_BASE.estado, SIN_BASE.cuerpo);
+      if (sinGarmin)
+        return responder(res, 503, {
+          code: 'sin_conexion_garmin',
+          message: 'Tu cuenta todavía no está conectada a Garmin.',
+          request_id: null,
+          field_errors: null,
+        });
       // La reautenticación va al origen de la página (como el BFF), no a la API de /nueva/
       if (ruta === '/api/v1/auth/reautenticar') return apiNueva(req, res, 'auth/reautenticar');
       if (nueva)
@@ -230,7 +240,7 @@ http
     }
     let datos = fs.readFileSync(fichero);
     if (fichero.endsWith('index.html')) {
-      const origen = `http://127.0.0.1:${PUERTO}${caida ? '/base-caida' : nueva ? '/nueva' : ''}`;
+      const origen = `http://127.0.0.1:${PUERTO}${caida ? '/base-caida' : nueva ? '/nueva' : sinGarmin ? '/sin-garmin' : ''}`;
       datos = String(datos).replace('<head>', `<head><script>window.GARMIN_API_ORIGIN='${origen}'</script>`);
     }
     res.writeHead(200, {

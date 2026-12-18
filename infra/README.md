@@ -47,7 +47,9 @@ Desde la carpeta del proyecto, con la sesión de AWS iniciada (`aws login`). Los
    ```
 
    Variable `GARMIN_LAMBDA_PANEL=garmin-claude-panel` en el entorno de producción (`aws amplifygen3 var`), y después
-   `aws amplifygen3 deploy --app garmin-claude --env production` desde una copia limpia del commit.
+   `aws amplifygen3 deploy --app garmin-claude --env production` desde una copia limpia del commit. Desde la spec 0106
+   no hace falta: cada merge en `main` despliega producción solo, y una migración ya aplicada no puede cambiar ni un
+   byte (tampoco los finales de línea).
 
 ## Cuenta de acceso (T032)
 

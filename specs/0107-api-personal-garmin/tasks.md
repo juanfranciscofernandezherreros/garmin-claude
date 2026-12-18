@@ -13,8 +13,8 @@ description: "Tareas de la spec 0107"
 
 ## Fase 1: Preparación
 
-- [ ] T001 `.env.example` con `GARMIN_API_KEY_PERSONAL=` y `GARMIN_API_KEY_CADUCA=` (sin valores reales) y `.gitignore` con `specs/0107-api-personal-garmin/formas/`
-- [ ] T002 Esqueleto de `backend/app/integrations/garmin_personal.py`: `ClientePersonal` con `_token()` (POST con `Authorization: ApiKey`, token en memoria, renovar una vez ante 401) y errores `ClaveRechazada`, `Limitado` y `FalloPersonal` sin texto de Garmin
+- [X] T001 `.env.example` con `GARMIN_API_KEY_PERSONAL=` y `GARMIN_API_KEY_CADUCA=` (sin valores reales) y `.gitignore` con `specs/0107-api-personal-garmin/formas/`
+- [X] T002 Esqueleto de `backend/app/integrations/garmin_personal.py`: `ClientePersonal` con `_token()` (POST con `Authorization: ApiKey`, token en memoria, renovar una vez ante 401) y errores `ClaveRechazada`, `Limitado` y `FalloPersonal` sin texto de Garmin
 
 ---
 
@@ -22,7 +22,7 @@ description: "Tareas de la spec 0107"
 
 **Objetivo**: saber que la clave sirve y qué devuelve Garmin antes de tocar la sincronización.
 
-- [ ] T003 [US1] `backend/app/cli/garmin_personal.py comprobar`: token + actividades de 7 días, «Conexión correcta: N actividades» o el fallo; sin abrir la base
+- [X] T003 [US1] `backend/app/cli/garmin_personal.py comprobar`: token + actividades de 7 días, «Conexión correcta: N actividades» o el fallo; sin abrir la base
 - [ ] T004 [US1] **Propietario**: crear la clave en Garmin Connect, ponerla en `.env` y ejecutar `comprobar`; apuntar el resultado (sin la clave) en `research.md`
 - [ ] T005 [US1] `garmin_personal.py formas`: nombres y tipos de campos (nunca valores) de cada endpoint en `formas/`; el propietario lo ejecuta y `research.md` recoge la correspondencia con lo que guarda la base y qué apartados se quedan en el método actual (FR-005)
 

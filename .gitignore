@@ -45,3 +45,6 @@ certs/
 
 # Paquete de la Lambda del panel (spec 0103): se genera con infra/construir.py
 infra/build/
+
+# Estructura de las respuestas de la API personal de Garmin, sin valores (spec 0107, T005)
+specs/0107-api-personal-garmin/formas/

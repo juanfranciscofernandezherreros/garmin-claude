@@ -3168,5 +3168,25 @@
   "grupo": "Pruebas",
   "que": "Panel sin actividades ni plan en las pestañas afectadas.",
   "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "migrations/20261217170000_rls_forzada.sql": {
+  "grupo": "Base de datos",
+  "que": "RLS forzada al dueño en Amplify (sin roles propios): cada transacción solo ve las filas de su cuenta.",
+  "cuando": "Al desplegar en Amplify"
+ },
+ "migrations/20261217220000_altas_preview.sql": {
+  "grupo": "Base de datos",
+  "que": "Abría las altas solo en una base sin propietario (el preview); sustituida por la de registro abierto.",
+  "cuando": "Al desplegar en Amplify"
+ },
+ "migrations/20261218080000_altas_abiertas.sql": {
+  "grupo": "Base de datos",
+  "que": "Registro abierto por defecto en Amplify, con el tope de cuentas de cada base.",
+  "cuando": "Al desplegar en Amplify"
+ },
+ "backend/tests/integration/test_amplify_sin_roles_0106.py": {
+  "grupo": "Pruebas",
+  "que": "Migraciones de Amplify con un dueño sin CREATEROLE, RLS forzada y conexión sin SET ROLE.",
+  "cuando": "Al ejecutar las pruebas sintéticas"
  }
 }

@@ -100,7 +100,7 @@ El panel avisa cuando a la clave personal le quedan 7 días o menos y cuando ya 
 ### Datos implicados
 
 - **Clave personal y token**: secretos del propietario; solo en memoria del proceso que sincroniza.
-- **Fecha de caducidad de la clave**: dato no sensible para el aviso; se toma de Garmin si lo devuelve y, si no, de una variable que pone el propietario (ver Supuestos).
+- **Fecha de caducidad de la clave**: dato no sensible para el aviso; se toma de Garmin si lo devuelve y, si no, de `GARMIN_API_KEY_CADUCA`, que pone el propietario (ver Aclaraciones).
 - **Actividades y métricas diarias**: las mismas tablas de `garmin` de hoy, con `user_id` del propietario.
 
 ## Criterios de éxito *(obligatorio)*
@@ -114,10 +114,18 @@ El panel avisa cuando a la clave personal le quedan 7 días o menos y cuando ya 
 - **SC-005**: Ni la clave ni el token aparecen en registros, errores, respuestas de la API, git ni ficheros (prueba que lo busca).
 - **SC-006**: `comprobar.py ci`, las pruebas del frontend y `node --test app/_lib/` terminan en OK.
 
+## Aclaraciones
+
+Respondidas por el propietario el 2026-12-18:
+
+- **Prioridad**: lo que cubre la API personal va siempre por ella, aunque el método actual funcione (FR-004).
+- **Caducidad**: si Garmin no la devuelve, el propietario pone `GARMIN_API_KEY_CADUCA` (AAAA-MM-DD) en `.env` y en Amplify al crear la clave (FR-008).
+- **Usuario y contraseña de Garmin en la nube** (spec 0103, D5): se mantienen, porque hacen falta para lo que la API personal no cubre y para crear entrenamientos del PDF (FR-010).
+- **Formas distintas**: si adaptar un apartado es costoso, sigue por el método actual y se apunta en Pendientes (FR-005).
+
 ## Supuestos
 
 - La API personal se usa solo con la cuenta del propietario y para sus datos, que es el uso que Garmin describe.
-- Si el endpoint del token no devuelve la caducidad de la clave, el propietario pone la fecha en una variable (`GARMIN_API_KEY_CADUCA`, AAAA-MM-DD) al crearla.
 - Las pruebas de aceptación se agrupan al final de la implementación, por decisión del propietario; la comprobación de conexión de la Historia 1 no es una prueba de aceptación.
 
 ## Datos sensibles *(obligatorio)*
@@ -137,3 +145,4 @@ El panel avisa cuando a la clave personal le quedan 7 días o menos y cuando ya 
 ## Registro de cambios de la spec
 
 - 2026-12-18 — creada en borrador con las decisiones del propietario en el chat (alcance mixto, PC y nube, aviso en el panel, comprobación de conexión primero).
+- 2026-12-18 — aclaraciones del propietario: API personal siempre para lo que cubre, `GARMIN_API_KEY_CADUCA` si Garmin no da la fecha, se mantienen usuario y contraseña en la nube y los apartados costosos de adaptar siguen por el método actual.

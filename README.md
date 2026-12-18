@@ -1,5 +1,5 @@
 # garmin-claude 
- 
+
 Panel personal de entrenamiento construido con datos de Garmin Connect. Descarga tus actividades y tu recuperación, y las enseña en una web local de React conectada a una API de tu ordenador. Los datos y el plan se guardan en un PostgreSQL de tu ordenador; internet solo hace falta para hablar con Garmin.
 
 ## Qué incluye

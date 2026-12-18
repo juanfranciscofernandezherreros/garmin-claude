@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-18
 
-**Estado**: borrador
+**Estado**: aprobada
 
 **Petición**: lo que pidió el usuario: "Miramos si podemos conectarnos a Garmin con la api" y, tras descartar que otros usuarios pegaran su clave (la FAQ de Garmin dice que la API personal no está pensada para aplicaciones que sirven a varios usuarios), "Spec A: solo tu clave". Decisiones del propietario en el chat: alcance **mixto**, clave en **PC y nube**, **aviso en el panel** por caducidad y una **primera tarea que solo compruebe la conexión**. Pruebas de aceptación al final de la implementación; dudas, preguntadas de forma interactiva.
 
@@ -146,3 +146,4 @@ Respondidas por el propietario el 2026-12-18:
 
 - 2026-12-18 — creada en borrador con las decisiones del propietario en el chat (alcance mixto, PC y nube, aviso en el panel, comprobación de conexión primero).
 - 2026-12-18 — aclaraciones del propietario: API personal siempre para lo que cubre, `GARMIN_API_KEY_CADUCA` si Garmin no da la fecha, se mantienen usuario y contraseña en la nube y los apartados costosos de adaptar siguen por el método actual.
+- 2026-12-18 — spec aprobada por el propietario («Apruebo la spec»). Plan y tareas en borrador, pendientes de su aprobación.

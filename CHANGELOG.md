@@ -13,6 +13,15 @@ Formato de cada entrada:
 - **Commit:** …
 ```
 
+## 2026-12-18 — Botón «Cerrar sesión» (spec 0106, tras el cierre)
+- **Qué:** «Salir» pasa a «Cerrar sesión» con icono en la cabecera (solo icono en pantallas estrechas), y se añade en
+  el lateral de escritorio y en el menú «Más» del móvil. Solo en la nube.
+- **Por qué:** petición del propietario: no se encontraba cómo cerrar la sesión.
+- **Ficheros:** `frontend/src/components/layout/AppLayout.tsx`.
+- **Verificación:** navegador a 375 px y en escritorio; Vitest 129 y Playwright 65 en OK; despliegue de producción en
+  verde.
+- **Commit:** `feat(0106)`, PR #111.
+
 ## 2026-12-18 — Despliegue de producción: suma de la migración inicial (spec 0106)
 - **Qué:** `migrations/20261215170000_garmin.sql` se guarda con CRLF, byte a byte como se aplicó en producción, y
   `.gitattributes` fija los finales de línea de las migraciones (esa, sin tocar; las demás, LF también en Windows).

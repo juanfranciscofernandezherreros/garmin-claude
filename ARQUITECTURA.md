@@ -280,6 +280,13 @@ pública no existe hasta que se despliegue con autorización. Las migraciones es
   `connection.py`); políticas `USING`/`WITH CHECK` por usuario en todas las tablas, `user_id` inmutable, clave
   `(user_id, id)` en actividades. Migración `backend/db/migrations/0106_multiusuario.sql` (y su copia en
   `migrations/`), vuelta atrás `0106_deshacer.sql` solo antes de altas.
+- **Despliegue de producción**: cada merge en `main` despliega solo el entorno `production` de Amplify (fuente,
+  migraciones, compilación y despliegue); cada subida a una PR, su `preview`. Amplify guarda el SHA-256 de cada
+  migración aplicada y para el despliegue si el fichero cambia, también por los finales de línea:
+  `20261215170000_garmin.sql` se guarda con CRLF, como la aplicó producción desde Windows, y `.gitattributes` fija los
+  de las demás (PR #110). Un cambio de esquema va siempre en una migración nueva.
+- **Cerrar sesión**: botón «Cerrar sesión» en la cabecera (solo icono en pantallas estrechas), el lateral de escritorio
+  y el menú «Más» del móvil, solo en la nube (`AppLayout.tsx`, PR #111).
 - **Amplify sin roles propios**: allí todo conecta como `amplify_admin`, dueño de las tablas, que no puede crear
   roles ni hacer `SET ROLE`. La migración crea `garmin_runtime`/`garmin_puente` solo si puede, y las conexiones
   (`asumir_rol()` en `connection.py`, `transaccion()` en `app/_lib/base.mjs`) solo hacen `SET LOCAL ROLE` si el rol

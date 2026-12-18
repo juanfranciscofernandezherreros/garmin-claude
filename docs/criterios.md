@@ -692,6 +692,28 @@ Veredictos: `Cumple` · `Cumple, ampliado por NNNN` · `Histórico` · `No cumpl
 | 0104 | SC-001 | Con el token, `initialize`, `tools/list` y `tools/call` funcionan contra producción | Cumple | `tools/list` (11) y `tools/call` de `estado`, `vistas` y `plan` contra producción; `claude mcp get garmin-nube`: conectado |
 | 0104 | SC-002 | Sin token, con uno incorrecto o con `Origin`: 401 o 403 sin invocar la Lambda | Cumple | `curl` contra producción (401) y la ruta en local (401, 403) |
 | 0104 | SC-003 | Claude Code y Codex listan las herramientas de `garmin-nube` | Cumple | `claude mcp get garmin-nube` conectado; `codex mcp list` con `garmin_nube` activo |
+| 0106 | FR-001 | Alta con correo y contraseña, verificación, entrada, salida y recuperación | Cumple | `app/_lib/auth.mjs` y sus pruebas, E2E de la entrada; el propietario creó, verificó y entró con una cuenta en el preview (18/12). Registro abierto por decisión suya |
+| 0106 | FR-002 | Cada identidad verificada, un único usuario interno, idempotente y sin herencias | Cumple | `garmin.admitir_identidad`; `test_identidades_0106.py` |
+| 0106 | FR-003 | Identidad y permisos de la sesión validada en servidor; sin identidad, se deniega | Cumple | Contrato v2 y `ConAmbito`; `test_contexto_0106.py`, `test_lambda.py`, `identidades.test.mjs` |
+| 0106 | FR-004 | Aislamiento por usuario también en la capa de datos; anónimo sin acceso | Cumple | RLS con `garmin_runtime` en local y RLS forzada al dueño en Amplify; `test_aislamiento_multiusuario.py`, `test_amplify_sin_roles_0106.py` |
+| 0106 | FR-005 | Sin mezcla de cachés, conexiones, sesiones, concurrencia ni idempotencia entre usuarios | Cumple | `dashboard_cache.py` por cuenta; `test_multiusuario.py`, `test_conjunto_conexiones.py`; E2E de cambio de cuenta |
+| 0106 | FR-006 | Usuario nuevo sin datos heredados y con estados vacíos accesibles | Cumple | Panel vacío, vistas parciales (P6) y aviso «sin conexión con Garmin»; E2E `multiusuario.spec.ts` a 375 px |
+| 0106 | FR-007 | Perfil, datos y planificación propios sin heredar el plan del propietario | Cumple | `CuentaPage.tsx`, borrador del plan; `test_cuenta_0106.py` |
+| 0106 | FR-008 | Credenciales de Garmin, IA y MCP solo en el ámbito del propietario | Cumple | Lista positiva, `exigir_propietario` y el BFF; `test_autorizacion_0106.py`, `test_sync_nube.py` |
+| 0106 | FR-009 | Sin conexión con Garmin para terceros ni contraseñas de Garmin de nuevos usuarios | Cumple | No hay integración de terceros (pendiente P1); la web lo avisa |
+| 0106 | FR-010 | Migración que conserva al propietario, con ensayo, integridad y reversión | Cumple | `test_migracion_0106.py` (ensayo sintético y vuelta atrás); aplicada en el preview de Amplify. Producción, al integrar |
+| 0106 | FR-011 | Modo local con usuario inequívoco y sin exponer la API | Cumple | `usuario_actual()` y API en loopback; `test_contexto_0106.py` |
+| 0106 | FR-012 | Defensas de sesión y origen, entradas, revocación, abuso y registros sanitizados | Cumple | `auth.mjs`, cuotas de intentos, redacción en `logging.py`; pruebas de Node y `test_admision_cuotas.py` |
+| 0106 | FR-013 | Exportar y eliminar la propia cuenta con confirmación y reautenticación | Cumple | `exportacion_cuenta.py`, `eliminacion_cuenta.py`; `test_borrado_multiusuario.py`, E2E `cuenta.spec.ts` |
+| 0106 | FR-018 | Una sola interfaz conectada, compatible con el cliente móvil de 0105 | Cumple | Una sola web React; sin API ni identidad duplicadas |
+| 0106 | SC-001 | Dos altas sintéticas completan el ciclo; sin verificar o revocadas no obtienen datos | Cumple | `test_identidades_0106.py`, pruebas de `auth.mjs` y E2E de la entrada; prueba real en el preview (18/12) |
+| 0106 | SC-002 | El panel de una cuenta nueva no hereda datos ni da errores por falta de plan | Cumple | E2E `multiusuario.spec.ts`: panel vacío, vistas parciales y aviso sin Garmin |
+| 0106 | SC-003 | Matriz de operaciones propietario/A/B/anónimo sin accesos cruzados | Cumple | `contracts/matriz-operaciones.md` (35 operaciones); `test_autorizacion_0106.py` y `test_aislamiento_multiusuario.py` |
+| 0106 | SC-004 | Alternar cuentas, concurrencia y cachés sin datos cruzados | Cumple | `test_multiusuario.py` y E2E de cambio de cuenta |
+| 0106 | SC-005 | Migración y reversión sintéticas sin perder, duplicar ni reasignar filas | Cumple | `test_migracion_0106.py` |
+| 0106 | SC-006 | Los usuarios ordinarios no llegan a secretos ni integraciones del propietario | Cumple | `test_autorizacion_0106.py`, `test_sync_nube.py` y pruebas del BFF |
+| 0106 | SC-008 | Exportar y eliminar no tocan datos de otro; sin sesiones tras el borrado | Cumple | `test_borrado_multiusuario.py` |
+| 0106 | SC-009 | Registro, entrada, cuenta y panel vacío utilizables a 375 px, ambos temas, teclado y sin errores | Cumple | E2E `auth.spec.ts` con axe, `multiusuario.spec.ts` y `cuenta.spec.ts` a 375 px y escritorio |
 
 ## Auditoría independiente (spec 0086): qué comprueba cada cosa
 
@@ -713,3 +735,5 @@ Ejemplos de clasificación (FR-011): una errata en el README es `menor` y basta 
 ## Pendientes de veredicto
 
 La spec 0099 sigue en curso y **sin verificar** por orden del propietario: SC-001 a SC-008 están implementados (incluida la ampliación de SC-003 contra duplicados, con los casos de aceptación de `audit.md`), pero ninguno se ha comprobado y no tienen todavía fila en la tabla. Al verificarlos se añade una fila por cada uno.
+
+La spec 0106 sigue en curso: FR-014 (textos de privacidad), FR-015 y FR-016 (coste y límites, T058), FR-017 y SC-010 (comprobaciones en Windows y CI, T056) y SC-007 (presupuesto, T057/T058) **no tienen veredicto todavía**. La auditoría independiente se retiró (constitución 13.0.0) y la sustituye la revisión del propietario.

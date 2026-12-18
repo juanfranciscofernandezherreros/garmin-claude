@@ -40,3 +40,22 @@ La evidencia anterior se conserva como registro histórico; ya no describe el ú
 - PostgreSQL desechable y aislamiento obligatorio: 72 pruebas OK. BFF/MCP: 35 OK. Backend: 488 pruebas descubiertas, 46 omitidas según sus requisitos; sin fallos. Contrato, tipos, lint, formato, Vitest (129), compilación, Playwright (64) y auditoría npm: OK. No se han desactivado controles para estas correcciones.
 - Repetición local del comando completo con Python 3.14.11 y Node 24, dependencias fijadas y temporales fuera del repositorio: salida 0, `ci: OK (18/18 obligatorias en OK)`. Documentación OK; dos comprobaciones opcionales (regresión de navegador y plan real) omitidas por diseño de la matriz. Árbol idéntico al candidato remoto, con las etiquetas históricas anotadas `v2026.12.15-1` y `v2026.12.15-2` creadas solo en la copia de prueba.
 - Sigue pendiente publicar ambas etiquetas y repetir CI de GitHub. El push de etiquetas ha fallado por autenticación de la terminal; la conexión GitHub disponible permite actualizar ramas, no publicar etiquetas. Pendiente asimismo la comprobación en el runtime Windows oficial y las demás puertas de la spec. T056 no se marca completada.
+
+## Actualización 2026-12-18 (Claude Code, Linux; tampoco es la ejecución oficial)
+
+`comprobar.py ci`: **17 de 18** obligatorias en OK. Solo `backend` sigue en rojo, con la misma lista de pruebas que la
+línea base (comparadas por nombre); además salen en rojo las mediciones de navegador de
+`tests/performance/auditoria`, que en la línea base se saltaban por no tener instalada la web y aquí no arrancan. Sin
+fallos nuevos achacables a 0106. `docs` en OK.
+
+| Orden | Resultado |
+|---|---|
+| `test_amplify_sin_roles_0106.py` (dueño sin CREATEROLE, como `amplify_admin`) | 8 OK |
+| `test_aislamiento_multiusuario.py` (incluye vistas parciales, P6) | OK |
+| `node --test app/_lib/*.test.mjs` | 35 OK |
+| Vitest | 129 OK |
+| Playwright del panel (escritorio y 375 px) | 65 OK |
+| Playwright de la entrada | 6 OK; «credenciales malas» falla sin base (el límite de intentos se cierra por seguridad), también antes del rediseño |
+| Despliegue `preview` de Amplify | en verde desde `2499630` |
+
+Sigue pendiente la ejecución oficial en Windows y la CI de GitHub (T056).

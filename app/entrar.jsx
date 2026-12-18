@@ -79,6 +79,14 @@ export default function Entrar({ token = null, aviso = null }) {
     <main className="acceso">
       <style>{ESTILO}</style>
       <section className="tarjeta" aria-labelledby="titulo-acceso">
+        {modo !== 'entrar' && (
+          <button type="button" className="volver" onClick={() => {
+            if (modo === 'restablecer') window.history.replaceState(null, '', '/');  // sin el token en la barra
+            cambiar('entrar');
+          }}>
+            <span aria-hidden="true">←</span> Volver
+          </button>
+        )}
         <p className="marca">Garmin-Claude</p>
         <h1 id="titulo-acceso" ref={titulo} tabIndex={-1}>{MODOS[modo]}</h1>
         <p className="lema">{LEMAS[modo]}</p>
@@ -146,6 +154,11 @@ const ESTILO = `
               linear-gradient(135deg, #020a2e 0%, #0b2a8f 55%, #1677e8 100%); }
 .tarjeta { width: 100%; max-width: 400px; box-sizing: border-box; background: #fff; color: #0f172a;
   border-radius: 24px; padding: 36px 28px 24px; box-shadow: 0 24px 60px rgba(2, 10, 46, .45); }
+.volver { margin: -16px 0 12px -8px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px; font: inherit; font-size: 14px; font-weight: 600; color: #1d4ed8; background: #eef2ff;
+  border: 0; border-radius: 999px; cursor: pointer; }
+.volver:hover { background: #e0e7ff; }
+.volver:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
 .marca { margin: 0; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .08em;
   text-transform: uppercase; color: #1d4ed8; }
 .tarjeta h1 { margin: 8px 0 6px; text-align: center; font-size: 30px; line-height: 1.15; font-weight: 800;

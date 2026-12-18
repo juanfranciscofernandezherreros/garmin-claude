@@ -257,6 +257,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/garmin-personal/comprobacion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Comprobar */
+        post: operations["comprobar_api_v1_garmin_personal_comprobacion_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -1173,6 +1190,30 @@ export interface components {
             resumen: string[];
             /** Texto */
             texto: string;
+        };
+        /**
+         * ComprobacionPeticion
+         * @description Vacía a propósito.
+         */
+        ComprobacionPeticion: Record<string, never>;
+        /** ComprobacionResponse */
+        ComprobacionResponse: {
+            /** Actividades */
+            actividades?: number | null;
+            /** Caduca */
+            caduca?: string | null;
+            /** Conecta */
+            conecta: boolean;
+            /** Dias */
+            dias?: number | null;
+            /** Enlace */
+            enlace: string;
+            /** Formas */
+            formas: {
+                [key: string]: unknown;
+            };
+            /** Mensaje */
+            mensaje: string;
         };
         /** CuentaCambio */
         CuentaCambio: {
@@ -4785,6 +4826,75 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Origen, host o cabecera no permitidos */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Datos que no cumplen el esquema */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia no disponible */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    comprobar_api_v1_garmin_personal_comprobacion_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ComprobacionPeticion"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComprobacionResponse"];
+                };
+            };
+            /** @description Petición o regla no válida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
             };
             /** @description Origen, host o cabecera no permitidos */
             403: {

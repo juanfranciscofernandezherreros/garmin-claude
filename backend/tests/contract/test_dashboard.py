@@ -151,6 +151,7 @@ class LecturaTest(Base):
         self.assertEqual(set(cuerpo["paths"]), {"/api/v1/health", "/api/v1/dashboard", "/api/v1/estado", "/api/v1/notas",
                                                 "/api/v1/notas/{nota_id}", "/api/v1/comidas",
                                                 "/api/v1/comidas/{comida_id}", "/api/v1/plan", "/api/v1/sync",
+                                                "/api/v1/garmin-personal/comprobacion",
                                                 "/api/v1/vistas", "/api/v1/vistas/actividad/{actividad_id}", "/api/v1/comparacion", "/api/v1/peso",
                                                 "/api/v1/peso/{fecha}", "/api/v1/bascula", "/api/v1/bascula/{fecha}",
                                                 "/api/v1/plan/{seccion}/{clave}", "/api/v1/entrenamientos-pdf/interpretar",

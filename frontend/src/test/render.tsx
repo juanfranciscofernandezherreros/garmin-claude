@@ -51,6 +51,7 @@ export function fuenteFalsa(cambios: Partial<Fuente> = {}, caso: 'completo' | 'm
       privacidad: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
       exportar: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
       eliminar: vi.fn(() => Promise.reject(new Error('sin cuenta en esta prueba'))),
+      comprobarGarmin: vi.fn(() => Promise.reject(new Error('sin Garmin en esta prueba'))),
     },
     borrador: {
       leer: vi.fn(() => Promise.resolve(null)),

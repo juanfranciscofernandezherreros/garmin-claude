@@ -68,7 +68,8 @@ class PrivilegiosTest(unittest.TestCase):
             ("POST", "/api/v1/entrenamientos-pdf/interpretar"), ("GET", "/api/v1/entrenamientos-pdf/publicaciones"),
             ("POST", "/api/v1/entrenamientos-pdf/publicaciones"),
             ("POST", "/api/v1/entrenamientos-pdf/publicaciones/[A-Za-z0-9_-]{1,64}/programar"),
-            ("POST", "/api/v1/recalculo"), ("POST", "/api/v1/sync")})
+            ("POST", "/api/v1/recalculo"), ("POST", "/api/v1/sync"),
+            ("POST", "/api/v1/garmin-personal/comprobacion")})  # spec 0107
         lectura_mcp = {r for m, r, q in security.OPERACIONES if "mcp" in q}
         self.assertTrue(all(m == "GET" for m, r, q in security.OPERACIONES if "mcp" in q))
         self.assertNotIn("/api/v1/dashboard", lectura_mcp)

@@ -34,6 +34,7 @@ export function fuenteConectada(origen?: string, cliente: Cliente = crearCliente
         cursor
           ? datos(cliente.GET('/api/v1/cuenta/exportacion', { params: { query: { cursor } } }))
           : datos(cliente.POST('/api/v1/cuenta/exportacion', { body: { confirmar: true } })),
+      comprobarGarmin: () => datos(cliente.POST('/api/v1/garmin-personal/comprobacion', {})),
       eliminar: (confirmacion, clave) =>
         datos(
           cliente.POST('/api/v1/cuenta/eliminacion', {

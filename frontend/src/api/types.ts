@@ -26,5 +26,6 @@ export type VistasConDatos = VistasRespuesta & { views: Vistas };
 export type Cuenta = Esquemas['CuentaResponse'];
 export type Borrador = Esquemas['BorradorResponse'];
 export type PaginaExportacion = Esquemas['ExportacionPagina'];
+export type ComprobacionGarmin = Esquemas['ComprobacionResponse']; // spec 0107
 export type CuentaCambio = Esquemas['CuentaCambio'];
 export type SeccionPlan = 'carreras' | 'semanas' | 'detalle' | 'dias' | 'textos';

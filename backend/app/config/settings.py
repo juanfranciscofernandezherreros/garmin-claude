@@ -67,6 +67,14 @@ def con_credenciales_garmin(metodo, ruta):
                                  or ruta.startswith(PREFIJO_PUBLICAR + "/"))
 
 
+RUTA_COMPROBAR_PERSONAL = "/api/v1/garmin-personal/comprobacion"
+
+
+def con_clave_personal_garmin(metodo, ruta):
+    """Las únicas peticiones que reciben la clave personal de Garmin en la nube (spec 0107)."""
+    return metodo == "POST" and ruta in ("/api/v1/sync", RUTA_COMPROBAR_PERSONAL)
+
+
 def solo_desde_el_pc(metodo, ruta):
     """Si la operación toca Garmin, Ollama o subprocesos: en Lambda responde «Solo desde el PC»."""
     if any(ruta == r or ruta.startswith(r + "/") for r in RUTAS_SOLO_PC):

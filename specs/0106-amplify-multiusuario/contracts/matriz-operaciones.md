@@ -37,6 +37,7 @@ Inventario derivado de `docs/openapi-v1.json` en commit base `583e472`: 35 opera
 | DELETE | `/api/v1/seguimiento/{fecha}` | Propio | Propio | No |
 | PUT | `/api/v1/seguimiento/{fecha}` | Propio | Propio | No |
 | POST | `/api/v1/sync` | Denegar | D5, petición explícita y sin borrado | No |
+| POST | `/api/v1/garmin-personal/comprobacion` | Denegar | Spec 0107: comprobar la clave personal; no escribe | No |
 | GET | `/api/v1/vistas` | Propias | Propias | Sí |
 | GET | `/api/v1/vistas/actividad/{actividad_id}` | Propia | Propia | Sí |
 

@@ -48,6 +48,7 @@ export const OPERACIONES = Object.freeze([
   ['PUT', `/api/v1/seguimiento/${FECHA}`, TODOS],
   ['DELETE', `/api/v1/seguimiento/${FECHA}`, TODOS],
   ['POST', '/api/v1/sync', PROPIETARIO],
+  ['POST', '/api/v1/garmin-personal/comprobacion', PROPIETARIO],  // spec 0107
   ['GET', '/api/v1/vistas', LECTURA],
   ['GET', '/api/v1/cuenta', TODOS],
   ['PATCH', '/api/v1/cuenta', TODOS],

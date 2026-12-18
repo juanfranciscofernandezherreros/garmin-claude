@@ -12,7 +12,7 @@
       "appName": "Garmin-Claude",
       "emailAndPassword": {
         "enabled": true,
-        // 6, el mínimo que admite Amplify (18/12, para las pruebas del registro; antes 12)
+        // 6, el mínimo que admite Amplify (decisión del propietario del 18/12; antes 12)
         "minPasswordLength": 6,
         "maxPasswordLength": 128,
         "autoSignIn": false,

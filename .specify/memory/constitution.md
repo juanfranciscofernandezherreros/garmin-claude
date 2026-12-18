@@ -1,5 +1,6 @@
 <!--
 Informe de sincronización
+- Versión: 12.0.0 → 13.0.0 (mayor: el propietario retira el tercer auditor en todo el proceso, porque solo tiene a Codex y Claude Code, el 2026-12-18; con un solo implementador sigue la auditoría cruzada; si implementan los dos, la sustituyen la verificación de quien implementa y la revisión del propietario. En 0106 se retira T064). Se sincronizan AGENTS.md, CLAUDE.md, reglas SDD y los documentos de 0106.
 - Versión: 11.0.0 → 12.0.0 (mayor: excepción temporal al reparto del principio IX para la spec 0106; autorización expresa del propietario el 2026-12-17). No cambia el régimen ordinario ni las garantías de auditoría independiente, seguridad, coste e integración. Se sincronizan AGENTS.md, CLAUDE.md, reglas SDD y los documentos de 0106.
 - Versión: 10.0.0 → 11.0.0 (mayor: cambia el requisito de acceso exclusivo del propietario del principio II; spec 0106, aprobación expresa del propietario el 2026-12-17).
 - Principio I: el objetivo individual se lee solo del plan de cada corredor; sin plan se muestra ausencia de objetivo.
@@ -123,6 +124,8 @@ Flujo obligatorio de cada petición: estado del repositorio → rama base → ra
 
 Codex y Claude Code trabajan con **un solo proceso SDD**, esta constitución y las mismas reglas (spec 0082). El detalle está en `AGENTS.md`.
 
+Solo hay dos agentes, Codex y Claude Code (decisión del propietario del 2026-12-18): no se exige un tercer auditor. Si uno implementa, audita el otro como siempre; si los dos han implementado el candidato, la auditoría independiente se sustituye por la verificación de quien implementa, con sus pruebas y evidencias, y la revisión del propietario.
+
 - Una sola autoridad: esta constitución. `AGENTS.md` (contrato común), `CLAUDE.md` y las reglas la desarrollan sin copiarla; si no coinciden, manda la constitución y el agente lo dice.
 - Roles por defecto: **Codex** analiza, especifica, planifica, prepara las tareas y hace el análisis de coherencia, sin implementar código de producción; **Claude Code** implementa, prueba, documenta, registra y cierra, sin cambiar requisitos aprobados por su cuenta; **el usuario** aprueba la spec, el plan y la integración.
 - La transferencia es manual y solo con lo versionado: número de spec, rama, fase terminada y siguiente fase autorizada. Quien recibe comprueba Git, documentos y aprobaciones antes de tocar nada; con una discrepancia, se para y lo dice.
@@ -145,7 +148,7 @@ Solo para la spec `0096-auditoria-rendimiento` en la rama `chore/0096-auditoria-
 
 Solo para la spec `0106-amplify-multiusuario` en la rama `feature/0106-amplify-multiusuario`, el propietario autoriza que **tanto Codex como Claude Code puedan implementar, verificar, documentar y cerrar** las tareas de la spec y el plan ya aprobados. Esta excepción prevalece exclusivamente sobre el reparto ordinario de funciones del principio IX y sus reglas derivadas. Se conserva un solo escritor por cambio y copia de trabajo, transferencia manual registrada por tarea o fase, verificaciones y commits obligatorios, protección de datos, límites económicos, todas las puertas de CI e integración y las autorizaciones separadas. La planificación no convierte a Codex en implementador; solo cuenta como tal cuando contribuye a la implementación del candidato.
 
-El candidato de riesgo crítico tendrá auditoría independiente de un agente que no haya contribuido a su implementación: Claude Code puede auditar en sesión nueva de solo lectura el candidato implementado por Codex, y viceversa. Si ambos han implementado cambios del candidato, se exige un tercer auditor independiente, autorizado por el propietario; si no está disponible, se bloquea el cierre y la integración. Identificar a todos los implementadores en el handoff y el informe, registrar el hash auditado y adaptar y probar el validador para esta spec sin debilitar las comprobaciones ordinarias (T006). No se permite autoauditoría ni auditar correcciones propias; máximo dos ciclos de corrección. No se autoriza orquestación automática, push, PR, merge, migraciones reales, despliegue, gasto ni apertura pública. Caduca al cerrar la spec 0106; no se extiende a 0105 ni a otras specs.
+El candidato de riesgo crítico tendrá auditoría independiente de un agente que no haya contribuido a su implementación: Claude Code puede auditar en sesión nueva de solo lectura el candidato implementado por Codex, y viceversa. Si ambos han implementado cambios del candidato, no se exige tercer auditor (constitución 13.0.0): bastan la verificación de quien implementa y la revisión del propietario. Identificar a todos los implementadores en el handoff y el informe, registrar el hash auditado y adaptar y probar el validador para esta spec sin debilitar las comprobaciones ordinarias (T006). No se permite autoauditoría ni auditar correcciones propias; máximo dos ciclos de corrección. No se autoriza orquestación automática, push, PR, merge, migraciones reales, despliegue, gasto ni apertura pública. Caduca al cerrar la spec 0106; no se extiende a 0105 ni a otras specs.
 
 ## Flujo de trabajo
 
@@ -168,4 +171,4 @@ Excepciones sin spec (se registran como «sin spec» en `CHANGELOG.md`): erratas
 - La política de Git está en la regla `git.md`; si cambia, se revisa el principio VIII en el mismo cambio.
 - `comprobar.py specs` comprueba el formato y el cierre de las specs; `comprobar.py reglas` y `docs`, que reglas e ingeniería inversa estén al día.
 
-**Versión**: 12.0.0 | **Aprobada**: 2026-12-15 | **Último cambio**: 2026-12-17
+**Versión**: 13.0.0 | **Aprobada**: 2026-12-15 | **Último cambio**: 2026-12-18

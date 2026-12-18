@@ -3188,5 +3188,35 @@
   "grupo": "Pruebas",
   "que": "Migraciones de Amplify con un dueño sin CREATEROLE, RLS forzada y conexión sin SET ROLE.",
   "cuando": "Al ejecutar las pruebas sintéticas"
+ },
+ "backend/app/api/v1/garmin_personal.py": {
+  "grupo": "Backend",
+  "que": "Ruta POST /api/v1/garmin-personal/comprobacion: comprueba la clave personal de Garmin, solo la cuenta propietaria (spec 0107).",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "backend/app/cli/garmin_personal.py": {
+  "grupo": "Backend",
+  "que": "Órdenes comprobar y formas de la API personal de Garmin en el PC, sin abrir la base (spec 0107).",
+  "cuando": "Al ejecutarlo a mano"
+ },
+ "backend/app/integrations/garmin_personal.py": {
+  "grupo": "Backend",
+  "que": "Cliente de la API personal de Garmin: token en memoria, errores sin datos y forma sin valores de las respuestas (spec 0107).",
+  "cuando": "Al comprobar la clave y al sincronizar"
+ },
+ "backend/app/schemas/garmin_personal.py": {
+  "grupo": "Backend",
+  "que": "Esquemas de la comprobación de la clave personal de Garmin (spec 0107).",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "backend/app/services/garmin_personal_service.py": {
+  "grupo": "Backend",
+  "que": "Servicio que comprueba la clave personal de Garmin y mide las formas, sin escribir nada (spec 0107).",
+  "cuando": "Al atender las peticiones del servidor"
+ },
+ "frontend/src/features/cuenta/GarminPersonal.tsx": {
+  "grupo": "Frontend",
+  "que": "Tarjeta «Comprobar Garmin» de la página Cuenta, solo para la cuenta propietaria (spec 0107).",
+  "cuando": "En la interfaz"
  }
 }

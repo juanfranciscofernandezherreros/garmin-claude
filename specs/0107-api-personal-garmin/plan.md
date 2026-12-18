@@ -51,7 +51,7 @@ solo a la cuenta propietaria, que lo ve como aviso en la cabecera del panel.
 - `ClientePersonal(clave, abrir=urllib)`: `_token()` hace `POST /personalapitoken-service/personal-api/personal-api-key/token` con `Authorization: ApiKey <clave>` y guarda el token en memoria hasta su caducidad (24 h); ante un 401 pide otro **una vez**.
 - Métodos con el nombre que usa hoy `sync_service.py`: `get_activities_by_date`, `get_activity`, `get_sleep_data`, `get_hrv_data`, `get_all_day_stress`, `get_body_battery`, `get_heart_rates`, `get_steps_data`, `get_body_composition` y `get_max_metrics_range`. Cada uno llama al endpoint de la tabla de `research.md` y adapta la respuesta a la forma que guarda la base hoy.
 - Errores propios sin texto de Garmin ni cabeceras: `ClaveRechazada` (401/403 tras renovar), `Limitado` (429), `FalloPersonal` (otros).
-- `caducidad()`: la fecha que dé Garmin al pedir el token, si la da; si no, `GARMIN_API_KEY_CADUCA`.
+- `caducidad()`: la fecha que dé Garmin al pedir el token, si la da; si no, `GARMIN_PERSONAL_API_KEY_CADUCA`.
 
 ### Cliente mixto
 
@@ -61,7 +61,7 @@ solo a la cuenta propietaria, que lo ve como aviso en la cabecera del panel.
 
 ### Dónde se construye
 
-- **PC**: `garmin_sync.py` y `garmin_details.py` usan `garmin_client.conectar_mixto(tokens)`: con `GARMIN_API_KEY_PERSONAL` en `.env`, el cliente mixto (el actual con los tokens de `.garmin_tokens`); sin ella, `conectar()` como hoy.
+- **PC**: `garmin_sync.py` y `garmin_details.py` usan `garmin_client.conectar_mixto(tokens)`: con `GARMIN_PERSONAL_API_KEY` en `.env`, el cliente mixto (el actual con los tokens de `.garmin_tokens`); sin ella, `conectar()` como hoy.
 - **Nube**: el puente (`app/api/v1/[...path]/route.js`) añade `clave_personal_garmin` y `caducidad_clave_garmin` al evento solo en `POST /api/v1/sync` y solo para la cuenta propietaria, como hoy con `credenciales_garmin`. `lambda_handler.py` la pasa a una variable de contexto y `SincronizadorNube` construye el cliente mixto con el actual abierto con usuario y contraseña. Publicar entrenamientos no cambia.
 - `sync_runner.py` no cambia: los programas leen `.env`.
 

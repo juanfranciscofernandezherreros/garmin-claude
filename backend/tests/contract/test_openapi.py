@@ -34,6 +34,7 @@ RUTAS_0106 = {("get", "/api/v1/cuenta"), ("patch", "/api/v1/cuenta"), ("put", "/
               ("put", "/api/v1/plan/borrador/{id}/{id}"), ("delete", "/api/v1/plan/borrador/{id}/{id}"),
               ("post", "/api/v1/plan/borrador/publicar"), ("post", "/api/v1/cuenta/exportacion"),
               ("get", "/api/v1/cuenta/exportacion"), ("post", "/api/v1/cuenta/eliminacion")}
+RUTAS_0107 = {("post", "/api/v1/garmin-personal/comprobacion")}  # solo la cuenta propietaria; lee de Garmin
 
 
 def sin_nombres(ruta):
@@ -61,7 +62,7 @@ class OpenApiTest(unittest.TestCase):
     def test_mismas_rutas_que_el_contrato_mas_health(self):
         contrato = rutas_del_contrato()
         self.assertTrue(DOCUMENTACION <= contrato)
-        self.assertEqual(rutas_del_openapi(self.api), (contrato - DOCUMENTACION) | RUTAS_PDF | RUTAS_PLAN_GARMIN | RUTAS_0106)
+        self.assertEqual(rutas_del_openapi(self.api), (contrato - DOCUMENTACION) | RUTAS_PDF | RUTAS_PLAN_GARMIN | RUTAS_0106 | RUTAS_0107)
 
     def test_errores_con_la_forma_apierror_y_etiquetas(self):
         for ruta, operaciones in self.api["paths"].items():
@@ -189,7 +190,7 @@ class CadaRutaTest(unittest.TestCase):
             return "/api/v1/" + re.sub(r"/(\d{4}-\d\d-\d\d|\d+)$", "/{id}", ruta)
 
         casos = {(m.lower(), plantilla(r)) for m, r, *_ in CASOS}
-        self.assertEqual(casos, rutas_del_openapi(crear_app().openapi()) - RUTAS_PDF - RUTAS_PLAN_GARMIN - RUTAS_0106)
+        self.assertEqual(casos, rutas_del_openapi(crear_app().openapi()) - RUTAS_PDF - RUTAS_PLAN_GARMIN - RUTAS_0106 - RUTAS_0107)
 
     def test_ficha_de_actividad_inexistente_o_con_id_invalido(self):
         """P16 (spec 0096): un id que no es de ninguna actividad da 404 y uno mal escrito 422, con la forma de error."""

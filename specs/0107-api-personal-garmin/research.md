@@ -8,7 +8,7 @@ ejemplo `garmin/connect-personal-api-python` (Apache 2.0), leído sin instalarlo
 - Clave creada por el titular en Garmin Connect Web; caduca a los 30, 90 o 180 días o al año; Garmin avisa por correo una semana antes; solo se muestra una vez.
 - `POST https://personal.connectapi.garmin.com/personalapitoken-service/personal-api/personal-api-key/token` con `Authorization: ApiKey <clave>` devuelve **el token en texto plano** (un JWT, no JSON). Su caducidad es el `exp` del JWT (24 h). Sin token de refresco.
 - Las peticiones llevan `Authorization: Bearer <token>`.
-- **La respuesta del token no da la caducidad de la clave**: se usa `GARMIN_API_KEY_CADUCA` (Aclaraciones de la spec).
+- **La respuesta del token no da la caducidad de la clave**: se usa `GARMIN_PERSONAL_API_KEY_CADUCA` (Aclaraciones de la spec).
 - Uso: titular y sus propios datos; Garmin dice que no es para aplicaciones comerciales con varios usuarios.
 
 ## Endpoints usados

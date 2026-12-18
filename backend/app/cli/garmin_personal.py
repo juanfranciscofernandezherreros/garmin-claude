@@ -4,7 +4,7 @@ Uso, desde la carpeta principal y con .venv:
   python backend\\app\\cli\\garmin_personal.py comprobar   # ¿conecta la clave? (actividades de 7 días, nada se guarda)
   python backend\\app\\cli\\garmin_personal.py formas      # nombres y tipos de los campos, nunca valores
 
-La clave se lee de GARMIN_API_KEY_PERSONAL (.env); nunca se muestra."""
+La clave se lee de GARMIN_PERSONAL_API_KEY (.env); nunca se muestra."""
 import argparse
 import json
 import sys

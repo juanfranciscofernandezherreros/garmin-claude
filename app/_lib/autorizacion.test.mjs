@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { autorizar, OPERACIONES, rutaCanonica } from './autorizacion.mjs';
 
-test('las operaciones de la API (34 + 5 del borrador + 6 de la cuenta); plan-garmin no está en la nube', () => {
-  assert.equal(OPERACIONES.length, 45);
+test('las operaciones de la API (34 + 5 del borrador + 6 de la cuenta + 1 de la spec 0107); plan-garmin no está en la nube', () => {
+  assert.equal(OPERACIONES.length, 46);
   assert.ok(!OPERACIONES.some(([, ruta]) => ruta.includes('plan-garmin')));
   assert.ok(Object.isFrozen(OPERACIONES) && OPERACIONES.every(o => Object.isFrozen(o) && Object.isFrozen(o[2])));
 });

@@ -4,8 +4,8 @@
 2. En `.env` de la carpeta principal (nunca en el chat ni en git):
 
    ```
-   GARMIN_API_KEY_PERSONAL=la-clave
-   GARMIN_API_KEY_CADUCA=AAAA-MM-DD
+   GARMIN_PERSONAL_API_KEY=la-clave
+   GARMIN_PERSONAL_API_KEY_CADUCA=AAAA-MM-DD
    ```
 
 3. Comprueba que conecta (no guarda nada):
@@ -20,4 +20,4 @@
    .\.venv\Scripts\python.exe backend\app\cli\garmin_personal.py formas
    ```
 
-5. En la nube (tras el despliegue autorizado): secretos de Amplify `GARMIN_API_KEY_PERSONAL` y `GARMIN_API_KEY_CADUCA`.
+5. En la nube (tras el despliegue autorizado): secretos de Amplify `GARMIN_PERSONAL_API_KEY` y `GARMIN_PERSONAL_API_KEY_CADUCA`.

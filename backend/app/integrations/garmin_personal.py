@@ -18,8 +18,8 @@ from app.repositories.connection import _variable
 
 BASE = "https://personal.connectapi.garmin.com"
 RUTA_TOKEN = "/personalapitoken-service/personal-api/personal-api-key/token"
-VARIABLE_CLAVE = "GARMIN_API_KEY_PERSONAL"
-VARIABLE_CADUCA = "GARMIN_API_KEY_CADUCA"
+VARIABLE_CLAVE = "GARMIN_PERSONAL_API_KEY"
+VARIABLE_CADUCA = "GARMIN_PERSONAL_API_KEY_CADUCA"
 ENLACE_CLAVE = "https://connect.garmin.com/app/settings/personalApiToken"
 SEGUNDOS = 30
 # En la Lambda, el puente pasa la clave y su caducidad solo en las rutas que la admiten (lambda_handler); en el PC,

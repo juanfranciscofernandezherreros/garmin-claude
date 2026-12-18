@@ -13,7 +13,7 @@ description: "Tareas de la spec 0107"
 
 ## Fase 1: Preparación
 
-- [X] T001 `.env.example` con `GARMIN_API_KEY_PERSONAL=` y `GARMIN_API_KEY_CADUCA=` (sin valores reales) y `.gitignore` con `specs/0107-api-personal-garmin/formas/`
+- [X] T001 `.env.example` con `GARMIN_PERSONAL_API_KEY=` y `GARMIN_PERSONAL_API_KEY_CADUCA=` (sin valores reales) y `.gitignore` con `specs/0107-api-personal-garmin/formas/`
 - [X] T002 Esqueleto de `backend/app/integrations/garmin_personal.py`: `ClientePersonal` con `_token()` (POST con `Authorization: ApiKey`, token en memoria, renovar una vez ante 401) y errores `ClaveRechazada`, `Limitado` y `FalloPersonal` sin texto de Garmin
 
 ---
@@ -25,7 +25,7 @@ description: "Tareas de la spec 0107"
 - [X] T003 [US1] `backend/app/cli/garmin_personal.py comprobar`: token + actividades de 7 días, «Conexión correcta: N actividades» o el fallo; sin abrir la base
 - [X] T003b [US1] Nube: `POST /api/v1/garmin-personal/comprobacion` (solo propietario: `security.py`, `autorizacion.mjs`, matriz de 0106), clave en `CLAVE_PERSONAL` (`lambda_handler.py`, `route.js`, `settings.con_clave_personal_garmin`) y tarjeta «Comprobar Garmin» en Cuenta (`GarminPersonal.tsx`)
 - [ ] T004a Recrear el entorno de preview de Amplify (consola de AWS, con el propietario) y desplegar la rama
-- [ ] T004 [US1] **Propietario**: crear la clave en Garmin Connect, ponerla como secretos `GARMIN_API_KEY_PERSONAL` y `GARMIN_API_KEY_CADUCA` en Amplify y pulsar «Comprobar Garmin»; apuntar el resultado (sin la clave) en `research.md`
+- [ ] T004 [US1] **Propietario**: crear la clave en Garmin Connect, ponerla como secretos `GARMIN_PERSONAL_API_KEY` y `GARMIN_PERSONAL_API_KEY_CADUCA` en Amplify y pulsar «Comprobar Garmin»; apuntar el resultado (sin la clave) en `research.md`
 - [ ] T005 [US1] Formas (nombres y tipos de campos, nunca valores) de cada endpoint, en la respuesta de «Comprobar Garmin» (en el PC, `garmin_personal.py formas`); `research.md` recoge la correspondencia con lo que guarda la base y qué apartados se quedan en el método actual (FR-005)
 
 **Punto de control**: la clave conecta y la correspondencia de campos está decidida (preguntas al propietario si algo no encaja)
@@ -39,7 +39,7 @@ description: "Tareas de la spec 0107"
 - [ ] T008 [US2] `garmin_client.conectar_mixto(tokens)` y su uso en `backend/app/cli/garmin_sync.py` y `garmin_details.py`; sin clave, `conectar()` como hoy (FR-007)
 - [ ] T009 [US2] `backend/app/services/sync_service.py`: «Saltado: …» en el resumen y paro sin reintentos ante `ClaveRechazada` o `Limitado` (FR-006, FR-009)
 - [ ] T010 [US2] Nube: `app/api/v1/[...path]/route.js` añade `clave_personal_garmin` y `caducidad_clave_garmin` solo en `POST /api/v1/sync` del propietario; `backend/app/lambda_handler.py` y `backend/app/services/sync_nube.py` construyen el cliente mixto con el actual por usuario y contraseña
-- [ ] T011 [US2] `infra/README.md`: los secretos `GARMIN_API_KEY_PERSONAL` y `GARMIN_API_KEY_CADUCA` de Amplify, que pone el propietario
+- [ ] T011 [US2] `infra/README.md`: los secretos `GARMIN_PERSONAL_API_KEY` y `GARMIN_PERSONAL_API_KEY_CADUCA` de Amplify, que pone el propietario
 
 **Punto de control**: con y sin clave, la sincronización termina; los saltados se listan
 

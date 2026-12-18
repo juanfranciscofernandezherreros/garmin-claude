@@ -100,7 +100,7 @@ El panel avisa cuando a la clave personal le quedan 7 días o menos y cuando ya 
 ### Datos implicados
 
 - **Clave personal y token**: secretos del propietario; solo en memoria del proceso que sincroniza.
-- **Fecha de caducidad de la clave**: dato no sensible para el aviso; se toma de Garmin si lo devuelve y, si no, de `GARMIN_API_KEY_CADUCA`, que pone el propietario (ver Aclaraciones).
+- **Fecha de caducidad de la clave**: dato no sensible para el aviso; se toma de Garmin si lo devuelve y, si no, de `GARMIN_PERSONAL_API_KEY_CADUCA`, que pone el propietario (ver Aclaraciones).
 - **Actividades y métricas diarias**: las mismas tablas de `garmin` de hoy, con `user_id` del propietario.
 
 ## Criterios de éxito *(obligatorio)*
@@ -119,7 +119,7 @@ El panel avisa cuando a la clave personal le quedan 7 días o menos y cuando ya 
 Respondidas por el propietario el 2026-12-18:
 
 - **Prioridad**: lo que cubre la API personal va siempre por ella, aunque el método actual funcione (FR-004).
-- **Caducidad**: si Garmin no la devuelve, el propietario pone `GARMIN_API_KEY_CADUCA` (AAAA-MM-DD) en `.env` y en Amplify al crear la clave (FR-008).
+- **Caducidad**: si Garmin no la devuelve, el propietario pone `GARMIN_PERSONAL_API_KEY_CADUCA` (AAAA-MM-DD) en `.env` y en Amplify al crear la clave (FR-008).
 - **Usuario y contraseña de Garmin en la nube** (spec 0103, D5): se mantienen, porque hacen falta para lo que la API personal no cubre y para crear entrenamientos del PDF (FR-010).
 - **Formas distintas**: si adaptar un apartado es costoso, sigue por el método actual y se apunta en Pendientes (FR-005).
 
@@ -145,7 +145,8 @@ Respondidas por el propietario el 2026-12-18:
 ## Registro de cambios de la spec
 
 - 2026-12-18 — creada en borrador con las decisiones del propietario en el chat (alcance mixto, PC y nube, aviso en el panel, comprobación de conexión primero).
-- 2026-12-18 — aclaraciones del propietario: API personal siempre para lo que cubre, `GARMIN_API_KEY_CADUCA` si Garmin no da la fecha, se mantienen usuario y contraseña en la nube y los apartados costosos de adaptar siguen por el método actual.
+- 2026-12-18 — aclaraciones del propietario: API personal siempre para lo que cubre, `GARMIN_PERSONAL_API_KEY_CADUCA` si Garmin no da la fecha, se mantienen usuario y contraseña en la nube y los apartados costosos de adaptar siguen por el método actual.
 - 2026-12-18 — spec aprobada por el propietario («Apruebo la spec»). Plan y tareas en borrador, pendientes de su aprobación.
 - 2026-12-18 — plan y tareas aprobados por el propietario («Apruebo el plan»); pasa a en curso.
 - 2026-12-18 — cambio del propietario («olvídate de mi PC»): todo se usa y se prueba en la nube. La clave, secreto de Amplify; la comprobación, botón en Cuenta solo para la cuenta propietaria; se prueba primero en preview (hay que recrear su entorno); la sincronización del PC sigue como hoy sin clave.
+- 2026-12-18 — el propietario pide mezclar en main y desplegar en producción la comprobación (Historia 1) sin pasar por preview, que no admite más ramas en la cuenta. La variable es la que ya puso el propietario: `GARMIN_PERSONAL_API_KEY` (y `GARMIN_PERSONAL_API_KEY_CADUCA`). La spec sigue en curso: la sincronización mixta y el aviso van después.

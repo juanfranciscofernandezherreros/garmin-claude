@@ -87,10 +87,10 @@ async function alPanel(request, origin, identidad) {
   // Spec 0107: la clave personal de Garmin (secreto de producción) solo al sincronizar y al comprobarla, y solo con la
   // cuenta propietaria. Sincronizar sin ella sigue como antes; comprobar sin ella, aviso.
   if (propietaria && request.method === 'POST' && (pathname === RUTA_SYNC || pathname === RUTA_COMPROBAR_PERSONAL)) {
-    const clavePersonal = process.env.GARMIN_API_KEY_PERSONAL;
+    const clavePersonal = process.env.GARMIN_PERSONAL_API_KEY;
     if (clavePersonal) {
-      const caduca = /^\d{4}-\d{2}-\d{2}$/.test(process.env.GARMIN_API_KEY_CADUCA || '')
-        ? process.env.GARMIN_API_KEY_CADUCA : null;
+      const caduca = /^\d{4}-\d{2}-\d{2}$/.test(process.env.GARMIN_PERSONAL_API_KEY_CADUCA || '')
+        ? process.env.GARMIN_PERSONAL_API_KEY_CADUCA : null;
       evento.clave_personal_garmin = { clave: clavePersonal, caduca };
     } else if (pathname === RUTA_COMPROBAR_PERSONAL) {
       return fallo(503, 'sin_clave_personal', 'Falta la clave personal de Garmin en producción.');
